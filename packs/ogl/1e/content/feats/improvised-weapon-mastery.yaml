@@ -1,0 +1,10 @@
+id: feats.improvised-weapon-mastery
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 8
+  requiresAny:
+    - feats.catch-off-guard
+    - feats.throw-anything

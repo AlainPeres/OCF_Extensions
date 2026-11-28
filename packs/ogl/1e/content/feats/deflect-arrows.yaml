@@ -1,0 +1,9 @@
+id: feats.deflect-arrows
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  requires:
+    - feats.improved-unarmed-strike

@@ -15,7 +15,8 @@ values:
   ogl-1e:skills.intimidate.ranks: 1
   ogl-1e:skills.perception.ranks: 1
   ogl-1e:hp.base: 12
-  ogl-1e:money.gp: 40
+  ogl-1e:money.gp: 50
+  ogl-1e:feats.gained: 1
   ogl-1e:hp.current: 16
   ogl-1e:identity.name: Borri Stonefist
   ogl-1e:identity.alignment: chaotic-good
@@ -31,6 +32,8 @@ features:
       favored: true
       ranks: 4
       favoredHp: 1
+  - id: ogl-1e-feats-power-attack_pick
+    item: ogl-1e:feats.power-attack
 inventory:
   - id: gear-explorer-s-outfit-1
     item: ogl-1e:gear.explorer-s-outfit
@@ -42,3 +45,7 @@ inventory:
   - id: armor-leather-1
     item: ogl-1e:armor.leather
     equipped: true
+choices:
+  feat-1:
+    - option: ogl-1e:feats.power-attack
+      entry: ogl-1e-feats-power-attack_pick

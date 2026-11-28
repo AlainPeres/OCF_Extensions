@@ -1,0 +1,6 @@
+id: feats.silent-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

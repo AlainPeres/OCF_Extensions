@@ -1,0 +1,9 @@
+id: feats.gorgon-s-fist
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.scorpion-style

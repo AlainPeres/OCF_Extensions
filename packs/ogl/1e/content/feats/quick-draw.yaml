@@ -1,0 +1,7 @@
+id: feats.quick-draw
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 1

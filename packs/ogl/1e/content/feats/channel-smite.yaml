@@ -1,0 +1,7 @@
+id: feats.channel-smite
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  feature: channel

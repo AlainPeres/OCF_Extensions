@@ -142,7 +142,7 @@ actions:
       # The race's +2 to one ability score, where it has one.
       - id: picks
         kind: choice
-        options: { pending: {} }
+        options: { pending: { entry: "'race'" } }
       - id: start
         kind: action
         use: start-class
@@ -203,7 +203,7 @@ actions:
           'abilities.{ability}.base': flags.sorted[indexOf(flags.priority, @abilities.{ability}.score)]
       - id: picks
         kind: choice
-        options: { pending: {} }
+        options: { pending: { entry: "'race'" } }
       - id: start
         kind: action
         use: start-class
@@ -311,6 +311,16 @@ actions:
               -(sumList(itemField(params.cls, 'kit', []), itemField(x, 'cost', 0))
                 + sumList(itemField(params.cls, 'kitGear', []),
                   itemField(x, 'cost', 0) * itemField(params.cls, 'kitGearQuantity', [])[i]))
+      # The feats (and a fighter's bonus feat), with what they choose (a weapon, a skill…).
+      - id: featSlots
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: set, field: feats.gained, value: feats.total }
+      - id: feats
+        kind: choice
+        tags: [creation.feats]
+        options: { pending: {} }
       - id: finish
         tags: [creation.finish]
         kind: changes

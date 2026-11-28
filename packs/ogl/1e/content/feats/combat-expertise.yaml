@@ -1,0 +1,11 @@
+id: feats.combat-expertise
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minInt: 13
+effects:
+  - target: feat.combatExpertise
+    op: add
+    value: 1

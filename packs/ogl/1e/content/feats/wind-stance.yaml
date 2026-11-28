@@ -1,0 +1,10 @@
+id: feats.wind-stance
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 15
+  minBab: 6
+  requires:
+    - feats.dodge

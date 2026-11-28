@@ -1,0 +1,12 @@
+id: feats.tower-shield-proficiency
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requiresProficiency: shield
+  grantsProficiency: tower
+effects:
+  - target: proficiency.tower
+    op: set
+    value: true

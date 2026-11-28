@@ -1,0 +1,11 @@
+id: feats.armor-proficiency-light
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  grantsProficiency: light
+effects:
+  - target: proficiency.light
+    op: set
+    value: true

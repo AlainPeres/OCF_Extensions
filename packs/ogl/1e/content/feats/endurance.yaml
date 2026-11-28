@@ -1,0 +1,6 @@
+id: feats.endurance
+type: feat
+tags:
+  - general
+fields:
+  category: general

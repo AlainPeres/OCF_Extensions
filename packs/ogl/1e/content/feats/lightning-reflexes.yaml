@@ -1,0 +1,10 @@
+id: feats.lightning-reflexes
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: saves.ref.total
+    op: add
+    value: 2

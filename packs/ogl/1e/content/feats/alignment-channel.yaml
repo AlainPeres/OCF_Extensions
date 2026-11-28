@@ -1,0 +1,7 @@
+id: feats.alignment-channel
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: channel

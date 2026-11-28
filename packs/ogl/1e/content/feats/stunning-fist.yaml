@@ -1,0 +1,11 @@
+id: feats.stunning-fist
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  minWis: 13
+  minBab: 8
+  requires:
+    - feats.improved-unarmed-strike

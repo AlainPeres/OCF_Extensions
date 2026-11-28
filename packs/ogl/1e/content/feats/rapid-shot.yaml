@@ -1,0 +1,13 @@
+id: feats.rapid-shot
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  requires:
+    - feats.point-blank-shot
+effects:
+  - target: feat.rapidShot
+    op: add
+    value: 1

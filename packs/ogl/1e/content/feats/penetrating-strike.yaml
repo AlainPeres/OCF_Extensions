@@ -1,0 +1,9 @@
+id: feats.penetrating-strike
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  fighterLevel: 12
+  requires:
+    - feats.weapon-focus

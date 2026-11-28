@@ -1,0 +1,13 @@
+id: feats.greater-vital-strike
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 16
+  requires:
+    - feats.improved-vital-strike
+effects:
+  - target: feat.vitalStrike
+    op: add
+    value: 1

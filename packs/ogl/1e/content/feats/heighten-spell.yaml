@@ -1,0 +1,6 @@
+id: feats.heighten-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

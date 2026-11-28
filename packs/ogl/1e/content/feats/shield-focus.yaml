@@ -1,0 +1,13 @@
+id: feats.shield-focus
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 1
+  requiresProficiency: shield
+effects:
+  - target: ac.shield
+    op: add
+    value: 1
+    when: ac.shield > 0

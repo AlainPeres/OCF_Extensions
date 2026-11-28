@@ -1,0 +1,8 @@
+id: feats.critical-mastery
+type: feat
+tags:
+  - critical
+fields:
+  category: critical
+  fighterLevel: 14
+  criticalFeats: 2

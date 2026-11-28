@@ -1,0 +1,8 @@
+id: feats.spell-mastery
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: wizard
+  repeatable: true

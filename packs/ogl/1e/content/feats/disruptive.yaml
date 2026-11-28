@@ -1,0 +1,7 @@
+id: feats.disruptive
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  fighterLevel: 6

@@ -1,0 +1,10 @@
+id: feats.toughness
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: hp.max
+    op: add
+    value: max(3, level.total)

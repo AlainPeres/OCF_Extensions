@@ -1,0 +1,13 @@
+id: feats.self-sufficient
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.heal.bonus
+    op: add
+    value: 'skills.heal.ranks >= 10 ? 4 : 2'
+  - target: skills.survival.bonus
+    op: add
+    value: 'skills.survival.ranks >= 10 ? 4 : 2'

@@ -1,0 +1,18 @@
+id: feats.greater-weapon-focus
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  fighterLevel: 8
+  requires:
+    - feats.weapon-focus
+  repeatable: true
+choices:
+  - id: weapon
+    from:
+      type: weapon
+      where: item.id != @weapons.unarmed-strike
+    eligible: (item.id in picksOf('feats.weapon-focus', 'weapon')) && (!(item.id in
+      picksOf('feats.greater-weapon-focus', 'weapon')) || item.id in choice.picks)
+    recommend: (filterList(options, x in combat.wielded) + options)[0]

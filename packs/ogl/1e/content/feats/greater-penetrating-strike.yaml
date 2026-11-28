@@ -1,0 +1,9 @@
+id: feats.greater-penetrating-strike
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  fighterLevel: 16
+  requires:
+    - feats.penetrating-strike

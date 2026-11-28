@@ -1,0 +1,8 @@
+id: feats.dazzling-display
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.weapon-focus

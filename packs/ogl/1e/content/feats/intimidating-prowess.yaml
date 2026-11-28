@@ -1,0 +1,10 @@
+id: feats.intimidating-prowess
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: skills.intimidate.bonus
+    op: add
+    value: max(0, abilities.str.mod)

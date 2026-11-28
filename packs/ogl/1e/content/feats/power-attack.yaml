@@ -1,0 +1,12 @@
+id: feats.power-attack
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minStr: 13
+  minBab: 1
+effects:
+  - target: feat.powerAttack
+    op: add
+    value: 1

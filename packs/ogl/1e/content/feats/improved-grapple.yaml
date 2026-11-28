@@ -1,0 +1,16 @@
+id: feats.improved-grapple
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  requires:
+    - feats.improved-unarmed-strike
+effects:
+  - target: cmb.grapple
+    op: add
+    value: 2
+  - target: cmd.grapple
+    op: add
+    value: 2

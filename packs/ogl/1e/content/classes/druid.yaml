@@ -38,6 +38,15 @@ fields:
   kitGearQuantity:
     - 10
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.toughness
+    - feats.improved-initiative
+    - feats.combat-casting
+    - feats.iron-will
+    - feats.great-fortitude
+    - feats.lightning-reflexes
+    - feats.spell-focus
+    - feats.dodge
 effects:
   - target: skills.climb.classSkill
     op: set

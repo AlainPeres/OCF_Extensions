@@ -1,0 +1,7 @@
+id: feats.forge-ring
+type: feat
+tags:
+  - item-creation
+fields:
+  category: item-creation
+  casterLevel: 7

@@ -1,0 +1,7 @@
+id: feats.strike-back
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 11

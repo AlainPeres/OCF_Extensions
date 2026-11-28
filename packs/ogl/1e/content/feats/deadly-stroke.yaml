@@ -1,0 +1,10 @@
+id: feats.deadly-stroke
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 11
+  requires:
+    - feats.greater-weapon-focus
+    - feats.shatter-defenses

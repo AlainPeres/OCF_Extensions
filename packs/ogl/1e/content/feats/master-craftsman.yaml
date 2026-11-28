@@ -1,0 +1,8 @@
+id: feats.master-craftsman
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  skill: craft
+  skillRanks: 5

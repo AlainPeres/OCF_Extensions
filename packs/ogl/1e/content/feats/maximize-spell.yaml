@@ -1,0 +1,6 @@
+id: feats.maximize-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

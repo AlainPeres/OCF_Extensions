@@ -1,0 +1,11 @@
+id: feats.dodge
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+effects:
+  - target: ac.dodge
+    op: add
+    value: 1

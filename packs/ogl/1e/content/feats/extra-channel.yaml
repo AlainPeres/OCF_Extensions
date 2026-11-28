@@ -1,0 +1,8 @@
+id: feats.extra-channel
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: channel
+  repeatable: true

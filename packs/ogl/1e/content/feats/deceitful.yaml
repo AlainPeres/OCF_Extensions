@@ -1,0 +1,13 @@
+id: feats.deceitful
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.bluff.bonus
+    op: add
+    value: 'skills.bluff.ranks >= 10 ? 4 : 2'
+  - target: skills.disguise.bonus
+    op: add
+    value: 'skills.disguise.ranks >= 10 ? 4 : 2'

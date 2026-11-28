@@ -1,0 +1,15 @@
+id: feats.improved-sunder
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.power-attack
+effects:
+  - target: cmb.sunder
+    op: add
+    value: 2
+  - target: cmd.sunder
+    op: add
+    value: 2

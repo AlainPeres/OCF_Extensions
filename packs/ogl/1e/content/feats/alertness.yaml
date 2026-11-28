@@ -1,0 +1,13 @@
+id: feats.alertness
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 'skills.perception.ranks >= 10 ? 4 : 2'
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 'skills.senseMotive.ranks >= 10 ? 4 : 2'

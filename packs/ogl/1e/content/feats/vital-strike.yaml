@@ -1,0 +1,11 @@
+id: feats.vital-strike
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+effects:
+  - target: feat.vitalStrike
+    op: add
+    value: 1

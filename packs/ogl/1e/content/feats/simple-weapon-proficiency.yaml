@@ -1,0 +1,11 @@
+id: feats.simple-weapon-proficiency
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  grantsProficiency: simple
+effects:
+  - target: proficiency.simple
+    op: set
+    value: true

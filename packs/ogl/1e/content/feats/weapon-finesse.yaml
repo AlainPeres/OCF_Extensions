@@ -1,0 +1,10 @@
+id: feats.weapon-finesse
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: feat.weaponFinesse
+    op: add
+    value: 1

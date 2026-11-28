@@ -1,0 +1,16 @@
+id: feats.greater-overrun
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-overrun
+effects:
+  - target: cmb.overrun
+    op: add
+    value: 2
+  - target: cmd.overrun
+    op: add
+    value: 2

@@ -1,0 +1,6 @@
+id: feats.blind-fight
+type: feat
+tags:
+  - combat
+fields:
+  category: combat

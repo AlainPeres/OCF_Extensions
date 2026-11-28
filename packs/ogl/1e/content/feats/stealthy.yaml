@@ -1,0 +1,13 @@
+id: feats.stealthy
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 'skills.escapeArtist.ranks >= 10 ? 4 : 2'
+  - target: skills.stealth.bonus
+    op: add
+    value: 'skills.stealth.ranks >= 10 ? 4 : 2'

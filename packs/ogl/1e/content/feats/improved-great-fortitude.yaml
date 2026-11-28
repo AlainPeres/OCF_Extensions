@@ -1,0 +1,8 @@
+id: feats.improved-great-fortitude
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  requires:
+    - feats.great-fortitude

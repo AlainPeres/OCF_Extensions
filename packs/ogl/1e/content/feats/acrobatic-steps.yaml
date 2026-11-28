@@ -1,0 +1,9 @@
+id: feats.acrobatic-steps
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  minDex: 15
+  requires:
+    - feats.nimble-moves

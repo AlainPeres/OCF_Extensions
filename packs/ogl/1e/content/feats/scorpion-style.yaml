@@ -1,0 +1,8 @@
+id: feats.scorpion-style
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.improved-unarmed-strike

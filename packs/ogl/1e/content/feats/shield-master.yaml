@@ -1,0 +1,9 @@
+id: feats.shield-master
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 11
+  requires:
+    - feats.shield-slam

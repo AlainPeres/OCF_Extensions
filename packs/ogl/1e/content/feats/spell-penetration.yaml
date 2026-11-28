@@ -1,0 +1,6 @@
+id: feats.spell-penetration
+type: feat
+tags:
+  - general
+fields:
+  category: general

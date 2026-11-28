@@ -1,0 +1,8 @@
+id: feats.extra-ki
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: ki
+  repeatable: true

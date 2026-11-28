@@ -1,0 +1,15 @@
+id: feats.improved-bull-rush
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.power-attack
+effects:
+  - target: cmb.bullRush
+    op: add
+    value: 2
+  - target: cmd.bullRush
+    op: add
+    value: 2

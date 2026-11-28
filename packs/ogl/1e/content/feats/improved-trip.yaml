@@ -1,0 +1,15 @@
+id: feats.improved-trip
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.combat-expertise
+effects:
+  - target: cmb.trip
+    op: add
+    value: 2
+  - target: cmd.trip
+    op: add
+    value: 2

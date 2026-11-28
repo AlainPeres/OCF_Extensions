@@ -150,3 +150,13 @@ actions:
         recommend:
           'skills.{skill}.ranks': >-
             indexOf(flags.rec, '{skill}') >= 0 && indexOf(flags.rec, '{skill}') < flags.left ? 1 : 0
+      # A new feat, a fighter's bonus feat, what they choose.
+      - id: featSlots
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: set, field: feats.gained, value: feats.total }
+      - id: feats
+        kind: choice
+        tags: [level-up.feats]
+        options: { pending: {} }

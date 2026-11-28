@@ -33,6 +33,16 @@ fields:
   kitGear: []
   kitGearQuantity: []
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.power-attack
+    - feats.toughness
+    - feats.weapon-focus
+    - feats.cleave
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.great-fortitude
+    - feats.dodge
+    - feats.great-cleave
 effects:
   - target: skills.craft.classSkill
     op: set

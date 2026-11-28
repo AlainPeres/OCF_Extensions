@@ -1,0 +1,9 @@
+id: feats.spring-attack
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 4
+  requires:
+    - feats.mobility

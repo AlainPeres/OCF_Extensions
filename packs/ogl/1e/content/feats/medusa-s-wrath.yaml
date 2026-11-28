@@ -1,0 +1,9 @@
+id: feats.medusa-s-wrath
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 11
+  requires:
+    - feats.gorgon-s-fist

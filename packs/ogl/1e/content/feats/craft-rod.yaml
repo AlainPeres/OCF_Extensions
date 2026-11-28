@@ -1,0 +1,7 @@
+id: feats.craft-rod
+type: feat
+tags:
+  - item-creation
+fields:
+  category: item-creation
+  casterLevel: 9

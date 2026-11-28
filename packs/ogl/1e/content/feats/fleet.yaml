@@ -1,0 +1,11 @@
+id: feats.fleet
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: speed.land
+    op: add
+    value: 5
+    when: armor.weight != 'heavy' && armor.weight != 'medium' && carrying.load == 'light'

@@ -1,0 +1,6 @@
+id: feats.improved-counterspell
+type: feat
+tags:
+  - general
+fields:
+  category: general

@@ -1,0 +1,6 @@
+id: feats.still-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

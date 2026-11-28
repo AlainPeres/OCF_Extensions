@@ -1,0 +1,8 @@
+id: feats.extra-mercy
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: mercy
+  repeatable: true

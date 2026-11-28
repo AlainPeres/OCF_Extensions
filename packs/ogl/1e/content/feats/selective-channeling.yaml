@@ -1,0 +1,8 @@
+id: feats.selective-channeling
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  minCha: 13
+  feature: channel

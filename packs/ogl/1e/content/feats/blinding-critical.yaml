@@ -1,0 +1,9 @@
+id: feats.blinding-critical
+type: feat
+tags:
+  - critical
+fields:
+  category: critical
+  minBab: 15
+  requires:
+    - feats.critical-focus

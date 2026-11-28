@@ -1,0 +1,10 @@
+id: feats.agile-maneuvers
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: cmb.total
+    op: add
+    value: max(0, abilities.dex.mod - abilities.str.mod)

@@ -1,0 +1,6 @@
+id: feats.quicken-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

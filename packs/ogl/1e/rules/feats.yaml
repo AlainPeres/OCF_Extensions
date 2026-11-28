@@ -1,0 +1,131 @@
+# Feats (chapter 5): the `feat` type, its prerequisites as data (the feat choices check them,
+# feat-slots.yaml and the fighter's bonus feats), what the prerequisites read (class levels, a
+# caster level, class features), and what the feats with options change: combat expertise,
+# fighting defensively and total defense (AC and attacks), the maneuvers' bonuses, attacks of
+# opportunity. The weapon attack reads the attack feats (equipment.yaml).
+contentTypes:
+  feat:
+    copies: { perItem: 20 }
+    fields:
+      category:
+        type: enum
+        values: [general, combat, critical, item-creation, metamagic]
+        required: true
+      # Prerequisites: ability scores, base attack bonus, fighter, character and caster level.
+      minStr: { type: integer, default: 0 }
+      minDex: { type: integer, default: 0 }
+      minCon: { type: integer, default: 0 }
+      minInt: { type: integer, default: 0 }
+      minWis: { type: integer, default: 0 }
+      minCha: { type: integer, default: 0 }
+      minBab: { type: integer, default: 0 }
+      fighterLevel: { type: integer, default: 0 }
+      characterLevel: { type: integer, default: 0 }
+      casterLevel: { type: integer, default: 0 }
+      # The feats needed: all of `requires`, one of `requiresAny`.
+      requires: { type: list, of: feat, default: [] }
+      requiresAny: { type: list, of: feat, default: [] }
+      # A proficiency needed (light, medium, shield), or the one the feat gives (useless when
+      # the character has it already).
+      requiresProficiency: { type: string, default: '' }
+      grantsProficiency: { type: string, default: '' }
+      # A class feature needed (classes.features), skill ranks, critical feats.
+      feature: { type: string, default: '' }
+      skill: { type: string, default: '' }
+      skillRanks: { type: integer, default: 0 }
+      criticalFeats: { type: integer, default: 0 }
+      # Taken again for another weapon, skill, school, or more uses.
+      repeatable: { type: boolean, default: false }
+    effects:
+      - { target: feats.held, op: grant, value: { formula: item.id } }
+
+families:
+  class: [barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, wizard]
+  maneuver: [bullRush, disarm, grapple, overrun, sunder, trip]
+
+fields:
+  feats.held: { type: set, of: feat }
+  # The feats gained so far (feats.total when the creation or the last level-up set it): the
+  # feat slots it opens (feat-slots.yaml), a choice's condition reading only input fields.
+  feats.gained: { type: integer, input: true, default: 0, min: 0, max: 12 }
+  # The class first taken (its feats recommended first).
+  classes.starting: { type: string, formula: "''" }
+  'classes.{class}.level':
+    type: integer
+    formula: "sumCopies(copy.state.level, copy.type == 'class' && copy.item == @classes.{class})"
+  classes.fighterLevel: { type: integer, formula: classes.fighter.level }
+  # The caster level the feats' prerequisites read, until the magic lot: a spellcasting class's
+  # level, a paladin's and a ranger's less 3 from 4th level.
+  casting.level:
+    type: integer
+    formula: >-
+      max(classes.bard.level, classes.cleric.level, classes.druid.level, classes.sorcerer.level,
+        classes.wizard.level, classes.paladin.level >= 4 ? classes.paladin.level - 3 : 0,
+        classes.ranger.level >= 4 ? classes.ranger.level - 3 : 0)
+  # The class features the feats' prerequisites name, from the class levels that give them.
+  classes.features:
+    type: set
+    of: string
+    formula: >-
+      (classes.cleric.level >= 1 || classes.paladin.level >= 4 ? ['channel'] : [])
+        + (classes.paladin.level >= 4 ? ['channel-positive'] : [])
+        + (classes.cleric.level >= 1 ? ['channel-positive', 'channel-negative'] : [])
+        + (classes.monk.level >= 4 ? ['ki'] : [])
+        + (classes.paladin.level >= 2 ? ['lay-on-hands'] : [])
+        + (classes.paladin.level >= 3 ? ['mercy'] : [])
+        + (classes.bard.level >= 1 ? ['performance'] : [])
+        + (classes.barbarian.level >= 1 ? ['rage'] : [])
+        + (classes.druid.level >= 4 ? ['wild-shape'] : [])
+        + (classes.wizard.level >= 1 || classes.sorcerer.level >= 1 ? ['familiar'] : [])
+        + (classes.bard.level >= 1 || classes.sorcerer.level >= 1 || classes.wizard.level >= 1
+          ? ['arcane'] : [])
+        + (classes.wizard.level >= 1 ? ['wizard'] : [])
+
+  # The feats the attack and the defenses read: how many of each the character holds.
+  feat.powerAttack: { type: integer, formula: 0 }
+  feat.deadlyAim: { type: integer, formula: 0 }
+  feat.combatExpertise: { type: integer, formula: 0 }
+  feat.pointBlank: { type: integer, formula: 0 }
+  feat.preciseShot: { type: integer, formula: 0 }
+  feat.rapidShot: { type: integer, formula: 0 }
+  feat.weaponFinesse: { type: integer, formula: 0 }
+  feat.twoWeapon: { type: integer, formula: 0 }
+  feat.doubleSlice: { type: integer, formula: 0 }
+  feat.unarmed: { type: integer, formula: 0 }
+  feat.criticalFocus: { type: integer, formula: 0 }
+  feat.vitalStrike: { type: integer, formula: 0 }
+
+  # Power Attack, Deadly Aim and Combat Expertise trade this much attack (1, +1 every 4 points of
+  # base attack bonus).
+  combat.tradeOff: { type: integer, formula: '1 + floor(combat.bab / 4)' }
+  # Fighting defensively (−4 attacks, +2 dodge AC; +3 with 3 Acrobatics ranks), total defense
+  # (+4 dodge AC, +6 with 3 ranks; no attack), Combat Expertise (−trade-off attacks, + dodge AC).
+  combat.defensive: { type: boolean, input: true, default: false }
+  combat.totalDefense: { type: boolean, input: true, default: false }
+  combat.expertise: { type: boolean, input: true, default: false }
+  combat.attackPenalty:
+    type: integer
+    formula: >-
+      (combat.defensive ? 4 : 0)
+        + (combat.expertise && feat.combatExpertise > 0 ? combat.tradeOff : 0)
+  combat.attacksOfOpportunity: { type: integer, formula: 1 }
+
+  # A maneuver's bonuses (Improved and Greater feats): to the check, to the defense against it.
+  'cmb.{maneuver}': { type: integer, formula: 0 }
+  'cmd.{maneuver}': { type: integer, formula: 0 }
+
+effects:
+  - target: ac.dodge
+    op: add
+    value: 'skills.acrobatics.ranks >= 3 ? 3 : 2'
+    when: combat.defensive && !combat.totalDefense
+  - target: ac.dodge
+    op: add
+    value: 'skills.acrobatics.ranks >= 3 ? 6 : 4'
+    when: combat.totalDefense
+  - target: ac.dodge
+    op: add
+    value: combat.tradeOff
+    when: combat.expertise && feat.combatExpertise > 0
+  - { target: attack.melee, op: add, value: -combat.attackPenalty, when: combat.attackPenalty > 0 }
+  - { target: attack.ranged, op: add, value: -combat.attackPenalty, when: combat.attackPenalty > 0 }

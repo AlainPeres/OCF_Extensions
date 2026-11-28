@@ -1,0 +1,7 @@
+id: feats.step-up
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 1

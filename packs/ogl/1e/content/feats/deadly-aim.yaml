@@ -1,0 +1,12 @@
+id: feats.deadly-aim
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  minBab: 1
+effects:
+  - target: feat.deadlyAim
+    op: add
+    value: 1

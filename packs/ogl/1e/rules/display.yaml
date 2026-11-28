@@ -28,7 +28,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@ac.total, @ac.touch, @ac.flatFooted, @saves.fort.total, @saves.ref.total, @saves.will.total, @cmd.total]',
+          where: 'item.id in [@ac.total, @ac.touch, @ac.flatFooted, @saves.fort.total, @saves.ref.total, @saves.will.total, @cmd.total, @cmd.bullRush, @cmd.disarm, @cmd.grapple, @cmd.overrun, @cmd.sunder, @cmd.trip]',
         }
     - id: offense
       kind: fields
@@ -36,7 +36,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@combat.bab, @attack.melee, @attack.ranged, @attack.iterative, @cmb.total, @initiative.total, @speed.land]',
+          where: 'item.id in [@combat.bab, @attack.melee, @attack.ranged, @attack.iterative, @cmb.total, @initiative.total, @speed.land, @combat.attacksOfOpportunity, @combat.defensive, @combat.totalDefense, @combat.expertise, @cmb.bullRush, @cmb.disarm, @cmb.grapple, @cmb.overrun, @cmb.sunder, @cmb.trip]',
         }
     - id: skills
       kind: fields
@@ -101,3 +101,29 @@ display:
       priority: 25
       showWhen: character.creating
       members: { type: action, where: "'creation' in item.tags && item.id != @start-class" }
+
+  # What the rules compute for themselves: the feats' flags and what their prerequisites read.
+  fields:
+    feat.powerAttack: { hidden: true }
+    feat.deadlyAim: { hidden: true }
+    feat.combatExpertise: { hidden: true }
+    feat.pointBlank: { hidden: true }
+    feat.preciseShot: { hidden: true }
+    feat.rapidShot: { hidden: true }
+    feat.weaponFinesse: { hidden: true }
+    feat.twoWeapon: { hidden: true }
+    feat.doubleSlice: { hidden: true }
+    feat.unarmed: { hidden: true }
+    feat.criticalFocus: { hidden: true }
+    feat.vitalStrike: { hidden: true }
+    'classes.{class}.level': { hidden: true }
+    classes.fighterLevel: { hidden: true }
+    classes.features: { hidden: true }
+    classes.starting: { hidden: true }
+    casting.level: { hidden: true }
+    feats.held: { hidden: true }
+    feats.gained: { hidden: true }
+    combat.wielded: { hidden: true }
+    combat.tradeOff: { hidden: true }
+    combat.attackPenalty: { hidden: true }
+    armor.shieldPenalty: { hidden: true }

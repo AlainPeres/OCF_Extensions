@@ -1,0 +1,8 @@
+id: feats.cleave
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.power-attack

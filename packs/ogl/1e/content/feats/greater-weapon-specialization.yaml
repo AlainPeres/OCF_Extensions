@@ -1,0 +1,19 @@
+id: feats.greater-weapon-specialization
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  fighterLevel: 12
+  requires:
+    - feats.weapon-specialization
+  repeatable: true
+choices:
+  - id: weapon
+    from:
+      type: weapon
+      where: item.id != @weapons.unarmed-strike
+    eligible: (item.id in picksOf('feats.weapon-specialization', 'weapon') && item.id in
+      picksOf('feats.greater-weapon-focus', 'weapon')) && (!(item.id in
+      picksOf('feats.greater-weapon-specialization', 'weapon')) || item.id in choice.picks)
+    recommend: (filterList(options, x in combat.wielded) + options)[0]

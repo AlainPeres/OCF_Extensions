@@ -1,0 +1,10 @@
+id: feats.improved-unarmed-strike
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: feat.unarmed
+    op: add
+    value: 1

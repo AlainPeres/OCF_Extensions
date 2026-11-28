@@ -1,0 +1,10 @@
+id: feats.point-blank-shot
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: feat.pointBlank
+    op: add
+    value: 1

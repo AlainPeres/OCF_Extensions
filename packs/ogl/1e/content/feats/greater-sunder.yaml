@@ -1,0 +1,16 @@
+id: feats.greater-sunder
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-sunder
+effects:
+  - target: cmb.sunder
+    op: add
+    value: 2
+  - target: cmd.sunder
+    op: add
+    value: 2

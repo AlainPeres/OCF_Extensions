@@ -868,6 +868,581 @@ for (const c of classes) {
   });
 }
 
+// --- Feats (chapter 5) -------------------------------------------------------------------------
+// Table 5–1: each feat's name (a * marks a combat feat), prerequisites and benefit. The
+// prerequisites become data the feat choices check (eligible): ability minimums, base attack
+// bonus, fighter, character and caster level, skill ranks, the feats it needs (all, or one of),
+// a proficiency, a class feature. The benefit is the feat's description; the effects the sheet
+// computes are written below (FEAT_EFFECTS), the rest stays text.
+const featLines = readFileSync(`${SRD}/06_5_Feats.md`, 'utf8').replace(/\r\n/g, '\n').split('\n');
+const FEAT_NAME_FIX = {
+  Extra_Ki_: 'Extra Ki',
+  IntimidatingProwess: 'Intimidating Prowess',
+  'Improved LightningReflexes': 'Improved Lightning Reflexes',
+};
+const featRows = [];
+{
+  const start = featLines.findIndex((l) => l.startsWith('_Table 5-1'));
+  const end = featLines.findIndex((l, i) => i > start && l.startsWith('## **Acrobatic**'));
+  let category = 'general';
+  for (const l of featLines.slice(start, end)) {
+    if (!l.startsWith('|') || /^\|\s*-/.test(l)) continue;
+    const c = l
+      .split('|')
+      .slice(1, -1)
+      .map((x) => x.replace(/<\/?sup>/g, '').trim());
+    if (/Item Creation Feats/.test(c[0])) category = 'item-creation';
+    if (/Metamagic Feats/.test(c[0])) category = 'metamagic';
+    if (!c[0] || c[0].startsWith('**')) continue;
+    // Two rows merged into one ("Selective Channeling<br>Self-Sufficient").
+    const names = c[0]
+      .split('<br>')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const prereqs = (c[1] ?? '').split('<br>').map((s) => s.trim());
+    if (names[0] === 'Selective Channeling' && names.length === 2) {
+      featRows.push({ name: names[0], prereq: prereqs[0], benefit: '', category });
+      featRows.push({ name: names[1], prereq: prereqs[1], benefit: '', category });
+      continue;
+    }
+    featRows.push({
+      name: c[0].replace(/<br>/g, ' '),
+      prereq: (c[1] ?? '').replace(/<br>/g, ' '),
+      benefit: (c[2] ?? '').replace(/<br>/g, ' '),
+      category,
+    });
+  }
+}
+for (const r of featRows) {
+  r.combat = /\*/.test(r.name);
+  r.name = r.name.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+  r.name = FEAT_NAME_FIX[r.name] ?? r.name;
+  r.prereq = r.prereq
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/,(?=\S)/g, ', ')
+    .replace(/([a-z])(class feature)/g, '$1 $2')
+    .replace(/Abilityto/g, 'Ability to')
+    .replace(/^— \+2$/, '—')
+    .trim();
+  r.benefit = r.benefit
+    .replace(/\s+/g, ' ')
+    .replace(/^— \+2$/, '')
+    .trim();
+}
+// The benefits the table lost (merged rows): from the descriptions.
+const FEAT_BENEFIT_FIX = {
+  Persuasive: '+2 bonus on Diplomacy and Intimidate checks',
+  'Selective Channeling': 'Choose whom to affect with channel energy',
+  'Self-Sufficient': '+2 bonus on Heal and Survival checks',
+};
+for (const r of featRows) if (FEAT_BENEFIT_FIX[r.name]) r.benefit = FEAT_BENEFIT_FIX[r.name];
+const CRITICAL = [
+  'Bleeding Critical',
+  'Blinding Critical',
+  'Critical Mastery',
+  'Deafening Critical',
+  'Exhausting Critical',
+  'Sickening Critical',
+  'Staggering Critical',
+  'Stunning Critical',
+  'Tiring Critical',
+];
+// Feats taken again for another weapon, skill, school, or more uses.
+const REPEATABLE = [
+  'Exotic Weapon Proficiency',
+  'Martial Weapon Proficiency',
+  'Weapon Focus',
+  'Greater Weapon Focus',
+  'Weapon Specialization',
+  'Greater Weapon Specialization',
+  'Improved Critical',
+  'Skill Focus',
+  'Spell Focus',
+  'Greater Spell Focus',
+  'Rapid Reload',
+  'Extra Channel',
+  'Extra Ki',
+  'Extra Lay On Hands',
+  'Extra Mercy',
+  'Extra Performance',
+  'Extra Rage',
+  'Spell Mastery',
+];
+const featId = (name) => `feats.${slug(name)}`;
+const featNames = featRows.map((r) => r.name).toSorted((a, b) => b.length - a.length);
+const PROFICIENCY_FEATS = {
+  'Armor Proficiency, Light': 'light',
+  'Armor Proficiency, Medium': 'medium',
+  'Shield Proficiency': 'shield',
+};
+const FEATURES = [
+  [/Channel positive energy/i, 'channel-positive'],
+  [/Channel negative energy/i, 'channel-negative'],
+  [/Channel energy/i, 'channel'],
+  [/Ki pool/i, 'ki'],
+  [/Lay on hands/i, 'lay-on-hands'],
+  [/Mercy class/i, 'mercy'],
+  [/Bardic performance/i, 'performance'],
+  [/Rage class/i, 'rage'],
+  [/wild shape/i, 'wild-shape'],
+  [/familiar/i, 'familiar'],
+  [/cast arcane spells/i, 'arcane'],
+  [/1st-level Wizard/i, 'wizard'],
+];
+const feats = featRows.map((r) => {
+  const id = featId(r.name);
+  const f = {
+    category: CRITICAL.includes(r.name) ? 'critical' : r.combat ? 'combat' : r.category,
+  };
+  let rest = ` ${r.prereq} `;
+  for (const [, ab, n] of rest.matchAll(/\b(Str|Dex|Con|Int|Wis|Cha) (\d+)/g))
+    f[`min${ab}`] = Number(n);
+  rest = rest.replace(/\b(Str|Dex|Con|Int|Wis|Cha) \d+/g, '');
+  const take = (re, key, map = Number) => {
+    const m = re.exec(rest);
+    if (m) {
+      f[key] = map(m[1]);
+      rest = rest.replace(re, '');
+    }
+  };
+  take(/base attack bonus \+(\d+)/i, 'minBab');
+  take(/(\d+)(?:st|nd|rd|th)-level fighter/i, 'fighterLevel');
+  take(/caster level (\d+)(?:st|nd|rd|th)/i, 'casterLevel');
+  take(/Character level (\d+)(?:st|nd|rd|th)/i, 'characterLevel');
+  if (/(\d+) ranks in any Craft or Profession/.test(rest)) {
+    f.skill = 'craft';
+    f.skillRanks = 5;
+    rest = rest.replace(/\d+ ranks in any Craft or Profession skill/, '');
+  }
+  if (/Ride (\d+) rank/.test(rest)) {
+    f.skill = 'ride';
+    f.skillRanks = 1;
+    rest = rest.replace(/Ride \d+ rank/, '');
+  }
+  if (/Any two critical feats/i.test(rest)) {
+    f.criticalFeats = 2;
+    rest = rest.replace(/Any two critical feats/i, '');
+  }
+  for (const [re, key] of FEATURES)
+    if (re.test(rest)) {
+      f.feature = key;
+      rest = rest
+        .replace(re, '')
+        .replace(/class feature|\bfeature\b|see feat|Ability to acquire a|Ability to/gi, '');
+      break;
+    }
+  const requires = [];
+  const anyOf = / or /.test(rest);
+  for (const n of featNames) {
+    if (n === r.name) continue;
+    const re = new RegExp(
+      `\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\// --- Writing ----').replace(/ /g, '\\s*')}(?: \\(\\w+\\))?`,
+    );
+    if (re.test(rest)) {
+      if (PROFICIENCY_FEATS[n]) f.requiresProficiency = PROFICIENCY_FEATS[n];
+      else requires.push(featId(n));
+      rest = rest.replace(re, '');
+    }
+  }
+  if (requires.length) f[anyOf ? 'requiresAny' : 'requires'] = requires;
+  rest = rest.replace(
+    /Proficiency with weapon|Weapon proficiency \(crossbow\)|Ability to|\bor\b|[—,.\s]/gi,
+    '',
+  );
+  if (rest) report.push(`${r.name}: prerequisite left "${rest}"`);
+  if (REPEATABLE.includes(r.name)) f.repeatable = true;
+  // A proficiency feat is no use to one already proficient.
+  const grants = {
+    'Armor Proficiency, Light': 'light',
+    'Armor Proficiency, Medium': 'medium',
+    'Armor Proficiency, Heavy': 'heavy',
+    'Shield Proficiency': 'shield',
+    'Tower Shield Proficiency': 'tower',
+    'Simple Weapon Proficiency': 'simple',
+  }[r.name];
+  if (grants) f.grantsProficiency = grants;
+  texts[`${id}.name`] = r.name;
+  texts[`${id}.description`] = [
+    r.benefit && `${r.benefit}.`,
+    r.prereq && r.prereq !== '—' && `Prerequisites: ${r.prereq}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const tags = [f.category];
+  return { id, type: 'feat', tags, fields: f, effects: [] };
+});
+
+// What the sheet computes of each feat (the rest is its description). Skill pairs: +2 each, +4
+// with 10 ranks in that skill.
+const pair = (a, b) =>
+  [a, b].map((s) => ({
+    target: `skills.${s}.bonus`,
+    op: 'add',
+    value: `skills.${s}.ranks >= 10 ? 4 : 2`,
+  }));
+const FEAT_EFFECTS = {
+  acrobatic: pair('acrobatics', 'fly'),
+  alertness: pair('perception', 'senseMotive'),
+  'animal-affinity': pair('handleAnimal', 'ride'),
+  athletic: pair('climb', 'swim'),
+  deceitful: pair('bluff', 'disguise'),
+  'deft-hands': pair('disableDevice', 'sleightOfHand'),
+  'magical-aptitude': pair('spellcraft', 'useMagicDevice'),
+  persuasive: pair('diplomacy', 'intimidate'),
+  'self-sufficient': pair('heal', 'survival'),
+  stealthy: pair('escapeArtist', 'stealth'),
+  'great-fortitude': [{ target: 'saves.fort.total', op: 'add', value: 2 }],
+  'iron-will': [{ target: 'saves.will.total', op: 'add', value: 2 }],
+  'lightning-reflexes': [{ target: 'saves.ref.total', op: 'add', value: 2 }],
+  'improved-initiative': [{ target: 'initiative.total', op: 'add', value: 4 }],
+  toughness: [{ target: 'hp.max', op: 'add', value: 'max(3, level.total)' }],
+  dodge: [{ target: 'ac.dodge', op: 'add', value: 1 }],
+  fleet: [
+    {
+      target: 'speed.land',
+      op: 'add',
+      value: 5,
+      when: "armor.weight != 'heavy' && armor.weight != 'medium' && carrying.load == 'light'",
+    },
+  ],
+  'intimidating-prowess': [
+    { target: 'skills.intimidate.bonus', op: 'add', value: 'max(0, abilities.str.mod)' },
+  ],
+  'armor-proficiency-light': [{ target: 'proficiency.light', op: 'set', value: true }],
+  'armor-proficiency-medium': [{ target: 'proficiency.medium', op: 'set', value: true }],
+  'armor-proficiency-heavy': [{ target: 'proficiency.heavy', op: 'set', value: true }],
+  'shield-proficiency': [{ target: 'proficiency.shield', op: 'set', value: true }],
+  'tower-shield-proficiency': [{ target: 'proficiency.tower', op: 'set', value: true }],
+  'simple-weapon-proficiency': [{ target: 'proficiency.simple', op: 'set', value: true }],
+  'arcane-armor-training': [{ target: 'armor.spellFailure', op: 'add', value: -10 }],
+  'arcane-armor-mastery': [{ target: 'armor.spellFailure', op: 'add', value: -20 }],
+  'shield-focus': [{ target: 'ac.shield', op: 'add', value: 1, when: 'ac.shield > 0' }],
+  'greater-shield-focus': [{ target: 'ac.shield', op: 'add', value: 1, when: 'ac.shield > 0' }],
+  'two-weapon-defense': [{ target: 'ac.shield', op: 'add', value: 1, when: 'combat.offHand' }],
+  'combat-reflexes': [
+    { target: 'combat.attacksOfOpportunity', op: 'add', value: 'max(0, abilities.dex.mod)' },
+  ],
+  'defensive-combat-training': [
+    { target: 'cmd.total', op: 'add', value: 'level.total - combat.bab' },
+  ],
+  'agile-maneuvers': [
+    { target: 'cmb.total', op: 'add', value: 'max(0, abilities.dex.mod - abilities.str.mod)' },
+  ],
+};
+for (const [m, improved, greater] of [
+  ['bullRush', 'improved-bull-rush', 'greater-bull-rush'],
+  ['disarm', 'improved-disarm', 'greater-disarm'],
+  ['grapple', 'improved-grapple', 'greater-grapple'],
+  ['overrun', 'improved-overrun', 'greater-overrun'],
+  ['sunder', 'improved-sunder', 'greater-sunder'],
+  ['trip', 'improved-trip', 'greater-trip'],
+]) {
+  FEAT_EFFECTS[improved] = [
+    { target: `cmb.${m}`, op: 'add', value: 2 },
+    { target: `cmd.${m}`, op: 'add', value: 2 },
+  ];
+  FEAT_EFFECTS[greater] = [
+    { target: `cmb.${m}`, op: 'add', value: 2 },
+    { target: `cmd.${m}`, op: 'add', value: 2 },
+  ];
+}
+// The feats read by the weapon attack and the defensive options (equipment.yaml, combat.yaml).
+const FLAGS = {
+  'power-attack': 'powerAttack',
+  'deadly-aim': 'deadlyAim',
+  'combat-expertise': 'combatExpertise',
+  'point-blank-shot': 'pointBlank',
+  'precise-shot': 'preciseShot',
+  'rapid-shot': 'rapidShot',
+  'weapon-finesse': 'weaponFinesse',
+  'two-weapon-fighting': 'twoWeapon',
+  'double-slice': 'doubleSlice',
+  'improved-unarmed-strike': 'unarmed',
+  'critical-focus': 'criticalFocus',
+  'vital-strike': 'vitalStrike',
+  'improved-vital-strike': 'vitalStrike',
+  'greater-vital-strike': 'vitalStrike',
+};
+// A sub-choice: the weapon (proficiency feats, focus, specialization, critical), the skill, the
+// school. Each feat's eligible weapons; the attack reads the picks (picksOf).
+const PROFICIENT =
+  "item.id in proficiencies.weapons || (item.category == 'simple' && proficiency.simple) || (item.category == 'martial' && proficiency.martial)";
+const WEAPON_CHOICE = {
+  'exotic-weapon-proficiency': `item.category == 'exotic' && !(item.id in proficiencies.weapons)`,
+  'martial-weapon-proficiency': `item.category == 'martial' && !proficiency.martial && !(item.id in proficiencies.weapons)`,
+  'weapon-focus': PROFICIENT,
+  'improved-critical': PROFICIENT,
+  'greater-weapon-focus': "item.id in picksOf('feats.weapon-focus', 'weapon')",
+  'weapon-specialization': "item.id in picksOf('feats.weapon-focus', 'weapon')",
+  'greater-weapon-specialization':
+    "item.id in picksOf('feats.weapon-specialization', 'weapon') && item.id in picksOf('feats.greater-weapon-focus', 'weapon')",
+  'rapid-reload': "item.ammunition == 'bolts'",
+};
+const SCHOOLS = [
+  'abjuration',
+  'conjuration',
+  'divination',
+  'enchantment',
+  'evocation',
+  'illusion',
+  'necromancy',
+  'transmutation',
+];
+for (const f of feats) {
+  const key = f.id.slice('feats.'.length);
+  f.effects.push(...(FEAT_EFFECTS[key] ?? []));
+  if (FLAGS[key]) f.effects.push({ target: `feat.${FLAGS[key]}`, op: 'add', value: 1 });
+  if (WEAPON_CHOICE[key]) {
+    const grants = key.endsWith('proficiency');
+    f.choices = [
+      {
+        id: 'weapon',
+        from: { type: 'weapon', where: 'item.id != @weapons.unarmed-strike' },
+        // Not one this feat already has, but its own pick.
+        eligible: `(${WEAPON_CHOICE[key]}) && (!(item.id in picksOf('${f.id}', 'weapon')) || item.id in choice.picks)`,
+        // A weapon carried and wielded first.
+        recommend: '(filterList(options, x in combat.wielded) + options)[0]',
+        ...(grants
+          ? {
+              effects: [
+                { target: 'proficiencies.weapons', op: 'grant', value: { formula: 'pick.id' } },
+              ],
+            }
+          : {}),
+      },
+    ];
+    texts[`${f.id}.choices.weapon.prompt`] = 'Which weapon?';
+  }
+  if (key === 'skill-focus') {
+    f.choices = [
+      {
+        id: 'skill',
+        // The skill with the most ranks (option IDs are the skills' in kebab case).
+        recommend: `sortList(options, -[${skills.map((s) => `skills.${s.key}.ranks`).join(', ')}][indexOf([${skills.map((s) => `'${slug(s.name)}'`).join(', ')}], x)])[0]`,
+        from: {
+          options: skills.map((s) => ({
+            id: slug(s.name),
+            effects: [
+              {
+                target: `skills.${s.key}.bonus`,
+                op: 'add',
+                value: `skills.${s.key}.ranks >= 10 ? 6 : 3`,
+              },
+            ],
+          })),
+        },
+      },
+    ];
+    texts[`${f.id}.choices.skill.prompt`] = 'Which skill?';
+    for (const s of skills) texts[`${f.id}.choices.skill.options.${slug(s.name)}.name`] = s.name;
+  }
+  if (key === 'spell-focus' || key === 'greater-spell-focus') {
+    f.choices = [{ id: 'school', recommend: 'options[0]', from: { values: SCHOOLS } }];
+    texts[`${f.id}.choices.school.prompt`] = 'Which school of magic?';
+    for (const s of SCHOOLS)
+      texts[`${f.id}.choices.school.options.${s}.name`] = s[0].toUpperCase() + s.slice(1);
+  }
+  if (!f.effects.length) delete f.effects;
+}
+for (const id of [
+  ...Object.keys(FEAT_EFFECTS),
+  ...Object.keys(FLAGS),
+  ...Object.keys(WEAPON_CHOICE),
+])
+  if (!feats.some((f) => f.id === `feats.${id}`)) report.push(`no feat ${id}`);
+// Half-elves' adaptability: Skill Focus as a bonus feat.
+races.find((r) => r.id === 'races.half-elf').grants = [{ item: 'feats.skill-focus' }];
+
+// Who may take a feat (the feat choices' eligible): its prerequisites (the data above) met, not
+// held already unless it can be taken again; a pick stays eligible for its own choice.
+const FEAT_ELIGIBLE = [
+  'item.id in choice.picks || ((item.repeatable || !(item.id in feats.held))',
+  ...ABILITIES.map((a) => `abilities.${a}.score >= item.min${a[0].toUpperCase() + a.slice(1)}`),
+  'combat.bab >= item.minBab',
+  'classes.fighterLevel >= item.fighterLevel',
+  'level.total >= item.characterLevel',
+  'casting.level >= item.casterLevel',
+  'countList(item.requires, !(x in feats.held)) == 0',
+  '(size(item.requiresAny) == 0 || countList(item.requiresAny, x in feats.held) > 0)',
+  "(item.requiresProficiency == '' || (item.requiresProficiency == 'light' && proficiency.light) || (item.requiresProficiency == 'medium' && proficiency.medium) || (item.requiresProficiency == 'shield' && proficiency.shield))",
+  "(item.grantsProficiency == '' || !((item.grantsProficiency == 'light' && proficiency.light) || (item.grantsProficiency == 'medium' && proficiency.medium) || (item.grantsProficiency == 'heavy' && proficiency.heavy) || (item.grantsProficiency == 'shield' && proficiency.shield) || (item.grantsProficiency == 'tower' && proficiency.tower) || (item.grantsProficiency == 'simple' && proficiency.simple)))",
+  "(item.feature == '' || item.feature in classes.features)",
+  "(item.skill == '' || fieldOf('skills.{skill}.ranks', item.skill) >= item.skillRanks)",
+  "countCopies(copy.type == 'feat' && itemField(copy.item, 'category', '') == 'critical') >= item.criticalFeats)",
+].join('\n  && ');
+
+// The feats a recommended start takes first, by class; a class's fighter bonus feats too.
+const FEAT_PRIORITY = {
+  Barbarian: [
+    'power-attack',
+    'toughness',
+    'cleave',
+    'improved-initiative',
+    'weapon-focus',
+    'great-fortitude',
+    'iron-will',
+    'endurance',
+    'diehard',
+    'dodge',
+    'great-cleave',
+    'improved-critical',
+  ],
+  Bard: [
+    'weapon-finesse',
+    'dodge',
+    'improved-initiative',
+    'skill-focus',
+    'toughness',
+    'iron-will',
+    'lightning-reflexes',
+    'mobility',
+    'persuasive',
+    'deceitful',
+  ],
+  Cleric: [
+    'toughness',
+    'improved-initiative',
+    'combat-casting',
+    'iron-will',
+    'great-fortitude',
+    'lightning-reflexes',
+    'dodge',
+    'spell-focus',
+    'weapon-focus',
+  ],
+  Druid: [
+    'toughness',
+    'improved-initiative',
+    'combat-casting',
+    'iron-will',
+    'great-fortitude',
+    'lightning-reflexes',
+    'spell-focus',
+    'dodge',
+  ],
+  Fighter: [
+    'power-attack',
+    'weapon-focus',
+    'cleave',
+    'toughness',
+    'improved-initiative',
+    'dodge',
+    'weapon-specialization',
+    'iron-will',
+    'great-cleave',
+    'improved-critical',
+    'greater-weapon-focus',
+    'critical-focus',
+    'great-fortitude',
+    'lightning-reflexes',
+    'vital-strike',
+  ],
+  Monk: [
+    'dodge',
+    'improved-initiative',
+    'weapon-finesse',
+    'combat-reflexes',
+    'toughness',
+    'mobility',
+    'iron-will',
+    'great-fortitude',
+  ],
+  Paladin: [
+    'power-attack',
+    'toughness',
+    'weapon-focus',
+    'cleave',
+    'improved-initiative',
+    'iron-will',
+    'great-fortitude',
+    'dodge',
+    'great-cleave',
+  ],
+  Ranger: [
+    'point-blank-shot',
+    'precise-shot',
+    'rapid-shot',
+    'weapon-focus',
+    'deadly-aim',
+    'improved-initiative',
+    'toughness',
+    'manyshot',
+    'improved-precise-shot',
+    'dodge',
+  ],
+  Rogue: [
+    'weapon-finesse',
+    'dodge',
+    'improved-initiative',
+    'toughness',
+    'skill-focus',
+    'mobility',
+    'iron-will',
+    'combat-expertise',
+    'two-weapon-fighting',
+  ],
+  Sorcerer: [
+    'improved-initiative',
+    'toughness',
+    'combat-casting',
+    'iron-will',
+    'spell-focus',
+    'dodge',
+    'great-fortitude',
+    'lightning-reflexes',
+    'spell-penetration',
+  ],
+  Wizard: [
+    'improved-initiative',
+    'toughness',
+    'combat-casting',
+    'iron-will',
+    'spell-focus',
+    'dodge',
+    'great-fortitude',
+    'lightning-reflexes',
+    'spell-penetration',
+  ],
+};
+for (const c of classes) {
+  const list = FEAT_PRIORITY[texts[`${c.id}.name`]].map((k) => `feats.${k}`);
+  for (const id of list) if (!feats.some((f) => f.id === id)) report.push(`${c.id}: no feat ${id}`);
+  c.fields.featPriority = list;
+}
+// Fighters: a bonus combat feat at 1st level and every even level.
+classes.find((c) => c.id === 'classes.fighter').choices = [
+  {
+    id: 'bonus-feat',
+    slots: [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+    when: 'self.level >= slot',
+    addAs: 'copy',
+    from: { type: 'feat', where: "item.category in ['combat', 'critical']" },
+    eligible: FEAT_ELIGIBLE,
+    // The class's priorities first, a feat not held yet before one taken again.
+    recommend:
+      '(filterList(item.featPriority, x in options && !(x in feats.held)) + filterList(options, !(x in feats.held)) + options)[0]',
+  },
+];
+texts['classes.fighter.choices.bonus-feat.prompt'] = 'Fighter bonus feat (level {slot})';
+
+// rules/feat-slots.yaml: one choice a feat the character level and race give (feats.total), the
+// starting class's feats recommended first.
+const featSlots = {
+  choices: [
+    {
+      id: 'feat',
+      slots: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      when: 'feats.gained >= slot',
+      addAs: 'copy',
+      from: { type: 'feat' },
+      eligible: FEAT_ELIGIBLE,
+      recommend:
+        "(filterList(itemField(classes.starting, 'featPriority', []), x in options && !(x in feats.held)) + filterList(options, !(x in feats.held)) + options)[0]",
+    },
+  ],
+};
+texts['rules.choices.feat.prompt'] = 'Feat {slot}';
 // --- Writing ---------------------------------------------------------------------------------------
 const write = (folder, list) => {
   rmSync(`${PACK}/content/${folder}`, { recursive: true, force: true });
@@ -884,6 +1459,14 @@ write('classes', classes);
 write('weapons', weapons);
 write('armor', armor);
 write('gear', gear);
+write('feats', feats);
+writeFileSync(
+  `${PACK}/rules/feat-slots.yaml`,
+  '# The feat choices (chapter 5), generated by scripts/extensions/PF1_SRD/srd-import.mjs: a slot a\n' +
+    '# feat the character level and race give, each feat eligible when its prerequisites (its data)\n' +
+    '# are met. The fighter class has the same eligibility for its bonus feats.\n' +
+    stringify(featSlots, { lineWidth: 100 }),
+);
 mkdirSync(`${PACK}/rules`, { recursive: true });
 writeFileSync(
   `${PACK}/rules/skills.yaml`,
@@ -901,6 +1484,6 @@ writeFileSync(
     stringify(texts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 console.log(
-  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear`,
+  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats`,
 );
 if (report.length) console.log(report.join('\n'));

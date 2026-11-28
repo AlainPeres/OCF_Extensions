@@ -1,0 +1,16 @@
+id: feats.greater-disarm
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-disarm
+effects:
+  - target: cmb.disarm
+    op: add
+    value: 2
+  - target: cmd.disarm
+    op: add
+    value: 2

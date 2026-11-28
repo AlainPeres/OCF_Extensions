@@ -1,0 +1,16 @@
+id: feats.greater-grapple
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-grapple
+effects:
+  - target: cmb.grapple
+    op: add
+    value: 2
+  - target: cmd.grapple
+    op: add
+    value: 2

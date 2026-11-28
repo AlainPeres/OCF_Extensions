@@ -1,0 +1,8 @@
+id: feats.extra-rage
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: rage
+  repeatable: true

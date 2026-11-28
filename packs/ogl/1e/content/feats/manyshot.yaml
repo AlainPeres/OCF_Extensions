@@ -1,0 +1,10 @@
+id: feats.manyshot
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 17
+  minBab: 6
+  requires:
+    - feats.rapid-shot

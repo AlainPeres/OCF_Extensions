@@ -1,0 +1,13 @@
+id: feats.athletic
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 'skills.climb.ranks >= 10 ? 4 : 2'
+  - target: skills.swim.bonus
+    op: add
+    value: 'skills.swim.ranks >= 10 ? 4 : 2'

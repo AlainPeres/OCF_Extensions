@@ -1,0 +1,9 @@
+id: feats.spellbreaker
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  fighterLevel: 10
+  requires:
+    - feats.disruptive

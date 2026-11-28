@@ -1,0 +1,20 @@
+id: feats.spell-focus
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  repeatable: true
+choices:
+  - id: school
+    recommend: options[0]
+    from:
+      values:
+        - abjuration
+        - conjuration
+        - divination
+        - enchantment
+        - evocation
+        - illusion
+        - necromancy
+        - transmutation

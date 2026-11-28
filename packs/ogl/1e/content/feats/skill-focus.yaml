@@ -1,0 +1,205 @@
+id: feats.skill-focus
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  repeatable: true
+choices:
+  - id: skill
+    recommend:
+      sortList(options, -[skills.acrobatics.ranks, skills.appraise.ranks, skills.bluff.ranks,
+      skills.climb.ranks, skills.craft.ranks, skills.diplomacy.ranks, skills.disableDevice.ranks,
+      skills.disguise.ranks, skills.escapeArtist.ranks, skills.fly.ranks, skills.handleAnimal.ranks,
+      skills.heal.ranks, skills.intimidate.ranks, skills.knowledgeArcana.ranks,
+      skills.knowledgeDungeoneering.ranks, skills.knowledgeEngineering.ranks,
+      skills.knowledgeGeography.ranks, skills.knowledgeHistory.ranks, skills.knowledgeLocal.ranks,
+      skills.knowledgeNature.ranks, skills.knowledgeNobility.ranks, skills.knowledgePlanes.ranks,
+      skills.knowledgeReligion.ranks, skills.linguistics.ranks, skills.perception.ranks,
+      skills.perform.ranks, skills.profession.ranks, skills.ride.ranks, skills.senseMotive.ranks,
+      skills.sleightOfHand.ranks, skills.spellcraft.ranks, skills.stealth.ranks,
+      skills.survival.ranks, skills.swim.ranks, skills.useMagicDevice.ranks][indexOf(['acrobatics',
+      'appraise', 'bluff', 'climb', 'craft', 'diplomacy', 'disable-device', 'disguise',
+      'escape-artist', 'fly', 'handle-animal', 'heal', 'intimidate', 'knowledge-arcana',
+      'knowledge-dungeoneering', 'knowledge-engineering', 'knowledge-geography',
+      'knowledge-history', 'knowledge-local', 'knowledge-nature', 'knowledge-nobility',
+      'knowledge-planes', 'knowledge-religion', 'linguistics', 'perception', 'perform',
+      'profession', 'ride', 'sense-motive', 'sleight-of-hand', 'spellcraft', 'stealth', 'survival',
+      'swim', 'use-magic-device'], x)])[0]
+    from:
+      options:
+        - id: acrobatics
+          effects:
+            - target: skills.acrobatics.bonus
+              op: add
+              value: 'skills.acrobatics.ranks >= 10 ? 6 : 3'
+        - id: appraise
+          effects:
+            - target: skills.appraise.bonus
+              op: add
+              value: 'skills.appraise.ranks >= 10 ? 6 : 3'
+        - id: bluff
+          effects:
+            - target: skills.bluff.bonus
+              op: add
+              value: 'skills.bluff.ranks >= 10 ? 6 : 3'
+        - id: climb
+          effects:
+            - target: skills.climb.bonus
+              op: add
+              value: 'skills.climb.ranks >= 10 ? 6 : 3'
+        - id: craft
+          effects:
+            - target: skills.craft.bonus
+              op: add
+              value: 'skills.craft.ranks >= 10 ? 6 : 3'
+        - id: diplomacy
+          effects:
+            - target: skills.diplomacy.bonus
+              op: add
+              value: 'skills.diplomacy.ranks >= 10 ? 6 : 3'
+        - id: disable-device
+          effects:
+            - target: skills.disableDevice.bonus
+              op: add
+              value: 'skills.disableDevice.ranks >= 10 ? 6 : 3'
+        - id: disguise
+          effects:
+            - target: skills.disguise.bonus
+              op: add
+              value: 'skills.disguise.ranks >= 10 ? 6 : 3'
+        - id: escape-artist
+          effects:
+            - target: skills.escapeArtist.bonus
+              op: add
+              value: 'skills.escapeArtist.ranks >= 10 ? 6 : 3'
+        - id: fly
+          effects:
+            - target: skills.fly.bonus
+              op: add
+              value: 'skills.fly.ranks >= 10 ? 6 : 3'
+        - id: handle-animal
+          effects:
+            - target: skills.handleAnimal.bonus
+              op: add
+              value: 'skills.handleAnimal.ranks >= 10 ? 6 : 3'
+        - id: heal
+          effects:
+            - target: skills.heal.bonus
+              op: add
+              value: 'skills.heal.ranks >= 10 ? 6 : 3'
+        - id: intimidate
+          effects:
+            - target: skills.intimidate.bonus
+              op: add
+              value: 'skills.intimidate.ranks >= 10 ? 6 : 3'
+        - id: knowledge-arcana
+          effects:
+            - target: skills.knowledgeArcana.bonus
+              op: add
+              value: 'skills.knowledgeArcana.ranks >= 10 ? 6 : 3'
+        - id: knowledge-dungeoneering
+          effects:
+            - target: skills.knowledgeDungeoneering.bonus
+              op: add
+              value: 'skills.knowledgeDungeoneering.ranks >= 10 ? 6 : 3'
+        - id: knowledge-engineering
+          effects:
+            - target: skills.knowledgeEngineering.bonus
+              op: add
+              value: 'skills.knowledgeEngineering.ranks >= 10 ? 6 : 3'
+        - id: knowledge-geography
+          effects:
+            - target: skills.knowledgeGeography.bonus
+              op: add
+              value: 'skills.knowledgeGeography.ranks >= 10 ? 6 : 3'
+        - id: knowledge-history
+          effects:
+            - target: skills.knowledgeHistory.bonus
+              op: add
+              value: 'skills.knowledgeHistory.ranks >= 10 ? 6 : 3'
+        - id: knowledge-local
+          effects:
+            - target: skills.knowledgeLocal.bonus
+              op: add
+              value: 'skills.knowledgeLocal.ranks >= 10 ? 6 : 3'
+        - id: knowledge-nature
+          effects:
+            - target: skills.knowledgeNature.bonus
+              op: add
+              value: 'skills.knowledgeNature.ranks >= 10 ? 6 : 3'
+        - id: knowledge-nobility
+          effects:
+            - target: skills.knowledgeNobility.bonus
+              op: add
+              value: 'skills.knowledgeNobility.ranks >= 10 ? 6 : 3'
+        - id: knowledge-planes
+          effects:
+            - target: skills.knowledgePlanes.bonus
+              op: add
+              value: 'skills.knowledgePlanes.ranks >= 10 ? 6 : 3'
+        - id: knowledge-religion
+          effects:
+            - target: skills.knowledgeReligion.bonus
+              op: add
+              value: 'skills.knowledgeReligion.ranks >= 10 ? 6 : 3'
+        - id: linguistics
+          effects:
+            - target: skills.linguistics.bonus
+              op: add
+              value: 'skills.linguistics.ranks >= 10 ? 6 : 3'
+        - id: perception
+          effects:
+            - target: skills.perception.bonus
+              op: add
+              value: 'skills.perception.ranks >= 10 ? 6 : 3'
+        - id: perform
+          effects:
+            - target: skills.perform.bonus
+              op: add
+              value: 'skills.perform.ranks >= 10 ? 6 : 3'
+        - id: profession
+          effects:
+            - target: skills.profession.bonus
+              op: add
+              value: 'skills.profession.ranks >= 10 ? 6 : 3'
+        - id: ride
+          effects:
+            - target: skills.ride.bonus
+              op: add
+              value: 'skills.ride.ranks >= 10 ? 6 : 3'
+        - id: sense-motive
+          effects:
+            - target: skills.senseMotive.bonus
+              op: add
+              value: 'skills.senseMotive.ranks >= 10 ? 6 : 3'
+        - id: sleight-of-hand
+          effects:
+            - target: skills.sleightOfHand.bonus
+              op: add
+              value: 'skills.sleightOfHand.ranks >= 10 ? 6 : 3'
+        - id: spellcraft
+          effects:
+            - target: skills.spellcraft.bonus
+              op: add
+              value: 'skills.spellcraft.ranks >= 10 ? 6 : 3'
+        - id: stealth
+          effects:
+            - target: skills.stealth.bonus
+              op: add
+              value: 'skills.stealth.ranks >= 10 ? 6 : 3'
+        - id: survival
+          effects:
+            - target: skills.survival.bonus
+              op: add
+              value: 'skills.survival.ranks >= 10 ? 6 : 3'
+        - id: swim
+          effects:
+            - target: skills.swim.bonus
+              op: add
+              value: 'skills.swim.ranks >= 10 ? 6 : 3'
+        - id: use-magic-device
+          effects:
+            - target: skills.useMagicDevice.bonus
+              op: add
+              value: 'skills.useMagicDevice.ranks >= 10 ? 6 : 3'

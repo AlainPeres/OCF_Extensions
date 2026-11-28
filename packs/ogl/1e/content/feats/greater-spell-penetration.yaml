@@ -1,0 +1,8 @@
+id: feats.greater-spell-penetration
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  requires:
+    - feats.spell-penetration

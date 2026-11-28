@@ -40,6 +40,17 @@ fields:
   kitGearQuantity:
     - 20
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.point-blank-shot
+    - feats.precise-shot
+    - feats.rapid-shot
+    - feats.weapon-focus
+    - feats.deadly-aim
+    - feats.improved-initiative
+    - feats.toughness
+    - feats.manyshot
+    - feats.improved-precise-shot
+    - feats.dodge
 effects:
   - target: skills.climb.classSkill
     op: set

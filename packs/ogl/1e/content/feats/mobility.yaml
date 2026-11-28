@@ -1,0 +1,8 @@
+id: feats.mobility
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.dodge

@@ -1,0 +1,12 @@
+id: feats.arcane-armor-training
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  casterLevel: 3
+  requiresProficiency: light
+effects:
+  - target: armor.spellFailure
+    op: add
+    value: -10

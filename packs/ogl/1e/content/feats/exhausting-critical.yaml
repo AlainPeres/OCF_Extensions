@@ -1,0 +1,9 @@
+id: feats.exhausting-critical
+type: feat
+tags:
+  - critical
+fields:
+  category: critical
+  minBab: 15
+  requires:
+    - feats.tiring-critical

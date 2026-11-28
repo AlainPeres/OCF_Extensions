@@ -1,0 +1,6 @@
+id: feats.throw-anything
+type: feat
+tags:
+  - combat
+fields:
+  category: combat

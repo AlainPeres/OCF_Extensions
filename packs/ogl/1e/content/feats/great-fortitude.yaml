@@ -1,0 +1,10 @@
+id: feats.great-fortitude
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: saves.fort.total
+    op: add
+    value: 2

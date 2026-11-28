@@ -1,0 +1,8 @@
+id: feats.ride-by-attack
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.mounted-combat

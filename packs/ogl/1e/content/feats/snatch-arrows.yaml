@@ -1,0 +1,9 @@
+id: feats.snatch-arrows
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 15
+  requires:
+    - feats.deflect-arrows

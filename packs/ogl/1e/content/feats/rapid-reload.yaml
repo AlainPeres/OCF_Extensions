@@ -1,0 +1,16 @@
+id: feats.rapid-reload
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  repeatable: true
+choices:
+  - id: weapon
+    from:
+      type: weapon
+      where: item.id != @weapons.unarmed-strike
+    eligible:
+      (item.ammunition == 'bolts') && (!(item.id in picksOf('feats.rapid-reload', 'weapon')) ||
+      item.id in choice.picks)
+    recommend: (filterList(options, x in combat.wielded) + options)[0]

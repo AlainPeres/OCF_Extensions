@@ -42,3 +42,5 @@ choices:
             - target: abilities.cha.score
               op: add
               value: 2
+grants:
+  - item: feats.skill-focus

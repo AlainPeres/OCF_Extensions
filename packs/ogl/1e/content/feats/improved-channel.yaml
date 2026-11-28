@@ -1,0 +1,7 @@
+id: feats.improved-channel
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: channel

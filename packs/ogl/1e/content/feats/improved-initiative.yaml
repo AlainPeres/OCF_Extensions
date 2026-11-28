@@ -1,0 +1,10 @@
+id: feats.improved-initiative
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: initiative.total
+    op: add
+    value: 4

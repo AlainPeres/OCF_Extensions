@@ -1,0 +1,7 @@
+id: feats.craft-wondrous-item
+type: feat
+tags:
+  - item-creation
+fields:
+  category: item-creation
+  casterLevel: 3

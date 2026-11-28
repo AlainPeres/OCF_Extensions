@@ -1,0 +1,6 @@
+id: feats.extend-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

@@ -1,0 +1,6 @@
+id: feats.combat-casting
+type: feat
+tags:
+  - general
+fields:
+  category: general

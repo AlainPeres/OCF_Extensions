@@ -35,6 +35,22 @@ fields:
   kitGearQuantity:
     - 1
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.power-attack
+    - feats.weapon-focus
+    - feats.cleave
+    - feats.toughness
+    - feats.improved-initiative
+    - feats.dodge
+    - feats.weapon-specialization
+    - feats.iron-will
+    - feats.great-cleave
+    - feats.improved-critical
+    - feats.greater-weapon-focus
+    - feats.critical-focus
+    - feats.great-fortitude
+    - feats.lightning-reflexes
+    - feats.vital-strike
 effects:
   - target: skills.climb.classSkill
     op: set
@@ -87,3 +103,44 @@ effects:
   - target: proficiency.tower
     op: set
     value: true
+choices:
+  - id: bonus-feat
+    slots:
+      - 1
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      - 12
+      - 14
+      - 16
+      - 18
+      - 20
+    when: self.level >= slot
+    addAs: copy
+    from:
+      type: feat
+      where: item.category in ['combat', 'critical']
+    eligible: >-
+      item.id in choice.picks || ((item.repeatable || !(item.id in feats.held))
+        && abilities.str.score >= item.minStr
+        && abilities.dex.score >= item.minDex
+        && abilities.con.score >= item.minCon
+        && abilities.int.score >= item.minInt
+        && abilities.wis.score >= item.minWis
+        && abilities.cha.score >= item.minCha
+        && combat.bab >= item.minBab
+        && classes.fighterLevel >= item.fighterLevel
+        && level.total >= item.characterLevel
+        && casting.level >= item.casterLevel
+        && countList(item.requires, !(x in feats.held)) == 0
+        && (size(item.requiresAny) == 0 || countList(item.requiresAny, x in feats.held) > 0)
+        && (item.requiresProficiency == '' || (item.requiresProficiency == 'light' && proficiency.light) || (item.requiresProficiency == 'medium' && proficiency.medium) || (item.requiresProficiency == 'shield' && proficiency.shield))
+        && (item.grantsProficiency == '' || !((item.grantsProficiency == 'light' && proficiency.light) || (item.grantsProficiency == 'medium' && proficiency.medium) || (item.grantsProficiency == 'heavy' && proficiency.heavy) || (item.grantsProficiency == 'shield' && proficiency.shield) || (item.grantsProficiency == 'tower' && proficiency.tower) || (item.grantsProficiency == 'simple' && proficiency.simple)))
+        && (item.feature == '' || item.feature in classes.features)
+        && (item.skill == '' || fieldOf('skills.{skill}.ranks', item.skill) >= item.skillRanks)
+        && countCopies(copy.type == 'feat' && itemField(copy.item, 'category', '') == 'critical') >= item.criticalFeats)
+    recommend:
+      (filterList(item.featPriority, x in options && !(x in feats.held)) + filterList(options,
+      !(x in feats.held)) + options)[0]

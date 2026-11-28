@@ -1,0 +1,14 @@
+id: feats.arcane-armor-mastery
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  casterLevel: 7
+  requiresProficiency: medium
+  requires:
+    - feats.arcane-armor-training
+effects:
+  - target: armor.spellFailure
+    op: add
+    value: -20

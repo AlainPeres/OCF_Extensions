@@ -1,0 +1,10 @@
+id: feats.improved-precise-shot
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 19
+  minBab: 11
+  requires:
+    - feats.precise-shot

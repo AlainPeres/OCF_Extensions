@@ -1,0 +1,11 @@
+id: feats.whirlwind-attack
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  minBab: 4
+  requires:
+    - feats.combat-expertise
+    - feats.spring-attack

@@ -1,0 +1,13 @@
+id: feats.deft-hands
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.disableDevice.bonus
+    op: add
+    value: 'skills.disableDevice.ranks >= 10 ? 4 : 2'
+  - target: skills.sleightOfHand.bonus
+    op: add
+    value: 'skills.sleightOfHand.ranks >= 10 ? 4 : 2'

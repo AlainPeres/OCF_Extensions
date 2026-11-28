@@ -1,0 +1,7 @@
+id: feats.scribe-scroll
+type: feat
+tags:
+  - item-creation
+fields:
+  category: item-creation
+  casterLevel: 1

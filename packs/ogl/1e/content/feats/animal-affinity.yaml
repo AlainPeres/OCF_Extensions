@@ -1,0 +1,13 @@
+id: feats.animal-affinity
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.handleAnimal.bonus
+    op: add
+    value: 'skills.handleAnimal.ranks >= 10 ? 4 : 2'
+  - target: skills.ride.bonus
+    op: add
+    value: 'skills.ride.ranks >= 10 ? 4 : 2'

@@ -1,0 +1,7 @@
+id: feats.improved-shield-bash
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requiresProficiency: shield

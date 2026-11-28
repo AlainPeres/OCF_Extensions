@@ -1,0 +1,9 @@
+id: feats.greater-feint
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-feint

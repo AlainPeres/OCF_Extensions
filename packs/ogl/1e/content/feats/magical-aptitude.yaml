@@ -1,0 +1,13 @@
+id: feats.magical-aptitude
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 'skills.spellcraft.ranks >= 10 ? 4 : 2'
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 'skills.useMagicDevice.ranks >= 10 ? 4 : 2'

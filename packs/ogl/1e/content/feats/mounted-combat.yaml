@@ -1,0 +1,8 @@
+id: feats.mounted-combat
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  skill: ride
+  skillRanks: 1

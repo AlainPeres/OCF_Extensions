@@ -40,6 +40,15 @@ fields:
     - 10
     - 1
   outfit: gear.monk-s-outfit
+  featPriority:
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.weapon-finesse
+    - feats.combat-reflexes
+    - feats.toughness
+    - feats.mobility
+    - feats.iron-will
+    - feats.great-fortitude
 effects:
   - target: skills.acrobatics.classSkill
     op: set

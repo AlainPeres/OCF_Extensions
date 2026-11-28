@@ -1,0 +1,9 @@
+id: feats.shatter-defenses
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.dazzling-display

@@ -1,0 +1,9 @@
+id: feats.tiring-critical
+type: feat
+tags:
+  - critical
+fields:
+  category: critical
+  minBab: 13
+  requires:
+    - feats.critical-focus

@@ -46,6 +46,16 @@ fields:
   kitGearQuantity:
     - 1
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.weapon-finesse
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.toughness
+    - feats.skill-focus
+    - feats.mobility
+    - feats.iron-will
+    - feats.combat-expertise
+    - feats.two-weapon-fighting
 effects:
   - target: skills.acrobatics.classSkill
     op: set

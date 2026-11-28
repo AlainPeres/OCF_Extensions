@@ -1,0 +1,10 @@
+id: feats.iron-will
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: saves.will.total
+    op: add
+    value: 2

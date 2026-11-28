@@ -1,0 +1,8 @@
+id: feats.natural-spell
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  minWis: 13
+  feature: wild-shape

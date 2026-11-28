@@ -1,0 +1,11 @@
+id: feats.shield-proficiency
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  grantsProficiency: shield
+effects:
+  - target: proficiency.shield
+    op: set
+    value: true

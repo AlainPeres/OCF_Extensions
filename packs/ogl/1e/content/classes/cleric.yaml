@@ -40,6 +40,16 @@ fields:
     - 1
     - 1
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.toughness
+    - feats.improved-initiative
+    - feats.combat-casting
+    - feats.iron-will
+    - feats.great-fortitude
+    - feats.lightning-reflexes
+    - feats.dodge
+    - feats.spell-focus
+    - feats.weapon-focus
 effects:
   - target: skills.appraise.classSkill
     op: set

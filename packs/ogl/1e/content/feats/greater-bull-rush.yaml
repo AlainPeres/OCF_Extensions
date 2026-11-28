@@ -1,0 +1,16 @@
+id: feats.greater-bull-rush
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-bull-rush
+effects:
+  - target: cmb.bullRush
+    op: add
+    value: 2
+  - target: cmd.bullRush
+    op: add
+    value: 2

@@ -1,0 +1,13 @@
+id: feats.two-weapon-defense
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.two-weapon-fighting
+effects:
+  - target: ac.shield
+    op: add
+    value: 1
+    when: combat.offHand

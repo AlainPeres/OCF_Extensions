@@ -1,0 +1,10 @@
+id: feats.combat-reflexes
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: combat.attacksOfOpportunity
+    op: add
+    value: max(0, abilities.dex.mod)

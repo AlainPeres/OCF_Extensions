@@ -1,0 +1,11 @@
+id: feats.shot-on-the-run
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 13
+  minBab: 4
+  requires:
+    - feats.point-blank-shot
+    - feats.mobility

@@ -1,0 +1,13 @@
+id: feats.acrobatic
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 'skills.acrobatics.ranks >= 10 ? 4 : 2'
+  - target: skills.fly.bonus
+    op: add
+    value: 'skills.fly.ranks >= 10 ? 4 : 2'

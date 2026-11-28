@@ -1,0 +1,9 @@
+id: feats.stunning-critical
+type: feat
+tags:
+  - critical
+fields:
+  category: critical
+  minBab: 17
+  requires:
+    - feats.staggering-critical

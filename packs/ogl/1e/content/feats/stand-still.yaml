@@ -1,0 +1,8 @@
+id: feats.stand-still
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.combat-reflexes

@@ -799,3 +799,460 @@ gear.cleric-s-vestments.name: Cleric's vestments
 gear.cold-weather-outfit.name: Cold-weather outfit
 gear.courtier-s-outfit.name: Courtier's outfit
 gear.entertainer-s-outfit.name: Entertainer's outfit
+feats.acrobatic.name: Acrobatic
+feats.acrobatic.description: +2 bonus on Acrobatics and Fly checks.
+feats.agile-maneuvers.name: Agile Maneuvers
+feats.agile-maneuvers.description: Use your Dex bonus when calculating your CMB.
+feats.alertness.name: Alertness
+feats.alertness.description: +2 bonus on Perception and Sense Motive checks.
+feats.alignment-channel.name: Alignment Channel
+feats.alignment-channel.description: 'Channel energy can heal or harm outsiders. Prerequisites: Channel energy class feature.'
+feats.animal-affinity.name: Animal Affinity
+feats.animal-affinity.description: +2 bonus on Handle Animal and Ride checks.
+feats.arcane-armor-training.name: Arcane Armor Training
+feats.arcane-armor-training.description: 'Reduce your arcane spell failure chance by 10%.
+  Prerequisites: Armor Proficiency, Light, caster level 3rd.'
+feats.arcane-armor-mastery.name: Arcane Armor Mastery
+feats.arcane-armor-mastery.description: 'Reduce your arcane spell failure chance by 20%.
+  Prerequisites: Arcane Armor Training, Armor Proficiency, Medium, caster level 7th.'
+feats.arcane-strike.name: Arcane Strike
+feats.arcane-strike.description: '+1 damage and weapons are considered magic. Prerequisites: Ability to cast arcane spells.'
+feats.armor-proficiency-light.name: Armor Proficiency, Light
+feats.armor-proficiency-light.description: No penalties on attack rolls while wearing light armor.
+feats.armor-proficiency-medium.name: Armor Proficiency, Medium
+feats.armor-proficiency-medium.description: 'No penalties on attack rolls while wearing medium armor. Prerequisites: Armor Proficiency, Light.'
+feats.armor-proficiency-heavy.name: Armor Proficiency, Heavy
+feats.armor-proficiency-heavy.description: 'No penalties on attack rolls while wearing heavyarmor. Prerequisites: Armor Proficiency, Medium.'
+feats.athletic.name: Athletic
+feats.athletic.description: +2 bonus on Climb and Swim checks.
+feats.augment-summoning.name: Augment Summoning
+feats.augment-summoning.description: 'Summoned creatures gain +4 Str and Con. Prerequisites: Spell Focus (conjuration).'
+feats.blind-fight.name: Blind-Fight
+feats.blind-fight.description: Reroll miss chances for concealment.
+feats.catch-off-guard.name: Catch Off-Guard
+feats.catch-off-guard.description: No penalties for improvised melee weapons.
+feats.channel-smite.name: Channel Smite
+feats.channel-smite.description: 'Channel energy through your attack. Prerequisites: Channel energy class feature.'
+feats.combat-casting.name: Combat Casting
+feats.combat-casting.description: +4 bonus on concentration checks for defensive casting.
+feats.combat-expertise.name: Combat Expertise
+feats.combat-expertise.description: 'Trade attack bonus for AC bonus. Prerequisites: Int 13.'
+feats.improved-disarm.name: Improved Disarm
+feats.improved-disarm.description: '+2 bonus on disarm attempts, no attack of opportunity. Prerequisites: Combat Expertise.'
+feats.greater-disarm.name: Greater Disarm
+feats.greater-disarm.description: 'Disarmed weapons are knocked away from your enemy. Prerequisites:
+  Improved Disarm, base attack bonus +6.'
+feats.improved-feint.name: Improved Feint
+feats.improved-feint.description: 'Feint as a move action. Prerequisites: Combat Expertise.'
+feats.greater-feint.name: Greater Feint
+feats.greater-feint.description: 'Enemies you feint lose their Dex bonus for 1 round. Prerequisites:
+  Improved Feint, base attack bonus +6.'
+feats.improved-trip.name: Improved Trip
+feats.improved-trip.description: '+2 bonus on trip attempts, no attack of opportunity. Prerequisites: Combat Expertise.'
+feats.greater-trip.name: Greater Trip
+feats.greater-trip.description: 'Enemies you trip provoke attacks of opportunity. Prerequisites:
+  Improved Trip, base attack bonus +6.'
+feats.whirlwind-attack.name: Whirlwind Attack
+feats.whirlwind-attack.description: 'Make one melee attack against all foes within reach.
+  Prerequisites: Dex 13, Combat Expertise, Spring Attack, base attack bonus +4.'
+feats.combat-reflexes.name: Combat Reflexes
+feats.combat-reflexes.description: Make additional attacks of opportunity.
+feats.stand-still.name: Stand Still
+feats.stand-still.description: 'Stopenemies from moving pastyou. Prerequisites: Combat Reflexes.'
+feats.command-undead.name: Command Undead
+feats.command-undead.description: 'Channel energycan be used to control undead. Prerequisites:
+  Channel negative energy class feature.'
+feats.critical-focus.name: Critical Focus
+feats.critical-focus.description: '+4 bonus on attack rolls made to confirm critical hits. Prerequisites: Base attack bonus +9.'
+feats.bleeding-critical.name: Bleeding Critical
+feats.bleeding-critical.description: 'Whenever you score a critical hit, the target takes 2d6 bleed.
+  Prerequisites: Critical Focus, base attack bonus +11.'
+feats.blinding-critical.name: Blinding Critical
+feats.blinding-critical.description: 'Whenever you score a critical hit, the target is blinded.
+  Prerequisites: Critical Focus, base attack bonus +15.'
+feats.critical-mastery.name: Critical Mastery
+feats.critical-mastery.description: 'Apply two effects to your critical hits. Prerequisites: Any two
+  critical feats, 14th-level fighter.'
+feats.deafening-critical.name: Deafening Critical
+feats.deafening-critical.description: 'Whenever you score a critical hit, the target is deafened.
+  Prerequisites: Critical Focus, base attack bonus +13.'
+feats.sickening-critical.name: Sickening Critical
+feats.sickening-critical.description: 'Whenever you score a critical hit, the target is sickened.
+  Prerequisites: Critical Focus, base attack bonus +11.'
+feats.staggering-critical.name: Staggering Critical
+feats.staggering-critical.description: 'Whenever you score a critical hit, the target is staggered.
+  Prerequisites: Critical Focus, base attack bonus +13.'
+feats.stunning-critical.name: Stunning Critical
+feats.stunning-critical.description: 'Whenever you score a critical hit, the target is stunned.
+  Prerequisites: Staggering Critical, base attack bonus +17.'
+feats.tiring-critical.name: Tiring Critical
+feats.tiring-critical.description: 'Whenever you score a critical hit, the target is fatigued.
+  Prerequisites: Critical Focus, base attack bonus +13.'
+feats.exhausting-critical.name: Exhausting Critical
+feats.exhausting-critical.description: 'Whenever you score a critical hit, the target is exhausted.
+  Prerequisites: Tiring Critical, base attack bonus +15.'
+feats.deadly-aim.name: Deadly Aim
+feats.deadly-aim.description: 'Trade ranged attack bonus for damage. Prerequisites: Dex 13, base attack bonus +1.'
+feats.deceitful.name: Deceitful
+feats.deceitful.description: +2 bonus on Bluff and Disguise checks.
+feats.defensive-combat-training.name: Defensive Combat Training
+feats.defensive-combat-training.description: Use your total Hit Dice as your base attack bonus for CMD.
+feats.deft-hands.name: Deft Hands
+feats.deft-hands.description: +2 bonus on Disable Device and Sleight of Hand checks.
+feats.disruptive.name: Disruptive
+feats.disruptive.description: 'Increases the DC to cast spells adjacent to you. Prerequisites: 6th-level fighter.'
+feats.spellbreaker.name: Spellbreaker
+feats.spellbreaker.description: 'Enemiesprovoke attacks if their spells fail. Prerequisites: Disruptive, 10th-level fighter.'
+feats.dodge.name: Dodge
+feats.dodge.description: '+1 dodge bonus to AC. Prerequisites: Dex 13.'
+feats.mobility.name: Mobility
+feats.mobility.description: '+4 AC against attacks of opportunity from movement. Prerequisites: Dodge.'
+feats.spring-attack.name: Spring Attack
+feats.spring-attack.description: 'Move before and after melee attack. Prerequisites: Mobility, base attack bonus +4.'
+feats.wind-stance.name: Wind Stance
+feats.wind-stance.description: 'Gain 20% concealment if you move. Prerequisites: Dex 15, Dodge, base attack bonus +6.'
+feats.lightning-stance.name: Lightning Stance
+feats.lightning-stance.description: 'Gain 50% concealment if you move. Prerequisites: Dex 17, Wind Stance, base attack bonus +11.'
+feats.elemental-channel.name: Elemental Channel
+feats.elemental-channel.description: 'Channel energycan harm or heal elementals. Prerequisites: Channel energy class feature.'
+feats.endurance.name: Endurance
+feats.endurance.description: +4 bonus on checks to avoid nonlethal damage.
+feats.diehard.name: Diehard
+feats.diehard.description: 'Automatically stabilize and remain conscious below 0 hp. Prerequisites: Endurance.'
+feats.eschew-materials.name: Eschew Materials
+feats.eschew-materials.description: Cast spells without material components.
+feats.exotic-weapon-proficiency.name: Exotic Weapon Proficiency
+feats.exotic-weapon-proficiency.description: 'No penalty on attacks made with one exotic weapon. Prerequisites: Base attack bonus +1.'
+feats.extra-channel.name: Extra Channel
+feats.extra-channel.description: 'Channel energy two additional times per day. Prerequisites: Channel energy class feature.'
+feats.extra-ki.name: Extra Ki
+feats.extra-ki.description: 'Increase your_ki_pool by 2 points. Prerequisites: Ki pool class feature.'
+feats.extra-lay-on-hands.name: Extra Lay On Hands
+feats.extra-lay-on-hands.description: 'Use lay on hands two additional times per day. Prerequisites: Lay on hands class feature.'
+feats.extra-mercy.name: Extra Mercy
+feats.extra-mercy.description: 'Your lay on hands benefits from one additional mercy. Prerequisites: Mercy class feature.'
+feats.extra-performance.name: Extra Performance
+feats.extra-performance.description: 'Use bardic performance for 6 additional rounds per day.
+  Prerequisites: Bardic performance class feature.'
+feats.extra-rage.name: Extra Rage
+feats.extra-rage.description: 'Use rage for 6 additional rounds per day. Prerequisites: Rage class feature.'
+feats.fleet.name: Fleet
+feats.fleet.description: Your base speed increases by5 feet.
+feats.great-fortitude.name: Great Fortitude
+feats.great-fortitude.description: +2 on Fortitude saves.
+feats.improved-great-fortitude.name: Improved Great Fortitude
+feats.improved-great-fortitude.description: 'Onceper day, you mayreroll a Fortitude save. Prerequisites: Great Fortitude.'
+feats.improved-channel.name: Improved Channel
+feats.improved-channel.description: '+2 bonus on channel energy DC. Prerequisites: Channel energy class feature.'
+feats.improved-counterspell.name: Improved Counterspell
+feats.improved-counterspell.description: Counterspell with spell of the same school.
+feats.improved-critical.name: Improved Critical
+feats.improved-critical.description: 'Double the threat range of one weapon. Prerequisites:
+  Proficiency with weapon, base attack bonus +8.'
+feats.improved-familiar.name: Improved Familiar
+feats.improved-familiar.description: 'Gain a more powerful familiar. Prerequisites: Ability to acquire a familiar, see feat.'
+feats.improved-initiative.name: Improved Initiative
+feats.improved-initiative.description: +4 bonus on initiative checks.
+feats.improved-unarmed-strike.name: Improved Unarmed Strike
+feats.improved-unarmed-strike.description: Always considered armed.
+feats.deflect-arrows.name: Deflect Arrows
+feats.deflect-arrows.description: 'Avoid one ranged attack per round. Prerequisites: Dex 13, Improved Unarmed Strike.'
+feats.snatch-arrows.name: Snatch Arrows
+feats.snatch-arrows.description: 'Catch one ranged attack per round. Prerequisites: Dex 15, Deflect Arrows.'
+feats.improved-grapple.name: Improved Grapple
+feats.improved-grapple.description: '+2 bonus on grapple attempts, no attack of opportunity.
+  Prerequisites: Dex 13, Improved Unarmed Strike.'
+feats.greater-grapple.name: Greater Grapple
+feats.greater-grapple.description: 'Maintain your grapple as a move action. Prerequisites: Improved Grapple, base attack bonus +6.'
+feats.scorpion-style.name: Scorpion Style
+feats.scorpion-style.description: "Reduce target's speed to 5 ft.. Prerequisites: Improved Unarmed Strike."
+feats.gorgon-s-fist.name: Gorgon's Fist
+feats.gorgon-s-fist.description: 'Stagger a foe whose speed is reduced. Prerequisites: Scorpion Style, base attack bonus +6.'
+feats.medusa-s-wrath.name: Medusa's Wrath
+feats.medusa-s-wrath.description: "Make 2 extra attacks against a hindered foe. Prerequisites: Gorgon's Fist, base attack bonus +11."
+feats.stunning-fist.name: Stunning Fist
+feats.stunning-fist.description: 'Stun opponent with an unarmed strike. Prerequisites: Dex 13, Wis
+  13, Improved Unarmed Strike, base attack bonus +8.'
+feats.improvised-weapon-mastery.name: Improvised Weapon Mastery
+feats.improvised-weapon-mastery.description: 'Make an improvised weapon deadly. Prerequisites: Catch
+  Off-Guard or Throw Anything, base attack bonus +8.'
+feats.intimidating-prowess.name: Intimidating Prowess
+feats.intimidating-prowess.description: Add Str to Intimidate in addition to Cha.
+feats.iron-will.name: Iron Will
+feats.iron-will.description: +2 bonus on Will saves.
+feats.improved-iron-will.name: Improved Iron Will
+feats.improved-iron-will.description: 'Onceper day, you mayreroll a Will save. Prerequisites: Iron Will.'
+feats.leadership.name: Leadership
+feats.leadership.description: 'Gain a cohort and followers. Prerequisites: Character level 7th.'
+feats.lightning-reflexes.name: Lightning Reflexes
+feats.lightning-reflexes.description: +2 bonus on Reflex saves.
+feats.improved-lightning-reflexes.name: Improved Lightning Reflexes
+feats.improved-lightning-reflexes.description: 'Onceper day, you mayreroll a Reflex save. Prerequisites: LightningReflexes.'
+feats.lunge.name: Lunge
+feats.lunge.description: 'Take a –2 penalty to your AC to attack with reach. Prerequisites: Base attack bonus +6.'
+feats.magical-aptitude.name: Magical Aptitude
+feats.magical-aptitude.description: +2 bonus on Spellcraft and Use Magic Device checks.
+feats.martial-weapon-proficiency.name: Martial Weapon Proficiency
+feats.martial-weapon-proficiency.description: No penalty on attacks made with one martial weapon.
+feats.master-craftsman.name: Master Craftsman
+feats.master-craftsman.description: 'You can craft magic items without being a spellcaster.
+  Prerequisites: 5 ranks in any Craft or Profession skill.'
+feats.mounted-combat.name: Mounted Combat
+feats.mounted-combat.description: 'Avoid attacks on mount with Ride check. Prerequisites: Ride 1 rank.'
+feats.mounted-archery.name: Mounted Archery
+feats.mounted-archery.description: 'Halve the penalty for ranged attacks while mounted. Prerequisites: Mounted Combat.'
+feats.ride-by-attack.name: Ride-By Attack
+feats.ride-by-attack.description: 'Move before and after a charge attack while mounted. Prerequisites: Mounted Combat.'
+feats.spirited-charge.name: Spirited Charge
+feats.spirited-charge.description: 'Double damage on a mounted charge. Prerequisites: Ride-By Attack.'
+feats.trample.name: Trample
+feats.trample.description: 'Overrun targets while mounted. Prerequisites: Mounted Combat.'
+feats.unseat.name: Unseat
+feats.unseat.description: 'Knock opponents from their mounts. Prerequisites: Improved Bull Rush, Mounted Combat.'
+feats.natural-spell.name: Natural Spell
+feats.natural-spell.description: 'Cast spells while usingwild shape. Prerequisites: Wis 13, wild shape class feature.'
+feats.nimble-moves.name: Nimble Moves
+feats.nimble-moves.description: 'Ignore 5 feet of difficult terrain when you. Prerequisites: Dex 13.'
+feats.acrobatic-steps.name: Acrobatic Steps
+feats.acrobatic-steps.description: 'Ignore 20 feet of difficult terrain when you move. Prerequisites: Dex 15, Nimble Moves.'
+feats.persuasive.name: Persuasive
+feats.persuasive.description: +2 bonus on Diplomacy and Intimidate checks.
+feats.point-blank-shot.name: Point-Blank Shot
+feats.point-blank-shot.description: +1 attack and damage on targets within 30 feet.
+feats.far-shot.name: Far Shot
+feats.far-shot.description: 'Decrease ranged penalties by half. Prerequisites: Point-Blank Shot.'
+feats.precise-shot.name: Precise Shot
+feats.precise-shot.description: 'No penalty for shooting into melee. Prerequisites: Point-Blank Shot.'
+feats.improved-precise-shot.name: Improved Precise Shot
+feats.improved-precise-shot.description: 'No cover or concealment chance on ranged attacks.
+  Prerequisites: Dex 19, Precise Shot, base attack bonus +11.'
+feats.pinpoint-targeting.name: Pinpoint Targeting
+feats.pinpoint-targeting.description: 'No armor or shield bonus on one ranged attack. Prerequisites:
+  Improved Precise Shot, base attack bonus +16.'
+feats.shot-on-the-run.name: Shot on the Run
+feats.shot-on-the-run.description: 'Make ranged attack at any point during movement. Prerequisites:
+  Dex 13, Mobility, Point-Blank Shot, base attack bonus +4.'
+feats.rapid-shot.name: Rapid Shot
+feats.rapid-shot.description: 'Make one extra ranged attack. Prerequisites: Dex 13, Point-Blank Shot.'
+feats.manyshot.name: Manyshot
+feats.manyshot.description: 'Shoot two arrows simultaneously. Prerequisites: Dex 17, Rapid Shot, base attack bonus +6.'
+feats.power-attack.name: Power Attack
+feats.power-attack.description: 'Trade melee attack bonus for damage. Prerequisites: Str 13, base attack bonus +1.'
+feats.cleave.name: Cleave
+feats.cleave.description: 'Make an additional attack if the first one hits. Prerequisites: Power Attack.'
+feats.great-cleave.name: Great Cleave
+feats.great-cleave.description: 'Make an additional attack after each attack hits. Prerequisites: Cleave, base attack bonus +4.'
+feats.improved-bull-rush.name: Improved Bull Rush
+feats.improved-bull-rush.description: '+2 bonus on bull rush attempts, no attack of opportunity. Prerequisites: Power Attack.'
+feats.greater-bull-rush.name: Greater Bull Rush
+feats.greater-bull-rush.description: 'Enemies you bull rush provoke attacks of opportunity.
+  Prerequisites: Improved Bull Rush, base attack bonus +6.'
+feats.improved-overrun.name: Improved Overrun
+feats.improved-overrun.description: '+2 bonus on overrun attempts, no attack of opportunity. Prerequisites: Power Attack.'
+feats.greater-overrun.name: Greater Overrun
+feats.greater-overrun.description: 'Enemies you overrun provoke attacks of opportunity.
+  Prerequisites: Improved Overrun, base attack bonus +6.'
+feats.improved-sunder.name: Improved Sunder
+feats.improved-sunder.description: '+2 bonus on sunder attempts, no attack of opportunity. Prerequisites: Power Attack.'
+feats.greater-sunder.name: Greater Sunder
+feats.greater-sunder.description: 'Damage from sunder attempts transfers to your enemy.
+  Prerequisites: Improved Sunder, base attack bonus +6.'
+feats.quick-draw.name: Quick Draw
+feats.quick-draw.description: 'Draw weapon as a free action. Prerequisites: Base attack bonus +1.'
+feats.rapid-reload.name: Rapid Reload
+feats.rapid-reload.description: 'Reload crossbow quickly. Prerequisites: Weapon proficiency (crossbow).'
+feats.run.name: Run
+feats.run.description: Run at 5 times your normal speed.
+feats.selective-channeling.name: Selective Channeling
+feats.selective-channeling.description: 'Choose whom to affect with channel energy. Prerequisites: Cha 13, channel energy class feature.'
+feats.self-sufficient.name: Self-Sufficient
+feats.self-sufficient.description: +2 bonus on Heal and Survival checks.
+feats.shield-proficiency.name: Shield Proficiency
+feats.shield-proficiency.description: No penalties on attack rolls when using a shield.
+feats.improved-shield-bash.name: Improved Shield Bash
+feats.improved-shield-bash.description: 'Keep your shield bonus when shield bashing. Prerequisites: Shield Proficiency.'
+feats.shield-slam.name: Shield Slam
+feats.shield-slam.description: 'Free bull rush with a bash attack. Prerequisites: Improved Shield
+  Bash, Two-Weapon Fighting, base attack bonus +6.'
+feats.shield-master.name: Shield Master
+feats.shield-master.description: 'No two-weapon penalties when attacking with a shield.
+  Prerequisites: Shield Slam, base attack bonus +11.'
+feats.shield-focus.name: Shield Focus
+feats.shield-focus.description: 'Gain a +1 bonus to your AC when using a shield. Prerequisites:
+  Shield Proficiency, base attack bonus +1.'
+feats.greater-shield-focus.name: Greater Shield Focus
+feats.greater-shield-focus.description: 'Gain a +1 bonus to your AC when using a shield. Prerequisites: Shield Focus, 8th-level fighter.'
+feats.tower-shield-proficiency.name: Tower Shield Proficiency
+feats.tower-shield-proficiency.description: 'No penalties on attack rolls when using a tower shield. Prerequisites: Shield Proficiency.'
+feats.simple-weapon-proficiency.name: Simple Weapon Proficiency
+feats.simple-weapon-proficiency.description: No penalty on attacks made with simple weapons.
+feats.skill-focus.name: Skill Focus
+feats.skill-focus.description: +3 bonus on one skill(+6 at 10 ranks).
+feats.spell-focus.name: Spell Focus
+feats.spell-focus.description: +1 bonus on save DCs for one school.
+feats.greater-spell-focus.name: Greater Spell Focus
+feats.greater-spell-focus.description: '+1 bonus on save DCs for one school. Prerequisites: Spell Focus.'
+feats.spell-mastery.name: Spell Mastery
+feats.spell-mastery.description: 'Prepare some spells without a spellbook. Prerequisites: 1st-level Wizard.'
+feats.spell-penetration.name: Spell Penetration
+feats.spell-penetration.description: +2 bonus on level checks to beat spell resistance.
+feats.greater-spell-penetration.name: Greater Spell Penetration
+feats.greater-spell-penetration.description: '+2 bonus on level checks to beat spell resistance. Prerequisites: Spell Penetration.'
+feats.stealthy.name: Stealthy
+feats.stealthy.description: +2 bonus on Escape Artist and Stealth checks.
+feats.step-up.name: Step Up
+feats.step-up.description: 'Take a 5-foot step as an immediate action. Prerequisites: Base attack bonus +1.'
+feats.strike-back.name: Strike Back
+feats.strike-back.description: 'Attack foes that strike you while using reach. Prerequisites: Base attack bonus +11.'
+feats.throw-anything.name: Throw Anything
+feats.throw-anything.description: No penalties for improvised ranged weapons.
+feats.toughness.name: Toughness
+feats.toughness.description: +3 hit points, +1 per Hit Die beyond 3.
+feats.turn-undead.name: Turn Undead
+feats.turn-undead.description: 'Channel energy can be used to make undead flee. Prerequisites:
+  Channel positive energy class feature.'
+feats.two-weapon-fighting.name: Two-Weapon Fighting
+feats.two-weapon-fighting.description: 'Reduce two-weapon fighting penalties. Prerequisites: Dex 15.'
+feats.double-slice.name: Double Slice
+feats.double-slice.description: 'Add your Str bonus to off-hand damage rolls. Prerequisites: Two-Weapon Fighting.'
+feats.two-weapon-rend.name: Two-Weapon Rend
+feats.two-weapon-rend.description: 'Rend a foe hit by both your weapons. Prerequisites: Double
+  Slice, Improved Two-Weapon Fighting, base attack bonus +11.'
+feats.improved-two-weapon-fighting.name: Improved Two-Weapon Fighting
+feats.improved-two-weapon-fighting.description: 'Gain additional off-hand attack. Prerequisites: Dex
+  17, Two-Weapon Fighting, base attack bonus +6.'
+feats.greater-two-weapon-fighting.name: Greater Two-Weapon Fighting
+feats.greater-two-weapon-fighting.description: 'Gain a third off-hand attack. Prerequisites: Dex 19,
+  Improved Two-Weapon Fighting, base attack bonus +11.'
+feats.two-weapon-defense.name: Two-Weapon Defense
+feats.two-weapon-defense.description: 'Gain +1 shield bonus when fighting with two weapons. Prerequisites: Two-Weapon Fighting.'
+feats.vital-strike.name: Vital Strike
+feats.vital-strike.description: 'Deal twice the normal damage on a single attack. Prerequisites: Base attack bonus +6.'
+feats.improved-vital-strike.name: Improved Vital Strike
+feats.improved-vital-strike.description: 'Deal three times the normal damage on a single attack.
+  Prerequisites: Vital Strike, base attack bonus +11.'
+feats.greater-vital-strike.name: Greater Vital Strike
+feats.greater-vital-strike.description: 'Deal four times the normal damage on a single attack.
+  Prerequisites: Improved Vital Strike, base attack bonus +16.'
+feats.weapon-finesse.name: Weapon Finesse
+feats.weapon-finesse.description: Use Dex instead of Str on attack rolls with light weapons.
+feats.weapon-focus.name: Weapon Focus
+feats.weapon-focus.description: '+1 bonus on attack rolls with one weapon. Prerequisites:
+  Proficiency with weapon, base attack bonus +1.'
+feats.dazzling-display.name: Dazzling Display
+feats.dazzling-display.description: 'Intimidate all foes within 30 feet. Prerequisites: Weapon Focus.'
+feats.shatter-defenses.name: Shatter Defenses
+feats.shatter-defenses.description: 'Hindered foes are flat-footed. Prerequisites: Dazzling Display, base attack bonus +6.'
+feats.deadly-stroke.name: Deadly Stroke
+feats.deadly-stroke.description: 'Deal double damage plus 1 Con bleed. Prerequisites: Greater Weapon
+  Focus, Shatter Defenses, base attack bonus +11.'
+feats.greater-weapon-focus.name: Greater Weapon Focus
+feats.greater-weapon-focus.description: '+1 bonus on attack rolls with one weapon. Prerequisites: Weapon Focus, 8th-level fighter.'
+feats.penetrating-strike.name: Penetrating Strike
+feats.penetrating-strike.description: 'Your attacks ignore 5 points of damage reduction.
+  Prerequisites: Weapon Focus, 12th-level fighter.'
+feats.greater-penetrating-strike.name: Greater Penetrating Strike
+feats.greater-penetrating-strike.description: 'Your attacks ignore 10 points of damage. Prerequisites: Penetrating Strike, 16th-level fighter.'
+feats.weapon-specialization.name: Weapon Specialization
+feats.weapon-specialization.description: '+2 bonus on damage rolls with one weapon. Prerequisites: Weapon Focus, 4th-level fighter.'
+feats.greater-weapon-specialization.name: Greater Weapon Specialization
+feats.greater-weapon-specialization.description: '+2 bonus on damage rolls with one weapon.
+  Prerequisites: Weapon Specialization, 12th-level fighter.'
+feats.brew-potion.name: Brew Potion
+feats.brew-potion.description: 'Create magic potions. Prerequisites: Caster level 3rd.'
+feats.craft-magic-arms-and-armor.name: Craft Magic Arms and Armor
+feats.craft-magic-arms-and-armor.description: 'Create magic armors, shields, and weapons. Prerequisites: Caster level 5th.'
+feats.craft-rod.name: Craft Rod
+feats.craft-rod.description: 'Create magic rods. Prerequisites: Caster level 9th.'
+feats.craft-staff.name: Craft Staff
+feats.craft-staff.description: 'Create magic staves. Prerequisites: Caster level 11th.'
+feats.craft-wand.name: Craft Wand
+feats.craft-wand.description: 'Create magic wands. Prerequisites: Caster level 5th.'
+feats.craft-wondrous-item.name: Craft Wondrous Item
+feats.craft-wondrous-item.description: 'Create magic wondrous items. Prerequisites: Caster level 3rd.'
+feats.forge-ring.name: Forge Ring
+feats.forge-ring.description: 'Create magic rings. Prerequisites: Caster level 7th.'
+feats.scribe-scroll.name: Scribe Scroll
+feats.scribe-scroll.description: 'Create magic scrolls. Prerequisites: Caster level 1st.'
+feats.empower-spell.name: Empower Spell
+feats.empower-spell.description: Increase spell variables by 50%.
+feats.enlarge-spell.name: Enlarge Spell
+feats.enlarge-spell.description: Double spell range.
+feats.extend-spell.name: Extend Spell
+feats.extend-spell.description: Double spell duration.
+feats.heighten-spell.name: Heighten Spell
+feats.heighten-spell.description: Treat spell as a higher level.
+feats.maximize-spell.name: Maximize Spell
+feats.maximize-spell.description: Maximize spell variables.
+feats.quicken-spell.name: Quicken Spell
+feats.quicken-spell.description: Cast spell as a swift action.
+feats.silent-spell.name: Silent Spell
+feats.silent-spell.description: Cast spell without verbal components.
+feats.still-spell.name: Still Spell
+feats.still-spell.description: Cast spell without somatic components.
+feats.widen-spell.name: Widen Spell
+feats.widen-spell.description: Double spell area.
+feats.exotic-weapon-proficiency.choices.weapon.prompt: Which weapon?
+feats.improved-critical.choices.weapon.prompt: Which weapon?
+feats.martial-weapon-proficiency.choices.weapon.prompt: Which weapon?
+feats.rapid-reload.choices.weapon.prompt: Which weapon?
+feats.skill-focus.choices.skill.prompt: Which skill?
+feats.skill-focus.choices.skill.options.acrobatics.name: Acrobatics
+feats.skill-focus.choices.skill.options.appraise.name: Appraise
+feats.skill-focus.choices.skill.options.bluff.name: Bluff
+feats.skill-focus.choices.skill.options.climb.name: Climb
+feats.skill-focus.choices.skill.options.craft.name: Craft
+feats.skill-focus.choices.skill.options.diplomacy.name: Diplomacy
+feats.skill-focus.choices.skill.options.disable-device.name: Disable Device
+feats.skill-focus.choices.skill.options.disguise.name: Disguise
+feats.skill-focus.choices.skill.options.escape-artist.name: Escape Artist
+feats.skill-focus.choices.skill.options.fly.name: Fly
+feats.skill-focus.choices.skill.options.handle-animal.name: Handle Animal
+feats.skill-focus.choices.skill.options.heal.name: Heal
+feats.skill-focus.choices.skill.options.intimidate.name: Intimidate
+feats.skill-focus.choices.skill.options.knowledge-arcana.name: Knowledge (arcana)
+feats.skill-focus.choices.skill.options.knowledge-dungeoneering.name: Knowledge (dungeoneering)
+feats.skill-focus.choices.skill.options.knowledge-engineering.name: Knowledge (engineering)
+feats.skill-focus.choices.skill.options.knowledge-geography.name: Knowledge (geography)
+feats.skill-focus.choices.skill.options.knowledge-history.name: Knowledge (history)
+feats.skill-focus.choices.skill.options.knowledge-local.name: Knowledge (local)
+feats.skill-focus.choices.skill.options.knowledge-nature.name: Knowledge (nature)
+feats.skill-focus.choices.skill.options.knowledge-nobility.name: Knowledge (nobility)
+feats.skill-focus.choices.skill.options.knowledge-planes.name: Knowledge (planes)
+feats.skill-focus.choices.skill.options.knowledge-religion.name: Knowledge (religion)
+feats.skill-focus.choices.skill.options.linguistics.name: Linguistics
+feats.skill-focus.choices.skill.options.perception.name: Perception
+feats.skill-focus.choices.skill.options.perform.name: Perform
+feats.skill-focus.choices.skill.options.profession.name: Profession
+feats.skill-focus.choices.skill.options.ride.name: Ride
+feats.skill-focus.choices.skill.options.sense-motive.name: Sense Motive
+feats.skill-focus.choices.skill.options.sleight-of-hand.name: Sleight of Hand
+feats.skill-focus.choices.skill.options.spellcraft.name: Spellcraft
+feats.skill-focus.choices.skill.options.stealth.name: Stealth
+feats.skill-focus.choices.skill.options.survival.name: Survival
+feats.skill-focus.choices.skill.options.swim.name: Swim
+feats.skill-focus.choices.skill.options.use-magic-device.name: Use Magic Device
+feats.spell-focus.choices.school.prompt: Which school of magic?
+feats.spell-focus.choices.school.options.abjuration.name: Abjuration
+feats.spell-focus.choices.school.options.conjuration.name: Conjuration
+feats.spell-focus.choices.school.options.divination.name: Divination
+feats.spell-focus.choices.school.options.enchantment.name: Enchantment
+feats.spell-focus.choices.school.options.evocation.name: Evocation
+feats.spell-focus.choices.school.options.illusion.name: Illusion
+feats.spell-focus.choices.school.options.necromancy.name: Necromancy
+feats.spell-focus.choices.school.options.transmutation.name: Transmutation
+feats.greater-spell-focus.choices.school.prompt: Which school of magic?
+feats.greater-spell-focus.choices.school.options.abjuration.name: Abjuration
+feats.greater-spell-focus.choices.school.options.conjuration.name: Conjuration
+feats.greater-spell-focus.choices.school.options.divination.name: Divination
+feats.greater-spell-focus.choices.school.options.enchantment.name: Enchantment
+feats.greater-spell-focus.choices.school.options.evocation.name: Evocation
+feats.greater-spell-focus.choices.school.options.illusion.name: Illusion
+feats.greater-spell-focus.choices.school.options.necromancy.name: Necromancy
+feats.greater-spell-focus.choices.school.options.transmutation.name: Transmutation
+feats.weapon-focus.choices.weapon.prompt: Which weapon?
+feats.greater-weapon-focus.choices.weapon.prompt: Which weapon?
+feats.weapon-specialization.choices.weapon.prompt: Which weapon?
+feats.greater-weapon-specialization.choices.weapon.prompt: Which weapon?
+classes.fighter.choices.bonus-feat.prompt: Fighter bonus feat (level {slot})
+rules.choices.feat.prompt: Feat {slot}

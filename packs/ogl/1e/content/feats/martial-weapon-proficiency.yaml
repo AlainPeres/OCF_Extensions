@@ -1,0 +1,21 @@
+id: feats.martial-weapon-proficiency
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  repeatable: true
+choices:
+  - id: weapon
+    from:
+      type: weapon
+      where: item.id != @weapons.unarmed-strike
+    eligible: (item.category == 'martial' && !proficiency.martial && !(item.id in
+      proficiencies.weapons)) && (!(item.id in picksOf('feats.martial-weapon-proficiency',
+      'weapon')) || item.id in choice.picks)
+    recommend: (filterList(options, x in combat.wielded) + options)[0]
+    effects:
+      - target: proficiencies.weapons
+        op: grant
+        value:
+          formula: pick.id

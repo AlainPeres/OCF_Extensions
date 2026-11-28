@@ -1,0 +1,12 @@
+id: feats.armor-proficiency-medium
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  requiresProficiency: light
+  grantsProficiency: medium
+effects:
+  - target: proficiency.medium
+    op: set
+    value: true

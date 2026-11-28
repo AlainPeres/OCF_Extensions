@@ -1,0 +1,8 @@
+id: feats.extra-lay-on-hands
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: lay-on-hands
+  repeatable: true

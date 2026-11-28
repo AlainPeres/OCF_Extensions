@@ -1,0 +1,10 @@
+id: feats.shield-slam
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-shield-bash
+    - feats.two-weapon-fighting

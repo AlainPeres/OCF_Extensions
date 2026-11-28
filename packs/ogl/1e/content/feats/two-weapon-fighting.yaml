@@ -1,0 +1,11 @@
+id: feats.two-weapon-fighting
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 15
+effects:
+  - target: feat.twoWeapon
+    op: add
+    value: 1

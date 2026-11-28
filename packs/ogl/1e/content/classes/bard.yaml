@@ -50,6 +50,17 @@ fields:
   kitGear: []
   kitGearQuantity: []
   outfit: gear.explorer-s-outfit
+  featPriority:
+    - feats.weapon-finesse
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.skill-focus
+    - feats.toughness
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.mobility
+    - feats.persuasive
+    - feats.deceitful
 effects:
   - target: skills.acrobatics.classSkill
     op: set

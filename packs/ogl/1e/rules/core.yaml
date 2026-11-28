@@ -141,6 +141,8 @@ contentTypes:
       kitGear: { type: list, of: string, default: [] }
       kitGearQuantity: { type: list, of: integer, default: [] }
       outfit: { type: string, default: gear.explorer-s-outfit }
+      # The feats a recommended start takes first.
+      featPriority: { type: list, of: feat, default: [] }
     state:
       level: { type: integer, default: 1, min: 1, max: 20 }
       startingClass: { type: boolean, default: false }
@@ -150,6 +152,7 @@ contentTypes:
       favoredSkill: { type: integer, default: 0, min: 0 }
     effects:
       - { target: classes.held, op: grant, value: { formula: item.id } }
+      - { target: classes.starting, op: set, value: item.id, when: self.startingClass }
       - target: combat.bab
         op: add
         value: >-

@@ -1,0 +1,15 @@
+id: feats.improved-disarm
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.combat-expertise
+effects:
+  - target: cmb.disarm
+    op: add
+    value: 2
+  - target: cmd.disarm
+    op: add
+    value: 2

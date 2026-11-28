@@ -1,0 +1,6 @@
+id: feats.widen-spell
+type: feat
+tags:
+  - metamagic
+fields:
+  category: metamagic

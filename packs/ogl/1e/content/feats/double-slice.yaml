@@ -1,0 +1,12 @@
+id: feats.double-slice
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.two-weapon-fighting
+effects:
+  - target: feat.doubleSlice
+    op: add
+    value: 1

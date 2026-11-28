@@ -1,0 +1,18 @@
+id: feats.weapon-focus
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 1
+  repeatable: true
+choices:
+  - id: weapon
+    from:
+      type: weapon
+      where: item.id != @weapons.unarmed-strike
+    eligible:
+      (item.id in proficiencies.weapons || (item.category == 'simple' && proficiency.simple) ||
+      (item.category == 'martial' && proficiency.martial)) && (!(item.id in
+      picksOf('feats.weapon-focus', 'weapon')) || item.id in choice.picks)
+    recommend: (filterList(options, x in combat.wielded) + options)[0]

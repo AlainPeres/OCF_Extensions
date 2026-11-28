@@ -1,0 +1,9 @@
+id: feats.bleeding-critical
+type: feat
+tags:
+  - critical
+fields:
+  category: critical
+  minBab: 11
+  requires:
+    - feats.critical-focus

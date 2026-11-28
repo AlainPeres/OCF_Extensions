@@ -1,0 +1,9 @@
+id: feats.unseat
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.improved-bull-rush
+    - feats.mounted-combat

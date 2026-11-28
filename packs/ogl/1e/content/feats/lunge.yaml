@@ -1,0 +1,7 @@
+id: feats.lunge
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6

@@ -1,0 +1,7 @@
+id: feats.improved-familiar
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  feature: familiar

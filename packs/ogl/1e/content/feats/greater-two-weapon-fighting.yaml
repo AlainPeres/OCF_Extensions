@@ -1,0 +1,10 @@
+id: feats.greater-two-weapon-fighting
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minDex: 19
+  minBab: 11
+  requires:
+    - feats.improved-two-weapon-fighting

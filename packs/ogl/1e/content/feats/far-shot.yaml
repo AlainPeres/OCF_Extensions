@@ -1,0 +1,8 @@
+id: feats.far-shot
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.point-blank-shot

@@ -1,0 +1,10 @@
+id: feats.defensive-combat-training
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+effects:
+  - target: cmd.total
+    op: add
+    value: level.total - combat.bab

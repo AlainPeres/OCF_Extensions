@@ -1,0 +1,12 @@
+id: feats.precise-shot
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.point-blank-shot
+effects:
+  - target: feat.preciseShot
+    op: add
+    value: 1

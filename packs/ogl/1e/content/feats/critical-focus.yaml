@@ -1,0 +1,11 @@
+id: feats.critical-focus
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 9
+effects:
+  - target: feat.criticalFocus
+    op: add
+    value: 1

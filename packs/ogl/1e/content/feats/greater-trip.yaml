@@ -1,0 +1,16 @@
+id: feats.greater-trip
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  minBab: 6
+  requires:
+    - feats.improved-trip
+effects:
+  - target: cmb.trip
+    op: add
+    value: 2
+  - target: cmd.trip
+    op: add
+    value: 2

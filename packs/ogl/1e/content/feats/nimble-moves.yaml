@@ -1,0 +1,7 @@
+id: feats.nimble-moves
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  minDex: 13

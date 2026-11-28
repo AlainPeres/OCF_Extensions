@@ -5,7 +5,7 @@ gives them. The document's trademarks are its publisher's Product Identity: this
 generic name (`pack.yaml` and `LICENSE` hold the license, its section 15 and the Product Identity
 statement).
 
-The first two lots hold the core of a character, its combat and its equipment:
+The first three lots hold the core of a character, its combat, its equipment and its feats:
 
 - six ability scores (point buy at 10, 15, 20 or 25 points, or 4d6 drop the lowest, 3d6 or
   2d6 + 6), their modifiers, an increase every 4th level;
@@ -30,8 +30,13 @@ The first two lots hold the core of a character, its combat and its equipment:
 - weapon attacks: proficiency, full attack, two-weapon fighting, range increments, threat
   range, confirmation and critical multiplier, Strength to damage by grip; buying, finding and
   dropping items;
+- 176 feats with their prerequisites (only eligible feats are offered), a feat at every odd level,
+  the human's bonus feat, the fighter's bonus combat feats; the effects of about 60 (skills,
+  saves, initiative, Toughness, Dodge, proficiencies, maneuvers, Weapon Focus and
+  Specialization, Improved Critical, Weapon Finesse, Two-Weapon Fighting, Power Attack, Deadly
+  Aim, Point-Blank and Rapid Shot, Vital Strike, Combat Expertise…), the others as text;
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
   kit per class, and level-up.
 
-Not yet modelled: feats, class features, spells and magic items, masterwork items and special
+Not yet modelled: class features, spells and magic items, masterwork items and special
 materials, prestige and NPC classes, conditions, the racial traits beyond their numbers.

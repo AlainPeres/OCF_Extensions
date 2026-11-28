@@ -1,0 +1,8 @@
+id: feats.trample
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.mounted-combat

@@ -1,0 +1,13 @@
+id: feats.persuasive
+type: feat
+tags:
+  - general
+fields:
+  category: general
+effects:
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 'skills.diplomacy.ranks >= 10 ? 4 : 2'
+  - target: skills.intimidate.bonus
+    op: add
+    value: 'skills.intimidate.ranks >= 10 ? 4 : 2'

@@ -1,0 +1,7 @@
+id: feats.leadership
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  characterLevel: 7

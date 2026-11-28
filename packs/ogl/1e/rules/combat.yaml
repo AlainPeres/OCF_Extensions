@@ -164,6 +164,13 @@ actions:
   - id: combat-maneuver
     tags: [combat]
     params:
+      # Which one: its Improved and Greater feats add to the check.
+      maneuver:
+        {
+          type: enum,
+          values: [other, bull-rush, disarm, grapple, overrun, sunder, trip],
+          default: other,
+        }
       cmd: { type: integer, optional: true }
       bonus: { type: integer, default: 0 }
     results: [rolled, success, failure]
@@ -180,6 +187,11 @@ actions:
         parts:
           - dice: 1d20
           - field: "'cmb.total'"
+          - value: >-
+              params.maneuver == 'bull-rush' ? cmb.bullRush : params.maneuver == 'disarm' ? cmb.disarm
+                : params.maneuver == 'grapple' ? cmb.grapple : params.maneuver == 'overrun' ? cmb.overrun
+                : params.maneuver == 'sunder' ? cmb.sunder : params.maneuver == 'trip' ? cmb.trip : 0
+            when: params.maneuver != 'other'
           - value: params.bonus
             when: params.bonus != 0
       - id: result

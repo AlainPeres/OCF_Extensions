@@ -1,0 +1,15 @@
+id: feats.improved-overrun
+type: feat
+tags:
+  - combat
+fields:
+  category: combat
+  requires:
+    - feats.power-attack
+effects:
+  - target: cmb.overrun
+    op: add
+    value: 2
+  - target: cmd.overrun
+    op: add
+    value: 2

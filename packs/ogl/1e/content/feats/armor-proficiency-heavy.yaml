@@ -1,0 +1,12 @@
+id: feats.armor-proficiency-heavy
+type: feat
+tags:
+  - general
+fields:
+  category: general
+  requiresProficiency: medium
+  grantsProficiency: heavy
+effects:
+  - target: proficiency.heavy
+    op: set
+    value: true
