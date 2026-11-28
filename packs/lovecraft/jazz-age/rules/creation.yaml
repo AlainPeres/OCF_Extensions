@@ -1,17 +1,17 @@
-# Protagonist creation (2.2), in the book's order: the upbringing's harshness, the stats (72
+# character creation (2.2), in the book's order: the upbringing's harshness, the stats (72
 # points to divide, or 4D6 drop the lowest six times, placed at will), Harsh bonuses to STR and
 # CON, the derived attributes, the Archetype (its skills, the ones chosen from its list, its
 # Resources, its Bonds), the adversity picks (+20 to First Aid, Military Training, Regional Lore or
 # Survival: 1 if Harsh, 2 if Very Harsh), then the ten bonus picks (+20 to any skill but Unnatural,
-# 80% at most), some of which may be traded for Resources. The guided start leaves the Protagonist
+# 80% at most), some of which may be traded for Resources. The guided start leaves the character
 # being created, so the player names the Bonds and the typed skills' specialties, then finishes;
 # the random start rolls the stats, keeps a Normal upbringing and finishes on its own.
 creation:
-  - { id: guided, action: create-protagonist }
-  - { id: random, action: create-protagonist, params: { random: true }, random: true }
+  - { id: guided, action: create-character }
+  - { id: random, action: create-character, params: { random: true }, random: true }
 
 actions:
-  - id: create-protagonist
+  - id: create-character
     tags: [creation]
     available: character.creating
     params:

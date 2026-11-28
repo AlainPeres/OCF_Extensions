@@ -1,6 +1,6 @@
 # Sanity (section 7): a SAN test rolls under current SAN; success loses the first amount ("0/1D4"),
 # failure the second. A critical success loses the least possible, a fumble the most. Reaching the
-# Breaking Point gives a disorder and resets it to SAN − POW; at 0 SAN the Protagonist is
+# Breaking Point gives a disorder and resets it to SAN − POW; at 0 SAN the character is
 # irretrievably insane. SAN never rises above its Maximum (99 − Unnatural).
 actions:
   - id: sanity-test

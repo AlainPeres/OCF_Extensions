@@ -8,6 +8,10 @@
 # (checks, combat, health, dangers, the long-term action, progression) wait for the character.
 display:
   groups:
+    - id: act-gear
+      kind: actions
+      priority: 26
+      members: { type: action, where: "'gear' in item.tags" }
     - id: act-checks
       kind: actions
       priority: 20

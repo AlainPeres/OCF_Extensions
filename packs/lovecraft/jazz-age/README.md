@@ -17,7 +17,7 @@ the license, its section 15 and the Product Identity statement).
 - combat: attacks with the weapon's skill, damage and the damage bonus, Lethality, armor and armor
   piercing; the example weapons and armor; healing;
 - Sanity tests and losses, the Breaking Point and disorders;
-- creation, guided and random (`create-protagonist`).
+- creation, guided and random (`create-character`).
 
 Not yet modelled: opposed tests and pursuits, the effects of disorders, adapting and projecting onto
 Bonds, community bond trade-ins, downtime, rituals and supernatural effects, creatures.

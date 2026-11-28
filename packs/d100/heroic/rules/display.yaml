@@ -4,6 +4,10 @@
 # Magic spell and a rank in a religion): the actions of play wait for the character.
 display:
   groups:
+    - id: act-gear
+      kind: actions
+      priority: 27
+      members: { type: action, where: "'gear' in item.tags" }
     - id: act-tests
       kind: actions
       priority: 20

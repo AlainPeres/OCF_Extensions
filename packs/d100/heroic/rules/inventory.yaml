@@ -1,0 +1,82 @@
+# Equipment after creation: acquire-item gives one of the pack's weapons, armour or
+# general items (bought, found, given), picked from its kind's list; bought, its cost (in silver
+# pieces, times the quantity) comes from the character's money.
+# drop-item, on each carried item, gets rid of it (all of it, or some of a stack).
+actions:
+  - id: acquire-item
+    tags: [gear]
+    params:
+      kind: { type: enum, values: [weapon, armour, gear], default: weapon }
+      quantity: { type: integer, default: 1, min: 1 }
+      equip: { type: boolean, default: true }
+      # Pay its cost (in silver pieces) from the character's money.
+      pay: { type: boolean, default: false }
+    results: [acquired, not-enough-money]
+    steps:
+      - id: weapon
+        kind: choice
+        when: "params.kind == 'weapon'"
+        options: { content: { type: weapon, where: '!item.natural' } }
+      - id: armour
+        kind: choice
+        when: "params.kind == 'armour'"
+        options: { content: { type: armour } }
+      - id: gear
+        kind: choice
+        when: "params.kind == 'gear'"
+        options: { content: { type: gear } }
+      - id: picked
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              item: >-
+                has(steps.weapon) ? steps.weapon.picked
+                  : has(steps.armour) ? steps.armour.picked
+                  : has(steps.gear) ? steps.gear.picked : ''
+              cost: >-
+                (has(steps.weapon) ? steps.weapon.item.cost
+                  : has(steps.armour) ? steps.armour.item.cost
+                  : has(steps.gear) ? steps.gear.item.cost : 0)
+                  * params.quantity
+      - id: broke
+        kind: outcome
+        when: params.pay && money.silver < flags.cost
+        result: "'not-enough-money'"
+        data:
+          cost: flags.cost
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            when: "params.kind != 'gear'"
+            entry: { item: flags.item, quantity: params.quantity, equipped: params.equip }
+          # General items aren't equippable: no equipped at all.
+          - type: addItem
+            when: "params.kind == 'gear'"
+            entry: { item: flags.item, quantity: params.quantity }
+          - { type: adjust, field: money.silver, by: -flags.cost, when: params.pay }
+      - id: result
+        kind: outcome
+        result: "'acquired'"
+
+  - id: drop-item
+    tags: [gear]
+    params:
+      # How many of a stack; 0, the whole of it.
+      quantity: { type: integer, default: 0, min: 0 }
+    results: [dropped]
+    steps:
+      - id: drop
+        kind: changes
+        changes:
+          - type: removeItem
+            entry: self
+            when: params.quantity == 0 || params.quantity >= self.quantity
+          - type: adjustQuantity
+            entry: self
+            by: -params.quantity
+            when: params.quantity > 0 && params.quantity < self.quantity
+      - id: result
+        kind: outcome
+        result: "'dropped'"

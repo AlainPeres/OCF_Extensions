@@ -2,6 +2,8 @@
 # penny is 0.1, a lead bit 0.02). Items too small or light to have an ENC have 0.
 contentTypes:
   gear:
+    actions:
+      - use: drop-item
     carried: true
     fields:
       enc: { type: integer, default: 0, min: 0 }

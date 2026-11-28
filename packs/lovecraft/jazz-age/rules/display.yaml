@@ -1,7 +1,11 @@
-# How a sheet shows the Protagonist (display hints, never part of the calculations): the fields by
+# How a sheet shows the character (display hints, never part of the calculations): the fields by
 # theme, the actions by theme (the creation's only while creating).
 display:
   groups:
+    - id: act-gear
+      kind: actions
+      priority: 26
+      members: { type: action, where: "'gear' in item.tags" }
     - id: identity
       kind: fields
       priority: 1

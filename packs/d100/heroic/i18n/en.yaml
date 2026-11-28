@@ -1431,3 +1431,23 @@ groups.act-social.label: Social combat
 groups.act-magic.label: Magic
 groups.act-advancement.label: Growth
 groups.act-creation.label: Creation
+
+# Equipment after creation (rules/inventory.yaml).
+tags.gear.name: 'Equipment'
+groups.act-gear.label: 'Equipment'
+actions.acquire-item.name: 'Acquire an item'
+actions.acquire-item.params.kind.name: 'Kind'
+actions.acquire-item.params.kind.values.weapon.name: 'Weapon'
+actions.acquire-item.params.kind.values.armour.name: 'Armour'
+actions.acquire-item.params.kind.values.gear.name: 'General item'
+actions.acquire-item.steps.weapon.prompt: 'Weapon'
+actions.acquire-item.steps.armour.prompt: 'Armour'
+actions.acquire-item.steps.gear.prompt: 'General item'
+actions.acquire-item.params.quantity.name: 'Quantity'
+actions.acquire-item.params.equip.name: 'Equipped'
+actions.acquire-item.params.pay.name: 'Pay its cost from the money'
+actions.acquire-item.results.not-enough-money.name: 'Not enough money'
+actions.acquire-item.results.acquired.name: 'Acquired'
+actions.drop-item.name: 'Drop'
+actions.drop-item.params.quantity.name: 'How many (0: all)'
+actions.drop-item.results.dropped.name: 'Dropped'

@@ -38,8 +38,8 @@ skills.occult.name: Occult
 skills.occult.description: The study of the supernatural as understood by human traditions,
   including things like magick, folklore, and secret societies. Use Occult to examine and deduce the
   intent of a ritual, or to identify occult traditions, groups, grimoires, tools, symbols, or
-  legends. Occult can never tell a Protagonist what’s genuinely unnatural and what’s just
-  superstition or mythology. That’s the province of the Unnatural skill.
+  legends. Occult can never tell a character what’s genuinely unnatural and what’s just superstition
+  or mythology. That’s the province of the Unnatural skill.
 skills.archeology.name: Archeology
 skills.archeology.description: The study of physical remains of human cultures. Use it to analyze a
   ruined structure to determine useful information about its purpose long ago or the circumstances
@@ -47,9 +47,9 @@ skills.archeology.description: The study of physical remains of human cultures. 
   the past, Archeology discerns meaning from the artifacts left behind.
 skills.persuade.name: Persuade
 skills.persuade.description: |-
-  Changing another’s deeply held decision or desire. Use Persuade to get your Protagonist’s way when the subject is so stubborn, what your Protagonist wants is so valuable, or the deception is so flagrant that Charisma isn’t enough.
+  Changing another’s deeply held decision or desire. Use Persuade to get your character’s way when the subject is so stubborn, what your character wants is so valuable, or the deception is so flagrant that Charisma isn’t enough.
 
-  With Persuade, your Protagonist might convince a witness that what she saw was innocuous and not unnatural, talk a compound leader into helping you cover up an outbreak to avoid a mass panic, or draw useful information out of an unwilling subject. This skill also allows your Protagonist to resist persuasion and interrogation in opposed Persuade rolls (see OPPOSED TESTS on page 41).
+  With Persuade, your character might convince a witness that what she saw was innocuous and not unnatural, talk a compound leader into helping you cover up an outbreak to avoid a mass panic, or draw useful information out of an unwilling subject. This skill also allows your character to resist persuasion and interrogation in opposed Persuade rolls (see OPPOSED TESTS on page 41).
 skills.art.name: Art
 skills.art.description: 'Expertise at creating or performing a work that sways emotions and
   opinions. It also encompasses knowledge of techniques and trends in your field, and the ability
@@ -62,7 +62,7 @@ skills.pilot.description: 'Piloting, navigating, and captaining waterborne, or a
   vessel type is a separate skill: Airplane, Airship, Small Boat, Ship, etc.'
 skills.athletics.name: Athletics
 skills.athletics.description: |-
-  Your Protagonist trains to get the most out of his or her strength and agility. Strength and Dexterity cover raw physical power and manual dexterity; the Athletics skill represents long practice doing things like running, jumping, climbing, and throwing.
+  Your character trains to get the most out of his or her strength and agility. Strength and Dexterity cover raw physical power and manual dexterity; the Athletics skill represents long practice doing things like running, jumping, climbing, and throwing.
 
   Use Athletics to:
 
@@ -112,7 +112,7 @@ skills.research.description: The ability to find specific information in a large
   pull out buried details in account records, or otherwise locate whatever relevant information lies
   buried.
 skills.disguise.name: Disguise
-skills.disguise.description: Alter your Protagonist’s appearance, voice, posture, body language, and
+skills.disguise.description: Alter your character’s appearance, voice, posture, body language, and
   mannerisms to avoid recognition without drawing attention.
 skills.ride.name: Ride
 skills.ride.description: Handling, training, and riding an animal—horses, donkeys, camels, whatever.
@@ -130,14 +130,14 @@ skills.science.description: 'The deep study of the processes of the world. This 
   Physics, Radio, Zoology, etc.'
 skills.drive.name: Drive
 skills.drive.description: Handling any ground-based vehicle or conveyance safely in a crisis. Unless
-  the Game Moderator says otherwise, every Protagonist can drive safely in normal conditions. Use
-  this skill to keep a vehicle safe in a tense pursuit or on dangerous terrain.
+  the Game Moderator says otherwise, every character can drive safely in normal conditions. Use this
+  skill to keep a vehicle safe in a tense pursuit or on dangerous terrain.
 skills.search.name: Search
 skills.search.description: Finding things that are concealed or obscured from plain sight. Searching
   an abandoned dwelling may not require the Search skill, only time and effort, or a sufficiently
   high INT. Use Search to find an object that was hidden with the Stealth skill or is otherwise so
   well hidden or disguised that it needs an expert. The Game Moderator may roll the Search attempt,
-  so you don’t know whether your Protagonist succeeded or failed.
+  so you don’t know whether your character succeeded or failed.
 skills.firearms.name: Firearms
 skills.firearms.description: Safe and accurate shooting with common firearms in combat. Use it to
   hit a target despite the adrenaline, panic, and shock of violence interfering with hand-eye
@@ -156,14 +156,14 @@ skills.first-aid.description: The initial treatment and stabilization of injurie
 skills.stealth.name: Stealth
 skills.stealth.description: Concealing your presence or activities. Use it to hide a weapon,
   camouflage a position, conceal an occult amulet, pick a pocket, move silently, follow without
-  being seen, or blend into a crowd. A Protagonist attempting Stealth can be detected only by an
+  being seen, or blend into a crowd. A character attempting Stealth can be detected only by an
   opposing Alertness or Search skill (see OPPOSED TESTS on page 41).
 skills.foreign-language.name: Foreign Language
 skills.foreign-language.description: Fluency in another language. Each foreign language is a
-  distinct skill. Having 20% allows halting conversations; at 50% your Protagonist speaks and reads
-  like a native. The greater the skill, the greater the complexity of the information your
-  Protagonist comprehends and the less time it takes. You don’t need to roll a Foreign Language
-  skill unless the Game Moderator says the situation is exceptionally difficult.
+  distinct skill. Having 20% allows halting conversations; at 50% your character speaks and reads
+  like a native. The greater the skill, the greater the complexity of the information your character
+  comprehends and the less time it takes. You don’t need to roll a Foreign Language skill unless the
+  Game Moderator says the situation is exceptionally difficult.
 skills.streetwise.name: Streetwise
 skills.streetwise.description: In cities and towns, there is an entirely separate ‘society’ that
   exists between the criminal classes, the poor, and everybody else that the high-and-mighty would
@@ -197,14 +197,14 @@ skills.history.description: Uncovering facts and theories about human antiquity.
   that nobody without your deep education could find. While Anthropology is about living cultures
   and Archaeology studies the meaning of ancient relics, History is a broad study of humanity.
 skills.swim.name: Swim
-skills.swim.description: 'Most Protagonists can swim for leisure. Use the Swim skill in a dangerous
+skills.swim.description: 'Most characters can swim for leisure. Use the Swim skill in a dangerous
   crisis: going a long distance in choppy water, keeping a friend from drowning, or getting to a
   boat before the tentacled thing below grabs you.'
 skills.insight.name: Insight
 skills.insight.description: |-
   Insight obtains information about a person — especially information the subject would rather conceal — through observation, conversation, or examining patterns of behavior and relationships. Use Insight to recognize signs of dishonesty from verbal cues and body language, gauge attitude and intentions, cultivate sources of information about a subject, determine what it would take to get a subject to cooperate, or recognize clues of what a subject wants to conceal.
 
-  Insight can notice signs of mental illness but Psychoanalyze would be needed to assist with a specific malady. A subject who deliberately tries to deceive your Protagonist can attempt an opposed test comparing their Persuade against your Protagonist’s Insight (see OPPOSED TESTS on page 41).
+  Insight can notice signs of mental illness but Psychoanalyze would be needed to assist with a specific malady. A subject who deliberately tries to deceive your character can attempt an opposed test comparing their Persuade against your character’s Insight (see OPPOSED TESTS on page 41).
 skills.track.name: Track
 skills.track.description: Use this to locate the tracks of a specific creature or person and follow
   them. A test must be made to locate the trail and then again once every ten minutes they are being
@@ -212,13 +212,13 @@ skills.track.description: Use this to locate the tracks of a specific creature o
   what the ground is like, what the weather conditions have been since the tracks were made, etc.
 skills.law.name: Law
 skills.law.description: |-
-  Use this skill to understand and manipulate the power structures that exist within society, to either influence outcomes or bullshit your Protagonist’s way out of trouble.
+  Use this skill to understand and manipulate the power structures that exist within society, to either influence outcomes or bullshit your character’s way out of trouble.
 
   Different societies have their own systems of law – the understanding of each is a separate skill. Because all societies are based on common human behavior, you can attempt to use your Law skill at half chance to navigate the vagaries of a an entirely new and unfamiliar social order.
 skills.unarmed-combat.name: Unarmed Combat
 skills.unarmed-combat.description: Self-defense. A fight between untrained combatants often involves
   more shoving and shouting than real violence. Use Unarmed Combat to hurt or kill an opponent with
-  your Protagonist’s bare hands (or feet, elbows, teeth, or head).
+  your character’s bare hands (or feet, elbows, teeth, or head).
 skills.medicine.name: Medicine
 skills.medicine.description: The study and treatment of injury and illness. Use it to diagnose the
   cause of an injury, disease, or poisoning, identify abnormalities such as toxins or diseases,
@@ -239,7 +239,7 @@ skills.use-gadgets.description: Nobody needs to make a skill roll to use devices
   that are in common use in the era and setting of the game. However, making effective use of
   highly-specialized or technical apparatus is a different question. In the hands on the untrained,
   such devices are at best useless, and at worst dangerous. Use Gadgets is an umbrella skill
-  allowing your Protagonist to successfully use all manner of common technical devices.
+  allowing your character to successfully use all manner of common technical devices.
 archetypes.alienist.name: Alienist / Psychiatrist
 archetypes.antiquarian.name: Antiquarian / Book Dealer
 archetypes.artist.name: Artist / Craftsperson

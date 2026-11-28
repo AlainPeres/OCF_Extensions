@@ -29,6 +29,8 @@ contentTypes:
       # The skill it attacks with, when not its kind's (a creature's bite: Unarmed Combat).
       skill: { type: enum, values: [close, ranged, unarmed] }
     actions:
+      - use: drop-item
+        available: '!item.natural'
       - use: attack
         params:
           skill: "has(item.skill) ? item.skill : item.kind == 'close' ? 'close' : 'ranged'"
@@ -39,6 +41,8 @@ contentTypes:
           modifier: '!item.mechanism'
 
   armour:
+    actions:
+      - use: drop-item
     carried: true
     equippable: true
     fields:

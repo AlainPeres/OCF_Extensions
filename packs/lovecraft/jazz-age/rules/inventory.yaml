@@ -1,0 +1,57 @@
+# Equipment after creation: acquire-item gives one of the pack's weapons or armor
+# (bought with Resources, found, given), picked from its kind's list.
+# drop-item, on each carried item, gets rid of it (all of it, or some of a stack).
+actions:
+  - id: acquire-item
+    tags: [gear]
+    params:
+      kind: { type: enum, values: [weapon, armor], default: weapon }
+      quantity: { type: integer, default: 1, min: 1 }
+      equip: { type: boolean, default: true }
+    results: [acquired]
+    steps:
+      - id: weapon
+        kind: choice
+        when: "params.kind == 'weapon'"
+        options: { content: { type: weapon, where: 'item.id != @weapons.bare-hands-and-feet' } }
+      - id: armor
+        kind: choice
+        when: "params.kind == 'armor'"
+        options: { content: { type: armor } }
+      - id: picked
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              item: >-
+                has(steps.weapon) ? steps.weapon.picked
+                  : has(steps.armor) ? steps.armor.picked : ''
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry: { item: flags.item, quantity: params.quantity, equipped: params.equip }
+      - id: result
+        kind: outcome
+        result: "'acquired'"
+
+  - id: drop-item
+    tags: [gear]
+    params:
+      # How many of a stack; 0, the whole of it.
+      quantity: { type: integer, default: 0, min: 0 }
+    results: [dropped]
+    steps:
+      - id: drop
+        kind: changes
+        changes:
+          - type: removeItem
+            entry: self
+            when: params.quantity == 0 || params.quantity >= self.quantity
+          - type: adjustQuantity
+            entry: self
+            by: -params.quantity
+            when: params.quantity > 0 && params.quantity < self.quantity
+      - id: result
+        kind: outcome
+        result: "'dropped'"

@@ -1,4 +1,4 @@
-# Bonds (2.8): the people and communities the Protagonist fights to protect, as many as the
+# Bonds (2.8): the people and communities the character fights to protect, as many as the
 # Archetype says. An Individual Bond starts at CHA and never goes above it; a Community Bond starts
 # at half the Resources rating (at most 20). A Bond at 0 is broken. Each Bond is a copy: its name
 # (who or which community), its kind and its score.

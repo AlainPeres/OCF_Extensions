@@ -19,6 +19,11 @@ const slug = (s) =>
     .replace(/\(type\)/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+// The SRD's "Protagonist" is "character" in this pack: capitalized at a sentence's start.
+const ourWord = (l) =>
+  l
+    .replace(/(^|[.!?:]\s+|"|\()Protagonist(s?)\b/g, (_, pre, pl) => `${pre}Character${pl}`)
+    .replace(/\bProtagonist(s?)\b/g, (_, pl) => `character${pl}`);
 // Markdown emphasis, headings and highlights stripped.
 const plain = (l) =>
   l
@@ -75,7 +80,7 @@ for (const l of section('Base Ratings for Skills', '2.10.2 How Skills Work'))
 }
 for (const s of skills.values()) {
   texts[`${s.id}.name`] = s.name;
-  if (s.text?.length) texts[`${s.id}.description`] = s.text.join('\n\n');
+  if (s.text?.length) texts[`${s.id}.description`] = ourWord(s.text.join('\n\n'));
   else report.push(`skill ${s.name}: no description`);
 }
 

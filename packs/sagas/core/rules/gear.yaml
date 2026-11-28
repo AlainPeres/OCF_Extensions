@@ -32,6 +32,8 @@ contentTypes:
       # A natural weapon's attack score (the bestiary's), set by the creature start.
       score: { type: integer, default: 0, min: 0 }
     actions:
+      - use: drop-item
+        available: '!item.natural'
       - use: natural-attack
         available: item.natural
         params:
@@ -43,6 +45,8 @@ contentTypes:
           dmax: item.dmax
 
   armor:
+    actions:
+      - use: drop-item
     carried: true
     equippable: true
     fields:

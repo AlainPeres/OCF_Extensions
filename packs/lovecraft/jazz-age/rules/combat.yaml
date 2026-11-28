@@ -3,7 +3,7 @@
 # (never below 0). A weapon with a Lethality rating instead kills a human target outright when a
 # 1D100 roll is under it; otherwise its two dice add up as damage (a critical doubles the rating and
 # that damage). Armor reduces damage by its rating, less the weapon's armor piercing; the best
-# armor worn counts. At 2 HP or fewer the Protagonist falls unconscious, at 0 dies.
+# armor worn counts. At 2 HP or fewer the character falls unconscious, at 0 dies.
 fields:
   armor.worn: { type: integer, formula: '0' }
 
@@ -19,6 +19,8 @@ contentTypes:
       damageBonus: { type: boolean, default: false }
       armorPiercing: { type: integer, default: 0, min: 0 }
     actions:
+      - use: drop-item
+        available: 'item.id != @weapons.bare-hands-and-feet'
       - use: attack
         params:
           skill: item.skill
@@ -28,6 +30,8 @@ contentTypes:
           lethality: 'has(item.lethality) ? item.lethality : 0'
           bonus: item.damageBonus
   armor:
+    actions:
+      - use: drop-item
     carried: true
     equippable: true
     fields:
@@ -36,7 +40,37 @@ contentTypes:
     effects:
       - { id: armor, target: armor.worn, op: atLeast, value: item.armor }
 
+# Every character has bare hands and feet (Unarmed Combat, 1D4−1 plus the damage bonus): a
+# standard copy, on every sheet with its attack and damage.
+standardCopies:
+  - { type: weapon, where: 'item.id == @weapons.bare-hands-and-feet' }
+
 actions:
+  # Damage inflicted without a weapon on the sheet (an improvised one, or the GM's): its dice or
+  # Lethality, the damage bonus for hand-to-hand, doubled by a critical hit.
+  - id: inflict-damage
+    tags: [combat]
+    params:
+      dice: { type: dice, default: 1d4 }
+      lethality: { type: integer, default: 0, min: 0 }
+      bonus: { type: boolean, default: false }
+      critical: { type: boolean, default: false }
+    results: [damage, lethal]
+    steps:
+      - id: hit
+        kind: action
+        use: damage
+        params:
+          dice: params.dice
+          lethality: params.lethality
+          bonus: params.bonus
+          critical: params.critical
+      - id: result
+        kind: outcome
+        result: steps.hit.result
+        data:
+          damage: steps.hit.data.damage
+
   # An attack: the weapon's skill, the difficulty from the combat modifiers.
   - id: attack
     tags: [combat]
@@ -89,7 +123,7 @@ actions:
             * (params.critical ? 2 : 1)
 
   # Damage taken: less the armor worn (its rating less the armor piercing), unless it ignores
-  # armor; a lethal hit drops the Protagonist to 0 HP.
+  # armor; a lethal hit drops the character to 0 HP.
   - id: take-damage
     tags: [combat, health]
     params:
