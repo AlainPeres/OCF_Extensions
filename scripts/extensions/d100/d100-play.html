@@ -702,7 +702,7 @@
           ? weapons
               .map(
                 (c) =>
-                  `<tr><td>${esc(c.label)}${c.equipped ? '' : ' <span class="muted">(not ready)</span>'}</td><td class="num"><button class="small" data-attack="${esc(c.id)}">Attack</button> <button class="small" data-damage="${esc(c.id)}">Damage</button></td></tr>`,
+                  `<tr><td>${esc(c.label)}${c.equipped ? '' : ' <span class="muted">(not ready)</span>'}</td><td class="num"><button class="small" data-attack="${esc(c.id)}">Attack</button> <button class="small" data-damage="${esc(c.id)}">Damage</button> <button class="small" data-drop="${esc(c.id)}" title="Get rid of it">Drop</button></td></tr>`,
               )
               .join('')
           : '<tr><td class="muted">No weapon.</td></tr>';
@@ -892,8 +892,13 @@
           (c) => c.where === 'inventory' && !['weapon', 'store'].includes(tid(c)),
         );
         $('gear').innerHTML = items.length
-          ? `<table>${items.map((c) => `<tr><td>${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}</td><td class="muted">${tid(c) === 'armour' ? (c.equipped ? 'worn' : 'not worn') : ''}</td></tr>`).join('')}</table>`
+          ? `<table>${items.map((c) => `<tr><td>${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}</td><td class="muted">${tid(c) === 'armour' ? (c.equipped ? 'worn' : 'not worn') : ''}</td><td class="num"><button class="small" data-drop="${esc(c.id)}" title="Get rid of it (a stack: how many in the form)">Drop</button></td></tr>`).join('')}</table>`
           : '<p class="muted">Nothing.</p>';
+        // Getting rid of an item (drop-item); acquiring one is among the actions (Equipment).
+        for (const el of [$('gear'), $('weapons')])
+          el.querySelectorAll('[data-drop]').forEach(
+            (b) => (b.onclick = () => run('drop-item', {}, b.dataset.drop)),
+          );
       }
 
       // ---- Input fields (hit points, magic points spent, states…), a `set` each
