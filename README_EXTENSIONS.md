@@ -507,6 +507,9 @@ section 15 in `pack.yaml`, the bestiary's line included). Mechanics live in `rul
   the second a quarter, the third an eighth), a neighboring skill (4.5: half its total) and a
   skill used at the same time (4.6: the weaker total).
 - **`species.yaml`**: the species of a player character ([below](#species-rulesspeciesyaml)).
+- **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, natural weapons aside,
+  or an armor or shield, of the universe's technological level: its kind, then the item picked)
+  and `drop-item` on each weapon and protection.
 - **`creatures.yaml`**: creature sheets, for the referee ([below](#creatures-rulescreaturesyaml)).
 - **`tags.yaml`**: the tags `advancement`, `characteristic`, `check`, `combat`, `creation`,
   `damage`, `danger`, `health` and `secondary-bonus`.
@@ -715,7 +718,8 @@ come from the engine.
     characteristic and filtered (all, points spent, total > 0), with one row per specialty;
   - weapons with attack, damage and parry, DMAX, AP and range (a creature's attack at its own
     score, without parry); extra dice (bursts, bullets) and charge for the damage; help,
-    neighboring and simultaneous skills for skill rolls;
+    neighboring and simultaneous skills for skill rolls; Drop on each weapon and protection,
+    and Acquire (a weapon or a protection of the universe's level), through the pack's actions;
   - combat: initiative (kept for the fight), Reflex Dodge, Dodge, martial arts (style, strike and
     projection damage), the combat modifiers among the situations;
   - dangers: fall, holding one's breath and suffocation, flames, explosion; a long-term action
@@ -876,6 +880,10 @@ The D100 heroic sheet ([below](#the-d100-heroic-tools)) and the universal sheet 
   audience a success, +/-10 on a critical or fumble, -20% after a failure) and `oratory-defence`
   (the defending orator's result), `intimidate` (a test, its one modifier) and
   `social-exchange` (a prolonged social combat's score); -20% beyond two metres unless a Master.
+- **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, natural ones aside,
+  an armour or a general item: its kind, then the item picked; with `pay`, its cost times the
+  quantity comes from the money, else "not enough money") and `drop-item` on each one (all of
+  it, or some of a stack).
 - **`gear.yaml`**, **`display.yaml`**, **`tags.yaml`**: general items (ENC, cost, what a
   container holds); the sheet's groups, fields and actions (tests, combat, health and rest,
   dangers and travel, social combat, magic, growth, creation); the tags.
@@ -998,7 +1006,8 @@ characters of `examples/characters/` that use `d100-heroic` and saves to `extens
     options shared by every test: difficulty, magic and other modifiers, assistance.
   - Combat: each weapon's Attack and Damage (aim, critical, Great Attack, charge, thrown),
     unarmed attack, Dodge and Parry (defences already made), taking damage (ignoring armour,
-    Pierce), and the situations the pack offers, as checkboxes.
+    Pierce), and the situations the pack offers, as checkboxes. Each weapon and item has Drop;
+    Acquire an item is among the other actions (Equipment).
   - Magic: each spell's actions (cast, raise, regain), with the casting options (under duress, on
     oneself, magnitude; Sorcery's magnitude, duration, range and focus); the spells on the
     character, each with End; the stores, with Draw and Refill.
@@ -1042,18 +1051,22 @@ pack's own line, and the Product Identity statement).
 - **`combat.yaml`**: weapons (skill, damage dice or Lethality, the damage bonus, armor piercing)
   and armor; `attack` (the weapon's skill), `damage` (dice and bonus, or a Lethality roll whose
   failure deals the two dice's sum; doubled by a critical), `take-damage` (the best armor worn,
-  less armor piercing).
+  less armor piercing). Bare hands and feet are a standard copy, on every sheet with their
+  attack and damage; `inflict-damage` deals damage without a weapon on the sheet (an improvised
+  one, or the GM's dice or Lethality).
 - **`health.yaml`**: `healing-received` (first aid or treatment, 1D4, as the healer's test
   went), `recuperate` (CON×5, 1 HP a day), Willpower spent and regained.
 - **`sanity.yaml`**: `sanity-test` (the loss on a success and on a failure; a critical loses the
   least, a fumble the most; the Breaking Point gives a disorder and resets), `regain-sanity`.
-- **`creation.yaml`**: `create-protagonist`, guided and random, in the book's order: the
+- **`creation.yaml`**: `create-character`, guided and random, in the book's order: the
   upbringing, the stats (72 points or 4D6 drop the lowest, placed at will), the Harsh bonuses,
   SAN and the Breaking Point, the archetype (its skills, those chosen from its list, its
   Resources, its Bonds at CHA), the adversity picks (1 or 2, +20 to First Aid, Military
   Training, Regional Lore or Survival), Resources traded for bonus picks, the ten bonus picks
-  (+20, 80% at most, never Unnatural). The guided start leaves the Protagonist being created, to
+  (+20, 80% at most, never Unnatural). The guided start leaves the character being created, to
   name the Bonds and specialties, then `finish-creation`; the random start finishes.
+- **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, bare hands aside, or
+  an armor: its kind, then the item picked) and `drop-item` on each one.
 - **`display.yaml`**, **`identity.yaml`**, **`tags.yaml`**: the sheet's field and action groups,
   the free text (name, age, home, motivations, disorders, equipment), the tags.
 
@@ -1067,7 +1080,7 @@ example weapons (20) and armor (3); and the Bond item. Run it again after changi
 node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
 ```
 
-`examples/characters/extensions/jazz-test.yaml` is a Protagonist made by the random start;
+`examples/characters/extensions/jazz-test.yaml` is a character made by the random start;
 `lovecraft-jazz-age-mx0iotmx.yaml` one made in the sheet by the guided start, still being created.
 
 ### Not yet modelled
