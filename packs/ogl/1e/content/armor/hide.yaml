@@ -1,0 +1,12 @@
+id: armor.hide
+type: armor
+tags:
+  - medium
+fields:
+  category: medium
+  bonus: 4
+  maxDex: 4
+  checkPenalty: 3
+  spellFailure: 20
+  weight: 25
+  cost: 15

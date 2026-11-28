@@ -1,0 +1,20 @@
+id: weapons.flail-dire
+type: weapon
+tags:
+  - exotic
+  - melee
+  - two-handed
+  - disarm
+  - double
+  - trip
+fields:
+  category: exotic
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 10
+  cost: 90

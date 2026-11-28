@@ -1,0 +1,6 @@
+id: gear.cleric-s-vestments
+type: gear
+fields:
+  category: clothing
+  cost: 5
+  weight: 6

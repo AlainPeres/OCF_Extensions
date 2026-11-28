@@ -1,0 +1,6 @@
+id: gear.lantern-hooded
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 7
+  weight: 2

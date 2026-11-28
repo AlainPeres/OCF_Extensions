@@ -1,0 +1,18 @@
+id: weapons.dagger
+type: weapon
+tags:
+  - simple
+  - melee
+  - light
+  - thrown
+fields:
+  category: simple
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 19
+  multiplier: 2
+  range: 10
+  damageType: P or S
+  weight: 1
+  cost: 2

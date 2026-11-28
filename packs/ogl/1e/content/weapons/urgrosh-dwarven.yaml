@@ -1,0 +1,19 @@
+id: weapons.urgrosh-dwarven
+type: weapon
+tags:
+  - exotic
+  - melee
+  - two-handed
+  - brace
+  - double
+fields:
+  category: exotic
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: P or S
+  weight: 12
+  cost: 50

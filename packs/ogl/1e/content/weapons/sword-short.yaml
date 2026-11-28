@@ -1,0 +1,17 @@
+id: weapons.sword-short
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: P
+  weight: 2
+  cost: 10

@@ -1,0 +1,12 @@
+id: armor.shield-tower
+type: armor
+tags:
+  - tower
+fields:
+  category: tower
+  bonus: 4
+  maxDex: 2
+  checkPenalty: 10
+  spellFailure: 50
+  weight: 45
+  cost: 30

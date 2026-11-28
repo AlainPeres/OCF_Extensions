@@ -1,0 +1,18 @@
+id: weapons.sap
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+  - nonlethal
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 2
+  cost: 1

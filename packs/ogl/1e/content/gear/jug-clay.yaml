@@ -1,0 +1,6 @@
+id: gear.jug-clay
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 0.03
+  weight: 9

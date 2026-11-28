@@ -1,0 +1,6 @@
+id: gear.artisan-s-tools
+type: gear
+fields:
+  category: tool
+  cost: 5
+  weight: 5

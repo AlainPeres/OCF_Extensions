@@ -1,0 +1,12 @@
+id: armor.shield-heavy-wooden
+type: armor
+tags:
+  - shield
+fields:
+  category: shield
+  bonus: 2
+  maxDex: 99
+  checkPenalty: 2
+  spellFailure: 15
+  weight: 10
+  cost: 7

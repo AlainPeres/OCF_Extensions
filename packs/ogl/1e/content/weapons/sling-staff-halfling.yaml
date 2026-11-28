@@ -1,0 +1,17 @@
+id: weapons.sling-staff-halfling
+type: weapon
+tags:
+  - exotic
+  - ranged
+fields:
+  category: exotic
+  use: ranged
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 3
+  range: 80
+  damageType: B —
+  weight: 3
+  cost: 20
+  ammunition: bullets

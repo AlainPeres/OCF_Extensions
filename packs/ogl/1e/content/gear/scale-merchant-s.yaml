@@ -1,0 +1,6 @@
+id: gear.scale-merchant-s
+type: gear
+fields:
+  category: tool
+  cost: 2
+  weight: 1

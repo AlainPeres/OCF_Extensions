@@ -1,0 +1,8 @@
+id: gear.arrows
+type: gear
+fields:
+  category: ammunition
+  cost: 0.05
+  weight: 0.15
+  bundle: 20
+  ammunition: arrows

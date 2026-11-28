@@ -1,0 +1,17 @@
+id: weapons.dagger-punching
+type: weapon
+tags:
+  - simple
+  - melee
+  - light
+fields:
+  category: simple
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: P
+  weight: 1
+  cost: 2

@@ -1,0 +1,6 @@
+id: gear.noble-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 75
+  weight: 10

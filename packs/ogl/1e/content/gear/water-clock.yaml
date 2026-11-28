@@ -1,0 +1,6 @@
+id: gear.water-clock
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 1000
+  weight: 200

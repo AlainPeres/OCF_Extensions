@@ -1,0 +1,17 @@
+id: weapons.crossbow-repeating-light
+type: weapon
+tags:
+  - exotic
+  - ranged
+fields:
+  category: exotic
+  use: ranged
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 19
+  multiplier: 2
+  range: 80
+  damageType: P
+  weight: 6
+  cost: 250
+  ammunition: bolts

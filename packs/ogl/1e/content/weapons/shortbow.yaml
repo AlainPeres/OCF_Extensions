@@ -1,0 +1,17 @@
+id: weapons.shortbow
+type: weapon
+tags:
+  - martial
+  - ranged
+fields:
+  category: martial
+  use: ranged
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 3
+  range: 60
+  damageType: P
+  weight: 2
+  cost: 30
+  ammunition: arrows

@@ -1,0 +1,6 @@
+id: gear.disguise-kit
+type: gear
+fields:
+  category: tool
+  cost: 50
+  weight: 8

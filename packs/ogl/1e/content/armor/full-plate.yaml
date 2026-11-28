@@ -1,0 +1,13 @@
+id: armor.full-plate
+type: armor
+tags:
+  - heavy
+  - metal
+fields:
+  category: heavy
+  bonus: 9
+  maxDex: 1
+  checkPenalty: 6
+  spellFailure: 35
+  weight: 50
+  cost: 1500

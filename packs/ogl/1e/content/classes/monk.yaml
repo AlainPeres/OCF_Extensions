@@ -30,6 +30,16 @@ fields:
     - profession
     - ride
     - swim
+  kit:
+    - weapons.quarterstaff
+    - weapons.sling
+  kitGear:
+    - gear.bullets
+    - gear.backpack-empty
+  kitGearQuantity:
+    - 10
+    - 1
+  outfit: gear.monk-s-outfit
 effects:
   - target: skills.acrobatics.classSkill
     op: set
@@ -73,3 +83,67 @@ effects:
   - target: skills.swim.classSkill
     op: set
     value: true
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.club
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.crossbow-light
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.crossbow-heavy
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.dagger
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.handaxe
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.javelin
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.kama
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.nunchaku
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.quarterstaff
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sai
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shortspear
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sword-short
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shuriken
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.siangham
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sling
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.spear

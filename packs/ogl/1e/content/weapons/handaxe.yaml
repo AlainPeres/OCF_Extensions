@@ -1,0 +1,17 @@
+id: weapons.handaxe
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: S
+  weight: 3
+  cost: 6

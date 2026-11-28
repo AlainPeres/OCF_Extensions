@@ -1,0 +1,17 @@
+id: weapons.longbow-composite
+type: weapon
+tags:
+  - martial
+  - ranged
+fields:
+  category: martial
+  use: ranged
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 3
+  range: 110
+  damageType: P
+  weight: 3
+  cost: 100
+  ammunition: arrows

@@ -1,0 +1,16 @@
+id: weapons.scimitar
+type: weapon
+tags:
+  - martial
+  - melee
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 18
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 4
+  cost: 15

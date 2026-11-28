@@ -1,0 +1,6 @@
+id: gear.climber-s-kit
+type: gear
+fields:
+  category: tool
+  cost: 80
+  weight: 5

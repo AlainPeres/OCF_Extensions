@@ -1,0 +1,6 @@
+id: gear.thunderstone
+type: gear
+fields:
+  category: substance
+  cost: 30
+  weight: 1

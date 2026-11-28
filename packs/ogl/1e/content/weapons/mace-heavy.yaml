@@ -1,0 +1,16 @@
+id: weapons.mace-heavy
+type: weapon
+tags:
+  - simple
+  - melee
+fields:
+  category: simple
+  use: one-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 8
+  cost: 12

@@ -31,6 +31,15 @@ fields:
     - profession
     - ride
     - spellcraft
+  kit:
+    - weapons.shortbow
+    - weapons.dagger
+    - armor.leather
+  kitGear:
+    - gear.arrows
+  kitGearQuantity:
+    - 20
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.climb.classSkill
     op: set
@@ -75,5 +84,20 @@ effects:
     op: set
     value: true
   - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.martial
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiency.medium
+    op: set
+    value: true
+  - target: proficiency.shield
     op: set
     value: true

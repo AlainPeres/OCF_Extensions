@@ -44,6 +44,12 @@ fields:
     - profession
     - sleightOfHand
     - spellcraft
+  kit:
+    - weapons.rapier
+    - armor.leather
+  kitGear: []
+  kitGearQuantity: []
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.acrobatics.classSkill
     op: set
@@ -129,3 +135,36 @@ effects:
   - target: skills.useMagicDevice.classSkill
     op: set
     value: true
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiency.shield
+    op: set
+    value: true
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.longsword
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.rapier
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sap
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sword-short
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shortbow
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.whip

@@ -1,0 +1,17 @@
+id: weapons.kukri
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 18
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 2
+  cost: 8

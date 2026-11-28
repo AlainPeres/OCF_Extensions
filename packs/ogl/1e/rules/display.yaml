@@ -50,9 +50,25 @@ display:
           type: field,
           where: "'skill-ranks' in item.tags || item.id in [@skills.ranksAvailable, @skills.ranksSpent, @skills.ranksLeft, @skills.craft.specialty, @skills.perform.specialty, @skills.profession.specialty, @feats.total, @abilities.increases]",
         }
-    - id: notes
+    - id: equipment
       kind: fields
       priority: 8
+      members:
+        {
+          type: field,
+          where: 'item.id in [@armor.maxDex, @armor.checkPenalty, @armor.spellFailure, @armor.weight, @armor.nonproficient, @carrying.weight, @carrying.light, @carrying.medium, @carrying.heavy, @carrying.load, @speed.slowed]',
+        }
+    - id: proficiencies
+      kind: fields
+      priority: 9
+      members:
+        {
+          type: field,
+          where: 'item.id in [@proficiency.simple, @proficiency.martial, @proficiencies.weapons, @proficiency.light, @proficiency.medium, @proficiency.heavy, @proficiency.shield, @proficiency.tower]',
+        }
+    - id: notes
+      kind: fields
+      priority: 10
       members: { type: field, where: 'item.id in [@identity.notes]' }
 
     - id: act-checks
@@ -70,6 +86,11 @@ display:
       priority: 22
       showWhen: '!character.creating'
       members: { type: action, where: "'health' in item.tags" }
+    - id: act-gear
+      kind: actions
+      priority: 22
+      showWhen: '!character.creating'
+      members: { type: action, where: "'gear' in item.tags" }
     - id: act-level
       kind: actions
       priority: 23

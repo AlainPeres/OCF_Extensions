@@ -1,0 +1,6 @@
+id: gear.alchemist-s-lab
+type: gear
+fields:
+  category: tool
+  cost: 200
+  weight: 40

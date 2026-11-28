@@ -1,0 +1,6 @@
+id: gear.smokestick
+type: gear
+fields:
+  category: substance
+  cost: 20
+  weight: 0.5

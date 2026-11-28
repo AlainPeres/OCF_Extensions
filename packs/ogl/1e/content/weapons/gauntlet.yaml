@@ -1,0 +1,17 @@
+id: weapons.gauntlet
+type: weapon
+tags:
+  - simple
+  - melee
+  - light
+fields:
+  category: simple
+  use: unarmed
+  damageSmall: 1d2
+  damageMedium: 1d3
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 1
+  cost: 2

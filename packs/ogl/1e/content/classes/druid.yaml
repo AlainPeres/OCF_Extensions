@@ -29,6 +29,15 @@ fields:
     - profession
     - ride
     - swim
+  kit:
+    - weapons.quarterstaff
+    - weapons.sling
+    - armor.leather
+  kitGear:
+    - gear.bullets
+  kitGearQuantity:
+    - 10
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.climb.classSkill
     op: set
@@ -69,3 +78,52 @@ effects:
   - target: skills.swim.classSkill
     op: set
     value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiency.medium
+    op: set
+    value: true
+  - target: proficiency.shield
+    op: set
+    value: true
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.club
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.dagger
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.dart
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.quarterstaff
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.scimitar
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.scythe
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sickle
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shortspear
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sling
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.spear

@@ -1,0 +1,18 @@
+id: weapons.axe-throwing
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+  - thrown
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 2
+  range: 10
+  damageType: S
+  weight: 2
+  cost: 8

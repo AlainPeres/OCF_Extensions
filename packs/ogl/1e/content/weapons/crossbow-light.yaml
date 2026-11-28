@@ -1,0 +1,17 @@
+id: weapons.crossbow-light
+type: weapon
+tags:
+  - simple
+  - ranged
+fields:
+  category: simple
+  use: ranged
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 19
+  multiplier: 2
+  range: 80
+  damageType: P
+  weight: 4
+  cost: 35
+  ammunition: bolts

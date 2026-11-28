@@ -1,0 +1,16 @@
+id: weapons.dart
+type: weapon
+tags:
+  - simple
+  - ranged
+fields:
+  category: simple
+  use: ranged
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 2
+  range: 20
+  damageType: P
+  weight: 0.5
+  cost: 0.5

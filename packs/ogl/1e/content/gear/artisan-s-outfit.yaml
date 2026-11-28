@@ -1,0 +1,6 @@
+id: gear.artisan-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 1
+  weight: 4

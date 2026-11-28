@@ -1,0 +1,8 @@
+id: gear.blowgun-darts
+type: gear
+fields:
+  category: ammunition
+  cost: 0.05
+  weight: 0
+  bundle: 10
+  ammunition: blowgun-darts

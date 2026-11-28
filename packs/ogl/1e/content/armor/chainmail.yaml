@@ -1,0 +1,13 @@
+id: armor.chainmail
+type: armor
+tags:
+  - medium
+  - metal
+fields:
+  category: medium
+  bonus: 6
+  maxDex: 2
+  checkPenalty: 5
+  spellFailure: 30
+  weight: 40
+  cost: 150

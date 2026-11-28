@@ -1,0 +1,6 @@
+id: gear.holy-water-flask
+type: gear
+fields:
+  category: substance
+  cost: 25
+  weight: 1

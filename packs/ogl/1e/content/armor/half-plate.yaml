@@ -1,0 +1,13 @@
+id: armor.half-plate
+type: armor
+tags:
+  - heavy
+  - metal
+fields:
+  category: heavy
+  bonus: 8
+  maxDex: 0
+  checkPenalty: 7
+  spellFailure: 40
+  weight: 50
+  cost: 600

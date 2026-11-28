@@ -1,0 +1,18 @@
+id: weapons.hammer-light
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+  - thrown
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 2
+  range: 20
+  damageType: B
+  weight: 2
+  cost: 1

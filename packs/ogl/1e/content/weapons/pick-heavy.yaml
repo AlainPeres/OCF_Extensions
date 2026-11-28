@@ -1,0 +1,16 @@
+id: weapons.pick-heavy
+type: weapon
+tags:
+  - martial
+  - melee
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 4
+  range: 0
+  damageType: P
+  weight: 6
+  cost: 8

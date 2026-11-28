@@ -1,0 +1,6 @@
+id: gear.spellbook-wizard-s-blank
+type: gear
+fields:
+  category: tool
+  cost: 15
+  weight: 3

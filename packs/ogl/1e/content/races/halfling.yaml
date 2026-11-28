@@ -31,3 +31,12 @@ effects:
   - target: saves.will.total
     op: add
     value: 1
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sling
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sling-staff-halfling
+    when: proficiency.martial

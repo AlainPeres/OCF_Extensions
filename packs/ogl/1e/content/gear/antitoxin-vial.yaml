@@ -1,0 +1,6 @@
+id: gear.antitoxin-vial
+type: gear
+fields:
+  category: substance
+  cost: 50
+  weight: 0

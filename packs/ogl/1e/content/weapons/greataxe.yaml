@@ -1,0 +1,17 @@
+id: weapons.greataxe
+type: weapon
+tags:
+  - martial
+  - melee
+  - two-handed
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 1d10
+  damageMedium: 1d12
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: S
+  weight: 12
+  cost: 20

@@ -1,0 +1,6 @@
+id: gear.peasant-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 0.1
+  weight: 2

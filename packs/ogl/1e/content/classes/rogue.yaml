@@ -37,6 +37,15 @@ fields:
     - perform
     - profession
     - swim
+  kit:
+    - weapons.rapier
+    - weapons.dagger
+    - armor.leather
+  kitGear:
+    - gear.backpack-empty
+  kitGearQuantity:
+    - 1
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.acrobatics.classSkill
     op: set
@@ -101,3 +110,29 @@ effects:
   - target: skills.useMagicDevice.classSkill
     op: set
     value: true
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.crossbow-hand
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.rapier
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sap
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shortbow
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.sword-short

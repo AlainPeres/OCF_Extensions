@@ -1,0 +1,6 @@
+id: gear.sunrod
+type: gear
+fields:
+  category: substance
+  cost: 2
+  weight: 1

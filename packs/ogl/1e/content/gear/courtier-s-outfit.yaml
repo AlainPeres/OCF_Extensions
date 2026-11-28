@@ -1,0 +1,6 @@
+id: gear.courtier-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 30
+  weight: 6

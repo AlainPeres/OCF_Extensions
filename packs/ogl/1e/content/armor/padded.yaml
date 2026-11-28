@@ -1,0 +1,12 @@
+id: armor.padded
+type: armor
+tags:
+  - light
+fields:
+  category: light
+  bonus: 1
+  maxDex: 8
+  checkPenalty: 0
+  spellFailure: 5
+  weight: 10
+  cost: 5

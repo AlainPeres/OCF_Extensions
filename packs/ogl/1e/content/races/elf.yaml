@@ -16,3 +16,32 @@ effects:
   - target: skills.perception.bonus
     op: add
     value: 2
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.longbow
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.longbow-composite
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.longsword
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.rapier
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shortbow
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.shortbow-composite
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.curve-blade-elven
+    when: proficiency.martial

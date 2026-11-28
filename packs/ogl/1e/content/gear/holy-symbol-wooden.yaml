@@ -1,0 +1,6 @@
+id: gear.holy-symbol-wooden
+type: gear
+fields:
+  category: tool
+  cost: 1
+  weight: 0

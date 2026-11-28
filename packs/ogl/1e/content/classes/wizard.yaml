@@ -32,6 +32,16 @@ fields:
     - knowledgeLocal
     - knowledgeNobility
     - profession
+  kit:
+    - weapons.quarterstaff
+    - weapons.dagger
+  kitGear:
+    - gear.spell-component-pouch
+    - gear.backpack-empty
+  kitGearQuantity:
+    - 1
+    - 1
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.appraise.classSkill
     op: set
@@ -81,3 +91,23 @@ effects:
   - target: skills.spellcraft.classSkill
     op: set
     value: true
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.club
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.dagger
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.crossbow-heavy
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.crossbow-light
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.quarterstaff

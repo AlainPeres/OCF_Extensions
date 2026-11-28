@@ -1,0 +1,17 @@
+id: weapons.blowgun
+type: weapon
+tags:
+  - simple
+  - ranged
+fields:
+  category: simple
+  use: ranged
+  damageSmall: 1d1
+  damageMedium: 1d2
+  threat: 20
+  multiplier: 2
+  range: 20
+  damageType: P
+  weight: 1
+  cost: 2
+  ammunition: blowgun-darts

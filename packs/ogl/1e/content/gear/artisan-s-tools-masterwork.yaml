@@ -1,0 +1,6 @@
+id: gear.artisan-s-tools-masterwork
+type: gear
+fields:
+  category: tool
+  cost: 55
+  weight: 5

@@ -1,0 +1,17 @@
+id: weapons.crossbow-heavy
+type: weapon
+tags:
+  - simple
+  - ranged
+fields:
+  category: simple
+  use: ranged
+  damageSmall: 1d8
+  damageMedium: 1d10
+  threat: 19
+  multiplier: 2
+  range: 120
+  damageType: P
+  weight: 8
+  cost: 50
+  ammunition: bolts

@@ -1,0 +1,6 @@
+id: gear.musical-instrument-masterwork
+type: gear
+fields:
+  category: tool
+  cost: 100
+  weight: 3

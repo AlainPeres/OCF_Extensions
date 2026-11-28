@@ -16,3 +16,8 @@ effects:
   - target: skills.perception.bonus
     op: add
     value: 2
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.hammer-gnome-hooked
+    when: proficiency.martial

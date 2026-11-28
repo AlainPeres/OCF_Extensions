@@ -1,0 +1,6 @@
+id: gear.alchemist-s-fire-flask
+type: gear
+fields:
+  category: substance
+  cost: 20
+  weight: 1

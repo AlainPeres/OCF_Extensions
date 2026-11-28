@@ -1,0 +1,20 @@
+id: weapons.chain-spiked
+type: weapon
+tags:
+  - exotic
+  - melee
+  - two-handed
+  - disarm
+  - trip
+  - finesse
+fields:
+  category: exotic
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 2d4
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: P
+  weight: 10
+  cost: 25

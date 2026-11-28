@@ -1,0 +1,6 @@
+id: gear.musical-instrument-common
+type: gear
+fields:
+  category: tool
+  cost: 5
+  weight: 3

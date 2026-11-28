@@ -13,3 +13,28 @@ effects:
   - target: abilities.cha.score
     op: add
     value: -2
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.battleaxe
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.pick-heavy
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.warhammer
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.waraxe-dwarven
+    when: proficiency.martial
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.urgrosh-dwarven
+    when: proficiency.martial
+  - target: speed.steady
+    op: set
+    value: true

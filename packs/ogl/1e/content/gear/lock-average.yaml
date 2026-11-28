@@ -1,0 +1,6 @@
+id: gear.lock-average
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 40
+  weight: 1

@@ -1,0 +1,19 @@
+id: weapons.spear
+type: weapon
+tags:
+  - simple
+  - melee
+  - two-handed
+  - thrown
+  - brace
+fields:
+  category: simple
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 3
+  range: 20
+  damageType: P
+  weight: 6
+  cost: 2

@@ -43,3 +43,27 @@ tags:
   - check.int
   - check.wis
   - check.cha
+  - brace
+  - damage
+  - disarm
+  - double
+  - exotic
+  - finesse
+  - gear
+  - heavy
+  - light
+  - martial
+  - medium
+  - melee
+  - metal
+  - monk
+  - nonlethal
+  - ranged
+  - reach
+  - shield
+  - simple
+  - thrown
+  - tower
+  - trip
+  - two-handed
+  - creation.equipment

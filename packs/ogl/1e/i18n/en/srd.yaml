@@ -599,3 +599,203 @@ classes.ranger.name: Ranger
 classes.rogue.name: Rogue
 classes.sorcerer.name: Sorcerer
 classes.wizard.name: Wizard
+weapons.gauntlet.name: Gauntlet
+weapons.unarmed-strike.name: Unarmed strike
+weapons.dagger.name: Dagger
+weapons.dagger-punching.name: Dagger, punching
+weapons.gauntlet-spiked.name: Gauntlet, spiked
+weapons.mace-light.name: Mace, light
+weapons.sickle.name: Sickle
+weapons.club.name: Club
+weapons.mace-heavy.name: Mace, heavy
+weapons.morningstar.name: Morningstar
+weapons.shortspear.name: Shortspear
+weapons.longspear.name: Longspear
+weapons.quarterstaff.name: Quarterstaff
+weapons.spear.name: Spear
+weapons.blowgun.name: Blowgun
+gear.blowgun-darts.name: Blowgun darts
+weapons.crossbow-heavy.name: Crossbow, heavy
+gear.bolts.name: Crossbow bolts
+weapons.crossbow-light.name: Crossbow, light
+weapons.dart.name: Dart
+weapons.javelin.name: Javelin
+weapons.sling.name: Sling
+gear.bullets.name: Sling bullets
+weapons.axe-throwing.name: Axe, throwing
+weapons.hammer-light.name: Hammer, light
+weapons.handaxe.name: Handaxe
+weapons.kukri.name: Kukri
+weapons.pick-light.name: Pick, light
+weapons.sap.name: Sap
+weapons.starknife.name: Starknife
+weapons.sword-short.name: Sword, short
+weapons.battleaxe.name: Battleaxe
+weapons.flail.name: Flail
+weapons.longsword.name: Longsword
+weapons.pick-heavy.name: Pick, heavy
+weapons.rapier.name: Rapier
+weapons.scimitar.name: Scimitar
+weapons.trident.name: Trident
+weapons.warhammer.name: Warhammer
+weapons.falchion.name: Falchion
+weapons.glaive.name: Glaive
+weapons.greataxe.name: Greataxe
+weapons.greatclub.name: Greatclub
+weapons.flail-heavy.name: Flail, heavy
+weapons.greatsword.name: Greatsword
+weapons.guisarme.name: Guisarme
+weapons.halberd.name: Halberd
+weapons.lance.name: Lance
+weapons.ranseur.name: Ranseur
+weapons.scythe.name: Scythe
+weapons.longbow.name: Longbow
+gear.arrows.name: Arrows
+weapons.longbow-composite.name: Longbow, composite
+weapons.shortbow.name: Shortbow
+weapons.shortbow-composite.name: Shortbow, composite
+weapons.kama.name: Kama
+weapons.nunchaku.name: Nunchaku
+weapons.sai.name: Sai
+weapons.siangham.name: Siangham
+weapons.sword-bastard.name: Sword, bastard
+weapons.waraxe-dwarven.name: Waraxe, dwarven
+weapons.whip.name: Whip
+weapons.axe-orc-double.name: Axe, orc double
+weapons.chain-spiked.name: Chain, spiked
+weapons.curve-blade-elven.name: Curve blade, elven
+weapons.flail-dire.name: Flail, dire
+weapons.hammer-gnome-hooked.name: Hammer, gnome hooked
+weapons.sword-two-bladed.name: Sword, two-bladed
+weapons.urgrosh-dwarven.name: Urgrosh, dwarven
+weapons.bolas.name: Bolas
+weapons.crossbow-hand.name: Crossbow, hand
+weapons.crossbow-repeating-heavy.name: Crossbow, repeating heavy
+weapons.crossbow-repeating-light.name: Crossbow, repeating light
+weapons.shuriken.name: Shuriken (5)
+weapons.sling-staff-halfling.name: Sling staff, halfling
+armor.padded.name: Padded
+armor.leather.name: Leather
+armor.studded-leather.name: Studded leather
+armor.chain-shirt.name: Chain shirt
+armor.hide.name: Hide
+armor.scale-mail.name: Scale mail
+armor.chainmail.name: Chainmail
+armor.breastplate.name: Breastplate
+armor.splint-mail.name: Splint mail
+armor.banded-mail.name: Banded mail
+armor.half-plate.name: Half-plate
+armor.full-plate.name: Full plate
+armor.buckler.name: Buckler
+armor.shield-light-wooden.name: Shield, light wooden
+armor.shield-light-steel.name: Shield, light steel
+armor.shield-heavy-wooden.name: Shield, heavy wooden
+armor.shield-heavy-steel.name: Shield, heavy steel
+armor.shield-tower.name: Shield, tower
+gear.backpack-empty.name: Backpack (empty)
+gear.barrel-empty.name: Barrel (empty)
+gear.basket-empty.name: Basket (empty)
+gear.bedroll.name: Bedroll
+gear.bell.name: Bell
+gear.blanket-winter.name: Blanket, winter
+gear.block-and-tackle.name: Block and tackle
+gear.bottle-glass.name: Bottle, glass
+gear.bucket-empty.name: Bucket (empty)
+gear.caltrops.name: Caltrops
+gear.candle.name: Candle
+gear.canvas-sq-yd.name: Canvas (sq. yd.)
+gear.case-map-or-scroll.name: Case, map or scroll
+gear.chain-10-ft.name: Chain (10 ft.)
+gear.chalk-1-piece.name: Chalk, 1 piece
+gear.chest-empty.name: Chest (empty)
+gear.crowbar.name: Crowbar
+gear.firewood-per-day.name: Firewood (per day)
+gear.fishhook.name: Fishhook
+gear.fishing-net-25-sq-ft.name: Fishing net, 25 sq. ft.
+gear.flask-empty.name: Flask (empty)
+gear.flint-and-steel.name: Flint and steel
+gear.grappling-hook.name: Grappling hook
+gear.hammer.name: Hammer
+gear.hourglass.name: Hourglass
+gear.ink-1-oz-vial.name: Ink (1 oz. vial)
+gear.inkpen.name: Inkpen
+gear.jug-clay.name: Jug, clay
+gear.ladder-10-foot.name: Ladder, 10-foot
+gear.lamp-common.name: Lamp, common
+gear.lantern-bullseye.name: Lantern, bullseye
+gear.lantern-hooded.name: Lantern,hooded
+gear.lock-simple.name: Lock, simple
+gear.lock-average.name: Lock, average
+gear.lock-good.name: Lock, good
+gear.lock-superior.name: Lock, superior
+gear.manacles.name: Manacles
+gear.manacles-masterwork.name: Manacles, masterwork
+gear.mirror-small-steel.name: Mirror, small steel
+gear.mug-tankard-clay.name: Mug/Tankard, clay
+gear.oil-1-pint-flask.name: Oil (1-pint flask)
+gear.paper-sheet.name: Paper (sheet)
+gear.parchment-sheet.name: Parchment (sheet)
+gear.pick-miner-s.name: Pick, miner's
+gear.pitcher-clay.name: Pitcher, clay
+gear.piton.name: Piton
+gear.pole-10-foot.name: Pole, 10-foot
+gear.pot-iron.name: Pot, iron
+gear.pouch-belt-empty.name: Pouch, belt (empty)
+gear.ram-portable.name: Ram, portable
+gear.rations-trail-per-day.name: Rations, trail (per day)
+gear.rope-hemp-50-ft.name: Rope, hemp (50 ft.)
+gear.rope-silk-50-ft.name: Rope, silk (50 ft.)
+gear.sack-empty.name: Sack (empty)
+gear.sealing-wax.name: Sealing wax
+gear.sewing-needle.name: Sewing needle
+gear.shovel-or-spade.name: Shovel or spade
+gear.signal-whistle.name: Signal whistle
+gear.signet-ring.name: Signet ring
+gear.sledge.name: Sledge
+gear.soap-per-lb.name: Soap (per lb.)
+gear.spyglass.name: Spyglass
+gear.tent.name: Tent
+gear.torch.name: Torch
+gear.vial-ink-or-potion.name: Vial, ink or potion
+gear.explorer-s-outfit.name: Explorer's outfit
+gear.water-clock.name: Water clock
+gear.monk-s-outfit.name: Monk's outfit
+gear.waterskin.name: Waterskin
+gear.noble-s-outfit.name: Noble's outfit
+gear.whetstone.name: Whetstone
+gear.peasant-s-outfit.name: Peasant's outfit
+gear.royal-outfit.name: Royal outfit
+gear.acid-flask.name: Acid (flask)
+gear.scholar-s-outfit.name: Scholar's outfit
+gear.alchemist-s-fire-flask.name: Alchemist's fire (flask)
+gear.traveler-s-outfit.name: Traveler's outfit
+gear.antitoxin-vial.name: Antitoxin (vial)
+gear.everburning-torch.name: Everburning torch
+gear.holy-water-flask.name: Holy water (flask)
+gear.smokestick.name: Smokestick
+gear.sunrod.name: Sunrod
+gear.tanglefoot-bag.name: Tanglefoot bag
+gear.thunderstone.name: Thunderstone
+gear.tindertwig.name: Tindertwig
+gear.alchemist-s-lab.name: Alchemist's lab
+gear.artisan-s-tools.name: Artisan's tools
+gear.artisan-s-tools-masterwork.name: Artisan's tools, masterwork
+gear.climber-s-kit.name: Climber's kit
+gear.disguise-kit.name: Disguise kit
+gear.healer-s-kit.name: Healer's kit
+gear.holy-symbol-wooden.name: Holy symbol, wooden
+gear.holy-symbol-silver.name: Holy symbol, silver
+gear.magnifying-glass.name: Magnifying glass
+gear.musical-instrument-common.name: Musical instrument, common
+gear.musical-instrument-masterwork.name: Musical instrument, masterwork
+gear.scale-merchant-s.name: Scale, merchant's
+gear.spell-component-pouch.name: Spell component pouch
+gear.spellbook-wizard-s-blank.name: Spellbook, wizard's (blank)
+gear.thieves-tools.name: Thieves' tools
+gear.thieves-tools-masterwork.name: Thieves' tools, masterwork
+gear.tool-masterwork.name: Tool, masterwork
+gear.artisan-s-outfit.name: Artisan's outfit
+gear.cleric-s-vestments.name: Cleric's vestments
+gear.cold-weather-outfit.name: Cold-weather outfit
+gear.courtier-s-outfit.name: Courtier's outfit
+gear.entertainer-s-outfit.name: Entertainer's outfit

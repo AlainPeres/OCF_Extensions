@@ -5,7 +5,7 @@ gives them. The document's trademarks are its publisher's Product Identity: this
 generic name (`pack.yaml` and `LICENSE` hold the license, its section 15 and the Product Identity
 statement).
 
-This first lot holds the core of a character:
+The first two lots hold the core of a character, its combat and its equipment:
 
 - six ability scores (point buy at 10, 15, 20 or 25 points, or 4d6 drop the lowest, 3d6 or
   2d6 + 6), their modifiers, an increase every 4th level;
@@ -24,7 +24,14 @@ This first lot holds the core of a character:
   the extra attacks of a full attack;
 - d20 checks: ability, skill, saving throws and combat maneuvers (a natural 20 succeeds, a 1
   fails), attacks (critical threats confirmed by a second roll), initiative; damage and healing;
-- creation, guided and random (`create-character`, `create-random-character`), and level-up.
+- 71 weapons, 18 armor and shields, 111 items of gear, with costs and weights; weapon and armor
+  proficiencies by class and race; the armor worn (AC, maximum Dexterity, check penalty, arcane
+  spell failure, speed) and the load carried (encumbrance by Strength and size);
+- weapon attacks: proficiency, full attack, two-weapon fighting, range increments, threat
+  range, confirmation and critical multiplier, Strength to damage by grip; buying, finding and
+  dropping items;
+- creation, guided and random (`create-character`, `create-random-character`), with a starting
+  kit per class, and level-up.
 
-Not yet modelled: equipment (weapons, armor, encumbrance), feats, class features, spells and
-magic items, prestige and NPC classes, conditions, the racial traits beyond their numbers.
+Not yet modelled: feats, class features, spells and magic items, masterwork items and special
+materials, prestige and NPC classes, conditions, the racial traits beyond their numbers.

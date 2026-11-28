@@ -1,0 +1,13 @@
+id: armor.shield-light-steel
+type: armor
+tags:
+  - shield
+  - metal
+fields:
+  category: shield
+  bonus: 1
+  maxDex: 99
+  checkPenalty: 1
+  spellFailure: 5
+  weight: 6
+  cost: 9

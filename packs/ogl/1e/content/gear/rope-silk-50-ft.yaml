@@ -1,0 +1,6 @@
+id: gear.rope-silk-50-ft
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 10
+  weight: 5

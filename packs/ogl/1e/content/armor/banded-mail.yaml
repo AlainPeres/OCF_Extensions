@@ -1,0 +1,13 @@
+id: armor.banded-mail
+type: armor
+tags:
+  - heavy
+  - metal
+fields:
+  category: heavy
+  bonus: 7
+  maxDex: 1
+  checkPenalty: 6
+  spellFailure: 35
+  weight: 35
+  cost: 250

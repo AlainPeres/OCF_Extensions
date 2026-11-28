@@ -1,0 +1,21 @@
+id: weapons.whip
+type: weapon
+tags:
+  - exotic
+  - melee
+  - disarm
+  - nonlethal
+  - reach
+  - trip
+  - finesse
+fields:
+  category: exotic
+  use: one-handed
+  damageSmall: 1d2
+  damageMedium: 1d3
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 2
+  cost: 1

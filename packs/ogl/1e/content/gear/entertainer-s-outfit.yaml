@@ -1,0 +1,6 @@
+id: gear.entertainer-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 3
+  weight: 4

@@ -17,16 +17,25 @@ fields:
     type: integer
     formula: "[2, 1, 0, -1, -2][indexOf(['tiny', 'small', 'medium', 'large', 'huge'], creature.size)]"
 
-  # Armor Class: the bonuses the equipment lot fills; the armor's maximum Dexterity bonus and its
-  # check penalty (a positive number, taken from the skills it applies to).
+  # Armor Class: the armor and shield worn give theirs (equipment.yaml), the other bonuses come
+  # with later lots; the maximum Dexterity bonus is the armor's or the load's, the lower; the
+  # check penalty (a positive number, taken from the skills it applies to) the higher.
   ac.armor: { type: integer, formula: 0 }
   ac.shield: { type: integer, formula: 0 }
   ac.natural: { type: integer, formula: 0 }
   ac.deflection: { type: integer, formula: 0 }
   ac.dodge: { type: integer, formula: 0 }
   ac.misc: { type: integer, formula: 0 }
-  armor.maxDex: { type: integer, formula: 99 }
-  armor.checkPenalty: { type: integer, formula: 0, min: 0 }
+  armor.maxDex:
+    type: integer
+    formula: >-
+      min(armor.wornMaxDex, carrying.load == 'medium' ? 3
+        : carrying.load in ['heavy', 'overloaded'] ? 1 : 99)
+  armor.checkPenalty:
+    type: integer
+    formula: >-
+      max(armor.wornPenalty, carrying.load == 'medium' ? 3
+        : carrying.load in ['heavy', 'overloaded'] ? 6 : 0)
   ac.dex: { type: integer, formula: 'min(abilities.dex.mod, armor.maxDex)' }
   ac.total:
     type: integer
@@ -47,7 +56,9 @@ fields:
         + ac.dodge
   initiative.total: { type: integer, formula: abilities.dex.mod }
   speed.base: { type: integer, formula: 30 }
-  speed.land: { type: integer, formula: speed.base }
+  # Medium or heavy armor, or a medium or heavy load: 30 ft. becomes 20, 20 ft. 15.
+  speed.land:
+    { type: integer, formula: 'speed.slowed ? ceil(speed.base * 2 / 15) * 5 : speed.base' }
   attack.melee: { type: integer, formula: 'combat.bab + abilities.str.mod + size.mod' }
   attack.ranged: { type: integer, formula: 'combat.bab + abilities.dex.mod + size.mod' }
   # The extra attacks a full attack gives: one more at -5 for each 5 points of base attack past 1.

@@ -1,0 +1,17 @@
+id: weapons.pick-light
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 4
+  range: 0
+  damageType: P
+  weight: 3
+  cost: 4

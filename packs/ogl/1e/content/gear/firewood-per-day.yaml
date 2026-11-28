@@ -1,0 +1,6 @@
+id: gear.firewood-per-day
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 0.01
+  weight: 20

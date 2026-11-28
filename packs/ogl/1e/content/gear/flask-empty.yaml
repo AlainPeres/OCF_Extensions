@@ -1,0 +1,6 @@
+id: gear.flask-empty
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 0.03
+  weight: 1.5

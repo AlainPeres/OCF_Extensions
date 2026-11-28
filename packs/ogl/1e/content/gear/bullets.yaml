@@ -1,0 +1,8 @@
+id: gear.bullets
+type: gear
+fields:
+  category: ammunition
+  cost: 0.01
+  weight: 0.5
+  bundle: 10
+  ammunition: bullets

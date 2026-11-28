@@ -1,0 +1,12 @@
+id: armor.leather
+type: armor
+tags:
+  - light
+fields:
+  category: light
+  bonus: 2
+  maxDex: 6
+  checkPenalty: 0
+  spellFailure: 10
+  weight: 15
+  cost: 10

@@ -1,0 +1,6 @@
+id: gear.thieves-tools-masterwork
+type: gear
+fields:
+  category: tool
+  cost: 100
+  weight: 2

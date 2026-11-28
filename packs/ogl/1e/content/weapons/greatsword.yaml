@@ -1,0 +1,17 @@
+id: weapons.greatsword
+type: weapon
+tags:
+  - martial
+  - melee
+  - two-handed
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 1d10
+  damageMedium: 2d6
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 8
+  cost: 50

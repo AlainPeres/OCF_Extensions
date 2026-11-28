@@ -1,0 +1,6 @@
+id: gear.mirror-small-steel
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 10
+  weight: 0.5

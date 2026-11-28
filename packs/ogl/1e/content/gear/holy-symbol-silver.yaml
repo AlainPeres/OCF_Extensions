@@ -1,0 +1,6 @@
+id: gear.holy-symbol-silver
+type: gear
+fields:
+  category: tool
+  cost: 25
+  weight: 1

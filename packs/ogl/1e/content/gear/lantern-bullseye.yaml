@@ -1,0 +1,6 @@
+id: gear.lantern-bullseye
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 12
+  weight: 3

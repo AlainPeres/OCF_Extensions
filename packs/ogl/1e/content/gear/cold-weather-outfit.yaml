@@ -1,0 +1,6 @@
+id: gear.cold-weather-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 8
+  weight: 7

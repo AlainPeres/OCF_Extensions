@@ -1,0 +1,18 @@
+id: weapons.starknife
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+  - thrown
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 3
+  range: 20
+  damageType: P
+  weight: 3
+  cost: 24

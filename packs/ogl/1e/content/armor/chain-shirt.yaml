@@ -1,0 +1,13 @@
+id: armor.chain-shirt
+type: armor
+tags:
+  - light
+  - metal
+fields:
+  category: light
+  bonus: 4
+  maxDex: 4
+  checkPenalty: 2
+  spellFailure: 20
+  weight: 25
+  cost: 100

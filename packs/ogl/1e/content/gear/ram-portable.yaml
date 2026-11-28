@@ -1,0 +1,6 @@
+id: gear.ram-portable
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 10
+  weight: 20

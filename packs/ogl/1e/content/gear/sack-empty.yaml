@@ -1,0 +1,6 @@
+id: gear.sack-empty
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 0.1
+  weight: 0.5

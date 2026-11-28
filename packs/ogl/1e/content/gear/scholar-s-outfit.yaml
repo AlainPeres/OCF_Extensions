@@ -1,0 +1,6 @@
+id: gear.scholar-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 5
+  weight: 6

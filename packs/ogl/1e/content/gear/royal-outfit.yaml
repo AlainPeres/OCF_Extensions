@@ -1,0 +1,6 @@
+id: gear.royal-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 200
+  weight: 15

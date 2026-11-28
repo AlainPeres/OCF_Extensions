@@ -1,0 +1,6 @@
+id: gear.explorer-s-outfit
+type: gear
+fields:
+  category: clothing
+  cost: 10
+  weight: 8

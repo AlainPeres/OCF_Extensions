@@ -1,0 +1,19 @@
+id: weapons.ranseur
+type: weapon
+tags:
+  - martial
+  - melee
+  - two-handed
+  - disarm
+  - reach
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 2d4
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: P
+  weight: 12
+  cost: 10

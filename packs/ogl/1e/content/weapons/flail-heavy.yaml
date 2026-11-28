@@ -1,0 +1,19 @@
+id: weapons.flail-heavy
+type: weapon
+tags:
+  - martial
+  - melee
+  - two-handed
+  - disarm
+  - trip
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 1d8
+  damageMedium: 1d10
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 10
+  cost: 15

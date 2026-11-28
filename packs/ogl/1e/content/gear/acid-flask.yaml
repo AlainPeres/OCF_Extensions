@@ -1,0 +1,6 @@
+id: gear.acid-flask
+type: gear
+fields:
+  category: substance
+  cost: 10
+  weight: 1

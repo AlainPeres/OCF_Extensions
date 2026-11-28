@@ -1,0 +1,12 @@
+id: armor.studded-leather
+type: armor
+tags:
+  - light
+fields:
+  category: light
+  bonus: 3
+  maxDex: 5
+  checkPenalty: 1
+  spellFailure: 15
+  weight: 20
+  cost: 25

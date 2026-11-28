@@ -1,0 +1,6 @@
+id: gear.everburning-torch
+type: gear
+fields:
+  category: substance
+  cost: 110
+  weight: 1

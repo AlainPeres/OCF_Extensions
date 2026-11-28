@@ -1,0 +1,19 @@
+id: weapons.sai
+type: weapon
+tags:
+  - exotic
+  - melee
+  - light
+  - disarm
+  - monk
+fields:
+  category: exotic
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 1
+  cost: 1

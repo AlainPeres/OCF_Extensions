@@ -1,0 +1,6 @@
+id: gear.spell-component-pouch
+type: gear
+fields:
+  category: tool
+  cost: 5
+  weight: 2

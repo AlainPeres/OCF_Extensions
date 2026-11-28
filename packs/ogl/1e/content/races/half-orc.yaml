@@ -7,6 +7,19 @@ effects:
   - target: skills.intimidate.bonus
     op: add
     value: 2
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.falchion
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.greataxe
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.axe-orc-double
+    when: proficiency.martial
 choices:
   - id: ability-bonus
     recommend: sortList(options, -fieldOf('abilities.{ability}.base', x))[0]

@@ -1,0 +1,346 @@
+# Equipment (chapter 6) and encumbrance (chapter 7): weapons, armor and shields, gear; the
+# proficiencies the classes and races give; what the armor worn and the load carried do to AC,
+# the maximum Dexterity bonus, the check penalty, the arcane spell failure chance and speed.
+# Costs in gold pieces, weights in pounds (for a Medium character; a Small one's weigh half,
+# a quarter for clothing and containers), per unit.
+contentTypes:
+  weapon:
+    carried: true
+    equippable: true
+    fields:
+      category: { type: enum, values: [simple, martial, exotic], required: true }
+      use: { type: enum, values: [unarmed, light, one-handed, two-handed, ranged], required: true }
+      damageSmall: { type: dice, required: true }
+      damageMedium: { type: dice, required: true }
+      # Critical: the lowest natural roll that threatens, and the multiplier.
+      threat: { type: integer, default: 20 }
+      multiplier: { type: integer, default: 2 }
+      # Range increment in feet (0: melee only).
+      range: { type: integer, default: 0 }
+      damageType: { type: string, required: true }
+      ammunition: { type: enum, values: [arrows, bolts, bullets, blowgun-darts] }
+      weight: { type: decimal, default: 0 }
+      cost: { type: decimal, default: 0 }
+    # How it is held: in the main hand, in both hands, or in the off hand.
+    state:
+      grip: { type: enum, values: [main, two-handed, off-hand], default: main }
+    actions:
+      - use: weapon-attack
+      - use: drop-item
+
+  armor:
+    carried: true
+    equippable: true
+    fields:
+      category: { type: enum, values: [light, medium, heavy, shield, tower], required: true }
+      bonus: { type: integer, required: true }
+      maxDex: { type: integer, default: 99 }
+      checkPenalty: { type: integer, default: 0 }
+      spellFailure: { type: integer, default: 0 }
+      weight: { type: decimal, default: 0 }
+      cost: { type: decimal, default: 0 }
+    effects:
+      - id: armor-bonus
+        target: ac.armor
+        op: set
+        value: item.bonus
+        when: self.equipped && item.category in ['light', 'medium', 'heavy']
+      - id: shield-bonus
+        target: ac.shield
+        op: set
+        value: item.bonus
+        when: self.equipped && item.category in ['shield', 'tower']
+      - { target: armor.wornMaxDex, op: atMost, value: item.maxDex, when: self.equipped }
+      - { target: armor.wornPenalty, op: add, value: item.checkPenalty, when: self.equipped }
+      - { target: armor.spellFailure, op: add, value: item.spellFailure, when: self.equipped }
+      - target: armor.weight
+        op: set
+        value: item.category
+        when: self.equipped && item.category in ['medium', 'heavy']
+      # Armor or a shield the character isn't proficient with: its check penalty on attack rolls.
+      - target: armor.nonproficient
+        op: add
+        value: item.checkPenalty
+        when: >-
+          self.equipped && !((item.category == 'light' && proficiency.light)
+            || (item.category == 'medium' && proficiency.medium)
+            || (item.category == 'heavy' && proficiency.heavy)
+            || (item.category == 'shield' && proficiency.shield)
+            || (item.category == 'tower' && proficiency.tower))
+    actions:
+      - use: drop-item
+
+  gear:
+    carried: true
+    fields:
+      category:
+        type: enum
+        values: [adventuring-gear, ammunition, substance, tool, clothing]
+        required: true
+      cost: { type: decimal, default: 0 }
+      weight: { type: decimal, default: 0 }
+      # How many units the book's price buys (arrows, 20 for 1 gp).
+      bundle: { type: integer, default: 1, min: 1 }
+      ammunition: { type: enum, values: [arrows, bolts, bullets, blowgun-darts] }
+    actions:
+      - use: drop-item
+
+# Everyone fights unarmed: the unarmed strike is on every sheet.
+standardCopies:
+  - { type: weapon, where: 'item.id == @weapons.unarmed-strike' }
+
+fields:
+  # Proficiencies: every simple or martial weapon, those listed, armor by category, shields.
+  proficiency.simple: { type: boolean, formula: false }
+  proficiency.martial: { type: boolean, formula: false }
+  proficiency.light: { type: boolean, formula: false }
+  proficiency.medium: { type: boolean, formula: false }
+  proficiency.heavy: { type: boolean, formula: false }
+  proficiency.shield: { type: boolean, formula: false }
+  proficiency.tower: { type: boolean, formula: false }
+  proficiencies.weapons: { type: set, of: weapon }
+
+  # The armor and shield worn: the lowest maximum Dexterity bonus, the check penalties and the
+  # spell failure chances added, the heaviest category (light when none is worn).
+  armor.wornMaxDex: { type: integer, formula: 99 }
+  armor.wornPenalty: { type: integer, formula: 0 }
+  armor.spellFailure: { type: integer, formula: 0 }
+  armor.weight: { type: enum, values: [light, medium, heavy], formula: "'light'" }
+  armor.nonproficient: { type: integer, formula: 0 }
+
+  # Encumbrance (Tables 7–4 and 7–5): the weight carried, against the loads Strength allows (a
+  # Small character's are three quarters). A medium load: Dex +3 at most, −3 check penalty; a
+  # heavy one: Dex +1, −6; both slow as medium armor does.
+  carrying.weight:
+    type: decimal
+    formula: >-
+      sumCopies(copy.quantity * itemField(copy.item, 'weight', 0),
+        copy.type in ['weapon', 'armor', 'gear'] && copy.item != @weapons.unarmed-strike)
+  carrying.heavy:
+    type: integer
+    formula: >-
+      floor([10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 150, 175, 200, 230, 260, 300, 350,
+          400, 460, 520, 600, 700, 800, 920, 1040, 1200, 1400][min(28, max(0,
+          abilities.str.score - 1 - 10 * max(0, ceil((abilities.str.score - 29) / 10))))]
+        * [1, 4, 16, 64][min(3, max(0, ceil((abilities.str.score - 29) / 10)))]
+        * [0.5, 0.75, 1, 2, 4][indexOf(['tiny', 'small', 'medium', 'large', 'huge'],
+          creature.size)])
+  carrying.light: { type: integer, formula: 'floor(carrying.heavy / 3)' }
+  carrying.medium: { type: integer, formula: 'floor(carrying.heavy * 2 / 3)' }
+  carrying.load:
+    type: enum
+    values: [light, medium, heavy, overloaded]
+    formula: >-
+      carrying.weight <= carrying.light ? 'light'
+        : carrying.weight <= carrying.medium ? 'medium'
+        : carrying.weight <= carrying.heavy ? 'heavy' : 'overloaded'
+
+  # Slow and steady (dwarves): neither armor nor load reduces their speed.
+  speed.steady: { type: boolean, formula: false }
+  speed.slowed:
+    type: boolean
+    formula: >-
+      !speed.steady && (armor.weight != 'light' || carrying.load != 'light')
+
+  # Two-weapon fighting: an off-hand weapon held, light or not.
+  combat.offHand:
+    type: boolean
+    formula: "countCopies(copy.type == 'weapon' && copy.equipped && has(copy.state.grip) && copy.state.grip == 'off-hand') > 0"
+  combat.offHandLight:
+    type: boolean
+    formula: >-
+      countCopies(copy.type == 'weapon' && copy.equipped && has(copy.state.grip) && copy.state.grip == 'off-hand'
+        && itemField(copy.item, 'use', '') in ['light', 'unarmed']) > 0
+
+actions:
+  # An attack with a weapon carried: its attack (Strength in melee, Dexterity at range or thrown;
+  # −4 without proficiency; the nonproficient armor's penalty; −5 for each attack after the first
+  # of a full attack; two-weapon fighting's penalties; −2 a range increment past the first), its
+  # threat range and confirmation, its damage (the wielder's size; Strength, ×1.5 two-handed,
+  # ×0.5 in the off hand, none for bows and crossbows but a penalty for bows; the dice and the
+  # bonus rolled again for each multiple of a critical).
+  - id: weapon-attack
+    tags: [combat, attack]
+    available: self.equipped || item.id == @weapons.unarmed-strike
+    params:
+      ac: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+      damageBonus: { type: integer, default: 0 }
+      # The attack's place in a full attack: 1 the first, 2 the next at −5…
+      attack: { type: integer, default: 1, min: 1, max: 4 }
+      twoWeapon: { type: boolean, default: false }
+      thrown: { type: boolean, default: false }
+      increments: { type: integer, default: 0, min: 0, max: 10 }
+    results: [rolled, threat, hit, critical, miss]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ac: 'has(params.ac) ? params.ac : -1'
+              threat: item.threat
+              ranged: "item.use == 'ranged' || (params.thrown && item.range > 0)"
+              proficient: >-
+                item.id == @weapons.unarmed-strike || item.id in proficiencies.weapons
+                  || (item.category == 'simple' && proficiency.simple)
+                  || (item.category == 'martial' && proficiency.martial)
+              twoWeaponPenalty: >-
+                !params.twoWeapon ? 0
+                  : self.grip == 'off-hand' ? (combat.offHandLight ? -8 : -10)
+                  : combat.offHandLight ? -4 : -6
+              strength: >-
+                item.use == 'ranged' && !params.thrown
+                  ? (has(item.ammunition) && item.ammunition == 'arrows'
+                    ? min(0, abilities.str.mod)
+                    : item.id in [@weapons.sling, @weapons.sling-staff-halfling]
+                      ? abilities.str.mod : 0)
+                  : (self.grip == 'two-handed' || item.use == 'two-handed') && abilities.str.mod > 0
+                    ? floor(abilities.str.mod * 3 / 2)
+                  : self.grip == 'off-hand' && abilities.str.mod > 0
+                    ? floor(abilities.str.mod / 2)
+                  : abilities.str.mod
+              dice: "creature.size == 'small' ? item.damageSmall : item.damageMedium"
+      - id: attack
+        kind: roll
+        tags: [d20, { formula: "flags.ranged ? 'attack.ranged' : 'attack.melee'" }]
+        bands: attack
+        parts:
+          - dice: 1d20
+          - field: "flags.ranged ? 'attack.ranged' : 'attack.melee'"
+          - { value: -4, when: '!flags.proficient' }
+          - { value: -armor.nonproficient, when: armor.nonproficient > 0 }
+          - { value: -5 * (params.attack - 1), when: params.attack > 1 }
+          - { value: flags.twoWeaponPenalty, when: flags.twoWeaponPenalty != 0 }
+          - { value: -2 * params.increments, when: params.increments > 0 }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: confirm
+        kind: roll
+        when: steps.attack.band == 'threat' && flags.ac >= 0
+        tags: [d20, confirm]
+        bands: attack
+        parts:
+          - dice: 1d20
+          - field: "flags.ranged ? 'attack.ranged' : 'attack.melee'"
+          - { value: -4, when: '!flags.proficient' }
+          - { value: -armor.nonproficient, when: armor.nonproficient > 0 }
+          - { value: -5 * (params.attack - 1), when: params.attack > 1 }
+          - { value: flags.twoWeaponPenalty, when: flags.twoWeaponPenalty != 0 }
+          - { value: -2 * params.increments, when: params.increments > 0 }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              result: >-
+                steps.attack.band == 'natural-miss' ? 'miss'
+                  : steps.attack.band == 'threat'
+                    ? (flags.ac < 0 ? 'threat'
+                      : steps.confirm.band == 'threat' || steps.confirm.band == 'hit' ? 'critical'
+                      : 'hit')
+                  : steps.attack.band
+      - id: setMultiplier
+        kind: branch
+        cases:
+          - when: true
+            flags: { times: "flags.result == 'critical' ? item.multiplier : 1" }
+      - id: damage
+        kind: roll
+        when: flags.result in ['rolled', 'threat', 'hit', 'critical']
+        tags: [damage]
+        parts:
+          - dice: flags.dice
+          - { dice: flags.dice, when: flags.times >= 2 }
+          - { dice: flags.dice, when: flags.times >= 3 }
+          - { dice: flags.dice, when: flags.times >= 4 }
+          - { value: flags.strength * flags.times, when: flags.strength != 0 }
+          - { value: params.damageBonus * flags.times, when: params.damageBonus != 0 }
+      - id: result
+        kind: outcome
+        result: flags.result
+        data:
+          attack: steps.attack.total
+          damage: 'has(steps.damage) ? max(1, steps.damage.total) : 0'
+          nonlethal: "'nonlethal' in item.tags"
+
+  # Equipment after creation: acquire-item gives a weapon, an armor or shield, or gear (bought:
+  # its cost times the quantity from the gold, else "not enough gold"; found or given: free).
+  # drop-item gets rid of a carried item, all of it or some of a stack.
+  - id: acquire-item
+    tags: [gear]
+    params:
+      kind: { type: enum, values: [weapon, armor, gear], default: weapon }
+      quantity: { type: integer, default: 1, min: 1 }
+      equip: { type: boolean, default: true }
+      pay: { type: boolean, default: true }
+    results: [acquired, not-enough-gold]
+    steps:
+      - id: weapon
+        kind: choice
+        when: "params.kind == 'weapon'"
+        options: { content: { type: weapon, where: 'item.id != @weapons.unarmed-strike' } }
+      - id: armor
+        kind: choice
+        when: "params.kind == 'armor'"
+        options: { content: { type: armor } }
+      - id: gear
+        kind: choice
+        when: "params.kind == 'gear'"
+        options: { content: { type: gear } }
+      - id: picked
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              item: >-
+                has(steps.weapon) ? steps.weapon.picked
+                  : has(steps.armor) ? steps.armor.picked
+                  : has(steps.gear) ? steps.gear.picked : ''
+              cost: >-
+                (has(steps.weapon) ? steps.weapon.item.cost
+                  : has(steps.armor) ? steps.armor.item.cost
+                  : has(steps.gear) ? steps.gear.item.cost : 0) * params.quantity
+      - id: broke
+        kind: outcome
+        when: params.pay && money.gp < flags.cost
+        result: "'not-enough-gold'"
+        data:
+          cost: flags.cost
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            when: "params.kind != 'gear'"
+            entry: { item: flags.item, quantity: params.quantity, equipped: params.equip }
+          - type: addItem
+            when: "params.kind == 'gear'"
+            entry: { item: flags.item, quantity: params.quantity }
+          - { type: adjust, field: money.gp, by: -flags.cost, when: params.pay }
+      - id: result
+        kind: outcome
+        result: "'acquired'"
+        data:
+          cost: flags.cost
+
+  - id: drop-item
+    tags: [gear]
+    available: item.id != @weapons.unarmed-strike
+    params:
+      # How many of a stack; 0, the whole of it.
+      quantity: { type: integer, default: 0, min: 0 }
+    results: [dropped]
+    steps:
+      - id: drop
+        kind: changes
+        changes:
+          - type: removeItem
+            entry: self
+            when: params.quantity == 0 || params.quantity >= self.quantity
+          - type: adjustQuantity
+            entry: self
+            by: -params.quantity
+            when: params.quantity > 0 && params.quantity < self.quantity
+      - id: result
+        kind: outcome
+        result: "'dropped'"

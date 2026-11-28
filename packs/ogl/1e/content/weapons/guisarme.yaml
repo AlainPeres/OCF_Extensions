@@ -1,0 +1,19 @@
+id: weapons.guisarme
+type: weapon
+tags:
+  - martial
+  - melee
+  - two-handed
+  - reach
+  - trip
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 2d4
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: S
+  weight: 12
+  cost: 9

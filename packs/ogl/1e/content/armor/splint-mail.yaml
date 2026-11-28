@@ -1,0 +1,13 @@
+id: armor.splint-mail
+type: armor
+tags:
+  - heavy
+  - metal
+fields:
+  category: heavy
+  bonus: 7
+  maxDex: 0
+  checkPenalty: 7
+  spellFailure: 40
+  weight: 45
+  cost: 200

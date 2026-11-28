@@ -1,0 +1,18 @@
+id: weapons.sword-two-bladed
+type: weapon
+tags:
+  - exotic
+  - melee
+  - two-handed
+  - double
+fields:
+  category: exotic
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 10
+  cost: 100

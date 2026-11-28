@@ -1,0 +1,6 @@
+id: gear.healer-s-kit
+type: gear
+fields:
+  category: tool
+  cost: 50
+  weight: 1

@@ -25,6 +25,16 @@ fields:
     - fly
     - intimidate
     - profession
+  kit:
+    - weapons.quarterstaff
+    - weapons.dagger
+  kitGear:
+    - gear.spell-component-pouch
+    - gear.backpack-empty
+  kitGearQuantity:
+    - 1
+    - 1
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.appraise.classSkill
     op: set
@@ -51,5 +61,8 @@ effects:
     op: set
     value: true
   - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true
+  - target: proficiency.simple
     op: set
     value: true

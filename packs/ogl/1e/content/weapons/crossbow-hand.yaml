@@ -1,0 +1,17 @@
+id: weapons.crossbow-hand
+type: weapon
+tags:
+  - exotic
+  - ranged
+fields:
+  category: exotic
+  use: ranged
+  damageSmall: 1d3
+  damageMedium: 1d4
+  threat: 19
+  multiplier: 2
+  range: 30
+  damageType: P
+  weight: 2
+  cost: 100
+  ammunition: bolts

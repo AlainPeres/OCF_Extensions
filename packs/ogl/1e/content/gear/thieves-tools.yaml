@@ -1,0 +1,6 @@
+id: gear.thieves-tools
+type: gear
+fields:
+  category: tool
+  cost: 30
+  weight: 1

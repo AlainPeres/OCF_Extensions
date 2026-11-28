@@ -1,0 +1,19 @@
+id: weapons.longspear
+type: weapon
+tags:
+  - simple
+  - melee
+  - two-handed
+  - brace
+  - reach
+fields:
+  category: simple
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: P
+  weight: 9
+  cost: 5

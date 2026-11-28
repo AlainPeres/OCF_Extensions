@@ -1,0 +1,13 @@
+id: armor.shield-heavy-steel
+type: armor
+tags:
+  - shield
+  - metal
+fields:
+  category: shield
+  bonus: 2
+  maxDex: 99
+  checkPenalty: 2
+  spellFailure: 15
+  weight: 15
+  cost: 20

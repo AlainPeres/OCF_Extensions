@@ -1,0 +1,17 @@
+id: weapons.rapier
+type: weapon
+tags:
+  - martial
+  - melee
+  - finesse
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 18
+  multiplier: 2
+  range: 0
+  damageType: P
+  weight: 2
+  cost: 20

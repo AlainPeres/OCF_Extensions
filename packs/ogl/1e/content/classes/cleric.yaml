@@ -29,6 +29,17 @@ fields:
     - knowledgePlanes
     - linguistics
     - profession
+  kit:
+    - weapons.mace-heavy
+    - armor.leather
+    - armor.shield-light-wooden
+  kitGear:
+    - gear.holy-symbol-wooden
+    - gear.backpack-empty
+  kitGearQuantity:
+    - 1
+    - 1
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.appraise.classSkill
     op: set
@@ -67,5 +78,17 @@ effects:
     op: set
     value: true
   - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiency.medium
+    op: set
+    value: true
+  - target: proficiency.shield
     op: set
     value: true

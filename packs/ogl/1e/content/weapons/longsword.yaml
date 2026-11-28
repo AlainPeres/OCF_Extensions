@@ -1,0 +1,16 @@
+id: weapons.longsword
+type: weapon
+tags:
+  - martial
+  - melee
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 1d6
+  damageMedium: 1d8
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 4
+  cost: 15

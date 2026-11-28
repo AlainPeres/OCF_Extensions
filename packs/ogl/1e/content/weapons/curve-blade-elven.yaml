@@ -1,0 +1,18 @@
+id: weapons.curve-blade-elven
+type: weapon
+tags:
+  - exotic
+  - melee
+  - two-handed
+  - finesse
+fields:
+  category: exotic
+  use: two-handed
+  damageSmall: 1d8
+  damageMedium: 1d10
+  threat: 18
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 7
+  cost: 80

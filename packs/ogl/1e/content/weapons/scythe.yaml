@@ -1,0 +1,18 @@
+id: weapons.scythe
+type: weapon
+tags:
+  - martial
+  - melee
+  - two-handed
+  - trip
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 2d4
+  threat: 20
+  multiplier: 4
+  range: 0
+  damageType: P or S
+  weight: 10
+  cost: 18

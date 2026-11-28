@@ -274,11 +274,47 @@ actions:
         kind: roll
         tags: [creation, wealth]
         parts: [{ dice: "itemField(params.cls, 'wealth', 1d6)" }]
+      - id: gold
+        kind: changes
+        changes:
+          - { type: set, field: money.gp, value: steps.wealth.total * 10 }
+      # The class's starting kit, paid from the gold (always enough), or the gold alone, to buy
+      # with acquire-item; the free outfit either way.
+      - id: equipment
+        kind: choice
+        tags: [creation.equipment]
+        options: [{ id: kit }, { id: gold }]
+        recommend: "'kit'"
+      - id: outfit
+        kind: changes
+        changes:
+          - type: addItem
+            entry: { item: "itemField(params.cls, 'outfit', 'gear.explorer-s-outfit')" }
+      - id: kit
+        kind: changes
+        when: "steps.equipment.picked == 'kit'"
+        changes:
+          - type: addItem
+            forEach: "itemField(params.cls, 'kit', [])"
+            when: "itemField(x, 'use', '') == 'two-handed'"
+            entry: { item: x, equipped: true, state: { grip: "'two-handed'" } }
+          - type: addItem
+            forEach: "itemField(params.cls, 'kit', [])"
+            when: "itemField(x, 'use', '') != 'two-handed'"
+            entry: { item: x, equipped: true }
+          - type: addItem
+            forEach: "itemField(params.cls, 'kitGear', [])"
+            entry: { item: x, quantity: "itemField(params.cls, 'kitGearQuantity', [])[i]" }
+          - type: adjust
+            field: money.gp
+            by: >-
+              -(sumList(itemField(params.cls, 'kit', []), itemField(x, 'cost', 0))
+                + sumList(itemField(params.cls, 'kitGear', []),
+                  itemField(x, 'cost', 0) * itemField(params.cls, 'kitGearQuantity', [])[i]))
       - id: finish
         tags: [creation.finish]
         kind: changes
         sheet: proposed
         changes:
-          - { type: set, field: money.gp, value: steps.wealth.total * 10 }
           - { type: set, field: hp.current, value: hp.max }
           - { type: finishCreation }

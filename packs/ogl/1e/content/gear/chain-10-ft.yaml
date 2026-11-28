@@ -1,0 +1,6 @@
+id: gear.chain-10-ft
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 30
+  weight: 2

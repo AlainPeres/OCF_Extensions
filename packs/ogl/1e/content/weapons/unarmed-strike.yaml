@@ -1,0 +1,18 @@
+id: weapons.unarmed-strike
+type: weapon
+tags:
+  - simple
+  - melee
+  - light
+  - nonlethal
+fields:
+  category: simple
+  use: unarmed
+  damageSmall: 1d2
+  damageMedium: 1d3
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 0
+  cost: 0

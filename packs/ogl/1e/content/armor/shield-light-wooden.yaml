@@ -1,0 +1,12 @@
+id: armor.shield-light-wooden
+type: armor
+tags:
+  - shield
+fields:
+  category: shield
+  bonus: 1
+  maxDex: 99
+  checkPenalty: 1
+  spellFailure: 5
+  weight: 5
+  cost: 3

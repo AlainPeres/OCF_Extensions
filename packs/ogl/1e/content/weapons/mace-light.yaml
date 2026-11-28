@@ -1,0 +1,17 @@
+id: weapons.mace-light
+type: weapon
+tags:
+  - simple
+  - melee
+  - light
+fields:
+  category: simple
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 4
+  cost: 5

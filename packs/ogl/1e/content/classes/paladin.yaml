@@ -26,6 +26,13 @@ fields:
     - profession
     - ride
     - spellcraft
+  kit:
+    - weapons.longsword
+    - armor.hide
+    - armor.shield-heavy-wooden
+  kitGear: []
+  kitGearQuantity: []
+  outfit: gear.explorer-s-outfit
 effects:
   - target: skills.craft.classSkill
     op: set
@@ -55,5 +62,23 @@ effects:
     op: set
     value: true
   - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.martial
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiency.medium
+    op: set
+    value: true
+  - target: proficiency.heavy
+    op: set
+    value: true
+  - target: proficiency.shield
     op: set
     value: true

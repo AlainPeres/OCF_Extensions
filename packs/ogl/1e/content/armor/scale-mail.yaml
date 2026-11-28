@@ -1,0 +1,13 @@
+id: armor.scale-mail
+type: armor
+tags:
+  - medium
+  - metal
+fields:
+  category: medium
+  bonus: 5
+  maxDex: 3
+  checkPenalty: 4
+  spellFailure: 25
+  weight: 30
+  cost: 50

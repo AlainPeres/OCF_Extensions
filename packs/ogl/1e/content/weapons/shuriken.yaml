@@ -1,0 +1,17 @@
+id: weapons.shuriken
+type: weapon
+tags:
+  - exotic
+  - ranged
+  - monk
+fields:
+  category: exotic
+  use: ranged
+  damageSmall: 1d1
+  damageMedium: 1d2
+  threat: 20
+  multiplier: 2
+  range: 10
+  damageType: P
+  weight: 0.1
+  cost: 0.2

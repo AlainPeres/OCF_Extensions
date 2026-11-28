@@ -1,0 +1,6 @@
+id: gear.pick-miner-s
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 3
+  weight: 10

@@ -1,0 +1,16 @@
+id: weapons.waraxe-dwarven
+type: weapon
+tags:
+  - exotic
+  - melee
+fields:
+  category: exotic
+  use: one-handed
+  damageSmall: 1d8
+  damageMedium: 1d10
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: S
+  weight: 8
+  cost: 30

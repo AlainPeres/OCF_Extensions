@@ -1,0 +1,19 @@
+id: weapons.kama
+type: weapon
+tags:
+  - exotic
+  - melee
+  - light
+  - monk
+  - trip
+fields:
+  category: exotic
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 2
+  cost: 2

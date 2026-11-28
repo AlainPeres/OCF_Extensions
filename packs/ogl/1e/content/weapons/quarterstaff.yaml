@@ -1,0 +1,19 @@
+id: weapons.quarterstaff
+type: weapon
+tags:
+  - simple
+  - melee
+  - two-handed
+  - double
+  - monk
+fields:
+  category: simple
+  use: two-handed
+  damageSmall: 1d4
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 4
+  cost: 0
