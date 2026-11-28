@@ -1,0 +1,161 @@
+# The core of a character (chapters 1 to 3): the six ability scores and their modifiers, the race
+# and the classes (one copy a class, its level in its state), the character level, experience,
+# hit points and what they leave the character (disabled, dying, dead), feats and ability score
+# increases by level, identity and wealth.
+settings:
+  rounding: floor
+
+families:
+  ability: [str, dex, con, int, wis, cha]
+
+fields:
+  # The score generated or bought (`base`, the increases every 4th level included); the race adds
+  # its modifiers to `score`, which everything reads.
+  'abilities.{ability}.base':
+    type: integer
+    input: true
+    default: 10
+    min: 3
+    max: 30
+    tags: [ability-base]
+  'abilities.{ability}.score':
+    { type: integer, formula: 'abilities.{ability}.base', min: 0, max: 40, tags: [ability] }
+  'abilities.{ability}.mod':
+    { type: integer, formula: 'floor((abilities.{ability}.score - 10) / 2)', tags: [ability-mod] }
+
+  level.total: { type: integer, formula: "sumCopies(copy.state.level, copy.type == 'class')" }
+  classes.held: { type: set, of: class }
+  creature.race: { type: string, formula: "''" }
+  creature.size:
+    { type: enum, values: [tiny, small, medium, large, huge], input: true, default: medium }
+
+  # Experience: the medium track, or the slow or fast one (Table 3–1).
+  xp.track: { type: enum, values: [slow, medium, fast], input: true, default: medium }
+  xp.current: { type: integer, input: true, default: 0, min: 0 }
+  xp.nextLevel:
+    type: integer
+    formula: >-
+      level.total < 1 || level.total >= 20 ? 0
+        : xp.track == 'slow' ? [0, 3000, 7500, 14000, 23000, 35000, 53000, 77000, 115000, 160000,
+            235000, 330000, 475000, 665000, 955000, 1350000, 1900000, 2700000, 3850000,
+            5350000][level.total]
+        : xp.track == 'fast' ? [0, 1300, 3300, 6000, 10000, 15000, 23000, 34000, 50000, 71000,
+            105000, 145000, 210000, 295000, 425000, 600000, 850000, 1200000, 1700000,
+            2400000][level.total]
+        : [0, 2000, 5000, 9000, 15000, 23000, 35000, 51000, 75000, 105000, 155000, 220000, 315000,
+            445000, 635000, 890000, 1300000, 1800000, 2550000, 3600000][level.total]
+  xp.levelUp: { type: boolean, formula: 'xp.nextLevel > 0 && xp.current >= xp.nextLevel' }
+
+  # Hit points: the hit dice rolled (the first one at its maximum), Constitution each level, the
+  # favored class's extra points. Below 0 the character is dying, at minus Constitution dead.
+  hp.base: { type: integer, input: true, default: 1, min: 1 }
+  hp.favored: { type: integer, formula: 0 }
+  hp.max:
+    { type: integer, formula: 'max(1, hp.base + abilities.con.mod * level.total + hp.favored)' }
+  hp.current: { type: integer, input: true, default: 1, min: -100, max: hp.max }
+  hp.nonlethal: { type: integer, input: true, default: 0, min: 0 }
+  state.disabled: { type: boolean, formula: 'hp.current == 0' }
+  state.dying: { type: boolean, formula: 'hp.current < 0 && hp.current > -abilities.con.score' }
+  state.dead: { type: boolean, formula: 'hp.current <= -abilities.con.score' }
+  state.staggered:
+    { type: boolean, formula: 'hp.nonlethal > 0 && hp.nonlethal == max(0, hp.current)' }
+  state.unconscious: { type: boolean, formula: 'hp.nonlethal > max(0, hp.current)' }
+
+  # A feat at every odd level, plus the race's (human); an ability score increase every 4th level.
+  feats.bonus: { type: integer, formula: 0 }
+  feats.total:
+    { type: integer, formula: 'level.total > 0 ? floor((level.total + 1) / 2) + feats.bonus : 0' }
+  abilities.increases: { type: integer, formula: 'floor(level.total / 4)' }
+
+  identity.name: { type: string, input: true, default: '' }
+  identity.alignment:
+    type: enum
+    values:
+      [
+        lawful-good,
+        neutral-good,
+        chaotic-good,
+        lawful-neutral,
+        neutral,
+        chaotic-neutral,
+        lawful-evil,
+        neutral-evil,
+        chaotic-evil,
+      ]
+    input: true
+    default: neutral
+  identity.deity: { type: string, input: true, default: '' }
+  identity.gender: { type: string, input: true, default: '' }
+  identity.age: { type: string, input: true, default: '' }
+  identity.height: { type: string, input: true, default: '' }
+  identity.weight: { type: string, input: true, default: '' }
+  identity.languages: { type: string, input: true, default: '' }
+  identity.notes: { type: string, input: true, default: '' }
+  money.gp: { type: integer, input: true, default: 0, min: 0 }
+
+contentTypes:
+  race:
+    copies: { max: 1 }
+    fields:
+      size: { type: enum, values: [small, medium], required: true }
+      speed: { type: integer, required: true }
+    effects:
+      - { target: creature.size, op: set, value: item.size }
+      - { target: speed.base, op: set, value: item.speed }
+      - { target: creature.race, op: set, value: item.id }
+
+  # A class's level is its copy's; its base attack bonus and base saves add up across classes
+  # (Table 3–1's progressions), its skill ranks are those gained at each of its levels (state
+  # `ranks`, so a later Intelligence increase gives no ranks back), its favored class bonuses
+  # (state `favoredHp`, `favoredSkill`) a point a level in that class.
+  class:
+    copies: { perItem: 1 }
+    fields:
+      hitDie: { type: dice, required: true }
+      skillRanks: { type: integer, required: true }
+      bab: { type: enum, values: [full, medium, half], required: true }
+      goodFort: { type: boolean, default: false }
+      goodRef: { type: boolean, default: false }
+      goodWill: { type: boolean, default: false }
+      # Starting wealth: these dice × 10 gp.
+      wealth: { type: dice, required: true }
+      # The abilities a recommended start raises first, and the skills its ranks go to first.
+      abilityPriority:
+        type: list
+        of: field
+        unique: true
+        default:
+          [
+            abilities.str.score,
+            abilities.con.score,
+            abilities.dex.score,
+            abilities.wis.score,
+            abilities.int.score,
+            abilities.cha.score,
+          ]
+      skillPriority: { type: list, of: string, unique: true, default: [] }
+    state:
+      level: { type: integer, default: 1, min: 1, max: 20 }
+      startingClass: { type: boolean, default: false }
+      favored: { type: boolean, default: false }
+      ranks: { type: integer, default: 0, min: 0 }
+      favoredHp: { type: integer, default: 0, min: 0 }
+      favoredSkill: { type: integer, default: 0, min: 0 }
+    effects:
+      - { target: classes.held, op: grant, value: { formula: item.id } }
+      - target: combat.bab
+        op: add
+        value: >-
+          item.bab == 'full' ? self.level
+            : item.bab == 'medium' ? floor(self.level * 3 / 4) : floor(self.level / 2)
+      - target: saves.fort.base
+        op: add
+        value: 'item.goodFort ? 2 + floor(self.level / 2) : floor(self.level / 3)'
+      - target: saves.ref.base
+        op: add
+        value: 'item.goodRef ? 2 + floor(self.level / 2) : floor(self.level / 3)'
+      - target: saves.will.base
+        op: add
+        value: 'item.goodWill ? 2 + floor(self.level / 2) : floor(self.level / 3)'
+      - { target: skills.ranksAvailable, op: add, value: self.ranks + self.favoredSkill }
+      - { target: hp.favored, op: add, value: self.favoredHp }

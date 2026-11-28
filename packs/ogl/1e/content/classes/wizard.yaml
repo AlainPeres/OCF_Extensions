@@ -1,0 +1,83 @@
+id: classes.wizard
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 2
+  bab: half
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 2d6
+  abilityPriority:
+    - abilities.int.score
+    - abilities.dex.score
+    - abilities.con.score
+    - abilities.wis.score
+    - abilities.cha.score
+    - abilities.str.score
+  skillPriority:
+    - spellcraft
+    - knowledgeArcana
+    - knowledgePlanes
+    - knowledgeDungeoneering
+    - linguistics
+    - knowledgeHistory
+    - knowledgeNature
+    - knowledgeReligion
+    - appraise
+    - craft
+    - fly
+    - knowledgeEngineering
+    - knowledgeGeography
+    - knowledgeLocal
+    - knowledgeNobility
+    - profession
+effects:
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeEngineering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true

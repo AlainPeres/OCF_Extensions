@@ -1,0 +1,68 @@
+# Checks (chapters 1 and 4): a d20 plus the ability modifier or the skill bonus, against a DC
+# when given. A trained-only skill without ranks can't be used.
+resultBands:
+  dc:
+    - { id: rolled, when: flags.dc < 0 }
+    - { id: success, when: roll.total >= flags.dc, success: true }
+    - { id: failure, when: true }
+
+actions:
+  - id: ability-check
+    tags: [check]
+    params:
+      ability: { type: enum, values: [str, dex, con, int, wis, cha] }
+      dc: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [rolled, success, failure]
+    steps:
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags: { dc: 'has(params.dc) ? params.dc : -1' }
+      - id: check
+        kind: roll
+        bands: dc
+        tags: [d20, { formula: "'check.' + params.ability" }]
+        parts:
+          - dice: 1d20
+          - field: "'abilities.' + params.ability + '.mod'"
+          - value: params.bonus
+            when: params.bonus != 0
+      - id: result
+        kind: outcome
+        result: steps.check.band
+        data:
+          total: steps.check.total
+
+  - id: skill-check
+    tags: [check, skill]
+    params:
+      skill: { type: id, of: field, where: "'skill' in item.tags" }
+      dc: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [rolled, success, failure, untrained]
+    steps:
+      - id: untrained
+        kind: outcome
+        when: "'untrained' in params.skill.tags"
+        result: "'untrained'"
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags: { dc: 'has(params.dc) ? params.dc : -1' }
+      - id: check
+        kind: roll
+        bands: dc
+        tags: [d20, skill]
+        parts:
+          - dice: 1d20
+          - value: params.skill.value
+          - value: params.bonus
+            when: params.bonus != 0
+      - id: result
+        kind: outcome
+        result: steps.check.band
+        data:
+          total: steps.check.total

@@ -1,0 +1,59 @@
+id: classes.paladin
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 2
+  bab: full
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  wealth: 5d6
+  abilityPriority:
+    - abilities.str.score
+    - abilities.cha.score
+    - abilities.con.score
+    - abilities.wis.score
+    - abilities.dex.score
+    - abilities.int.score
+  skillPriority:
+    - diplomacy
+    - senseMotive
+    - heal
+    - knowledgeReligion
+    - craft
+    - handleAnimal
+    - knowledgeNobility
+    - profession
+    - ride
+    - spellcraft
+effects:
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true

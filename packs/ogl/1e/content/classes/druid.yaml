@@ -1,0 +1,71 @@
+id: classes.druid
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 4
+  bab: medium
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  wealth: 2d6
+  abilityPriority:
+    - abilities.wis.score
+    - abilities.con.score
+    - abilities.dex.score
+    - abilities.str.score
+    - abilities.int.score
+    - abilities.cha.score
+  skillPriority:
+    - knowledgeNature
+    - perception
+    - survival
+    - handleAnimal
+    - heal
+    - spellcraft
+    - climb
+    - craft
+    - fly
+    - knowledgeGeography
+    - profession
+    - ride
+    - swim
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true

@@ -1,0 +1,18 @@
+id: races.elf
+type: race
+fields:
+  size: medium
+  speed: 30
+effects:
+  - target: abilities.dex.score
+    op: add
+    value: 2
+  - target: abilities.int.score
+    op: add
+    value: 2
+  - target: abilities.con.score
+    op: add
+    value: -2
+  - target: skills.perception.bonus
+    op: add
+    value: 2

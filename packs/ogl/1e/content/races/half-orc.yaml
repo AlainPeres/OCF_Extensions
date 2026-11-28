@@ -1,0 +1,44 @@
+id: races.half-orc
+type: race
+fields:
+  size: medium
+  speed: 30
+effects:
+  - target: skills.intimidate.bonus
+    op: add
+    value: 2
+choices:
+  - id: ability-bonus
+    recommend: sortList(options, -fieldOf('abilities.{ability}.base', x))[0]
+    from:
+      options:
+        - id: str
+          effects:
+            - target: abilities.str.score
+              op: add
+              value: 2
+        - id: dex
+          effects:
+            - target: abilities.dex.score
+              op: add
+              value: 2
+        - id: con
+          effects:
+            - target: abilities.con.score
+              op: add
+              value: 2
+        - id: int
+          effects:
+            - target: abilities.int.score
+              op: add
+              value: 2
+        - id: wis
+          effects:
+            - target: abilities.wis.score
+              op: add
+              value: 2
+        - id: cha
+          effects:
+            - target: abilities.cha.score
+              op: add
+              value: 2

@@ -1,0 +1,18 @@
+id: races.gnome
+type: race
+fields:
+  size: small
+  speed: 20
+effects:
+  - target: abilities.con.score
+    op: add
+    value: 2
+  - target: abilities.cha.score
+    op: add
+    value: 2
+  - target: abilities.str.score
+    op: add
+    value: -2
+  - target: skills.perception.bonus
+    op: add
+    value: 2

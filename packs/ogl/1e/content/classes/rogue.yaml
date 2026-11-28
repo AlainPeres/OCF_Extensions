@@ -1,0 +1,103 @@
+id: classes.rogue
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 8
+  bab: medium
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  wealth: 4d6
+  abilityPriority:
+    - abilities.dex.score
+    - abilities.int.score
+    - abilities.con.score
+    - abilities.wis.score
+    - abilities.cha.score
+    - abilities.str.score
+  skillPriority:
+    - perception
+    - stealth
+    - disableDevice
+    - acrobatics
+    - bluff
+    - senseMotive
+    - sleightOfHand
+    - useMagicDevice
+    - climb
+    - escapeArtist
+    - diplomacy
+    - knowledgeLocal
+    - appraise
+    - craft
+    - disguise
+    - intimidate
+    - knowledgeDungeoneering
+    - linguistics
+    - perform
+    - profession
+    - swim
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.disableDevice.classSkill
+    op: set
+    value: true
+  - target: skills.disguise.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.perform.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.sleightOfHand.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true

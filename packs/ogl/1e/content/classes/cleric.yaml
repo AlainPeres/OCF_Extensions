@@ -1,0 +1,71 @@
+id: classes.cleric
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 2
+  bab: medium
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  wealth: 4d6
+  abilityPriority:
+    - abilities.wis.score
+    - abilities.con.score
+    - abilities.str.score
+    - abilities.cha.score
+    - abilities.dex.score
+    - abilities.int.score
+  skillPriority:
+    - knowledgeReligion
+    - heal
+    - spellcraft
+    - senseMotive
+    - appraise
+    - craft
+    - diplomacy
+    - knowledgeArcana
+    - knowledgeHistory
+    - knowledgeNobility
+    - knowledgePlanes
+    - linguistics
+    - profession
+effects:
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true

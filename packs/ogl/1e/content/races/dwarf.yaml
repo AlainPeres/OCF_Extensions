@@ -1,0 +1,15 @@
+id: races.dwarf
+type: race
+fields:
+  size: medium
+  speed: 20
+effects:
+  - target: abilities.con.score
+    op: add
+    value: 2
+  - target: abilities.wis.score
+    op: add
+    value: 2
+  - target: abilities.cha.score
+    op: add
+    value: -2

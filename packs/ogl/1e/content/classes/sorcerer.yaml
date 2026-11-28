@@ -1,0 +1,55 @@
+id: classes.sorcerer
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 2
+  bab: half
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 2d6
+  abilityPriority:
+    - abilities.cha.score
+    - abilities.dex.score
+    - abilities.con.score
+    - abilities.int.score
+    - abilities.wis.score
+    - abilities.str.score
+  skillPriority:
+    - spellcraft
+    - knowledgeArcana
+    - useMagicDevice
+    - bluff
+    - appraise
+    - craft
+    - fly
+    - intimidate
+    - profession
+effects:
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true

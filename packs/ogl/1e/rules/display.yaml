@@ -1,0 +1,82 @@
+# How a sheet shows the character (display hints, never part of the calculations): the fields by
+# theme, the actions by theme (the creation's only while creating).
+display:
+  groups:
+    - id: identity
+      kind: fields
+      priority: 1
+      members:
+        {
+          type: field,
+          where: 'item.id in [@identity.name, @identity.alignment, @identity.deity, @identity.gender, @identity.age, @identity.height, @identity.weight, @identity.languages, @creature.size, @level.total, @xp.track, @xp.current, @xp.nextLevel, @money.gp]',
+        }
+    - id: abilities
+      kind: fields
+      priority: 2
+      members: { type: field, where: "'ability' in item.tags || 'ability-mod' in item.tags" }
+    - id: health
+      kind: fields
+      priority: 3
+      members:
+        {
+          type: field,
+          where: 'item.id in [@hp.current, @hp.max, @hp.nonlethal, @state.disabled, @state.dying, @state.dead, @state.staggered, @state.unconscious]',
+        }
+    - id: defense
+      kind: fields
+      priority: 4
+      members:
+        {
+          type: field,
+          where: 'item.id in [@ac.total, @ac.touch, @ac.flatFooted, @saves.fort.total, @saves.ref.total, @saves.will.total, @cmd.total]',
+        }
+    - id: offense
+      kind: fields
+      priority: 5
+      members:
+        {
+          type: field,
+          where: 'item.id in [@combat.bab, @attack.melee, @attack.ranged, @attack.iterative, @cmb.total, @initiative.total, @speed.land]',
+        }
+    - id: skills
+      kind: fields
+      priority: 6
+      members: { type: field, where: "'skill' in item.tags" }
+    - id: ranks
+      kind: fields
+      priority: 7
+      members:
+        {
+          type: field,
+          where: "'skill-ranks' in item.tags || item.id in [@skills.ranksAvailable, @skills.ranksSpent, @skills.ranksLeft, @skills.craft.specialty, @skills.perform.specialty, @skills.profession.specialty, @feats.total, @abilities.increases]",
+        }
+    - id: notes
+      kind: fields
+      priority: 8
+      members: { type: field, where: 'item.id in [@identity.notes]' }
+
+    - id: act-checks
+      kind: actions
+      priority: 20
+      showWhen: '!character.creating'
+      members: { type: action, where: "'check' in item.tags && !('save' in item.tags)" }
+    - id: act-combat
+      kind: actions
+      priority: 21
+      showWhen: '!character.creating'
+      members: { type: action, where: "'combat' in item.tags || 'save' in item.tags" }
+    - id: act-health
+      kind: actions
+      priority: 22
+      showWhen: '!character.creating'
+      members: { type: action, where: "'health' in item.tags" }
+    - id: act-level
+      kind: actions
+      priority: 23
+      showWhen: '!character.creating'
+      members: { type: action, where: "'level-up' in item.tags" }
+    - id: act-creation
+      kind: actions
+      priority: 25
+      showWhen: character.creating
+      members: { type: action, where: "'creation' in item.tags && item.id != @start-class" }

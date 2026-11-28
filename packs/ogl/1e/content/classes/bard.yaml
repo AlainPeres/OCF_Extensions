@@ -1,0 +1,131 @@
+id: classes.bard
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 6
+  bab: medium
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  wealth: 3d6
+  abilityPriority:
+    - abilities.cha.score
+    - abilities.dex.score
+    - abilities.con.score
+    - abilities.int.score
+    - abilities.wis.score
+    - abilities.str.score
+  skillPriority:
+    - perform
+    - diplomacy
+    - bluff
+    - perception
+    - senseMotive
+    - knowledgeLocal
+    - useMagicDevice
+    - stealth
+    - acrobatics
+    - appraise
+    - climb
+    - craft
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledgeArcana
+    - knowledgeDungeoneering
+    - knowledgeEngineering
+    - knowledgeGeography
+    - knowledgeHistory
+    - knowledgeNature
+    - knowledgeNobility
+    - knowledgePlanes
+    - knowledgeReligion
+    - linguistics
+    - profession
+    - sleightOfHand
+    - spellcraft
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.disguise.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeEngineering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.perform.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.sleightOfHand.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true

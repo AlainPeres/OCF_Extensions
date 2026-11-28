@@ -1,0 +1,152 @@
+# Advancement (chapter 3): enough experience offers a level. A level goes to a class held or a
+# new one (multiclassing has no requirement), and gives its hit die (rolled, or half the die plus
+# one), its skill ranks, the favored class bonus when it is the favored class, an ability score
+# increase every 4th character level, and the ranks to spend.
+followUps:
+  - id: level-up
+    while: xp.levelUp
+    action: level-up
+
+actions:
+  - id: level-up
+    tags: [level-up]
+    available: '!character.creating && level.total > 0 && level.total < 20'
+    steps:
+      - id: before
+        kind: branch
+        cases:
+          - when: true
+            flags: { maxBefore: hp.max, levelAfter: level.total + 1 }
+      - id: class
+        tags: [level-up.class]
+        kind: choice
+        options: { content: { type: class } }
+        # The favored class first, then the highest level held.
+        prefer: >-
+          countCopies(copy.type == 'class' && copy.item == item.id && copy.state.favored) * 100
+            + sumCopies(copy.state.level, copy.type == 'class' && copy.item == item.id)
+      - id: gain
+        tags: [level-up.gain]
+        kind: changes
+        changes:
+          - type: adjustState
+            when: steps.class.picked in classes.held
+            copies: { type: class, where: item.id == steps.class.picked }
+            limit: 1
+            key: level
+            by: 1
+          - type: addItem
+            when: '!(steps.class.picked in classes.held)'
+            entry: { item: steps.class.picked, state: { level: 1 } }
+      - id: hitPoints
+        tags: [level-up.hit-points]
+        kind: choice
+        options: [{ id: roll }, { id: average }]
+        recommend: "'average'"
+      - id: hitDie
+        kind: roll
+        when: "steps.hitPoints.picked == 'roll'"
+        tags: [level-up]
+        parts: [{ dice: steps.class.item.hitDie }]
+      - id: hp
+        kind: changes
+        changes:
+          - type: adjust
+            field: hp.base
+            by: >-
+              steps.hitPoints.picked == 'roll' ? steps.hitDie.total
+                : floor(maxOf(steps.class.item.hitDie) / 2) + 1
+      # The favored class bonus: a hit point or a skill rank.
+      - id: favored
+        kind: choice
+        tags: [level-up.favored]
+        when: >-
+          countCopies(copy.type == 'class' && copy.item == steps.class.picked && copy.state.favored)
+            > 0
+        options: [{ id: hp }, { id: skill }]
+        recommend: "'hp'"
+      # Every 4th character level: +1 to an ability score, the class's first recommended.
+      - id: increase
+        kind: choice
+        tags: [level-up.ability]
+        when: flags.levelAfter % 4 == 0
+        options: [{ id: str }, { id: dex }, { id: con }, { id: int }, { id: wis }, { id: cha }]
+        recommend: >-
+          ['str', 'dex', 'con', 'int', 'wis', 'cha'][indexOf([@abilities.str.score,
+            @abilities.dex.score, @abilities.con.score, @abilities.int.score, @abilities.wis.score,
+            @abilities.cha.score], steps.class.item.abilityPriority[0])]
+      - id: gains
+        kind: changes
+        sheet: proposed
+        changes:
+          - type: adjustState
+            copies: { type: class, where: item.id == steps.class.picked }
+            limit: 1
+            key: ranks
+            by: max(1, steps.class.item.skillRanks + abilities.int.mod)
+          - type: adjustState
+            when: "has(steps.favored) && steps.favored.picked == 'skill'"
+            copies: { type: class, where: item.id == steps.class.picked }
+            limit: 1
+            key: favoredSkill
+            by: 1
+          - type: adjustState
+            when: "has(steps.favored) && steps.favored.picked == 'hp'"
+            copies: { type: class, where: item.id == steps.class.picked }
+            limit: 1
+            key: favoredHp
+            by: 1
+          - type: adjust
+            when: "has(steps.increase) && steps.increase.picked == 'str'"
+            field: abilities.str.base
+            by: 1
+          - type: adjust
+            when: "has(steps.increase) && steps.increase.picked == 'dex'"
+            field: abilities.dex.base
+            by: 1
+          - type: adjust
+            when: "has(steps.increase) && steps.increase.picked == 'con'"
+            field: abilities.con.base
+            by: 1
+          - type: adjust
+            when: "has(steps.increase) && steps.increase.picked == 'int'"
+            field: abilities.int.base
+            by: 1
+          - type: adjust
+            when: "has(steps.increase) && steps.increase.picked == 'wis'"
+            field: abilities.wis.base
+            by: 1
+          - type: adjust
+            when: "has(steps.increase) && steps.increase.picked == 'cha'"
+            field: abilities.cha.base
+            by: 1
+      # Current hit points rise by what the maximum gains.
+      - id: current
+        kind: changes
+        sheet: proposed
+        changes:
+          - type: adjust
+            when: hp.max > flags.maxBefore
+            field: hp.current
+            by: hp.max - flags.maxBefore
+      - id: budget
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              left: skills.ranksLeft
+              rec: >-
+                filterList(steps.class.item.skillPriority,
+                  fieldOf('skills.{skill}.ranks', x) < level.total)
+      - id: skills
+        kind: allocate
+        tags: [level-up.skills]
+        sheet: proposed
+        fields: { type: field, where: "'skill-ranks' in item.tags" }
+        budget: max(0, flags.left)
+        spend: upTo
+        limit: max(0, level.total - field.value)
+        recommend:
+          'skills.{skill}.ranks': >-
+            indexOf(flags.rec, '{skill}') >= 0 && indexOf(flags.rec, '{skill}') < flags.left ? 1 : 0

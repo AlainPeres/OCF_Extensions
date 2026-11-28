@@ -1,0 +1,33 @@
+id: races.halfling
+type: race
+fields:
+  size: small
+  speed: 20
+effects:
+  - target: abilities.dex.score
+    op: add
+    value: 2
+  - target: abilities.cha.score
+    op: add
+    value: 2
+  - target: abilities.str.score
+    op: add
+    value: -2
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 2
+  - target: skills.climb.bonus
+    op: add
+    value: 2
+  - target: saves.fort.total
+    op: add
+    value: 1
+  - target: saves.ref.total
+    op: add
+    value: 1
+  - target: saves.will.total
+    op: add
+    value: 1

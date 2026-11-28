@@ -1,0 +1,79 @@
+id: classes.ranger
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 6
+  bab: full
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  wealth: 5d6
+  abilityPriority:
+    - abilities.dex.score
+    - abilities.str.score
+    - abilities.wis.score
+    - abilities.con.score
+    - abilities.int.score
+    - abilities.cha.score
+  skillPriority:
+    - perception
+    - survival
+    - stealth
+    - knowledgeNature
+    - handleAnimal
+    - climb
+    - swim
+    - heal
+    - craft
+    - intimidate
+    - knowledgeDungeoneering
+    - knowledgeGeography
+    - profession
+    - ride
+    - spellcraft
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true

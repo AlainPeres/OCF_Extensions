@@ -1,0 +1,59 @@
+id: classes.barbarian
+type: class
+fields:
+  hitDie: 1d12
+  skillRanks: 4
+  bab: full
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  wealth: 3d6
+  abilityPriority:
+    - abilities.str.score
+    - abilities.con.score
+    - abilities.dex.score
+    - abilities.wis.score
+    - abilities.cha.score
+    - abilities.int.score
+  skillPriority:
+    - perception
+    - intimidate
+    - climb
+    - acrobatics
+    - survival
+    - swim
+    - craft
+    - handleAnimal
+    - knowledgeNature
+    - ride
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true

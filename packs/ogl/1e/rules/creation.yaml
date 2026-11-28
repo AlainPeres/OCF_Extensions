@@ -1,0 +1,284 @@
+# Creation (chapter 1): race, class (its favored class bonus), ability scores (point buy, or the
+# standard, classic or heroic rolls), the race's +2 where it has one, skill ranks, the first hit
+# die at its maximum and the starting wealth. The random start rolls 4d6 drop the lowest and
+# takes every recommended pick.
+creation:
+  - { id: guided, action: create-character }
+  - { id: random, action: create-random-character, random: true }
+
+constraints:
+  - id: creation-race-and-class
+    check: '!character.creating || (creature.race != "" && level.total > 0)'
+
+actions:
+  - id: create-character
+    tags: [creation]
+    available: character.creating
+    steps:
+      - id: race
+        recommend: options[0]
+        tags: [creation.race]
+        kind: choice
+        options: { content: { type: race } }
+        changes:
+          - type: addItem
+            entry: { id: race, item: picked.id }
+      - id: class
+        recommend: options[0]
+        tags: [creation.class]
+        kind: choice
+        options: { content: { type: class } }
+        changes:
+          - type: addItem
+            entry:
+              {
+                id: class,
+                item: picked.id,
+                state: { level: 1, startingClass: true, favored: true },
+              }
+      - id: priority
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              priority: steps.class.item.abilityPriority
+      - id: method
+        tags: [creation.method]
+        kind: choice
+        options: [{ id: point-buy }, { id: standard }, { id: classic }, { id: heroic }]
+        recommend: "'point-buy'"
+      - id: scores
+        kind: branch
+        cases:
+          - when: "steps.method.picked == 'point-buy'"
+            steps:
+              # Points: 10 (low fantasy), 15 (standard), 20 (high), 25 (epic).
+              - id: budget
+                kind: choice
+                tags: [creation.budget]
+                options:
+                  [{ id: points-10 }, { id: points-15 }, { id: points-20 }, { id: points-25 }]
+                recommend: "'points-15'"
+              # Every score at 7 (which gives back 4 points), then the points: a score's cost
+              # from 7 is its Table 1–1 cost plus 4.
+              - id: sevens
+                kind: changes
+                changes:
+                  - { type: set, field: abilities.str.base, value: 7 }
+                  - { type: set, field: abilities.dex.base, value: 7 }
+                  - { type: set, field: abilities.con.base, value: 7 }
+                  - { type: set, field: abilities.int.base, value: 7 }
+                  - { type: set, field: abilities.wis.base, value: 7 }
+                  - { type: set, field: abilities.cha.base, value: 7 }
+              - id: points
+                kind: allocate
+                sheet: proposed
+                fields: { type: field, where: "'ability-base' in item.tags" }
+                budget: >-
+                  24 + [10, 15, 20, 25][indexOf(['points-10', 'points-15', 'points-20', 'points-25'],
+                    steps.budget.picked)]
+                spend: upTo
+                limit: 11
+                cost: '[0, 2, 3, 4, 5, 6, 7, 9, 11, 14, 17, 21][amount]'
+                # 15, 14, 13, 10, 10, 10 for 15 points (12, 11 for 10; 16, 14, 14 for 20; 17, 15, 14
+                # for 25), the class's first abilities highest.
+                recommend:
+                  'abilities.{ability}.base': >-
+                    [[8, 5, 4, 3, 3, 3], [8, 7, 6, 3, 3, 3], [9, 7, 7, 3, 3, 3],
+                      [10, 8, 7, 3, 3, 3]][indexOf(['points-10', 'points-15', 'points-20', 'points-25'],
+                      steps.budget.picked)][indexOf(flags.priority, @abilities.{ability}.score)]
+          - when: true
+            steps:
+              - id: roll1
+                kind: roll
+                tags: [creation]
+                parts:
+                  - dice: "steps.method.picked == 'classic' ? 3d6 : steps.method.picked == 'heroic' ? 2d6 + 6 : 4d6dl1"
+              - id: roll2
+                kind: roll
+                tags: [creation]
+                parts:
+                  - dice: "steps.method.picked == 'classic' ? 3d6 : steps.method.picked == 'heroic' ? 2d6 + 6 : 4d6dl1"
+              - id: roll3
+                kind: roll
+                tags: [creation]
+                parts:
+                  - dice: "steps.method.picked == 'classic' ? 3d6 : steps.method.picked == 'heroic' ? 2d6 + 6 : 4d6dl1"
+              - id: roll4
+                kind: roll
+                tags: [creation]
+                parts:
+                  - dice: "steps.method.picked == 'classic' ? 3d6 : steps.method.picked == 'heroic' ? 2d6 + 6 : 4d6dl1"
+              - id: roll5
+                kind: roll
+                tags: [creation]
+                parts:
+                  - dice: "steps.method.picked == 'classic' ? 3d6 : steps.method.picked == 'heroic' ? 2d6 + 6 : 4d6dl1"
+              - id: roll6
+                kind: roll
+                tags: [creation]
+                parts:
+                  - dice: "steps.method.picked == 'classic' ? 3d6 : steps.method.picked == 'heroic' ? 2d6 + 6 : 4d6dl1"
+              - id: sorted
+                kind: branch
+                cases:
+                  - when: true
+                    flags:
+                      sorted: >-
+                        sortList([steps.roll1.total, steps.roll2.total, steps.roll3.total,
+                          steps.roll4.total, steps.roll5.total, steps.roll6.total], -x)
+              - id: rolled
+                kind: allocate
+                fields: { type: field, where: "'ability-base' in item.tags" }
+                values:
+                  - steps.roll1.total
+                  - steps.roll2.total
+                  - steps.roll3.total
+                  - steps.roll4.total
+                  - steps.roll5.total
+                  - steps.roll6.total
+                recommend:
+                  'abilities.{ability}.base': flags.sorted[indexOf(flags.priority, @abilities.{ability}.score)]
+      # The race's +2 to one ability score, where it has one.
+      - id: picks
+        kind: choice
+        options: { pending: {} }
+      - id: start
+        kind: action
+        use: start-class
+        params: { cls: steps.class.picked }
+
+  - id: create-random-character
+    tags: [creation]
+    available: character.creating
+    steps:
+      - { id: roll1, kind: roll, tags: [creation], parts: [{ dice: 4d6dl1 }] }
+      - { id: roll2, kind: roll, tags: [creation], parts: [{ dice: 4d6dl1 }] }
+      - { id: roll3, kind: roll, tags: [creation], parts: [{ dice: 4d6dl1 }] }
+      - { id: roll4, kind: roll, tags: [creation], parts: [{ dice: 4d6dl1 }] }
+      - { id: roll5, kind: roll, tags: [creation], parts: [{ dice: 4d6dl1 }] }
+      - { id: roll6, kind: roll, tags: [creation], parts: [{ dice: 4d6dl1 }] }
+      - id: race
+        tags: [creation.race]
+        kind: choice
+        options: { content: { type: race } }
+        random: true
+        changes:
+          - type: addItem
+            entry: { id: race, item: picked.id }
+      - id: class
+        tags: [creation.class]
+        kind: choice
+        options: { content: { type: class } }
+        random: true
+        changes:
+          - type: addItem
+            entry:
+              {
+                id: class,
+                item: picked.id,
+                state: { level: 1, startingClass: true, favored: true },
+              }
+      # The highest roll goes to the class's first ability, and so on.
+      - id: priority
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              sorted: >-
+                sortList([steps.roll1.total, steps.roll2.total, steps.roll3.total,
+                  steps.roll4.total, steps.roll5.total, steps.roll6.total], -x)
+              priority: steps.class.item.abilityPriority
+      - id: scores
+        kind: allocate
+        fields: { type: field, where: "'ability-base' in item.tags" }
+        values:
+          - steps.roll1.total
+          - steps.roll2.total
+          - steps.roll3.total
+          - steps.roll4.total
+          - steps.roll5.total
+          - steps.roll6.total
+        recommend:
+          'abilities.{ability}.base': flags.sorted[indexOf(flags.priority, @abilities.{ability}.score)]
+      - id: picks
+        kind: choice
+        options: { pending: {} }
+      - id: start
+        kind: action
+        use: start-class
+        params: { cls: steps.class.picked }
+
+  # The end of both starts: the first level's skill ranks (and the favored class bonus), the
+  # ranks spent on the class's skills first, the first hit die at its maximum, the starting
+  # wealth (the class's dice × 10 gp), full hit points.
+  - id: start-class
+    tags: [creation]
+    available: character.creating
+    params:
+      cls: { type: string }
+    steps:
+      - id: favored
+        kind: choice
+        tags: [creation.favored]
+        sheet: proposed
+        options: [{ id: hp }, { id: skill }]
+        recommend: "'hp'"
+      - id: ranks
+        kind: changes
+        sheet: proposed
+        changes:
+          - type: adjustState
+            copies: { type: class, where: item.id == params.cls }
+            limit: 1
+            key: ranks
+            by: "max(1, itemField(params.cls, 'skillRanks', 0) + abilities.int.mod)"
+          - type: adjustState
+            when: "steps.favored.picked == 'skill'"
+            copies: { type: class, where: item.id == params.cls }
+            limit: 1
+            key: favoredSkill
+            by: 1
+          - type: adjustState
+            when: "steps.favored.picked == 'hp'"
+            copies: { type: class, where: item.id == params.cls }
+            limit: 1
+            key: favoredHp
+            by: 1
+      - id: budget
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              left: skills.ranksLeft
+              rec: >-
+                filterList(itemField(params.cls, 'skillPriority', []),
+                  fieldOf('skills.{skill}.ranks', x) < level.total)
+      - id: skills
+        kind: allocate
+        tags: [creation.skills]
+        sheet: proposed
+        fields: { type: field, where: "'skill-ranks' in item.tags" }
+        budget: flags.left
+        spend: upTo
+        limit: max(0, level.total - field.value)
+        recommend:
+          'skills.{skill}.ranks': >-
+            indexOf(flags.rec, '{skill}') >= 0 && indexOf(flags.rec, '{skill}') < flags.left ? 1 : 0
+      - id: hitDie
+        kind: changes
+        changes:
+          - { type: set, field: hp.base, value: "maxOf(itemField(params.cls, 'hitDie', 1d6))" }
+      - id: wealth
+        kind: roll
+        tags: [creation, wealth]
+        parts: [{ dice: "itemField(params.cls, 'wealth', 1d6)" }]
+      - id: finish
+        tags: [creation.finish]
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: set, field: money.gp, value: steps.wealth.total * 10 }
+          - { type: set, field: hp.current, value: hp.max }
+          - { type: finishCreation }

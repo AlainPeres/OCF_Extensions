@@ -1,0 +1,33 @@
+specVersion: 0.4.0
+id: ogl-1e-test
+packs:
+  - id: ogl-1e
+    version: 0.1.0
+values:
+  ogl-1e:abilities.str.base: 15
+  ogl-1e:abilities.dex.base: 13
+  ogl-1e:abilities.con.base: 14
+  ogl-1e:abilities.int.base: 10
+  ogl-1e:abilities.wis.base: 10
+  ogl-1e:abilities.cha.base: 10
+  ogl-1e:skills.acrobatics.ranks: 1
+  ogl-1e:skills.climb.ranks: 1
+  ogl-1e:skills.intimidate.ranks: 1
+  ogl-1e:skills.perception.ranks: 1
+  ogl-1e:hp.base: 12
+  ogl-1e:money.gp: 110
+  ogl-1e:hp.current: 16
+  ogl-1e:identity.name: Borri Stonefist
+  ogl-1e:identity.alignment: chaotic-good
+  ogl-1e:identity.languages: Common, Dwarven
+features:
+  - id: race
+    item: ogl-1e:races.dwarf
+  - id: class
+    item: ogl-1e:classes.barbarian
+    state:
+      level: 1
+      startingClass: true
+      favored: true
+      ranks: 4
+      favoredHp: 1

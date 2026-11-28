@@ -1,0 +1,75 @@
+id: classes.monk
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 4
+  bab: medium
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  wealth: 1d6
+  abilityPriority:
+    - abilities.wis.score
+    - abilities.dex.score
+    - abilities.str.score
+    - abilities.con.score
+    - abilities.int.score
+    - abilities.cha.score
+  skillPriority:
+    - acrobatics
+    - perception
+    - stealth
+    - senseMotive
+    - climb
+    - escapeArtist
+    - craft
+    - intimidate
+    - knowledgeHistory
+    - knowledgeReligion
+    - perform
+    - profession
+    - ride
+    - swim
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.perform.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
