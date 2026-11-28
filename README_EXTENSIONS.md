@@ -1151,7 +1151,8 @@ it was, any other to `extensions/`) and shows the YAML.
     - Items, by type and by mode: all; changed (for an item, a number in its state away from its
       initial value, such as uses or charges taken; SagaS weapons and armor have none, so the
       list stays empty); not held (the pack's items of the chosen type the character doesn't
-      carry, greyed, with their fields; no actions of their own: a rules action adds them).
+      carry, greyed, with their fields; no actions of their own: a rules action adds them,
+      such as `acquire-item` in the SagaS, Jazz Age and D100 heroic packs).
     - The three sections fold (click their title); the filters and folds are kept between
       sessions.
   - **Situation**: the situational choices apply to the next action.
