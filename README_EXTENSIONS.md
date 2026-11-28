@@ -4,8 +4,8 @@ Additions to the Open Character Format (OCF) repository: a pack for the _Rules o
 (OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System
 Reference Document, a D100 heroic fantasy pack from a System Resource Document under
 Creative Commons Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference
-Document (its core so far), each with a sheet to create and play characters in the browser,
-and a universal sheet for any pack. This repository
+Document (its core, combat and equipment so far), each with a sheet to create and play
+characters in the browser, and a universal sheet for any pack. This repository
 (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote) keeps OCF's whole history,
 with OCF's repository as the `upstream` remote. None of the additions is part of OCF; the rest of
 the repo (spec, engine, other packs) is OCF's, unchanged.
@@ -341,7 +341,7 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 | `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
 | `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)              |
 | `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                    |
-| `packs/ogl/1e/`                                             | The `ogl-1e` pack (core rules, 35 skills, 7 races, 11 classes)                               |
+| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 35 skills, 7 races, 11 classes, 71 weapons, 18 armor, 111 gear)    |
 | `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
 | `scripts/extensions/PF1_SRD/pf1.ts`                         | First edition fantasy sheet: Create and Play in one page (the universal page, for this pack) |
 | `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: skills, races, classes                                                |
@@ -389,7 +389,7 @@ They print their result and end; no server.
 | `sagas/bestiary-import.mjs`         | The SagaS bestiary into the pack: creatures, their attacks, species                                                                 |
 | `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                      |
 | `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                  |
-| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: the skills (`rules/skills.yaml`), races, classes                                       |
+| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, weapons, armor, gear                     |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -1117,8 +1117,8 @@ generic name, the trademarks appear only in the section 15 notices the license r
 pack holds no proper name (`pack.yaml` and `LICENSE` hold the license, section 15 with the pack's
 own line, and the Product Identity and Open Content statements).
 
-This is the first lot, the core of a character; equipment, feats, class features, spells and
-magic items come in later lots ([below](#lots-to-come)).
+It holds the first two lots, the core of a character and its combat and equipment; feats, class
+features, spells and magic items come in later lots ([below](#lots)).
 
 ### Rules (`rules/`)
 
@@ -1138,19 +1138,37 @@ magic items come in later lots ([below](#lots-to-come)).
   Fly, the race's bonus. A trained-only skill without ranks is tagged `untrained`. The ranks
   spent never pass those the classes give (`skill-ranks-spent`).
 - **`combat.yaml`**: base attack bonus, the three saves, the size modifier, Armor Class (the
-  armor, shield, natural, deflection and dodge bonuses wait for the equipment lot; the armor's
-  maximum Dexterity bonus and check penalty too), touch and flat-footed, CMB and CMD, initiative,
-  speed, melee and ranged attacks, the extra attacks of a full attack; `saving-throw` and
-  `combat-maneuver` (a natural 20 succeeds, a natural 1 fails), `attack-roll` (a natural 1
-  misses, a roll in the threat range that hits threatens, confirmed by a second roll against the
-  AC), `initiative`, `take-damage` (lethal or nonlethal), `heal`.
+  armor and shield worn; the natural, deflection and dodge bonuses wait for later lots; the
+  maximum Dexterity bonus, the armor's or the load's, the lower; the check penalty, the
+  higher), touch and flat-footed, CMB and CMD, initiative, speed, melee and ranged attacks, the
+  extra attacks of a full attack; `saving-throw` and `combat-maneuver` (a natural 20 succeeds, a
+  natural 1 fails), `attack-roll` (a natural 1 misses, a roll in the threat range that hits
+  threatens, confirmed by a second roll against the AC), `initiative`, `take-damage` (lethal or
+  nonlethal), `heal`.
+- **`equipment.yaml`**: the `weapon` type (simple, martial or exotic; unarmed, light,
+  one-handed, two-handed or ranged; damage for a Small and a Medium wielder, threat range and
+  multiplier, range increment, ammunition; held in the main hand, both hands or the off hand),
+  the `armor` type (light, medium, heavy, shield, tower: bonus, maximum Dexterity, check penalty,
+  arcane spell failure) and `gear`, costs in gold and weights in pounds. The proficiencies (all
+  simple, all martial, the weapons listed; armor by category, shields, tower shields) come from
+  the classes and races. The armor worn sets AC, the maximum Dexterity bonus, the check penalty
+  and the spell failure; medium or heavy armor, or a medium or heavy load (Table 7–4, by
+  Strength and size), slows 30 ft. to 20 and 20 to 15 (dwarves: never). Armor without
+  proficiency puts its check penalty on attacks. The unarmed strike is on every sheet.
+  `weapon-attack`, on each weapon: Strength in melee, Dexterity at range or thrown; −4 without
+  proficiency; −5 for each attack after the first of a full attack; two-weapon fighting (−6/−10,
+  −4/−8 with a light off-hand weapon); −2 a range increment; the threat range and confirmation;
+  the damage (Strength ×1.5 two-handed, ×0.5 in the off hand, a bow's penalty only, the sling's
+  whole; the dice and bonuses again for each multiple of a critical). `acquire-item` (paid from
+  the gold, or found) and `drop-item`.
 - **`checks.yaml`**: `ability-check` and `skill-check` (a d20 plus the bonus, against a DC
   when given; a trained-only skill without ranks: `untrained`).
 - **`creation.yaml`**: `create-character`, guided: the race, the class (the favored class), the
   ability scores (point buy at 10, 15, 20 or 25 points, each score from 7, or 4d6 drop the
   lowest, 3d6, 2d6 + 6 placed at will), the race's +2 where it has one, then `start-class`: the
   favored class bonus, the skill ranks (one at most a skill, the class's first recommended), the
-  first hit die at its maximum, the starting wealth (the class's dice × 10 gp), full hit points.
+  first hit die at its maximum, the starting wealth (the class's dice × 10 gp), the class's
+  starting kit (or all the gold), a free outfit, full hit points.
   `create-random-character`: 4d6 drop the lowest placed by the class's priorities, a random race
   and class, every other pick recommended.
 - **`advancement.yaml`**: `level-up` (offered when the experience reaches the next level): a
@@ -1164,22 +1182,29 @@ magic items come in later lots ([below](#lots-to-come)).
 From `scripts/extensions/PF1_SRD/srd-import.mjs`: the 7 races (ability modifiers or a +2 of the
 player's choice, size, speed, the racial skill and save bonuses, the human's bonus feat and rank;
 the other traits as their description) and the 11 classes (hit die, ranks a level, base attack
-and saves, class skills, starting wealth, and for a recommended start the abilities and skills
-first). It also writes `rules/skills.yaml` from the skills chapter, and the texts
-(`i18n/en/srd.yaml`). Run it again after changing the SRD:
+and saves, class skills, starting wealth, weapon and armor proficiencies, a starting kit, and for
+a recommended start the abilities and skills first); the 71 weapons, 18 armor and shields and 111
+items of gear of Tables 6–5, 6–6 and 6–9 (adventuring gear, special substances, tools and kits,
+clothing; ammunition sold by the bundle). It also writes `rules/skills.yaml` from the skills
+chapter, and the texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
 
 ```sh
 node scripts/extensions/PF1_SRD/srd-import.mjs
 ```
 
 `examples/characters/extensions/ogl-1e-test.yaml` is a dwarf barbarian made by the guided start
-with every recommended pick.
+with every recommended pick (greataxe and leather armor).
 
-### Lots to come
+The starting kits aren't in the SRD, which gives gold only: each is what the class's lowest
+wealth always buys (a fighter's longsword, hide armor, heavy wooden shield and backpack), the rest
+of the gold kept. Left out of the tables: the shields and spiked armor as weapons, the net, food
+and lodging, mounts, transport, services, special materials, masterwork items. Metal armor and
+shields are tagged `metal`, but the druid's ban on them isn't applied yet.
 
-1. The core (this one).
-2. Combat and equipment: weapons and armor (AC, maximum Dexterity, check penalty, speed),
-   damage and criticals, encumbrance, wealth spent.
+### Lots
+
+1. The core (done).
+2. Combat and equipment (done).
 3. Feats.
 4. Class features by level (rage, sneak attack, bonus feats…) and the racial traits.
 5. Magic: spells per day, spells known and prepared, the spells.
@@ -1243,7 +1268,7 @@ loaded character back where it was, any other to `extensions/`) and shows the YA
       initial value, such as uses or charges taken; SagaS weapons and armor have none, so the
       list stays empty); not held (the pack's items of the chosen type the character doesn't
       carry, greyed, with their fields; no actions of their own: a rules action adds them,
-      such as `acquire-item` in the SagaS, Jazz Age and D100 heroic packs).
+      such as `acquire-item` in the SagaS, Jazz Age, D100 heroic and first edition packs).
     - The three sections fold (click their title); the filters and folds are kept between
       sessions.
   - **Situation**: the situational choices apply to the next action.
