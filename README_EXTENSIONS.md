@@ -2,8 +2,9 @@
 
 Additions to the Open Character Format (OCF) repository: a pack for the _Rules of SagaS 0.995 LLL
 (OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System
-Reference Document, and a D100 heroic fantasy pack from a System Resource Document under
-Creative Commons Attribution 4.0, each with a sheet to create and play characters in the browser,
+Reference Document, a D100 heroic fantasy pack from a System Resource Document under
+Creative Commons Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference
+Document (its core so far), each with a sheet to create and play characters in the browser,
 and a universal sheet for any pack. This repository
 (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote) keeps OCF's whole history,
 with OCF's repository as the `upstream` remote. None of the additions is part of OCF; the rest of
@@ -16,9 +17,9 @@ Everything runs from the repo's TypeScript sources, so nothing needs a build: th
 
 | System          | Procedure                                                  | What you get                                      | Tested                             |
 | --------------- | ---------------------------------------------------------- | ------------------------------------------------- | ---------------------------------- |
-| Linux           | [Linux](#linux)                                            | Everything: 18 packs, ORC included                | Not yet                            |
-| macOS           | [macOS](#macos)                                            | Everything: 18 packs, ORC included                | Not yet                            |
-| Windows         | [Windows](#windows)                                        | 16 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
+| Linux           | [Linux](#linux)                                            | Everything: 19 packs, ORC included                | Not yet                            |
+| macOS           | [macOS](#macos)                                            | Everything: 19 packs, ORC included                | Not yet                            |
+| Windows         | [Windows](#windows)                                        | 17 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
 | Windows via WSL | [Windows, cloned through WSL](#windows-cloned-through-wsl) | As Windows; a full clone stays in WSL             | Yes, 2026-11-24                    |
 
 Linux and macOS take the same commands. Windows needs a few more (no checkout at first,
@@ -52,9 +53,9 @@ pnpm validate
 What you should get:
 
 - `pnpm install` ends with `Done in …`;
-- `pnpm validate` ends with `Validated 18 pack(s) […] 53 character file(s) and 1 export(s): 0
-  error(s), 0 warning(s)` (the 18 packs include `orc-2e` and `orc-sf-2e`; the 53 characters, OCF's
-  examples, the 19 ORC ones and our 6 in `extensions/`);
+- `pnpm validate` ends with `Validated 19 pack(s) […] 54 character file(s) and 1 export(s): 0
+  error(s), 0 warning(s)` (the 19 packs include `orc-2e` and `orc-sf-2e`; the 54 characters, OCF's
+  examples, the 19 ORC ones and our 7 in `extensions/`);
 - `git status` says `nothing to commit, working tree clean`.
 
 No sparse checkout and no `core.protectNTFS`: every file is on disk, and the universal tools read
@@ -107,7 +108,7 @@ Step by step:
    esbuild` is pnpm 10's default and harmless.
 7. **The two `rmdir`** remove the links pnpm makes to the missing ORC packs
    ([pnpm's links to the ORC packs](#pnpms-links-to-the-orc-packs)). They print nothing.
-8. **`pnpm validate`** takes a few seconds, then ends with `Validated 16 pack(s) […] 34 character
+8. **`pnpm validate`** takes a few seconds, then ends with `Validated 17 pack(s) […] 35 character
    file(s) and 1 export(s): 0 error(s), 0 warning(s)`.
 
 `git status` then says `nothing to commit, working tree clean`, with `You are in a sparse checkout
@@ -120,12 +121,11 @@ never follows a link, and it is the fastest. A clone's links all point inside it
 `check-links.ts` confirms ([Deleting a folder that holds
 junctions](#deleting-a-folder-that-holds-junctions)).
 
-What works: the SagaS, Jazz Age and D100 heroic sheets, the universal sheet (which even loads the
-ORC packs,
-from git: [PF2 in the universal tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 15
-packs on disk, `pnpm typecheck`, and merges from `upstream`. What doesn't: `pnpm validate` and `pnpm
-test` on the
-ORC packs, editing them, and `pnpm lint` on OCF's files ([GitHub setup](#github-setup)).
+What works: the SagaS, Jazz Age, D100 heroic and first edition fantasy sheets, the universal sheet
+(which even loads the ORC packs, from git: [PF2 in the universal
+tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 17 packs on disk, `pnpm typecheck`,
+and merges from `upstream`. What doesn't: `pnpm validate` and `pnpm test` on the ORC packs,
+editing them, and `pnpm lint` on OCF's files ([GitHub setup](#github-setup)).
 
 #### `core.protectNTFS`
 
@@ -249,7 +249,7 @@ git status                             # nothing to commit, working tree clean, 
 pnpm install --frozen-lockfile
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-2e
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-sf-2e
-pnpm validate                          # Validated 16 pack(s) […] 34 character file(s) […] 0 error(s)
+pnpm validate                          # Validated 17 pack(s) […] 35 character file(s) […] 0 error(s)
 ```
 
 - The copied `.git` comes from Linux, without a sparse checkout, so git first sees the left-out
@@ -317,32 +317,36 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 
 ## What was added
 
-| Path                                                        | What                                                                                        |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `packs/sagas/core/`                                         | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)  |
-| `scripts/extensions/sagas/sagas.ts` + `.html`               | SagaS sheet: Create and Play in one page                                                    |
-| `scripts/extensions/sagas/sagas-create.html`                | The SagaS sheet's Create mode                                                               |
-| `scripts/extensions/sagas/sagas-play.html`                  | The SagaS sheet's Play mode                                                                 |
-| `scripts/extensions/sagas/sagas-lib.ts`                     | The SagaS pages' own routes: their data, a random character                                 |
-| `scripts/extensions/universal-lib.ts`                       | Shared server of the universal, SagaS, Jazz Age and D100 heroic tools                       |
-| `scripts/extensions/display-lib.ts`                         | What a pack's display hints hide, for the SagaS and universal tools                         |
-| `scripts/extensions/universal.ts` + `.html`                 | Universal sheet for any pack: Create and Play                                               |
-| `scripts/extensions/sagas/rules_of_sagas_v0_995_lll_ogl.md` | The rules the pack models (OGL)                                                             |
-| `scripts/extensions/sagas/SagaS_Creatures.md`               | The bestiary the creatures come from (Open Game Content)                                    |
-| `scripts/extensions/sagas/bestiary-import.mjs`              | The bestiary into the pack: creatures, species (`--check`: each creature)                   |
-| `packs/d100/heroic/`                                        | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures) |
-| `scripts/extensions/d100/`                                  | The SRD chapters the pack models (Markdown), and its terms of use                           |
-| `scripts/extensions/d100/d100.ts` + `.html`                 | D100 heroic sheet: Create and Play in one page                                              |
-| `scripts/extensions/d100/d100-create.html`                  | The D100 heroic sheet's Create mode                                                         |
-| `scripts/extensions/d100/d100-play.html`                    | The D100 heroic sheet's Play mode                                                           |
-| `scripts/extensions/validate-pack.ts`                       | `pnpm validate`'s checks on one pack and its characters                                     |
-| `scripts/extensions/check-links.ts`                         | Before deleting a folder: where its links point, without following                          |
-| `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 20 weapons, 3 armor)        |
-| `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                    |
-| `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)             |
-| `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                   |
-| `examples/characters/extensions/`                           | SagaS, Jazz Age and D100 heroic example characters, and those the sheets save               |
-| `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                              |
+| Path                                                        | What                                                                                         |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `packs/sagas/core/`                                         | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)   |
+| `scripts/extensions/sagas/sagas.ts` + `.html`               | SagaS sheet: Create and Play in one page                                                     |
+| `scripts/extensions/sagas/sagas-create.html`                | The SagaS sheet's Create mode                                                                |
+| `scripts/extensions/sagas/sagas-play.html`                  | The SagaS sheet's Play mode                                                                  |
+| `scripts/extensions/sagas/sagas-lib.ts`                     | The SagaS pages' own routes: their data, a random character                                  |
+| `scripts/extensions/universal-lib.ts`                       | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools         |
+| `scripts/extensions/display-lib.ts`                         | What a pack's display hints hide, for the SagaS and universal tools                          |
+| `scripts/extensions/universal.ts` + `.html`                 | Universal sheet for any pack: Create and Play                                                |
+| `scripts/extensions/sagas/rules_of_sagas_v0_995_lll_ogl.md` | The rules the pack models (OGL)                                                              |
+| `scripts/extensions/sagas/SagaS_Creatures.md`               | The bestiary the creatures come from (Open Game Content)                                     |
+| `scripts/extensions/sagas/bestiary-import.mjs`              | The bestiary into the pack: creatures, species (`--check`: each creature)                    |
+| `packs/d100/heroic/`                                        | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)  |
+| `scripts/extensions/d100/`                                  | The SRD chapters the pack models (Markdown), and its terms of use                            |
+| `scripts/extensions/d100/d100.ts` + `.html`                 | D100 heroic sheet: Create and Play in one page                                               |
+| `scripts/extensions/d100/d100-create.html`                  | The D100 heroic sheet's Create mode                                                          |
+| `scripts/extensions/d100/d100-play.html`                    | The D100 heroic sheet's Play mode                                                            |
+| `scripts/extensions/validate-pack.ts`                       | `pnpm validate`'s checks on one pack and its characters                                      |
+| `scripts/extensions/check-links.ts`                         | Before deleting a folder: where its links point, without following                           |
+| `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 20 weapons, 3 armor)         |
+| `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
+| `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)              |
+| `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                    |
+| `packs/ogl/1e/`                                             | The `ogl-1e` pack (core rules, 35 skills, 7 races, 11 classes)                               |
+| `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
+| `scripts/extensions/PF1_SRD/pf1.ts`                         | First edition fantasy sheet: Create and Play in one page (the universal page, for this pack) |
+| `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: skills, races, classes                                                |
+| `examples/characters/extensions/`                           | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save |
+| `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                               |
 
 Our files stay apart from OCF's: scripts in `scripts/extensions/`, characters in
 `examples/characters/extensions/`. `pnpm validate` reads `examples/characters/` with its
@@ -368,9 +372,10 @@ terminal stops it. `--port N` changes the port, `--no-open` doesn't open the bro
 | SagaS (Create and Play)               | 5180 | `node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/sagas.ts`         |
 | Jazz Age (Create and Play)            | 5182 | `node --import tsx --conditions @opencharacter/source scripts/extensions/Eternal_C_Jazz/jazz.ts` |
 | D100 heroic (Create and Play)         | 5181 | `node --import tsx --conditions @opencharacter/source scripts/extensions/d100/d100.ts`           |
+| First edition fantasy (Create, Play)  | 5183 | `node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/pf1.ts`         |
 | Universal (any pack, Create and Play) | 5176 | `node --import tsx --conditions @opencharacter/source scripts/extensions/universal.ts`           |
 
-The four can run at once, on their own ports. Two copies of one sheet need `--port` for the
+The five can run at once, on their own ports. Two copies of one sheet need `--port` for the
 second.
 
 ### The command-line tools
@@ -384,6 +389,7 @@ They print their result and end; no server.
 | `sagas/bestiary-import.mjs`         | The SagaS bestiary into the pack: creatures, their attacks, species                                                                 |
 | `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                      |
 | `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                  |
+| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: the skills (`rules/skills.yaml`), races, classes                                       |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -391,6 +397,7 @@ node --import tsx scripts/extensions/check-links.ts D:\Developpement\FichiersTyp
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs --check
 node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
+node scripts/extensions/PF1_SRD/srd-import.mjs
 ```
 
 ### From VS Code
@@ -409,8 +416,8 @@ Three ways, all from the repo folder opened in VS Code:
 - **The terminal** (Ctrl+ù, or Terminal → New Terminal): type the command, with any argument.
 
 Characters are saved to `examples/characters/extensions/` (an existing file is never overwritten
-without asking). The SagaS, Jazz Age and D100 heroic sheets list the characters of
-`examples/characters/` that use their pack. The universal sheet lists OCF's example characters
+without asking). The SagaS, Jazz Age, D100 heroic and first edition sheets list the characters
+of `examples/characters/` that use their pack. The universal sheet lists OCF's example characters
 (`examples/characters/`) and ours
 (`extensions/…`); a loaded character is saved back where it was, and a new one, or one saved under
 another name, goes to `extensions/`.
@@ -1100,6 +1107,91 @@ a form, the actions by the pack's groups (the creation's while creating, the oth
 skills, Bonds, weapons and armor as copies with their actions, the log. Pages of its own, laid
 out for the game as SagaS and D100 heroic have, may follow.
 
+## The first edition fantasy pack (`packs/ogl/1e`)
+
+Pack ID `ogl-1e`, version 0.1.0, spec 0.4.0, licensed under OGL 1.0a. It models a first edition
+d20 fantasy game's OGL Reference Document; its chapters are in `scripts/extensions/PF1_SRD/`.
+The game mechanics are Open Game Content; the trademarks, proper names (characters, deities…),
+places and the like are its publisher's Product Identity: the pack, its ID and its sheet carry a
+generic name, the trademarks appear only in the section 15 notices the license requires, and the
+pack holds no proper name (`pack.yaml` and `LICENSE` hold the license, section 15 with the pack's
+own line, and the Product Identity and Open Content statements).
+
+This is the first lot, the core of a character; equipment, feats, class features, spells and
+magic items come in later lots ([below](#lots-to-come)).
+
+### Rules (`rules/`)
+
+- **`core.yaml`**: the six ability scores (`base`, generated or bought, with the increases;
+  `score`, with the race's modifiers; `mod`), the character level (the classes' levels), the
+  slow, medium and fast experience tracks, hit points (the hit dice rolled, Constitution each
+  level, the favored class's), nonlethal damage, disabled, dying (below 0) and dead (at minus
+  Constitution), staggered and unconscious; a feat at every odd level plus the race's, an
+  ability increase every 4th level; identity and gold. The `race` type sets size and speed; the
+  `class` type, one copy a class with its level, adds its base attack bonus (full, three
+  quarters, half) and saves (good 2 + level/2, poor level/3) across classes, its skill ranks
+  (state `ranks`, gained level by level, so a later Intelligence increase gives none back) and
+  its favored class bonuses (`favoredHp`, `favoredSkill`).
+- **`skills.yaml`** (generated): 35 skills, each with its ranks (never above the level), a
+  class skill flag (set by the classes) and its bonus: ranks, the ability modifier, +3 in a class
+  skill with a rank, the armor check penalty where it applies, the size bonus to Stealth and
+  Fly, the race's bonus. A trained-only skill without ranks is tagged `untrained`. The ranks
+  spent never pass those the classes give (`skill-ranks-spent`).
+- **`combat.yaml`**: base attack bonus, the three saves, the size modifier, Armor Class (the
+  armor, shield, natural, deflection and dodge bonuses wait for the equipment lot; the armor's
+  maximum Dexterity bonus and check penalty too), touch and flat-footed, CMB and CMD, initiative,
+  speed, melee and ranged attacks, the extra attacks of a full attack; `saving-throw` and
+  `combat-maneuver` (a natural 20 succeeds, a natural 1 fails), `attack-roll` (a natural 1
+  misses, a roll in the threat range that hits threatens, confirmed by a second roll against the
+  AC), `initiative`, `take-damage` (lethal or nonlethal), `heal`.
+- **`checks.yaml`**: `ability-check` and `skill-check` (a d20 plus the bonus, against a DC
+  when given; a trained-only skill without ranks: `untrained`).
+- **`creation.yaml`**: `create-character`, guided: the race, the class (the favored class), the
+  ability scores (point buy at 10, 15, 20 or 25 points, each score from 7, or 4d6 drop the
+  lowest, 3d6, 2d6 + 6 placed at will), the race's +2 where it has one, then `start-class`: the
+  favored class bonus, the skill ranks (one at most a skill, the class's first recommended), the
+  first hit die at its maximum, the starting wealth (the class's dice × 10 gp), full hit points.
+  `create-random-character`: 4d6 drop the lowest placed by the class's priorities, a random race
+  and class, every other pick recommended.
+- **`advancement.yaml`**: `level-up` (offered when the experience reaches the next level): a
+  class held or a new one (multiclassing has no requirement), its hit die (rolled, or half the
+  die + 1), its skill ranks, the favored class bonus in the favored class, +1 to an ability every
+  4th level, the ranks to spend.
+- **`display.yaml`**, **`tags.yaml`**: the sheet's field and action groups, the tags.
+
+### Content (`content/`)
+
+From `scripts/extensions/PF1_SRD/srd-import.mjs`: the 7 races (ability modifiers or a +2 of the
+player's choice, size, speed, the racial skill and save bonuses, the human's bonus feat and rank;
+the other traits as their description) and the 11 classes (hit die, ranks a level, base attack
+and saves, class skills, starting wealth, and for a recommended start the abilities and skills
+first). It also writes `rules/skills.yaml` from the skills chapter, and the texts
+(`i18n/en/srd.yaml`). Run it again after changing the SRD:
+
+```sh
+node scripts/extensions/PF1_SRD/srd-import.mjs
+```
+
+`examples/characters/extensions/ogl-1e-test.yaml` is a dwarf barbarian made by the guided start
+with every recommended pick.
+
+### Lots to come
+
+1. The core (this one).
+2. Combat and equipment: weapons and armor (AC, maximum Dexterity, check penalty, speed),
+   damage and criticals, encumbrance, wealth spent.
+3. Feats.
+4. Class features by level (rage, sneak attack, bonus feats…) and the racial traits.
+5. Magic: spells per day, spells known and prepared, the spells.
+6. Magic items, prestige classes, NPC classes.
+7. Sheet pages of its own.
+
+## The first edition fantasy sheet
+
+**`pf1.ts`** (port 5183) is the universal sheet (`universal.html`, [below](#the-universal-tools))
+served for this pack alone, as `jazz.ts` is: `/api/sheet` gives the pack and the title, and the
+page hides its pack list. Create and Play work as there.
+
 ## The universal tools
 
 They work for any pack under `packs/`, with nothing of a pack written in their code: the engine
@@ -1110,10 +1202,9 @@ text (`@opencharacter/text`, `describeNeed`).
 Create; a loaded one in Create while it is being created, else in Play. The mode is the server
 session's (`/api/mode`): in Create, the pack's action groups are read as while creating, even once
 the character is finished (after a random start, or one loaded), so a pack that hides its actions
-of play while creating (SagaS, Jazz Age, D100 heroic) keeps them out of Create. A pack that doesn't
-(Fate, 5e,
-Draw Steel…) shows them in both modes. The page also loads, saves (a loaded character back where
-it was, any other to `extensions/`) and shows the YAML.
+of play while creating (SagaS, Jazz Age, D100 heroic, first edition) keeps them out of Create. A
+pack that doesn't (Fate, 5e, Draw Steel…) shows them in both modes. The page also loads, saves (a
+loaded character back where it was, any other to `extensions/`) and shows the YAML.
 
 - **Create**: pick a pack, a new or saved character, and one of the pack's creation starts.
 
@@ -1127,9 +1218,9 @@ it was, any other to `extensions/`) and shows the YAML.
   - **Input fields** can be edited; beside them, the character as it stands: rules issues, fields
     by group, the copies as one table per content type with their total in its own column.
 
-  The guided and random starts of the 15 packs on disk were tested, and the random starts of the
-  two ORC packs (PF2, read from git on Windows: [PF2 in the universal
-  tools](#pf2-in-the-universal-tools)).
+  The guided and random starts of 15 packs on disk were tested (the first edition pack's, so far,
+  with the engine only), and the random starts of the two ORC packs (PF2, read from git on
+  Windows: [PF2 in the universal tools](#pf2-in-the-universal-tools)).
 
 - **Play**: load any example character and play it:
 
@@ -1197,11 +1288,12 @@ that adds a pack:
   `packs/` as an official one: `build.test.ts` and `validate.test.ts` expect an exact list of
   packs, `packages.test.ts` expects 19 published packages, and `licenses.test.ts` expects the
   `@opencharacter/packs` bundle's LICENSE to name every pack. With our packs (`packs/sagas/core`,
-  `packs/lovecraft/jazz-age`, `packs/d100/heroic`) they fail.
+  `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) they fail.
   Adapting them would mean changing OCF's files and conflicts on every merge from `upstream`.
 - **Release is disabled** too. On every push to `main` it would try to publish to npm, under the
   `@opencharacter` scope, every package not yet there, `@opencharacter/sagas-core`,
-  `@opencharacter/lovecraft-jazz-age` and `@opencharacter/d100-heroic` included.
+  `@opencharacter/lovecraft-jazz-age`, `@opencharacter/d100-heroic` and `@opencharacter/ogl-1e`
+  included.
 - **Website** (`pages.yml`) runs only by hand; it stays as is.
 - **Dependabot is off**: `.github/dependabot.yml` is removed and its settings are off (Settings →
   Code security). Dependency updates come with the merges from `upstream`.
@@ -1213,7 +1305,7 @@ Without CI, check locally before pushing:
 
 ```sh
 npx oxlint --deny-warnings
-npx oxfmt --check packs/sagas packs/lovecraft packs/d100 scripts/extensions README_EXTENSIONS.md
+npx oxfmt --check packs/sagas packs/lovecraft packs/d100 packs/ogl scripts/extensions README_EXTENSIONS.md
 pnpm typecheck
 pnpm validate
 ```
@@ -1252,7 +1344,7 @@ git sparse-checkout list    # /*  !packs/orc/  !examples/characters/orc-*.yaml
 
 The consequences:
 
-- the ORC packs (`orc-2e`, `orc-sf-2e`) aren't on disk, so `pnpm validate` checks 16 packs;
+- the ORC packs (`orc-2e`, `orc-sf-2e`) aren't on disk, so `pnpm validate` checks 17 packs;
 - the ORC example characters (`examples/characters/orc-*.yaml`) aren't on disk either, since their
   pack is missing. Git knows they are left out on purpose, so `git status` stays clean;
 - the tests that read the ORC packs fail with `ENOENT … packs/orc/2e/pack.yaml`;
@@ -1334,18 +1426,18 @@ git update-index --skip-worktree packages/packs/package.json
 
 ### Reinstalling dependencies (`pnpm install`)
 
-Our packs' `package.json` (`packs/sagas/core`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`)
-make them workspace packages, like every pack, and `pnpm-lock.yaml` has their entries (a dev
-dependency on the engine each, added by hand like the other packs'). So `pnpm install
---frozen-lockfile` works as is, then remove the two ORC
-links ([above](#pnpms-links-to-the-orc-packs)).
+Our packs' `package.json` (`packs/sagas/core`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`,
+`packs/ogl/1e`) make them workspace packages, like every pack, and `pnpm-lock.yaml` has their
+entries (a dev dependency on the engine each, added by hand like the other packs'). So `pnpm
+install --frozen-lockfile` works as is, then remove the two ORC links
+([above](#pnpms-links-to-the-orc-packs)).
 
 Don't run a plain `pnpm install` on Windows: it would rewrite `pnpm-lock.yaml` without the ORC
 packs, which aren't on disk. If a merge from `upstream` ever drops one of their entries (a frozen
 install then stops with `ERR_PNPM_OUTDATED_LOCKFILE`), add it back in path order
 (`packs/d100/heroic` before `packs/draw-steel/heroes`, `packs/lovecraft/jazz-age` before
-`packs/mork-borg/core`, `packs/sagas/core` before `packs/swn/revised`), the same for all but the
-path:
+`packs/mork-borg/core`, `packs/ogl/1e` before `packs/orc/2e`, `packs/sagas/core` before
+`packs/swn/revised`), the same for all but the path:
 
 ```yaml
 packs/sagas/core:
