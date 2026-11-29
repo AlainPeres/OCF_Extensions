@@ -113,3 +113,25 @@ actions:
       - id: result
         kind: outcome
         result: "'created'"
+
+  # A character witnesses an entity: a SAN test with its losses (on a success, on a failure). Its
+  # other effects (an Unnatural Insight, a loss by size or by dream) are its description's.
+  - id: witness-creature
+    tags: [sanity]
+    available: '!character.creating && !creature.present'
+    results: [kept, lost, disorder, insane]
+    steps:
+      - id: creature
+        kind: choice
+        options: { content: { type: creature, where: 'has(item.sanFailure)' } }
+      - id: test
+        kind: action
+        use: sanity-test
+        params:
+          success: 'has(steps.creature.item.sanSuccess) ? steps.creature.item.sanSuccess : 0'
+          failure: steps.creature.item.sanFailure
+      - id: result
+        kind: outcome
+        result: steps.test.result
+        data:
+          loss: steps.test.data.loss
