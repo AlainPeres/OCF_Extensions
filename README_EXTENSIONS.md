@@ -1,14 +1,13 @@
 # Extensions
 
 Additions to the Open Character Format (OCF) repository: a pack for the _Rules of SagaS 0.995 LLL
-(OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System
-Reference Document, a D100 heroic fantasy pack from a System Resource Document under
-Creative Commons Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference
-Document (its rules; sheet pages of its own to come), each with a sheet to create and play
-characters in the browser, and a universal sheet for any pack. This repository
-(<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote) keeps OCF's whole history,
-with OCF's repository as the `upstream` remote. None of the additions is part of OCF; the rest of
-the repo (spec, engine, other packs) is OCF's, unchanged.
+(OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System Reference
+Document, a D100 heroic fantasy pack from a System Resource Document under Creative Commons
+Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference Document (its rules and
+sheet pages), each with a sheet to create and play characters in the browser, and a universal sheet
+for any pack. This repository (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote)
+keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of the additions is
+part of OCF; the rest of the repo (spec, engine, other packs) is OCF's, unchanged.
 
 Everything runs from the repo's TypeScript sources, so nothing needs a build: the scripts import
 `packages/engine/src` and `packages/text/src` directly.
@@ -343,7 +342,10 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 | `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                    |
 | `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 7 races, 26 classes, 176 feats, 614 spells, 259 magic items)       |
 | `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
-| `scripts/extensions/PF1_SRD/pf1.ts`                         | First edition fantasy sheet: Create and Play in one page (the universal page, for this pack) |
+| `scripts/extensions/PF1_SRD/pf1.ts` + `.html`               | First edition fantasy sheet: Create and Play in one page                                     |
+| `scripts/extensions/PF1_SRD/pf1-create.html`                | The first edition fantasy sheet's Create mode                                                |
+| `scripts/extensions/PF1_SRD/pf1-play.html`                  | The first edition fantasy sheet's Play mode                                                  |
+| `scripts/extensions/PF1_SRD/pf1-lib.ts`                     | The first edition fantasy pages' own routes: the pack's data, an item's description          |
 | `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: races, classes, feats, spells, equipment and magic items              |
 | `examples/characters/extensions/`                           | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save |
 | `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                               |
@@ -1119,7 +1121,7 @@ own line, and the Product Identity and Open Content statements).
 
 It holds the first six lots: the core of a character, its combat and equipment, its feats, its
 class features and racial traits, its spells, its magic items, and the prestige and NPC classes;
-sheet pages of its own may follow ([below](#lots)).
+and its own sheet pages ([below](#lots)).
 
 ### Rules (`rules/`)
 
@@ -1255,43 +1257,42 @@ sheet pages of its own may follow ([below](#lots)).
 
 From `scripts/extensions/PF1_SRD/srd-import.mjs`: the 7 races (ability modifiers or a +2 of the
 player's choice, size, speed, the racial skill and save bonuses, the human's bonus feat and rank;
-the other traits as their description) and the 11 classes (hit die, ranks a level, base attack
-and saves, class skills, starting wealth, weapon and armor proficiencies, a starting kit, and for
-a recommended start the abilities and skills first); the 71 weapons, 18 armor and shields and 111
+the other traits as their description) and the 11 classes (hit die, ranks a level, base attack and
+saves, class skills, starting wealth, weapon and armor proficiencies, a starting kit, and for a
+recommended start the abilities and skills first); the 71 weapons, 18 armor and shields and 111
 items of gear of Tables 6–5, 6–6 and 6–9 (adventuring gear, special substances, tools and kits,
-clothing; ammunition sold by the bundle); the 176 feats of Table 5–1, their prerequisites read
-from the table, their benefit as their description, and the effects of about 60 of them
-(skills, saves, initiative, Toughness, Dodge, proficiencies, maneuvers, Fleet, the armor and
-shield feats…; the attack feats through the weapon attack). The other feats are on the sheet
-with their text: those that need class features, spells or rules not modelled yet (metamagic,
-item creation, channel energy), and those that change how a fight goes rather than a number
-(Cleave, Spring Attack, Mobility…). The 124 class features of the 11 classes (their levels
-written from Tables 3–2 to 3–17, whose columns the Markdown mixes; their descriptions from the
-text) and 182 class options (28 rage powers, 17 rogue talents and advanced talents, 15 mercies, 34
-domains, 10 bloodlines, 9 arcane schools, the bonds, 14 weapon groups, favored enemies and
-terrains), with the classes' choices at their levels: rage powers, rogue talents, mercies, weapon
-training, favored enemies and terrains by slot; domains, bloodline, school, bonds; the monk's
-bonus feats (by level), the ranger's combat style and its feats, the wizard's bonus feats; the
-feats a class gives (the monk's Improved Unarmed Strike and Stunning Fist, the ranger's
-Endurance, the sorcerer's Eschew Materials, the wizard's Scribe Scroll). The weapons carry their
-groups (Weapon Training). The 614 spells of the Spell List (their school and levels from their
-header, the rest of the header and the text as their description; 31 whose header lines the
-book's columns put in another spell's block have their school and levels written in the
-import), and the casters' choices: the sorcerer's and bard's spells known by level, the wizard's
-spellbook (every cantrip, 3 + Intelligence modifier 1st-level spells, 2 more a level). It also
-The 5 NPC classes (adept, aristocrat, commoner, expert with 10 class skills of its choice,
-warrior; written, the chapter's tables mixed). The 10 prestige classes, their tables read from
-chapter 11 (base attack, saves: a good one +1 at 1st level; the levels adding a level of
-spellcasting to the class the character casts with), their features by level (80) with their
-descriptions, their hit die, ranks and class skills, and their requirements: the numbers as
-prerequisites the sheet checks (base attack, ranks, feats, race, sneak attack, spell levels,
-martial proficiency), the rest (alignment, languages, a special deed) in the class's
+clothing; ammunition sold by the bundle); the 176 feats of Table 5–1, their prerequisites read from
+the table, their benefit as their description, and the effects of about 60 of them (skills, saves,
+initiative, Toughness, Dodge, proficiencies, maneuvers, Fleet, the armor and shield feats…; the
+attack feats through the weapon attack). The other feats are on the sheet with their text: those
+that need class features, spells or rules not modelled yet (metamagic, item creation, channel
+energy), and those that change how a fight goes rather than a number (Cleave, Spring Attack,
+Mobility…). The 124 class features of the 11 classes (their levels written from Tables 3–2 to 3–17,
+whose columns the Markdown mixes; their descriptions from the text) and 182 class options (28 rage
+powers, 17 rogue talents and advanced talents, 15 mercies, 34 domains, 10 bloodlines, 9 arcane
+schools, the bonds, 14 weapon groups, favored enemies and terrains), with the classes' choices at
+their levels: rage powers, rogue talents, mercies, weapon training, favored enemies and terrains by
+slot; domains, bloodline, school, bonds; the monk's bonus feats (by level), the ranger's combat
+style and its feats, the wizard's bonus feats; the feats a class gives (the monk's Improved Unarmed
+Strike and Stunning Fist, the ranger's Endurance, the sorcerer's Eschew Materials, the wizard's
+Scribe Scroll). The weapons carry their groups (Weapon Training). The 614 spells of the Spell List
+(their school and levels from their header, the rest of the header and the text as their
+description; 30 whose header lines the book's columns put in another spell's block have their school
+and levels written in the import, and the lines of ghost sound, giant form I and ghoul touch, which
+the columns scramble, put back under their headings), and the casters' choices: the sorcerer's and
+bard's spells known by level, the wizard's spellbook (every cantrip, 3 + Intelligence modifier
+1st-level spells, 2 more a level). It also The 5 NPC classes (adept, aristocrat, commoner, expert
+with 10 class skills of its choice, warrior; written, the chapter's tables mixed). The 10 prestige
+classes, their tables read from chapter 11 (base attack, saves: a good one +1 at 1st level; the
+levels adding a level of spellcasting to the class the character casts with), their features by
+level (80) with their descriptions, their hit die, ranks and class skills, and their requirements:
+the numbers as prerequisites the sheet checks (base attack, ranks, feats, race, sneak attack, spell
+levels, martial proficiency), the rest (alignment, languages, a special deed) in the class's
 description. The book's "Pathfinder chronicler" is the chronicler: the name is its publisher's
-Product Identity. The 259 magic items of chapter 16 (their category, slot, price, weight,
-caster level, aura and text; 6 whose entry the Markdown loses written in the import), and the
-potion, scroll and wand of a spell. It also writes `rules/skills.yaml`, `rules/feat-slots.yaml`
-and `rules/spell-slots.yaml`, and the texts (`i18n/en/srd.yaml`). Run it again after changing
-the SRD:
+Product Identity. The 259 magic items of chapter 16 (their category, slot, price, weight, caster
+level, aura and text; 6 whose entry the Markdown loses written in the import), and the potion,
+scroll and wand of a spell. It also writes `rules/skills.yaml`, `rules/feat-slots.yaml` and
+`rules/spell-slots.yaml`, and the texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
 
 ```sh
 node scripts/extensions/PF1_SRD/srd-import.mjs
@@ -1330,13 +1331,56 @@ random treasure tables are text or left out.
 4. Class features by level (rage, sneak attack, weapon training…) and the racial traits (done).
 5. Magic: spells per day, spells known and prepared, the spells (done).
 6. Magic items, prestige classes, NPC classes (done).
-7. Sheet pages of its own.
+7. Sheet pages of its own (done).
 
 ## The first edition fantasy sheet
 
-**`pf1.ts`** (port 5183) is the universal sheet (`universal.html`, [below](#the-universal-tools))
-served for this pack alone, as `jazz.ts` is: `/api/sheet` gives the pack and the title, and the
-page hides its pack list. Create and Play work as there.
+**`pf1.ts`** (port 5183) is the first edition fantasy sheet: one page with two modes, Create
+(`pf1-create.html`) and Play (`pf1-play.html`), switched in its header, as the D100 heroic
+sheet's ([above](#the-d100-heroic-tools)): each mode its page, framed and kept loaded, the
+character the server's session passed from one to the other. The server is the universal tools'
+(`universal-lib.ts`) with the routes of `pf1-lib.ts`: `/api/data`, the pack's data the view
+doesn't carry (a spell's level on each list, a weapon's or item's fields, each class's features
+by level, with their names), and `/api/item`, one item's description. It lists the characters of
+`examples/characters/` that use `ogl-1e` and saves to `extensions/`.
+
+- **Create** (`pf1-create.html`): a new character, then the guided or random start; each pause
+  of the guided one as a form: a choice (race, class, method, points, favored class bonus,
+  equipment, feats…) as buttons, the recommended one marked, "Recommended for the rest" taking
+  it and every later one; points to spend (ability scores, skill ranks) as amounts, with the
+  recommended ones. The identity (name, alignment, deity, languages, the specialties of Craft,
+  Perform and Profession, the advancement track…) as fields. Beside it, the character as it
+  stands: race and classes, ability scores, hit points, AC, saves, attacks, CMB and CMD, skills
+  with ranks, feats, class features, spells and equipment, the rules issues. While the guided
+  start is paused, that panel is a preview: the choices made so far, the rest as recommended
+  (the server's view carries it, `preview`, worked out by finishing the action on a copy).
+- **Play** (`pf1-play.html`):
+  - the character: race, classes and levels, alignment, experience, gold; conditions as badges
+    (dying, staggered, raging…); ability scores (a click: an ability check); hit points, AC,
+    touch and flat-footed, saves, base attack, melee and ranged, CMB and CMD, initiative, speed,
+    damage reduction, spell resistance, vision;
+  - saving throws with what they are against (fear, poison, spells…) and a DC; the toggles the
+    character has (fighting defensively, total defense, Combat Expertise, rage, inspire courage,
+    smite evil); each weapon with its damage and critical, Attack (target AC, the attack of a
+    full attack, a bonus, and the options of the feats held: Power Attack, Deadly Aim, Rapid
+    Shot, Point-Blank Shot, Vital Strike, sneak attack, two weapons, thrown, into melee), Wield
+    or Put away; combat maneuvers and initiative;
+  - damage (or nonlethal), healing, rest, level-up when it is offered;
+  - the class's daily resources (a day, left, Use 1), channel energy and lay on hands, the class
+    features reached and the feats (a click: the description);
+  - skills with their ranks and bonus (a click: a check, with the DC);
+  - spells: the casting class, caster level, DC and concentration, the spells a day by level
+    (prepared, left), the spells held by level with Prepare, Unprepare and Cast (a click on the
+    name: the description), Add a spell;
+  - equipment: armor, gear and magic items with Wear or Remove, Use, Bonus (an item that comes in
+    steps), Drop; a potion's, scroll's or wand's spell picked from the list it allows; the load;
+    Acquire an item or a magic item (paid from the gold, or found);
+  - the pauses (a feat or spell to pick at level-up…), the log of rolls and their outcome, the
+    YAML.
+
+The pages were driven in a headless Edge (its DevTools protocol): loading, attacks, saves,
+checks, resources, magic items, a wand's spell, a wizard's spells prepared and cast, the starts,
+without a script error.
 
 ## The universal tools
 
