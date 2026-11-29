@@ -23,8 +23,8 @@ fields:
   naturalArmor: 0
   speed: 15
   speeds: 15 ft., climb 15 ft., swim 15 ft.
-  space: 2-1/2 ft.
-  reach: 0 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: low-light vision, scent
   languages: ''
   hpBase: 4

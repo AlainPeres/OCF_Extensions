@@ -24,8 +24,8 @@ fields:
   naturalArmor: 7
   speed: 20
   speeds: 20 ft., swim 30 ft., jet 200 ft.
-  space: 10 ft.
-  reach: 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: low-light vision
   languages: ''
   hpBase: 54

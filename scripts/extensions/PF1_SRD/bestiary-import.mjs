@@ -964,7 +964,13 @@ function topSplit(s, sep = ',') {
 // Offenses: a Speed, its Melee, Ranged, Space and Reach nearby; to the creature whose attack
 // bonus its statistics give, nearer titles first.
 const offenses = [...flat.matchAll(/\bSpeed (\d+ ft\.|[a-z]+ \d+ ft\.)/g)].map((m) => {
-  const end = Math.min(flat.length, m.index + 900);
+  // Up to the next Speed: past it, the lines are another creature's (two side by side).
+  const nextSpeed = flat.slice(m.index + 6).search(/\bSpeed (\d+ ft\.|[a-z]+ \d+ ft\.)/);
+  const end = Math.min(
+    flat.length,
+    m.index + 900,
+    nextSpeed < 0 ? flat.length : m.index + 6 + nextSpeed,
+  );
   const zone = flat.slice(m.index, end);
   return {
     at: m.index,
@@ -1199,6 +1205,106 @@ for (const c of creatures) {
   }
   c.unknown = unknown;
 }
+
+// --- Descriptions: what surely belongs to a creature ---------------------------------------------
+// Its line in italics above its title, the stat block's lines that are text (aura, defensive
+// abilities, special attacks, spell-like abilities and spells, special qualities, gear), its
+// ecology (environment, organization, treasure) and its special abilities ("Grab (Ex) …"): from
+// its zone (its title to the next one), else beside its units. The prose paragraphs, which the
+// columns often mix between neighbours, are left out.
+const clean = (s) =>
+  s
+    ?.replace(/\s+/g, ' ')
+    .replace(/\s+([,;.)])/g, '$1')
+    .trim();
+/** "Earth Elemental" turned round: "Elemental, Earth" (a section heading's form). */
+const turned = (n) => {
+  const w = n.split(' ');
+  return w.length > 1 ? `${w.at(-1)}, ${w.slice(0, -1).join(' ')}` : '';
+};
+function describe(c) {
+  const parts = [];
+  // The italic line: in the Markdown, the first one after the creature's heading ("# **Bat
+  // Swarm**", "# **Bear, Grizzly**" for the grizzly bear, "# **Elemental, Earth**" for a small
+  // earth elemental: its name, its family's without a size or age, each also turned round). One
+  // found only near its title may be a neighbour's: left out.
+  const plain = c.t.name.replace(/\s*\(.*$/, '');
+  const family = plain.replace(
+    /^(Small|Medium|Large|Huge|Greater|Elder|Young|Adult|Ancient|Juvenile|Mature)\s+/,
+    '',
+  );
+  const headings = [c.t.name, plain, turned(plain), family, turned(family)];
+  let flavor;
+  for (const h of headings.filter(Boolean)) {
+    const hm = raw.match(
+      new RegExp(`\\n#+ \\*\\*${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*\\*\\s*\\n`),
+    );
+    if (hm) {
+      // Right below it (blank lines aside): further down, it may be a neighbour's.
+      const below = raw.slice(hm.index + hm[0].length).match(/^\s*_([^_\n]{20,})_\s*\n/);
+      flavor = below?.[1];
+      if (flavor) break;
+    }
+  }
+  if (flavor) parts.push(clean(flavor.replace(/\*+/g, '')));
+  const zone = [c.t.end, c.t.next];
+  // Beside a unit: up to the next unit of its kind (past it, another creature's lines).
+  const around = (unit, len, list = []) => {
+    if (!unit) return undefined;
+    const next = list.find((u) => u.at > unit.at)?.at ?? flat.length;
+    return [unit.at - 50, Math.min(unit.at + len, next)];
+  };
+  const find = (label, ...windows) => {
+    for (const w of windows.filter(Boolean)) {
+      const t = labelText(label, w[0], w[1]);
+      if (t) return clean(t);
+    }
+    return undefined;
+  };
+  const statLines = [
+    ['Aura', find('Aura', around(c.header, 700, headers), zone)],
+    ['Defensive abilities', find('Defensive Abilities', around(c.defense, 900, defenses))],
+    ['DR', find('DR', around(c.defense, 900, defenses))],
+    ['Immune', find('Immune', around(c.defense, 900, defenses))],
+    ['Resist', find('Resist', around(c.defense, 900, defenses))],
+    ['SR', find('SR', around(c.defense, 900, defenses))],
+    ['Weaknesses', find('Weaknesses', around(c.defense, 900, defenses))],
+    ['Special attacks', c.offense?.specialAttacks && clean(c.offense.specialAttacks)],
+    ['Spell-like abilities', find('Spell-Like Abilities', around(c.offense, 1200, offenses))],
+    ['Spells prepared', find('Spells Prepared', around(c.offense, 1500, offenses))],
+    ['Spells known', find('Spells Known', around(c.offense, 1500, offenses))],
+    [
+      'Special qualities',
+      find('SQ', c.featsAt !== undefined ? [c.featsAt, c.featsAt + 900] : undefined),
+    ],
+    ['Gear', find('Gear', c.featsAt !== undefined ? [c.featsAt, c.featsAt + 900] : undefined)],
+    ['Environment', find('Environment', zone, around(c.stats, 1500, stats))],
+    ['Organization', find('Organization', zone, around(c.stats, 1500, stats))],
+    ['Treasure', find('Treasure', zone, around(c.stats, 1500, stats))],
+  ]
+    // A short value ends where a sentence of prose begins ("incidental An adult basilisk is…").
+    .map(([l, t]) => [
+      l,
+      t
+        ?.replace(/\s+[A-Z][a-z]*(\s+[a-z0-9'’,]+){3}.*$/, '')
+        .replace(/\s+Special Features$/, '')
+        .replace(/[,;]$/, ''),
+    ])
+    .filter(([, t]) => t && t.length < 900);
+  for (const [label, t] of statLines) parts.push(`${label}: ${t}`);
+  // Special abilities: "Name (Ex|Su|Sp) text", in its zone.
+  const z = flat.slice(zone[0], zone[1]);
+  const seen = new Set();
+  for (const m of z.matchAll(
+    /(?:^|\n)\s*([A-Z][A-Za-z'’ ,-]{2,40} \((?:Ex|Su|Sp|EX|SU|SP)\))\s+([^\n]{20,})/g,
+  )) {
+    if (seen.has(m[1]) || seen.size >= 10) continue;
+    seen.add(m[1]);
+    parts.push(`${clean(m[1])} ${clean(m[2])}`);
+  }
+  return parts.join('\n\n');
+}
+for (const c of creatures) c.description = describe(c);
 
 // --- Creature types (Creature Types): classes whose levels are a creature's racial Hit Dice ----
 // Hit Die, skill ranks a Hit Die, base attack, good saves (a creature may differ: an outsider's
@@ -1634,6 +1740,7 @@ for (const c of creatures) {
     ...(effects.length ? { effects } : {}),
   };
   texts[`${c.id}.name`] = c.name;
+  if (c.description) texts[`${c.id}.description`] = c.description;
   written.push({ c, item });
 }
 

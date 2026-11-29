@@ -23,7 +23,7 @@ fields:
   naturalArmor: 0
   speed: 30
   speeds: 30 ft., climb 30 ft.
-  space: 10 ft.
+  space: 5 ft.
   reach: 5 ft.
   senses: low-light vision, scent
   languages: ''
@@ -43,16 +43,10 @@ fields:
   attacks:
     - natural-attacks.bite-2d6
     - natural-attacks.tail-1d8-secondary
-    - weapons.javelin
   attackCounts:
     - 1
     - 1
-    - 1
 effects:
-  - target: proficiencies.weapons
-    op: grant
-    value:
-      formula: '@weapons.javelin'
   - target: ac.armor
     op: add
     value: 8

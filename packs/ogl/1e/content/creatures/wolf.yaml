@@ -23,7 +23,7 @@ fields:
   naturalArmor: 2
   speed: 50
   speeds: 50 ft.
-  space: 10 ft.
+  space: 5 ft.
   reach: 5 ft.
   senses: low-light vision, scent
   languages: ''

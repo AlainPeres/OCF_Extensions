@@ -26,8 +26,8 @@ fields:
   naturalArmor: 3
   speed: 0
   speeds: fly 100 ft. (perfect)
-  space: 10 ft.
-  reach: 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: darkvision 60 ft.
   languages: ''
   hpBase: 11

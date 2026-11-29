@@ -27,8 +27,8 @@ fields:
   naturalArmor: 5
   speed: 40
   speeds: 40 ft.
-  space: 10 ft.
-  reach: 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: darkvision 60 ft., scent
   languages: Infernal (cannot speak)
   hpBase: 22

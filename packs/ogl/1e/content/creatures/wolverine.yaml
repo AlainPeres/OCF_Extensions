@@ -23,7 +23,7 @@ fields:
   naturalArmor: 2
   speed: 30
   speeds: 30 ft., burrow 10 ft., climb 10 ft.
-  space: 10 ft.
+  space: 5 ft.
   reach: 5 ft.
   senses: low-light vision, scent
   languages: ''

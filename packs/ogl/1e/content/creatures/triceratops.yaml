@@ -21,8 +21,8 @@ fields:
   cha: 7
   none: []
   naturalArmor: 14
-  speed: 40
-  speeds: 40 ft.
+  speed: 30
+  speeds: 30 ft.
   space: 15 ft.
   reach: 15 ft.
   senses: low-light vision, scent

@@ -25,8 +25,8 @@ fields:
   naturalArmor: 0
   speed: 30
   speeds: 30 ft., climb 30 ft.
-  space: 10 ft.
-  reach: 0 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: darkvision 60 ft., tremorsense 30 ft.
   languages: ''
   hpBase: 9

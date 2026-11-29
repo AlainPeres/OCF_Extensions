@@ -44,10 +44,8 @@ fields:
     - 0
     - 1
   ranksTotal: 1
-  attacks:
-    - natural-attacks.bite-1d2
-  attackCounts:
-    - 1
+  attacks: []
+  attackCounts: []
 effects:
   - target: skills.stealth.bonus
     op: add

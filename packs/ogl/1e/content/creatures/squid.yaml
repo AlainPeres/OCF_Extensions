@@ -23,7 +23,7 @@ fields:
   none: []
   naturalArmor: 1
   speed: 0
-  speeds: swim 60 ft., jet 240 ft.; Attack tentacles (1d4 plus grab), bite (1d3); Ability Scores
+  speeds: swim 60 ft., jet 240 ft.
   space: 5 ft.
   reach: 5 ft.
   senses: low-light vision
@@ -48,7 +48,9 @@ fields:
   ranksTotal: 6
   attacks:
     - natural-attacks.bite-1d3
+    - natural-attacks.tentacle-1d4-secondary
   attackCounts:
+    - 1
     - 1
 effects:
   - target: skills.swim.bonus

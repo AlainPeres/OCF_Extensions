@@ -26,8 +26,8 @@ fields:
   naturalArmor: 5
   speed: 50
   speeds: 50 ft.
-  space: 15 ft.
-  reach: 15 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: darkvision 60 ft.
   languages: ''
   hpBase: 55

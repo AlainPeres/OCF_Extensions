@@ -23,8 +23,8 @@ fields:
   naturalArmor: 6
   speed: 20
   speeds: 20 ft., fly 40 ft. (good)
-  space: 10 ft.
-  reach: 0 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: low-light vision, scent
   languages: ''
   hpBase: 22

@@ -23,8 +23,8 @@ fields:
   naturalArmor: 3
   speed: 30
   speeds: 30 ft., climb 30 ft.
-  space: 10 ft.
-  reach: 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: low-light vision, scent
   languages: ''
   hpBase: 13
@@ -47,12 +47,8 @@ fields:
     - 3
     - 1
   ranksTotal: 5
-  attacks:
-    - natural-attacks.bite-1d6
-    - natural-attacks.claw-1d4
-  attackCounts:
-    - 1
-    - 2
+  attacks: []
+  attackCounts: []
 effects:
   - target: skills.climb.bonus
     op: add

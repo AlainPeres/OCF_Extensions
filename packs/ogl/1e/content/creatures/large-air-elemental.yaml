@@ -26,8 +26,8 @@ fields:
   naturalArmor: 4
   speed: 0
   speeds: fly 100 ft. (perfect)
-  space: 15 ft.
-  reach: 15 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: darkvision 60 ft.
   languages: ''
   hpBase: 44
@@ -50,10 +50,8 @@ fields:
     - 0
     - 8
   ranksTotal: 8
-  attacks:
-    - natural-attacks.slam-2d6
-  attackCounts:
-    - 2
+  attacks: []
+  attackCounts: []
 effects:
   - target: ac.dodge
     op: add

@@ -23,8 +23,8 @@ fields:
   naturalArmor: 10
   speed: 10
   speeds: 10 ft.
-  space: 15 ft.
-  reach: 15 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: low-light vision, tremorsense 60 ft.; poisonous bite can be deadly.
   languages: ''
   hpBase: 58

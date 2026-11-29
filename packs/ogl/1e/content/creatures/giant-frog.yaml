@@ -23,8 +23,8 @@ fields:
   naturalArmor: 1
   speed: 30
   speeds: 30 ft., swim 30 ft.
-  space: 2-1/2 ft.
-  reach: 0 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: low-light vision, scent
   languages: ''
   hpBase: 9
@@ -47,8 +47,10 @@ fields:
     - 1
     - 2
   ranksTotal: 6
-  attacks: []
-  attackCounts: []
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1
 effects:
   - target: skills.acrobatics.bonus
     op: add

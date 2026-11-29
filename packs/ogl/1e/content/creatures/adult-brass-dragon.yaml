@@ -22,10 +22,8 @@ fields:
   cha: 16
   none: []
   naturalArmor: 30
-  speed: 40
-  speeds:
-    40 ft., swim 60 ft. Natural Armor +5; Breath Weapon line, 2d6 electricity Natural Armor +5;
-    Breath Weapon line, 2d6 electricity
+  speed: 60
+  speeds: 60 ft., burrow 30 ft., fly 200 ft. (poor)
   space: 5 ft.
   reach: 5 ft.
   senses: blindsense 60 ft., dragon senses

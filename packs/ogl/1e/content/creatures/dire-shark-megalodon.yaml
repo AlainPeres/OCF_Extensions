@@ -24,8 +24,8 @@ fields:
   naturalArmor: 15
   speed: 0
   speeds: swim 60 ft.
-  space: 20 ft.
-  reach: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
   senses: blindsense 30 ft., keen scent
   languages: ''
   hpBase: 67

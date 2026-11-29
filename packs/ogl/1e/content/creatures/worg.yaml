@@ -23,7 +23,7 @@ fields:
   naturalArmor: 4
   speed: 30
   speeds: 30 ft.
-  space: 10 ft.
+  space: 5 ft.
   reach: 5 ft.
   senses: darkvision 60 ft., low-light vision, scent
   languages: Common, Goblin
