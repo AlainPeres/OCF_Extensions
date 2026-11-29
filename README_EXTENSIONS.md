@@ -4,8 +4,8 @@ Additions to the Open Character Format (OCF) repository: a pack for the _Rules o
 (OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System
 Reference Document, a D100 heroic fantasy pack from a System Resource Document under
 Creative Commons Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference
-Document (all but its magic so far), each with a sheet to create and play characters in the
-browser, and a universal sheet for any pack. This repository
+Document (all but magic items and the other classes so far), each with a sheet to create and
+play characters in the browser, and a universal sheet for any pack. This repository
 (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote) keeps OCF's whole history,
 with OCF's repository as the `upstream` remote. None of the additions is part of OCF; the rest of
 the repo (spec, engine, other packs) is OCF's, unchanged.
@@ -341,10 +341,10 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 | `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                      |
 | `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)               |
 | `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                     |
-| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 7 races, 11 classes and their features, 176 feats, 200 items)       |
+| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 7 races, 11 classes and features, 176 feats, 614 spells, 200 items) |
 | `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                         |
 | `scripts/extensions/PF1_SRD/pf1.ts`                         | First edition fantasy sheet: Create and Play in one page (the universal page, for this pack)  |
-| `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: skills, races, classes and their features, weapons, armor, gear, feats |
+| `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: skills, races, classes, features, weapons, armor, gear, feats, spells  |
 | `examples/characters/extensions/`                           | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save  |
 | `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                                |
 
@@ -382,14 +382,14 @@ second.
 
 They print their result and end; no server.
 
-| Tool                                | Does                                                                                                                                |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `validate-pack.ts <pack> […]`       | `pnpm validate`'s checks on the packs given (IDs or folders) and their characters                                                   |
-| `check-links.ts <folder> [--all]`   | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions)) |
-| `sagas/bestiary-import.mjs`         | The SagaS bestiary into the pack: creatures, their attacks, species                                                                 |
-| `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                      |
-| `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                  |
-| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes and features, weapons, armor, gear, feats |
+| Tool                                | Does                                                                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `validate-pack.ts <pack> […]`       | `pnpm validate`'s checks on the packs given (IDs or folders) and their characters                                                        |
+| `check-links.ts <folder> [--all]`   | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions))      |
+| `sagas/bestiary-import.mjs`         | The SagaS bestiary into the pack: creatures, their attacks, species                                                                      |
+| `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                           |
+| `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                       |
+| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -1117,8 +1117,9 @@ generic name, the trademarks appear only in the section 15 notices the license r
 pack holds no proper name (`pack.yaml` and `LICENSE` hold the license, section 15 with the pack's
 own line, and the Product Identity and Open Content statements).
 
-It holds the first four lots, the core of a character, its combat and equipment, its feats, its
-class features and racial traits; spells and magic items come in later lots ([below](#lots)).
+It holds the first five lots, the core of a character, its combat and equipment, its feats, its
+class features and racial traits, and its spells; magic items and the other classes come in
+later lots ([below](#lots)).
 
 ### Rules (`rules/`)
 
@@ -1187,10 +1188,11 @@ class features and racial traits; spells and magic items come in later lots ([be
   level, with their description) and the `classOption` type (what the classes' choices offer);
   the daily resources (rage and performance rounds, channel energy, lay on hands, smite evil,
   wild shape, ki, stunning fist: a day's, spent, left) with `use-resource`, `channel-energy`
-  (its dice and DC), `lay-on-hands` and `rest` (8 hours: everything renewed, a hit point a
-  level); the saves against fear, poison, disease, spells, enchantments, illusions, traps and
-  fey (`saving-throw`'s `against`); AC against traps and giants, attack against hated foes,
-  damage reduction, spell resistance, vision. By class level: rage (a toggle: +4 Strength and
+  (its dice and DC), `lay-on-hands` and `rest` (8 hours: everything renewed, the spell slots
+  and prepared spells too, a hit point a level); the saves against fear, poison, disease,
+  spells, enchantments, illusions, traps and fey (`saving-throw`'s `against`); AC against traps
+  and giants, attack against hated foes, damage reduction, spell resistance, vision. By class
+  level: rage (a toggle: +4 Strength and
   Constitution, +2 Will, −2 AC; greater and mighty rage), fast movement, trap sense, damage
   reduction, indomitable will; bardic knowledge, inspire courage (a toggle: attack, damage,
   saves against fear); channel energy; nature sense, resist nature's lure, wild empathy; bravery,
@@ -1202,6 +1204,23 @@ class features and racial traits; spells and magic items come in later lots ([be
   weapon attack, its dice not multiplied), trapfinding. Racial traits: vision, the dwarf's
   hardiness and stability, the elves' and half-elves' resistance to enchantments, the gnome's to
   illusions and its obsessive skill, the halfling's against fear, defensive training, hatred.
+- **`magic.yaml`**: the `spell` type (its school, its level on each list: bard, cleric, druid,
+  paladin, ranger, sorcerer/wizard) and the spellcasting class tracked, the highest-level one
+  held (one a character): its ability, caster level (a paladin's and ranger's less 3), highest
+  spell level, concentration, save DCs (10 + spell level + modifier), arcane spell failure (a
+  bard casts freely in light armor). A spell on the sheet is a copy: a sorcerer's or bard's
+  known spells and a wizard's spellbook come from the class's choices, a cleric, druid, paladin
+  or ranger adds the spells they prepare from the whole list (`add-spell`, any caster can note a
+  spell found too). On each spell: `prepare-spell` and `unprepare-spell` (prepared casters, no
+  more than the level's spells a day), `cast-spell` (a prepared spell, or a slot of its level for
+  the spontaneous casters; cantrips and orisons at will; a d100 against the arcane spell
+  failure; its DC and caster level). `rest` (`class-features.yaml`) renews the slots and the
+  prepared spells.
+- **`spell-slots.yaml`** (generated): the spells a day by spell level (Tables 3–3 to 3–17,
+  written in the import: the Markdown mixes their columns), with the cleric's domain slot and the
+  bonus spells of the ability (none while it is below 10 + the spell level); the spells
+  prepared, cast and left; the spells known of the sorcerer and the bard. A constraint per level:
+  no more spells prepared than the spells a day.
 - **`checks.yaml`**: `ability-check` and `skill-check` (a d20 plus the bonus, against a DC
   when given; a trained-only skill without ranks: `untrained`).
 - **`creation.yaml`**: `create-character`, guided: the race, the class (the favored class), the
@@ -1242,7 +1261,12 @@ training, favored enemies and terrains by slot; domains, bloodline, school, bond
 bonus feats (by level), the ranger's combat style and its feats, the wizard's bonus feats; the
 feats a class gives (the monk's Improved Unarmed Strike and Stunning Fist, the ranger's
 Endurance, the sorcerer's Eschew Materials, the wizard's Scribe Scroll). The weapons carry their
-groups (Weapon Training). It also writes `rules/skills.yaml` and `rules/feat-slots.yaml`, and the
+groups (Weapon Training). The 614 spells of the Spell List (their school and levels from their
+header, the rest of the header and the text as their description; 31 whose header lines the
+book's columns put in another spell's block have their school and levels written in the
+import), and the casters' choices: the sorcerer's and bard's spells known by level, the wizard's
+spellbook (every cantrip, 3 + Intelligence modifier 1st-level spells, 2 more a level). It also
+writes `rules/skills.yaml`, `rules/feat-slots.yaml` and `rules/spell-slots.yaml`, and the
 texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
 
 ```sh
@@ -1260,7 +1284,13 @@ shields are tagged `metal`, but the druid's ban on them isn't applied yet.
 
 In the class features, a new weapon group or favored enemy or terrain gives its extra +1 or +2 to
 the earliest one (the book lets the player pick which). Flurry of blows, animal companions and
-familiars are text; the powers of domains, bloodlines and schools wait for the magic lot.
+familiars are text, and so are the powers of domains, bloodlines and schools.
+
+In the magic, one casting class is tracked: a multiclass wizard and cleric casts with the
+higher of the two. The cleric's domain slot takes any spell (the book: a domain spell);
+spontaneous cure and inflict spells, metamagic, a specialist wizard's extra slot and
+prohibited schools, and the spells' effects are text. The spells a recommended start takes
+(known, in the spellbook) are the first in alphabetical order.
 
 ### Lots
 
@@ -1268,7 +1298,7 @@ familiars are text; the powers of domains, bloodlines and schools wait for the m
 2. Combat and equipment (done).
 3. Feats, the fighter's bonus feats included (done).
 4. Class features by level (rage, sneak attack, weapon training…) and the racial traits (done).
-5. Magic: spells per day, spells known and prepared, the spells.
+5. Magic: spells per day, spells known and prepared, the spells (done).
 6. Magic items, prestige classes, NPC classes.
 7. Sheet pages of its own.
 
