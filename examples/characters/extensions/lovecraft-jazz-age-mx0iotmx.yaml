@@ -16,7 +16,7 @@ values:
   lovecraft-jazz-age:san.breaking: 48
   lovecraft-jazz-age:resources.rating: 5
   lovecraft-jazz-age:identity.name: aaron volbis
-  lovecraft-jazz-age:identity.age: "50"
+  lovecraft-jazz-age:identity.age: '50'
   lovecraft-jazz-age:identity.sex: male
   lovecraft-jazz-age:identity.birthplace: new york
   lovecraft-jazz-age:identity.appearance: bald
