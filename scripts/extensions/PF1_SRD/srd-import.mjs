@@ -283,7 +283,15 @@ const races = RACES.map(([name, mods, size, speed, bonus, traits]) => {
     effects.push({ target: 'feats.bonus', op: 'add', value: 1 });
     effects.push({ target: 'skills.ranksAvailable', op: 'add', value: 'level.total' });
   }
-  const item = { id, type: 'race', fields: { size, speed }, effects };
+  // Everyone of a race fights unarmed: the unarmed strike is a standard copy of the race (a
+  // creature, without one, fights with its own attacks).
+  const item = {
+    id,
+    type: 'race',
+    fields: { size, speed },
+    effects,
+    standardCopies: [{ type: 'weapon', where: 'item.id == @weapons.unarmed-strike' }],
+  };
   // Half-elves, half-orcs and humans: +2 to one ability score, the highest recommended.
   if (!mods)
     item.choices = [

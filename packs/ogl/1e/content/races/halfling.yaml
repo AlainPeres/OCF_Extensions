@@ -43,3 +43,6 @@ effects:
   - target: saves.vs.fear
     op: add
     value: 2
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.unarmed-strike

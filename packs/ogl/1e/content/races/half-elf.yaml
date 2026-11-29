@@ -13,6 +13,9 @@ effects:
   - target: saves.vs.enchantment
     op: add
     value: 2
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.unarmed-strike
 choices:
   - id: ability-bonus
     recommend: sortList(options, -fieldOf('abilities.{ability}.base', x))[0]

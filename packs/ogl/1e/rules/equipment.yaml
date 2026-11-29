@@ -111,10 +111,6 @@ contentTypes:
     actions:
       - use: drop-item
 
-# Everyone fights unarmed: the unarmed strike is on every sheet.
-standardCopies:
-  - { type: weapon, where: 'item.id == @weapons.unarmed-strike' }
-
 fields:
   # Proficiencies: every simple or martial weapon, those listed, armor by category, shields.
   proficiency.simple: { type: boolean, formula: false }

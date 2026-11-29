@@ -23,6 +23,9 @@ effects:
   - target: senses.vision
     op: set
     value: "'darkvision'"
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.unarmed-strike
 choices:
   - id: ability-bonus
     recommend: sortList(options, -fieldOf('abilities.{ability}.base', x))[0]

@@ -33,6 +33,9 @@ effects:
   - target: attack.vsHated
     op: add
     value: 1
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.unarmed-strike
 choices:
   - id: obsessive
     recommend: options[0]
