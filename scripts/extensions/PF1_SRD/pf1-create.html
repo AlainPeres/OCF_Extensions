@@ -313,7 +313,7 @@
         const cf = creature ? item(creature.item).fields : undefined;
         $('summary').innerHTML = [
           creature
-            ? `<b>${esc(creature.label)}</b> · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(cf.alignment)} ${esc(cf.size)} ${esc(item(creature.item).typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''}`
+            ? `<b>${esc(creature.label)}</b> · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(String(cf.alignment).replace('-', ' '))} ${esc(cf.size)} ${esc(item(creature.item).typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''}`
             : race
               ? esc(race.label)
               : 'No race yet',
@@ -560,7 +560,7 @@
             list
               .map(
                 (r) =>
-                  `<tr data-id="${esc(r.id)}" style="cursor:pointer"><td><b>${esc(r.label)}</b></td><td class="num">${esc(r.it.fields.cr)}</td><td>${esc(r.it.typeName)}${r.it.fields.subtypes?.length ? ` <span class="muted">(${esc(r.it.fields.subtypes.join(', '))})</span>` : ''}</td><td>${esc(r.it.fields.size)}</td><td>${esc(r.it.fields.alignment ?? '')}</td></tr>`,
+                  `<tr data-id="${esc(r.id)}" style="cursor:pointer"><td><b>${esc(r.label)}</b></td><td class="num">${esc(r.it.fields.cr)}</td><td>${esc(r.it.typeName)}${r.it.fields.subtypes?.length ? ` <span class="muted">(${esc(r.it.fields.subtypes.join(', '))})</span>` : ''}</td><td>${esc(r.it.fields.size)}</td><td>${esc(String(r.it.fields.alignment ?? '').replace('-', ' '))}</td></tr>`,
               )
               .join('');
           $('cCount').textContent = `${list.length} of ${rows.length} creatures`;

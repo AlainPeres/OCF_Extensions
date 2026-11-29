@@ -470,11 +470,23 @@
           const line = (label, text) =>
             text ? `<div><span class="muted">${label}</span> ${esc(text)}</div>` : '';
           $('identity').innerHTML =
-            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(creature.label)} · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(cf.alignment)} ${esc(cf.size)} ${esc(it.typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''} · ${classText}</span>` +
+            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(creature.label)} · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(String(cf.alignment).replace('-', ' '))} ${esc(cf.size)} ${esc(it.typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''} · ${classText}</span>` +
             line('Speed', cf.speeds) +
             line('Space, reach', `${cf.space ?? ''}, ${cf.reach ?? ''}`) +
             line('Senses', cf.senses) +
-            line('Languages', cf.languages);
+            line('Languages', cf.languages) +
+            // Its description (its stat block's text, ecology, special abilities), on demand.
+            `<details id="creatureDesc" data-item="${esc(creature.item)}"><summary>Description</summary><div class="desc muted">…</div></details>`;
+          const details = $('creatureDesc');
+          details.ontoggle = async () => {
+            if (!details.open || details.dataset.loaded) return;
+            const d = await api('/api/item', { id: details.dataset.item });
+            details.dataset.loaded = '1';
+            details.querySelector('.desc').innerHTML = (d.description || 'No description.')
+              .split(/\n\n+/)
+              .map((p) => `<p>${esc(p)}</p>`)
+              .join('');
+          };
         } else
           $('identity').innerHTML =
             `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(race?.label ?? '')} ${classText} · ${esc(val('identity.alignment'))} · level ${esc(val('level.total'))} · XP ${esc(val('xp.current'))} / ${esc(val('xp.nextLevel'))} · ${esc(val('money.gp'))} gp</span>`;
