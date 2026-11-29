@@ -702,7 +702,7 @@
           ? weapons
               .map(
                 (c) =>
-                  `<tr><td>${esc(c.label)}${c.equipped ? '' : ' <span class="muted">(not ready)</span>'}</td><td class="num"><button class="small" data-attack="${esc(c.id)}">Attack</button> <button class="small" data-damage="${esc(c.id)}">Damage</button> <button class="small" data-drop="${esc(c.id)}" title="Get rid of it">Drop</button></td></tr>`,
+                  `<tr><td>${esc(c.label)}${c.equipped ? '' : ' <span class="muted">(not ready)</span>'}</td><td class="num"><button class="small" data-attack="${esc(c.id)}">Attack</button> <button class="small" data-damage="${esc(c.id)}">Damage</button> <button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}" title="Get rid of it">Drop</button></td></tr>`,
               )
               .join('')
           : '<tr><td class="muted">No weapon.</td></tr>';
@@ -892,12 +892,19 @@
           (c) => c.where === 'inventory' && !['weapon', 'store'].includes(tid(c)),
         );
         $('gear').innerHTML = items.length
-          ? `<table>${items.map((c) => `<tr><td>${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}</td><td class="muted">${tid(c) === 'armour' ? (c.equipped ? 'worn' : 'not worn') : ''}</td><td class="num"><button class="small" data-drop="${esc(c.id)}" title="Get rid of it (a stack: how many in the form)">Drop</button></td></tr>`).join('')}</table>`
+          ? `<table>${items.map((c) => `<tr><td>${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}</td><td class="muted">${tid(c) === 'armour' ? (c.equipped ? 'worn' : 'not worn') : ''}</td><td class="num"><button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}" title="Get rid of it (a stack: asks how many)">Drop</button></td></tr>`).join('')}</table>`
           : '<p class="muted">Nothing.</p>';
         // Getting rid of an item (drop-item); acquiring one is among the actions (Equipment).
         for (const el of [$('gear'), $('weapons')])
           el.querySelectorAll('[data-drop]').forEach(
-            (b) => (b.onclick = () => run('drop-item', {}, b.dataset.drop)),
+            (b) =>
+              (b.onclick = () => {
+                // A stack asks how many, all of it by default.
+                const have = Number(b.dataset.qty) || 1;
+                const n =
+                  have > 1 ? Number(prompt(`How many to drop (of ${have})?`, String(have))) : have;
+                if (n > 0) run('drop-item', n < have ? { quantity: n } : {}, b.dataset.drop);
+              }),
           );
       }
 

@@ -339,6 +339,9 @@
               <option value="gear">gear</option>
             </select>
             <select id="acqItem" style="max-width: 220px"></select>
+            <label class="inline"
+              >×<input type="number" id="acqQty" value="1" min="1" style="width: 4em"
+            /></label>
             <label class="inline"><input type="checkbox" id="acqPay" checked /> pay</label>
             <button id="btnAcquire">Acquire</button>
           </div>
@@ -605,7 +608,7 @@
               const mw = stateOf(c, 'masterwork');
               const label = `${esc(c.label)}${enh ? ` +${enh}` : mw ? ' (masterwork)' : ''}`;
               const acts = actionsOf(v, c.id).map((a) => local(a.id));
-              return `<tr><td>${label}${c.equipped || unarmed(c) ? '' : ' <span class="muted">(carried)</span>'}</td><td>${esc(w.damageMedium ?? '')} ${esc(w.damageType ?? '')}</td><td>${w.threat && w.threat < 20 ? `${w.threat}–20/` : ''}×${esc(w.multiplier ?? 2)}</td><td class="num">${acts.includes('weapon-attack') ? `<button class="small primary" data-attack="${esc(c.id)}">Attack</button>` : ''}${!unarmed(c) ? ` <button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Put away' : 'Wield'}</button>` : ''}</td></tr>`;
+              return `<tr><td>${label}${c.equipped || unarmed(c) ? '' : ' <span class="muted">(carried)</span>'}</td><td>${esc(w.damageMedium ?? '')} ${esc(w.damageType ?? '')}</td><td>${w.threat && w.threat < 20 ? `${w.threat}–20/` : ''}×${esc(w.multiplier ?? 2)}</td><td class="num">${acts.includes('weapon-attack') ? `<button class="small primary" data-attack="${esc(c.id)}">Attack</button>` : ''}${!unarmed(c) ? ` <button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Put away' : 'Wield'}</button>` : ''}${acts.includes('drop-item') ? ` <button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
             })
             .join('');
         $('weapons')
@@ -624,6 +627,19 @@
         $('weapons')
           .querySelectorAll('[data-equip]')
           .forEach((b) => (b.onclick = () => equip(b.dataset.equip)));
+        bindDrops($('weapons'));
+      }
+      // Drop (the pack's drop-item): a stack asks how many, all of it by default.
+      function bindDrops(box) {
+        box.querySelectorAll('[data-drop]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              const have = Number(b.dataset.qty) || 1;
+              const n =
+                have > 1 ? Number(prompt(`How many to drop (of ${have})?`, String(have))) : have;
+              if (n > 0) run('drop-item', n < have ? { quantity: n } : {}, b.dataset.drop);
+            }),
+        );
       }
       const equip = (id) => {
         const c = raw(id);
@@ -807,7 +823,7 @@
                   local(c.typeId) === 'magicItem' && fields.category === 'wand'
                     ? ` (${stateOf(c, 'charges') ?? 50} charges)`
                     : '';
-                return `<tr><td>${local(c.typeId) === 'magicItem' ? `<a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>` : esc(c.label)}${esc(extra)}${c.quantity > 1 ? ' ×' + c.quantity : ''}${esc(charges)}</td><td class="muted">${local(c.typeId) === 'magicItem' ? esc(fields.slot ?? '') : esc(c.type)}</td><td class="num">${local(c.typeId) === 'armor' || (local(c.typeId) === 'magicItem' && fields.slot !== 'none') ? `<button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Remove' : 'Wear'}</button>` : ''} ${acts.includes('use-magic-item') ? `<button class="small primary" data-act="use-magic-item" data-entry="${esc(c.id)}">Use</button>` : ''} ${acts.includes('set-item-bonus') ? `<button class="small" data-bonus="${esc(c.id)}" data-min="${fields.bonusMin}" data-max="${fields.bonusMax}">Bonus</button>` : ''} ${acts.includes('drop-item') ? `<button class="small" data-act="drop-item" data-entry="${esc(c.id)}">Drop</button>` : ''}</td></tr>`;
+                return `<tr><td>${local(c.typeId) === 'magicItem' ? `<a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>` : esc(c.label)}${esc(extra)}${c.quantity > 1 ? ' ×' + c.quantity : ''}${esc(charges)}</td><td class="muted">${local(c.typeId) === 'magicItem' ? esc(fields.slot ?? '') : esc(c.type)}</td><td class="num">${local(c.typeId) === 'armor' || (local(c.typeId) === 'magicItem' && fields.slot !== 'none') ? `<button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Remove' : 'Wear'}</button>` : ''} ${acts.includes('use-magic-item') ? `<button class="small primary" data-act="use-magic-item" data-entry="${esc(c.id)}">Use</button>` : ''} ${acts.includes('set-item-bonus') ? `<button class="small" data-bonus="${esc(c.id)}" data-min="${fields.bonusMin}" data-max="${fields.bonusMax}">Bonus</button>` : ''} ${acts.includes('drop-item') ? `<button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
               })
               .join('')
           : '<tr><td class="muted">Nothing carried.</td></tr>';
@@ -873,6 +889,7 @@
         $('gear')
           .querySelectorAll('[data-act]')
           .forEach((b) => (b.onclick = () => run(b.dataset.act, {}, b.dataset.entry)));
+        bindDrops($('gear'));
         $('gear')
           .querySelectorAll('[data-bonus]')
           .forEach(
@@ -1044,9 +1061,16 @@
       $('magKind').onchange = fillAcquire;
       $('btnAcquire').onclick = () =>
         $('acqItem').value &&
-        run('acquire-item', { kind: $('acqKind').value, pay: $('acqPay').checked }, undefined, [
-          { option: $('acqItem').value },
-        ]);
+        run(
+          'acquire-item',
+          {
+            kind: $('acqKind').value,
+            quantity: Math.max(1, Number($('acqQty').value) || 1),
+            pay: $('acqPay').checked,
+          },
+          undefined,
+          [{ option: $('acqItem').value }],
+        );
       $('btnMagic').onclick = () =>
         $('magItem').value &&
         run(

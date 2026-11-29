@@ -689,6 +689,7 @@
               <option value="armor">a protection</option>
             </select>
             <select id="acquireItem"></select>
+            ×<input type="number" id="acquireQty" value="1" min="1" style="width: 4em" />
             <button id="btnAcquire">Acquire</button>
           </div>
         </section>
@@ -1202,19 +1203,22 @@
       // universe's level, natural weapons aside.
       const dropItem = (id) => {
         const g = (ch.inventory ?? []).find((x) => x.id === id);
+        // A stack asks how many, all of it by default.
+        const have = g?.quantity ?? 1;
+        const n = have > 1 ? Number(prompt(`How many to drop (of ${have})?`, String(have))) : have;
+        if (!(n > 0)) return;
         return act(`${itemOf(g?.item)?.name ?? id}: dropped`, {
           action: { id: P('drop-item'), entry: id },
-          params: {},
+          params: n < have ? { quantity: n } : {},
         });
       };
       function fillAcquire() {
         const kind = $('acquireKind').value;
         const keep = $('acquireItem').value;
         const items = Object.entries(D.items)
-          .filter(([, it]) =>
-            kind === 'weapon'
-              ? it.fields.dmax && !it.fields.natural
-              : it.fields.protection !== undefined,
+          // A protection: the armor folder's (a creature's natural protection isn't bought).
+          .filter(([id, it]) =>
+            kind === 'weapon' ? it.fields.dmax && !it.fields.natural : id.startsWith(P('armor.')),
           )
           .filter(([, it]) => (it.fields.techLevel ?? 0) <= techLevel())
           .toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
@@ -2220,7 +2224,10 @@
           if (!id) return;
           act(`Acquired: ${D.items[id]?.name ?? id}`, {
             action: { id: P('acquire-item') },
-            params: { kind: $('acquireKind').value },
+            params: {
+              kind: $('acquireKind').value,
+              quantity: Math.max(1, Number($('acquireQty').value) || 1),
+            },
             answers: [{ option: id }],
           });
         };
