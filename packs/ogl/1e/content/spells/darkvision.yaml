@@ -1,0 +1,8 @@
+id: spells.darkvision
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelRanger: 3
+  levelWizard: 2

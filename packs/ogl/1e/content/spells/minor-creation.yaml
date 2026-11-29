@@ -1,0 +1,7 @@
+id: spells.minor-creation
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 4

@@ -1,0 +1,7 @@
+id: spells.planar-binding-lesser
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 5

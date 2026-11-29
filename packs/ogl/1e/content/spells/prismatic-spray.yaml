@@ -1,0 +1,7 @@
+id: spells.prismatic-spray
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 7

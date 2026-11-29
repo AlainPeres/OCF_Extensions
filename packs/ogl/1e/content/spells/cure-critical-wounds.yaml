@@ -1,0 +1,9 @@
+id: spells.cure-critical-wounds
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 4
+  levelCleric: 4
+  levelDruid: 5

@@ -1,0 +1,9 @@
+id: spells.cure-moderate-wounds-mass
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 6
+  levelCleric: 6
+  levelDruid: 7

@@ -1,0 +1,9 @@
+id: spells.summon-monster-vi
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 6
+  levelCleric: 6
+  levelWizard: 6

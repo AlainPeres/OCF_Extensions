@@ -1,0 +1,7 @@
+id: spells.limited-wish
+type: spell
+tags:
+  - universal
+fields:
+  school: universal
+  levelWizard: 7

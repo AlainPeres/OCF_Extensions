@@ -1,0 +1,8 @@
+id: spells.mirage-arcana
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 5
+  levelWizard: 5

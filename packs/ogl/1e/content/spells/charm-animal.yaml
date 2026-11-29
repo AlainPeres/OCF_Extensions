@@ -1,0 +1,8 @@
+id: spells.charm-animal
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelDruid: 1
+  levelRanger: 1

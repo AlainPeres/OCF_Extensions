@@ -1,0 +1,7 @@
+id: spells.repel-metal-or-stone
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelDruid: 8

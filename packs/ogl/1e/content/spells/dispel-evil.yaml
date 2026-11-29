@@ -1,0 +1,8 @@
+id: spells.dispel-evil
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 5
+  levelPaladin: 4

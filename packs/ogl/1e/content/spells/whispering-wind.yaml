@@ -1,0 +1,8 @@
+id: spells.whispering-wind
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 2
+  levelWizard: 2

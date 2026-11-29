@@ -1,0 +1,7 @@
+id: spells.glyph-of-warding-greater
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 6

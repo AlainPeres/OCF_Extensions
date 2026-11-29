@@ -1,0 +1,8 @@
+id: spells.fox-s-cunning-mass
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 6
+  levelWizard: 6

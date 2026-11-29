@@ -1,0 +1,7 @@
+id: spells.death-knell
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 2

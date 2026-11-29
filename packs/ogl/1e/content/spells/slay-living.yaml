@@ -1,0 +1,7 @@
+id: spells.slay-living
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 5

@@ -1,0 +1,8 @@
+id: spells.symbol-of-sleep
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelCleric: 5
+  levelWizard: 5

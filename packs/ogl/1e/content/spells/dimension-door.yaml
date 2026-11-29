@@ -1,0 +1,8 @@
+id: spells.dimension-door
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 4
+  levelWizard: 4

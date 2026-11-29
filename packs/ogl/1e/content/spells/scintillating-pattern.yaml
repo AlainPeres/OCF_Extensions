@@ -1,0 +1,7 @@
+id: spells.scintillating-pattern
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelWizard: 8

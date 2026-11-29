@@ -1,0 +1,7 @@
+id: spells.arcane-sight
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelWizard: 3

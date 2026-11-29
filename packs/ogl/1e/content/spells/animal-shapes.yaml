@@ -1,0 +1,7 @@
+id: spells.animal-shapes
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 8

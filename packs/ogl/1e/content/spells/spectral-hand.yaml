@@ -1,0 +1,7 @@
+id: spells.spectral-hand
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 2

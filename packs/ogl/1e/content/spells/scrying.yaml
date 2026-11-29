@@ -1,0 +1,10 @@
+id: spells.scrying
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 3
+  levelCleric: 5
+  levelDruid: 4
+  levelWizard: 4

@@ -1,0 +1,8 @@
+id: spells.heroism-greater
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 5
+  levelWizard: 6

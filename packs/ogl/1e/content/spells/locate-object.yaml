@@ -1,0 +1,9 @@
+id: spells.locate-object
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 2
+  levelCleric: 3
+  levelWizard: 2

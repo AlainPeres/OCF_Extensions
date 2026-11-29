@@ -1,0 +1,7 @@
+id: spells.warp-wood
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2

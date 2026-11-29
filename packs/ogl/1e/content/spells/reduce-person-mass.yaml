@@ -1,0 +1,7 @@
+id: spells.reduce-person-mass
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 4

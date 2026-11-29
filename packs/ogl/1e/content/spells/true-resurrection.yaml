@@ -1,0 +1,7 @@
+id: spells.true-resurrection
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 9

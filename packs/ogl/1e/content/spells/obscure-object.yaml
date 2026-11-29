@@ -1,0 +1,9 @@
+id: spells.obscure-object
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 1
+  levelCleric: 3
+  levelWizard: 2

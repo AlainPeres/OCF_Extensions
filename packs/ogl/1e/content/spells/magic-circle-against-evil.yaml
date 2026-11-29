@@ -1,0 +1,9 @@
+id: spells.magic-circle-against-evil
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 3
+  levelPaladin: 3
+  levelWizard: 3

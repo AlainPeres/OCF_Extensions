@@ -1,0 +1,7 @@
+id: spells.lullaby
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 0

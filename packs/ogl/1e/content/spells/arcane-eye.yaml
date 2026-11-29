@@ -1,0 +1,7 @@
+id: spells.arcane-eye
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelWizard: 4

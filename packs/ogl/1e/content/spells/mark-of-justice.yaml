@@ -1,0 +1,8 @@
+id: spells.mark-of-justice
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 5
+  levelPaladin: 4

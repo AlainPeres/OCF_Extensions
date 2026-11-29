@@ -1,0 +1,9 @@
+id: spells.cure-light-wounds-mass
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 5
+  levelCleric: 5
+  levelDruid: 6

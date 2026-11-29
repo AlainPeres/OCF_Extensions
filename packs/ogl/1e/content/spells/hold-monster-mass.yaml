@@ -1,0 +1,7 @@
+id: spells.hold-monster-mass
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelWizard: 9

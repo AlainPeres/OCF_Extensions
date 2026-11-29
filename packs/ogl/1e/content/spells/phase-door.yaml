@@ -1,0 +1,7 @@
+id: spells.phase-door
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 7

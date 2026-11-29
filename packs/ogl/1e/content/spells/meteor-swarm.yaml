@@ -1,0 +1,7 @@
+id: spells.meteor-swarm
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 9

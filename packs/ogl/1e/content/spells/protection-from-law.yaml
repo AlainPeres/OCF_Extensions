@@ -1,0 +1,8 @@
+id: spells.protection-from-law
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 1
+  levelWizard: 1

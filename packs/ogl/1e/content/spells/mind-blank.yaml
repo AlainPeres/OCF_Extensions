@@ -1,0 +1,7 @@
+id: spells.mind-blank
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 8

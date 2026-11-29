@@ -1,0 +1,8 @@
+id: spells.flame-strike
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 5
+  levelDruid: 4

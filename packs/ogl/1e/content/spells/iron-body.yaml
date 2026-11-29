@@ -1,0 +1,7 @@
+id: spells.iron-body
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 8

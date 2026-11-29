@@ -1,0 +1,8 @@
+id: spells.bleed
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 0
+  levelWizard: 0

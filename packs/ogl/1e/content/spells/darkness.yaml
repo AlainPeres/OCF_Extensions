@@ -1,0 +1,9 @@
+id: spells.darkness
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelBard: 2
+  levelCleric: 2
+  levelWizard: 2

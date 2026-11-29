@@ -1,0 +1,8 @@
+id: spells.air-walk
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 4
+  levelDruid: 4

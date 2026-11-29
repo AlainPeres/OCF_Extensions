@@ -1,0 +1,7 @@
+id: spells.disintegrate
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 6

@@ -178,3 +178,49 @@ choices:
         && (item.skill == '' || fieldOf('skills.{skill}.ranks', item.skill) >= item.skillRanks)
         && countCopies(copy.type == 'feat' && itemField(copy.item, 'category', '') == 'critical') >= item.criticalFeats)
     recommend: (filterList(options, !(x in feats.held)) + options)[0]
+  - id: spellbook-cantrips
+    addAs: copy
+    pick: 21
+    unique: spells
+    from:
+      type: spell
+      where: item.levelWizard == 0
+    recommend: options[0]
+  - id: spellbook-first
+    addAs: copy
+    pick: max(1, 3 + abilities.int.mod)
+    unique: spells
+    from:
+      type: spell
+      where: item.levelWizard == 1
+    recommend: options[0]
+  - id: spellbook
+    slots:
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+    when: self.level >= slot
+    addAs: copy
+    pick: 2
+    unique: spells
+    from:
+      type: spell
+      where: item.levelWizard >= 1
+    eligible: item.levelWizard <= floor((slot + 1) / 2)
+    recommend: sortList(options, -itemField(x, 'levelWizard', 0))[0]

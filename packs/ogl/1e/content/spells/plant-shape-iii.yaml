@@ -1,0 +1,7 @@
+id: spells.plant-shape-iii
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 7

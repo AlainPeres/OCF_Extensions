@@ -1,0 +1,7 @@
+id: spells.soften-earth-and-stone
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2

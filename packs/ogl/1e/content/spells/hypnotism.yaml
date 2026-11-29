@@ -1,0 +1,8 @@
+id: spells.hypnotism
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 1
+  levelWizard: 1

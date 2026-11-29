@@ -1,0 +1,8 @@
+id: spells.antipathy
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelDruid: 9
+  levelWizard: 8

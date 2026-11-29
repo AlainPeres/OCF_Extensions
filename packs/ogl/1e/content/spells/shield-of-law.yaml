@@ -1,0 +1,7 @@
+id: spells.shield-of-law
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 8

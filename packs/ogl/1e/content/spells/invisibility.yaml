@@ -1,0 +1,8 @@
+id: spells.invisibility
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 2
+  levelWizard: 2

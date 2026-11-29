@@ -1,0 +1,8 @@
+id: spells.symbol-of-insanity
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelCleric: 8
+  levelWizard: 8

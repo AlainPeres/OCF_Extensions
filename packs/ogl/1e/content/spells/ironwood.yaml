@@ -1,0 +1,7 @@
+id: spells.ironwood
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 6

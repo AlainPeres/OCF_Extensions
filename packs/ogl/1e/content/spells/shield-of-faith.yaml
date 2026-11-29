@@ -1,0 +1,7 @@
+id: spells.shield-of-faith
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 1

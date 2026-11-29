@@ -1,0 +1,7 @@
+id: spells.wall-of-thorns
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 5

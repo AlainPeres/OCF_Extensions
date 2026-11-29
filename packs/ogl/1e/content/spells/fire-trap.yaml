@@ -1,0 +1,8 @@
+id: spells.fire-trap
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelDruid: 2
+  levelWizard: 4

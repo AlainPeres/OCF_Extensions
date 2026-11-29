@@ -1,0 +1,8 @@
+id: spells.silence
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 2
+  levelCleric: 2

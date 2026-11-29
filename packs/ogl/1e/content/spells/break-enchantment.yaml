@@ -1,0 +1,10 @@
+id: spells.break-enchantment
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 4
+  levelCleric: 5
+  levelPaladin: 4
+  levelWizard: 5

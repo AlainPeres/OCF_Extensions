@@ -1,0 +1,8 @@
+id: spells.summon-monster-viii
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 8
+  levelWizard: 8

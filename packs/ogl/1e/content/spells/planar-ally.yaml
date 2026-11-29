@@ -1,0 +1,7 @@
+id: spells.planar-ally
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 6

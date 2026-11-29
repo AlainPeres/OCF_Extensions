@@ -1,0 +1,8 @@
+id: spells.animate-objects
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 6
+  levelCleric: 6

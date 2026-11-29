@@ -1,0 +1,7 @@
+id: spells.prismatic-sphere
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 9

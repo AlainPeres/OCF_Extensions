@@ -1,0 +1,7 @@
+id: spells.telekinetic-sphere
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 8

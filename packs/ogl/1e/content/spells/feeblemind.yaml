@@ -1,0 +1,7 @@
+id: spells.feeblemind
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelWizard: 5

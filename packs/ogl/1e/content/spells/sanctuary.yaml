@@ -1,0 +1,7 @@
+id: spells.sanctuary
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 1

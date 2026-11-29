@@ -1,0 +1,7 @@
+id: spells.heal-mount
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelPaladin: 3

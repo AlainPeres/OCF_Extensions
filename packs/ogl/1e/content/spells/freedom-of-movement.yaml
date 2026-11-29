@@ -1,0 +1,10 @@
+id: spells.freedom-of-movement
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 4
+  levelCleric: 4
+  levelDruid: 4
+  levelRanger: 4

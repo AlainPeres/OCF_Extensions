@@ -1,0 +1,9 @@
+id: spells.summon-swarm
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 2
+  levelDruid: 2
+  levelWizard: 2

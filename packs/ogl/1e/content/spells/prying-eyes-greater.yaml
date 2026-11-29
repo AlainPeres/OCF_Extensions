@@ -1,0 +1,7 @@
+id: spells.prying-eyes-greater
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelWizard: 8

@@ -1,0 +1,8 @@
+id: spells.symbol-of-persuasion
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelCleric: 6
+  levelWizard: 6

@@ -1,0 +1,8 @@
+id: spells.cat-s-grace-mass
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 6
+  levelDruid: 6

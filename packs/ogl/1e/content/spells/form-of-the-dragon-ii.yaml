@@ -1,0 +1,7 @@
+id: spells.form-of-the-dragon-ii
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 7

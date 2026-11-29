@@ -1,0 +1,7 @@
+id: spells.phantasmal-killer
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelWizard: 4

@@ -1,0 +1,7 @@
+id: spells.forbiddance
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 6

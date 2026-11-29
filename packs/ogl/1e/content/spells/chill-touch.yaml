@@ -1,0 +1,7 @@
+id: spells.chill-touch
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 1

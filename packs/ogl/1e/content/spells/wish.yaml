@@ -1,0 +1,7 @@
+id: spells.wish
+type: spell
+tags:
+  - universal
+fields:
+  school: universal
+  levelWizard: 9

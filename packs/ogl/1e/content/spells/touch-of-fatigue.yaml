@@ -1,0 +1,7 @@
+id: spells.touch-of-fatigue
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 0

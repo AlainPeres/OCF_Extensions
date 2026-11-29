@@ -1,0 +1,7 @@
+id: spells.good-hope
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 3

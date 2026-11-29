@@ -1,0 +1,7 @@
+id: spells.aid
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelCleric: 2

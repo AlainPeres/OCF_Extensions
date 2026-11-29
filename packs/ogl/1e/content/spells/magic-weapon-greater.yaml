@@ -1,0 +1,9 @@
+id: spells.magic-weapon-greater
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 4
+  levelPaladin: 3
+  levelWizard: 3

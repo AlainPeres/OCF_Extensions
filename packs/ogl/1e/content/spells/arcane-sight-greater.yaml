@@ -1,0 +1,7 @@
+id: spells.arcane-sight-greater
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelWizard: 7

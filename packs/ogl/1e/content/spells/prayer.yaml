@@ -1,0 +1,8 @@
+id: spells.prayer
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelCleric: 3
+  levelPaladin: 3

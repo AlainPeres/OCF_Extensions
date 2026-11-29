@@ -1,0 +1,7 @@
+id: spells.heal
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2

@@ -1,0 +1,7 @@
+id: spells.invisibility-purge
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 3

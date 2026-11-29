@@ -1,0 +1,8 @@
+id: spells.magic-fang
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 1
+  levelRanger: 1

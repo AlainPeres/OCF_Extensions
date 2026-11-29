@@ -1,0 +1,7 @@
+id: spells.chill-metal
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2

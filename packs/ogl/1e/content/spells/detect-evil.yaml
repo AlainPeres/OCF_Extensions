@@ -1,0 +1,7 @@
+id: spells.detect-evil
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 1

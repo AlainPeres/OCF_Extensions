@@ -1,0 +1,7 @@
+id: spells.chaos-hammer
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 4

@@ -1,0 +1,7 @@
+id: spells.summon-instrument
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 0

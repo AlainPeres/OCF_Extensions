@@ -1,0 +1,9 @@
+id: spells.protection-from-evil
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 1
+  levelPaladin: 1
+  levelWizard: 1

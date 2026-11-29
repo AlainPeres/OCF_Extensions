@@ -1,0 +1,9 @@
+id: spells.death-ward
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 4
+  levelDruid: 5
+  levelPaladin: 4

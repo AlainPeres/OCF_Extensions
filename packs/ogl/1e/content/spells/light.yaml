@@ -1,0 +1,10 @@
+id: spells.light
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelBard: 0
+  levelCleric: 0
+  levelDruid: 0
+  levelWizard: 0

@@ -1,0 +1,7 @@
+id: spells.doom
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 1

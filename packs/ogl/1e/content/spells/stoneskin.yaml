@@ -1,0 +1,8 @@
+id: spells.stoneskin
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelDruid: 5
+  levelWizard: 4

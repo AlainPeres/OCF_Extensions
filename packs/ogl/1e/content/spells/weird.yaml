@@ -1,0 +1,7 @@
+id: spells.weird
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelWizard: 9

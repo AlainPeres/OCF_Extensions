@@ -1,0 +1,7 @@
+id: spells.polymorph-greater
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 7

@@ -1,0 +1,8 @@
+id: spells.hideous-laughter
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 1
+  levelWizard: 2

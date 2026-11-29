@@ -1,0 +1,10 @@
+id: spells.mending
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 0
+  levelCleric: 0
+  levelDruid: 0
+  levelWizard: 0

@@ -1,0 +1,9 @@
+id: spells.animal-messenger
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 2
+  levelDruid: 2
+  levelRanger: 1

@@ -1,0 +1,8 @@
+id: spells.cure-critical-wounds-mass
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 8
+  levelDruid: 9

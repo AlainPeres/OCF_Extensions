@@ -1,0 +1,8 @@
+id: spells.etherealness
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 9
+  levelWizard: 9

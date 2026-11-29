@@ -1,0 +1,8 @@
+id: spells.prestidigitation
+type: spell
+tags:
+  - universal
+fields:
+  school: universal
+  levelBard: 0
+  levelWizard: 0

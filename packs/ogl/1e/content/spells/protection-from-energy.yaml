@@ -1,0 +1,10 @@
+id: spells.protection-from-energy
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 3
+  levelDruid: 3
+  levelRanger: 2
+  levelWizard: 3

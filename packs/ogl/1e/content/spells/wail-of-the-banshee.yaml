@@ -1,0 +1,7 @@
+id: spells.wail-of-the-banshee
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 9

@@ -1,0 +1,8 @@
+id: spells.refuge
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 7
+  levelWizard: 9

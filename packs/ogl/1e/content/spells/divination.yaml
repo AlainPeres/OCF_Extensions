@@ -1,0 +1,7 @@
+id: spells.divination
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 4

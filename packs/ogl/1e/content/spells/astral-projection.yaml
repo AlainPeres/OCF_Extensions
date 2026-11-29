@@ -1,0 +1,8 @@
+id: spells.astral-projection
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 9
+  levelWizard: 9

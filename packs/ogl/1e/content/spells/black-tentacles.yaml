@@ -1,0 +1,7 @@
+id: spells.black-tentacles
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 4

@@ -1,0 +1,7 @@
+id: spells.word-of-chaos
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 7

@@ -1,0 +1,8 @@
+id: spells.nondetection
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelRanger: 4
+  levelWizard: 3

@@ -1,0 +1,7 @@
+id: spells.knock
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 2

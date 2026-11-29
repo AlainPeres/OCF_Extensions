@@ -1,0 +1,9 @@
+id: spells.find-the-path
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 6
+  levelCleric: 6
+  levelDruid: 6

@@ -1,0 +1,7 @@
+id: spells.illusory-wall
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelWizard: 4

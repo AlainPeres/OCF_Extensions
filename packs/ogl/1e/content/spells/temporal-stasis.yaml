@@ -1,0 +1,7 @@
+id: spells.temporal-stasis
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 8

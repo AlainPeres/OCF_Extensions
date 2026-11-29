@@ -1,0 +1,11 @@
+id: spells.cure-serious-wounds
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 3
+  levelCleric: 3
+  levelDruid: 4
+  levelPaladin: 4
+  levelRanger: 4

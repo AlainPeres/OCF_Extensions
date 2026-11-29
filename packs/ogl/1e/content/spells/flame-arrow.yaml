@@ -1,0 +1,7 @@
+id: spells.flame-arrow
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 3

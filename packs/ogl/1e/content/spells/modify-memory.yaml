@@ -1,0 +1,7 @@
+id: spells.modify-memory
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 4

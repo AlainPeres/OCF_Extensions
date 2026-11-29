@@ -1,0 +1,7 @@
+id: spells.restoration-greater
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 7

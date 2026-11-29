@@ -1,0 +1,10 @@
+id: spells.wind-wall
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 3
+  levelDruid: 3
+  levelRanger: 2
+  levelWizard: 3

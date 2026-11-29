@@ -1,0 +1,8 @@
+id: spells.displacement
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 3
+  levelWizard: 3

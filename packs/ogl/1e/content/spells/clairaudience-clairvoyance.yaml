@@ -1,0 +1,8 @@
+id: spells.clairaudience-clairvoyance
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 3
+  levelWizard: 3

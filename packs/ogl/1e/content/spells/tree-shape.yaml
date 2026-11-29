@@ -1,0 +1,8 @@
+id: spells.tree-shape
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2
+  levelRanger: 3

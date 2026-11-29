@@ -1,0 +1,8 @@
+id: spells.pyrotechnics
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 2
+  levelWizard: 2

@@ -1,0 +1,7 @@
+id: spells.overland-flight
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 5

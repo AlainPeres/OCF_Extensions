@@ -1,0 +1,7 @@
+id: spells.polymorph-any-object
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 8

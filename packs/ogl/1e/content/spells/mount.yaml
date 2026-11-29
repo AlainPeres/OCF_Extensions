@@ -1,0 +1,7 @@
+id: spells.mount
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 1

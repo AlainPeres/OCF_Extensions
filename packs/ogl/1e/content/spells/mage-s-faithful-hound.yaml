@@ -1,0 +1,7 @@
+id: spells.mage-s-faithful-hound
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 5

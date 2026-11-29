@@ -1,0 +1,7 @@
+id: spells.magic-missile
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 1

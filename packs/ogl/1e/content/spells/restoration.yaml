@@ -1,0 +1,8 @@
+id: spells.restoration
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 4
+  levelPaladin: 4

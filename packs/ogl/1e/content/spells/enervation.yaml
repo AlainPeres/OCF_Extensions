@@ -1,0 +1,7 @@
+id: spells.enervation
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 4

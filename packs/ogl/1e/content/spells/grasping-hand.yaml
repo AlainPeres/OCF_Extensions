@@ -1,0 +1,7 @@
+id: spells.grasping-hand
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 7

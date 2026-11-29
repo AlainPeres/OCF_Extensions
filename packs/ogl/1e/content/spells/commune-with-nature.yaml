@@ -1,0 +1,8 @@
+id: spells.commune-with-nature
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelDruid: 5
+  levelRanger: 4

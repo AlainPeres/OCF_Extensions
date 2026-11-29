@@ -1,0 +1,11 @@
+id: spells.neutralize-poison
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 4
+  levelCleric: 4
+  levelDruid: 3
+  levelPaladin: 4
+  levelRanger: 3

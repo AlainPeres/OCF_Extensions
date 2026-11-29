@@ -1,0 +1,8 @@
+id: spells.gate
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 9
+  levelWizard: 9

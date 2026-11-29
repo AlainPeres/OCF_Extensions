@@ -1,0 +1,8 @@
+id: spells.rainbow-pattern
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 4
+  levelWizard: 4

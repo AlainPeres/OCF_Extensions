@@ -1,0 +1,8 @@
+id: spells.heroes-feast
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 6
+  levelCleric: 6

@@ -1,0 +1,9 @@
+id: spells.magic-circle-against-chaos
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 3
+  levelPaladin: 3
+  levelWizard: 3

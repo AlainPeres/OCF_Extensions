@@ -1,0 +1,8 @@
+id: spells.tree-stride
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 5
+  levelRanger: 4

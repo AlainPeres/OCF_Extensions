@@ -1,0 +1,7 @@
+id: spells.acid-splash
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 0

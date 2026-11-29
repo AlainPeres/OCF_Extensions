@@ -1,0 +1,7 @@
+id: spells.changestaff
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 7

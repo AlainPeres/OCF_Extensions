@@ -1,0 +1,8 @@
+id: spells.symbol-of-death
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 8
+  levelWizard: 8

@@ -1,0 +1,8 @@
+id: spells.summon-nature-s-ally-iv
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 4
+  levelRanger: 4

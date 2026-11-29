@@ -1,0 +1,456 @@
+# Magic (chapters 9 and 10): the `spell` type (its school, its level for each class), the
+# casting class tracked (the highest-level spellcasting class held: one a character), its caster
+# level, ability, save DCs and concentration; the spells a character has (known, in the
+# spellbook, prepared: copies of the spell), how many are prepared and cast today (state); the
+# spells a day and known are in spell-slots.yaml.
+# - cast-spell, on a spell: a prepared one (prepared casters) or a slot of its level
+#   (spontaneous casters); cantrips and orisons at will; the arcane spell failure of armor
+#   (a bard's light armor aside); its save DC and caster level.
+# - prepare-spell and unprepare-spell, on a spell; add-spell: a spell of the class's list, of a
+#   level it can cast, as a copy (a cleric, druid, paladin or ranger prepares from the whole list:
+#   this is how one gets on the sheet; a wizard's spellbook and a sorcerer's or bard's known
+#   spells come from the class's choices). Rest (class-features.yaml) renews the slots and the spells
+#   cast.
+contentTypes:
+  spell:
+    copies: { perItem: 1 }
+    fields:
+      school:
+        type: enum
+        values:
+          [
+            abjuration,
+            conjuration,
+            divination,
+            enchantment,
+            evocation,
+            illusion,
+            necromancy,
+            transmutation,
+            universal,
+          ]
+        required: true
+      # Its level for each list (−1: not on it); sorcerers and wizards share one.
+      levelBard: { type: integer, default: -1 }
+      levelCleric: { type: integer, default: -1 }
+      levelDruid: { type: integer, default: -1 }
+      levelPaladin: { type: integer, default: -1 }
+      levelRanger: { type: integer, default: -1 }
+      levelWizard: { type: integer, default: -1 }
+    state:
+      prepared: { type: integer, default: 0, min: 0 }
+      cast: { type: integer, default: 0, min: 0 }
+    effects:
+      - { target: spells.held, op: grant, value: { formula: item.id } }
+      # Its prepared spells, and those still to cast, at its level for the casting class.
+      - target: spells.slots0.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 0"
+      - target: spells.slots0.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 0"
+      - target: spells.slots1.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 1"
+      - target: spells.slots1.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 1"
+      - target: spells.slots2.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 2"
+      - target: spells.slots2.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 2"
+      - target: spells.slots3.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 3"
+      - target: spells.slots3.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 3"
+      - target: spells.slots4.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 4"
+      - target: spells.slots4.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 4"
+      - target: spells.slots5.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 5"
+      - target: spells.slots5.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 5"
+      - target: spells.slots6.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 6"
+      - target: spells.slots6.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 6"
+      - target: spells.slots7.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 7"
+      - target: spells.slots7.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 7"
+      - target: spells.slots8.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 8"
+      - target: spells.slots8.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 8"
+      - target: spells.slots9.prepared
+        op: add
+        value: self.prepared
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 9"
+      - target: spells.slots9.preparedLeft
+        op: add
+        value: max(0, self.prepared - self.cast)
+        when: "casting.prepares && self.prepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 9"
+    actions:
+      - use: cast-spell
+      - use: prepare-spell
+      - use: unprepare-spell
+
+fields:
+  spells.held: { type: set, of: spell }
+  # The casting class: the highest-level one held (ties: in this order).
+  casting.class:
+    type: enum
+    values: [none, bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+    formula: >-
+      classes.wizard.level > 0 && classes.wizard.level >= max(classes.sorcerer.level,
+          classes.cleric.level, classes.druid.level, classes.bard.level) ? 'wizard'
+        : classes.sorcerer.level > 0 && classes.sorcerer.level >= max(classes.cleric.level,
+          classes.druid.level, classes.bard.level) ? 'sorcerer'
+        : classes.cleric.level > 0 && classes.cleric.level >= max(classes.druid.level,
+          classes.bard.level) ? 'cleric'
+        : classes.druid.level > 0 && classes.druid.level >= classes.bard.level ? 'druid'
+        : classes.bard.level > 0 ? 'bard'
+        : classes.paladin.level >= 4 && classes.paladin.level >= classes.ranger.level ? 'paladin'
+        : classes.ranger.level >= 4 ? 'ranger' : 'none'
+  # The spell level field of its list, its ability, whether it prepares its spells.
+  casting.field:
+    type: string
+    formula: >-
+      casting.class == 'bard' ? 'levelBard' : casting.class == 'cleric' ? 'levelCleric'
+        : casting.class == 'druid' ? 'levelDruid' : casting.class == 'paladin' ? 'levelPaladin'
+        : casting.class == 'ranger' ? 'levelRanger' : 'levelWizard'
+  casting.score:
+    type: integer
+    formula: >-
+      casting.class == 'wizard' ? abilities.int.score
+        : casting.class in ['cleric', 'druid', 'ranger'] ? abilities.wis.score
+        : casting.class == 'none' ? 0 : abilities.cha.score
+  casting.mod: { type: integer, formula: 'floor((casting.score - 10) / 2)' }
+  casting.prepares:
+    {
+      type: boolean,
+      formula: "casting.class in ['cleric', 'druid', 'paladin', 'ranger', 'wizard']",
+    }
+  casting.arcane: { type: boolean, formula: "casting.class in ['bard', 'sorcerer', 'wizard']" }
+  # Caster level: the class level, a paladin's or ranger's less 3.
+  casting.casterLevel:
+    type: integer
+    formula: >-
+      casting.class == 'bard' ? classes.bard.level : casting.class == 'cleric' ? classes.cleric.level
+        : casting.class == 'druid' ? classes.druid.level : casting.class == 'sorcerer' ? classes.sorcerer.level
+        : casting.class == 'wizard' ? classes.wizard.level
+        : casting.class == 'paladin' ? classes.paladin.level - 3
+        : casting.class == 'ranger' ? classes.ranger.level - 3 : 0
+  # The highest spell level it can cast now (its slots), −1 for none.
+  casting.maxLevel:
+    type: integer
+    formula: >-
+      spells.slots9.max > 0 ? 9 : spells.slots8.max > 0 ? 8 : spells.slots7.max > 0 ? 7
+        : spells.slots6.max > 0 ? 6 : spells.slots5.max > 0 ? 5 : spells.slots4.max > 0 ? 4
+        : spells.slots3.max > 0 ? 3 : spells.slots2.max > 0 ? 2 : spells.slots1.max > 0 ? 1
+        : spells.slots0.max > 0 || casting.class in ['bard', 'sorcerer'] && casting.casterLevel > 0
+          ? 0 : -1
+  casting.concentration:
+    { type: integer, formula: "casting.class == 'none' ? 0 : casting.casterLevel + casting.mod" }
+  # A spell's save DC: 10 + its level + the ability modifier (cast-spell adds the level).
+  casting.dcBase: { type: integer, formula: "casting.class == 'none' ? 0 : 10 + casting.mod" }
+  # The arcane spell failure of the armor and shield worn (a bard casts freely in light armor).
+  casting.failure:
+    type: integer
+    formula: >-
+      !casting.arcane || (casting.class == 'bard' && armor.weight == 'light') ? 0
+        : max(0, armor.spellFailure)
+
+resultBands:
+  failure:
+    - { id: lost, when: 'roll.total <= flags.failure' }
+    - { id: cast, when: true, success: true }
+
+actions:
+  - id: cast-spell
+    tags: [magic]
+    available: >-
+      casting.class != 'none' && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) >= 0
+        && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) <= casting.maxLevel
+    results: [cast, lost, not-prepared, no-slot]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: "(casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard)"
+              failure: casting.failure
+      - id: notPrepared
+        kind: outcome
+        when: casting.prepares && flags.level > 0 && self.prepared - self.cast < 1
+        result: "'not-prepared'"
+      - id: left
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              slots: >-
+                flags.level == 1 ? spells.slots1.left : flags.level == 2 ? spells.slots2.left
+                  : flags.level == 3 ? spells.slots3.left : flags.level == 4 ? spells.slots4.left
+                  : flags.level == 5 ? spells.slots5.left : flags.level == 6 ? spells.slots6.left
+                  : flags.level == 7 ? spells.slots7.left : flags.level == 8 ? spells.slots8.left
+                  : flags.level == 9 ? spells.slots9.left : 99
+      - id: noSlot
+        kind: outcome
+        when: '!casting.prepares && flags.level > 0 && flags.slots < 1'
+        result: "'no-slot'"
+      - id: spend
+        kind: changes
+        changes:
+          - type: adjustState
+            entry: self
+            key: cast
+            by: 1
+            when: casting.prepares && flags.level > 0
+          - {
+              type: adjust,
+              field: spells.slots1.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 1',
+            }
+          - {
+              type: adjust,
+              field: spells.slots2.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 2',
+            }
+          - {
+              type: adjust,
+              field: spells.slots3.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 3',
+            }
+          - {
+              type: adjust,
+              field: spells.slots4.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 4',
+            }
+          - {
+              type: adjust,
+              field: spells.slots5.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 5',
+            }
+          - {
+              type: adjust,
+              field: spells.slots6.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 6',
+            }
+          - {
+              type: adjust,
+              field: spells.slots7.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 7',
+            }
+          - {
+              type: adjust,
+              field: spells.slots8.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 8',
+            }
+          - {
+              type: adjust,
+              field: spells.slots9.used,
+              by: 1,
+              when: '!casting.prepares && flags.level == 9',
+            }
+      # Arcane spell failure: a d100 at or under the chance loses the spell.
+      - id: failure
+        kind: roll
+        when: flags.failure > 0
+        tags: [spell-failure]
+        bands: failure
+        parts: [{ dice: 1d100 }]
+      - id: result
+        kind: outcome
+        result: "has(steps.failure) && steps.failure.band == 'lost' ? 'lost' : 'cast'"
+        data:
+          level: flags.level
+          dc: casting.dcBase + flags.level
+          casterLevel: casting.casterLevel
+
+  - id: prepare-spell
+    tags: [magic]
+    available: "casting.prepares && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) >= 0"
+    results: [prepared, no-slot]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: "(casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard)"
+      - id: room
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              room: >-
+                flags.level == 0 ? spells.slots0.max - spells.slots0.prepared
+                  : flags.level == 1 ? spells.slots1.max - spells.slots1.prepared
+                  : flags.level == 2 ? spells.slots2.max - spells.slots2.prepared
+                  : flags.level == 3 ? spells.slots3.max - spells.slots3.prepared
+                  : flags.level == 4 ? spells.slots4.max - spells.slots4.prepared
+                  : flags.level == 5 ? spells.slots5.max - spells.slots5.prepared
+                  : flags.level == 6 ? spells.slots6.max - spells.slots6.prepared
+                  : flags.level == 7 ? spells.slots7.max - spells.slots7.prepared
+                  : flags.level == 8 ? spells.slots8.max - spells.slots8.prepared
+                  : spells.slots9.max - spells.slots9.prepared
+      - id: full
+        kind: outcome
+        when: flags.room < 1
+        result: "'no-slot'"
+      - id: prepare
+        kind: changes
+        changes:
+          - { type: adjustState, entry: self, key: prepared, by: 1 }
+      - id: result
+        kind: outcome
+        result: "'prepared'"
+
+  - id: unprepare-spell
+    tags: [magic]
+    available: self.prepared > 0
+    results: [unprepared]
+    steps:
+      - id: unprepare
+        kind: changes
+        changes:
+          - { type: adjustState, entry: self, key: prepared, by: -1 }
+          - { type: setState, entry: self, key: cast, value: 'min(self.cast, self.prepared - 1)' }
+      - id: result
+        kind: outcome
+        result: "'unprepared'"
+
+  # A spell of the casting class's list, of a level it can cast, onto the sheet (a divine caster
+  # prepares from the whole list; anyone can note a spell found or copied).
+  - id: add-spell
+    tags: [magic]
+    available: "casting.class != 'none'"
+    results: [added]
+    steps:
+      # What the query reads: the casting class, the highest level it casts, the spells held.
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags: { class: casting.class, max: casting.maxLevel, held: spells.held }
+      - id: bard
+        kind: choice
+        when: "flags.class == 'bard'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelBard >= 0 && item.levelBard <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: cleric
+        kind: choice
+        when: "flags.class == 'cleric'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelCleric >= 0 && item.levelCleric <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: druid
+        kind: choice
+        when: "flags.class == 'druid'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelDruid >= 0 && item.levelDruid <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: paladin
+        kind: choice
+        when: "flags.class == 'paladin'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelPaladin >= 0 && item.levelPaladin <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: ranger
+        kind: choice
+        when: "flags.class == 'ranger'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelRanger >= 0 && item.levelRanger <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: sorcerer
+        kind: choice
+        when: "flags.class == 'sorcerer'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelWizard >= 0 && item.levelWizard <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: wizard
+        kind: choice
+        when: "flags.class == 'wizard'"
+        options:
+          content:
+            type: spell
+            where: 'item.levelWizard >= 0 && item.levelWizard <= flags.max && !(item.id in flags.held)'
+        recommend: options[0]
+      - id: picked
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              spell: >-
+                has(steps.bard) ? steps.bard.picked
+                  : has(steps.cleric) ? steps.cleric.picked
+                  : has(steps.druid) ? steps.druid.picked
+                  : has(steps.paladin) ? steps.paladin.picked
+                  : has(steps.ranger) ? steps.ranger.picked
+                  : has(steps.sorcerer) ? steps.sorcerer.picked
+                  : has(steps.wizard) ? steps.wizard.picked : ''
+      - id: add
+        kind: changes
+        when: "flags.spell != ''"
+        changes:
+          - type: addItem
+            entry: { item: flags.spell }
+      - id: result
+        kind: outcome
+        result: "'added'"

@@ -1,0 +1,8 @@
+id: spells.open-close
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 0
+  levelWizard: 0

@@ -1,0 +1,9 @@
+id: spells.animal-growth
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 5
+  levelRanger: 4
+  levelWizard: 5

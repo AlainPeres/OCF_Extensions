@@ -1,0 +1,8 @@
+id: spells.diminish-plants
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 3
+  levelRanger: 3

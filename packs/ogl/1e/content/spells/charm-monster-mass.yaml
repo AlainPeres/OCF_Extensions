@@ -1,0 +1,8 @@
+id: spells.charm-monster-mass
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 6
+  levelWizard: 8

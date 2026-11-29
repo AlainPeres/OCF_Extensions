@@ -1,0 +1,9 @@
+id: spells.blindness-deafness
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelBard: 2
+  levelCleric: 3
+  levelWizard: 2

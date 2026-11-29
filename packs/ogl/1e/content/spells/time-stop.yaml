@@ -1,0 +1,7 @@
+id: spells.time-stop
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 9

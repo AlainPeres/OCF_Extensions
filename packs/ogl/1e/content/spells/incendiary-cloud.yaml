@@ -1,0 +1,7 @@
+id: spells.incendiary-cloud
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 8

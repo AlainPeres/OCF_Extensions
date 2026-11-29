@@ -1,0 +1,9 @@
+id: spells.contagion
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 3
+  levelDruid: 3
+  levelWizard: 4

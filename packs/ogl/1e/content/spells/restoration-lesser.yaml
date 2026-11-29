@@ -1,0 +1,9 @@
+id: spells.restoration-lesser
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 2
+  levelDruid: 2
+  levelPaladin: 1

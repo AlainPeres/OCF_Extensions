@@ -1,0 +1,7 @@
+id: spells.enlarge-person-mass
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 4

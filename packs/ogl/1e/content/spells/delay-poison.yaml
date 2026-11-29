@@ -1,0 +1,11 @@
+id: spells.delay-poison
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 2
+  levelCleric: 2
+  levelDruid: 2
+  levelPaladin: 2
+  levelRanger: 1

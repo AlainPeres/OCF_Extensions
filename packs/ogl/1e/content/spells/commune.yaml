@@ -1,0 +1,7 @@
+id: spells.commune
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 5

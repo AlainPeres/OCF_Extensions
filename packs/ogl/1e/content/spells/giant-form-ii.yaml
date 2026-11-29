@@ -1,0 +1,7 @@
+id: spells.giant-form-ii
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 8

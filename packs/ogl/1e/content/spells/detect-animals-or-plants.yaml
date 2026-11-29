@@ -1,0 +1,8 @@
+id: spells.detect-animals-or-plants
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelDruid: 1
+  levelRanger: 1

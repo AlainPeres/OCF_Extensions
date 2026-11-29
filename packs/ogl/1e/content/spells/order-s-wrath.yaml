@@ -1,0 +1,7 @@
+id: spells.order-s-wrath
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 4

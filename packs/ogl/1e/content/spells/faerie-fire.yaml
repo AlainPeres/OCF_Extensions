@@ -1,0 +1,7 @@
+id: spells.faerie-fire
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelDruid: 1

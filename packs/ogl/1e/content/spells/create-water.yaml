@@ -1,0 +1,9 @@
+id: spells.create-water
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 0
+  levelDruid: 0
+  levelPaladin: 1

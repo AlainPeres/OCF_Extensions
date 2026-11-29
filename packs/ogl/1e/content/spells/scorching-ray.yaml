@@ -1,0 +1,7 @@
+id: spells.scorching-ray
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 2

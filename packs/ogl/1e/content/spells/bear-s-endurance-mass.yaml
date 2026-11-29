@@ -1,0 +1,9 @@
+id: spells.bear-s-endurance-mass
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 6
+  levelDruid: 6
+  levelWizard: 6

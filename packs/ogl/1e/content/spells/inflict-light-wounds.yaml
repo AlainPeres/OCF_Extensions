@@ -1,0 +1,7 @@
+id: spells.inflict-light-wounds
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 1

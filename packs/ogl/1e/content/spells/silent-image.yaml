@@ -1,0 +1,8 @@
+id: spells.silent-image
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 1
+  levelWizard: 1

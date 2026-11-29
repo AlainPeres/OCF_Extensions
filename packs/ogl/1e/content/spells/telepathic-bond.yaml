@@ -1,0 +1,7 @@
+id: spells.telepathic-bond
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelWizard: 5

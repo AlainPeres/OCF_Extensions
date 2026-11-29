@@ -1,0 +1,8 @@
+id: spells.see-invisibility
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 3
+  levelWizard: 2

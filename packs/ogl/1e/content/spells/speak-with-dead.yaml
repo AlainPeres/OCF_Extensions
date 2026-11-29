@@ -1,0 +1,7 @@
+id: spells.speak-with-dead
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 3

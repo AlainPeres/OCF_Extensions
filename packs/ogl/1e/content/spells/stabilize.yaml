@@ -1,0 +1,8 @@
+id: spells.stabilize
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 0
+  levelDruid: 0

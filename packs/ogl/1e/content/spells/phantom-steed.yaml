@@ -1,0 +1,8 @@
+id: spells.phantom-steed
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 3
+  levelWizard: 3

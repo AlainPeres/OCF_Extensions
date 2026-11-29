@@ -1,0 +1,11 @@
+id: spells.resist-energy
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 2
+  levelDruid: 2
+  levelPaladin: 2
+  levelRanger: 1
+  levelWizard: 2

@@ -1,0 +1,7 @@
+id: spells.stone-tell
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelDruid: 6

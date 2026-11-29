@@ -1,0 +1,8 @@
+id: spells.snare
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 3
+  levelRanger: 2

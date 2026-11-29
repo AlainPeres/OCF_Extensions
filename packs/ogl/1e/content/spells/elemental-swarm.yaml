@@ -1,0 +1,7 @@
+id: spells.elemental-swarm
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 9

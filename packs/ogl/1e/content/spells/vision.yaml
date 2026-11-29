@@ -1,0 +1,7 @@
+id: spells.vision
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelWizard: 7

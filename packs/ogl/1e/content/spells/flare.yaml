@@ -1,0 +1,9 @@
+id: spells.flare
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelBard: 0
+  levelDruid: 0
+  levelWizard: 0

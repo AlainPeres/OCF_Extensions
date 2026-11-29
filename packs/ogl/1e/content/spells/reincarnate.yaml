@@ -1,0 +1,7 @@
+id: spells.reincarnate
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 4

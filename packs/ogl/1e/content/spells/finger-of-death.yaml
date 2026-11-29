@@ -1,0 +1,8 @@
+id: spells.finger-of-death
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelDruid: 8
+  levelWizard: 7

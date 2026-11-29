@@ -1,0 +1,7 @@
+id: spells.resurrection
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 7

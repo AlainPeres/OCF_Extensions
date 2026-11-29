@@ -1,0 +1,7 @@
+id: spells.guards-and-wards
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 6

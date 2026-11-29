@@ -1,0 +1,8 @@
+id: spells.invisibility-greater
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 4
+  levelWizard: 4

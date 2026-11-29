@@ -1,0 +1,7 @@
+id: spells.create-food-and-water
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 3

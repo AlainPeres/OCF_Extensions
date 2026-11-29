@@ -1,0 +1,7 @@
+id: spells.inflict-serious-wounds-mass
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 7

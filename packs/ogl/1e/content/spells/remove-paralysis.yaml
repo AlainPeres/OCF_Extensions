@@ -1,0 +1,8 @@
+id: spells.remove-paralysis
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 2
+  levelPaladin: 2

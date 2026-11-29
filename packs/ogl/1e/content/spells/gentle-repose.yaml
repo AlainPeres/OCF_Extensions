@@ -1,0 +1,8 @@
+id: spells.gentle-repose
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 2
+  levelWizard: 3

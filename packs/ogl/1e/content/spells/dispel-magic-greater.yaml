@@ -1,0 +1,10 @@
+id: spells.dispel-magic-greater
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 5
+  levelCleric: 6
+  levelDruid: 6
+  levelWizard: 6

@@ -1,0 +1,7 @@
+id: spells.find-traps
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 2

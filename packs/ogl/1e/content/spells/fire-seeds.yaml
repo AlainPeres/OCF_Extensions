@@ -1,0 +1,7 @@
+id: spells.fire-seeds
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 6

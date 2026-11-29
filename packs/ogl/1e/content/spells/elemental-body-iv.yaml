@@ -1,0 +1,7 @@
+id: spells.elemental-body-iv
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 7

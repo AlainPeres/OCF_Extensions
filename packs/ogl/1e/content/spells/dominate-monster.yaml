@@ -1,0 +1,7 @@
+id: spells.dominate-monster
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelWizard: 9

@@ -1,0 +1,8 @@
+id: spells.command-plants
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 4
+  levelRanger: 3

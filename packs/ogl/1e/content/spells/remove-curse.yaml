@@ -1,0 +1,10 @@
+id: spells.remove-curse
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 3
+  levelCleric: 3
+  levelPaladin: 3
+  levelWizard: 4

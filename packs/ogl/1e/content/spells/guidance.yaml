@@ -1,0 +1,8 @@
+id: spells.guidance
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 0
+  levelDruid: 0

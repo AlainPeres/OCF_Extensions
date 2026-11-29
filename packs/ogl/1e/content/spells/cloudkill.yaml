@@ -1,0 +1,7 @@
+id: spells.cloudkill
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 5

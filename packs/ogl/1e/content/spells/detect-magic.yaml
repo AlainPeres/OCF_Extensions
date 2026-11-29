@@ -1,0 +1,10 @@
+id: spells.detect-magic
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 0
+  levelCleric: 0
+  levelDruid: 0
+  levelWizard: 0

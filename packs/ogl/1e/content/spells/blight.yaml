@@ -1,0 +1,8 @@
+id: spells.blight
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelDruid: 4
+  levelWizard: 5

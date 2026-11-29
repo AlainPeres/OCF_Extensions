@@ -1,0 +1,7 @@
+id: spells.blade-barrier
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 6

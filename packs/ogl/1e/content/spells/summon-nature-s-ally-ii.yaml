@@ -1,0 +1,8 @@
+id: spells.summon-nature-s-ally-ii
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 2
+  levelRanger: 2

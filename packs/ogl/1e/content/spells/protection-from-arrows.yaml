@@ -1,0 +1,7 @@
+id: spells.protection-from-arrows
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 2

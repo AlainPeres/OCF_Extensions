@@ -1,0 +1,8 @@
+id: spells.remove-fear
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 1
+  levelCleric: 1

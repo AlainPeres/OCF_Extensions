@@ -1,0 +1,7 @@
+id: spells.flame-blade
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelDruid: 2

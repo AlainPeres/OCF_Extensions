@@ -1,0 +1,8 @@
+id: spells.magic-circle-against-law
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 3
+  levelWizard: 3

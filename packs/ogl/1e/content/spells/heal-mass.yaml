@@ -1,0 +1,7 @@
+id: spells.heal-mass
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 9

@@ -1,0 +1,7 @@
+id: spells.color-spray
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelWizard: 1

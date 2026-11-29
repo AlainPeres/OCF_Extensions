@@ -1,0 +1,7 @@
+id: spells.touch-of-idiocy
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelWizard: 2

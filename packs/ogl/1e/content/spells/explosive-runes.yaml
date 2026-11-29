@@ -1,0 +1,7 @@
+id: spells.explosive-runes
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 3

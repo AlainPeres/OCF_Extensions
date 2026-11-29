@@ -1,0 +1,8 @@
+id: spells.spider-climb
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2
+  levelWizard: 2

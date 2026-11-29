@@ -1,0 +1,9 @@
+id: spells.control-weather
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 7
+  levelDruid: 7
+  levelWizard: 7

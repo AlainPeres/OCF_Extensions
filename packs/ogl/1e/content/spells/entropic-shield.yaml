@@ -1,0 +1,7 @@
+id: spells.entropic-shield
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 1

@@ -1,0 +1,9 @@
+id: spells.undetectable-alignment
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 1
+  levelCleric: 2
+  levelPaladin: 2

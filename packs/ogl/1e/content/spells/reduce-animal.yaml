@@ -1,0 +1,8 @@
+id: spells.reduce-animal
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 2
+  levelRanger: 3

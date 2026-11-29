@@ -1,0 +1,9 @@
+id: spells.magic-weapon
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 1
+  levelPaladin: 1
+  levelWizard: 1

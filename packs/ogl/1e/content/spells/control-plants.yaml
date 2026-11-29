@@ -1,0 +1,7 @@
+id: spells.control-plants
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 8

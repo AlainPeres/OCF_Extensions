@@ -1,0 +1,8 @@
+id: spells.transmute-mud-to-rock
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 5
+  levelWizard: 5

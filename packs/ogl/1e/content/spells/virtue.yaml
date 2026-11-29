@@ -1,0 +1,9 @@
+id: spells.virtue
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 0
+  levelDruid: 0
+  levelPaladin: 1

@@ -1,0 +1,8 @@
+id: spells.sleet-storm
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 3
+  levelWizard: 3

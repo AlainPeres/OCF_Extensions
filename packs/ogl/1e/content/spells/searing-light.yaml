@@ -1,0 +1,7 @@
+id: spells.searing-light
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelCleric: 3

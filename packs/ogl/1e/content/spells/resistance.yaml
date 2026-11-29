@@ -1,0 +1,11 @@
+id: spells.resistance
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 0
+  levelCleric: 0
+  levelDruid: 0
+  levelPaladin: 1
+  levelWizard: 0

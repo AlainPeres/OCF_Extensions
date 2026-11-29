@@ -1,0 +1,8 @@
+id: spells.cure-serious-wounds-mass
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 7
+  levelDruid: 8

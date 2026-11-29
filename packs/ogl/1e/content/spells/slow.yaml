@@ -1,0 +1,8 @@
+id: spells.slow
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 3
+  levelWizard: 3

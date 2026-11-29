@@ -1,0 +1,11 @@
+id: spells.daylight
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelBard: 3
+  levelCleric: 3
+  levelDruid: 3
+  levelPaladin: 3
+  levelWizard: 3

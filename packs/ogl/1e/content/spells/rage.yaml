@@ -1,0 +1,8 @@
+id: spells.rage
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 2
+  levelWizard: 3

@@ -1,0 +1,8 @@
+id: spells.foresight
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelDruid: 9
+  levelWizard: 9

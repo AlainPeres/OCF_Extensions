@@ -1,0 +1,12 @@
+id: spells.read-magic
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 0
+  levelCleric: 0
+  levelDruid: 0
+  levelPaladin: 1
+  levelRanger: 1
+  levelWizard: 0

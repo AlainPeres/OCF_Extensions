@@ -1,0 +1,7 @@
+id: spells.dominate-animal
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelDruid: 3

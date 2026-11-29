@@ -482,7 +482,7 @@ actions:
         data:
           amount: steps.roll.total
 
-  # A night's rest: every daily resource renewed, a hit point a level healed (and as much
+  # A night's rest: every daily resource and spell slot renewed (the spells prepared castable again), a hit point a level healed (and as much
   # nonlethal damage), rage and the toggles ended.
   - id: rest
     tags: [class, health]
@@ -502,6 +502,19 @@ actions:
           - { type: set, field: rage.active, value: false }
           - { type: set, field: performance.courage, value: false }
           - { type: set, field: smite.active, value: false }
+          - { type: set, field: spells.slots1.used, value: 0 }
+          - { type: set, field: spells.slots2.used, value: 0 }
+          - { type: set, field: spells.slots3.used, value: 0 }
+          - { type: set, field: spells.slots4.used, value: 0 }
+          - { type: set, field: spells.slots5.used, value: 0 }
+          - { type: set, field: spells.slots6.used, value: 0 }
+          - { type: set, field: spells.slots7.used, value: 0 }
+          - { type: set, field: spells.slots8.used, value: 0 }
+          - { type: set, field: spells.slots9.used, value: 0 }
+          - type: setState
+            copies: { type: spell }
+            key: cast
+            value: 0
           - type: adjust
             field: hp.current
             by: 'max(0, min(level.total, hp.max - hp.current))'

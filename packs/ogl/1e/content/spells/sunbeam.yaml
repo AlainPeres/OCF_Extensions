@@ -1,0 +1,7 @@
+id: spells.sunbeam
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelDruid: 7

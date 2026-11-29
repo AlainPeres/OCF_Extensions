@@ -1474,7 +1474,7 @@ const BOUNDS = {};
 }
 const clean = (l) =>
   l
-    .replace(/<\/?(sup|br)>/g, ' ')
+    .replace(/<\/?(sup|br|mark)>/g, ' ')
     .replace(/[*_]/g, '')
     .replace(/\\/g, '')
     .replace(/\s+/g, ' ')
@@ -2170,6 +2170,432 @@ for (const r of races) {
   }
 }
 
+// --- Spells (chapter 10) -------------------------------------------------------------------------
+// Each spell of the Spell List ("## **<mark>Acid Arrow</mark>**"): its school and its level for
+// each class (the mechanics), and its description: the header lines (school, casting time,
+// components, range, target or area or effect, duration, saving throw, spell resistance), then
+// the text.
+const spellLines = readFileSync(`${SRD}/11_10_Spells.md`, 'utf8')
+  .replace(/\r\n/g, '\n')
+  .split('\n');
+const SPELL_CLASS = {
+  'sorcerer/wizard': 'levelWizard',
+  wizard: 'levelWizard',
+  sorcerer: 'levelWizard',
+  cleric: 'levelCleric',
+  druid: 'levelDruid',
+  bard: 'levelBard',
+  paladin: 'levelPaladin',
+  ranger: 'levelRanger',
+};
+const spells = [];
+// The spells whose school and level lines the book's columns put in another spell's block (and
+// a few whose level line is broken): their school and levels, as the SRD gives them.
+const SPELL_FIX = {
+  'Blade Barrier': ['evocation', 'cleric 6'],
+  'Calm Animals': ['enchantment', 'druid 1, ranger 1'],
+  'Calm Emotions': ['enchantment', 'bard 2, cleric 2'],
+  'Cause Fear': ['necromancy', 'bard 1, cleric 1, sorcerer/wizard 1'],
+  'Continual Flame': ['evocation', 'cleric 3, sorcerer/wizard 2'],
+  'Control Water': ['transmutation', 'cleric 4, druid 4, sorcerer/wizard 6'],
+  'Death Ward': ['necromancy', 'cleric 4, druid 5, paladin 4'],
+  'Diminish Plants': ['transmutation', 'druid 3, ranger 3'],
+  'Flame Strike': ['evocation', 'cleric 5, druid 4'],
+  Foresight: ['divination', 'druid 9, sorcerer/wizard 9'],
+  'Ghost Sound': ['illusion', 'bard 0, sorcerer/wizard 0'],
+  Glibness: ['transmutation', 'bard 3'],
+  'Heat Metal': ['transmutation', 'druid 2'],
+  'Hold Monster': ['enchantment', 'bard 4, sorcerer/wizard 5'],
+  Ironwood: ['transmutation', 'druid 6'],
+  Levitate: ['transmutation', 'sorcerer/wizard 2'],
+  'Magic Fang, Greater': ['transmutation', 'druid 3, ranger 3'],
+  'Planar Ally, Greater': ['conjuration', 'cleric 8'],
+  'Plant Shape II': ['transmutation', 'sorcerer/wizard 6'],
+  'Power Word Kill': ['enchantment', 'sorcerer/wizard 9'],
+  'Power Word Stun': ['enchantment', 'sorcerer/wizard 8'],
+  'Prismatic Sphere': ['abjuration', 'sorcerer/wizard 9'],
+  Scare: ['necromancy', 'bard 2, sorcerer/wizard 2'],
+  'Shadow Conjuration, Greater': ['illusion', 'sorcerer/wizard 7'],
+  'Shrink Item': ['transmutation', 'sorcerer/wizard 3'],
+  'Solid Fog': ['conjuration', 'sorcerer/wizard 4'],
+  Telekinesis: ['transmutation', 'sorcerer/wizard 5'],
+  Tongues: ['divination', 'bard 2, cleric 4, sorcerer/wizard 3'],
+  Binding: ['enchantment', 'sorcerer/wizard 8'],
+  'Planar Binding, Greater': ['conjuration', 'sorcerer/wizard 8'],
+  'Planar Binding, Lesser': ['conjuration', 'sorcerer/wizard 5'],
+};
+{
+  const start = spellLines.findIndex((l) => l.startsWith('# **Spell List'));
+  const heads = [];
+  // A spell's heading: "## **<mark>Acid Arrow</mark>**", or a few without the mark
+  // ("## **Consecrate**"); not a header field set as a heading ("### **Saving Throw** …").
+  const FIELD =
+    /\*\*(School|Level|Casting Time|Components|Range|Target|Targets|Area|Effect|Duration|Saving Throw|Spell Resistance)\*\*/;
+  for (let i = start + 1; i < spellLines.length; i++) {
+    const m = /^#+ \*\*(?:<mark>)?([^*<]+?)(?:<\/mark>)?\*\*\s*$/.exec(spellLines[i].trim());
+    if (m && !FIELD.test(spellLines[i]) && /^[A-Z]/.test(m[1])) heads.push([i, clean(m[1])]);
+  }
+  heads.forEach(([i, name], k) => {
+    const end = heads[k + 1]?.[0] ?? spellLines.length;
+    const lines = spellLines
+      .slice(i + 1, end)
+      .map((l) => l.replace(/^#+ /, '').trim())
+      .filter((l) => l && !/^Page \d+$/.test(l) && !l.startsWith('|'));
+    // The header: the lines that hold "**Field**" marks, wherever the book's columns put them;
+    // the text: the others.
+    const header = lines.filter((l) => FIELD.test(l));
+    const head = header.join(' ');
+    const field = (label) => {
+      const re = new RegExp(`\\*\\*${label}\\*\\*\\s*([^*]*?)\\s*(?=\\*\\*[A-Z][a-z]|$)`);
+      const m = re.exec(head);
+      return m ? m[1].replace(/;\s*$/, '').trim() : '';
+    };
+    const fix = SPELL_FIX[name];
+    const school = fix?.[0] ?? field('School');
+    if (!school) return;
+    const id = `spells.${slug(name)}`;
+    if (spells.some((s) => s.id === id)) return;
+    const fields = { school: school.split(/[\s(]/)[0].toLowerCase() };
+    for (const part of (fix?.[1] ?? field('Level')).split(',')) {
+      const m = /^\s*([a-z/]+)\s+(\d)/.exec(part);
+      if (m && SPELL_CLASS[m[1]]) fields[SPELL_CLASS[m[1]]] = Number(m[2]);
+    }
+    const labels = [
+      ['School', 'School'],
+      ['Level', 'Level'],
+      ['Casting Time', 'Casting time'],
+      ['Components', 'Components'],
+      ['Range', 'Range'],
+      ['Target', 'Target'],
+      ['Targets', 'Targets'],
+      ['Area', 'Area'],
+      ['Effect', 'Effect'],
+      ['Duration', 'Duration'],
+      ['Saving Throw', 'Saving throw'],
+      ['Spell Resistance', 'Spell resistance'],
+    ];
+    const summary = labels
+      .map(([l, t]) => [t, field(l)])
+      .filter(([, v]) => v)
+      .map(([t, v]) => `**${t}** ${clean(v)}`)
+      .join('; ');
+    const body = lines
+      .filter((l) => !FIELD.test(l))
+      .map(clean)
+      .join('\n\n')
+      .slice(0, 2500);
+    spells.push({ id, type: 'spell', tags: [fields.school], fields });
+    texts[`${id}.name`] = name;
+    texts[`${id}.description`] = `${summary}\n\n${body}`.trim();
+  });
+}
+
+// Spells per day (Tables 3–3, 3–5, 3–6, 3–11, 3–13, 3–16, 3–17: their columns are mixed in the
+// Markdown, so written here), by class level 1 to 20, spell levels 0 to 9; −1: none yet, 0:
+// only the bonus spells. And the spells known of the spontaneous casters (sorcerer, bard).
+const fill = (rows, width) => rows.map((r) => [...r, ...Array(width - r.length).fill(-1)]);
+const FULL = fill(
+  [
+    [3, 1],
+    [4, 2],
+    [4, 2, 1],
+    [4, 3, 2],
+    [4, 3, 2, 1],
+    [4, 3, 3, 2],
+    [4, 4, 3, 2, 1],
+    [4, 4, 3, 3, 2],
+    [4, 4, 4, 3, 2, 1],
+    [4, 4, 4, 3, 3, 2],
+    [4, 4, 4, 4, 3, 2, 1],
+    [4, 4, 4, 4, 3, 3, 2],
+    [4, 4, 4, 4, 4, 3, 2, 1],
+    [4, 4, 4, 4, 4, 3, 3, 2],
+    [4, 4, 4, 4, 4, 4, 3, 2, 1],
+    [4, 4, 4, 4, 4, 4, 3, 3, 2],
+    [4, 4, 4, 4, 4, 4, 4, 3, 2, 1],
+    [4, 4, 4, 4, 4, 4, 4, 3, 3, 2],
+    [4, 4, 4, 4, 4, 4, 4, 4, 3, 3],
+    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+  ],
+  10,
+);
+const SORCERER = fill(
+  [
+    [-1, 3],
+    [-1, 4],
+    [-1, 5],
+    [-1, 6, 3],
+    [-1, 6, 4],
+    [-1, 6, 5, 3],
+    [-1, 6, 6, 4],
+    [-1, 6, 6, 5, 3],
+    [-1, 6, 6, 6, 4],
+    [-1, 6, 6, 6, 5, 3],
+    [-1, 6, 6, 6, 6, 4],
+    [-1, 6, 6, 6, 6, 5, 3],
+    [-1, 6, 6, 6, 6, 6, 4],
+    [-1, 6, 6, 6, 6, 6, 5, 3],
+    [-1, 6, 6, 6, 6, 6, 6, 4],
+    [-1, 6, 6, 6, 6, 6, 6, 5, 3],
+    [-1, 6, 6, 6, 6, 6, 6, 6, 4],
+    [-1, 6, 6, 6, 6, 6, 6, 6, 5, 3],
+    [-1, 6, 6, 6, 6, 6, 6, 6, 6, 4],
+    [-1, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+  ],
+  10,
+);
+const SORCERER_KNOWN = fill(
+  [
+    [4, 2],
+    [5, 2],
+    [5, 3],
+    [6, 3, 1],
+    [6, 4, 2],
+    [7, 4, 2, 1],
+    [7, 5, 3, 2],
+    [8, 5, 3, 2, 1],
+    [8, 5, 4, 3, 2],
+    [9, 5, 4, 3, 2, 1],
+    [9, 5, 5, 4, 3, 2],
+    [9, 5, 5, 4, 3, 2, 1],
+    [9, 5, 5, 4, 4, 3, 2],
+    [9, 5, 5, 4, 4, 3, 2, 1],
+    [9, 5, 5, 4, 4, 4, 3, 2],
+    [9, 5, 5, 4, 4, 4, 3, 2, 1],
+    [9, 5, 5, 4, 4, 4, 3, 3, 2],
+    [9, 5, 5, 4, 4, 4, 3, 3, 2, 1],
+    [9, 5, 5, 4, 4, 4, 3, 3, 3, 2],
+    [9, 5, 5, 4, 4, 4, 3, 3, 3, 3],
+  ],
+  10,
+);
+const BARD = fill(
+  [
+    [-1, 1],
+    [-1, 2],
+    [-1, 3],
+    [-1, 3, 1],
+    [-1, 4, 2],
+    [-1, 4, 3],
+    [-1, 4, 3, 1],
+    [-1, 4, 4, 2],
+    [-1, 5, 4, 3],
+    [-1, 5, 4, 3, 1],
+    [-1, 5, 4, 4, 2],
+    [-1, 5, 5, 4, 3],
+    [-1, 5, 5, 4, 3, 1],
+    [-1, 5, 5, 4, 4, 2],
+    [-1, 5, 5, 5, 4, 3],
+    [-1, 5, 5, 5, 4, 3, 1],
+    [-1, 5, 5, 5, 4, 4, 2],
+    [-1, 5, 5, 5, 5, 4, 3],
+    [-1, 5, 5, 5, 5, 5, 4],
+    [-1, 5, 5, 5, 5, 5, 5],
+  ],
+  10,
+);
+const BARD_KNOWN = fill(
+  [
+    [4, 2],
+    [5, 3],
+    [6, 4],
+    [6, 4, 2],
+    [6, 4, 3],
+    [6, 4, 4],
+    [6, 5, 4, 2],
+    [6, 5, 4, 3],
+    [6, 5, 4, 4],
+    [6, 5, 5, 4, 2],
+    [6, 6, 5, 4, 3],
+    [6, 6, 5, 4, 4],
+    [6, 6, 5, 5, 4, 2],
+    [6, 6, 6, 5, 4, 3],
+    [6, 6, 6, 5, 4, 4],
+    [6, 6, 6, 5, 5, 4, 2],
+    [6, 6, 6, 6, 5, 4, 3],
+    [6, 6, 6, 6, 5, 4, 4],
+    [6, 6, 6, 6, 5, 5, 4],
+    [6, 6, 6, 6, 6, 5, 5],
+  ],
+  10,
+);
+const HALF = fill(
+  [
+    [-1],
+    [-1],
+    [-1],
+    [-1, 0],
+    [-1, 1],
+    [-1, 1],
+    [-1, 1, 0],
+    [-1, 1, 1],
+    [-1, 2, 1],
+    [-1, 2, 1, 0],
+    [-1, 2, 1, 1],
+    [-1, 2, 2, 1],
+    [-1, 3, 2, 1, 0],
+    [-1, 3, 2, 1, 1],
+    [-1, 3, 2, 2, 1],
+    [-1, 3, 3, 2, 1],
+    [-1, 4, 3, 2, 1],
+    [-1, 4, 3, 2, 2],
+    [-1, 4, 3, 3, 2],
+    [-1, 4, 4, 3, 3],
+  ],
+  10,
+);
+// The casting classes: their table, ability, spell level field, and whether they prepare.
+const CASTERS = {
+  bard: {
+    table: BARD,
+    known: BARD_KNOWN,
+    ability: 'cha',
+    field: 'levelBard',
+    prepares: false,
+    arcane: true,
+  },
+  cleric: { table: FULL, ability: 'wis', field: 'levelCleric', prepares: true, domain: true },
+  druid: { table: FULL, ability: 'wis', field: 'levelDruid', prepares: true },
+  paladin: { table: HALF, ability: 'cha', field: 'levelPaladin', prepares: true, offset: 3 },
+  ranger: { table: HALF, ability: 'wis', field: 'levelRanger', prepares: true, offset: 3 },
+  sorcerer: {
+    table: SORCERER,
+    known: SORCERER_KNOWN,
+    ability: 'cha',
+    field: 'levelWizard',
+    prepares: false,
+    arcane: true,
+  },
+  wizard: { table: FULL, ability: 'int', field: 'levelWizard', prepares: true, arcane: true },
+};
+// rules/spell-slots.yaml: the casting class tracked (the highest-level one), its spells a day
+// by spell level (the table, a cleric's domain slot, the bonus spells of its ability; none while
+// the ability is below 10 + the spell level), the spells it has prepared or cast, those left.
+const tableFormula = (table) => `[${table.map((r) => `[${r.join(', ')}]`).join(', ')}]`;
+const slotFields = {};
+for (let L = 0; L <= 9; L++) {
+  const base = Object.entries(CASTERS)
+    .map(
+      ([c, k]) =>
+        `casting.class == '${c}' ? [${k.table.map((r) => r[L]).join(', ')}][max(0, classes.${c}.level - 1)]`,
+    )
+    .join('\n  : ');
+  slotFields[`spells.base${L}`] = {
+    type: 'integer',
+    formula: `casting.class == 'none' ? -1\n  : ${base}\n  : -1`,
+  };
+  const bonus =
+    L === 0
+      ? '0'
+      : `(casting.mod >= ${L} ? floor((casting.mod - ${L}) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)`;
+  slotFields[`spells.slots${L}.max`] = {
+    type: 'integer',
+    formula: `spells.base${L} < 0 || casting.score < ${10 + L} ? 0 : spells.base${L} + ${bonus}`,
+  };
+  slotFields[`spells.slots${L}.used`] = { type: 'integer', input: true, default: 0, min: 0 };
+  // The spells prepared, and those prepared still to cast: each spell copy adds its own (the
+  // spell type's effects, magic.yaml).
+  slotFields[`spells.slots${L}.prepared`] = { type: 'integer', formula: 0 };
+  slotFields[`spells.slots${L}.preparedLeft`] = { type: 'integer', formula: 0 };
+  slotFields[`spells.slots${L}.left`] = {
+    type: 'integer',
+    formula: `casting.prepares ? spells.slots${L}.preparedLeft : max(0, spells.slots${L}.max - spells.slots${L}.used)`,
+  };
+  // The spells a spontaneous caster knows of the level (its choices' count).
+  const knownFormula = Object.entries(CASTERS)
+    .filter(([, k]) => k.known)
+    .map(
+      ([c, k]) =>
+        `casting.class == '${c}' ? max(0, [${k.known.map((r) => r[L]).join(', ')}][max(0, classes.${c}.level - 1)])`,
+    )
+    .join('\n  : ');
+  slotFields[`spells.known${L}.max`] = { type: 'integer', formula: `${knownFormula}\n  : 0` };
+  texts[`fields.spells.known${L}.max.name`] = `Level ${L} spells known`;
+  texts[`fields.spells.slots${L}.max.name`] = `Level ${L} spells a day`;
+  texts[`fields.spells.slots${L}.used.name`] = `Level ${L} spells cast (spontaneous)`;
+  texts[`fields.spells.slots${L}.prepared.name`] = `Level ${L} spells prepared`;
+  texts[`fields.spells.slots${L}.left.name`] = `Level ${L} spells left`;
+}
+const spellSlots = {
+  fields: slotFields,
+  constraints: Array.from({ length: 10 }, (_, L) => ({
+    id: `spells-prepared-${L}`,
+    check: `!casting.prepares || spells.slots${L}.prepared <= spells.slots${L}.max`,
+  })),
+};
+for (let L = 0; L <= 9; L++)
+  texts[`constraints.spells-prepared-${L}`] =
+    `No more level ${L} spells prepared than the spells a day allow.`;
+
+// The spellcasters' choices: the spells a sorcerer and a bard know (a choice a spell level, its
+// count from the spells known table), a wizard's spellbook (every cantrip, 3 + Intelligence
+// modifier 1st-level spells at 1st level, 2 more of a level he can cast at each new level).
+const KNOWN_LEVELS = {
+  Sorcerer: [0, 9, SORCERER_KNOWN, 'levelWizard'],
+  Bard: [0, 6, BARD_KNOWN, 'levelBard'],
+};
+const wizardCantrips = spells.filter((s) => s.fields.levelWizard === 0).length;
+for (const c of classes) {
+  const cls = texts[`${c.id}.name`];
+  const knownLevels = KNOWN_LEVELS[cls];
+  if (knownLevels) {
+    const [from, to, table, field] = knownLevels;
+    for (let L = from; L <= to; L++) {
+      const id = `spells-known-${L}`;
+      c.choices = [
+        ...(c.choices ?? []),
+        {
+          id,
+          when: `self.level >= ${table.findIndex((r) => r[L] > 0) + 1}`,
+          addAs: 'copy',
+          pick: `${tableFormula(table)}[self.level - 1][${L}]`,
+          unique: 'spells',
+          from: { type: 'spell', where: `item.${field} == ${L}` },
+          recommend: 'options[0]',
+        },
+      ];
+      texts[`${c.id}.choices.${id}.prompt`] =
+        L === 0 ? 'Cantrips known' : `Level ${L} spells known`;
+    }
+  }
+  if (cls === 'Wizard') {
+    c.choices = [
+      ...(c.choices ?? []),
+      {
+        id: 'spellbook-cantrips',
+        addAs: 'copy',
+        pick: wizardCantrips,
+        unique: 'spells',
+        from: { type: 'spell', where: 'item.levelWizard == 0' },
+        recommend: 'options[0]',
+      },
+      {
+        id: 'spellbook-first',
+        addAs: 'copy',
+        pick: 'max(1, 3 + abilities.int.mod)',
+        unique: 'spells',
+        from: { type: 'spell', where: 'item.levelWizard == 1' },
+        recommend: 'options[0]',
+      },
+      {
+        id: 'spellbook',
+        slots: levelSlots(2, 1),
+        when: 'self.level >= slot',
+        addAs: 'copy',
+        pick: 2,
+        unique: 'spells',
+        from: { type: 'spell', where: 'item.levelWizard >= 1' },
+        eligible: 'item.levelWizard <= floor((slot + 1) / 2)',
+        recommend: "sortList(options, -itemField(x, 'levelWizard', 0))[0]",
+      },
+    ];
+    texts[`${c.id}.choices.spellbook-cantrips.prompt`] = 'Spellbook: every cantrip';
+    texts[`${c.id}.choices.spellbook-first.prompt`] =
+      'Spellbook: 1st-level spells (3 + Int modifier)';
+    texts[`${c.id}.choices.spellbook.prompt`] = 'Spellbook: 2 new spells (level {slot})';
+  }
+}
+
 // --- Writing ---------------------------------------------------------------------------------------
 const write = (folder, list) => {
   rmSync(`${PACK}/content/${folder}`, { recursive: true, force: true });
@@ -2189,6 +2615,13 @@ write('gear', gear);
 write('feats', feats);
 write('features', features);
 write('options', options);
+write('spells', spells);
+writeFileSync(
+  `${PACK}/rules/spell-slots.yaml`,
+  '# The spells a day, prepared, cast and known (chapters 3 and 9), generated by\n' +
+    "# scripts/extensions/PF1_SRD/srd-import.mjs from the classes' tables.\n" +
+    stringify(spellSlots, { lineWidth: 100 }),
+);
 writeFileSync(
   `${PACK}/rules/feat-slots.yaml`,
   '# The feat choices (chapter 5), generated by scripts/extensions/PF1_SRD/srd-import.mjs: a slot a\n' +
@@ -2213,6 +2646,6 @@ writeFileSync(
     stringify(texts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 console.log(
-  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options`,
+  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options, ${spells.length} spells`,
 );
 if (report.length) console.log(report.join('\n'));

@@ -1,0 +1,7 @@
+id: spells.summon-nature-s-ally-viii
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 8

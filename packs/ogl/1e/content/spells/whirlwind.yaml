@@ -1,0 +1,7 @@
+id: spells.whirlwind
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelDruid: 8

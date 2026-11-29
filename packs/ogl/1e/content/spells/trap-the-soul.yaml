@@ -1,0 +1,7 @@
+id: spells.trap-the-soul
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 8

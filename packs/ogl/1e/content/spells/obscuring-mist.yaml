@@ -1,0 +1,9 @@
+id: spells.obscuring-mist
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 1
+  levelDruid: 1
+  levelWizard: 1

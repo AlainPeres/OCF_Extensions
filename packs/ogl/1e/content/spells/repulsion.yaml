@@ -1,0 +1,8 @@
+id: spells.repulsion
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 7
+  levelWizard: 6

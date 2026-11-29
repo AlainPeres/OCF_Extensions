@@ -1,0 +1,8 @@
+id: spells.gaseous-form
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 3
+  levelWizard: 3

@@ -1,0 +1,8 @@
+id: spells.enthrall
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 2
+  levelCleric: 2

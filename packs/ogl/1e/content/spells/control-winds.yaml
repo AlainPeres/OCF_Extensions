@@ -1,0 +1,7 @@
+id: spells.control-winds
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 5

@@ -1,0 +1,8 @@
+id: spells.dismissal
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 4
+  levelWizard: 5

@@ -1,0 +1,7 @@
+id: spells.call-lightning-storm
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelDruid: 5

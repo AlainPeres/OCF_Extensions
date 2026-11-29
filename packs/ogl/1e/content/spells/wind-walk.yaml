@@ -1,0 +1,8 @@
+id: spells.wind-walk
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 6
+  levelDruid: 7

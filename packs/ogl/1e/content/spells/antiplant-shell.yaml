@@ -1,0 +1,7 @@
+id: spells.antiplant-shell
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelDruid: 4

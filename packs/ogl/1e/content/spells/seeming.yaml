@@ -1,0 +1,8 @@
+id: spells.seeming
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 5
+  levelWizard: 5

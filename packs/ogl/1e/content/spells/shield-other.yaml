@@ -1,0 +1,8 @@
+id: spells.shield-other
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 2
+  levelPaladin: 2

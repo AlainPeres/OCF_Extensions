@@ -1,0 +1,9 @@
+id: spells.wall-of-stone
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 5
+  levelDruid: 6
+  levelWizard: 5

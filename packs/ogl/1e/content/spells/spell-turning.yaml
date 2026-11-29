@@ -1,0 +1,7 @@
+id: spells.spell-turning
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 7

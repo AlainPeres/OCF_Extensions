@@ -1,0 +1,11 @@
+id: spells.cure-light-wounds
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 1
+  levelCleric: 1
+  levelDruid: 1
+  levelPaladin: 1
+  levelRanger: 2

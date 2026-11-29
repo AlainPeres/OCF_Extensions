@@ -1,0 +1,9 @@
+id: spells.geas-quest
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 6
+  levelCleric: 6
+  levelWizard: 6

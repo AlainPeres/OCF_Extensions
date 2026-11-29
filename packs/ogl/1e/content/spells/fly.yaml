@@ -1,0 +1,7 @@
+id: spells.fly
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 3

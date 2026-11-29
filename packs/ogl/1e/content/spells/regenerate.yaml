@@ -1,0 +1,8 @@
+id: spells.regenerate
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 7
+  levelDruid: 9

@@ -1,0 +1,7 @@
+id: spells.floating-disk
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 1

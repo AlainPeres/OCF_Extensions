@@ -1,0 +1,7 @@
+id: spells.augury
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 2

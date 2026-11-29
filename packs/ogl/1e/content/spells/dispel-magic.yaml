@@ -1,0 +1,11 @@
+id: spells.dispel-magic
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelBard: 3
+  levelCleric: 3
+  levelDruid: 4
+  levelPaladin: 3
+  levelWizard: 3

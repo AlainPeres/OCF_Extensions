@@ -1,0 +1,7 @@
+id: spells.hold-portal
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelWizard: 1

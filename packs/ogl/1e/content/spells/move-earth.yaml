@@ -1,0 +1,8 @@
+id: spells.move-earth
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 6
+  levelWizard: 6

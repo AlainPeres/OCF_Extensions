@@ -1,0 +1,7 @@
+id: spells.quench
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 3

@@ -1,0 +1,8 @@
+id: spells.discern-lies
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 4
+  levelPaladin: 3

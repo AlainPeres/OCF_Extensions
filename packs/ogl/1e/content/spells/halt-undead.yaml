@@ -1,0 +1,7 @@
+id: spells.halt-undead
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 3

@@ -1,0 +1,7 @@
+id: spells.mnemonic-enhancer
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 4

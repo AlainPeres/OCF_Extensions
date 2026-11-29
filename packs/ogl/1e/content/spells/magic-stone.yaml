@@ -1,0 +1,8 @@
+id: spells.magic-stone
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 1
+  levelDruid: 1

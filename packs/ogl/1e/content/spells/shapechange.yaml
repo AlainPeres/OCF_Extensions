@@ -1,0 +1,8 @@
+id: spells.shapechange
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 9
+  levelWizard: 9

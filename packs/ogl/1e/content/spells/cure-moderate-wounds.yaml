@@ -1,0 +1,11 @@
+id: spells.cure-moderate-wounds
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 2
+  levelCleric: 2
+  levelDruid: 3
+  levelPaladin: 3
+  levelRanger: 3

@@ -1,0 +1,7 @@
+id: spells.permanency
+type: spell
+tags:
+  - universal
+fields:
+  school: universal
+  levelWizard: 5

@@ -1,0 +1,8 @@
+id: spells.protection-from-good
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 1
+  levelWizard: 1

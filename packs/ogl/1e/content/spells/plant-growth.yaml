@@ -1,0 +1,8 @@
+id: spells.plant-growth
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 3
+  levelRanger: 3

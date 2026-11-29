@@ -1,0 +1,7 @@
+id: spells.teleport
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 5

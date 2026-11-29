@@ -1,0 +1,8 @@
+id: spells.ghost-sound
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 0
+  levelWizard: 0

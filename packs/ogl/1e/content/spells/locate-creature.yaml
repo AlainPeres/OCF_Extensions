@@ -1,0 +1,8 @@
+id: spells.locate-creature
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 4
+  levelWizard: 4

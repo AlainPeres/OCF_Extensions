@@ -1,0 +1,7 @@
+id: spells.awaken
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 5

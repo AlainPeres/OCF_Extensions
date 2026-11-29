@@ -1,0 +1,8 @@
+id: spells.legend-lore
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 4
+  levelWizard: 6

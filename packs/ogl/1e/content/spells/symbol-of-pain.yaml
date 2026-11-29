@@ -1,0 +1,8 @@
+id: spells.symbol-of-pain
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 5
+  levelWizard: 5

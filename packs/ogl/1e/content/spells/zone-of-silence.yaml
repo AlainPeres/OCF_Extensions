@@ -1,0 +1,7 @@
+id: spells.zone-of-silence
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 4

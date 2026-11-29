@@ -1,0 +1,9 @@
+id: spells.stone-shape
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 3
+  levelDruid: 3
+  levelWizard: 4

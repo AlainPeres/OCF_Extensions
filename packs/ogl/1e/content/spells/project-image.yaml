@@ -1,0 +1,8 @@
+id: spells.project-image
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 6
+  levelWizard: 7

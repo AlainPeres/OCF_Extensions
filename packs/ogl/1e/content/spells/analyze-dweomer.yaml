@@ -1,0 +1,8 @@
+id: spells.analyze-dweomer
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelBard: 6
+  levelWizard: 6

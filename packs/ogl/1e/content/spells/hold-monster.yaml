@@ -1,0 +1,8 @@
+id: spells.hold-monster
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 4
+  levelWizard: 5

@@ -1,0 +1,8 @@
+id: spells.zone-of-truth
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelCleric: 2
+  levelPaladin: 2

@@ -1,0 +1,7 @@
+id: spells.power-word-stun
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelWizard: 8

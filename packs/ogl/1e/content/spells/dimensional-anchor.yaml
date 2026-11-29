@@ -1,0 +1,8 @@
+id: spells.dimensional-anchor
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 4
+  levelWizard: 4

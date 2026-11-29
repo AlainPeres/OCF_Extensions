@@ -1,0 +1,7 @@
+id: spells.rusting-grasp
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 4

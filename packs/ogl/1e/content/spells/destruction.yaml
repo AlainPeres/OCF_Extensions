@@ -1,0 +1,7 @@
+id: spells.destruction
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 7

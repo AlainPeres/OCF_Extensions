@@ -1,0 +1,8 @@
+id: spells.glitterdust
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 2
+  levelWizard: 2

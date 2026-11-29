@@ -1,0 +1,8 @@
+id: spells.nightmare
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 5
+  levelWizard: 5

@@ -1,0 +1,8 @@
+id: spells.hold-animal
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelDruid: 2
+  levelRanger: 2

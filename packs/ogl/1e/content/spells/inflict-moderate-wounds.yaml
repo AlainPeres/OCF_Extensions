@@ -1,0 +1,7 @@
+id: spells.inflict-moderate-wounds
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 2

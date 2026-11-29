@@ -1,0 +1,9 @@
+id: spells.true-seeing
+type: spell
+tags:
+  - divination
+fields:
+  school: divination
+  levelCleric: 5
+  levelDruid: 7
+  levelWizard: 6

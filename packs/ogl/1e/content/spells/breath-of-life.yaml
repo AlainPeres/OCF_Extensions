@@ -1,0 +1,7 @@
+id: spells.breath-of-life
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 5

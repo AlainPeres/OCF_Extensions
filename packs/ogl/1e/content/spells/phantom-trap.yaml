@@ -1,0 +1,7 @@
+id: spells.phantom-trap
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelWizard: 2

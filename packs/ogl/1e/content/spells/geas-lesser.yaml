@@ -1,0 +1,8 @@
+id: spells.geas-lesser
+type: spell
+tags:
+  - enchantment
+fields:
+  school: enchantment
+  levelBard: 3
+  levelWizard: 4

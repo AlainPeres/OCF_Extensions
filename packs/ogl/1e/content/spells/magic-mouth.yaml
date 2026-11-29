@@ -1,0 +1,8 @@
+id: spells.magic-mouth
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 1
+  levelWizard: 2

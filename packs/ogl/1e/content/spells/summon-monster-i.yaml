@@ -1,0 +1,9 @@
+id: spells.summon-monster-i
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 1
+  levelCleric: 1
+  levelWizard: 1

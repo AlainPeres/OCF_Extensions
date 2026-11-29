@@ -1,0 +1,8 @@
+id: spells.sepia-snake-sigil
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelBard: 3
+  levelWizard: 3

@@ -1,0 +1,8 @@
+id: spells.energy-drain
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelCleric: 9
+  levelWizard: 9

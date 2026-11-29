@@ -1,0 +1,10 @@
+id: spells.bear-s-endurance
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 2
+  levelDruid: 2
+  levelRanger: 2
+  levelWizard: 2

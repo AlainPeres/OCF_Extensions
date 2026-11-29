@@ -1,0 +1,7 @@
+id: spells.creeping-doom
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelDruid: 7

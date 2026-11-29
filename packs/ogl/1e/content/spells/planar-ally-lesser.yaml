@@ -1,0 +1,7 @@
+id: spells.planar-ally-lesser
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelCleric: 4

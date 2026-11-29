@@ -1,0 +1,7 @@
+id: spells.flesh-to-stone
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelWizard: 6

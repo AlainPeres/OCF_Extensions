@@ -1,0 +1,8 @@
+id: spells.bless-water
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 1
+  levelPaladin: 1

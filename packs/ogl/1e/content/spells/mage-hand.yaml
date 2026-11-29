@@ -1,0 +1,8 @@
+id: spells.mage-hand
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 0
+  levelWizard: 0

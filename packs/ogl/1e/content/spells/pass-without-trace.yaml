@@ -1,0 +1,8 @@
+id: spells.pass-without-trace
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelDruid: 1
+  levelRanger: 1

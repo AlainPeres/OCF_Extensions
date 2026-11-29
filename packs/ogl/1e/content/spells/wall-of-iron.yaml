@@ -1,0 +1,7 @@
+id: spells.wall-of-iron
+type: spell
+tags:
+  - conjuration
+fields:
+  school: conjuration
+  levelWizard: 6

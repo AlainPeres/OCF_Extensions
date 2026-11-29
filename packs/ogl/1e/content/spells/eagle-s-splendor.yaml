@@ -1,0 +1,10 @@
+id: spells.eagle-s-splendor
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelBard: 2
+  levelCleric: 2
+  levelPaladin: 2
+  levelWizard: 2

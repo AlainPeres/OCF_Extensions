@@ -1,0 +1,8 @@
+id: spells.make-whole
+type: spell
+tags:
+  - transmutation
+fields:
+  school: transmutation
+  levelCleric: 2
+  levelWizard: 2

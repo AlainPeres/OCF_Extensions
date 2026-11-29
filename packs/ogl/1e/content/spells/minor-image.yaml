@@ -1,0 +1,8 @@
+id: spells.minor-image
+type: spell
+tags:
+  - illusion
+fields:
+  school: illusion
+  levelBard: 2
+  levelWizard: 2

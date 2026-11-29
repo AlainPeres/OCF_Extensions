@@ -1,0 +1,7 @@
+id: spells.waves-of-exhaustion
+type: spell
+tags:
+  - necromancy
+fields:
+  school: necromancy
+  levelWizard: 7

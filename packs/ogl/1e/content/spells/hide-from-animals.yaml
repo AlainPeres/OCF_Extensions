@@ -1,0 +1,8 @@
+id: spells.hide-from-animals
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelDruid: 1
+  levelRanger: 1

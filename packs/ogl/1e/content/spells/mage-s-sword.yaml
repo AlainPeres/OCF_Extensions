@@ -1,0 +1,7 @@
+id: spells.mage-s-sword
+type: spell
+tags:
+  - evocation
+fields:
+  school: evocation
+  levelWizard: 7
