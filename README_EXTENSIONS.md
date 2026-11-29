@@ -4,8 +4,8 @@ Additions to the Open Character Format (OCF) repository: a pack for the _Rules o
 (OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System
 Reference Document, a D100 heroic fantasy pack from a System Resource Document under
 Creative Commons Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference
-Document (its core, combat, equipment and feats so far), each with a sheet to create and play
-characters in the browser, and a universal sheet for any pack. This repository
+Document (all but its magic so far), each with a sheet to create and play characters in the
+browser, and a universal sheet for any pack. This repository
 (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote) keeps OCF's whole history,
 with OCF's repository as the `upstream` remote. None of the additions is part of OCF; the rest of
 the repo (spec, engine, other packs) is OCF's, unchanged.
@@ -317,36 +317,36 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 
 ## What was added
 
-| Path                                                        | What                                                                                                 |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `packs/sagas/core/`                                         | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)           |
-| `scripts/extensions/sagas/sagas.ts` + `.html`               | SagaS sheet: Create and Play in one page                                                             |
-| `scripts/extensions/sagas/sagas-create.html`                | The SagaS sheet's Create mode                                                                        |
-| `scripts/extensions/sagas/sagas-play.html`                  | The SagaS sheet's Play mode                                                                          |
-| `scripts/extensions/sagas/sagas-lib.ts`                     | The SagaS pages' own routes: their data, a random character                                          |
-| `scripts/extensions/universal-lib.ts`                       | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools                 |
-| `scripts/extensions/display-lib.ts`                         | What a pack's display hints hide, for the SagaS and universal tools                                  |
-| `scripts/extensions/universal.ts` + `.html`                 | Universal sheet for any pack: Create and Play                                                        |
-| `scripts/extensions/sagas/rules_of_sagas_v0_995_lll_ogl.md` | The rules the pack models (OGL)                                                                      |
-| `scripts/extensions/sagas/SagaS_Creatures.md`               | The bestiary the creatures come from (Open Game Content)                                             |
-| `scripts/extensions/sagas/bestiary-import.mjs`              | The bestiary into the pack: creatures, species (`--check`: each creature)                            |
-| `packs/d100/heroic/`                                        | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)          |
-| `scripts/extensions/d100/`                                  | The SRD chapters the pack models (Markdown), and its terms of use                                    |
-| `scripts/extensions/d100/d100.ts` + `.html`                 | D100 heroic sheet: Create and Play in one page                                                       |
-| `scripts/extensions/d100/d100-create.html`                  | The D100 heroic sheet's Create mode                                                                  |
-| `scripts/extensions/d100/d100-play.html`                    | The D100 heroic sheet's Play mode                                                                    |
-| `scripts/extensions/validate-pack.ts`                       | `pnpm validate`'s checks on one pack and its characters                                              |
-| `scripts/extensions/check-links.ts`                         | Before deleting a folder: where its links point, without following                                   |
-| `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 20 weapons, 3 armor)                 |
-| `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                             |
-| `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)                      |
-| `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                            |
-| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 35 skills, 7 races, 11 classes, 71 weapons, 18 armor, 111 gear, 176 feats) |
-| `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                                |
-| `scripts/extensions/PF1_SRD/pf1.ts`                         | First edition fantasy sheet: Create and Play in one page (the universal page, for this pack)         |
-| `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: skills, races, classes, weapons, armor, gear, feats                           |
-| `examples/characters/extensions/`                           | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save         |
-| `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                                       |
+| Path                                                        | What                                                                                          |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `packs/sagas/core/`                                         | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)    |
+| `scripts/extensions/sagas/sagas.ts` + `.html`               | SagaS sheet: Create and Play in one page                                                      |
+| `scripts/extensions/sagas/sagas-create.html`                | The SagaS sheet's Create mode                                                                 |
+| `scripts/extensions/sagas/sagas-play.html`                  | The SagaS sheet's Play mode                                                                   |
+| `scripts/extensions/sagas/sagas-lib.ts`                     | The SagaS pages' own routes: their data, a random character                                   |
+| `scripts/extensions/universal-lib.ts`                       | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools          |
+| `scripts/extensions/display-lib.ts`                         | What a pack's display hints hide, for the SagaS and universal tools                           |
+| `scripts/extensions/universal.ts` + `.html`                 | Universal sheet for any pack: Create and Play                                                 |
+| `scripts/extensions/sagas/rules_of_sagas_v0_995_lll_ogl.md` | The rules the pack models (OGL)                                                               |
+| `scripts/extensions/sagas/SagaS_Creatures.md`               | The bestiary the creatures come from (Open Game Content)                                      |
+| `scripts/extensions/sagas/bestiary-import.mjs`              | The bestiary into the pack: creatures, species (`--check`: each creature)                     |
+| `packs/d100/heroic/`                                        | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)   |
+| `scripts/extensions/d100/`                                  | The SRD chapters the pack models (Markdown), and its terms of use                             |
+| `scripts/extensions/d100/d100.ts` + `.html`                 | D100 heroic sheet: Create and Play in one page                                                |
+| `scripts/extensions/d100/d100-create.html`                  | The D100 heroic sheet's Create mode                                                           |
+| `scripts/extensions/d100/d100-play.html`                    | The D100 heroic sheet's Play mode                                                             |
+| `scripts/extensions/validate-pack.ts`                       | `pnpm validate`'s checks on one pack and its characters                                       |
+| `scripts/extensions/check-links.ts`                         | Before deleting a folder: where its links point, without following                            |
+| `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 20 weapons, 3 armor)          |
+| `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                      |
+| `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)               |
+| `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                     |
+| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 7 races, 11 classes and their features, 176 feats, 200 items)       |
+| `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                         |
+| `scripts/extensions/PF1_SRD/pf1.ts`                         | First edition fantasy sheet: Create and Play in one page (the universal page, for this pack)  |
+| `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: skills, races, classes and their features, weapons, armor, gear, feats |
+| `examples/characters/extensions/`                           | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save  |
+| `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                                |
 
 Our files stay apart from OCF's: scripts in `scripts/extensions/`, characters in
 `examples/characters/extensions/`. `pnpm validate` reads `examples/characters/` with its
@@ -389,7 +389,7 @@ They print their result and end; no server.
 | `sagas/bestiary-import.mjs`         | The SagaS bestiary into the pack: creatures, their attacks, species                                                                 |
 | `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                      |
 | `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                  |
-| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, weapons, armor, gear, feats              |
+| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes and features, weapons, armor, gear, feats |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -1117,9 +1117,8 @@ generic name, the trademarks appear only in the section 15 notices the license r
 pack holds no proper name (`pack.yaml` and `LICENSE` hold the license, section 15 with the pack's
 own line, and the Product Identity and Open Content statements).
 
-It holds the first three lots, the core of a character, its combat and equipment, and its feats
-(the fighter's bonus feats included); class features, spells and magic items come in later lots
-([below](#lots)).
+It holds the first four lots, the core of a character, its combat and equipment, its feats, its
+class features and racial traits; spells and magic items come in later lots ([below](#lots)).
 
 ### Rules (`rules/`)
 
@@ -1184,6 +1183,25 @@ It holds the first three lots, the core of a character, its combat and equipment
   Critical, Martial and Exotic Weapon Proficiency…, the weapon wielded first), a skill (Skill
   Focus, +3, +6 with 10 ranks), a school. The slots open by `feats.gained`, the count of feats
   the creation and each level-up set: a choice's condition reads only input fields.
+- **`class-features.yaml`**: the `feature` type (each class grants its features at their
+  level, with their description) and the `classOption` type (what the classes' choices offer);
+  the daily resources (rage and performance rounds, channel energy, lay on hands, smite evil,
+  wild shape, ki, stunning fist: a day's, spent, left) with `use-resource`, `channel-energy`
+  (its dice and DC), `lay-on-hands` and `rest` (8 hours: everything renewed, a hit point a
+  level); the saves against fear, poison, disease, spells, enchantments, illusions, traps and
+  fey (`saving-throw`'s `against`); AC against traps and giants, attack against hated foes,
+  damage reduction, spell resistance, vision. By class level: rage (a toggle: +4 Strength and
+  Constitution, +2 Will, −2 AC; greater and mighty rage), fast movement, trap sense, damage
+  reduction, indomitable will; bardic knowledge, inspire courage (a toggle: attack, damage,
+  saves against fear); channel energy; nature sense, resist nature's lure, wild empathy; bravery,
+  armor training (maximum Dexterity, check penalty, speed in medium and heavy armor), weapon
+  training by group, armor mastery; the monk's AC bonus (Wisdom, +1 every 4 levels, unarmored and
+  unencumbered), unarmed damage by level and size, fast movement, maneuver training, still mind,
+  ki, diamond soul; smite evil (a toggle: attack and AC + Charisma, damage + level), divine
+  grace, lay on hands; track, the first favored enemy's and terrain's bonus; sneak attack (an option of the
+  weapon attack, its dice not multiplied), trapfinding. Racial traits: vision, the dwarf's
+  hardiness and stability, the elves' and half-elves' resistance to enchantments, the gnome's to
+  illusions and its obsessive skill, the halfling's against fear, defensive training, hatred.
 - **`checks.yaml`**: `ability-check` and `skill-check` (a d20 plus the bonus, against a DC
   when given; a trained-only skill without ranks: `untrained`).
 - **`creation.yaml`**: `create-character`, guided: the race, the class (the favored class), the
@@ -1215,8 +1233,17 @@ from the table, their benefit as their description, and the effects of about 60 
 shield feats…; the attack feats through the weapon attack). The other feats are on the sheet
 with their text: those that need class features, spells or rules not modelled yet (metamagic,
 item creation, channel energy), and those that change how a fight goes rather than a number
-(Cleave, Spring Attack, Mobility…). It also writes `rules/skills.yaml` and
-`rules/feat-slots.yaml`, and the texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
+(Cleave, Spring Attack, Mobility…). The 124 class features of the 11 classes (their levels
+written from Tables 3–2 to 3–17, whose columns the Markdown mixes; their descriptions from the
+text) and 182 class options (28 rage powers, 17 rogue talents and advanced talents, 15 mercies, 34
+domains, 10 bloodlines, 9 arcane schools, the bonds, 14 weapon groups, favored enemies and
+terrains), with the classes' choices at their levels: rage powers, rogue talents, mercies, weapon
+training, favored enemies and terrains by slot; domains, bloodline, school, bonds; the monk's
+bonus feats (by level), the ranger's combat style and its feats, the wizard's bonus feats; the
+feats a class gives (the monk's Improved Unarmed Strike and Stunning Fist, the ranger's
+Endurance, the sorcerer's Eschew Materials, the wizard's Scribe Scroll). The weapons carry their
+groups (Weapon Training). It also writes `rules/skills.yaml` and `rules/feat-slots.yaml`, and the
+texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
 
 ```sh
 node scripts/extensions/PF1_SRD/srd-import.mjs
@@ -1231,12 +1258,16 @@ of the gold kept. Left out of the tables: the shields and spiked armor as weapon
 and lodging, mounts, transport, services, special materials, masterwork items. Metal armor and
 shields are tagged `metal`, but the druid's ban on them isn't applied yet.
 
+In the class features, a new weapon group or favored enemy or terrain gives its extra +1 or +2 to
+the earliest one (the book lets the player pick which). Flurry of blows, animal companions and
+familiars are text; the powers of domains, bloodlines and schools wait for the magic lot.
+
 ### Lots
 
 1. The core (done).
 2. Combat and equipment (done).
 3. Feats, the fighter's bonus feats included (done).
-4. Class features by level (rage, sneak attack, weapon training…) and the racial traits.
+4. Class features by level (rage, sneak attack, weapon training…) and the racial traits (done).
 5. Magic: spells per day, spells known and prepared, the spells.
 6. Magic items, prestige classes, NPC classes.
 7. Sheet pages of its own.
