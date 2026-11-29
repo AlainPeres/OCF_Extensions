@@ -1,7 +1,7 @@
 // What only the first edition fantasy sheet's pages need from the server, as routes of the
 // universal tools' server (universal-lib.ts): the pack's data the server's view doesn't carry
-// (a spell's level on each list, a weapon's or item's fields, the classes' features by level),
-// with their names (/api/data), and one item's description (/api/item). Everything else
+// (a spell's level on each list, a weapon's, item's or creature's fields, the classes' features
+// by level), with their names (/api/data), and one item's description (/api/item). Everything else
 // (computing the sheet, running actions, files) is the universal server's session calls.
 
 import { loadPack } from '../universal-lib.ts';
@@ -19,7 +19,17 @@ function sheetData() {
   const L = loadPack(PACK);
   const R: Any = L.ruleset;
   const items: Record<string, Any> = {};
-  const TYPES = ['spell', 'weapon', 'armor', 'gear', 'magicItem', 'class', 'race', 'feat'];
+  const TYPES = [
+    'spell',
+    'weapon',
+    'armor',
+    'gear',
+    'magicItem',
+    'class',
+    'race',
+    'feat',
+    'creature',
+  ];
   for (const [id, it] of Object.entries(R.content) as [string, Any][])
     if (TYPES.includes(local(it.type)))
       items[id] = {
@@ -27,6 +37,10 @@ function sheetData() {
         name: L.text.content(id),
         fields: it.fields ?? {},
         tags: it.tags ?? [],
+        // A creature: its type's name (Magical beast).
+        ...(local(it.type) === 'creature'
+          ? { typeName: L.text.content(it.fields?.creatureType ?? '') }
+          : {}),
       };
   // Each class's features, by the level its grant names ("self.level >= 3").
   const features: Record<string, Any[]> = {};

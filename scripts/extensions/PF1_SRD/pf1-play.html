@@ -454,8 +454,30 @@
         const classes = copiesOf(v, 'class');
         const name = f['identity.name']?.value || v.character.id;
         $('who').textContent = name;
-        $('identity').innerHTML =
-          `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(race?.label ?? '')} ${classes.map((c) => `${esc(c.label)} ${esc(stateOf(c, 'level') ?? '')}`).join(' / ')} · ${esc(val('identity.alignment'))} · level ${esc(val('level.total'))} · XP ${esc(val('xp.current'))} / ${esc(val('xp.nextLevel'))} · ${esc(val('money.gp'))} gp</span>`;
+        // A creature (the creature start): its CR and XP, type, Hit Dice and class levels, speeds,
+        // space and reach, senses, languages.
+        const creature = copiesOf(v, 'creature')[0];
+        const classText = classes
+          .map((c) =>
+            item(c.item).fields.creatureType
+              ? `${esc(stateOf(c, 'level') ?? '')} HD`
+              : `${esc(c.label)} ${esc(stateOf(c, 'level') ?? '')}`,
+          )
+          .join(' / ');
+        if (creature) {
+          const it = item(creature.item);
+          const cf = it.fields;
+          const line = (label, text) =>
+            text ? `<div><span class="muted">${label}</span> ${esc(text)}</div>` : '';
+          $('identity').innerHTML =
+            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(creature.label)} · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(cf.alignment)} ${esc(cf.size)} ${esc(it.typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''} · ${classText}</span>` +
+            line('Speed', cf.speeds) +
+            line('Space, reach', `${cf.space ?? ''}, ${cf.reach ?? ''}`) +
+            line('Senses', cf.senses) +
+            line('Languages', cf.languages);
+        } else
+          $('identity').innerHTML =
+            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(race?.label ?? '')} ${classText} · ${esc(val('identity.alignment'))} · level ${esc(val('level.total'))} · XP ${esc(val('xp.current'))} / ${esc(val('xp.nextLevel'))} · ${esc(val('money.gp'))} gp</span>`;
         $('issues').innerHTML = v.issues.map((i) => `<li>${esc(i)}</li>`).join('');
         const conds = [
           ['state.disabled', 'Disabled'],
@@ -606,9 +628,11 @@
               const w = item(c.item).fields;
               const enh = stateOf(c, 'enhancement');
               const mw = stateOf(c, 'masterwork');
-              const label = `${esc(c.label)}${enh ? ` +${enh}` : mw ? ' (masterwork)' : ''}`;
+              // A natural attack: how many ("2 × Claw"), neither wielded nor dropped.
+              const natural = w.category === 'natural';
+              const label = `${natural && c.quantity > 1 ? `${c.quantity} × ` : ''}${esc(c.label)}${enh ? ` +${enh}` : mw ? ' (masterwork)' : ''}`;
               const acts = actionsOf(v, c.id).map((a) => local(a.id));
-              return `<tr><td>${label}${c.equipped || unarmed(c) ? '' : ' <span class="muted">(carried)</span>'}</td><td>${esc(w.damageMedium ?? '')} ${esc(w.damageType ?? '')}</td><td>${w.threat && w.threat < 20 ? `${w.threat}–20/` : ''}×${esc(w.multiplier ?? 2)}</td><td class="num">${acts.includes('weapon-attack') ? `<button class="small primary" data-attack="${esc(c.id)}">Attack</button>` : ''}${!unarmed(c) ? ` <button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Put away' : 'Wield'}</button>` : ''}${acts.includes('drop-item') ? ` <button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
+              return `<tr><td>${label}${c.equipped || unarmed(c) || natural ? '' : ' <span class="muted">(carried)</span>'}</td><td>${esc(w.damageMedium ?? '')} ${esc(w.damageType ?? '')}</td><td>${w.threat && w.threat < 20 ? `${w.threat}–20/` : ''}×${esc(w.multiplier ?? 2)}</td><td class="num">${acts.includes('weapon-attack') ? `<button class="small primary" data-attack="${esc(c.id)}">Attack</button>` : ''}${!unarmed(c) && !natural ? ` <button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Put away' : 'Wield'}</button>` : ''}${acts.includes('drop-item') && !natural ? ` <button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
             })
             .join('');
         $('weapons')

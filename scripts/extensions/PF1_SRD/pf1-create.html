@@ -308,11 +308,26 @@
         const race = copiesOf(sv, 'race')[0];
         const classes = copiesOf(sv, 'class');
         $('who').textContent = f['identity.name']?.value || sv.character.id;
+        // A creature (the creature start): its CR, type and Hit Dice, its class levels.
+        const creature = copiesOf(sv, 'creature')[0];
+        const cf = creature ? item(creature.item).fields : undefined;
         $('summary').innerHTML = [
-          race ? esc(race.label) : 'No race yet',
+          creature
+            ? `<b>${esc(creature.label)}</b> · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(cf.alignment)} ${esc(cf.size)} ${esc(item(creature.item).typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''}`
+            : race
+              ? esc(race.label)
+              : 'No race yet',
           classes.length
-            ? classes.map((c) => `${esc(c.label)} ${esc(stateOf(c, 'level') ?? '')}`).join(' / ')
-            : 'no class yet',
+            ? classes
+                .map((c) =>
+                  item(c.item).fields.creatureType
+                    ? `${esc(stateOf(c, 'level') ?? '')} HD`
+                    : `${esc(c.label)} ${esc(stateOf(c, 'level') ?? '')}`,
+                )
+                .join(' / ')
+            : creature
+              ? ''
+              : 'no class yet',
           v.preview
             ? '<b>preview</b>: the choices made so far, the rest as recommended'
             : v.creating
@@ -460,6 +475,13 @@
         $('pauseTitle').textContent = p.title || p.action;
         const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
         const rest = `<button id="pAuto" title="Take this recommendation and every later one">Recommended for the rest</button>`;
+        // A creature to pick (the creature start): a table to filter by name, type and CR.
+        if (
+          p.kind === 'choice' &&
+          p.options.length &&
+          p.options.every((o) => item(o.id)?.type === 'creature')
+        )
+          return renderCreaturePicker(p, answer);
         if (p.kind === 'choice') {
           $('pauseBody').innerHTML =
             `${p.options.length > 12 ? '<input id="pFilter" placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}
@@ -503,6 +525,52 @@
           $('pauseBody').innerHTML =
             `<p class="muted">This page can't answer a ${esc(p.kind)} pause.</p><div class="row"><button id="pCancel">Cancel</button></div>`;
         $('pCancel').onclick = () => call('/api/cancel', { sid: v.sid });
+      }
+
+      // The bestiary's creatures: name, CR, type, size, alignment; filtered by a text, a type and
+      // a CR range; a click picks one.
+      const crValue = (cr) =>
+        String(cr).includes('/') ? 1 / Number(String(cr).split('/')[1]) : Number(cr);
+      function renderCreaturePicker(p, answer) {
+        const rows = p.options.map((o) => ({ id: o.id, label: o.label, it: item(o.id) }));
+        const types = [...new Set(rows.map((r) => r.it.typeName))].toSorted();
+        $('pauseBody').innerHTML = `<div class="row">
+            <input id="cFilter" placeholder="name…" style="flex:1">
+            <select id="cType"><option value="">every type</option>${types.map((t) => `<option>${esc(t)}</option>`).join('')}</select>
+            CR <input id="cMin" type="number" min="0" max="30" style="width:60px" placeholder="min">
+            – <input id="cMax" type="number" min="0" max="30" style="width:60px" placeholder="max">
+          </div>
+          <div style="max-height:420px;overflow:auto"><table id="cTable"></table></div>
+          <div class="row"><span class="muted" id="cCount"></span><button id="pCancel">Cancel</button></div>`;
+        const show = () => {
+          const q = $('cFilter').value.toLowerCase();
+          const t = $('cType').value;
+          const min = $('cMin').value === '' ? -1 : Number($('cMin').value);
+          const max = $('cMax').value === '' ? 99 : Number($('cMax').value);
+          const list = rows
+            .filter((r) => !q || r.label.toLowerCase().includes(q))
+            .filter((r) => !t || r.it.typeName === t)
+            .filter((r) => crValue(r.it.fields.cr) >= min && crValue(r.it.fields.cr) <= max)
+            .toSorted(
+              (a, b) =>
+                crValue(a.it.fields.cr) - crValue(b.it.fields.cr) || a.label.localeCompare(b.label),
+            );
+          $('cTable').innerHTML =
+            '<tr><th>Creature</th><th class="num">CR</th><th>Type</th><th>Size</th><th>Alignment</th></tr>' +
+            list
+              .map(
+                (r) =>
+                  `<tr data-id="${esc(r.id)}" style="cursor:pointer"><td><b>${esc(r.label)}</b></td><td class="num">${esc(r.it.fields.cr)}</td><td>${esc(r.it.typeName)}${r.it.fields.subtypes?.length ? ` <span class="muted">(${esc(r.it.fields.subtypes.join(', '))})</span>` : ''}</td><td>${esc(r.it.fields.size)}</td><td>${esc(r.it.fields.alignment ?? '')}</td></tr>`,
+              )
+              .join('');
+          $('cCount').textContent = `${list.length} of ${rows.length} creatures`;
+          $('cTable')
+            .querySelectorAll('[data-id]')
+            .forEach((tr) => (tr.onclick = () => answer({ option: tr.dataset.id })));
+        };
+        for (const id of ['cFilter', 'cType', 'cMin', 'cMax']) $(id).oninput = show;
+        show();
+        $('pCancel').onclick = () => call('/api/cancel', { sid: state.sid });
       }
 
       async function showYaml() {
