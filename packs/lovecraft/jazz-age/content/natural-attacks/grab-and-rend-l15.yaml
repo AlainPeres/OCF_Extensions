@@ -1,0 +1,6 @@
+id: natural-attacks.grab-and-rend-l15
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 15

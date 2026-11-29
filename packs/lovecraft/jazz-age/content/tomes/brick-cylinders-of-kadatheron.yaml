@@ -1,0 +1,10 @@
+id: tomes.brick-cylinders-of-kadatheron
+type: tome
+fields:
+  studySan: 1d4
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.accelerated-healing
+    - rituals.summon-entities
+    - rituals.dominate-will
+    - rituals.sign-of-koth

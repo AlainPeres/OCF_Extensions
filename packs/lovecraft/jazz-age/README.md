@@ -1,9 +1,11 @@
 # Lovecraftian investigations in the Jazz Age (OCF pack)
 
 The character rules of an any-time Lovecraftian investigation game, as its OGL System Reference
-Document localizes them for the Jazz Age (the world between the World Wars). The document's name
-is its publisher's Product Identity: this pack uses a generic name (`pack.yaml` and `LICENSE` hold
-the license, its section 15 and the Product Identity statement).
+Document localizes them for the Jazz Age (the world between the World Wars). The document's name is
+its publisher's Product Identity: this pack uses a generic name (`pack.yaml` and `LICENSE` hold the
+license, its section 15 and the Product Identity statement). Its creatures, rituals, tomes,
+artifacts and cults come from the _Open Cthulhu Mythos_, Open Game Content under the same license
+(its section 15 line and Product Identity statement are there too).
 
 - six statistics (3 to 18, tested at ×5), an upbringing's harshness (STR and CON bonuses, lower
   starting SAN, adversity skills); Hit Points, Willpower Points, Sanity, Breaking Point, Maximum
@@ -17,7 +19,15 @@ the license, its section 15 and the Product Identity statement).
 - combat: attacks with the weapon's skill, damage and the damage bonus, Lethality, armor and armor
   piercing; the example weapons and armor; healing;
 - Sanity tests and losses, the Breaking Point and disorders;
+- 26 rituals (21, and 5 summonings of one entity): learning (a SAN test to fail, the study's SAN
+  loss, +1% Unnatural for an Elaborate one) and performing (Willpower or POW sacrificed, the Ritual
+  Activation Test, abandoning or forcing, the SAN loss and the Breaking Point);
+- 41 unnatural entities: 30 creature sheets (a creature start, `create-creature`: stats, Hit
+  Points, Armor, skills, natural attacks at their chances, rituals), 11 god-like powers as text;
+- 14 tomes (studying one costs its SAN loss and adds as much to Unnatural; the rituals it holds),
+  8 artifacts (used without an activation test: Willpower, then SAN) and 8 cults (their text);
 - creation, guided and random (`create-character`).
 
 Not yet modelled: opposed tests and pursuits, the effects of disorders, adapting and projecting onto
-Bonds, community bond trade-ins, downtime, rituals and supernatural effects, creatures.
+Bonds, community bond trade-ins, downtime, the rituals' effects and the creatures' special abilities
+(their text), the tomes' and artifacts' other effects.

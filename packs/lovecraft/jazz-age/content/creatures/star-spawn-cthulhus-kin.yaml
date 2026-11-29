@@ -1,0 +1,38 @@
+id: creatures.star-spawn-cthulhus-kin
+type: creature
+fields:
+  size: extremely-large
+  str: 100
+  con: 120
+  dex: 12
+  int: 20
+  pow: 20
+  hp: 110
+  armor: 20
+  sanSuccess: 1d8
+  sanFailure: 1d20
+  skillNames:
+    - alertness
+    - athletics
+    - swim
+    - unnatural
+  skillRatings:
+    - 60
+    - 30
+    - 90
+    - 90
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  creatureSkills:
+    - creature-skills.fly
+  creatureSkillRatings:
+    - 75
+  attacks:
+    - natural-attacks.tentacles-l20
+    - natural-attacks.claw-rake-l60
+  attackChances:
+    - 75
+    - 65

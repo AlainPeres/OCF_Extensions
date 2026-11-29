@@ -1,0 +1,6 @@
+id: artifacts.mi-go-communication-implant
+type: artifact
+fields:
+  activationWp: 1d4
+  sanSuccess: '1'
+  sanFailure: 1d6

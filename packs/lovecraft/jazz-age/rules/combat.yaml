@@ -18,13 +18,19 @@ contentTypes:
       # Adds the damage bonus (hand-to-hand and thrown weapons, the "*" of the tables).
       damageBonus: { type: boolean, default: false }
       armorPiercing: { type: integer, default: 0, min: 0 }
+      # A creature's natural attack (claws, bite…): its chance is the copy's, the entry's.
+      natural: { type: boolean, default: false }
+    state:
+      chance: { type: integer, default: 0, min: 0, max: 99 }
     actions:
       - use: drop-item
-        available: 'item.id != @weapons.bare-hands-and-feet'
+        available: 'item.id != @weapons.bare-hands-and-feet && !item.natural'
       - use: attack
         params:
           skill: item.skill
+          chance: 'item.natural ? self.chance : -1'
       - use: damage
+        available: 'has(item.damage) || has(item.lethality)'
         params:
           dice: 'has(item.damage) ? item.damage : 1d4'
           lethality: 'has(item.lethality) ? item.lethality : 0'
@@ -39,11 +45,6 @@ contentTypes:
     effectsWhen: self.equipped
     effects:
       - { id: armor, target: armor.worn, op: atLeast, value: item.armor }
-
-# Every character has bare hands and feet (Unarmed Combat, 1D4−1 plus the damage bonus): a
-# standard copy, on every sheet with its attack and damage.
-standardCopies:
-  - { type: weapon, where: 'item.id == @weapons.bare-hands-and-feet' }
 
 actions:
   # Damage inflicted without a weapon on the sheet (an improvised one, or the GM's): its dice or
@@ -71,11 +72,13 @@ actions:
         data:
           damage: steps.hit.data.damage
 
-  # An attack: the weapon's skill, the difficulty from the combat modifiers.
+  # An attack: the weapon's skill (a creature's natural attack: its own chance), the difficulty
+  # from the combat modifiers.
   - id: attack
     tags: [combat]
     params:
       skill: { type: id, of: skill }
+      chance: { type: integer, default: -1 }
       difficulty:
         { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
     results: { bands: test }
@@ -84,7 +87,7 @@ actions:
         kind: action
         use: percentile-test
         params:
-          chance: 'maxCopies(copy.state.rating, copy.item == params.skill)'
+          chance: 'params.chance >= 0 ? params.chance : maxCopies(copy.state.rating, copy.item == params.skill)'
           difficulty: params.difficulty
       - id: result
         kind: outcome

@@ -1,0 +1,10 @@
+id: tomes.daemonolatreiae-libri-iii
+type: tome
+fields:
+  studySan: 1d6
+  rituals:
+    - rituals.elder-sign
+    - rituals.accelerated-healing
+    - rituals.powder-of-ibn-ghazi
+    - rituals.inflict-harm
+    - rituals.voorish-sign

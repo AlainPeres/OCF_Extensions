@@ -1,0 +1,44 @@
+id: creatures.creeping-corpses
+type: creature
+fields:
+  size: medium
+  str: 8
+  con: 15
+  dex: 8
+  int: 18
+  pow: 18
+  hp: 12
+  armor: 0
+  sanSuccess: 1d8
+  sanFailure: 1d20
+  skillNames:
+    - alertness
+    - regional-lore
+    - history
+    - occult
+    - unnatural
+  skillRatings:
+    - 40
+    - 50
+    - 60
+    - 90
+    - 60
+  skillSpecialties:
+    - ''
+    - Dreamlands
+    - ''
+    - ''
+    - ''
+  creatureSkills:
+    - creature-skills.dreaming
+  creatureSkillRatings:
+    - 80
+  attacks:
+    - natural-attacks.improvised-weapon-1d4-1
+  attackChances:
+    - 30
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.inflict-harm
+    - rituals.open-dimensional-rift
+    - rituals.summon-night-gaunt

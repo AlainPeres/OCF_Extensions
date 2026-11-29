@@ -1,0 +1,5 @@
+id: natural-attacks.lightning-gun
+type: weapon
+fields:
+  skill: skills.firearms
+  natural: true

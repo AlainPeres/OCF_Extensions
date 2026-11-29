@@ -1,0 +1,6 @@
+id: natural-attacks.fists-1d4-1
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  damage: 1d4-1

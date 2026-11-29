@@ -1,0 +1,12 @@
+id: tomes.seven-cryptic-books-of-hsan
+type: tome
+fields:
+  studySan: 1d4
+  studySanOther: 1d8
+  rituals:
+    - rituals.elder-sign
+    - rituals.dho-hna-formula
+    - rituals.summon-entities
+    - rituals.summon-winged-servant
+    - rituals.prolong-life
+    - rituals.annihilation

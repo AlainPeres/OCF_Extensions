@@ -1,0 +1,31 @@
+id: creatures.spiders-from-leng
+type: creature
+fields:
+  size: large
+  str: 20
+  con: 20
+  dex: 16
+  int: 14
+  pow: 12
+  hp: 20
+  armor: 5
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - alertness
+    - athletics
+    - stealth
+  skillRatings:
+    - 40
+    - 40
+    - 60
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.bite-2d6-ap3
+  attackChances:
+    - 60

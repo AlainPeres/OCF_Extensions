@@ -1,0 +1,6 @@
+id: rituals.forge-ancestral-bond
+type: ritual
+fields:
+  studySan: 1d6
+  activationWp: 1d4
+  activationSan: 1d4

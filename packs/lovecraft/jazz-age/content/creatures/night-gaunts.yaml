@@ -1,0 +1,30 @@
+id: creatures.night-gaunts
+type: creature
+fields:
+  size: large
+  str: 30
+  con: 20
+  dex: 15
+  int: 7
+  pow: 12
+  hp: 25
+  armor: 3
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - athletics
+    - stealth
+  skillRatings:
+    - 60
+    - 70
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.snatch-2d6
+    - natural-attacks.clasp
+  attackChances:
+    - 50
+    - 65

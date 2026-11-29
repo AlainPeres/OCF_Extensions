@@ -1,0 +1,6 @@
+id: natural-attacks.pincer-l25
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 25

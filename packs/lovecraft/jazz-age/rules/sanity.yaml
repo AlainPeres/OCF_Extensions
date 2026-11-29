@@ -71,3 +71,40 @@ actions:
       - id: result
         kind: outcome
         result: "'regained'"
+
+  # SAN lost without a test (a ritual's cost, an Unnatural Insight…): the Breaking Point as above.
+  - id: lose-sanity
+    tags: [sanity]
+    params:
+      amount: { type: integer, default: 1, min: 0 }
+    results: [kept, lost, disorder, insane]
+    steps:
+      - id: loss
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              loss: 'min(san.current, params.amount)'
+      - id: lose
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: adjust, field: san.current, by: -flags.loss }
+      - id: breaking
+        kind: changes
+        when: 'flags.loss > 0 && san.current - flags.loss <= san.breaking && san.current - flags.loss > 0'
+        changes:
+          - { type: adjust, field: san.disorders, by: 1 }
+          - {
+              type: set,
+              field: san.breaking,
+              value: 'max(0, san.current - flags.loss - stats.pow)',
+            }
+      - id: result
+        kind: outcome
+        result: >-
+          san.current - flags.loss <= 0 ? 'insane'
+            : flags.loss > 0 && san.current - flags.loss <= san.breaking ? 'disorder'
+            : flags.loss > 0 ? 'lost' : 'kept'
+        data:
+          loss: flags.loss

@@ -1,0 +1,142 @@
+# Rituals (sections 9.1.7 and 9.2): the rituals of the Open Cthulhu Mythos
+# (scripts/extensions/Eternal_C_Jazz/Bestiary_and_Magic/, Open Game Content). A ritual learned is a
+# copy on the character.
+#
+# Learning: after the time of study, a SAN test that must FAIL for the ritual to be learned; then
+# the study's SAN loss (an Elaborate ritual, months or years of study, also adds 1% to Unnatural).
+# A success teaches nothing (the study starts again) and costs no SAN: learn-ritual is a
+# sanity-test whose loss on a success is 0.
+#
+# Performing: the time, the Willpower Points sacrificed (the ritual's dice, or as many as the
+# Game Moderator sets; a point of POW sacrificed counts for 10 WP), then the Ritual Activation
+# Test, a SAN test that must FAIL: a roll above SAN activates the ritual, matching digits above it
+# are a critical success, matching digits under it a fumble. A failed test is either abandoned
+# (half the points sacrificed come back) or forced (1 POW lost for good, and the ritual works).
+# Every participant then loses SAN: the ritual's loss if it worked, else the loss the Game Moderator
+# sets for its size (1 for a minor effect to 1D20 for a cosmic one). Helpers, the components and
+# what the ritual does are the Game Moderator's (its description).
+contentTypes:
+  ritual:
+    fields:
+      # The study's SAN loss, and whether it is Elaborate (months or years of study).
+      studySan: { type: dice, required: true }
+      elaborate: { type: boolean, default: false }
+      # The activation's Willpower and SAN costs (none: the Game Moderator's, as the text says).
+      activationWp: { type: dice }
+      activationSan: { type: dice }
+    actions:
+      - use: perform-ritual
+
+actions:
+  - id: learn-ritual
+    tags: [ritual]
+    available: '!character.creating'
+    results: [learned, not-learned]
+    steps:
+      - id: ritual
+        kind: choice
+        options: { content: { type: ritual } }
+      - id: test
+        kind: action
+        use: sanity-test
+        params:
+          success: 0
+          failure: steps.ritual.item.studySan
+      - id: learned
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              learned: "steps.test.result != 'kept'"
+      - id: add
+        kind: changes
+        when: flags.learned
+        changes:
+          - { type: addItem, entry: { item: steps.ritual.picked } }
+          - type: setState
+            when: steps.ritual.item.elaborate
+            entry: lovecraft-jazz-age-skills-unnatural
+            key: rating
+            value: 'min(99, unnatural.rating + 1)'
+      - id: result
+        kind: outcome
+        result: "flags.learned ? 'learned' : 'not-learned'"
+        data:
+          sanity: steps.test.result
+
+  # On a ritual's copy: perform it.
+  - id: perform-ritual
+    tags: [ritual]
+    params:
+      # The Willpower Points sacrificed; 0: the ritual's dice.
+      wp: { type: integer, default: 0, min: 0 }
+      # Points of POW sacrificed for good, 10 WP each.
+      pow: { type: integer, default: 0, min: 0 }
+      # On a failed Ritual Activation Test: abandon it, or force it (1 POW).
+      onFailure: { type: enum, values: [abandon, force], default: abandon }
+      # The SAN loss if it doesn't work, by the effect's size.
+      failureLoss: { type: dice, default: 1 }
+    results: [critical, activated, forced, failed, fumbled]
+    steps:
+      - id: wpRoll
+        kind: roll
+        when: params.wp == 0 && has(item.activationWp)
+        parts: [{ dice: item.activationWp }]
+      - id: cost
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              wp: 'params.wp > 0 ? params.wp : has(item.activationWp) ? steps.wpRoll.total : 0'
+              target: san.current
+      - id: sacrifice
+        kind: changes
+        changes:
+          - { type: adjust, field: wp.spent, by: flags.wp }
+          - { type: adjust, field: stats.pow, by: -params.pow, when: params.pow > 0 }
+      # The Ritual Activation Test: a SAN test that must fail.
+      - id: activation
+        kind: roll
+        bands: test
+        parts: [{ dice: 1d100 }]
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rolled: "steps.activation.band == 'failure' || steps.activation.band == 'fumble'"
+              forced: >-
+                params.onFailure == 'force' && steps.activation.band != 'failure'
+                  && steps.activation.band != 'fumble'
+      - id: forcing
+        kind: changes
+        when: flags.forced
+        changes:
+          - { type: adjust, field: stats.pow, by: -1 }
+      - id: abandoning
+        kind: changes
+        when: '!flags.rolled && !flags.forced'
+        changes:
+          - { type: adjust, field: wp.spent, by: '-floor(flags.wp / 2)' }
+          - { type: adjust, field: stats.pow, by: 'floor(params.pow / 2)', when: params.pow > 1 }
+      - id: sanRoll
+        kind: roll
+        parts:
+          - dice: >-
+              (flags.rolled || flags.forced) ? (has(item.activationSan) ? item.activationSan : 0)
+                : params.failureLoss
+      - id: san
+        kind: action
+        use: lose-sanity
+        params:
+          amount: steps.sanRoll.total
+      - id: result
+        kind: outcome
+        result: >-
+          steps.activation.band == 'fumble' ? 'critical'
+            : steps.activation.band == 'failure' ? 'activated'
+            : flags.forced ? 'forced'
+            : steps.activation.band == 'critical' ? 'fumbled' : 'failed'
+        data:
+          wp: flags.wp
+          sanity: steps.sanRoll.total

@@ -1,0 +1,7 @@
+id: natural-attacks.claws-1d10-ap3
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  damage: 1d10
+  armorPiercing: 3

@@ -1,0 +1,7 @@
+id: creatures.bokrug
+type: creature
+fields:
+  godlike: true
+  pow: 24
+  sanSuccess: 1d8
+  sanFailure: 1d20

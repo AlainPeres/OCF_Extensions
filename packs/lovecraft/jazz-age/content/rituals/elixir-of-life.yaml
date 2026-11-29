@@ -1,0 +1,6 @@
+id: rituals.elixir-of-life
+type: ritual
+fields:
+  studySan: 1d6
+  activationWp: 1d10
+  activationSan: 1d8

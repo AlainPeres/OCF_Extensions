@@ -1,11 +1,12 @@
-# Equipment after creation: acquire-item gives one of the pack's weapons or armor
-# (bought with Resources, found, given), picked from its kind's list.
+# Equipment after creation: acquire-item gives one of the pack's weapons, armor, tomes or
+# artifacts (bought with Resources, found, given; bare hands and a creature's natural attacks
+# aside), picked from its kind's list.
 # drop-item, on each carried item, gets rid of it (all of it, or some of a stack).
 actions:
   - id: acquire-item
     tags: [gear]
     params:
-      kind: { type: enum, values: [weapon, armor], default: weapon }
+      kind: { type: enum, values: [weapon, armor, tome, artifact], default: weapon }
       quantity: { type: integer, default: 1, min: 1 }
       equip: { type: boolean, default: true }
     results: [acquired]
@@ -13,11 +14,23 @@ actions:
       - id: weapon
         kind: choice
         when: "params.kind == 'weapon'"
-        options: { content: { type: weapon, where: 'item.id != @weapons.bare-hands-and-feet' } }
+        options:
+          {
+            content:
+              { type: weapon, where: 'item.id != @weapons.bare-hands-and-feet && !item.natural' },
+          }
       - id: armor
         kind: choice
         when: "params.kind == 'armor'"
         options: { content: { type: armor } }
+      - id: tome
+        kind: choice
+        when: "params.kind == 'tome'"
+        options: { content: { type: tome } }
+      - id: artifact
+        kind: choice
+        when: "params.kind == 'artifact'"
+        options: { content: { type: artifact } }
       - id: picked
         kind: branch
         cases:
@@ -25,7 +38,9 @@ actions:
             flags:
               item: >-
                 has(steps.weapon) ? steps.weapon.picked
-                  : has(steps.armor) ? steps.armor.picked : ''
+                  : has(steps.armor) ? steps.armor.picked
+                  : has(steps.tome) ? steps.tome.picked
+                  : has(steps.artifact) ? steps.artifact.picked : ''
       - id: add
         kind: changes
         changes:

@@ -1,0 +1,7 @@
+id: artifacts.cthulhu-idol
+type: artifact
+fields:
+  activationWp: 1d6
+  sanLoss: 1d10
+  rituals:
+    - rituals.aklo-sabaoth

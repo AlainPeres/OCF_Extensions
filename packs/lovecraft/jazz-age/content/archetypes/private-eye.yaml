@@ -60,3 +60,6 @@ fields:
     - 1
     - 2
     - 3
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.bare-hands-and-feet

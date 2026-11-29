@@ -1,0 +1,13 @@
+id: tomes.book-of-azathoth
+type: tome
+fields:
+  studySan: 1d10
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.dho-hna-formula
+    - rituals.prolong-life
+    - rituals.summon-entities
+    - rituals.open-dimensional-rift
+    - rituals.dominate-will
+    - rituals.annihilation
+    - rituals.voorish-sign

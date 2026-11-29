@@ -1,0 +1,6 @@
+id: rituals.summon-night-gaunt
+type: ritual
+fields:
+  studySan: 1d6
+  activationWp: '12'
+  activationSan: 1d10

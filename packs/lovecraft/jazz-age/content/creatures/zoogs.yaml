@@ -1,0 +1,48 @@
+id: creatures.zoogs
+type: creature
+fields:
+  size: extremely-small
+  str: 4
+  con: 5
+  dex: 20
+  int: 12
+  pow: 11
+  hp: 5
+  armor: 0
+  sanSuccess: '0'
+  sanFailure: '1'
+  skillNames:
+    - alertness
+    - athletics
+    - craft
+    - dodge
+    - regional-lore
+    - military-training
+    - stealth
+    - track
+  skillRatings:
+    - 55
+    - 45
+    - 75
+    - 40
+    - 40
+    - 40
+    - 65
+    - 50
+  skillSpecialties:
+    - ''
+    - ''
+    - Winemaking
+    - ''
+    - Dreamlands
+    - Zoog
+    - ''
+    - Smell
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.bite-1d1
+    - natural-attacks.slingshot-1d4
+  attackChances:
+    - 35
+    - 45

@@ -1,0 +1,38 @@
+id: creatures.elder-things
+type: creature
+fields:
+  size: large
+  str: 30
+  con: 50
+  dex: 8
+  int: 50
+  pow: 20
+  hp: 50
+  armor: 0
+  sanSuccess: 1d4
+  sanFailure: 1d10
+  skillNames:
+    - athletics
+    - swim
+    - unnatural
+  skillRatings:
+    - 30
+    - 80
+    - 95
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills:
+    - creature-skills.fly
+  creatureSkillRatings:
+    - 80
+  attacks:
+    - natural-attacks.grab-and-rend-l15
+  attackChances:
+    - 30
+  rituals:
+    - rituals.banish-entity
+    - rituals.dho-hna-formula
+    - rituals.elder-sign
+    - rituals.summon-shoggoth

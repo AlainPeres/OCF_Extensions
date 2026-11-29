@@ -1,0 +1,6 @@
+id: natural-attacks.spear-1d10-3
+type: weapon
+fields:
+  skill: skills.melee-weapons
+  natural: true
+  damage: 1d10+3

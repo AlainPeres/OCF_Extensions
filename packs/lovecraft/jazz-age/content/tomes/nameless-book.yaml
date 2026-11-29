@@ -1,0 +1,10 @@
+id: tomes.nameless-book
+type: tome
+fields:
+  studySan: 1d6
+  rituals:
+    - rituals.dho-hna-formula
+    - rituals.body-swap
+    - rituals.summon-entities
+    - rituals.open-dimensional-rift
+    - rituals.see-through-the-ages

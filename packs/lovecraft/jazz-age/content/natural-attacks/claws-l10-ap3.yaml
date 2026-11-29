@@ -1,0 +1,7 @@
+id: natural-attacks.claws-l10-ap3
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 10
+  armorPiercing: 3

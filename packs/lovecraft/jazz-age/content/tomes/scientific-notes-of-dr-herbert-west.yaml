@@ -1,0 +1,7 @@
+id: tomes.scientific-notes-of-dr-herbert-west
+type: tome
+fields:
+  studySan: 1d6
+  rituals:
+    - rituals.elixir-of-life
+    - rituals.powder-of-ibn-ghazi

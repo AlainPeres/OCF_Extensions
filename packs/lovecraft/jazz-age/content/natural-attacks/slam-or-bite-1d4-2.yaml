@@ -1,0 +1,6 @@
+id: natural-attacks.slam-or-bite-1d4-2
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  damage: 1d4+2

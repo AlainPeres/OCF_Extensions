@@ -1,0 +1,5 @@
+id: rituals.elder-sign
+type: ritual
+fields:
+  studySan: 1d6
+  activationSan: 1d4

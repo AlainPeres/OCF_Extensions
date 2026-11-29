@@ -1,0 +1,6 @@
+id: rituals.essential-saltes
+type: ritual
+fields:
+  studySan: 1d6
+  activationWp: 1d8
+  activationSan: 1d10

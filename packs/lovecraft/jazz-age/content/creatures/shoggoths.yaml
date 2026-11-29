@@ -1,0 +1,35 @@
+id: creatures.shoggoths
+type: creature
+fields:
+  size: very-large
+  str: 100
+  con: 100
+  dex: 10
+  int: 12
+  pow: 18
+  hp: 100
+  armor: 0
+  sanSuccess: 1d8
+  sanFailure: 1d20
+  skillNames:
+    - alertness
+    - stealth
+    - swim
+  skillRatings:
+    - 80
+    - 70
+    - 90
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.tentacle-lash-l50
+    - natural-attacks.bash-l50
+    - natural-attacks.engulf-1d4
+  attackChances:
+    - 50
+    - 50
+    - 50

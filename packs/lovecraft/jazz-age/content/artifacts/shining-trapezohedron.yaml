@@ -1,0 +1,8 @@
+id: artifacts.shining-trapezohedron
+type: artifact
+fields:
+  activationWp: 1d4
+  sanLoss: 1d6
+  rituals:
+    - rituals.dho-hna-formula
+    - rituals.summon-entities

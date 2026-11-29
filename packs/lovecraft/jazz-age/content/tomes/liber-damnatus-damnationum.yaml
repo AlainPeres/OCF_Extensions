@@ -1,0 +1,12 @@
+id: tomes.liber-damnatus-damnationum
+type: tome
+fields:
+  studySan: 1d6
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.forge-ancestral-bond
+    - rituals.erase-memories
+    - rituals.accelerated-healing
+    - rituals.prolong-life
+    - rituals.body-swap
+    - rituals.sign-of-koth

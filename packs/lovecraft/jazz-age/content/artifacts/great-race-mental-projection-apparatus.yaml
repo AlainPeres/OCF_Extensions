@@ -1,0 +1,8 @@
+id: artifacts.great-race-mental-projection-apparatus
+type: artifact
+fields:
+  activationWp: 1d8
+  sanLoss: 1d8
+  rituals:
+    - rituals.open-dimensional-rift
+    - rituals.body-swap

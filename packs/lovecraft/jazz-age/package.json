@@ -1,7 +1,7 @@
 {
   "name": "@opencharacter/lovecraft-jazz-age",
   "version": "0.1.0",
-  "description": "Open Character Format model of Lovecraftian investigations in the Jazz Age (an OGL System Reference Document): statistics, derived attributes, skills, archetypes, resources, bonds, tests, combat and sanity.",
+  "description": "Open Character Format model of Lovecraftian investigations in the Jazz Age (an OGL System Reference Document): statistics, derived attributes, skills, archetypes, resources, bonds, tests, combat and sanity; the creatures, rituals, tomes, artifacts and cults of the Open Cthulhu Mythos.",
   "keywords": [
     "character-sheet",
     "content-pack",

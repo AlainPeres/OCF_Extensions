@@ -1,0 +1,35 @@
+id: creatures.hounds-of-death
+type: creature
+fields:
+  size: medium
+  str: 20
+  con: 20
+  dex: 10
+  int: 10
+  pow: 20
+  hp: 20
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - athletics
+    - stealth
+    - unnatural
+  skillRatings:
+    - 50
+    - 60
+    - 30
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills:
+    - creature-skills.pursue
+  creatureSkillRatings:
+    - 70
+  attacks:
+    - natural-attacks.claws-l10-ap3
+    - natural-attacks.fangs-1d8-2
+  attackChances:
+    - 60
+    - 40

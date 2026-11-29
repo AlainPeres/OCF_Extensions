@@ -1,0 +1,32 @@
+id: creatures.great-race-of-yith
+type: creature
+fields:
+  size: very-large
+  str: 50
+  con: 50
+  dex: 12
+  int: 45
+  pow: 25
+  hp: 50
+  armor: 5
+  sanSuccess: 1d6
+  sanFailure: 1d12
+  skillNames: []
+  skillRatings: []
+  skillSpecialties: []
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.pincer-l25
+    - natural-attacks.electrical-weapons-l4
+  attackChances:
+    - 40
+    - 30
+  rituals:
+    - rituals.body-swap
+    - rituals.dho-hna-formula
+    - rituals.dominate-will
+    - rituals.elder-sign
+    - rituals.erase-memories
+    - rituals.open-dimensional-rift
+    - rituals.voorish-sign

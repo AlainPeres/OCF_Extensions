@@ -1,0 +1,6 @@
+id: rituals.sign-of-koth
+type: ritual
+fields:
+  studySan: 1d4
+  activationWp: 1d6
+  activationSan: 1d4

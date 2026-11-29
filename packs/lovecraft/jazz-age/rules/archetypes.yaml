@@ -1,7 +1,7 @@
 # Archetypes (2.5): what the character does for a living. Each sets a kit of skill ratings
 # (replacing the base ratings), lets the player choose a few more from a list, and gives the
 # starting Resources rating and the number of Bonds. Recommended stats are advice (10 or higher).
-# The archetype is a copy on the character.
+# The archetype is a copy on the character; its standard copy is bare hands and feet.
 contentTypes:
   archetype:
     fields:

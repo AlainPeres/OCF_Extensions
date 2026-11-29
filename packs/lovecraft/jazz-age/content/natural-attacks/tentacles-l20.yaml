@@ -1,0 +1,6 @@
+id: natural-attacks.tentacles-l20
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 20

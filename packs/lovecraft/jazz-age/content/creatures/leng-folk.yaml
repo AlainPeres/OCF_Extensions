@@ -1,0 +1,41 @@
+id: creatures.leng-folk
+type: creature
+fields:
+  size: medium
+  str: 10
+  con: 12
+  dex: 14
+  int: 13
+  pow: 13
+  hp: 11
+  armor: 3
+  sanSuccess: '1'
+  sanFailure: 1d6
+  skillNames:
+    - alertness
+    - athletics
+    - disguise
+    - stealth
+    - unnatural
+  skillRatings:
+    - 60
+    - 50
+    - 70
+    - 30
+    - 20
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.fists-1d4-1
+    - natural-attacks.horns-1d6
+    - natural-attacks.saber-or-spear-1d8
+  attackChances:
+    - 50
+    - 50
+    - 50

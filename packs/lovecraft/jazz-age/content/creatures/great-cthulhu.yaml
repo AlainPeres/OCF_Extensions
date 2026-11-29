@@ -1,0 +1,7 @@
+id: creatures.great-cthulhu
+type: creature
+fields:
+  godlike: true
+  pow: 42
+  sanSuccess: 1d10
+  sanFailure: 1d100

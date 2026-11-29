@@ -1,0 +1,46 @@
+id: creatures.keziah-mason
+type: creature
+fields:
+  size: medium
+  str: 13
+  con: 12
+  dex: 13
+  int: 16
+  pow: 22
+  hp: 13
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d4
+  skillNames:
+    - insight
+    - science
+    - stealth
+    - unnatural
+  skillRatings:
+    - 60
+    - 80
+    - 60
+    - 50
+  skillSpecialties:
+    - ''
+    - Mathematics
+    - ''
+    - ''
+  creatureSkills:
+    - creature-skills.dreaming
+  creatureSkillRatings:
+    - 40
+  attacks:
+    - natural-attacks.fingernails-1d4
+    - natural-attacks.ritual-dagger-1d4-1
+  attackChances:
+    - 30
+    - 40
+  rituals:
+    - rituals.annihilation
+    - rituals.dominate-will
+    - rituals.inflict-harm
+    - rituals.open-dimensional-rift
+    - rituals.prolong-life
+    - rituals.summon-entities
+    - rituals.voorish-sign

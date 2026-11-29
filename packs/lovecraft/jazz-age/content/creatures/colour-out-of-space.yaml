@@ -1,0 +1,28 @@
+id: creatures.colour-out-of-space
+type: creature
+fields:
+  size: varies
+  str: 0
+  con: 0
+  dex: 14
+  int: 12
+  pow: 20
+  hp: 30
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d6
+  skillNames:
+    - alertness
+    - stealth
+  skillRatings:
+    - 50
+    - 70
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.corrosive-touch-1d6
+  attackChances:
+    - 40

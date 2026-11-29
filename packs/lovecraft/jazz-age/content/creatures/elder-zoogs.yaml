@@ -1,0 +1,42 @@
+id: creatures.elder-zoogs
+type: creature
+fields:
+  size: extremely-small
+  str: 3
+  con: 4
+  dex: 13
+  int: 16
+  pow: 16
+  hp: 4
+  armor: 0
+  sanSuccess: '0'
+  sanFailure: '1'
+  skillNames:
+    - regional-lore
+    - foreign-language
+    - history
+    - military-training
+    - unnatural
+  skillRatings:
+    - 75
+    - 20
+    - 45
+    - 50
+    - 20
+  skillSpecialties:
+    - Dreamlands
+    - a human tongue
+    - ''
+    - Zoog
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.bite-1d1
+  attackChances:
+    - 20
+  rituals:
+    - rituals.accelerated-healing
+    - rituals.dominate-will
+    - rituals.erase-memories
+    - rituals.inflict-harm

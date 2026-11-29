@@ -1,0 +1,7 @@
+id: rituals.annihilation
+type: ritual
+fields:
+  studySan: 1d10
+  elaborate: true
+  activationWp: 1d8
+  activationSan: 1d10

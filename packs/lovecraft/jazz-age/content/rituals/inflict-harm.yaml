@@ -1,0 +1,7 @@
+id: rituals.inflict-harm
+type: ritual
+fields:
+  studySan: 1d8
+  elaborate: true
+  activationWp: 1d6
+  activationSan: 1d10

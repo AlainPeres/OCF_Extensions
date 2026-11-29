@@ -1,0 +1,127 @@
+# Tomes, artifacts and cults of the Open Cthulhu Mythos (sections 9.1 and 9.3;
+# scripts/extensions/Eternal_C_Jazz/Bestiary_and_Magic/, Open Game Content).
+#
+# A tome is carried. Once studied in full (its time: days, weeks, months), it costs its SAN loss
+# without a test, and the scholar gains as many percentiles in Unnatural as the SAN lost. Its
+# rituals can then be learned (learn-ritual), each on its own; its other benefits (a skill raised)
+# are its description's, the Game Moderator's to grant.
+#
+# An artifact is carried. Using it needs no learning and no Ritual Activation Test: its
+# Willpower cost, then its SAN loss (without a test, or a SAN test where the entry gives two).
+# The rituals it allows are listed; what it does is its description.
+#
+# A cult is text: its description, for the Game Moderator (a character may hold one, a cult
+# they belong to or know of).
+contentTypes:
+  tome:
+    carried: true
+    equippable: true
+    fields:
+      # The study's SAN loss; another version's, where the entry gives two (the Necronomicon's
+      # English edition and the others).
+      studySan: { type: dice, required: true }
+      studySanOther: { type: dice }
+      rituals: { type: list, of: ritual, default: [] }
+    actions:
+      - use: study-tome
+      - use: drop-item
+  artifact:
+    carried: true
+    equippable: true
+    fields:
+      activationWp: { type: dice }
+      # The SAN loss without a test, or a SAN test's (on a success, on a failure).
+      sanLoss: { type: dice }
+      sanSuccess: { type: dice }
+      sanFailure: { type: dice }
+      rituals: { type: list, of: ritual, default: [] }
+    actions:
+      - use: use-artifact
+      - use: drop-item
+  cult:
+    fields:
+      # The rituals its members are said to know (the Game Moderator's to grant).
+      rituals: { type: list, of: ritual, default: [] }
+
+actions:
+  # On a tome's copy: its study finished. The SAN lost (the Breaking Point as ever) is gained in
+  # Unnatural.
+  - id: study-tome
+    tags: [ritual]
+    params:
+      # Another version (the entry's second SAN loss).
+      other: { type: boolean, default: false }
+    results: [studied]
+    steps:
+      - id: roll
+        kind: roll
+        parts:
+          - dice: '(params.other && has(item.studySanOther)) ? item.studySanOther : item.studySan'
+      - id: gain
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              loss: 'min(san.current, steps.roll.total)'
+      - id: unnatural
+        kind: changes
+        changes:
+          - type: setState
+            entry: lovecraft-jazz-age-skills-unnatural
+            key: rating
+            value: 'min(99, unnatural.rating + flags.loss)'
+      - id: san
+        kind: action
+        use: lose-sanity
+        params:
+          amount: flags.loss
+      - id: result
+        kind: outcome
+        result: "'studied'"
+        data:
+          loss: flags.loss
+
+  # On an artifact's copy: use it. No Ritual Activation Test.
+  - id: use-artifact
+    tags: [ritual]
+    params:
+      # The Willpower spent; 0: the artifact's dice.
+      wp: { type: integer, default: 0, min: 0 }
+    results: [used]
+    steps:
+      - id: wpRoll
+        kind: roll
+        when: params.wp == 0 && has(item.activationWp)
+        parts: [{ dice: item.activationWp }]
+      - id: cost
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              wp: 'params.wp > 0 ? params.wp : has(item.activationWp) ? steps.wpRoll.total : 0'
+      - id: spend
+        kind: changes
+        changes:
+          - { type: adjust, field: wp.spent, by: flags.wp }
+      - id: test
+        kind: action
+        when: has(item.sanFailure)
+        use: sanity-test
+        params:
+          success: 'has(item.sanSuccess) ? item.sanSuccess : 0'
+          failure: item.sanFailure
+      - id: lossRoll
+        kind: roll
+        when: '!has(item.sanFailure) && has(item.sanLoss)'
+        parts: [{ dice: item.sanLoss }]
+      - id: loss
+        kind: action
+        when: '!has(item.sanFailure) && has(item.sanLoss)'
+        use: lose-sanity
+        params:
+          amount: steps.lossRoll.total
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data:
+          wp: flags.wp

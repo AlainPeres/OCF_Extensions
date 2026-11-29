@@ -1,0 +1,37 @@
+id: creatures.deep-ones
+type: creature
+fields:
+  size: large
+  str: 25
+  con: 30
+  dex: 18
+  int: 13
+  pow: 15
+  hp: 28
+  armor: 3
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - alertness
+    - athletics
+    - stealth
+    - swim
+  skillRatings:
+    - 60
+    - 40
+    - 40
+    - 80
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.claw-rake-l10
+  attackChances:
+    - 50
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.summon-entities

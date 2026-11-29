@@ -1,0 +1,36 @@
+id: creatures.mi-go
+type: creature
+fields:
+  size: medium
+  str: 16
+  con: 14
+  dex: 13
+  int: 17
+  pow: 15
+  hp: 15
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - alertness
+    - athletics
+    - search
+    - stealth
+  skillRatings:
+    - 60
+    - 40
+    - 60
+    - 60
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.nippers-1d6-2
+    - natural-attacks.lightning-gun
+  attackChances:
+    - 50
+    - 50

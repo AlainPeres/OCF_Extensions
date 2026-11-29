@@ -1,0 +1,31 @@
+id: creatures.resurrected-corpses
+type: creature
+fields:
+  size: medium
+  str: 12
+  con: 12
+  dex: 10
+  int: 8
+  pow: 14
+  hp: 12
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d6
+  skillNames:
+    - alertness
+    - athletics
+    - stealth
+  skillRatings:
+    - 40
+    - 45
+    - 20
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.slam-or-bite-1d4-2
+  attackChances:
+    - 45

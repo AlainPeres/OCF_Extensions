@@ -1,0 +1,5 @@
+id: natural-attacks.wind-blast
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true

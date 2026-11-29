@@ -1,0 +1,6 @@
+id: artifacts.silver-key
+type: artifact
+fields:
+  activationWp: 1d4
+  rituals:
+    - rituals.dho-hna-formula

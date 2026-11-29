@@ -1,0 +1,6 @@
+id: natural-attacks.bite-1d1
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  damage: 1d1

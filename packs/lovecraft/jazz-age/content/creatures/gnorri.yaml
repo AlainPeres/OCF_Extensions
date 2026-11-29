@@ -1,0 +1,33 @@
+id: creatures.gnorri
+type: creature
+fields:
+  size: medium
+  str: 12
+  con: 13
+  dex: 14
+  int: 12
+  pow: 12
+  hp: 13
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d4
+  skillNames:
+    - alertness
+    - swim
+  skillRatings:
+    - 60
+    - 80
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.spear-1d8-ap3
+  attackChances:
+    - 50
+  rituals:
+    - rituals.accelerated-healing
+    - rituals.aklo-sabaoth
+    - rituals.inflict-harm
+    - rituals.see-through-the-ages

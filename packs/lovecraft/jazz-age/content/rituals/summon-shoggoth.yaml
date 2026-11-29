@@ -1,0 +1,6 @@
+id: rituals.summon-shoggoth
+type: ritual
+fields:
+  studySan: 1d6
+  activationWp: '18'
+  activationSan: 1d10

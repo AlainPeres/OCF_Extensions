@@ -1,0 +1,30 @@
+id: creatures.winged-servant
+type: creature
+fields:
+  size: large
+  str: 22
+  con: 22
+  dex: 11
+  int: 4
+  pow: 8
+  hp: 22
+  armor: 3
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - alertness
+    - athletics
+  skillRatings:
+    - 40
+    - 30
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills:
+    - creature-skills.fly
+  creatureSkillRatings:
+    - 60
+  attacks:
+    - natural-attacks.claw-2d6
+  attackChances:
+    - 40

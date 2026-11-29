@@ -1,0 +1,6 @@
+id: natural-attacks.fingernails-1d4
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  damage: 1d4

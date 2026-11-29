@@ -1,0 +1,16 @@
+id: tomes.pnakotic-manuscripts
+type: tome
+fields:
+  studySan: 1d4
+  studySanOther: 1d8
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.elder-sign
+    - rituals.erase-memories
+    - rituals.accelerated-healing
+    - rituals.open-dimensional-rift
+    - rituals.summon-shoggoth
+    - rituals.summon-entities
+    - rituals.annihilation
+    - rituals.see-through-the-ages
+    - rituals.sign-of-koth

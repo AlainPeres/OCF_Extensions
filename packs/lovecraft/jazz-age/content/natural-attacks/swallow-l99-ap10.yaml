@@ -1,0 +1,7 @@
+id: natural-attacks.swallow-l99-ap10
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 99
+  armorPiercing: 10

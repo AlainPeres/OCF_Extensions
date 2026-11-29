@@ -1,0 +1,7 @@
+id: rituals.open-dimensional-rift
+type: ritual
+fields:
+  studySan: 1d8
+  elaborate: true
+  activationWp: 1d8
+  activationSan: 1d6

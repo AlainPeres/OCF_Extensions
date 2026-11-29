@@ -1,0 +1,39 @@
+id: creatures.ghouls
+type: creature
+fields:
+  size: medium
+  str: 20
+  con: 20
+  dex: 18
+  int: 10
+  pow: 10
+  hp: 20
+  armor: 3
+  sanSuccess: '1'
+  sanFailure: 1d6
+  skillNames:
+    - alertness
+    - athletics
+    - disguise
+    - stealth
+    - unnatural
+  skillRatings:
+    - 70
+    - 60
+    - 30
+    - 70
+    - 20
+  skillSpecialties:
+    - odors
+    - ''
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.claws-1d10-ap3
+    - natural-attacks.bite-1d8-2
+  attackChances:
+    - 60
+    - 40

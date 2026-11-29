@@ -1,0 +1,31 @@
+id: creatures.resurrected-abominations
+type: creature
+fields:
+  size: medium
+  str: 18
+  con: 12
+  dex: 4
+  int: 4
+  pow: 10
+  hp: 30
+  armor: 0
+  sanSuccess: 1d4
+  sanFailure: 1d10
+  skillNames:
+    - alertness
+    - athletics
+    - stealth
+  skillRatings:
+    - 50
+    - 30
+    - 20
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.slash-bite-1d6-2
+  attackChances:
+    - 30

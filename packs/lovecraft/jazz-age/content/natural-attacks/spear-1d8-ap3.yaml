@@ -1,0 +1,7 @@
+id: natural-attacks.spear-1d8-ap3
+type: weapon
+fields:
+  skill: skills.melee-weapons
+  natural: true
+  damage: 1d8
+  armorPiercing: 3

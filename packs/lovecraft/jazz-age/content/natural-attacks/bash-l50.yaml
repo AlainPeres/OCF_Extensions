@@ -1,0 +1,6 @@
+id: natural-attacks.bash-l50
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 50

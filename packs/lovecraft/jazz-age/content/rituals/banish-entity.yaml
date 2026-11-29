@@ -1,0 +1,5 @@
+id: rituals.banish-entity
+type: ritual
+fields:
+  studySan: 1d6
+  activationSan: 1d10

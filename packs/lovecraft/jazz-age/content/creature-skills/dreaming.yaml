@@ -1,0 +1,5 @@
+id: creature-skills.dreaming
+type: skill
+fields:
+  base: 0
+  creature: true

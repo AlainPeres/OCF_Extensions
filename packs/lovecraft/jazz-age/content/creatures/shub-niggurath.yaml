@@ -1,0 +1,7 @@
+id: creatures.shub-niggurath
+type: creature
+fields:
+  godlike: true
+  pow: 70
+  sanSuccess: 1d10
+  sanFailure: 1d100

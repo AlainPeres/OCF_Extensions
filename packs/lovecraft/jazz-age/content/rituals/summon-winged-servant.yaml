@@ -1,0 +1,6 @@
+id: rituals.summon-winged-servant
+type: ritual
+fields:
+  studySan: 1d6
+  activationWp: '8'
+  activationSan: 1d10

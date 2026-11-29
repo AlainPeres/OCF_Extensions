@@ -1,0 +1,7 @@
+id: natural-attacks.raking-claws-l15-ap3
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 15
+  armorPiercing: 3

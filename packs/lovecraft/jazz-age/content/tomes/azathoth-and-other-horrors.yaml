@@ -1,0 +1,8 @@
+id: tomes.azathoth-and-other-horrors
+type: tome
+fields:
+  studySan: 1d6
+  rituals:
+    - rituals.dho-hna-formula
+    - rituals.summon-entities
+    - rituals.music-of-the-spheres

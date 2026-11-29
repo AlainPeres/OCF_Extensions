@@ -1,0 +1,30 @@
+id: creatures.beings-of-ib
+type: creature
+fields:
+  size: medium
+  str: 12
+  con: 10
+  dex: 11
+  int: 12
+  pow: 8
+  hp: 11
+  armor: 2
+  sanSuccess: '1'
+  sanFailure: 1d6
+  skillNames:
+    - athletics
+    - swim
+  skillRatings:
+    - 50
+    - 75
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.front-leg-strike-1d4
+    - natural-attacks.rear-leg-venom-l5
+  attackChances:
+    - 30
+    - 40

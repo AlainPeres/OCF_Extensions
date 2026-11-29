@@ -1,0 +1,28 @@
+id: creatures.shantaks
+type: creature
+fields:
+  size: very-large
+  str: 50
+  con: 50
+  dex: 10
+  int: 4
+  pow: 10
+  hp: 50
+  armor: 8
+  sanSuccess: 1d4
+  sanFailure: 1d10
+  skillNames:
+    - alertness
+    - athletics
+  skillRatings:
+    - 50
+    - 25
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.bite-l25
+  attackChances:
+    - 20

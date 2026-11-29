@@ -1,0 +1,7 @@
+id: creatures.god-of-the-sunken-temple
+type: creature
+fields:
+  godlike: true
+  pow: 35
+  sanSuccess: 1d10
+  sanFailure: 1d100

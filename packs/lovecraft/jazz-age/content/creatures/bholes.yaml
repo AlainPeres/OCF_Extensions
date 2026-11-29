@@ -1,0 +1,30 @@
+id: creatures.bholes
+type: creature
+fields:
+  size: extremely-large
+  str: 300
+  con: 400
+  dex: 8
+  int: 13
+  pow: 24
+  hp: 350
+  armor: 10
+  sanSuccess: 1d8
+  sanFailure: 1d20
+  skillNames:
+    - alertness
+    - athletics
+  skillRatings:
+    - 50
+    - 80
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.crush-smother-l99-ap10
+    - natural-attacks.swallow-l99-ap10
+  attackChances:
+    - 30
+    - 30

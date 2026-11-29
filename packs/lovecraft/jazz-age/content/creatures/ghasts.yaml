@@ -1,0 +1,31 @@
+id: creatures.ghasts
+type: creature
+fields:
+  size: large
+  str: 30
+  con: 30
+  dex: 14
+  int: 8
+  pow: 10
+  hp: 30
+  armor: 3
+  sanSuccess: '1'
+  sanFailure: 1d8
+  skillNames:
+    - alertness
+    - athletics
+    - track
+  skillRatings:
+    - 60
+    - 50
+    - 60
+  skillSpecialties:
+    - odors
+    - ''
+    - via smell
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.claws-2d8
+  attackChances:
+    - 50

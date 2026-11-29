@@ -1,0 +1,6 @@
+id: rituals.see-through-the-ages
+type: ritual
+fields:
+  studySan: 1d4
+  activationWp: 1d4
+  activationSan: 1d4

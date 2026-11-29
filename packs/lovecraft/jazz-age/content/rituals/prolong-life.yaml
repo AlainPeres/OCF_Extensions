@@ -1,0 +1,7 @@
+id: rituals.prolong-life
+type: ritual
+fields:
+  studySan: 1d6
+  elaborate: true
+  activationWp: 1d10
+  activationSan: 1d6

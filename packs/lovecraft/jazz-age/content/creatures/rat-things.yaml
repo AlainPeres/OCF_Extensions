@@ -1,0 +1,40 @@
+id: creatures.rat-things
+type: creature
+fields:
+  size: very-small
+  str: 2
+  con: 5
+  dex: 13
+  int: 16
+  pow: 4
+  hp: 4
+  armor: 0
+  sanSuccess: '1'
+  sanFailure: 1d4
+  skillNames:
+    - alertness
+    - athletics
+    - dodge
+    - foreign-language
+    - stealth
+    - unnatural
+  skillRatings:
+    - 60
+    - 30
+    - 60
+    - 80
+    - 60
+    - 60
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+    - various? all?
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.bite-1d4-ap3
+  attackChances:
+    - 40

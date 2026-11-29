@@ -1,0 +1,115 @@
+# Creatures, for the Game Moderator: the unnatural entities of the Open Cthulhu Mythos
+# (scripts/extensions/Eternal_C_Jazz/Bestiary_and_Magic/, Open Game Content). A creature sheet
+# is a character made with the "creature" start, the creature a copy on it: its stats (a stat it
+# lacks is 0, CHA included), its Hit Points and Armor as the entry gives them, its skill ratings,
+# its attacks with their chances and the rituals it knows. Willpower Points are POW, as for a
+# character. The god-like powers (POW and a physical attack only, to be played as the story needs)
+# have no sheet: their entry is their description. Size, movement, how Lethal damage affects them, their special
+# abilities and the SAN loss to witness them are text, the Game Moderator's to apply.
+fields:
+  creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
+
+contentTypes:
+  creature:
+    fields:
+      # A god-like power: POW and a physical attack, no sheet.
+      godlike: { type: boolean, default: false }
+      size:
+        type: enum
+        values:
+          [extremely-small, very-small, small, medium, large, very-large, extremely-large, varies]
+        default: medium
+      str: { type: integer, default: 0, min: 0 }
+      con: { type: integer, default: 0, min: 0 }
+      dex: { type: integer, default: 0, min: 0 }
+      int: { type: integer, default: 0, min: 0 }
+      pow: { type: integer, required: true, min: 0 }
+      hp: { type: integer, default: 0, min: 0 }
+      armor: { type: integer, default: 0, min: 0 }
+      # The SAN loss to witness it: on a success, on a failure (its first, if the entry has more).
+      sanSuccess: { type: dice }
+      sanFailure: { type: dice }
+      # The pack's skills it has: their standard copies' local IDs, ratings and specialties, in
+      # step ("Alertness (odors)" is Alertness with the specialty "odors").
+      skillNames: { type: list, of: string, default: [] }
+      skillRatings: { type: list, of: integer, default: [] }
+      skillSpecialties: { type: list, of: string, default: [] }
+      # Skills only creatures have (Dreaming, Fly…): new copies, their ratings in step.
+      creatureSkills: { type: list, of: skill, default: [] }
+      creatureSkillRatings: { type: list, of: integer, default: [] }
+      # Its attacks (natural weapons, weapons.cr-…) and their chances, in step.
+      attacks: { type: list, of: weapon, default: [] }
+      attackChances: { type: list, of: integer, default: [] }
+      # The rituals it knows (a variant of a ritual: its own; "Summon Entities (Shoggoth)").
+      rituals: { type: list, of: ritual, default: [] }
+    effectsWhen: '!item.godlike'
+    effects:
+      - { id: hp, target: hp.max, op: set, value: item.hp }
+      - { id: armor, target: armor.worn, op: atLeast, value: item.armor }
+
+creation:
+  - { id: creature, action: create-creature }
+
+actions:
+  # A creature sheet: the creature, its stats, its skills, its attacks (ready, each at its
+  # chance). SAN is POW × 5, as for a character. The sheet is finished at once: the Game
+  # Moderator plays it.
+  - id: create-creature
+    tags: [creation]
+    available: character.creating
+    results: [created]
+    steps:
+      - id: creature
+        kind: choice
+        options: { content: { type: creature, where: '!item.godlike' } }
+        recommend: options[0]
+        changes:
+          - { type: addItem, entry: { item: picked.id } }
+      - id: stats
+        kind: changes
+        changes:
+          - { type: set, field: stats.str, value: steps.creature.item.str }
+          - { type: set, field: stats.con, value: steps.creature.item.con }
+          - { type: set, field: stats.dex, value: steps.creature.item.dex }
+          - { type: set, field: stats.int, value: steps.creature.item.int }
+          - { type: set, field: stats.pow, value: steps.creature.item.pow }
+          - { type: set, field: stats.cha, value: 0 }
+          - { type: set, field: san.current, value: 'min(99, steps.creature.item.pow * 5)' }
+          - { type: set, field: san.breaking, value: 0 }
+      - id: kit
+        kind: changes
+        changes:
+          - type: setState
+            forEach: steps.creature.item.skillNames
+            entry: { formula: "'lovecraft-jazz-age-skills-' + x" }
+            key: rating
+            value: 'steps.creature.item.skillRatings[i]'
+          - type: setState
+            forEach: steps.creature.item.skillNames
+            entry: { formula: "'lovecraft-jazz-age-skills-' + x" }
+            key: specialty
+            value: 'steps.creature.item.skillSpecialties[i]'
+          - type: addItem
+            forEach: steps.creature.item.creatureSkills
+            entry:
+              item: x
+              state:
+                rating: 'steps.creature.item.creatureSkillRatings[i]'
+          - type: addItem
+            forEach: steps.creature.item.attacks
+            entry:
+              item: x
+              equipped: true
+              state:
+                chance: 'steps.creature.item.attackChances[i]'
+          - type: addItem
+            forEach: steps.creature.item.rituals
+            entry: { item: x }
+      - id: finish
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: finishCreation }
+      - id: result
+        kind: outcome
+        result: "'created'"

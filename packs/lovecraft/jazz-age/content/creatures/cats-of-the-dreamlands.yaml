@@ -1,0 +1,46 @@
+id: creatures.cats-of-the-dreamlands
+type: creature
+fields:
+  size: extremely-small
+  str: 3
+  con: 3
+  dex: 18
+  int: 12
+  pow: 10
+  hp: 3
+  armor: 0
+  sanSuccess: '0'
+  sanFailure: '1'
+  skillNames:
+    - alertness
+    - athletics
+    - regional-lore
+    - military-training
+    - stealth
+    - track
+  skillRatings:
+    - 55
+    - 65
+    - 25
+    - 60
+    - 80
+    - 65
+  skillSpecialties:
+    - ''
+    - ''
+    - Dreamlands
+    - Cats
+    - ''
+    - Smell
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.claw-or-bite-1d1
+  attackChances:
+    - 60
+  rituals:
+    - rituals.accelerated-healing
+    - rituals.body-swap
+    - rituals.dominate-will
+    - rituals.open-dimensional-rift
+    - rituals.prolong-life

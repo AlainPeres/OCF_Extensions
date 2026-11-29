@@ -1,0 +1,6 @@
+id: rituals.aklo-sabaoth
+type: ritual
+fields:
+  studySan: 1d8
+  activationWp: 1d8
+  activationSan: 1d10

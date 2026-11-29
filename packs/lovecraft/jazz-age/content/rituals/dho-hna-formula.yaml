@@ -1,0 +1,6 @@
+id: rituals.dho-hna-formula
+type: ritual
+fields:
+  studySan: 1d8
+  elaborate: true
+  activationSan: 1d4

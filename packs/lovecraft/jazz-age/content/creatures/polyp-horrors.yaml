@@ -1,0 +1,33 @@
+id: creatures.polyp-horrors
+type: creature
+fields:
+  size: very-large
+  str: 100
+  con: 100
+  dex: 15
+  int: 25
+  pow: 30
+  hp: 100
+  armor: 0
+  sanSuccess: 1d6
+  sanFailure: 1d12
+  skillNames:
+    - alertness
+    - athletics
+    - stealth
+  skillRatings:
+    - 60
+    - 80
+    - 60
+  skillSpecialties:
+    - ''
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.tentacle-slash-l50
+    - natural-attacks.wind-blast
+  attackChances:
+    - 60
+    - 99

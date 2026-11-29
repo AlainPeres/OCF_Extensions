@@ -1,0 +1,11 @@
+id: tomes.ilarnek-papyri
+type: tome
+fields:
+  studySan: 1d6
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.dho-hna-formula
+    - rituals.accelerated-healing
+    - rituals.prolong-life
+    - rituals.see-through-the-ages
+    - rituals.sign-of-koth

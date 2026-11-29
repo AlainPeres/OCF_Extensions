@@ -1,0 +1,7 @@
+id: creatures.nyarlathotep
+type: creature
+fields:
+  godlike: true
+  pow: 100
+  sanSuccess: 1d10
+  sanFailure: 1d100

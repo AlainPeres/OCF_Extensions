@@ -1,0 +1,6 @@
+id: tomes.cthulhu-cult-angells-files
+type: tome
+fields:
+  studySan: 1d4
+  rituals:
+    - rituals.summon-star-spawn

@@ -1,0 +1,6 @@
+id: natural-attacks.rear-leg-venom-l5
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  lethality: 5

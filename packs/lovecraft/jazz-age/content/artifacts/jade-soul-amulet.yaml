@@ -1,0 +1,6 @@
+id: artifacts.jade-soul-amulet
+type: artifact
+fields:
+  activationWp: 1d4
+  rituals:
+    - rituals.summon-entities

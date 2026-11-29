@@ -1,0 +1,7 @@
+id: creatures.hypnos
+type: creature
+fields:
+  godlike: true
+  pow: 85
+  sanSuccess: 1d10
+  sanFailure: 1d20

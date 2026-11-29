@@ -1,0 +1,33 @@
+id: creatures.moon-beasts
+type: creature
+fields:
+  size: large
+  str: 30
+  con: 30
+  dex: 8
+  int: 12
+  pow: 14
+  hp: 30
+  armor: 4
+  sanSuccess: 1d4
+  sanFailure: 1d10
+  skillNames:
+    - alertness
+    - athletics
+  skillRatings:
+    - 40
+    - 30
+  skillSpecialties:
+    - ''
+    - ''
+  creatureSkills: []
+  creatureSkillRatings: []
+  attacks:
+    - natural-attacks.spear-1d10-3
+    - natural-attacks.paw-strike-l10
+  attackChances:
+    - 25
+    - 50
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.dominate-will

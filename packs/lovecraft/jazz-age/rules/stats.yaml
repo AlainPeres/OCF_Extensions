@@ -1,15 +1,15 @@
 # Statistics and derived attributes (sections 2.3 and 2.4). Six stats, 3 to 18 (an average adult
-# 10), a Harsh upbringing adding to STR and CON; each stat's test is stat × 5. Hit Points are
-# (STR + CON) / 2 rounded up, Willpower Points POW, starting Sanity POW × 5 (× 4 after a Harsh or
-# Very Harsh upbringing), Breaking Point SAN − POW, Maximum SAN 99 − Unnatural, Recovery SAN POW × 5
-# (at most the Maximum). Damage taken, Willpower spent and current Sanity are kept on the sheet.
+# 10; a creature's may reach hundreds, and a stat it lacks is 0), a Harsh upbringing adding to STR
+# and CON; each stat's test is stat × 5. Hit Points are (STR + CON) / 2 rounded up, Willpower
+# Points POW, starting Sanity POW × 5 (× 4 after a Harsh or Very Harsh upbringing), Breaking Point
+# SAN − POW, Maximum SAN 99 − Unnatural, Recovery SAN POW × 5 (at most the Maximum). Damage taken, Willpower spent and current Sanity are kept on the sheet.
 fields:
-  stats.str: { type: integer, input: true, default: 10, min: 1, max: 30, tags: [stat] }
-  stats.con: { type: integer, input: true, default: 10, min: 1, max: 30, tags: [stat] }
-  stats.dex: { type: integer, input: true, default: 10, min: 1, max: 30, tags: [stat] }
-  stats.int: { type: integer, input: true, default: 10, min: 1, max: 30, tags: [stat] }
-  stats.pow: { type: integer, input: true, default: 10, min: 1, max: 30, tags: [stat] }
-  stats.cha: { type: integer, input: true, default: 10, min: 1, max: 30, tags: [stat] }
+  stats.str: { type: integer, input: true, default: 10, min: 0, max: 999, tags: [stat] }
+  stats.con: { type: integer, input: true, default: 10, min: 0, max: 999, tags: [stat] }
+  stats.dex: { type: integer, input: true, default: 10, min: 0, max: 999, tags: [stat] }
+  stats.int: { type: integer, input: true, default: 10, min: 0, max: 999, tags: [stat] }
+  stats.pow: { type: integer, input: true, default: 10, min: 0, max: 999, tags: [stat] }
+  stats.cha: { type: integer, input: true, default: 10, min: 0, max: 999, tags: [stat] }
 
   # The upbringing's harshness (2.2.1): Normal(ish), Harsh or Very Harsh.
   upbringing: { type: enum, values: [normal, harsh, very-harsh], input: true, default: normal }

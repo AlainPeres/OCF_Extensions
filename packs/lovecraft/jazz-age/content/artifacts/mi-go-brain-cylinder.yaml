@@ -1,0 +1,6 @@
+id: artifacts.mi-go-brain-cylinder
+type: artifact
+fields:
+  activationWp: 1d4
+  sanSuccess: '0'
+  sanFailure: 1d4

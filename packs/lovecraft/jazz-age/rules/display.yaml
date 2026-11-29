@@ -79,6 +79,11 @@ display:
       priority: 23
       showWhen: '!character.creating'
       members: { type: action, where: "'sanity' in item.tags" }
+    - id: act-rituals
+      kind: actions
+      priority: 27
+      showWhen: '!character.creating'
+      members: { type: action, where: "'ritual' in item.tags" }
     - id: act-bonds
       kind: actions
       priority: 24

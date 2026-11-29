@@ -256,6 +256,9 @@ write(
       // One entry per Bond, for the creation's forEach (formulas have no range).
       bondSlots: Array.from({ length: a.bonds }, (_, i) => i + 1),
     },
+    // Bare hands and feet (Unarmed Combat, 1D4−1 plus the damage bonus): a standard copy of every
+    // archetype, so every character has them and a creature, without one, only its own attacks.
+    standardCopies: [{ type: 'weapon', where: 'item.id == @weapons.bare-hands-and-feet' }],
   })),
 );
 write('weapons', weapons);

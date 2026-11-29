@@ -1,0 +1,12 @@
+id: tomes.book-of-dzyan
+type: tome
+fields:
+  studySan: 1d10
+  studySanOther: 1d6
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.elder-sign
+    - rituals.summon-entities
+    - rituals.dominate-will
+    - rituals.inflict-harm
+    - rituals.see-through-the-ages

@@ -1,0 +1,6 @@
+id: rituals.accelerated-healing
+type: ritual
+fields:
+  studySan: 1d4
+  activationWp: 1d4
+  activationSan: 1d6

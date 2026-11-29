@@ -1,0 +1,6 @@
+id: natural-attacks.fangs-1d8-2
+type: weapon
+fields:
+  skill: skills.unarmed-combat
+  natural: true
+  damage: 1d8+2

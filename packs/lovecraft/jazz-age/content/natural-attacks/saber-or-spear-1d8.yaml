@@ -1,0 +1,6 @@
+id: natural-attacks.saber-or-spear-1d8
+type: weapon
+fields:
+  skill: skills.melee-weapons
+  natural: true
+  damage: 1d8

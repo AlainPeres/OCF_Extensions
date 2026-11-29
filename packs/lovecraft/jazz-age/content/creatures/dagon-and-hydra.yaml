@@ -1,0 +1,7 @@
+id: creatures.dagon-and-hydra
+type: creature
+fields:
+  godlike: true
+  pow: 30
+  sanSuccess: 1d10
+  sanFailure: 1d20

@@ -1,0 +1,6 @@
+id: tomes.king-in-yellow-play
+type: tome
+fields:
+  studySan: 1d20
+  rituals:
+    - rituals.summon-entities

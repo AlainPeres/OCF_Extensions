@@ -13,6 +13,8 @@ contentTypes:
       # One of the four adversity skills (2.6): First Aid, Military Training, Regional Lore,
       # Survival.
       adversity: { type: boolean, default: false }
+      # A creature's skill (Dreaming, Fly…): only on the creature sheets that have it.
+      creature: { type: boolean, default: false }
     state:
       rating: { type: integer, default: item.base, min: 0, max: 99 }
       specialty: { type: string, default: '' }
@@ -27,13 +29,13 @@ contentTypes:
         available: item.typed
 
 standardCopies:
-  - { type: skill }
+  - { type: skill, where: '!item.creature' }
 
 constraints:
-  # No skill above 80% at creation (2.9), Unnatural aside (the GM's).
+  # No skill above 80% at creation (2.9), Unnatural aside (the GM's), a creature's aside.
   - id: creation-skill-limit
     copies: { type: skill }
-    check: '!character.creating || self.rating <= 80 || item.id == @skills.unnatural'
+    check: '!character.creating || self.rating <= 80 || item.id == @skills.unnatural || creature.present'
     data: {}
 
 actions:

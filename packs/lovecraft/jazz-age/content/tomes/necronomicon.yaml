@@ -1,0 +1,19 @@
+id: tomes.necronomicon
+type: tome
+fields:
+  studySan: 1d6
+  studySanOther: 1d10
+  rituals:
+    - rituals.aklo-sabaoth
+    - rituals.elder-sign
+    - rituals.banish-entity
+    - rituals.dho-hna-formula
+    - rituals.erase-memories
+    - rituals.essential-saltes
+    - rituals.accelerated-healing
+    - rituals.body-swap
+    - rituals.powder-of-ibn-ghazi
+    - rituals.summon-entities
+    - rituals.inflict-harm
+    - rituals.open-dimensional-rift
+    - rituals.annihilation
