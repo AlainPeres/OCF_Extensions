@@ -1,0 +1,6 @@
+id: features.fighter-armor-mastery
+type: feature
+fields:
+  class: classes.fighter
+  level: 19
+effects: []

@@ -136,3 +136,40 @@ effects:
     op: grant
     value:
       item: weapons.spear
+grants:
+  - item: features.druid-nature-bond
+    when: self.level >= 1
+  - item: features.druid-nature-sense
+    when: self.level >= 1
+  - item: features.druid-orisons
+    when: self.level >= 1
+  - item: features.druid-wild-empathy
+    when: self.level >= 1
+  - item: features.druid-woodland-stride
+    when: self.level >= 2
+  - item: features.druid-trackless-step
+    when: self.level >= 3
+  - item: features.druid-resist-nature-s-lure
+    when: self.level >= 4
+  - item: features.druid-wild-shape
+    when: self.level >= 4
+  - item: features.druid-venom-immunity
+    when: self.level >= 9
+  - item: features.druid-a-thousand-faces
+    when: self.level >= 13
+  - item: features.druid-timeless-body
+    when: self.level >= 15
+choices:
+  - id: nature-bond
+    from:
+      items:
+        - options.bond-nature-animal-companion
+        - options.bond-nature-domain
+        - options.domain-air
+        - options.domain-animal
+        - options.domain-earth
+        - options.domain-fire
+        - options.domain-plant
+        - options.domain-water
+        - options.domain-weather
+    recommend: options[0]

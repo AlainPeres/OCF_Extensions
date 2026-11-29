@@ -4,6 +4,7 @@ tags:
   - martial
   - melee
   - light
+  - group.light-blades
 fields:
   category: martial
   use: light

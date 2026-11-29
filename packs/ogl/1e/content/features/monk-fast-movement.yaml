@@ -1,0 +1,6 @@
+id: features.monk-fast-movement
+type: feature
+fields:
+  class: classes.monk
+  level: 3
+effects: []

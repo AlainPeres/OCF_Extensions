@@ -1,0 +1,5 @@
+id: options.weapon-group-bows
+type: classOption
+fields:
+  kind: weapon-group
+  minLevel: 0

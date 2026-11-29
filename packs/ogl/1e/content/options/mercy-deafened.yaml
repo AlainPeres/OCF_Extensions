@@ -1,0 +1,5 @@
+id: options.mercy-deafened
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 12

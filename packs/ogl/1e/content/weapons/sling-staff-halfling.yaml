@@ -3,6 +3,7 @@ type: weapon
 tags:
   - exotic
   - ranged
+  - group.thrown
 fields:
   category: exotic
   use: ranged

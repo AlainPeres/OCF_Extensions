@@ -6,6 +6,8 @@ tags:
   - two-handed
   - double
   - monk
+  - group.double
+  - group.monk
 fields:
   category: simple
   use: two-handed

@@ -1,0 +1,6 @@
+id: features.monk-high-jump
+type: feature
+fields:
+  class: classes.monk
+  level: 5
+effects: []

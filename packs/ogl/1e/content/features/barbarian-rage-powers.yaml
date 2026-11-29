@@ -1,0 +1,6 @@
+id: features.barbarian-rage-powers
+type: feature
+fields:
+  class: classes.barbarian
+  level: 2
+effects: []

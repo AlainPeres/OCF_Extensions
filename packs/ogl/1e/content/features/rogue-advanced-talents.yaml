@@ -1,0 +1,6 @@
+id: features.rogue-advanced-talents
+type: feature
+fields:
+  class: classes.rogue
+  level: 10
+effects: []

@@ -1,0 +1,6 @@
+id: features.monk-unarmed-strike
+type: feature
+fields:
+  class: classes.monk
+  level: 1
+effects: []

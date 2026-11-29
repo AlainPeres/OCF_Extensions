@@ -1,0 +1,6 @@
+id: features.bard-well-versed
+type: feature
+fields:
+  class: classes.bard
+  level: 2
+effects: []

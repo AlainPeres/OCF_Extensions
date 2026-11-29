@@ -1,0 +1,5 @@
+id: options.bond-nature-animal-companion
+type: classOption
+fields:
+  kind: bond
+  minLevel: 0

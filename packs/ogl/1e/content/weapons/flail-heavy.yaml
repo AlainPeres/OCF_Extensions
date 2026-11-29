@@ -6,6 +6,7 @@ tags:
   - two-handed
   - disarm
   - trip
+  - group.flails
 fields:
   category: martial
   use: two-handed

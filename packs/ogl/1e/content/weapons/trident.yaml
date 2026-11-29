@@ -5,6 +5,8 @@ tags:
   - melee
   - thrown
   - brace
+  - group.spears
+  - group.thrown
 fields:
   category: martial
   use: one-handed

@@ -5,6 +5,7 @@ tags:
   - melee
   - light
   - trip
+  - group.light-blades
 fields:
   category: simple
   use: light

@@ -20,6 +20,9 @@ effects:
     value:
       item: weapons.axe-orc-double
     when: proficiency.martial
+  - target: senses.vision
+    op: set
+    value: "'darkvision'"
 choices:
   - id: ability-bonus
     recommend: sortList(options, -fieldOf('abilities.{ability}.base', x))[0]

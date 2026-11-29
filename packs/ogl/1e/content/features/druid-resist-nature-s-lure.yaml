@@ -1,0 +1,6 @@
+id: features.druid-resist-nature-s-lure
+type: feature
+fields:
+  class: classes.druid
+  level: 4
+effects: []

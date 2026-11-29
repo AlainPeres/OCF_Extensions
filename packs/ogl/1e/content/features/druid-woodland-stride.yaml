@@ -1,0 +1,6 @@
+id: features.druid-woodland-stride
+type: feature
+fields:
+  class: classes.druid
+  level: 2
+effects: []

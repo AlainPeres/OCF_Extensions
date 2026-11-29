@@ -3,6 +3,7 @@ type: weapon
 tags:
   - exotic
   - melee
+  - group.axes
 fields:
   category: exotic
   use: one-handed

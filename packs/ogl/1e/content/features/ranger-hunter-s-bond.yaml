@@ -1,0 +1,6 @@
+id: features.ranger-hunter-s-bond
+type: feature
+fields:
+  class: classes.ranger
+  level: 4
+effects: []

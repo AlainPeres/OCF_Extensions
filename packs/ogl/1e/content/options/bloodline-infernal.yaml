@@ -1,0 +1,5 @@
+id: options.bloodline-infernal
+type: classOption
+fields:
+  kind: bloodline
+  minLevel: 0

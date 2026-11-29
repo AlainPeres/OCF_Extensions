@@ -5,6 +5,7 @@ tags:
   - melee
   - two-handed
   - reach
+  - group.pole-arms
 fields:
   category: martial
   use: two-handed

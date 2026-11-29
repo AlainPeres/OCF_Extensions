@@ -1,0 +1,6 @@
+id: features.paladin-aura-of-courage
+type: feature
+fields:
+  class: classes.paladin
+  level: 3
+effects: []

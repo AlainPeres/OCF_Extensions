@@ -4,6 +4,7 @@ tags:
   - martial
   - melee
   - two-handed
+  - group.heavy-blades
 fields:
   category: martial
   use: two-handed

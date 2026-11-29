@@ -1,0 +1,9 @@
+id: options.bloodline-arcane
+type: classOption
+fields:
+  kind: bloodline
+  minLevel: 0
+effects:
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true

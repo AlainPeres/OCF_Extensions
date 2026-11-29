@@ -1,0 +1,6 @@
+id: features.barbarian-improved-uncanny-dodge
+type: feature
+fields:
+  class: classes.barbarian
+  level: 5
+effects: []

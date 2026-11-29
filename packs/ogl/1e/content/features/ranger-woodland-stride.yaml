@@ -1,0 +1,6 @@
+id: features.ranger-woodland-stride
+type: feature
+fields:
+  class: classes.ranger
+  level: 7
+effects: []

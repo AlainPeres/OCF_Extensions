@@ -76,3 +76,19 @@ effects:
   - target: proficiency.simple
     op: set
     value: true
+grants:
+  - item: features.sorcerer-bloodline
+    when: self.level >= 1
+  - item: features.sorcerer-cantrips
+    when: self.level >= 1
+  - item: features.sorcerer-eschew-materials
+    when: self.level >= 1
+  - item: feats.eschew-materials
+    when: self.level >= 1
+    waivePrerequisites: true
+choices:
+  - id: bloodline
+    from:
+      type: classOption
+      where: item.kind == 'bloodline'
+    recommend: options[0]

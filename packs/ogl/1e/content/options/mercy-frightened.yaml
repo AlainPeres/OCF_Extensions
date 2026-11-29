@@ -1,0 +1,5 @@
+id: options.mercy-frightened
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 9

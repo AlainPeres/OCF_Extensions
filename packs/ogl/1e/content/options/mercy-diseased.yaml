@@ -1,0 +1,5 @@
+id: options.mercy-diseased
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 6

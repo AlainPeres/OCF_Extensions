@@ -1,0 +1,6 @@
+id: features.bard-inspire-greatness
+type: feature
+fields:
+  class: classes.bard
+  level: 9
+effects: []

@@ -1,0 +1,6 @@
+id: features.cleric-domains
+type: feature
+fields:
+  class: classes.cleric
+  level: 1
+effects: []

@@ -1,0 +1,5 @@
+id: options.favored-enemy-humanoid-other-subtype
+type: classOption
+fields:
+  kind: favored-enemy
+  minLevel: 0

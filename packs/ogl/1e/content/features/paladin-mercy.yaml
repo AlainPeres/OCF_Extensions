@@ -1,0 +1,6 @@
+id: features.paladin-mercy
+type: feature
+fields:
+  class: classes.paladin
+  level: 3
+effects: []

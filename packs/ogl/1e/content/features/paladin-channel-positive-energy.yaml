@@ -1,0 +1,6 @@
+id: features.paladin-channel-positive-energy
+type: feature
+fields:
+  class: classes.paladin
+  level: 4
+effects: []

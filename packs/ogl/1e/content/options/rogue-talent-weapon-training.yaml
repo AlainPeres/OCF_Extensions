@@ -1,0 +1,5 @@
+id: options.rogue-talent-weapon-training
+type: classOption
+fields:
+  kind: rogue-talent
+  minLevel: 0

@@ -1,0 +1,6 @@
+id: features.bard-frightening-tune
+type: feature
+fields:
+  class: classes.bard
+  level: 14
+effects: []

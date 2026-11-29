@@ -5,6 +5,7 @@ tags:
   - ranged
   - nonlethal
   - trip
+  - group.thrown
 fields:
   category: exotic
   use: ranged

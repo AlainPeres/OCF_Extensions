@@ -7,6 +7,8 @@ tags:
   - disarm
   - double
   - trip
+  - group.double
+  - group.flails
 fields:
   category: exotic
   use: two-handed

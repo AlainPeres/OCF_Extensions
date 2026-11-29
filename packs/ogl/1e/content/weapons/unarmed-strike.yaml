@@ -5,6 +5,9 @@ tags:
   - melee
   - light
   - nonlethal
+  - group.close
+  - group.monk
+  - group.natural
 fields:
   category: simple
   use: unarmed

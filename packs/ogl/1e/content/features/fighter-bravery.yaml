@@ -1,0 +1,6 @@
+id: features.fighter-bravery
+type: feature
+fields:
+  class: classes.fighter
+  level: 2
+effects: []

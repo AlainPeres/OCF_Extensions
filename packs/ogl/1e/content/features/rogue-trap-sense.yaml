@@ -1,0 +1,6 @@
+id: features.rogue-trap-sense
+type: feature
+fields:
+  class: classes.rogue
+  level: 3
+effects: []

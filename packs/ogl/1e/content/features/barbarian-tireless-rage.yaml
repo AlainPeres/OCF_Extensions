@@ -1,0 +1,6 @@
+id: features.barbarian-tireless-rage
+type: feature
+fields:
+  class: classes.barbarian
+  level: 17
+effects: []

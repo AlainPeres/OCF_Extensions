@@ -1,0 +1,6 @@
+id: features.barbarian-greater-rage
+type: feature
+fields:
+  class: classes.barbarian
+  level: 11
+effects: []

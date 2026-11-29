@@ -1,0 +1,5 @@
+id: options.rage-power-moment-of-clarity
+type: classOption
+fields:
+  kind: rage-power
+  minLevel: 0

@@ -1,0 +1,5 @@
+id: options.school-transmutation
+type: classOption
+fields:
+  kind: school
+  minLevel: 0

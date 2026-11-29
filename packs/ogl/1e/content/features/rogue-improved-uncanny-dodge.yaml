@@ -1,0 +1,6 @@
+id: features.rogue-improved-uncanny-dodge
+type: feature
+fields:
+  class: classes.rogue
+  level: 8
+effects: []

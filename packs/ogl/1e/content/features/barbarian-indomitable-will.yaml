@@ -1,0 +1,6 @@
+id: features.barbarian-indomitable-will
+type: feature
+fields:
+  class: classes.barbarian
+  level: 14
+effects: []

@@ -1,0 +1,6 @@
+id: features.paladin-aura-of-righteousness
+type: feature
+fields:
+  class: classes.paladin
+  level: 17
+effects: []

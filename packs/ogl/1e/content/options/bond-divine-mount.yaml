@@ -1,0 +1,5 @@
+id: options.bond-divine-mount
+type: classOption
+fields:
+  kind: bond
+  minLevel: 0

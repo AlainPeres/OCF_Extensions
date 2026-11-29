@@ -1,0 +1,6 @@
+id: features.barbarian-rage
+type: feature
+fields:
+  class: classes.barbarian
+  level: 1
+effects: []

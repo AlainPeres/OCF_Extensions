@@ -4,6 +4,8 @@ tags:
   - exotic
   - ranged
   - monk
+  - group.monk
+  - group.thrown
 fields:
   category: exotic
   use: ranged

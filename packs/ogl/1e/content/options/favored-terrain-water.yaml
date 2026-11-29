@@ -1,0 +1,5 @@
+id: options.favored-terrain-water
+type: classOption
+fields:
+  kind: favored-terrain
+  minLevel: 0

@@ -4,6 +4,7 @@ tags:
   - martial
   - melee
   - light
+  - group.axes
 fields:
   category: martial
   use: light

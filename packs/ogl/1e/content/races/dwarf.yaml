@@ -38,3 +38,24 @@ effects:
   - target: speed.steady
     op: set
     value: true
+  - target: senses.vision
+    op: set
+    value: "'darkvision'"
+  - target: saves.vs.poison
+    op: add
+    value: 2
+  - target: saves.vs.spells
+    op: add
+    value: 2
+  - target: cmd.bullRush
+    op: add
+    value: 4
+  - target: cmd.trip
+    op: add
+    value: 4
+  - target: ac.vsGiants
+    op: add
+    value: 4
+  - target: attack.vsHated
+    op: add
+    value: 1

@@ -1,0 +1,6 @@
+id: features.druid-wild-shape
+type: feature
+fields:
+  class: classes.druid
+  level: 4
+effects: []

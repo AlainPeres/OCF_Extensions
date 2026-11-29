@@ -146,3 +146,42 @@ effects:
     op: grant
     value:
       item: weapons.sword-short
+grants:
+  - item: features.rogue-sneak-attack
+    when: self.level >= 1
+  - item: features.rogue-trapfinding
+    when: self.level >= 1
+  - item: features.rogue-evasion
+    when: self.level >= 2
+  - item: features.rogue-rogue-talents
+    when: self.level >= 2
+  - item: features.rogue-trap-sense
+    when: self.level >= 3
+  - item: features.rogue-uncanny-dodge
+    when: self.level >= 4
+  - item: features.rogue-improved-uncanny-dodge
+    when: self.level >= 8
+  - item: features.rogue-advanced-talents
+    when: self.level >= 10
+  - item: features.rogue-master-strike
+    when: self.level >= 20
+choices:
+  - id: rogue-talent
+    slots:
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      - 12
+      - 14
+      - 16
+      - 18
+      - 20
+    when: self.level >= slot
+    unique: rogue-talents
+    from:
+      type: classOption
+      where: item.kind in ['rogue-talent', 'advanced-talent']
+    eligible: item.kind == 'rogue-talent' || slot >= 10
+    recommend: options[0]

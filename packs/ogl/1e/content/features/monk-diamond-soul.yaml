@@ -1,0 +1,6 @@
+id: features.monk-diamond-soul
+type: feature
+fields:
+  class: classes.monk
+  level: 13
+effects: []

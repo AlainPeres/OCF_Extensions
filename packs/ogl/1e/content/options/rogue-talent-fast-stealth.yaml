@@ -1,0 +1,5 @@
+id: options.rogue-talent-fast-stealth
+type: classOption
+fields:
+  kind: rogue-talent
+  minLevel: 0

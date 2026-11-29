@@ -1,0 +1,5 @@
+id: options.mercy-cursed
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 9

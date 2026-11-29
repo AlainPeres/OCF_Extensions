@@ -1,0 +1,5 @@
+id: options.rage-power-knockback
+type: classOption
+fields:
+  kind: rage-power
+  minLevel: 0

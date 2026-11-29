@@ -1,0 +1,5 @@
+id: options.mercy-fatigued
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 3

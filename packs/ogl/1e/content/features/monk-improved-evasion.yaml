@@ -1,0 +1,6 @@
+id: features.monk-improved-evasion
+type: feature
+fields:
+  class: classes.monk
+  level: 9
+effects: []

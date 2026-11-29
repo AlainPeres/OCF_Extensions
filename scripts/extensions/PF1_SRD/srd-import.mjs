@@ -616,7 +616,7 @@ const gear = [];
           : undefined);
     if (ammunition) fields.ammunition = ammunition;
     weapons.push({ id, type: 'weapon', tags: [...new Set(tags)], fields });
-    texts[`${id}.name`] = name.replace(/\s+/g, ' ');
+    texts[`${id}.name`] = (per ? per[1] : name).replace(/\s+/g, ' ');
   }
 }
 const armor = [];
@@ -1037,7 +1037,7 @@ const feats = featRows.map((r) => {
   for (const n of featNames) {
     if (n === r.name) continue;
     const re = new RegExp(
-      `\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\// --- Writing ----').replace(/ /g, '\\s*')}(?: \\(\\w+\\))?`,
+      `\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s*')}(?: \\(\\w+\\))?`,
     );
     if (re.test(rest)) {
       if (PROFICIENCY_FEATS[n]) f.requiresProficiency = PROFICIENCY_FEATS[n];
@@ -1161,6 +1161,7 @@ const FLAGS = {
   'improved-unarmed-strike': 'unarmed',
   'critical-focus': 'criticalFocus',
   'vital-strike': 'vitalStrike',
+  'stunning-fist': 'stunningFist',
   'improved-vital-strike': 'vitalStrike',
   'greater-vital-strike': 'vitalStrike',
 };
@@ -1443,6 +1444,732 @@ const featSlots = {
   ],
 };
 texts['rules.choices.feat.prompt'] = 'Feat {slot}';
+// --- Class features (chapter 3) ------------------------------------------------------------------
+// Each class's features by level (the "Special" column of Tables 3–2 to 3–17, written here: the
+// tables' columns are mixed in the Markdown), each a `feature` the class grants at its level,
+// with its description from the class's text; the options its choices offer (rage powers, rogue
+// talents and advanced talents, mercies, domains, bloodlines, arcane schools, weapon groups,
+// favored enemies and terrains), read from the text. What the sheet computes of them is in
+// rules/class-features.yaml and the effects below.
+const classLines = readFileSync(`${SRD}/04_3_Classes.md`, 'utf8')
+  .replace(/\r\n/g, '\n')
+  .split('\n');
+const headingAt = (re) => classLines.findIndex((l) => re.test(l));
+const BOUNDS = {};
+{
+  const starts = [
+    ['Barbarian', /^## \*\*Barbarian Class Skills/],
+    ['Bard', /^## \*\*Bard\*\*/],
+    ['Cleric', /^## \*\*Cleric\*\*/],
+    ['Druid', /^# \*\*Druid\*\*/],
+    ['Fighter', /^# \*\*Fighter\*\*/],
+    ['Monk', /^# \*\*Monk Class Skills/],
+    ['Paladin', /^# \*\*Paladin\*\*/],
+    ['Ranger', /^# \*\*Ranger\*\*/],
+    ['Rogue', /^# \*\*Rogue\*\*/],
+    ['Sorcerer', /^# \*\*Sorcerer\*\*/],
+    ['Wizard', /^# \*\*Wizard Class Features/],
+  ].map(([n, re]) => [n, headingAt(re)]);
+  starts.forEach(([n, s], i) => (BOUNDS[n] = [s, starts[i + 1]?.[1] ?? classLines.length]));
+}
+const clean = (l) =>
+  l
+    .replace(/<\/?(sup|br)>/g, ' ')
+    .replace(/[*_]/g, '')
+    .replace(/\\/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+// A paragraph and what follows it, up to the next heading or bold paragraph.
+const paragraphFrom = (i, end, stop = /^(\*\*|#|_[A-Z]|• _)/) => {
+  const out = [
+    clean(
+      classLines[i]
+        .replace(/^\*\*[^*]+\*\*\s*:?\s*/, '')
+        .replace(/^_[^_]+_\s*:?\s*/, '')
+        .replace(/^• _[^_]+_\s*:?\s*/, ''),
+    ),
+  ];
+  for (let j = i + 1; j < end && out.join(' ').length < 1400; j++) {
+    const l = classLines[j].trim();
+    if (!l || /^Page \d+/.test(l) || l.startsWith('|')) continue;
+    if (stop.test(l)) break;
+    out.push(clean(l));
+  }
+  return out.join(' ').replace(/\s+/g, ' ').trim();
+};
+const describe = (cls, name, alias) => {
+  const [s, e] = BOUNDS[cls];
+  const want = (alias ?? name).toLowerCase();
+  for (let i = s; i < e; i++) {
+    // A bold paragraph ("**Rage (Ex)** :"), or an italic one (the bard's performances).
+    const m =
+      /^\*\*([^*]+)\*\*/.exec(classLines[i].trim()) ?? /^_([^_]+)_\s*:/.exec(classLines[i].trim());
+    if (
+      m &&
+      clean(m[1])
+        .toLowerCase()
+        .replace(/\s*\((ex|su|sp)\)$/, '')
+        .startsWith(want)
+    )
+      return paragraphFrom(i, e);
+  }
+  report.push(`${cls}: no description for ${name}`);
+  return '';
+};
+// [name, level, alias in the text]
+const CLASS_FEATURES = {
+  Barbarian: [
+    ['Fast Movement', 1],
+    ['Rage', 1],
+    ['Rage Powers', 2],
+    ['Uncanny Dodge', 2],
+    ['Trap Sense', 3],
+    ['Improved Uncanny Dodge', 5],
+    ['Damage Reduction', 7],
+    ['Greater Rage', 11],
+    ['Indomitable Will', 14],
+    ['Tireless Rage', 17],
+    ['Mighty Rage', 20],
+  ],
+  Bard: [
+    ['Bardic Knowledge', 1],
+    ['Bardic Performance', 1],
+    ['Cantrips', 1],
+    ['Countersong', 1],
+    ['Distraction', 1],
+    ['Fascinate', 1],
+    ['Inspire Courage', 1],
+    ['Versatile Performance', 2],
+    ['Well-Versed', 2],
+    ['Inspire Competence', 3],
+    ['Lore Master', 5],
+    ['Suggestion', 6],
+    ['Dirge of Doom', 8],
+    ['Inspire Greatness', 9],
+    ['Jack-of-All-Trades', 10],
+    ['Soothing Performance', 12],
+    ['Frightening Tune', 14],
+    ['Inspire Heroics', 15],
+    ['Mass Suggestion', 18],
+    ['Deadly Performance', 20],
+  ],
+  Cleric: [
+    ['Aura', 1],
+    ['Channel Energy', 1],
+    ['Domains', 1],
+    ['Orisons', 1],
+    ['Spontaneous Casting', 1],
+  ],
+  Druid: [
+    ['Nature Bond', 1],
+    ['Nature Sense', 1],
+    ['Orisons', 1],
+    ['Wild Empathy', 1],
+    ['Woodland Stride', 2],
+    ['Trackless Step', 3],
+    ["Resist Nature's Lure", 4],
+    ['Wild Shape', 4],
+    ['Venom Immunity', 9],
+    ['A Thousand Faces', 13],
+    ['Timeless Body', 15],
+  ],
+  Fighter: [
+    ['Bonus Feats', 1],
+    ['Bravery', 2],
+    ['Armor Training', 3],
+    ['Weapon Training', 5],
+    ['Armor Mastery', 19],
+    ['Weapon Mastery', 20],
+  ],
+  Monk: [
+    ['AC Bonus', 1],
+    ['Bonus Feat', 1],
+    ['Flurry of Blows', 1],
+    ['Stunning Fist', 1],
+    ['Unarmed Strike', 1],
+    ['Evasion', 2],
+    ['Fast Movement', 3],
+    ['Maneuver Training', 3],
+    ['Still Mind', 3],
+    ['Ki Pool', 4],
+    ['Slow Fall', 4],
+    ['High Jump', 5],
+    ['Purity of Body', 5],
+    ['Wholeness of Body', 7],
+    ['Improved Evasion', 9],
+    ['Diamond Body', 11],
+    ['Abundant Step', 12],
+    ['Diamond Soul', 13],
+    ['Quivering Palm', 15],
+    ['Timeless Body', 17],
+    ['Tongue of the Sun and Moon', 17],
+    ['Empty Body', 19],
+    ['Perfect Self', 20],
+  ],
+  Paladin: [
+    ['Aura of Good', 1],
+    ['Detect Evil', 1],
+    ['Smite Evil', 1],
+    ['Divine Grace', 2],
+    ['Lay On Hands', 2],
+    ['Aura of Courage', 3],
+    ['Divine Health', 3],
+    ['Mercy', 3],
+    ['Channel Positive Energy', 4],
+    ['Divine Bond', 5],
+    ['Aura of Resolve', 8],
+    ['Aura of Justice', 11],
+    ['Aura of Faith', 14],
+    ['Aura of Righteousness', 17],
+    ['Holy Champion', 20],
+  ],
+  Ranger: [
+    ['Favored Enemy', 1],
+    ['Track', 1],
+    ['Wild Empathy', 1],
+    ['Combat Style Feat', 2, 'Combat Style'],
+    ['Endurance', 3],
+    ['Favored Terrain', 3],
+    ["Hunter's Bond", 4],
+    ['Woodland Stride', 7],
+    ['Swift Tracker', 8],
+    ['Evasion', 9],
+    ['Quarry', 11],
+    ['Camouflage', 12],
+    ['Improved Evasion', 16],
+    ['Hide in Plain Sight', 17],
+    ['Improved Quarry', 19],
+    ['Master Hunter', 20],
+  ],
+  Rogue: [
+    ['Sneak Attack', 1],
+    ['Trapfinding', 1],
+    ['Evasion', 2],
+    ['Rogue Talents', 2],
+    ['Trap Sense', 3],
+    ['Uncanny Dodge', 4],
+    ['Improved Uncanny Dodge', 8],
+    ['Advanced Talents', 10],
+    ['Master Strike', 20],
+  ],
+  Sorcerer: [
+    ['Bloodline', 1],
+    ['Cantrips', 1],
+    ['Eschew Materials', 1],
+  ],
+  Wizard: [
+    ['Arcane Bond', 1],
+    ['Arcane School', 1],
+    ['Cantrips', 1],
+    ['Scribe Scroll', 1],
+    ['Bonus Feats', 5],
+  ],
+};
+const features = [];
+for (const c of classes) {
+  const cls = texts[`${c.id}.name`];
+  c.grants = c.grants ?? [];
+  for (const [name, level, alias] of CLASS_FEATURES[cls]) {
+    const id = `features.${slug(cls)}-${slug(name)}`;
+    features.push({ id, type: 'feature', fields: { class: c.id, level }, effects: [] });
+    texts[`${id}.name`] = name;
+    const d = describe(cls, name, alias);
+    if (d) texts[`${id}.description`] = d;
+    c.grants.push({ item: id, when: `self.level >= ${level}` });
+  }
+}
+
+// The options of the class choices: `classOption` items, each with its kind and the class level
+// it needs (from "at least Nth level" in its text, or the level its list opens at).
+const options = [];
+const option = (kind, name, description, minLevel = 0, extra = {}) => {
+  const id = `options.${kind}-${slug(name)}`;
+  if (options.some((o) => o.id === id)) return;
+  options.push({
+    id,
+    type: 'classOption',
+    fields: { kind, minLevel, ...extra.fields },
+    ...(extra.effects ? { effects: extra.effects } : {}),
+  });
+  texts[`${id}.name`] = name;
+  if (description) texts[`${id}.description`] = description;
+};
+const italics = (cls, from, to, kind, levelOf = () => 0) => {
+  const [s, e] = BOUNDS[cls];
+  const a = classLines.findIndex((l, i) => i >= s && from.test(l));
+  const b = to ? classLines.findIndex((l, i) => i > a && to.test(l)) : e;
+  for (let i = a; i < (b < 0 ? e : b); i++) {
+    // "_Animal Fury (Ex)_ :", "_Bleeding Attack\* (Ex)_ :", "_Combat Trick_ :".
+    const m = /^_([^_]+?)\\?\*?(?:\s*\((Ex|Su|Sp)\))?_\s*:/.exec(classLines[i].trim());
+    if (!m) continue;
+    const text = paragraphFrom(i, e);
+    const at = /at least (\d+)(?:st|nd|rd|th) level/.exec(text);
+    option(kind, clean(m[1]).replace(/\*$/, ''), text, at ? Number(at[1]) : levelOf(i));
+  }
+};
+italics('Barbarian', /^\*\*Rage Powers/, /^\*\*Uncanny Dodge/, 'rage-power');
+italics('Rogue', /^\*\*Rogue Talents/, /^\*\*Advanced Talents/, 'rogue-talent');
+italics('Rogue', /^\*\*Advanced Talents/, /^\*\*Master Strike/, 'advanced-talent', () => 10);
+{
+  // Mercies: "• _Fatigued_ : …", each list opening at 3rd, 6th, 9th, 12th level.
+  const [s, e] = BOUNDS.Paladin;
+  let level = 3;
+  for (let i = s; i < e; i++) {
+    const l = classLines[i].trim();
+    const at = /^At (\d+)(?:st|nd|rd|th) level, a paladin adds/.exec(l);
+    if (at) level = Number(at[1]);
+    const m = /^• _([^_]+)_\s*:/.exec(l);
+    if (m) option('mercy', clean(m[1]), paragraphFrom(i, e), level);
+  }
+}
+// A section under a "# **Name Domain**" heading (domains, bloodlines, schools): its text.
+const sections = (cls, re, kind, nameOf = (n) => n, extra = () => ({})) => {
+  const [s, e] = BOUNDS[cls];
+  for (let i = s; i < e; i++) {
+    const m = re.exec(classLines[i].trim());
+    if (!m) continue;
+    const end = classLines.findIndex((l, j) => j > i && l.startsWith('# '));
+    const body = classLines
+      .slice(i + 1, end < 0 ? e : end)
+      .filter((l) => l.trim() && !/^Page \d+/.test(l.trim()) && !l.startsWith('|'));
+    const text = body.map(clean).join('\n\n').slice(0, 2500);
+    option(kind, nameOf(clean(m[1])), text, 0, extra(body));
+  }
+};
+sections('Cleric', /^# \*\*(.+) Domain\*\*$/, 'domain');
+sections('Wizard', /^# \*\*(.+) School\*\*$/, 'school');
+{
+  const [, e] = BOUNDS.Sorcerer;
+  const s = classLines.findIndex((l) => l.startsWith('# **Sorcerer Bloodlines'));
+  for (let i = s + 1; i < e; i++) {
+    const m = /^# \*\*([A-Z][a-z]+)\*\*$/.exec(classLines[i].trim());
+    if (!m) continue;
+    const end = classLines.findIndex((l, j) => j > i && /^# \*\*[A-Z][a-z]+\*\*$/.test(l));
+    const body = classLines
+      .slice(i + 1, end < 0 ? e : end)
+      .filter((l) => l.trim() && !/^Page \d+/.test(l.trim()) && !l.startsWith('|'));
+    // Its class skill: "## **Class Skill** : Knowledge (planes)."
+    const skillLine = body.map(clean).find((l) => /^Class Skill ?:/.test(l));
+    // "Knowledge (any one)" (arcane): Knowledge (arcana) here.
+    const skillName = skillLine
+      ?.replace(/^Class Skill ?:\s*/, '')
+      .replace(/\.$/, '')
+      .replace('(any one)', '(arcana)');
+    const key = skillName ? skillKey(skillName)[0] : undefined;
+    option(
+      'bloodline',
+      clean(m[1]),
+      body.map(clean).join('\n\n').slice(0, 2500),
+      0,
+      key ? { effects: [{ target: `skills.${key}.classSkill`, op: 'set', value: true }] } : {},
+    );
+  }
+}
+// The words of a weapon's name in any order ("dwarven waraxe" is "Waraxe, dwarven").
+const words = (n) =>
+  n.toLowerCase().replace(/[(),]/g, ' ').split(/\s+/).filter(Boolean).toSorted().join(' ');
+{
+  // Weapon groups: "_Axes_ : battleaxe, dwarven waraxe, …".
+  const [s, e] = BOUNDS.Fighter;
+  const a = classLines.findIndex((l, i) => i >= s && l.startsWith('**Weapon Training'));
+  const b = classLines.findIndex((l, i) => i > a && l.startsWith('**Armor Mastery'));
+  const text = classLines.slice(a, b < 0 ? e : b).join(' ');
+  const byWords = new Map(weapons.map((w) => [words(texts[`${w.id}.name`]), w]));
+  for (const [, g, list] of text.matchAll(/_([A-Z][A-Za-z, ]+)_\s*:\s*([^_]+)/g)) {
+    const group = slug(g.split(', ').toReversed().join(' '));
+    for (const n of list
+      .replace(/\band\b/g, ',')
+      .replace(/\.\s*$/, '')
+      .split(',')
+      .map((x) => x.trim())
+      .filter(Boolean)) {
+      const w = byWords.get(words(n)) ?? byWords.get(words(n.replace(/s$/, '')));
+      if (w) w.tags = [...new Set([...w.tags, `group.${group}`])];
+      else if (
+        !/shield|spiked|natural|net|ranseur|bardiche|sling staff|javelin|throwing|bola|dart|trident/.test(
+          n,
+        )
+      )
+        report.push(`weapon group ${group}: no weapon ${n}`);
+    }
+    option(
+      'weapon-group',
+      g.split(', ').toReversed().join(' '),
+      `${clean(g)}: ${clean(list)}`.trim(),
+    );
+  }
+}
+{
+  // Favored enemies (Table 3–12) and terrains (3–14): one option each.
+  const table = (re) => {
+    const s = classLines.findIndex((l) => re.test(l));
+    const rows = [];
+    for (
+      let i = s + 1;
+      i < classLines.length && (classLines[i].startsWith('|') || !classLines[i].trim());
+      i++
+    )
+      if (classLines[i].startsWith('|') && !/^\|\s*-/.test(classLines[i]))
+        rows.push(...classLines[i].split('|').slice(1, -1).map(clean));
+    return rows.filter((r) => r && !/^Type \(Subtype\)$/.test(r));
+  };
+  for (const n of table(/^_Table 3-12/)) option('favored-enemy', n, '');
+  for (const n of table(/^_Table 3-14/)) option('favored-terrain', n.replace(/\s*\(.*$/, ''), n);
+}
+// Weapon groups declared as tags.
+const GROUPS = [
+  ...new Set(weapons.flatMap((w) => w.tags.filter((t) => t.startsWith('group.')))),
+].toSorted();
+
+// The classes' choices: options of a kind, a slot a level the class gains one at; the bonds
+// (nature, divine, hunter's, arcane) as options of their own; the free and bonus feats.
+const BONDS = {
+  'nature-bond': [
+    [
+      'Animal companion',
+      'An animal companion that advances with the druid (the companion rules come later).',
+    ],
+    [
+      'Domain',
+      'A cleric domain: Air, Animal, Earth, Fire, Plant, Water or Weather (its powers as the domain says).',
+    ],
+  ],
+  'divine-bond': [
+    ['Weapon', 'A celestial spirit enhances a weapon (+1 at 5th level, +1 every three levels).'],
+    ['Mount', 'A celestial mount, a loyal steed.'],
+  ],
+  'hunters-bond': [
+    ['Companions', 'Half the favored enemy bonus to allies within 30 ft. as a move action.'],
+    ['Animal companion', 'An animal companion at the ranger level −3.'],
+  ],
+  'arcane-bond': [
+    [
+      'Bonded object',
+      'An amulet, ring, staff, wand or weapon: a spell from the spellbook once a day.',
+    ],
+    ['Familiar', 'A familiar, an animal companion and servant.'],
+  ],
+};
+for (const [bond, list] of Object.entries(BONDS))
+  for (const [name, text] of list)
+    option(
+      'bond',
+      `${bond.replace(/s?-bond$/, '')} ${name}`.replace(/^hunter /, "hunter's "),
+      text,
+    );
+const bondIds = (bond) =>
+  options
+    .filter((o) => o.id.startsWith(`options.bond-${slug(bond.replace(/s?-bond$/, ''))}`))
+    .map((o) => o.id);
+const kindOf = (kind) => ({ type: 'classOption', where: `item.kind == '${kind}'` });
+const levelSlots = (from, step, to = 20) =>
+  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+const CLASS_CHOICES = {
+  Barbarian: [
+    {
+      id: 'rage-power',
+      slots: levelSlots(2, 2),
+      when: 'self.level >= slot',
+      unique: 'rage-powers',
+      from: kindOf('rage-power'),
+      eligible: 'self.level >= item.minLevel',
+      recommend: 'options[0]',
+    },
+  ],
+  Cleric: [
+    { id: 'domains', pick: 2, unique: 'domains', from: kindOf('domain'), recommend: 'options[0]' },
+  ],
+  Druid: [
+    {
+      id: 'nature-bond',
+      from: {
+        items: [
+          ...bondIds('nature-bond'),
+          ...['air', 'animal', 'earth', 'fire', 'plant', 'water', 'weather'].map(
+            (d) => `options.domain-${d}`,
+          ),
+        ],
+      },
+      recommend: 'options[0]',
+    },
+  ],
+  Fighter: [
+    {
+      id: 'weapon-training',
+      slots: [5, 9, 13, 17],
+      when: 'self.level >= slot',
+      unique: 'weapon-groups',
+      from: kindOf('weapon-group'),
+      recommend: 'options[0]',
+    },
+  ],
+  Monk: [],
+  Paladin: [
+    {
+      id: 'mercy',
+      slots: levelSlots(3, 3, 18),
+      when: 'self.level >= slot',
+      unique: 'mercies',
+      from: kindOf('mercy'),
+      eligible: 'self.level >= item.minLevel',
+      recommend: 'options[0]',
+    },
+    {
+      id: 'divine-bond',
+      when: 'self.level >= 5',
+      from: { items: bondIds('divine-bond') },
+      recommend: 'options[0]',
+    },
+  ],
+  Ranger: [
+    {
+      id: 'favored-enemy',
+      slots: [1, 5, 10, 15, 20],
+      when: 'self.level >= slot',
+      unique: 'favored-enemies',
+      from: kindOf('favored-enemy'),
+      recommend: 'options[0]',
+    },
+    {
+      id: 'favored-terrain',
+      slots: [3, 8, 13, 18],
+      when: 'self.level >= slot',
+      unique: 'favored-terrains',
+      from: kindOf('favored-terrain'),
+      recommend: 'options[0]',
+    },
+    {
+      id: 'combat-style',
+      when: 'self.level >= 2',
+      from: { values: ['archery', 'two-weapon'] },
+      recommend: "'archery'",
+    },
+    {
+      id: 'hunters-bond',
+      when: 'self.level >= 4',
+      from: { items: bondIds('hunters-bond') },
+      recommend: 'options[0]',
+    },
+  ],
+  Rogue: [
+    {
+      id: 'rogue-talent',
+      slots: levelSlots(2, 2),
+      when: 'self.level >= slot',
+      unique: 'rogue-talents',
+      from: { type: 'classOption', where: "item.kind in ['rogue-talent', 'advanced-talent']" },
+      eligible: "item.kind == 'rogue-talent' || slot >= 10",
+      recommend: 'options[0]',
+    },
+  ],
+  Sorcerer: [{ id: 'bloodline', from: kindOf('bloodline'), recommend: 'options[0]' }],
+  Wizard: [
+    {
+      id: 'arcane-school',
+      from: kindOf('school'),
+      recommend: '(filterList(options, x == @options.school-universalist) + options)[0]',
+    },
+    { id: 'arcane-bond', from: { items: bondIds('arcane-bond') }, recommend: 'options[0]' },
+  ],
+};
+const textOf = {
+  'rage-power': 'Rage power (level {slot})',
+  domains: 'Domains',
+  'nature-bond': 'Nature bond',
+  'weapon-training': 'Weapon training (level {slot})',
+  mercy: 'Mercy (level {slot})',
+  'divine-bond': 'Divine bond',
+  'favored-enemy': 'Favored enemy (level {slot})',
+  'favored-terrain': 'Favored terrain (level {slot})',
+  'combat-style': 'Combat style',
+  'hunters-bond': "Hunter's bond",
+  'rogue-talent': 'Rogue talent (level {slot})',
+  bloodline: 'Bloodline',
+  'arcane-school': 'Arcane school',
+  'arcane-bond': 'Arcane bond',
+};
+// The monk's, ranger's and wizard's bonus feats: from a list (the monk's and ranger's
+// ignoring prerequisites), by the slot's level.
+const F = (list) => list.map((n) => `feats.${slug(n)}`);
+const MONK_FEATS = [
+  F([
+    'Catch Off-Guard',
+    'Combat Reflexes',
+    'Deflect Arrows',
+    'Dodge',
+    'Improved Grapple',
+    'Scorpion Style',
+    'Throw Anything',
+  ]),
+  F([
+    "Gorgon's Fist",
+    'Improved Bull Rush',
+    'Improved Disarm',
+    'Improved Feint',
+    'Improved Trip',
+    'Mobility',
+  ]),
+  F(['Improved Critical', "Medusa's Wrath", 'Snatch Arrows', 'Spring Attack']),
+];
+const STYLE_FEATS = {
+  archery: [
+    F(['Far Shot', 'Point-Blank Shot', 'Precise Shot', 'Rapid Shot']),
+    F(['Improved Precise Shot', 'Manyshot']),
+    F(['Pinpoint Targeting', 'Shot on the Run']),
+  ],
+  'two-weapon': [
+    F(['Double Slice', 'Improved Shield Bash', 'Quick Draw', 'Two-Weapon Fighting']),
+    F(['Improved Two-Weapon Fighting', 'Two-Weapon Defense']),
+    F(['Greater Two-Weapon Fighting', 'Two-Weapon Rend']),
+  ],
+};
+const listFormula = (lists, at) =>
+  lists
+    .map((l, i) => `(slot >= ${at[i]} && item.id in [${l.map((x) => '@' + x).join(', ')}])`)
+    .join(' || ');
+for (const l of [...MONK_FEATS, ...Object.values(STYLE_FEATS).flat()].flat())
+  if (!feats.some((f) => f.id === l)) report.push(`no feat ${l}`);
+CLASS_CHOICES.Monk.push({
+  id: 'bonus-feat',
+  slots: [1, 2, 6, 10, 14, 18],
+  when: 'self.level >= slot',
+  addAs: 'copy',
+  from: { type: 'feat' },
+  eligible: `(${listFormula(MONK_FEATS, [1, 6, 10])}) && (!(item.id in feats.held) || item.id in choice.picks)`,
+  recommend: '(filterList(options, !(x in feats.held)) + options)[0]',
+});
+textOf['bonus-feat'] = 'Bonus feat (level {slot})';
+CLASS_CHOICES.Ranger.push({
+  id: 'style-feat',
+  slots: [2, 6, 10, 14, 18],
+  when: 'self.level >= slot',
+  addAs: 'copy',
+  from: { type: 'feat' },
+  eligible: `((picksOf('combat-style') + ['archery'])[0] == 'archery' && (${listFormula(STYLE_FEATS.archery, [2, 6, 10])}) || (picksOf('combat-style') + ['archery'])[0] == 'two-weapon' && (${listFormula(STYLE_FEATS['two-weapon'], [2, 6, 10])})) && (!(item.id in feats.held) || item.id in choice.picks)`,
+  recommend: '(filterList(options, !(x in feats.held)) + options)[0]',
+});
+textOf['style-feat'] = 'Combat style feat (level {slot})';
+CLASS_CHOICES.Wizard.push({
+  id: 'bonus-feat',
+  slots: [5, 10, 15, 20],
+  when: 'self.level >= slot',
+  addAs: 'copy',
+  from: {
+    type: 'feat',
+    where: "item.category in ['metamagic', 'item-creation'] || item.id == @feats.spell-mastery",
+  },
+  eligible: FEAT_ELIGIBLE,
+  recommend: '(filterList(options, !(x in feats.held)) + options)[0]',
+});
+// The feats a class gives: the monk's Improved Unarmed Strike and Stunning Fist, the ranger's
+// Endurance (3rd), the sorcerer's Eschew Materials, the wizard's Scribe Scroll.
+const FREE_FEATS = {
+  Monk: [
+    ['improved-unarmed-strike', 1],
+    ['stunning-fist', 1],
+  ],
+  Ranger: [['endurance', 3]],
+  Sorcerer: [['eschew-materials', 1]],
+  Wizard: [['scribe-scroll', 1]],
+};
+for (const c of classes) {
+  const cls = texts[`${c.id}.name`];
+  for (const ch of CLASS_CHOICES[cls] ?? []) {
+    c.choices = [...(c.choices ?? []), ch];
+    texts[`${c.id}.choices.${ch.id}.prompt`] = textOf[ch.id] ?? ch.id;
+    if (ch.from.values)
+      for (const v of ch.from.values)
+        texts[`${c.id}.choices.${ch.id}.options.${v}.name`] = {
+          archery: 'Archery',
+          'two-weapon': 'Two-weapon combat',
+        }[v];
+  }
+  for (const [feat, level] of FREE_FEATS[cls] ?? [])
+    c.grants.push({
+      item: `feats.${feat}`,
+      when: `self.level >= ${level}`,
+      waivePrerequisites: true,
+    });
+}
+// Weapon training: a group's bonus, +1 the slot it was picked at and +1 for each later slot
+// reached (the earliest group gains the new +1; the book lets the fighter pick which).
+const fighter = classes.find((c) => c.id === 'classes.fighter');
+const camelGroup = (g) => camel(g.replace(/^blades-(.+)$/, '$1-blades'));
+for (const g of GROUPS) {
+  const key = g.slice('group.'.length);
+  const opt = `options.weapon-group-${key}`;
+  if (!options.some((o) => o.id === opt)) report.push(`no option ${opt}`);
+  const slots = [5, 9, 13, 17];
+  const value = slots
+    .map(
+      (s, k) =>
+        `(@${opt} in picksOf('weapon-training-${s}') ? 1${slots
+          .slice(k + 1)
+          .map((t) => ` + (self.level >= ${t} ? 1 : 0)`)
+          .join('')} : 0)`,
+    )
+    .join(' + ');
+  fighter.effects.push({ target: `weaponTraining.${camelGroup(key)}`, op: 'add', value });
+}
+
+// Racial traits with a number (chapter 2): vision; saves against poison, spells, enchantment,
+// illusion, fear; stability (+4 CMD against bull rush and trip); defensive training (+4 dodge AC
+// against giants); hatred (+1 attack against the race's foes); gnomes' obsessive (+2 to a Craft
+// or Profession).
+const RACIAL = {
+  Dwarf: [
+    ['senses.vision', 'set', 'darkvision'],
+    ['saves.vs.poison', 'add', 2],
+    ['saves.vs.spells', 'add', 2],
+    ['cmd.bullRush', 'add', 4],
+    ['cmd.trip', 'add', 4],
+    ['ac.vsGiants', 'add', 4],
+    ['attack.vsHated', 'add', 1],
+  ],
+  Elf: [
+    ['senses.vision', 'set', 'low-light'],
+    ['saves.vs.enchantment', 'add', 2],
+  ],
+  Gnome: [
+    ['senses.vision', 'set', 'low-light'],
+    ['saves.vs.illusion', 'add', 2],
+    ['ac.vsGiants', 'add', 4],
+    ['attack.vsHated', 'add', 1],
+  ],
+  'Half-elf': [
+    ['senses.vision', 'set', 'low-light'],
+    ['saves.vs.enchantment', 'add', 2],
+  ],
+  'Half-orc': [['senses.vision', 'set', 'darkvision']],
+  Halfling: [['saves.vs.fear', 'add', 2]],
+  Human: [],
+};
+for (const r of races) {
+  for (const [target, op, v] of RACIAL[texts[`${r.id}.name`]])
+    r.effects.push({ target, op, value: typeof v === 'string' ? `'${v}'` : v });
+  if (r.id === 'races.gnome') {
+    r.choices = [
+      ...(r.choices ?? []),
+      {
+        id: 'obsessive',
+        recommend: 'options[0]',
+        from: {
+          options: [
+            { id: 'craft', effects: [{ target: 'skills.craft.bonus', op: 'add', value: 2 }] },
+            {
+              id: 'profession',
+              effects: [{ target: 'skills.profession.bonus', op: 'add', value: 2 }],
+            },
+          ],
+        },
+      },
+    ];
+    texts['races.gnome.choices.obsessive.prompt'] = 'Obsessive: +2 to which skill?';
+    texts['races.gnome.choices.obsessive.options.craft.name'] = 'Craft';
+    texts['races.gnome.choices.obsessive.options.profession.name'] = 'Profession';
+  }
+}
+
 // --- Writing ---------------------------------------------------------------------------------------
 const write = (folder, list) => {
   rmSync(`${PACK}/content/${folder}`, { recursive: true, force: true });
@@ -1460,6 +2187,8 @@ write('weapons', weapons);
 write('armor', armor);
 write('gear', gear);
 write('feats', feats);
+write('features', features);
+write('options', options);
 writeFileSync(
   `${PACK}/rules/feat-slots.yaml`,
   '# The feat choices (chapter 5), generated by scripts/extensions/PF1_SRD/srd-import.mjs: a slot a\n' +
@@ -1484,6 +2213,6 @@ writeFileSync(
     stringify(texts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 console.log(
-  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats`,
+  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options`,
 );
 if (report.length) console.log(report.join('\n'));

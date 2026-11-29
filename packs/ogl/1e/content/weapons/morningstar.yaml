@@ -3,6 +3,7 @@ type: weapon
 tags:
   - simple
   - melee
+  - group.flails
 fields:
   category: simple
   use: one-handed

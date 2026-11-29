@@ -1,0 +1,6 @@
+id: features.monk-abundant-step
+type: feature
+fields:
+  class: classes.monk
+  level: 12
+effects: []

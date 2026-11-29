@@ -1,0 +1,6 @@
+id: features.monk-bonus-feat
+type: feature
+fields:
+  class: classes.monk
+  level: 1
+effects: []

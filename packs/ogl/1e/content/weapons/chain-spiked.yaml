@@ -7,6 +7,7 @@ tags:
   - disarm
   - trip
   - finesse
+  - group.flails
 fields:
   category: exotic
   use: two-handed

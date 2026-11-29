@@ -45,3 +45,9 @@ effects:
     value:
       item: weapons.curve-blade-elven
     when: proficiency.martial
+  - target: senses.vision
+    op: set
+    value: "'low-light'"
+  - target: saves.vs.enchantment
+    op: add
+    value: 2

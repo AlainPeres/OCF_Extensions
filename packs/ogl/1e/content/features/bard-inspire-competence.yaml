@@ -1,0 +1,6 @@
+id: features.bard-inspire-competence
+type: feature
+fields:
+  class: classes.bard
+  level: 3
+effects: []

@@ -179,3 +179,44 @@ effects:
     op: grant
     value:
       item: weapons.whip
+grants:
+  - item: features.bard-bardic-knowledge
+    when: self.level >= 1
+  - item: features.bard-bardic-performance
+    when: self.level >= 1
+  - item: features.bard-cantrips
+    when: self.level >= 1
+  - item: features.bard-countersong
+    when: self.level >= 1
+  - item: features.bard-distraction
+    when: self.level >= 1
+  - item: features.bard-fascinate
+    when: self.level >= 1
+  - item: features.bard-inspire-courage
+    when: self.level >= 1
+  - item: features.bard-versatile-performance
+    when: self.level >= 2
+  - item: features.bard-well-versed
+    when: self.level >= 2
+  - item: features.bard-inspire-competence
+    when: self.level >= 3
+  - item: features.bard-lore-master
+    when: self.level >= 5
+  - item: features.bard-suggestion
+    when: self.level >= 6
+  - item: features.bard-dirge-of-doom
+    when: self.level >= 8
+  - item: features.bard-inspire-greatness
+    when: self.level >= 9
+  - item: features.bard-jack-of-all-trades
+    when: self.level >= 10
+  - item: features.bard-soothing-performance
+    when: self.level >= 12
+  - item: features.bard-frightening-tune
+    when: self.level >= 14
+  - item: features.bard-inspire-heroics
+    when: self.level >= 15
+  - item: features.bard-mass-suggestion
+    when: self.level >= 18
+  - item: features.bard-deadly-performance
+    when: self.level >= 20

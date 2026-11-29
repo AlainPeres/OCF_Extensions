@@ -1,0 +1,6 @@
+id: features.fighter-weapon-training
+type: feature
+fields:
+  class: classes.fighter
+  level: 5
+effects: []

@@ -4,6 +4,7 @@ tags:
   - martial
   - melee
   - two-handed
+  - group.hammers
 fields:
   category: martial
   use: two-handed

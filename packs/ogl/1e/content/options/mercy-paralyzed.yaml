@@ -1,0 +1,5 @@
+id: options.mercy-paralyzed
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 12

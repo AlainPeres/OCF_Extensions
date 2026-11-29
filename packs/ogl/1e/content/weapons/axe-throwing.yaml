@@ -5,6 +5,8 @@ tags:
   - melee
   - light
   - thrown
+  - group.axes
+  - group.thrown
 fields:
   category: martial
   use: light

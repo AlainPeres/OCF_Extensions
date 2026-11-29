@@ -6,6 +6,7 @@ tags:
   - light
   - disarm
   - monk
+  - group.monk
 fields:
   category: exotic
   use: light

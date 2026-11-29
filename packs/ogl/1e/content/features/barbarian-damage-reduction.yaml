@@ -1,0 +1,6 @@
+id: features.barbarian-damage-reduction
+type: feature
+fields:
+  class: classes.barbarian
+  level: 7
+effects: []

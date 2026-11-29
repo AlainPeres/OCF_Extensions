@@ -5,7 +5,8 @@ gives them. The document's trademarks are its publisher's Product Identity: this
 generic name (`pack.yaml` and `LICENSE` hold the license, its section 15 and the Product Identity
 statement).
 
-The first three lots hold the core of a character, its combat, its equipment and its feats:
+The first four lots hold the core of a character, its combat, its equipment, its feats and its
+class features:
 
 - six ability scores (point buy at 10, 15, 20 or 25 points, or 4d6 drop the lowest, 3d6 or
   2d6 + 6), their modifiers, an increase every 4th level;
@@ -35,8 +36,16 @@ The first three lots hold the core of a character, its combat, its equipment and
   saves, initiative, Toughness, Dodge, proficiencies, maneuvers, Weapon Focus and
   Specialization, Improved Critical, Weapon Finesse, Two-Weapon Fighting, Power Attack, Deadly
   Aim, Point-Blank and Rapid Shot, Vital Strike, Combat Expertise…), the others as text;
+- 124 class features granted by level, with their descriptions, and the classes' choices (rage
+  powers, rogue talents, mercies, domains, bloodlines, schools, bonds, weapon groups, favored
+  enemies and terrains, the monk's, ranger's and wizard's bonus feats); daily resources (rage,
+  performance, channel energy, lay on hands, smite, wild shape, ki, stunning fist) and rest;
+  rage, inspire courage and smite evil as toggles; sneak attack, weapon and armor training,
+  bravery, the monk's AC, unarmed damage and speed, divine grace, trap sense, damage reduction;
+  saves against fear, poison, spells and the like; the racial traits' numbers;
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
   kit per class, and level-up.
 
-Not yet modelled: class features, spells and magic items, masterwork items and special
-materials, prestige and NPC classes, conditions, the racial traits beyond their numbers.
+Not yet modelled: spells and magic items, the powers of domains, bloodlines and schools, animal
+companions and familiars, flurry of blows, masterwork items and special materials, prestige and
+NPC classes, conditions.

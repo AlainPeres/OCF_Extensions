@@ -94,6 +94,7 @@ fields:
   feat.unarmed: { type: integer, formula: 0 }
   feat.criticalFocus: { type: integer, formula: 0 }
   feat.vitalStrike: { type: integer, formula: 0 }
+  feat.stunningFist: { type: integer, formula: 0 }
 
   # Power Attack, Deadly Aim and Combat Expertise trade this much attack (1, +1 every 4 points of
   # base attack bonus).

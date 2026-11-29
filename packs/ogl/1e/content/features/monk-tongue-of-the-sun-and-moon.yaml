@@ -1,0 +1,6 @@
+id: features.monk-tongue-of-the-sun-and-moon
+type: feature
+fields:
+  class: classes.monk
+  level: 17
+effects: []

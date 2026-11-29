@@ -1,0 +1,5 @@
+id: options.favored-enemy-outsider-fire
+type: classOption
+fields:
+  kind: favored-enemy
+  minLevel: 0

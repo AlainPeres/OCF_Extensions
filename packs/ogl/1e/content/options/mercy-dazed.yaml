@@ -1,0 +1,5 @@
+id: options.mercy-dazed
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 6

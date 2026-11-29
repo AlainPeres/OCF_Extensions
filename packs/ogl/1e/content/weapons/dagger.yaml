@@ -5,6 +5,8 @@ tags:
   - melee
   - light
   - thrown
+  - group.light-blades
+  - group.thrown
 fields:
   category: simple
   use: light

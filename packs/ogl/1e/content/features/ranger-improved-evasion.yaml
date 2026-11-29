@@ -1,0 +1,6 @@
+id: features.ranger-improved-evasion
+type: feature
+fields:
+  class: classes.ranger
+  level: 16
+effects: []

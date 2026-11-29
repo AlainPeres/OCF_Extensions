@@ -4,6 +4,8 @@ tags:
   - simple
   - melee
   - thrown
+  - group.spears
+  - group.thrown
 fields:
   category: simple
   use: one-handed

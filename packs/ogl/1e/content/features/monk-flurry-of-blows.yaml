@@ -1,0 +1,6 @@
+id: features.monk-flurry-of-blows
+type: feature
+fields:
+  class: classes.monk
+  level: 1
+effects: []

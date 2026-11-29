@@ -1,0 +1,5 @@
+id: options.favored-terrain-plains
+type: classOption
+fields:
+  kind: favored-terrain
+  minLevel: 0

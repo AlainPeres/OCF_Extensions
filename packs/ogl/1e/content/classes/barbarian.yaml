@@ -91,3 +91,46 @@ effects:
   - target: proficiency.shield
     op: set
     value: true
+grants:
+  - item: features.barbarian-fast-movement
+    when: self.level >= 1
+  - item: features.barbarian-rage
+    when: self.level >= 1
+  - item: features.barbarian-rage-powers
+    when: self.level >= 2
+  - item: features.barbarian-uncanny-dodge
+    when: self.level >= 2
+  - item: features.barbarian-trap-sense
+    when: self.level >= 3
+  - item: features.barbarian-improved-uncanny-dodge
+    when: self.level >= 5
+  - item: features.barbarian-damage-reduction
+    when: self.level >= 7
+  - item: features.barbarian-greater-rage
+    when: self.level >= 11
+  - item: features.barbarian-indomitable-will
+    when: self.level >= 14
+  - item: features.barbarian-tireless-rage
+    when: self.level >= 17
+  - item: features.barbarian-mighty-rage
+    when: self.level >= 20
+choices:
+  - id: rage-power
+    slots:
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      - 12
+      - 14
+      - 16
+      - 18
+      - 20
+    when: self.level >= slot
+    unique: rage-powers
+    from:
+      type: classOption
+      where: item.kind == 'rage-power'
+    eligible: self.level >= item.minLevel
+    recommend: options[0]

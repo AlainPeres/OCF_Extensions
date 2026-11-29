@@ -1,0 +1,6 @@
+id: features.bard-mass-suggestion
+type: feature
+fields:
+  class: classes.bard
+  level: 18
+effects: []

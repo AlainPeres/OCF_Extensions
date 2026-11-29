@@ -5,6 +5,8 @@ tags:
   - melee
   - two-handed
   - double
+  - group.heavy-blades
+  - group.double
 fields:
   category: exotic
   use: two-handed

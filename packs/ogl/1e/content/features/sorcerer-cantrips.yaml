@@ -1,0 +1,6 @@
+id: features.sorcerer-cantrips
+type: feature
+fields:
+  class: classes.sorcerer
+  level: 1
+effects: []

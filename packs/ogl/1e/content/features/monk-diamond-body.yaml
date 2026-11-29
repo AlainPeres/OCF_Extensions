@@ -1,0 +1,6 @@
+id: features.monk-diamond-body
+type: feature
+fields:
+  class: classes.monk
+  level: 11
+effects: []

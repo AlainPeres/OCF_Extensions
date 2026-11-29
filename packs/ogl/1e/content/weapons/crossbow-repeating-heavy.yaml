@@ -3,6 +3,7 @@ type: weapon
 tags:
   - exotic
   - ranged
+  - group.crossbows
 fields:
   category: exotic
   use: ranged

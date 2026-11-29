@@ -3,6 +3,7 @@ type: weapon
 tags:
   - martial
   - melee
+  - group.hammers
 fields:
   category: martial
   use: one-handed

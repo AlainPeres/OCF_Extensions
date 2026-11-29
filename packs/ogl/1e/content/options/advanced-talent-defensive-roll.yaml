@@ -1,0 +1,5 @@
+id: options.advanced-talent-defensive-roll
+type: classOption
+fields:
+  kind: advanced-talent
+  minLevel: 10

@@ -1,0 +1,6 @@
+id: features.wizard-cantrips
+type: feature
+fields:
+  class: classes.wizard
+  level: 1
+effects: []

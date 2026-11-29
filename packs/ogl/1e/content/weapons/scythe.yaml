@@ -5,6 +5,7 @@ tags:
   - melee
   - two-handed
   - trip
+  - group.heavy-blades
 fields:
   category: martial
   use: two-handed

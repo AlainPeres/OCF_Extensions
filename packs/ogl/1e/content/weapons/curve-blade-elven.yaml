@@ -5,6 +5,7 @@ tags:
   - melee
   - two-handed
   - finesse
+  - group.heavy-blades
 fields:
   category: exotic
   use: two-handed

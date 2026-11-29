@@ -6,6 +6,7 @@ tags:
   - two-handed
   - double
   - trip
+  - group.double
 fields:
   category: exotic
   use: two-handed

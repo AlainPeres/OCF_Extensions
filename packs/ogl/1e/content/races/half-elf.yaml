@@ -7,6 +7,12 @@ effects:
   - target: skills.perception.bonus
     op: add
     value: 2
+  - target: senses.vision
+    op: set
+    value: "'low-light'"
+  - target: saves.vs.enchantment
+    op: add
+    value: 2
 choices:
   - id: ability-bonus
     recommend: sortList(options, -fieldOf('abilities.{ability}.base', x))[0]

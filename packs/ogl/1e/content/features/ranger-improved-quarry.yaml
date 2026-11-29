@@ -1,0 +1,6 @@
+id: features.ranger-improved-quarry
+type: feature
+fields:
+  class: classes.ranger
+  level: 19
+effects: []

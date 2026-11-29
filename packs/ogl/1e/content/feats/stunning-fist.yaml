@@ -9,3 +9,7 @@ fields:
   minBab: 8
   requires:
     - feats.improved-unarmed-strike
+effects:
+  - target: feat.stunningFist
+    op: add
+    value: 1

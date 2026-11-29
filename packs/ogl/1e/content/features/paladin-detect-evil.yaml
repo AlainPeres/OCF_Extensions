@@ -1,0 +1,6 @@
+id: features.paladin-detect-evil
+type: feature
+fields:
+  class: classes.paladin
+  level: 1
+effects: []

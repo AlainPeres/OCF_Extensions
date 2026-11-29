@@ -102,3 +102,22 @@ effects:
   - target: proficiency.shield
     op: set
     value: true
+grants:
+  - item: features.cleric-aura
+    when: self.level >= 1
+  - item: features.cleric-channel-energy
+    when: self.level >= 1
+  - item: features.cleric-domains
+    when: self.level >= 1
+  - item: features.cleric-orisons
+    when: self.level >= 1
+  - item: features.cleric-spontaneous-casting
+    when: self.level >= 1
+choices:
+  - id: domains
+    pick: 2
+    unique: domains
+    from:
+      type: classOption
+      where: item.kind == 'domain'
+    recommend: options[0]

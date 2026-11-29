@@ -156,3 +156,77 @@ effects:
     op: grant
     value:
       item: weapons.spear
+grants:
+  - item: features.monk-ac-bonus
+    when: self.level >= 1
+  - item: features.monk-bonus-feat
+    when: self.level >= 1
+  - item: features.monk-flurry-of-blows
+    when: self.level >= 1
+  - item: features.monk-stunning-fist
+    when: self.level >= 1
+  - item: features.monk-unarmed-strike
+    when: self.level >= 1
+  - item: features.monk-evasion
+    when: self.level >= 2
+  - item: features.monk-fast-movement
+    when: self.level >= 3
+  - item: features.monk-maneuver-training
+    when: self.level >= 3
+  - item: features.monk-still-mind
+    when: self.level >= 3
+  - item: features.monk-ki-pool
+    when: self.level >= 4
+  - item: features.monk-slow-fall
+    when: self.level >= 4
+  - item: features.monk-high-jump
+    when: self.level >= 5
+  - item: features.monk-purity-of-body
+    when: self.level >= 5
+  - item: features.monk-wholeness-of-body
+    when: self.level >= 7
+  - item: features.monk-improved-evasion
+    when: self.level >= 9
+  - item: features.monk-diamond-body
+    when: self.level >= 11
+  - item: features.monk-abundant-step
+    when: self.level >= 12
+  - item: features.monk-diamond-soul
+    when: self.level >= 13
+  - item: features.monk-quivering-palm
+    when: self.level >= 15
+  - item: features.monk-timeless-body
+    when: self.level >= 17
+  - item: features.monk-tongue-of-the-sun-and-moon
+    when: self.level >= 17
+  - item: features.monk-empty-body
+    when: self.level >= 19
+  - item: features.monk-perfect-self
+    when: self.level >= 20
+  - item: feats.improved-unarmed-strike
+    when: self.level >= 1
+    waivePrerequisites: true
+  - item: feats.stunning-fist
+    when: self.level >= 1
+    waivePrerequisites: true
+choices:
+  - id: bonus-feat
+    slots:
+      - 1
+      - 2
+      - 6
+      - 10
+      - 14
+      - 18
+    when: self.level >= slot
+    addAs: copy
+    from:
+      type: feat
+    eligible: ((slot >= 1 && item.id in [@feats.catch-off-guard, @feats.combat-reflexes,
+      @feats.deflect-arrows, @feats.dodge, @feats.improved-grapple, @feats.scorpion-style,
+      @feats.throw-anything]) || (slot >= 6 && item.id in [@feats.gorgon-s-fist,
+      @feats.improved-bull-rush, @feats.improved-disarm, @feats.improved-feint,
+      @feats.improved-trip, @feats.mobility]) || (slot >= 10 && item.id in
+      [@feats.improved-critical, @feats.medusa-s-wrath, @feats.snatch-arrows,
+      @feats.spring-attack])) && (!(item.id in feats.held) || item.id in choice.picks)
+    recommend: (filterList(options, !(x in feats.held)) + options)[0]

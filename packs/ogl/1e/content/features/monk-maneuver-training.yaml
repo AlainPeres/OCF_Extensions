@@ -1,0 +1,6 @@
+id: features.monk-maneuver-training
+type: feature
+fields:
+  class: classes.monk
+  level: 3
+effects: []

@@ -1,0 +1,6 @@
+id: features.rogue-master-strike
+type: feature
+fields:
+  class: classes.rogue
+  level: 20
+effects: []

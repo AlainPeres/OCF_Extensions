@@ -1,0 +1,6 @@
+id: features.bard-deadly-performance
+type: feature
+fields:
+  class: classes.bard
+  level: 20
+effects: []

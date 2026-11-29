@@ -1,0 +1,6 @@
+id: features.paladin-holy-champion
+type: feature
+fields:
+  class: classes.paladin
+  level: 20
+effects: []

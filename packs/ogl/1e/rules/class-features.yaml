@@ -1,0 +1,511 @@
+# Class features (chapter 3) and racial traits (chapter 2): the `feature` type (a class grants
+# each at its level, with its description), the `classOption` type (what the classes' choices
+# offer: rage powers, rogue talents, mercies, domains, bloodlines, schools, bonds, weapon
+# groups, favored enemies and terrains), and what the sheet computes of them, by class level:
+# the daily resources (rage rounds, performance rounds, channel energy, lay on hands, smite
+# evil, wild shape, ki, stunning fist) and rest; saves against fear, poison, spells…; damage
+# reduction, spell resistance, senses; rage, inspire courage and smite evil as toggles; the
+# monk's AC bonus, unarmed damage, fast movement and maneuver training; armor and weapon
+# training; sneak attack; the bonuses to favored enemies and terrains.
+contentTypes:
+  feature:
+    grantOnly: true
+    copies: { max: 0 }
+    fields:
+      class: { type: id, of: class, required: true }
+      level: { type: integer, required: true }
+  classOption:
+    grantOnly: true
+    copies: { max: 0 }
+    fields:
+      kind:
+        type: enum
+        values:
+          [
+            rage-power,
+            rogue-talent,
+            advanced-talent,
+            mercy,
+            domain,
+            bloodline,
+            school,
+            bond,
+            weapon-group,
+            favored-enemy,
+            favored-terrain,
+          ]
+        required: true
+      # The class level it needs ("at least 8th level", the list it belongs to).
+      minLevel: { type: integer, default: 0 }
+
+families:
+  resource: [rage, performance, channel, layOnHands, smite, wildShape, ki, stunningFist]
+  threat: [fear, poison, disease, spells, enchantment, illusion, traps, fey]
+  group:
+    [
+      axes,
+      heavyBlades,
+      lightBlades,
+      bows,
+      close,
+      crossbows,
+      double,
+      flails,
+      hammers,
+      monk,
+      natural,
+      poleArms,
+      spears,
+      thrown,
+    ]
+
+fields:
+  # Daily resources: the uses (or rounds) a day, those spent, those left; rest renews them.
+  'daily.{resource}.max': { type: integer, formula: 0 }
+  'daily.{resource}.used': { type: integer, input: true, default: 0, min: 0 }
+  'daily.{resource}.left':
+    { type: integer, formula: 'max(0, daily.{resource}.max - daily.{resource}.used)' }
+
+  # Saving throws against a threat (the saving throw's `against`): fear, poison, disease,
+  # spells (and spell-like abilities), enchantments, illusions, traps, fey.
+  'saves.vs.{threat}': { type: integer, formula: 0 }
+  ac.vsTraps: { type: integer, formula: 0 }
+  # Defensive training (+4 dodge AC against giants), hatred (+1 attack against the race's
+  # foes), damage reduction (x/—), spell resistance, vision.
+  ac.vsGiants: { type: integer, formula: 0 }
+  attack.vsHated: { type: integer, formula: 0 }
+  dr.value: { type: integer, formula: 0 }
+  sr.value: { type: integer, formula: 0 }
+  senses.vision: { type: enum, values: [normal, low-light, darkvision], formula: "'normal'" }
+
+  # Barbarian: rage (+4 Strength and Constitution, +2 Will, −2 AC; greater rage +6/+3, mighty
+  # rage +8/+4), its rounds a day from Constitution before the rage.
+  rage.active: { type: boolean, input: true, default: false }
+  rage.bonus:
+    type: integer
+    formula: >-
+      !rage.active || classes.barbarian.level < 1 ? 0
+        : classes.barbarian.level >= 20 ? 8 : classes.barbarian.level >= 11 ? 6 : 4
+  # Bard: inspire courage (+1, +2 at 5th, +3 at 11th, +4 at 17th: attack, damage, saves
+  # against fear), the bard himself.
+  performance.courage: { type: boolean, input: true, default: false }
+  performance.courageBonus:
+    type: integer
+    formula: >-
+      classes.bard.level < 1 ? 0
+        : 1 + (classes.bard.level >= 5 ? 1 : 0) + (classes.bard.level >= 11 ? 1 : 0)
+          + (classes.bard.level >= 17 ? 1 : 0)
+  # Cleric and paladin: channel energy (dice, DC).
+  channel.level:
+    type: integer
+    formula: 'max(classes.cleric.level, classes.paladin.level >= 4 ? classes.paladin.level : 0)'
+  channel.dice: { type: integer, formula: 'ceil(channel.level / 2)' }
+  channel.dc: { type: integer, formula: '10 + floor(channel.level / 2) + abilities.cha.mod' }
+  # Paladin: smite evil (attack + Charisma, damage + paladin level, deflection AC + Charisma),
+  # lay on hands (half the level in d6).
+  smite.active: { type: boolean, input: true, default: false }
+  layOnHands.dice: { type: integer, formula: 'floor(classes.paladin.level / 2)' }
+  # Druid and ranger: wild empathy (d20 + level + Charisma).
+  wildEmpathy.bonus:
+    type: integer
+    formula: >-
+      classes.druid.level + classes.ranger.level > 0
+        ? classes.druid.level + classes.ranger.level + abilities.cha.mod : 0
+  # Ranger: track (half the level to Survival checks to follow tracks), the bonuses to the
+  # favored enemies and terrains picked at each slot (+2, and +2 to the earliest each time a
+  # new one comes).
+  track.bonus:
+    {
+      type: integer,
+      formula: 'classes.ranger.level > 0 ? max(1, floor(classes.ranger.level / 2)) : 0',
+    }
+  favoredEnemy.first:
+    type: integer
+    formula: >-
+      classes.ranger.level < 1 ? 0
+        : 2 + 2 * ((classes.ranger.level >= 5 ? 1 : 0) + (classes.ranger.level >= 10 ? 1 : 0)
+          + (classes.ranger.level >= 15 ? 1 : 0) + (classes.ranger.level >= 20 ? 1 : 0))
+  favoredTerrain.first:
+    type: integer
+    formula: >-
+      classes.ranger.level < 3 ? 0
+        : 2 + 2 * ((classes.ranger.level >= 8 ? 1 : 0) + (classes.ranger.level >= 13 ? 1 : 0)
+          + (classes.ranger.level >= 18 ? 1 : 0))
+  # Rogue: sneak attack dice, trapfinding (half the level to Perception for traps and to
+  # Disable Device).
+  sneakAttack.dice: { type: integer, formula: 'ceil(classes.rogue.level / 2)' }
+  trapfinding.bonus:
+    {
+      type: integer,
+      formula: 'classes.rogue.level > 0 ? max(1, floor(classes.rogue.level / 2)) : 0',
+    }
+  # Monk: the AC bonus (Wisdom, +1 every 4 levels) unarmored and unencumbered, the unarmed
+  # damage by level and size.
+  monk.unarmored:
+    type: boolean
+    formula: "classes.monk.level > 0 && ac.armor == 0 && ac.shield == 0 && carrying.load == 'light'"
+  monk.acBonus:
+    type: integer
+    formula: 'monk.unarmored ? max(0, abilities.wis.mod) + floor(classes.monk.level / 4) : 0'
+  monk.unarmedDamage:
+    type: dice
+    formula: >-
+      creature.size == 'small'
+        ? (classes.monk.level >= 20 ? 2d8 : classes.monk.level >= 16 ? 2d6
+          : classes.monk.level >= 12 ? 1d10 : classes.monk.level >= 8 ? 1d8
+          : classes.monk.level >= 4 ? 1d6 : 1d4)
+        : (classes.monk.level >= 20 ? 2d10 : classes.monk.level >= 16 ? 2d8
+          : classes.monk.level >= 12 ? 2d6 : classes.monk.level >= 8 ? 1d10
+          : classes.monk.level >= 4 ? 1d8 : 1d6)
+  # Fighter: armor training (+1 maximum Dexterity, −1 check penalty at 3rd, 7th, 11th, 15th;
+  # full speed in medium armor from 7th, heavy from 11th), weapon training by group (+1 attack
+  # and damage, +1 more to the earliest group at each new one).
+  armor.training:
+    type: integer
+    formula: 'classes.fighter.level >= 3 ? 1 + floor((classes.fighter.level - 3) / 4) : 0'
+  'weaponTraining.{group}': { type: integer, formula: 0 }
+
+effects:
+  # --- Barbarian ---
+  - { target: abilities.str.score, op: add, value: rage.bonus, when: rage.bonus > 0 }
+  - { target: abilities.con.score, op: add, value: rage.bonus, when: rage.bonus > 0 }
+  - { target: saves.will.total, op: add, value: 'floor(rage.bonus / 2)', when: rage.bonus > 0 }
+  - { target: ac.misc, op: add, value: -2, when: rage.bonus > 0 }
+  - target: saves.vs.enchantment
+    op: add
+    value: 4
+    when: classes.barbarian.level >= 14 && rage.bonus > 0
+  - target: daily.rage.max
+    op: set
+    value: >-
+      4 + floor((abilities.con.score - rage.bonus - 10) / 2) + 2 * (classes.barbarian.level - 1)
+    when: classes.barbarian.level >= 1
+  - target: speed.land
+    op: add
+    value: 10
+    when: >-
+      classes.barbarian.level >= 1 && armor.weight != 'heavy'
+        && !(carrying.load in ['heavy', 'overloaded'])
+  - target: dr.value
+    op: add
+    value: 'floor((classes.barbarian.level - 4) / 3)'
+    when: classes.barbarian.level >= 7
+  # Trap sense (barbarian and rogue, +1 every 3 levels): Reflex and AC against traps.
+  - target: saves.vs.traps
+    op: add
+    value: 'floor(classes.barbarian.level / 3) + floor(classes.rogue.level / 3)'
+  - target: ac.vsTraps
+    op: add
+    value: 'floor(classes.barbarian.level / 3) + floor(classes.rogue.level / 3)'
+
+  # --- Bard ---
+  - target: daily.performance.max
+    op: set
+    value: '4 + abilities.cha.mod + 2 * (classes.bard.level - 1)'
+    when: classes.bard.level >= 1
+  - target: attack.melee
+    op: add
+    value: performance.courageBonus
+    when: performance.courage && performance.courageBonus > 0
+  - target: attack.ranged
+    op: add
+    value: performance.courageBonus
+    when: performance.courage && performance.courageBonus > 0
+  - target: { rolls: [damage] }
+    op: add
+    value: performance.courageBonus
+    when: performance.courage && performance.courageBonus > 0
+  - target: saves.vs.fear
+    op: add
+    value: performance.courageBonus
+    when: performance.courage && performance.courageBonus > 0
+
+  # Bardic knowledge: half the bard level (at least 1) to every Knowledge.
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeDungeoneering.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeEngineering.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeGeography.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeHistory.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeLocal.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeNature.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeNobility.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgePlanes.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 'max(1, floor(classes.bard.level / 2))'
+    when: classes.bard.level >= 1
+  # Trapfinding: half the rogue level to Disable Device (and to Perception to find traps).
+  - {
+      target: skills.disableDevice.bonus,
+      op: add,
+      value: trapfinding.bonus,
+      when: trapfinding.bonus > 0,
+    }
+
+  # --- Cleric and paladin ---
+  - target: daily.channel.max
+    op: set
+    value: '3 + abilities.cha.mod'
+    when: classes.cleric.level >= 1
+
+  # --- Druid ---
+  - { target: skills.knowledgeNature.bonus, op: add, value: 2, when: classes.druid.level >= 1 }
+  - { target: skills.survival.bonus, op: add, value: 2, when: classes.druid.level >= 1 }
+  - { target: saves.vs.fey, op: add, value: 4, when: classes.druid.level >= 4 }
+  - target: daily.wildShape.max
+    op: set
+    value: 'floor((classes.druid.level - 2) / 2)'
+    when: classes.druid.level >= 4
+
+  # --- Fighter ---
+  - target: saves.vs.fear
+    op: add
+    value: 'floor((classes.fighter.level + 2) / 4)'
+    when: classes.fighter.level >= 2
+  - target: dr.value
+    op: add
+    value: 5
+    when: classes.fighter.level >= 19 && (ac.armor > 0 || ac.shield > 0)
+
+  # --- Monk ---
+  - { target: ac.misc, op: add, value: monk.acBonus, when: monk.acBonus > 0 }
+  - { target: cmd.total, op: add, value: monk.acBonus, when: monk.acBonus > 0 }
+  - target: speed.land
+    op: add
+    value: '10 * floor(classes.monk.level / 3)'
+    when: monk.unarmored && classes.monk.level >= 3
+  # Maneuver training: the monk level instead of the base attack the monk levels give.
+  - target: cmb.total
+    op: add
+    value: 'classes.monk.level - floor(classes.monk.level * 3 / 4)'
+    when: classes.monk.level >= 3
+  - { target: saves.vs.enchantment, op: add, value: 2, when: classes.monk.level >= 3 }
+  - target: daily.ki.max
+    op: set
+    value: 'floor(classes.monk.level / 2) + abilities.wis.mod'
+    when: classes.monk.level >= 4
+  - target: daily.stunningFist.max
+    op: set
+    value: 'classes.monk.level + floor((level.total - classes.monk.level) / 4)'
+    when: classes.monk.level >= 1
+  - target: daily.stunningFist.max
+    op: set
+    value: 'floor(level.total / 4)'
+    when: classes.monk.level == 0 && feat.stunningFist > 0
+  - { target: sr.value, op: set, value: classes.monk.level + 10, when: classes.monk.level >= 13 }
+
+  # --- Paladin ---
+  - target: daily.smite.max
+    op: set
+    value: 'floor((classes.paladin.level + 2) / 3)'
+    when: classes.paladin.level >= 1
+  - target: saves.fort.total
+    op: add
+    value: 'max(0, abilities.cha.mod)'
+    when: classes.paladin.level >= 2
+  - target: saves.ref.total
+    op: add
+    value: 'max(0, abilities.cha.mod)'
+    when: classes.paladin.level >= 2
+  - target: saves.will.total
+    op: add
+    value: 'max(0, abilities.cha.mod)'
+    when: classes.paladin.level >= 2
+  - target: daily.layOnHands.max
+    op: set
+    value: 'floor(classes.paladin.level / 2) + abilities.cha.mod'
+    when: classes.paladin.level >= 2
+  - target: ac.deflection
+    op: add
+    value: 'max(0, abilities.cha.mod)'
+    when: smite.active && classes.paladin.level >= 1
+
+actions:
+  # Spend a daily resource: a use, or rounds (rage, performance), or ki points.
+  - id: use-resource
+    tags: [class]
+    params:
+      resource:
+        type: enum
+        values: [rage, performance, channel, lay-on-hands, smite, wild-shape, ki, stunning-fist]
+      amount: { type: integer, default: 1, min: 1 }
+    results: [used, none-left]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              left: >-
+                params.resource == 'rage' ? daily.rage.left
+                  : params.resource == 'performance' ? daily.performance.left
+                  : params.resource == 'channel' ? daily.channel.left
+                  : params.resource == 'lay-on-hands' ? daily.layOnHands.left
+                  : params.resource == 'smite' ? daily.smite.left
+                  : params.resource == 'wild-shape' ? daily.wildShape.left
+                  : params.resource == 'ki' ? daily.ki.left : daily.stunningFist.left
+      - id: none
+        kind: outcome
+        when: flags.left < params.amount
+        result: "'none-left'"
+        data:
+          left: flags.left
+      - id: spend
+        kind: changes
+        changes:
+          - type: adjust
+            when: "params.resource == 'rage'"
+            field: daily.rage.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'performance'"
+            field: daily.performance.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'channel'"
+            field: daily.channel.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'lay-on-hands'"
+            field: daily.layOnHands.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'smite'"
+            field: daily.smite.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'wild-shape'"
+            field: daily.wildShape.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'ki'"
+            field: daily.ki.used
+            by: params.amount
+          - type: adjust
+            when: "params.resource == 'stunning-fist'"
+            field: daily.stunningFist.used
+            by: params.amount
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data:
+          left: flags.left - params.amount
+
+  # Channel energy (a cleric's use, or two of a paladin's lay on hands): the dice healed or
+  # dealt, and the save DC.
+  - id: channel-energy
+    tags: [class]
+    available: channel.level > 0
+    results: [channeled, none-left]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cleric: classes.cleric.level > 0
+      - id: none
+        kind: outcome
+        when: >-
+          (flags.cleric && daily.channel.left < 1)
+            || (!flags.cleric && daily.layOnHands.left < 2)
+        result: "'none-left'"
+      - id: roll
+        kind: roll
+        tags: [channel]
+        parts:
+          - dice: dieOf(1d6, channel.dice)
+      - id: spend
+        kind: changes
+        changes:
+          - { type: adjust, when: flags.cleric, field: daily.channel.used, by: 1 }
+          - { type: adjust, when: '!flags.cleric', field: daily.layOnHands.used, by: 2 }
+      - id: result
+        kind: outcome
+        result: "'channeled'"
+        data:
+          amount: steps.roll.total
+          dc: channel.dc
+
+  # Lay on hands on oneself: half the paladin level in d6 healed.
+  - id: lay-on-hands
+    tags: [class, health]
+    available: layOnHands.dice > 0
+    results: [healed, none-left]
+    steps:
+      - id: none
+        kind: outcome
+        when: daily.layOnHands.left < 1
+        result: "'none-left'"
+      - id: roll
+        kind: roll
+        tags: [healing]
+        parts:
+          - dice: dieOf(1d6, layOnHands.dice)
+      - id: heal
+        kind: changes
+        changes:
+          - { type: adjust, field: daily.layOnHands.used, by: 1 }
+          - type: adjust
+            field: hp.current
+            by: 'max(0, min(steps.roll.total, hp.max - hp.current))'
+      - id: result
+        kind: outcome
+        result: "'healed'"
+        data:
+          amount: steps.roll.total
+
+  # A night's rest: every daily resource renewed, a hit point a level healed (and as much
+  # nonlethal damage), rage and the toggles ended.
+  - id: rest
+    tags: [class, health]
+    results: [rested]
+    steps:
+      - id: rest
+        kind: changes
+        changes:
+          - { type: set, field: daily.rage.used, value: 0 }
+          - { type: set, field: daily.performance.used, value: 0 }
+          - { type: set, field: daily.channel.used, value: 0 }
+          - { type: set, field: daily.layOnHands.used, value: 0 }
+          - { type: set, field: daily.smite.used, value: 0 }
+          - { type: set, field: daily.wildShape.used, value: 0 }
+          - { type: set, field: daily.ki.used, value: 0 }
+          - { type: set, field: daily.stunningFist.used, value: 0 }
+          - { type: set, field: rage.active, value: false }
+          - { type: set, field: performance.courage, value: false }
+          - { type: set, field: smite.active, value: false }
+          - type: adjust
+            field: hp.current
+            by: 'max(0, min(level.total, hp.max - hp.current))'
+          - { type: adjust, field: hp.nonlethal, by: '-min(level.total, hp.nonlethal)' }
+      - id: result
+        kind: outcome
+        result: "'rested'"

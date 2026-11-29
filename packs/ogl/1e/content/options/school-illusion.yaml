@@ -1,0 +1,5 @@
+id: options.school-illusion
+type: classOption
+fields:
+  kind: school
+  minLevel: 0

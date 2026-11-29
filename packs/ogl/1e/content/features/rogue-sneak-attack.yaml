@@ -1,0 +1,6 @@
+id: features.rogue-sneak-attack
+type: feature
+fields:
+  class: classes.rogue
+  level: 1
+effects: []

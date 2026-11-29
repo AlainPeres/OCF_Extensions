@@ -3,6 +3,7 @@ type: weapon
 tags:
   - simple
   - ranged
+  - group.crossbows
 fields:
   category: simple
   use: ranged

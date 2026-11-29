@@ -5,6 +5,7 @@ tags:
   - melee
   - light
   - monk
+  - group.monk
 fields:
   category: exotic
   use: light

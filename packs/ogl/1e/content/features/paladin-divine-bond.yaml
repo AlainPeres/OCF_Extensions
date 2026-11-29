@@ -1,0 +1,6 @@
+id: features.paladin-divine-bond
+type: feature
+fields:
+  class: classes.paladin
+  level: 5
+effects: []

@@ -1,0 +1,6 @@
+id: features.bard-lore-master
+type: feature
+fields:
+  class: classes.bard
+  level: 5
+effects: []

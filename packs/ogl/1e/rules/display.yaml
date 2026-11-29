@@ -66,6 +66,22 @@ display:
           type: field,
           where: 'item.id in [@proficiency.simple, @proficiency.martial, @proficiencies.weapons, @proficiency.light, @proficiency.medium, @proficiency.heavy, @proficiency.shield, @proficiency.tower]',
         }
+    - id: class-features
+      kind: fields
+      priority: 11
+      members:
+        {
+          type: field,
+          where: 'item.id in [@daily.rage.max, @daily.rage.used, @daily.rage.left, @daily.performance.max, @daily.performance.used, @daily.performance.left, @daily.channel.max, @daily.channel.used, @daily.channel.left, @daily.layOnHands.max, @daily.layOnHands.used, @daily.layOnHands.left, @daily.smite.max, @daily.smite.used, @daily.smite.left, @daily.wildShape.max, @daily.wildShape.used, @daily.wildShape.left, @daily.ki.max, @daily.ki.used, @daily.ki.left, @daily.stunningFist.max, @daily.stunningFist.used, @daily.stunningFist.left, @rage.active, @performance.courage, @performance.courageBonus, @channel.dice, @channel.dc, @smite.active, @layOnHands.dice, @wildEmpathy.bonus, @track.bonus, @favoredEnemy.first, @favoredTerrain.first, @sneakAttack.dice, @trapfinding.bonus, @monk.acBonus, @monk.unarmedDamage, @armor.training, @weaponTraining.axes, @weaponTraining.heavyBlades, @weaponTraining.lightBlades, @weaponTraining.bows, @weaponTraining.close, @weaponTraining.crossbows, @weaponTraining.double, @weaponTraining.flails, @weaponTraining.hammers, @weaponTraining.monk, @weaponTraining.natural, @weaponTraining.poleArms, @weaponTraining.spears, @weaponTraining.thrown]',
+        }
+    - id: defenses-more
+      kind: fields
+      priority: 12
+      members:
+        {
+          type: field,
+          where: 'item.id in [@saves.vs.fear, @saves.vs.poison, @saves.vs.disease, @saves.vs.spells, @saves.vs.enchantment, @saves.vs.illusion, @saves.vs.traps, @saves.vs.fey, @ac.vsTraps, @ac.vsGiants, @attack.vsHated, @dr.value, @sr.value, @senses.vision]',
+        }
     - id: notes
       kind: fields
       priority: 10
@@ -91,6 +107,11 @@ display:
       priority: 22
       showWhen: '!character.creating'
       members: { type: action, where: "'gear' in item.tags" }
+    - id: act-class
+      kind: actions
+      priority: 23
+      showWhen: '!character.creating'
+      members: { type: action, where: "'class' in item.tags" }
     - id: act-level
       kind: actions
       priority: 23
@@ -127,3 +148,7 @@ display:
     combat.tradeOff: { hidden: true }
     combat.attackPenalty: { hidden: true }
     armor.shieldPenalty: { hidden: true }
+    feat.stunningFist: { hidden: true }
+    monk.unarmored: { hidden: true }
+    rage.bonus: { hidden: true }
+    channel.level: { hidden: true }

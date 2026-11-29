@@ -1,0 +1,6 @@
+id: features.paladin-aura-of-faith
+type: feature
+fields:
+  class: classes.paladin
+  level: 14
+effects: []

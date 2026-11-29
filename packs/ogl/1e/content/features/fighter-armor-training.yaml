@@ -1,0 +1,6 @@
+id: features.fighter-armor-training
+type: feature
+fields:
+  class: classes.fighter
+  level: 3
+effects: []

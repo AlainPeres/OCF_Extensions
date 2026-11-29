@@ -1,0 +1,6 @@
+id: features.rogue-trapfinding
+type: feature
+fields:
+  class: classes.rogue
+  level: 1
+effects: []

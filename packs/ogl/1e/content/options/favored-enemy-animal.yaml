@@ -1,0 +1,5 @@
+id: options.favored-enemy-animal
+type: classOption
+fields:
+  kind: favored-enemy
+  minLevel: 0

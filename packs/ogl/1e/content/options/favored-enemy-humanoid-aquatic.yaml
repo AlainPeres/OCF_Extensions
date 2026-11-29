@@ -1,0 +1,5 @@
+id: options.favored-enemy-humanoid-aquatic
+type: classOption
+fields:
+  kind: favored-enemy
+  minLevel: 0

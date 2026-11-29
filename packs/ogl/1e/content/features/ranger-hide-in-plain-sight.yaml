@@ -1,0 +1,6 @@
+id: features.ranger-hide-in-plain-sight
+type: feature
+fields:
+  class: classes.ranger
+  level: 17
+effects: []

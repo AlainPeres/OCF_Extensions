@@ -150,7 +150,9 @@ fields:
   speed.slowed:
     type: boolean
     formula: >-
-      !speed.steady && (armor.weight != 'light' || carrying.load != 'light')
+      !speed.steady && (carrying.load != 'light'
+        || (armor.weight == 'medium' && armor.training < 2)
+        || (armor.weight == 'heavy' && armor.training < 3))
 
   # Two-weapon fighting: an off-hand weapon held, light or not.
   combat.offHand:
@@ -193,6 +195,9 @@ actions:
       rapidShot: { type: boolean, default: false }
       pointBlank: { type: boolean, default: false }
       vitalStrike: { type: boolean, default: false }
+      # A rogue's sneak attack (flanking, the target denied its Dexterity): its dice, not
+      # multiplied by a critical.
+      sneakAttack: { type: boolean, default: false }
     results: [rolled, threat, hit, critical, miss]
     steps:
       - id: setup
@@ -232,7 +237,28 @@ actions:
                   : self.grip == 'off-hand' && abilities.str.mod > 0 && feat.doubleSlice == 0
                     ? floor(abilities.str.mod / 2)
                   : abilities.str.mod
-              dice: "creature.size == 'small' ? item.damageSmall : item.damageMedium"
+              # A monk's unarmed strike: the monk's damage by level.
+              dice: >-
+                item.id == @weapons.unarmed-strike && classes.monk.level > 0 ? monk.unarmedDamage
+                  : creature.size == 'small' ? item.damageSmall : item.damageMedium
+              # Weapon training: the best of the weapon's groups.
+              training: >-
+                max(0, 'group.axes' in item.tags ? weaponTraining.axes : 0,
+                  'group.heavy-blades' in item.tags ? weaponTraining.heavyBlades : 0,
+                  'group.light-blades' in item.tags ? weaponTraining.lightBlades : 0,
+                  'group.bows' in item.tags ? weaponTraining.bows : 0,
+                  'group.close' in item.tags ? weaponTraining.close : 0,
+                  'group.crossbows' in item.tags ? weaponTraining.crossbows : 0,
+                  'group.double' in item.tags ? weaponTraining.double : 0,
+                  'group.flails' in item.tags ? weaponTraining.flails : 0,
+                  'group.hammers' in item.tags ? weaponTraining.hammers : 0,
+                  'group.monk' in item.tags ? weaponTraining.monk : 0,
+                  'group.natural' in item.tags ? weaponTraining.natural : 0,
+                  'group.pole-arms' in item.tags ? weaponTraining.poleArms : 0,
+                  'group.spears' in item.tags ? weaponTraining.spears : 0,
+                  'group.thrown' in item.tags ? weaponTraining.thrown : 0)
+              # Smite evil: + Charisma to hit, + paladin level to damage.
+              smite: 'smite.active && classes.paladin.level > 0'
       - id: feats
         kind: branch
         cases:
@@ -263,6 +289,7 @@ actions:
                   + flags.twoWeaponPenalty - 2 * params.increments + flags.focus + flags.finesse
                   - (flags.power || flags.aim ? combat.tradeOff : 0) + (flags.pointBlank ? 1 : 0)
                   - (flags.rapid ? 2 : 0) - (flags.intoMelee ? 4 : 0) + params.bonus
+                  + flags.training + (flags.smite ? max(0, abilities.cha.mod) : 0)
               # Power Attack's damage: 2 a step, ×1.5 two-handed, ×0.5 in the off hand.
               powerDamage: >-
                 flags.aim ? 2 * combat.tradeOff
@@ -309,7 +336,8 @@ actions:
               times: "flags.result == 'critical' ? item.multiplier : 1"
               damageMod: >-
                 flags.strength + flags.specialization + flags.powerDamage
-                  + (flags.pointBlank ? 1 : 0) + params.damageBonus
+                  + (flags.pointBlank ? 1 : 0) + params.damageBonus + flags.training
+                  + (flags.smite ? classes.paladin.level : 0)
       - id: damage
         kind: roll
         when: flags.result in ['rolled', 'threat', 'hit', 'critical']
@@ -322,6 +350,8 @@ actions:
           - { dice: flags.dice, when: flags.vital >= 1 }
           - { dice: flags.dice, when: flags.vital >= 2 }
           - { dice: flags.dice, when: flags.vital >= 3 }
+          - dice: dieOf(1d6, sneakAttack.dice)
+            when: params.sneakAttack && sneakAttack.dice > 0
           - { value: flags.damageMod * flags.times, when: flags.damageMod != 0 }
       - id: result
         kind: outcome

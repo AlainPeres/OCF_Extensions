@@ -21,3 +21,30 @@ effects:
     value:
       item: weapons.hammer-gnome-hooked
     when: proficiency.martial
+  - target: senses.vision
+    op: set
+    value: "'low-light'"
+  - target: saves.vs.illusion
+    op: add
+    value: 2
+  - target: ac.vsGiants
+    op: add
+    value: 4
+  - target: attack.vsHated
+    op: add
+    value: 1
+choices:
+  - id: obsessive
+    recommend: options[0]
+    from:
+      options:
+        - id: craft
+          effects:
+            - target: skills.craft.bonus
+              op: add
+              value: 2
+        - id: profession
+          effects:
+            - target: skills.profession.bonus
+              op: add
+              value: 2

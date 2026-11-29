@@ -1,0 +1,6 @@
+id: features.wizard-arcane-bond
+type: feature
+fields:
+  class: classes.wizard
+  level: 1
+effects: []

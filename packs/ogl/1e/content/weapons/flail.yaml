@@ -5,6 +5,7 @@ tags:
   - melee
   - disarm
   - trip
+  - group.flails
 fields:
   category: martial
   use: one-handed

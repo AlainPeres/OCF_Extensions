@@ -6,6 +6,8 @@ tags:
   - two-handed
   - thrown
   - brace
+  - group.spears
+  - group.thrown
 fields:
   category: simple
   use: two-handed

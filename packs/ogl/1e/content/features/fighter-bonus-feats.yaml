@@ -1,0 +1,6 @@
+id: features.fighter-bonus-feats
+type: feature
+fields:
+  class: classes.fighter
+  level: 1
+effects: []

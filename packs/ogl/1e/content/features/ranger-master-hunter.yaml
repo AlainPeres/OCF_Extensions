@@ -1,0 +1,6 @@
+id: features.ranger-master-hunter
+type: feature
+fields:
+  class: classes.ranger
+  level: 20
+effects: []

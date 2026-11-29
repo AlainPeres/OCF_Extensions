@@ -4,6 +4,7 @@ tags:
   - simple
   - melee
   - light
+  - group.hammers
 fields:
   category: simple
   use: light

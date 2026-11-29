@@ -1,0 +1,5 @@
+id: options.mercy-exhausted
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 9

@@ -4,6 +4,7 @@ tags:
   - martial
   - melee
   - finesse
+  - group.light-blades
 fields:
   category: martial
   use: one-handed

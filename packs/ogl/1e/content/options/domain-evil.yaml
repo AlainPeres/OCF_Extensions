@@ -1,0 +1,5 @@
+id: options.domain-evil
+type: classOption
+fields:
+  kind: domain
+  minLevel: 0

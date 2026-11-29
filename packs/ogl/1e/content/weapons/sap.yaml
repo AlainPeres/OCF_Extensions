@@ -5,6 +5,7 @@ tags:
   - melee
   - light
   - nonlethal
+  - group.close
 fields:
   category: martial
   use: light

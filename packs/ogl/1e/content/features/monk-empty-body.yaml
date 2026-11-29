@@ -1,0 +1,6 @@
+id: features.monk-empty-body
+type: feature
+fields:
+  class: classes.monk
+  level: 19
+effects: []

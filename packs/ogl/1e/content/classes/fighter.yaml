@@ -103,6 +103,128 @@ effects:
   - target: proficiency.tower
     op: set
     value: true
+  - target: weaponTraining.axes
+    op: add
+    value:
+      "(@options.weapon-group-axes in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 : 0)
+      + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-axes
+      in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0)
+      : 0) + (@options.weapon-group-axes in picksOf('weapon-training-13') ? 1 + (self.level >= 17 ?
+      1 : 0) : 0) + (@options.weapon-group-axes in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.bows
+    op: add
+    value:
+      "(@options.weapon-group-bows in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 : 0)
+      + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-bows
+      in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0)
+      : 0) + (@options.weapon-group-bows in picksOf('weapon-training-13') ? 1 + (self.level >= 17 ?
+      1 : 0) : 0) + (@options.weapon-group-bows in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.close
+    op: add
+    value:
+      "(@options.weapon-group-close in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 : 0)
+      + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-close
+      in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0)
+      : 0) + (@options.weapon-group-close in picksOf('weapon-training-13') ? 1 + (self.level >= 17 ?
+      1 : 0) : 0) + (@options.weapon-group-close in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.crossbows
+    op: add
+    value:
+      "(@options.weapon-group-crossbows in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1
+      : 0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-crossbows in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 :
+      0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-crossbows in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-crossbows in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.double
+    op: add
+    value:
+      "(@options.weapon-group-double in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 :
+      0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-double in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0)
+      + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-double in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-double in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.flails
+    op: add
+    value:
+      "(@options.weapon-group-flails in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 :
+      0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-flails in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0)
+      + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-flails in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-flails in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.hammers
+    op: add
+    value:
+      "(@options.weapon-group-hammers in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 :
+      0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-hammers in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 :
+      0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-hammers in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-hammers in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.heavyBlades
+    op: add
+    value:
+      "(@options.weapon-group-heavy-blades in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ?
+      1 : 0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-heavy-blades in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ?
+      1 : 0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-heavy-blades in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-heavy-blades in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.lightBlades
+    op: add
+    value:
+      "(@options.weapon-group-light-blades in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ?
+      1 : 0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-light-blades in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ?
+      1 : 0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-light-blades in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-light-blades in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.monk
+    op: add
+    value:
+      "(@options.weapon-group-monk in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 : 0)
+      + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-monk
+      in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0)
+      : 0) + (@options.weapon-group-monk in picksOf('weapon-training-13') ? 1 + (self.level >= 17 ?
+      1 : 0) : 0) + (@options.weapon-group-monk in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.natural
+    op: add
+    value:
+      "(@options.weapon-group-natural in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 :
+      0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-natural in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 :
+      0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-natural in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-natural in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.poleArms
+    op: add
+    value:
+      "(@options.weapon-group-pole-arms in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1
+      : 0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-pole-arms in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 :
+      0) + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-pole-arms in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-pole-arms in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.spears
+    op: add
+    value:
+      "(@options.weapon-group-spears in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 :
+      0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-spears in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0)
+      + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-spears in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-spears in picksOf('weapon-training-17') ? 1 : 0)"
+  - target: weaponTraining.thrown
+    op: add
+    value:
+      "(@options.weapon-group-thrown in picksOf('weapon-training-5') ? 1 + (self.level >= 9 ? 1 :
+      0) + (self.level >= 13 ? 1 : 0) + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-thrown in picksOf('weapon-training-9') ? 1 + (self.level >= 13 ? 1 : 0)
+      + (self.level >= 17 ? 1 : 0) : 0) + (@options.weapon-group-thrown in
+      picksOf('weapon-training-13') ? 1 + (self.level >= 17 ? 1 : 0) : 0) +
+      (@options.weapon-group-thrown in picksOf('weapon-training-17') ? 1 : 0)"
 choices:
   - id: bonus-feat
     slots:
@@ -144,3 +266,28 @@ choices:
     recommend:
       (filterList(item.featPriority, x in options && !(x in feats.held)) + filterList(options,
       !(x in feats.held)) + options)[0]
+  - id: weapon-training
+    slots:
+      - 5
+      - 9
+      - 13
+      - 17
+    when: self.level >= slot
+    unique: weapon-groups
+    from:
+      type: classOption
+      where: item.kind == 'weapon-group'
+    recommend: options[0]
+grants:
+  - item: features.fighter-bonus-feats
+    when: self.level >= 1
+  - item: features.fighter-bravery
+    when: self.level >= 2
+  - item: features.fighter-armor-training
+    when: self.level >= 3
+  - item: features.fighter-weapon-training
+    when: self.level >= 5
+  - item: features.fighter-armor-mastery
+    when: self.level >= 19
+  - item: features.fighter-weapon-mastery
+    when: self.level >= 20

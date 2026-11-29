@@ -1,0 +1,6 @@
+id: features.ranger-swift-tracker
+type: feature
+fields:
+  class: classes.ranger
+  level: 8
+effects: []

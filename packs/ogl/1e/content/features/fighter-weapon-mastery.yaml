@@ -1,0 +1,6 @@
+id: features.fighter-weapon-mastery
+type: feature
+fields:
+  class: classes.fighter
+  level: 20
+effects: []

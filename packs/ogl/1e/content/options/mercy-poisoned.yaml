@@ -1,0 +1,5 @@
+id: options.mercy-poisoned
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 9

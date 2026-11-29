@@ -1,0 +1,6 @@
+id: features.paladin-lay-on-hands
+type: feature
+fields:
+  class: classes.paladin
+  level: 2
+effects: []

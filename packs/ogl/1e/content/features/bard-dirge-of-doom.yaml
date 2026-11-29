@@ -1,0 +1,6 @@
+id: features.bard-dirge-of-doom
+type: feature
+fields:
+  class: classes.bard
+  level: 8
+effects: []

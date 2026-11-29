@@ -4,6 +4,7 @@ tags:
   - simple
   - melee
   - light
+  - group.close
 fields:
   category: simple
   use: unarmed

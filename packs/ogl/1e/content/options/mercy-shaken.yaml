@@ -1,0 +1,5 @@
+id: options.mercy-shaken
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 3

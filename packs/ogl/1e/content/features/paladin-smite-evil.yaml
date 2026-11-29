@@ -1,0 +1,6 @@
+id: features.paladin-smite-evil
+type: feature
+fields:
+  class: classes.paladin
+  level: 1
+effects: []

@@ -1,0 +1,5 @@
+id: options.favored-enemy-monstrous-humanoid
+type: classOption
+fields:
+  kind: favored-enemy
+  minLevel: 0

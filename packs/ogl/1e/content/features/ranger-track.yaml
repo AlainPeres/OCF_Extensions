@@ -1,0 +1,6 @@
+id: features.ranger-track
+type: feature
+fields:
+  class: classes.ranger
+  level: 1
+effects: []

@@ -1,0 +1,6 @@
+id: features.ranger-favored-enemy
+type: feature
+fields:
+  class: classes.ranger
+  level: 1
+effects: []

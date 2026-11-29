@@ -3,6 +3,7 @@ type: weapon
 tags:
   - martial
   - ranged
+  - group.bows
 fields:
   category: martial
   use: ranged

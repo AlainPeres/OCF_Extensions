@@ -29,12 +29,12 @@ fields:
   armor.maxDex:
     type: integer
     formula: >-
-      min(armor.wornMaxDex, carrying.load == 'medium' ? 3
-        : carrying.load in ['heavy', 'overloaded'] ? 1 : 99)
+      min(armor.wornMaxDex < 99 ? armor.wornMaxDex + armor.training : 99,
+        carrying.load == 'medium' ? 3 : carrying.load in ['heavy', 'overloaded'] ? 1 : 99)
   armor.checkPenalty:
     type: integer
     formula: >-
-      max(armor.wornPenalty, carrying.load == 'medium' ? 3
+      max(max(0, armor.wornPenalty - armor.training), carrying.load == 'medium' ? 3
         : carrying.load in ['heavy', 'overloaded'] ? 6 : 0)
   ac.dex: { type: integer, formula: 'min(abilities.dex.mod, armor.maxDex)' }
   ac.total:
@@ -90,6 +90,11 @@ actions:
       save: { type: enum, values: [fort, ref, will] }
       dc: { type: integer, optional: true }
       bonus: { type: integer, default: 0 }
+      # What it is against: its bonuses (saves.vs.*) add; enchantments and illusions are spells.
+      against:
+        type: enum
+        values: [any, fear, poison, disease, spells, enchantment, illusion, traps, fey]
+        default: any
     results: [rolled, success, failure]
     steps:
       - id: target
@@ -104,6 +109,14 @@ actions:
         parts:
           - dice: 1d20
           - field: "'saves.' + params.save + '.total'"
+          - value: >-
+              params.against == 'fear' ? saves.vs.fear : params.against == 'poison' ? saves.vs.poison
+                : params.against == 'disease' ? saves.vs.disease : params.against == 'traps' ? saves.vs.traps
+                : params.against == 'fey' ? saves.vs.fey
+                : params.against == 'enchantment' ? saves.vs.spells + saves.vs.enchantment
+                : params.against == 'illusion' ? saves.vs.spells + saves.vs.illusion
+                : params.against == 'spells' ? saves.vs.spells : 0
+            when: params.against != 'any'
           - value: params.bonus
             when: params.bonus != 0
       - id: result

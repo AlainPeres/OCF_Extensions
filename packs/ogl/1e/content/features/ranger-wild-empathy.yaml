@@ -1,0 +1,6 @@
+id: features.ranger-wild-empathy
+type: feature
+fields:
+  class: classes.ranger
+  level: 1
+effects: []

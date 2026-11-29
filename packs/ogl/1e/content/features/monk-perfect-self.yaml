@@ -1,0 +1,6 @@
+id: features.monk-perfect-self
+type: feature
+fields:
+  class: classes.monk
+  level: 20
+effects: []

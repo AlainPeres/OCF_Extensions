@@ -1,0 +1,5 @@
+id: options.rage-power-powerful-blow
+type: classOption
+fields:
+  kind: rage-power
+  minLevel: 0

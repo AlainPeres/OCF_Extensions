@@ -1,0 +1,6 @@
+id: features.ranger-combat-style-feat
+type: feature
+fields:
+  class: classes.ranger
+  level: 2
+effects: []

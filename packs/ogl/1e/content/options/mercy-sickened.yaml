@@ -1,0 +1,5 @@
+id: options.mercy-sickened
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 3

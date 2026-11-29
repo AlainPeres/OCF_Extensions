@@ -1,0 +1,6 @@
+id: features.rogue-evasion
+type: feature
+fields:
+  class: classes.rogue
+  level: 2
+effects: []

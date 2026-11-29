@@ -1,0 +1,6 @@
+id: features.bard-distraction
+type: feature
+fields:
+  class: classes.bard
+  level: 1
+effects: []

@@ -1,0 +1,6 @@
+id: features.druid-wild-empathy
+type: feature
+fields:
+  class: classes.druid
+  level: 1
+effects: []

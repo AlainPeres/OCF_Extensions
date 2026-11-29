@@ -40,3 +40,6 @@ effects:
     value:
       item: weapons.sling-staff-halfling
     when: proficiency.martial
+  - target: saves.vs.fear
+    op: add
+    value: 2

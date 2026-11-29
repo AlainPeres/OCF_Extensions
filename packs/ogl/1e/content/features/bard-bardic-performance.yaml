@@ -1,0 +1,6 @@
+id: features.bard-bardic-performance
+type: feature
+fields:
+  class: classes.bard
+  level: 1
+effects: []

@@ -1,0 +1,6 @@
+id: features.bard-suggestion
+type: feature
+fields:
+  class: classes.bard
+  level: 6
+effects: []

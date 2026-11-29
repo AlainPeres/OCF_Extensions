@@ -3,6 +3,7 @@ type: weapon
 tags:
   - martial
   - melee
+  - group.axes
 fields:
   category: martial
   use: one-handed

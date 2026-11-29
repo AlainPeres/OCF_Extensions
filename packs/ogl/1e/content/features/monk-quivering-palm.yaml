@@ -1,0 +1,6 @@
+id: features.monk-quivering-palm
+type: feature
+fields:
+  class: classes.monk
+  level: 15
+effects: []

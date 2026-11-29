@@ -3,6 +3,8 @@ type: weapon
 tags:
   - simple
   - ranged
+  - group.spears
+  - group.thrown
 fields:
   category: simple
   use: ranged

@@ -1,0 +1,6 @@
+id: features.monk-ki-pool
+type: feature
+fields:
+  class: classes.monk
+  level: 4
+effects: []

@@ -1,0 +1,5 @@
+id: options.mercy-staggered
+type: classOption
+fields:
+  kind: mercy
+  minLevel: 6

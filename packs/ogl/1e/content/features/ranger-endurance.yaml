@@ -1,0 +1,6 @@
+id: features.ranger-endurance
+type: feature
+fields:
+  class: classes.ranger
+  level: 3
+effects: []

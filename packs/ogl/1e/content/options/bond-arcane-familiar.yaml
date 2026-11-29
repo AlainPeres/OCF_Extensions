@@ -1,0 +1,5 @@
+id: options.bond-arcane-familiar
+type: classOption
+fields:
+  kind: bond
+  minLevel: 0

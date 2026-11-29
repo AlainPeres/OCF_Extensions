@@ -1,0 +1,6 @@
+id: features.barbarian-trap-sense
+type: feature
+fields:
+  class: classes.barbarian
+  level: 3
+effects: []

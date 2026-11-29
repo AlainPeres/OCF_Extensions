@@ -1,0 +1,6 @@
+id: features.ranger-camouflage
+type: feature
+fields:
+  class: classes.ranger
+  level: 12
+effects: []
