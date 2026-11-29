@@ -5315,11 +5315,6 @@ spells.gentle-repose.description: |-
   The spell also works on severed body parts and the like.
 spells.ghost-sound.name: Ghost Sound
 spells.ghost-sound.description: |-
-  paralyze a single living humanoid for the duration of the spell with a successful melee touch attack.
-
-  A paralyzed subject exudes a carrion stench that causes all living creatures (except you) in a 10-foot-radius spread to become sickened (Fortitude negates). A neutralize poison spell removes the effect from a sickened creature, and creatures immune to poison are unaffected by the stench.
-spells.giant-form-i.name: Giant Form I
-spells.giant-form-i.description: |-
   **School** illusion (figment); **Level** bard 0, sorcerer/wizard 0; **Casting time** 1 standard action; **Components** V, S, M (a bit of wool or a small lump of wax); **Range** close (25 ft. + 5 ft./2 levels); **Effect** illusory sounds; **Duration** 1 round/level (D); **Saving throw** Will disbelief; **Spell resistance** no
 
   Ghost sound allows you to create a volume of sound that rises, recedes, approaches, or remains at a fixed place. You choose what type of sound ghost sound creates when casting it and cannot thereafter change the sound's basic character.
@@ -5329,13 +5324,20 @@ spells.giant-form-i.description: |-
   Ghost sound can enhance the effectiveness of a silent image spell.
 
   Ghost sound can be made permanent with a permanency spell.
+spells.giant-form-i.name: Giant Form I
+spells.giant-form-i.description: |-
+  **School** transmutation (polymorph); **Level** sorcerer/wizard 7; **Casting time** 1 standard action; **Components** V, S, M (a piece of the creature whose form you plan to assume); **Range** personal; **Target** you; **Duration** 1 min./level (D)
+
+  When you cast this spell you can assume the form of any Large humanoid creature of the giant subtype. Once you assume your new form, you gain the following abilities: a +6 size bonus to Strength, a –2 penalty to Dexterity, a +4 size bonus to Constitution, a +4 natural armor bonus, and lowlight vision. If the form you assume has any of the following abilities, you gain the listed ability: darkvision 60 feet, rend (2d6 damage), regeneration 5, rock catching, and rock throwing (range 60 feet, 2d6 damage). If the creature has immunity or resistance to any elements, you gain resistance 20 to those elements. If the creature has vulnerability to an element, you gain that vulnerability.
 spells.ghoul-touch.name: Ghoul touch
 spells.ghoul-touch.description: |-
   **School** necromancy; **Level** sorcerer/wizard 2; **Casting time** 1 standard action; **Components** V, S, M (cloth from a ghoul or earth from a ghoul's lair); **Range** touch; **Target** living humanoid touched; **Duration** 1d6+2 rounds; **Saving throw** Fortitude negates; **Spell resistance** yes
 
   Imbuing you with negative energy, this spell allows you to
 
-  When you cast this spell you can assume the form of any Large humanoid creature of the giant subtype. Once you assume your new form, you gain the following abilities: a +6 size bonus to Strength, a –2 penalty to Dexterity, a +4 size bonus to Constitution, a +4 natural armor bonus, and lowlight vision. If the form you assume has any of the following abilities, you gain the listed ability: darkvision 60 feet, rend (2d6 damage), regeneration 5, rock catching, and rock throwing (range 60 feet, 2d6 damage). If the creature has immunity or resistance to any elements, you gain resistance 20 to those elements. If the creature has vulnerability to an element, you gain that vulnerability.
+  paralyze a single living humanoid for the duration of the spell with a successful melee touch attack.
+
+  A paralyzed subject exudes a carrion stench that causes all living creatures (except you) in a 10-foot-radius spread to become sickened (Fortitude negates). A neutralize poison spell removes the effect from a sickened creature, and creatures immune to poison are unaffected by the stench.
 spells.giant-form-ii.name: Giant Form II
 spells.giant-form-ii.description: |-
   **School** Transmutation (polymorph); **Level** sorcerer/wizard 8

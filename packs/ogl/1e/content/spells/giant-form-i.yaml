@@ -1,8 +1,7 @@
 id: spells.giant-form-i
 type: spell
 tags:
-  - illusion
+  - transmutation
 fields:
-  school: illusion
-  levelBard: 0
-  levelWizard: 0
+  school: transmutation
+  levelWizard: 7

@@ -2178,6 +2178,34 @@ for (const r of races) {
 const spellLines = readFileSync(`${SRD}/11_10_Spells.md`, 'utf8')
   .replace(/\r\n/g, '\n')
   .split('\n');
+// Three spells the book's columns scramble: the "Ghost Sound" heading holds the end of ghoul
+// touch, "Giant Form I" holds ghost sound, "Ghoul touch" holds its own start then giant form I.
+// Their lines put back under their headings.
+{
+  const at = (name) => spellLines.findIndex((l) => l.trim() === `# **<mark>${name}</mark>**`);
+  const [gs, gf, gt, next] = ['Ghost Sound', 'Giant Form I', 'Ghoul touch', 'Giant Form II'].map(
+    at,
+  );
+  if ([gs, gf, gt, next].every((i) => i > 0) && gs < gf && gf < gt && gt < next) {
+    const ghoulTail = spellLines.slice(gs + 1, gf);
+    const ghostSound = spellLines.slice(gf + 1, gt);
+    const ghoul = spellLines.slice(gt + 1, next);
+    const split = ghoul.findIndex((l) => l.startsWith('**School** transmutation'));
+    if (split > 0) {
+      spellLines.splice(
+        gs,
+        next - gs,
+        spellLines[gs],
+        ...ghostSound,
+        spellLines[gf],
+        ...ghoul.slice(split),
+        spellLines[gt],
+        ...ghoul.slice(0, split),
+        ...ghoulTail,
+      );
+    } else report.push('spells: the ghoul touch block moved');
+  } else report.push('spells: the ghost sound blocks moved');
+}
 const SPELL_CLASS = {
   'sorcerer/wizard': 'levelWizard',
   wizard: 'levelWizard',
@@ -2202,7 +2230,6 @@ const SPELL_FIX = {
   'Diminish Plants': ['transmutation', 'druid 3, ranger 3'],
   'Flame Strike': ['evocation', 'cleric 5, druid 4'],
   Foresight: ['divination', 'druid 9, sorcerer/wizard 9'],
-  'Ghost Sound': ['illusion', 'bard 0, sorcerer/wizard 0'],
   Glibness: ['transmutation', 'bard 3'],
   'Heat Metal': ['transmutation', 'druid 2'],
   'Hold Monster': ['enchantment', 'bard 4, sorcerer/wizard 5'],

@@ -1,15 +1,14 @@
-// The first edition fantasy sheet (ogl-1e): one page, two modes, Create and Play. It is the
-// universal sheet (universal.html) served for this pack alone: /api/sheet names the pack and the
-// title, and the page then hides the pack's list. Pages of its own may follow with later lots.
+// The first edition fantasy sheet (ogl-1e): one page, two modes, Create (pf1-create.html) and Play
+// (pf1-play.html), each framed, the character passed from one to the other. The server is
+// universal-lib.ts with the routes of pf1-lib.ts.
 //
 //   node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/pf1.ts [--port 5183] [--no-open]
 
 import { serve } from '../universal-lib.ts';
+import { PACK, sheetRoutes } from './pf1-lib.ts';
 
-const PACK = 'ogl-1e';
-
-serve('First edition fantasy sheet', 'universal.html', 5183, {
+serve('First edition fantasy sheet', 'PF1_SRD/pf1.html', 5183, {
   pack: PACK,
-  routes: (path) =>
-    path === '/api/sheet' ? { pack: PACK, title: 'First Edition Fantasy Sheet' } : undefined,
+  routes: sheetRoutes,
+  pages: { '/create': 'PF1_SRD/pf1-create.html', '/play': 'PF1_SRD/pf1-play.html' },
 });

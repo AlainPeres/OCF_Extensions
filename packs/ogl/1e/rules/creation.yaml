@@ -24,10 +24,11 @@ actions:
           - type: addItem
             entry: { id: race, item: picked.id }
       - id: class
-        recommend: options[0]
+        # A player character's class (an NPC class only by choice).
+        recommend: "(filterList(options, !itemField(x, 'npc', false)) + options)[0]"
         tags: [creation.class]
         kind: choice
-        # A prestige class comes later; an NPC class only by choice.
+        # A prestige class comes later.
         options: { content: { type: class, where: '!item.prestige' } }
         changes:
           - type: addItem

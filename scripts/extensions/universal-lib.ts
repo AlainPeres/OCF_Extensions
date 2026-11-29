@@ -242,6 +242,8 @@ interface Session {
   file?: string | undefined;
   /** The page's mode: in create mode, the action groups are read as while creating. */
   mode?: 'create' | 'play';
+  /** A preview's session (previewView): its view has no preview of its own. */
+  previewing?: boolean;
 }
 const sessions = new Map<string, Session>();
 /** A session's mode: the one the page chose, else the character's state's. */
@@ -509,8 +511,49 @@ function view(sid: string, extra: Record<string, unknown> = {}) {
     inputs,
     starts: startsOf(L),
     paused: S.paused ? pauseView(L, S) : undefined,
+    preview: S.paused && !S.previewing ? previewView(sid) : undefined,
     ...extra,
   };
+}
+
+/**
+ * While an action is paused, the character as it would be: the answers given so far (and the
+ * dice rolled), the rest as recommended, its changes applied to a copy. A paused action
+ * proposes nothing until it finishes, so a page shows the choices made at once this way
+ * (`preview`: the groups, copies and issues of that character). None when it can't finish so.
+ */
+function previewView(sid: string) {
+  const S = sessions.get(sid)!;
+  const L = loadPack(S.pack);
+  const needs = S.paused?.needs;
+  if (!needs) return undefined;
+  const answer =
+    needs.kind === 'choice'
+      ? { option: needs.recommended ?? needs.options?.[0] }
+      : needs.kind === 'allocate'
+        ? { amounts: needs.allocate?.recommended ?? {} }
+        : undefined;
+  if (!answer || (needs.kind === 'choice' && !answer.option)) return undefined;
+  try {
+    const done: Any = continueAction(L.ruleset, S.paused, answer as Any, {});
+    if (done.status !== 'finished') return undefined;
+    const mine = (done.proposedChanges ?? [])
+      .filter((p: Any) => p.to === 'self' && !p.character)
+      .map((p: Any) => p.change);
+    const applied: Any = applyChanges(L.ruleset, S.character, mine);
+    if (!applied.ok) return undefined;
+    // The same view, of a session holding that character (and no pause).
+    const tmp = randomUUID();
+    sessions.set(tmp, { ...S, character: applied.character, paused: undefined, previewing: true });
+    try {
+      const v: Any = view(tmp);
+      return { character: v.character, groups: v.groups, copies: v.copies, issues: v.issues };
+    } finally {
+      sessions.delete(tmp);
+    }
+  } catch {
+    return undefined;
+  }
 }
 
 /** A pause as the page shows it: the step's title, the options or fields with their labels. */
@@ -1021,11 +1064,13 @@ export function serve(
         };
         S.action = { id: b.action, ...(b.entry ? { entry: b.entry } : {}) };
         S.policy = b.auto ? {} : PAUSE;
+        // `answers`: the first pauses' answers, given ahead (an item picked in the page).
         const input = {
           action: ref,
           params: b.params ?? {},
           situational: b.situational ?? {},
           policy: S.policy,
+          ...(b.answers ? { answers: b.answers } : {}),
         };
         return send(res, 200, settle(b.sid, startAction(L.ruleset, S.character, input as Any)));
       }

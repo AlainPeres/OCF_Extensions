@@ -54,7 +54,8 @@ class features, its spells, its magic items, and the prestige and NPC classes:
 - 5 NPC classes and 10 prestige classes (their requirements checked where they are numbers,
   their features by level, their spellcasting levels);
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
-  kit per class, and level-up.
+  kit per class, and level-up;
+- a sheet of its own in the extensions (`scripts/extensions/PF1_SRD/pf1.ts`: Create and Play).
 
 Not yet modelled: the spells' effects, metamagic, more than one casting class a character, the
 powers of domains, bloodlines and schools, animal companions and familiars, flurry of blows,

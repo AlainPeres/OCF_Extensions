@@ -180,7 +180,7 @@ choices:
     recommend: (filterList(options, !(x in feats.held)) + options)[0]
   - id: spellbook-cantrips
     addAs: copy
-    pick: 21
+    pick: 20
     unique: spells
     from:
       type: spell

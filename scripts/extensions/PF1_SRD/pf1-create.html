@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First edition fantasy: create</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #deddd8;
+        --accent: #7a3b2e;
+        --accent-ink: #fff;
+        --bad: #b3261e;
+        --good: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181a;
+          --card: #222326;
+          --ink: #ececee;
+          --muted: #a0a0a6;
+          --line: #38393d;
+          --accent: #d9917f;
+          --accent-ink: #111;
+          --bad: #f2b8b5;
+          --good: #a5d6a7;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary,
+      button.rec {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 340px;
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 2px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .grid div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .grid small {
+        display: block;
+        color: var(--muted);
+      }
+      .grid b {
+        font-size: 18px;
+      }
+      .msg {
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 8px 16px 0;
+      }
+      .msg.err {
+        background: color-mix(in srgb, var(--bad) 15%, transparent);
+        color: var(--bad);
+      }
+      .msg.ok {
+        background: color-mix(in srgb, var(--good) 15%, transparent);
+      }
+      .issues li {
+        color: var(--bad);
+      }
+      .hidden {
+        display: none;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        margin-right: 10px;
+      }
+      .inputs td:first-child {
+        width: 40%;
+      }
+      .inputs input,
+      .inputs select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>First edition fantasy: create</h1>
+      <button id="btnNew" class="primary">New character</button>
+      <select id="charList"></select>
+      <button id="btnLoad">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnYaml">YAML</button>
+    </header>
+    <div id="messages"></div>
+    <main id="main" class="hidden">
+      <div>
+        <section id="secStarts">
+          <h2>Start</h2>
+          <div id="starts" class="row"></div>
+          <p class="muted" id="startNote"></p>
+        </section>
+        <section id="secPause" class="hidden">
+          <h2 id="pauseTitle"></h2>
+          <div id="pauseBody"></div>
+        </section>
+        <section>
+          <h2>Identity</h2>
+          <table class="inputs" id="identity"></table>
+        </section>
+        <section id="secYaml" class="hidden">
+          <h2>YAML</h2>
+          <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2 id="who"></h2>
+          <div id="summary" class="muted"></div>
+          <ul class="issues" id="issues"></ul>
+          <h3>Ability scores</h3>
+          <div class="grid" id="abilities"></div>
+          <h3>Combat</h3>
+          <table id="combat"></table>
+          <h3>Skills with ranks</h3>
+          <table id="skills"></table>
+          <h3>Feats</h3>
+          <div id="feats"></div>
+          <h3>Class features</h3>
+          <div id="features"></div>
+          <h3>Spells</h3>
+          <div id="spells"></div>
+          <h3>Equipment</h3>
+          <div id="gear"></div>
+        </section>
+      </div>
+    </main>
+    <script>
+      const PACK = 'ogl-1e';
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
+      let state = null;
+      let DATA = { items: {}, features: {} };
+
+      async function api(path, body) {
+        const res = await fetch(
+          path,
+          body === undefined
+            ? {}
+            : {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(body),
+              },
+        );
+        const type = res.headers.get('content-type') || '';
+        const data = type.includes('json') ? await res.json() : await res.text();
+        if (!res.ok) throw new Error(data.error || data || res.statusText);
+        return data;
+      }
+      const flash = (text, kind = 'ok') =>
+        ($('messages').innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : '');
+      async function call(path, body) {
+        try {
+          const v = await api(path, body);
+          render(v);
+          return v;
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      }
+
+      // The fields by local ID; the copies of a content type; an item's data.
+      const fieldsOf = (v) => {
+        const out = {};
+        for (const g of v.groups) for (const f of g.fields) out[local(f.id)] = f;
+        return out;
+      };
+      const copiesOf = (v, type) => v.copies.filter((c) => local(c.typeId) === type);
+      const item = (id) => DATA.items[id] ?? { fields: {}, name: local(id) };
+      // A copy's state, as the character file holds it.
+      let shownCharacter = null;
+      const stateOf = (c, key) =>
+        [...(shownCharacter.features ?? []), ...(shownCharacter.inventory ?? [])].find(
+          (x) => x.id === c.id,
+        )?.state?.[key];
+
+      // The sheet (pf1.html) frames this page as its Create mode: the character is the server's
+      // session, passed by its ID.
+      window.ocfCharacter = {
+        get: () => state && { sid: state.sid },
+        set: ({ sid }) => call('/api/mode', { sid, mode: 'create' }),
+      };
+
+      function render(v) {
+        state = v;
+        $('main').classList.remove('hidden');
+        if (v.error) flash(v.error, 'err');
+        else if (v.message) flash(v.message);
+        // While a choice is pending, the server's preview: the character with the answers so far
+        // and the rest as recommended (a paused action changes nothing until it finishes).
+        const sv = v.preview ?? v;
+        shownCharacter = sv.character;
+        const f = fieldsOf(sv);
+        const val = (k) => f[k]?.value ?? '–';
+        const race = copiesOf(sv, 'race')[0];
+        const classes = copiesOf(sv, 'class');
+        $('who').textContent = f['identity.name']?.value || sv.character.id;
+        $('summary').innerHTML = [
+          race ? esc(race.label) : 'No race yet',
+          classes.length
+            ? classes.map((c) => `${esc(c.label)} ${esc(stateOf(c, 'level') ?? '')}`).join(' / ')
+            : 'no class yet',
+          v.preview
+            ? '<b>preview</b>: the choices made so far, the rest as recommended'
+            : v.creating
+              ? '<b>being created</b>'
+              : 'finished',
+          v.pending ? `${v.pending} choice(s) pending` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        $('issues').innerHTML = sv.issues.map((i) => `<li>${esc(i)}</li>`).join('');
+        $('abilities').innerHTML = ['str', 'dex', 'con', 'int', 'wis', 'cha']
+          .map(
+            (a) =>
+              `<div><small>${a.toUpperCase()}</small><b>${esc(val(`abilities.${a}.score`))}</b><br><span class="muted">${esc(val(`abilities.${a}.mod`))}</span></div>`,
+          )
+          .join('');
+        const row = (label, value) =>
+          `<tr><td>${esc(label)}</td><td class="num">${esc(value)}</td></tr>`;
+        $('combat').innerHTML = [
+          row('Hit points', `${val('hp.current')} / ${val('hp.max')}`),
+          row(
+            'Armor Class (touch, flat-footed)',
+            `${val('ac.total')} (${val('ac.touch')}, ${val('ac.flatFooted')})`,
+          ),
+          row(
+            'Fortitude / Reflex / Will',
+            `${val('saves.fort.total')} / ${val('saves.ref.total')} / ${val('saves.will.total')}`,
+          ),
+          row(
+            'Base attack, melee, ranged',
+            `${val('combat.bab')}, ${val('attack.melee')}, ${val('attack.ranged')}`,
+          ),
+          row('CMB / CMD', `${val('cmb.total')} / ${val('cmd.total')}`),
+          row('Initiative, speed', `${val('initiative.total')}, ${val('speed.land')} ft.`),
+          row('Gold', val('money.gp')),
+        ].join('');
+        // Skills with ranks: their ranks and bonus.
+        const skills = sv.groups
+          .flatMap((g) => g.fields)
+          .filter((x) => /^skills\.\w+\.ranks$/.test(local(x.id)) && Number(x.value) > 0);
+        $('skills').innerHTML = skills.length
+          ? skills
+              .map((x) => {
+                const k = local(x.id).replace('.ranks', '.bonus');
+                return `<tr><td>${esc(f[k]?.label ?? k)}</td><td class="num">${esc(x.value)} rank(s)</td><td class="num"><b>${esc(f[k]?.value ?? '')}</b></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">None yet.</td></tr>';
+        $('feats').innerHTML =
+          copiesOf(sv, 'feat')
+            .map((c) => esc(c.label))
+            .join(', ') || '<span class="muted">None yet.</span>';
+        // The class features reached, from the pack's data.
+        $('features').innerHTML =
+          classes
+            .flatMap((c) =>
+              (DATA.features[c.item] ?? [])
+                .filter((x) => x.level <= Number(stateOf(c, 'level') ?? 1))
+                .map((x) => esc(x.name)),
+            )
+            .join(', ') || '<span class="muted">None yet.</span>';
+        const spells = copiesOf(sv, 'spell');
+        $('spells').innerHTML = spells.length
+          ? spells.map((c) => esc(c.label)).join(', ')
+          : '<span class="muted">None.</span>';
+        const gear = sv.copies.filter(
+          (c) =>
+            ['weapon', 'armor', 'gear', 'magicItem'].includes(local(c.typeId)) &&
+            c.where === 'inventory',
+        );
+        $('gear').innerHTML = gear.length
+          ? gear
+              .map(
+                (c) =>
+                  `${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}${c.equipped ? ' (worn)' : ''}`,
+              )
+              .join(', ')
+          : '<span class="muted">None.</span>';
+        renderStarts(v);
+        renderIdentity(v);
+        renderPause(v);
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      }
+
+      function renderStarts(v) {
+        $('secStarts').classList.toggle('hidden', !v.creating);
+        $('starts').innerHTML = (v.starts ?? [])
+          .map(
+            (s) =>
+              `<button data-start="${esc(s.id)}" title="${esc(s.description)}">${esc(s.name)}</button>`,
+          )
+          .join('');
+        $('startNote').textContent = v.pending
+          ? 'Answer the pending choices to finish (run a start again to go on).'
+          : '';
+        $('starts')
+          .querySelectorAll('[data-start]')
+          .forEach(
+            (b) => (b.onclick = () => call('/api/start', { sid: v.sid, start: b.dataset.start })),
+          );
+      }
+
+      // The identity: the free text and the alignment, set as they are typed.
+      const IDENTITY = [
+        'identity.name',
+        'identity.alignment',
+        'identity.deity',
+        'identity.gender',
+        'identity.age',
+        'identity.height',
+        'identity.weight',
+        'identity.languages',
+        'skills.craft.specialty',
+        'skills.perform.specialty',
+        'skills.profession.specialty',
+        'xp.track',
+        'identity.notes',
+      ];
+      function renderIdentity(v) {
+        const inputs = v.inputs.filter((i) => IDENTITY.includes(local(i.id)));
+        inputs.sort((a, b) => IDENTITY.indexOf(local(a.id)) - IDENTITY.indexOf(local(b.id)));
+        $('identity').innerHTML = inputs
+          .map((i) => {
+            const control =
+              i.type === 'enum'
+                ? `<select data-field="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
+                : `<input data-field="${esc(i.id)}" value="${esc(i.value)}">`;
+            return `<tr><td>${esc(i.label)}</td><td>${control}</td></tr>`;
+          })
+          .join('');
+        $('identity')
+          .querySelectorAll('[data-field]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                call('/api/set', { sid: v.sid, field: el.dataset.field, value: el.value })),
+          );
+      }
+
+      // A pause: a choice (a race, a feat…) or points to spend (ability scores, skill ranks).
+      function renderPause(v) {
+        const p = v.paused;
+        $('secPause').classList.toggle('hidden', !p);
+        if (!p) return;
+        $('pauseTitle').textContent = p.title || p.action;
+        const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
+        const rest = `<button id="pAuto" title="Take this recommendation and every later one">Recommended for the rest</button>`;
+        if (p.kind === 'choice') {
+          $('pauseBody').innerHTML =
+            `${p.options.length > 12 ? '<input id="pFilter" placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}
+            <div class="options">${p.options.map((o) => `<button data-id="${esc(o.id)}" class="${o.id === p.recommended ? 'rec' : ''}">${esc(o.id === '#done' ? 'Done' : o.label)}</button>`).join('')}</div>
+            <div class="row">${p.recommended ? rest : ''}<button id="pCancel">Cancel</button></div>`;
+          $('pauseBody')
+            .querySelectorAll('[data-id]')
+            .forEach((b) => (b.onclick = () => answer({ option: b.dataset.id })));
+          if ($('pFilter'))
+            $('pFilter').oninput = (e) => {
+              const q = e.target.value.toLowerCase();
+              $('pauseBody')
+                .querySelectorAll('[data-id]')
+                .forEach((b) =>
+                  b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q)),
+                );
+            };
+          if ($('pAuto')) $('pAuto').onclick = () => answer({ option: p.recommended }, true);
+        } else if (p.kind === 'allocate') {
+          const a = p.allocate;
+          const rec = a.recommended || {};
+          $('pauseBody').innerHTML =
+            `<table>${a.fields.map((x) => `<tr><td>${esc(x.label)}</td><td class="num muted">${esc(x.value)}</td><td><input type="number" min="0" style="width:70px" value="${rec[x.id] ?? 0}" data-id="${esc(x.id)}"></td></tr>`).join('')}</table>
+            <div class="row"><span class="muted">${a.budget !== undefined ? 'Budget ' + esc(a.budget) : a.values ? 'Values ' + esc(a.values.join(', ')) : ''}</span><button id="pOk" class="primary">Confirm</button><button id="pRec">Recommended</button><button id="pCancel">Cancel</button></div>`;
+          const amounts = () => {
+            const out = {};
+            $('pauseBody')
+              .querySelectorAll('input[data-id]')
+              .forEach(
+                (i) => Number(i.value) > 0 && (out[i.dataset.id] = Math.trunc(Number(i.value))),
+              );
+            return out;
+          };
+          $('pOk').onclick = () => answer({ amounts: amounts() });
+          $('pRec').onclick = () => answer({ amounts: rec });
+        } else if (p.kind === 'dice') {
+          $('pauseBody').innerHTML =
+            `<p>${esc(p.dice?.label ?? 'Roll the dice')}</p><div class="row"><button id="pRoll" class="primary">Roll</button><button id="pCancel">Cancel</button></div>`;
+          $('pRoll').onclick = () => answer({ roll: 'auto' });
+        } else
+          $('pauseBody').innerHTML =
+            `<p class="muted">This page can't answer a ${esc(p.kind)} pause.</p><div class="row"><button id="pCancel">Cancel</button></div>`;
+        $('pCancel').onclick = () => call('/api/cancel', { sid: v.sid });
+      }
+
+      async function showYaml() {
+        $('yaml').textContent = await api('/api/yaml', { sid: state.sid });
+      }
+      $('btnYaml').onclick = () => {
+        if (!state) return;
+        $('secYaml').classList.toggle('hidden');
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      };
+      $('btnNew').onclick = () => call('/api/new', { pack: PACK });
+      $('btnSave').onclick = async () => {
+        if (!state) return;
+        try {
+          const r = await api('/api/save', { sid: state.sid, file: state.file });
+          flash('Saved: ' + r.saved);
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      };
+      async function listCharacters() {
+        const list = await api('/api/characters?pack=' + PACK);
+        $('charList').innerHTML = list.length
+          ? list.map((f) => `<option>${esc(f)}</option>`).join('')
+          : '<option value="">(no character yet)</option>';
+      }
+      $('btnLoad').onclick = () =>
+        $('charList').value && call('/api/load', { pack: PACK, file: $('charList').value });
+      (async () => {
+        try {
+          DATA = await api('/api/data', {});
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+        await listCharacters().catch((e) => flash(e.message, 'err'));
+      })();
+    </script>
+  </body>
+</html>
