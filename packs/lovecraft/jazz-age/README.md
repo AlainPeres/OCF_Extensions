@@ -22,11 +22,14 @@ artifacts and cults come from the _Open Cthulhu Mythos_, Open Game Content under
 - 26 rituals (21, and 5 summonings of one entity): learning (a SAN test to fail, the study's SAN
   loss, +1% Unnatural for an Elaborate one) and performing (Willpower or POW sacrificed, the Ritual
   Activation Test, abandoning or forcing, the SAN loss and the Breaking Point);
-- 41 unnatural entities: 30 creature sheets (a creature start, `create-creature`: stats, Hit
-  Points, Armor, skills, natural attacks at their chances, rituals), 11 god-like powers as text;
+- 41 unnatural entities: 30 creature sheets (a creature start, `create-creature`: stats, Hit Points,
+  Armor, skills, natural attacks at their chances, rituals), 11 god-like powers as text; a character
+  witnessing one (its SAN test);
 - 14 tomes (studying one costs its SAN loss and adds as much to Unnatural; the rituals it holds),
   8 artifacts (used without an activation test: Willpower, then SAN) and 8 cults (their text);
-- creation, guided and random (`create-character`).
+- creation, guided and random (`create-character`);
+- a sheet of its own in the extensions (`scripts/extensions/Eternal_C_Jazz/jazz.ts`: Create and
+  Play).
 
 Not yet modelled: opposed tests and pursuits, the effects of disorders, adapting and projecting onto
 Bonds, community bond trade-ins, downtime, the rituals' effects and the creatures' special abilities

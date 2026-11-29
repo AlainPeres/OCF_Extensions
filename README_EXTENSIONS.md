@@ -339,7 +339,10 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 | `scripts/extensions/check-links.ts`                         | Before deleting a folder: where its links point, without following                           |
 | `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)    |
 | `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD and the Open Cthulhu Mythos the pack models (Markdown), and their OGL       |
-| `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)              |
+| `scripts/extensions/Eternal_C_Jazz/jazz.ts` + `.html`       | Jazz Age sheet: Create and Play in one page                                                  |
+| `scripts/extensions/Eternal_C_Jazz/jazz-create.html`        | The Jazz Age sheet's Create mode                                                             |
+| `scripts/extensions/Eternal_C_Jazz/jazz-play.html`          | The Jazz Age sheet's Play mode                                                               |
+| `scripts/extensions/Eternal_C_Jazz/jazz-lib.ts`             | The Jazz Age pages' own routes: the pack's data, an item's description                       |
 | `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                    |
 | `scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs`     | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures           |
 | `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)       |
@@ -1097,15 +1100,17 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 - **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, bare hands and the
   natural attacks aside, an armor, a tome or an artifact: its kind, then the item picked) and
   `drop-item` on each one (a natural attack aside).
-- **`creatures.yaml`**: the `creature` type and the **creature** start (`create-creature`), for
-  the Game Moderator: the creature a copy, its stats (CHA 0), Hit Points and Armor as its entry
-  gives them (effects of the copy), its skill ratings (a specialty from the entry: Alertness
-  (odors), Dreamlands Lore as Regional Lore (Dreamlands), Military Science as Military Training),
-  its own skills, its attacks at their chances and the rituals it knows; SAN POW × 5; the sheet
-  finished at once. Willpower is POW, as the entries give it. The 11 god-like powers (POW and a
-  physical attack only, their encounters the story's) have no sheet: their entry is their
-  description. A range in an entry (a Resurrected Corpse's STR 8–16, Athletics 30–60%) is its
-  middle; the Colour Out Of Space has a Medium one's 30 HP.
+- **`creatures.yaml`**: the `creature` type and the **creature** start (`create-creature`), for the
+  Game Moderator: the creature a copy, its stats (CHA 0), Hit Points and Armor as its entry gives
+  them (effects of the copy), its skill ratings (a specialty from the entry: Alertness (odors),
+  Dreamlands Lore as Regional Lore (Dreamlands), Military Science as Military Training), its own
+  skills, its attacks at their chances and the rituals it knows; SAN POW × 5; the sheet finished at
+  once. Willpower is POW, as the entries give it. The 11 god-like powers (POW and a physical attack
+  only, their encounters the story's) have no sheet: their entry is their description. A range in an
+  entry (a Resurrected Corpse's STR 8–16, Athletics 30–60%) is its middle; the Colour Out Of Space
+  has a Medium one's 30 HP. `witness-creature`, on a character's sheet: an entity picked, the SAN
+  test with its two losses (1/1D8 for a Deep One); its other costs (an Unnatural Insight, a loss by
+  size or by dream) are its description's.
 - **`rituals.yaml`**: the `ritual` type, a ritual learned a copy. `learn-ritual` (after the time
   of study): a SAN test that must fail to learn it, then the study's SAN loss (a success costs
   nothing and teaches nothing); an Elaborate ritual (months or years of study) adds 1% to
@@ -1160,7 +1165,10 @@ npx oxfmt packs/lovecraft/jazz-age
 ```
 
 `examples/characters/extensions/jazz-test.yaml` is a character made by the random start;
-`lovecraft-jazz-age-mx0iotmx.yaml` one made in the sheet by the guided start, still being created.
+`lovecraft-jazz-age-mx0iotmx.yaml` one made in the sheet by the guided start, still being created;
+`jazz-deep-one.yaml` a Deep One made by the creature start; `jazz-occultist.yaml` a character of
+the random start who acquired the Necronomicon, studied it (its SAN lost, as much Unnatural) and
+learned the Elder Sign.
 
 ### Not yet modelled
 
@@ -1173,14 +1181,40 @@ creation, the mental damage of a harsh upbringing, downtime, Mythos research (bu
 
 ## The Jazz Age sheet
 
-**`jazz.ts`** (port 5182) is the universal sheet (`universal.html`, [below](#the-universal-tools))
-served for this pack alone: the server answers `/api/sheet` with the pack and the title, and the
-page then hides its pack list. Create and Play work as there: the creation starts, each pause as a
-form, the actions by the pack's groups (the creation's while creating, the others in Play), the
-skills, Bonds, weapons and armor as copies with their actions, the log. The **Creature** start makes
-a creature's sheet; the rituals are a group of Play (Learn a ritual) and copies (Perform the
-ritual); tomes and artifacts are acquired (Acquire an item), then studied or used on their copies.
-Pages of its own, laid out for the game as SagaS and D100 heroic have, may follow.
+**`jazz.ts`** (port 5182) is the Jazz Age sheet: one page with two modes, Create
+(`jazz-create.html`) and Play (`jazz-play.html`), switched in its header, as the first edition
+fantasy sheet's ([below](#the-first-edition-fantasy-sheet)): each mode its page, framed and kept
+loaded, the character the server's session passed from one to the other. The server is the
+universal tools' (`universal-lib.ts`) with the routes of `jazz-lib.ts`: `/api/data`, the pack's
+items the pages list (creatures with their status, rituals, tomes, artifacts, cults, weapons,
+armor, skills, archetypes) with their names and fields, and `/api/item`, one item's description.
+It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` and saves to
+`extensions/`. The universal sheet still opens the pack too.
+
+- **Create** (`jazz-create.html`): a new character, then the guided, random or creature start (the
+  creatures in a table: name, status, size, STR, CON, POW, Hit Points, Armor, the SAN loss to
+  witness them, filtered by name and status); each pause as a form (a choice, the stats' points or
+  rolled values to place); after a guided start, the Bonds to name (individual or community) and
+  the typed skills' specialties, then Finish the creation; the identity; the character as it
+  stands (stats at × 5, Hit Points, Willpower, SAN and Breaking Point, the skills above their base,
+  Bonds, rituals, equipment), a preview while a choice is pending.
+- **Play** (`jazz-play.html`):
+  - the character (archetype, upbringing, home, disorders; a creature: its status, size, the SAN
+    loss to witness it, its description on demand); states as badges (unconscious, Breaking Point
+    reached, breakdown…); the stats (a click: a test at × 5, at the difficulty of the header);
+    Hit Points, Willpower, SAN, Breaking Point, Maximum and Recovery SAN, Unnatural, disorders,
+    the damage bonus, armor, Resources; a Luck roll and a Resources test;
+  - Sanity: a SAN test (its two losses), Witness a creature, SAN lost without a test or regained;
+  - combat: each weapon with its skill or chance, its damage or Lethality and armor piercing,
+    Attack, Damage (a critical hit doubles it), Drop; damage taken (armor piercing, ignoring armor,
+    lethal) and damage dealt without a weapon on the sheet; healing, recuperating, Willpower spent
+    and regained;
+  - the skills above 0%, best first (a click: a test); the Bonds, ±1;
+  - the rituals known, their costs and text, Perform (Willpower or POW sacrificed, abandon or
+    force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
+    sheet first);
+  - armor, tomes (Study, the other version) and artifacts (Use), their text; Acquire a weapon,
+    an armor, a tome or an artifact; the log of the rolls and what they changed.
 
 ## The first edition fantasy pack (`packs/ogl/1e`)
 
