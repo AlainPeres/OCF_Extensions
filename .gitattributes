@@ -1,0 +1,3 @@
+# Text files are stored and checked out with LF on every platform (oxfmt and .editorconfig
+# expect it), whatever core.autocrlf says; Git detects binary files itself.
+* text=auto eol=lf
