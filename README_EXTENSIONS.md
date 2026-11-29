@@ -3,11 +3,11 @@
 Additions to the Open Character Format (OCF) repository: a pack for the _Rules of SagaS 0.995 LLL
 (OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System Reference
 Document, a D100 heroic fantasy pack from a System Resource Document under Creative Commons
-Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference Document (its rules and
-sheet pages), each with a sheet to create and play characters in the browser, and a universal sheet
-for any pack. This repository (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote)
-keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of the additions is
-part of OCF; the rest of the repo (spec, engine, other packs) is OCF's, unchanged.
+Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference Document (its rules,
+bestiary and sheet pages), each with a sheet to create and play characters in the browser, and a
+universal sheet for any pack. This repository (<https://github.com/AlainPeres/OCF_Extensions>, the
+`origin` remote) keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of
+the additions is part of OCF; the rest of the repo (spec, engine, other packs) is OCF's, unchanged.
 
 Everything runs from the repo's TypeScript sources, so nothing needs a build: the scripts import
 `packages/engine/src` and `packages/text/src` directly.
@@ -340,13 +340,15 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 | `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
 | `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)              |
 | `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                    |
-| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 7 races, 26 classes, 176 feats, 614 spells, 259 magic items)       |
+| `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)       |
 | `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
 | `scripts/extensions/PF1_SRD/pf1.ts` + `.html`               | First edition fantasy sheet: Create and Play in one page                                     |
 | `scripts/extensions/PF1_SRD/pf1-create.html`                | The first edition fantasy sheet's Create mode                                                |
 | `scripts/extensions/PF1_SRD/pf1-play.html`                  | The first edition fantasy sheet's Play mode                                                  |
 | `scripts/extensions/PF1_SRD/pf1-lib.ts`                     | The first edition fantasy pages' own routes: the pack's data, an item's description          |
 | `scripts/extensions/PF1_SRD/srd-import.mjs`                 | The SRD into the pack: races, classes, feats, spells, equipment and magic items              |
+| `scripts/extensions/PF1_SRD/Bestiary/`                      | The bestiary the pack models (Markdown), and its OGL                                         |
+| `scripts/extensions/PF1_SRD/bestiary-import.mjs`            | The bestiary into the pack: creature types, creatures, natural attacks, monster feats        |
 | `examples/characters/extensions/`                           | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save |
 | `.vscode/launch.json`, `.vscode/settings.json`              | Run and debug the current TS file from VS Code                                               |
 
@@ -392,6 +394,7 @@ They print their result and end; no server.
 | `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                                        |
 | `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
 | `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
+| `PF1_SRD/bestiary-import.mjs`       | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -400,6 +403,7 @@ node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/be
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs --check
 node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
 node scripts/extensions/PF1_SRD/srd-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/bestiary-import.mjs --differences
 ```
 
 ### From VS Code
@@ -1121,7 +1125,8 @@ own line, and the Product Identity and Open Content statements).
 
 It holds the first six lots: the core of a character, its combat and equipment, its feats, its
 class features and racial traits, its spells, its magic items, and the prestige and NPC classes;
-and its own sheet pages ([below](#lots)).
+its own sheet pages; and the bestiary, its creatures computed by the same rules as a character
+([below](#lots)).
 
 ### Rules (`rules/`)
 
@@ -1130,26 +1135,31 @@ and its own sheet pages ([below](#lots)).
   classes' levels), the slow, medium and fast experience tracks, hit points (the hit dice rolled,
   Constitution each level, the favored class's), nonlethal damage, disabled, dying (below 0) and
   dead (at minus Constitution), staggered and unconscious; a feat at every odd level plus the
-  race's, an ability increase every 4th level; identity and gold. The `race` type sets size and
-  speed; the `class` type, one copy a class with its level, adds its base attack bonus (full, three
-  quarters, half) and saves (good 2 + level/2, poor level/3) across classes, its skill ranks (state
-  `ranks`, gained level by level, so a later Intelligence increase gives none back) and its favored
-  class bonuses (`favoredHp`, `favoredSkill`). An NPC class (`npc`) is a class like the others; a
-  prestige class (`prestige`) has its good saves +1 at 1st level, poor ones (level + 1)/3, and its
-  levels in `castingLevels` add a spellcasting level.
+  race's, an ability increase every 4th level; identity and gold. The nine sizes (Fine to Colossal,
+  `size.index` for the tables); an ability a creature lacks (`abilities.con.none`: its modifier 0);
+  an undead adds its Charisma to hit points and Fortitude, a construct gets hit points by size. The
+  `race` type sets size and speed; the `class` type, one copy a class with its level, adds its base
+  attack bonus (full, three quarters, half) and saves (good 2 + level/2, poor level/3) across
+  classes, its skill ranks (state `ranks`, gained level by level, so a later Intelligence increase
+  gives none back) and its favored class bonuses (`favoredHp`, `favoredSkill`). An NPC class (`npc`)
+  is a class like the others; a prestige class (`prestige`) has its good saves +1 at 1st level, poor
+  ones (level + 1)/3, and its levels in `castingLevels` add a spellcasting level. A creature type
+  (`creatureType`, the bestiary's racial Hit Dice) is a class never offered to a character, up to 60
+  levels, its good saves per copy (`perCopy`: an outsider's two are its own).
 - **`skills.yaml`** (generated): 35 skills, each with its ranks (never above the level), a
   class skill flag (set by the classes) and its bonus: ranks, the ability modifier, +3 in a class
   skill with a rank, the armor check penalty where it applies, the size bonus to Stealth and
   Fly, the race's bonus. A trained-only skill without ranks is tagged `untrained`. The ranks
   spent never pass those the classes give (`skill-ranks-spent`).
 - **`combat.yaml`**: base attack bonus, the three saves (with the best resistance bonus), the size
-  modifier, Armor Class (the armor and shield worn; natural armor, deflection and dodge from items,
-  feats and class features; the maximum Dexterity bonus, the armor's or the load's, the lower; the
-  check penalty, the higher), touch and flat-footed, CMB and CMD, initiative, speed, melee and
-  ranged attacks, the extra attacks of a full attack; `saving-throw` and `combat-maneuver` (a
-  natural 20 succeeds, a natural 1 fails), `attack-roll` (a natural 1 misses, a roll in the threat
-  range that hits threatens, confirmed by a second roll against the AC), `initiative`, `take-damage`
-  (lethal or nonlethal), `heal`.
+  modifier (Fine +8 to Colossal −8; a Tiny or smaller creature, or one without Strength, makes its
+  combat maneuvers with Dexterity), Armor Class (the armor and shield worn; natural armor,
+  deflection and dodge from items, feats and class features; the maximum Dexterity bonus, the
+  armor's or the load's, the lower; the check penalty, the higher), touch and flat-footed, CMB and
+  CMD, initiative, speed, melee and ranged attacks, the extra attacks of a full attack;
+  `saving-throw` and `combat-maneuver` (a natural 20 succeeds, a natural 1 fails), `attack-roll` (a
+  natural 1 misses, a roll in the threat range that hits threatens, confirmed by a second roll
+  against the AC), `initiative`, `take-damage` (lethal or nonlethal), `heal`.
 - **`equipment.yaml`**: the `weapon` type (simple, martial or exotic; unarmed, light,
   one-handed, two-handed or ranged; damage for a Small and a Medium wielder, threat range and
   multiplier, range increment, ammunition; held in the main hand, both hands or the off hand),
@@ -1159,7 +1169,9 @@ and its own sheet pages ([below](#lots)).
   the classes and races. The armor worn sets AC, the maximum Dexterity bonus, the check penalty
   and the spell failure; medium or heavy armor, or a medium or heavy load (Table 7–4, by
   Strength and size), slows 30 ft. to 20 and 20 to 15 (dwarves: never). Armor without
-  proficiency puts its check penalty on attacks. The unarmed strike is on every sheet.
+  proficiency puts its check penalty on attacks. The unarmed strike is on every sheet. A
+  creature's natural attack is a weapon of the `natural` category, primary (Strength, 1.5 times
+  as the only one) or secondary (−5, −2 with Multiattack; half Strength), proficiency needless.
   `weapon-attack`, on each weapon: Strength in melee, Dexterity at range or thrown; −4 without
   proficiency; −5 for each attack after the first of a full attack; two-weapon fighting (−6/−10,
   −4/−8 with a light off-hand weapon); −2 a range increment; the threat range and confirmation;
@@ -1247,6 +1259,14 @@ and its own sheet pages ([below](#lots)).
   hit points.
   `create-random-character`: 4d6 drop the lowest placed by the class's priorities, a random race
   and class, every other pick recommended.
+- **`creatures.yaml`**: the `creature` type (CR and XP, alignment, size, creature type and
+  racial Hit Dice, subtypes, good saves, class levels, ability scores and those it lacks,
+  natural armor, speeds, space and reach, senses, languages, hit points, feats and those with a
+  choice, skill ranks, attacks; its own effects: racial skill bonuses, AC bonuses, adjustments)
+  and the `creature` start (`create-creature`): the creature picked, its ability scores, its
+  racial Hit Dice as levels of its type and its class levels (which make no choices on its sheet:
+  `creature.sheet`; its domains, bloodline, spells are in its stat block), its feats, ranks and
+  attacks, full hit points; finished at once, for the game master to play.
 - **`advancement.yaml`**: `level-up` (offered when the experience reaches the next level): a
   class held or a new one (multiclassing has no requirement), its hit die (rolled, or half the
   die + 1), its skill ranks, the favored class bonus in the favored class, +1 to an ability every
@@ -1298,6 +1318,31 @@ scroll and wand of a spell. It also writes `rules/skills.yaml`, `rules/feat-slot
 node scripts/extensions/PF1_SRD/srd-import.mjs
 ```
 
+From `scripts/extensions/PF1_SRD/bestiary-import.mjs`, the bestiary (`Bestiary/`, Monsters A-Z):
+the 13 creature types (`creature-types/`: Hit Die, base attack, good saves, skill ranks, class
+skills), the 12 monster feats (`monster-feats/`: Multiattack's effect, the others as text), 114
+natural attacks (`natural-attacks/`, one a kind, damage and rank: `bite-1d8`) and 26 weapons at a
+large creature's damage (`creature-weapons/`), and 357 creatures (`creatures/`) with their names
+(`i18n/en/bestiary.yaml`). The Markdown comes from a two-column PDF: a block's lines out of order,
+its title far from them, two creatures side by side in a table. The import unfolds the tables,
+reads the fields by their labels into units that stay whole (a header, a defense, statistics,
+an offense, a feats list), and gives each to the creature it agrees with: XP with CR, CMB with
+size, Dex and size bonuses to AC, Hit Die with type, base attack and saves with Hit Dice, the
+number of feats with Hit Dice (the three ages of a dragon, mixed in their tables). AC comes from
+the three numbers printed (AC, touch, flat-footed), not its parts. What the reading can't sort
+out is corrected by hand (`CREATURE_FIX`, each with why: a block lost or garbled, two blocks
+swapped; where the text lost a line, the rules' value, said so). Then each creature is built by
+the engine (the creature start): its hit points and skill ranks set so its sheet gives the book's
+(a skill past what its Hit Dice allow, a racial bonus); its AC, saves, initiative, base attack,
+CMB and CMD compared with the book's. All 357 give the book's numbers; for 67, a small difference
+(an aura, a racial bonus, a feat whose name the text lost, the book's own way: a Tiny creature's
+CMB on its Strength) is made up by an effect of the item, which `--differences` lists. Its
+descriptions (special abilities, ecology) aren't imported yet.
+
+```sh
+node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/bestiary-import.mjs --differences
+```
+
 `examples/characters/extensions/ogl-1e-test.yaml` is a dwarf barbarian made by the guided start
 with every recommended pick (greataxe and leather armor, Power Attack).
 
@@ -1332,39 +1377,45 @@ random treasure tables are text or left out.
 5. Magic: spells per day, spells known and prepared, the spells (done).
 6. Magic items, prestige classes, NPC classes (done).
 7. Sheet pages of its own (done).
+8. The bestiary: creature types, creatures, natural attacks, monster feats, the creature start
+   (done).
 
 ## The first edition fantasy sheet
 
 **`pf1.ts`** (port 5183) is the first edition fantasy sheet: one page with two modes, Create
-(`pf1-create.html`) and Play (`pf1-play.html`), switched in its header, as the D100 heroic
-sheet's ([above](#the-d100-heroic-tools)): each mode its page, framed and kept loaded, the
-character the server's session passed from one to the other. The server is the universal tools'
-(`universal-lib.ts`) with the routes of `pf1-lib.ts`: `/api/data`, the pack's data the view
-doesn't carry (a spell's level on each list, a weapon's or item's fields, each class's features
+(`pf1-create.html`) and Play (`pf1-play.html`), switched in its header, as the D100 heroic sheet's
+([above](#the-d100-heroic-tools)): each mode its page, framed and kept loaded, the character the
+server's session passed from one to the other. The server is the universal tools'
+(`universal-lib.ts`) with the routes of `pf1-lib.ts`: `/api/data`, the pack's data the view doesn't
+carry (a spell's level on each list, a weapon's, item's or creature's fields, each class's features
 by level, with their names), and `/api/item`, one item's description. It lists the characters of
 `examples/characters/` that use `ogl-1e` and saves to `extensions/`.
 
-- **Create** (`pf1-create.html`): a new character, then the guided or random start; each pause
-  of the guided one as a form: a choice (race, class, method, points, favored class bonus,
-  equipment, feats…) as buttons, the recommended one marked, "Recommended for the rest" taking
-  it and every later one; points to spend (ability scores, skill ranks) as amounts, with the
-  recommended ones. The identity (name, alignment, deity, languages, the specialties of Craft,
-  Perform and Profession, the advancement track…) as fields. Beside it, the character as it
-  stands: race and classes, ability scores, hit points, AC, saves, attacks, CMB and CMD, skills
-  with ranks, feats, class features, spells and equipment, the rules issues. While the guided
-  start is paused, that panel is a preview: the choices made so far, the rest as recommended
-  (the server's view carries it, `preview`, worked out by finishing the action on a copy).
+- **Create** (`pf1-create.html`): a new character, then the guided, random or creature start (the
+  bestiary's creatures in a table: name, CR, type, size, alignment, filtered by name, type and CR
+  range, a click picking one); each pause of the guided one as a form: a choice (race, class,
+  method, points, favored class bonus, equipment, feats…) as buttons, the recommended one marked,
+  "Recommended for the rest" taking it and every later one; points to spend (ability scores, skill
+  ranks) as amounts, with the recommended ones. The identity (name, alignment, deity, languages, the
+  specialties of Craft, Perform and Profession, the advancement track…) as fields. Beside it, the
+  character as it stands: race and classes (a creature: its CR and XP, type and Hit Dice), ability
+  scores, hit points, AC, saves, attacks, CMB and CMD, skills with ranks, feats, class features,
+  spells and equipment, the rules issues. While the guided start is paused, that panel is a preview:
+  the choices made so far, the rest as recommended (the server's view carries it, `preview`, worked
+  out by finishing the action on a copy).
 - **Play** (`pf1-play.html`):
-  - the character: race, classes and levels, alignment, experience, gold; conditions as badges
-    (dying, staggered, raging…); ability scores (a click: an ability check); hit points, AC,
-    touch and flat-footed, saves, base attack, melee and ranged, CMB and CMD, initiative, speed,
-    damage reduction, spell resistance, vision;
+  - the character: race, classes and levels, alignment, experience, gold (a creature: its CR and XP,
+    alignment, size, type and subtypes, Hit Dice and class levels, speeds, space and reach, senses,
+    languages); conditions as badges (dying, staggered, raging…); ability scores (a click: an
+    ability check); hit points, AC, touch and flat-footed, saves, base attack, melee and ranged, CMB
+    and CMD, initiative, speed, damage reduction, spell resistance, vision;
   - saving throws with what they are against (fear, poison, spells…) and a DC; the toggles the
     character has (fighting defensively, total defense, Combat Expertise, rage, inspire courage,
     smite evil); each weapon with its damage and critical, Attack (target AC, the attack of a
     full attack, a bonus, and the options of the feats held: Power Attack, Deadly Aim, Rapid
     Shot, Point-Blank Shot, Vital Strike, sneak attack, two weapons, thrown, into melee), Wield
-    or Put away; combat maneuvers and initiative;
+    or Put away (a creature's natural attacks counted, "2 × Claw", neither wielded nor dropped);
+    combat maneuvers and initiative;
   - damage (or nonlethal), healing, rest, level-up when it is offered;
   - the class's daily resources (a day, left, Use 1), channel energy and lay on hands, the class
     features reached and the feats (a click: the description);
@@ -1380,7 +1431,8 @@ by level, with their names), and `/api/item`, one item's description. It lists t
 
 The pages were driven in a headless Edge (its DevTools protocol): loading, attacks, saves,
 checks, resources, magic items, a wand's spell, a wizard's spells prepared and cast, the starts,
-without a script error.
+a creature picked and played (the owlbear: the book's numbers, its claw at +8), without a script
+error.
 
 ## The universal tools
 
