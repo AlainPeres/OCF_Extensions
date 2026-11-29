@@ -66,4 +66,4 @@ the creatures:
 Not yet modelled: the spells' effects, metamagic, more than one casting class a character, the
 powers of domains, bloodlines and schools, animal companions and familiars, flurry of blows,
 magic weapon and armor special abilities, special materials, conditions; the creatures'
-special abilities, spells and ecology (their text), templates and monster advancement.
+special abilities and spells (their text only), templates and monster advancement.

@@ -1037,12 +1037,12 @@ sheet doesn't use.
 ## The Jazz Age pack (`packs/lovecraft/jazz-age`)
 
 Pack ID `lovecraft-jazz-age`, version 0.1.0, spec 0.4.0, licensed under OGL 1.0a. It models an
-any-time Lovecraftian investigation game's OGL System Reference Document, as localized for the
-Jazz Age (the world between the World Wars); its chapters are in `scripts/extensions/Eternal_C_Jazz/`.
+any-time Lovecraftian investigation game's OGL System Reference Document, as localized for the Jazz
+Age (the world between the World Wars); its chapters are in `scripts/extensions/Eternal_C_Jazz/`.
 All its text is Open Game Content but the game's name and logo, its publisher's Product Identity:
 the pack, its ID and its sheet carry a generic name, and that name appears only in the section 15
-notices the license requires (`pack.yaml` and `LICENSE` hold the license, section 15 with the
-pack's own line, and the Product Identity statement).
+notices the license requires (`pack.yaml` and `LICENSE` hold the license, section 15 with the pack's
+own line, and the Product Identity statement).
 
 ### Rules (`rules/`)
 
@@ -1160,31 +1160,30 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
   `saving-throw` and `combat-maneuver` (a natural 20 succeeds, a natural 1 fails), `attack-roll` (a
   natural 1 misses, a roll in the threat range that hits threatens, confirmed by a second roll
   against the AC), `initiative`, `take-damage` (lethal or nonlethal), `heal`.
-- **`equipment.yaml`**: the `weapon` type (simple, martial or exotic; unarmed, light,
-  one-handed, two-handed or ranged; damage for a Small and a Medium wielder, threat range and
-  multiplier, range increment, ammunition; held in the main hand, both hands or the off hand),
-  the `armor` type (light, medium, heavy, shield, tower: bonus, maximum Dexterity, check penalty,
-  arcane spell failure) and `gear`, costs in gold and weights in pounds. The proficiencies (all
-  simple, all martial, the weapons listed; armor by category, shields, tower shields) come from
-  the classes and races. The armor worn sets AC, the maximum Dexterity bonus, the check penalty
-  and the spell failure; medium or heavy armor, or a medium or heavy load (Table 7–4, by
-  Strength and size), slows 30 ft. to 20 and 20 to 15 (dwarves: never). Armor without
-  proficiency puts its check penalty on attacks. The unarmed strike is on every sheet. A
-  creature's natural attack is a weapon of the `natural` category, primary (Strength, 1.5 times
-  as the only one) or secondary (−5, −2 with Multiattack; half Strength), proficiency needless.
-  `weapon-attack`, on each weapon: Strength in melee, Dexterity at range or thrown; −4 without
-  proficiency; −5 for each attack after the first of a full attack; two-weapon fighting (−6/−10,
-  −4/−8 with a light off-hand weapon); −2 a range increment; the threat range and confirmation;
-  the damage (Strength ×1.5 two-handed, ×0.5 in the off hand, a bow's penalty only, the sling's
-  whole; the dice and bonuses again for each multiple of a critical). `acquire-item` (paid from
-  the gold, or found) and `drop-item`.
-  With the feats: Weapon Finesse, Weapon Focus and Greater (+1 each), Weapon Specialization and
-  Greater (+2 damage each), Improved Critical (the threat range doubled), Critical Focus (+4 to
-  confirm), Two-Weapon Fighting (−4, or −2 with a light off-hand weapon), Double Slice, Improved
-  Unarmed Strike (lethal), Precise Shot; and the options Power Attack and Deadly Aim (−1 attack,
-  +2 damage, a step more every 4 points of base attack; Power Attack's damage ×1.5 two-handed,
-  ×0.5 off-hand), Point-Blank Shot (+1/+1), Rapid Shot (−2), Vital Strike (the dice again, not
-  multiplied).
+- **`equipment.yaml`**: the `weapon` type (simple, martial or exotic; unarmed, light, one-handed,
+  two-handed or ranged; damage for a Small and a Medium wielder, threat range and multiplier, range
+  increment, ammunition; held in the main hand, both hands or the off hand), the `armor` type
+  (light, medium, heavy, shield, tower: bonus, maximum Dexterity, check penalty, arcane spell
+  failure) and `gear`, costs in gold and weights in pounds. The proficiencies (all simple, all
+  martial, the weapons listed; armor by category, shields, tower shields) come from the classes and
+  races. The armor worn sets AC, the maximum Dexterity bonus, the check penalty and the spell
+  failure; medium or heavy armor, or a medium or heavy load (Table 7–4, by Strength and size), slows
+  30 ft. to 20 and 20 to 15 (dwarves: never). Armor without proficiency puts its check penalty on
+  attacks. The unarmed strike is a standard copy of every race (a creature, without one, fights with
+  its own attacks). A creature's natural attack is a weapon of the `natural` category, primary
+  (Strength, 1.5 times as the only one) or secondary (−5, −2 with Multiattack; half Strength),
+  proficiency needless. `weapon-attack`, on each weapon: Strength in melee, Dexterity at range or
+  thrown; −4 without proficiency; −5 for each attack after the first of a full attack; two-weapon
+  fighting (−6/−10, −4/−8 with a light off-hand weapon); −2 a range increment; the threat range and
+  confirmation; the damage (Strength ×1.5 two-handed, ×0.5 in the off hand, a bow's penalty only,
+  the sling's whole; the dice and bonuses again for each multiple of a critical). `acquire-item`
+  (paid from the gold, or found) and `drop-item`. With the feats: Weapon Finesse, Weapon Focus and
+  Greater (+1 each), Weapon Specialization and Greater (+2 damage each), Improved Critical (the
+  threat range doubled), Critical Focus (+4 to confirm), Two-Weapon Fighting (−4, or −2 with a light
+  off-hand weapon), Double Slice, Improved Unarmed Strike (lethal), Precise Shot; and the options
+  Power Attack and Deadly Aim (−1 attack, +2 damage, a step more every 4 points of base attack;
+  Power Attack's damage ×1.5 two-handed, ×0.5 off-hand), Point-Blank Shot (+1/+1), Rapid Shot (−2),
+  Vital Strike (the dice again, not multiplied).
 - **`feats.yaml`**: the `feat` type and its prerequisites as data (ability scores, base attack
   bonus, fighter, character and caster level, the feats needed, all or one of them, a
   proficiency, a class feature, skill ranks, critical feats); what they read (each class's
@@ -1200,26 +1199,25 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
   Critical, Martial and Exotic Weapon Proficiency…, the weapon wielded first), a skill (Skill
   Focus, +3, +6 with 10 ranks), a school. The slots open by `feats.gained`, the count of feats
   the creation and each level-up set: a choice's condition reads only input fields.
-- **`class-features.yaml`**: the `feature` type (each class grants its features at their
-  level, with their description) and the `classOption` type (what the classes' choices offer);
-  the daily resources (rage and performance rounds, channel energy, lay on hands, smite evil,
-  wild shape, ki, stunning fist: a day's, spent, left) with `use-resource`, `channel-energy`
-  (its dice and DC), `lay-on-hands` and `rest` (8 hours: everything renewed, the spell slots
-  and prepared spells too, a hit point a level); the saves against fear, poison, disease,
-  spells, enchantments, illusions, traps and fey (`saving-throw`'s `against`); AC against traps
-  and giants, attack against hated foes, damage reduction, spell resistance, vision. By class
-  level: rage (a toggle: +4 Strength and
+- **`class-features.yaml`**: the `feature` type (each class grants its features at their level, with
+  their description) and the `classOption` type (what the classes' choices offer); the daily
+  resources (rage and performance rounds, channel energy, lay on hands, smite evil, wild shape, ki,
+  stunning fist: a day's, spent, left) with `use-resource`, `channel-energy` (its dice and DC),
+  `lay-on-hands` and `rest` (8 hours: everything renewed, the spell slots and prepared spells too, a
+  hit point a level); the saves against fear, poison, disease, spells, enchantments, illusions,
+  traps and fey (`saving-throw`'s `against`); AC against traps and giants, attack against hated
+  foes, damage reduction, spell resistance, vision. By class level: rage (a toggle: +4 Strength and
   Constitution, +2 Will, −2 AC; greater and mighty rage), fast movement, trap sense, damage
-  reduction, indomitable will; bardic knowledge, inspire courage (a toggle: attack, damage,
-  saves against fear); channel energy; nature sense, resist nature's lure, wild empathy; bravery,
-  armor training (maximum Dexterity, check penalty, speed in medium and heavy armor), weapon
-  training by group, armor mastery; the monk's AC bonus (Wisdom, +1 every 4 levels, unarmored and
-  unencumbered), unarmed damage by level and size, fast movement, maneuver training, still mind,
-  ki, diamond soul; smite evil (a toggle: attack and AC + Charisma, damage + level), divine
-  grace, lay on hands; track, the first favored enemy's and terrain's bonus; sneak attack (an option of the
-  weapon attack, its dice not multiplied), trapfinding. Racial traits: vision, the dwarf's
-  hardiness and stability, the elves' and half-elves' resistance to enchantments, the gnome's to
-  illusions and its obsessive skill, the halfling's against fear, defensive training, hatred.
+  reduction, indomitable will; bardic knowledge, inspire courage (a toggle: attack, damage, saves
+  against fear); channel energy; nature sense, resist nature's lure, wild empathy; bravery, armor
+  training (maximum Dexterity, check penalty, speed in medium and heavy armor), weapon training by
+  group, armor mastery; the monk's AC bonus (Wisdom, +1 every 4 levels, unarmored and unencumbered),
+  unarmed damage by level and size, fast movement, maneuver training, still mind, ki, diamond soul;
+  smite evil (a toggle: attack and AC + Charisma, damage + level), divine grace, lay on hands;
+  track, the first favored enemy's and terrain's bonus; sneak attack (an option of the weapon
+  attack, its dice not multiplied), trapfinding. Racial traits: vision, the dwarf's hardiness and
+  stability, the elves' and half-elves' resistance to enchantments, the gnome's to illusions and its
+  obsessive skill, the halfling's against fear, defensive training, hatred.
 - **`magic.yaml`**: the `spell` type (its school, its level on each list: bard, cleric, druid,
   paladin, ranger, sorcerer/wizard) and the spellcasting class tracked, the highest-level one
   held (one a character): its ability, caster level (a paladin's and ranger's less 3), highest
@@ -1320,7 +1318,7 @@ node scripts/extensions/PF1_SRD/srd-import.mjs
 
 From `scripts/extensions/PF1_SRD/bestiary-import.mjs`, the bestiary (`Bestiary/`, Monsters A-Z):
 the 13 creature types (`creature-types/`: Hit Die, base attack, good saves, skill ranks, class
-skills), the 12 monster feats (`monster-feats/`: Multiattack's effect, the others as text), 114
+skills), the 12 monster feats (`monster-feats/`: Multiattack's effect, the others as text), 111
 natural attacks (`natural-attacks/`, one a kind, damage and rank: `bite-1d8`) and 26 weapons at a
 large creature's damage (`creature-weapons/`), and 357 creatures (`creatures/`) with their names
 (`i18n/en/bestiary.yaml`). The Markdown comes from a two-column PDF: a block's lines out of order,
@@ -1336,8 +1334,13 @@ the engine (the creature start): its hit points and skill ranks set so its sheet
 (a skill past what its Hit Dice allow, a racial bonus); its AC, saves, initiative, base attack,
 CMB and CMD compared with the book's. All 357 give the book's numbers; for 67, a small difference
 (an aura, a racial bonus, a feat whose name the text lost, the book's own way: a Tiny creature's
-CMB on its Strength) is made up by an effect of the item, which `--differences` lists. Its
-descriptions (special abilities, ecology) aren't imported yet.
+CMB on its Strength) is made up by an effect of the item, which `--differences` lists. Each
+creature's description is what surely belongs to it: its line in italics (below its section
+heading, or its family's: "Elemental, Earth"; about 200 of them), the stat block's lines that are
+text (aura, defensive abilities, damage reduction, immunities, resistances, spell resistance,
+weaknesses, special attacks, spell-like abilities and spells, special qualities, gear), its
+ecology (environment, organization, treasure) and its special abilities ("Wounding (Ex) …"); the
+prose paragraphs, which the columns often mix between neighbours, are left out.
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/bestiary-import.mjs --differences
@@ -1406,9 +1409,9 @@ by level, with their names), and `/api/item`, one item's description. It lists t
 - **Play** (`pf1-play.html`):
   - the character: race, classes and levels, alignment, experience, gold (a creature: its CR and XP,
     alignment, size, type and subtypes, Hit Dice and class levels, speeds, space and reach, senses,
-    languages); conditions as badges (dying, staggered, raging…); ability scores (a click: an
-    ability check); hit points, AC, touch and flat-footed, saves, base attack, melee and ranged, CMB
-    and CMD, initiative, speed, damage reduction, spell resistance, vision;
+    languages, its description on demand); conditions as badges (dying, staggered, raging…); ability
+    scores (a click: an ability check); hit points, AC, touch and flat-footed, saves, base attack,
+    melee and ranged, CMB and CMD, initiative, speed, damage reduction, spell resistance, vision;
   - saving throws with what they are against (fear, poison, spells…) and a DC; the toggles the
     character has (fighting defensively, total defense, Combat Expertise, rage, inspire courage,
     smite evil); each weapon with its damage and critical, Attack (target AC, the attack of a
