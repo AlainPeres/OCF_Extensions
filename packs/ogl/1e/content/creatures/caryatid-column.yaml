@@ -1,0 +1,65 @@
+id: creatures.caryatid-column
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.construct
+  hitDice: 3
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 9
+  con: 10
+  int: 10
+  wis: 11
+  cha: 1
+  none:
+    - con
+    - int
+  naturalArmor: 5
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 16
+  feats:
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+    - 3
+  ranksTotal: 9
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 6
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.stealth.bonus
+    op: add
+    value: 6
+  - target: initiative.total
+    op: add
+    value: -4

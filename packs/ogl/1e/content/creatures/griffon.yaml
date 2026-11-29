@@ -1,0 +1,57 @@
+id: creatures.griffon
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 15
+  con: 16
+  int: 5
+  wis: 13
+  cha: 8
+  none: []
+  naturalArmor: 6
+  speed: 30
+  speeds: 30 ft., fly 80 ft. (average)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Common (cannot speak)
+  hpBase: 27
+  feats:
+    - feats.iron-will
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-1d6
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - fly
+    - perception
+  skillRanks:
+    - 5
+    - 2
+    - 5
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.bite-1d6
+    - natural-attacks.talon-1d6
+  attackCounts:
+    - 1
+    - 2

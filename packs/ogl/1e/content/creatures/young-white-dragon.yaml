@@ -1,0 +1,67 @@
+id: creatures.young-white-dragon
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.dragon
+  hitDice: 7
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 14
+  con: 17
+  int: 8
+  wis: 11
+  cha: 8
+  none: []
+  naturalArmor: 8
+  speed: 30
+  speeds: 30 ft., burrow 30 ft., fly 150 ft. (average), swim 60 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: dragon senses, snow vision
+  languages: Draconic
+  hpBase: 45
+  feats:
+    - feats.alertness
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 35
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-1d6
+    - natural-attacks.wing-1d4-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 8

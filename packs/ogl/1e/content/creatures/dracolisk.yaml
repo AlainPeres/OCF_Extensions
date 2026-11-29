@@ -1,0 +1,64 @@
+id: creatures.dracolisk
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.dragon
+  hitDice: 7
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 24
+  dex: 8
+  con: 21
+  int: 4
+  wis: 13
+  cha: 13
+  none: []
+  naturalArmor: 12
+  speed: 20
+  speeds: 20 ft., fly 40 ft. (average)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 38
+  feats:
+    - feats.blind-fight
+    - feats.great-fortitude
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 7
+  ranksTotal: 21
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 4
+  - target: saves.will.total
+    op: add
+    value: -3

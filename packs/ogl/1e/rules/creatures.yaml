@@ -1,0 +1,203 @@
+# Creatures (the bestiary, scripts/extensions/PF1_SRD/Bestiary/): a creature sheet is a character
+# made with the "creature" start, computed by the same rules as any character. The creature's copy
+# gives its size, natural armor and speed, and its own modifiers (racial skill bonuses…, the item's
+# effects); the start sets its ability scores (an undead's or construct's Constitution none), adds
+# its racial Hit Dice as levels of its creature type (content/creature-types/, its good saves the
+# creature's own), its class levels, feats, skill ranks and attacks (natural ones from
+# content/natural-attacks/ at the creature's own damage, weapons). Its hit points and skill ranks
+# are those that give the bestiary's numbers (bestiary-import.mjs works them out with the engine);
+# AC, saves, attacks, CMB and CMD are computed, and checked against the bestiary's.
+fields:
+  creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
+  # The creature's type (its item's), whatever its Hit Dice.
+  creature.ofType: { type: id, of: class, formula: '@creature-types.humanoid' }
+  # A creature sheet (set by the creature start): its class levels make no choices (their
+  # domains, bloodline, spells are in its stat block).
+  creature.sheet: { type: boolean, input: true, default: false }
+
+contentTypes:
+  creature:
+    copies: { max: 1 }
+    fields:
+      # Challenge rating ("1/2", "7") and the experience it is worth.
+      cr: { type: string, required: true }
+      xp: { type: integer, required: true, min: 0 }
+      alignment:
+        type: enum
+        values:
+          [
+            lawful-good,
+            neutral-good,
+            chaotic-good,
+            lawful-neutral,
+            neutral,
+            chaotic-neutral,
+            lawful-evil,
+            neutral-evil,
+            chaotic-evil,
+          ]
+        default: neutral
+      size:
+        type: enum
+        values: [fine, diminutive, tiny, small, medium, large, huge, gargantuan, colossal]
+        required: true
+      # Its creature type (a class, content/creature-types/) and racial Hit Dice (0: a humanoid
+      # made of class levels alone), its subtypes ("aquatic", "evil"…).
+      creatureType: { type: id, of: class, required: true }
+      hitDice: { type: integer, default: 0, min: 0 }
+      subtypes: { type: list, of: string, default: [] }
+      # Its good saves, by its type or its own (an outsider's two).
+      goodFort: { type: boolean, default: false }
+      goodRef: { type: boolean, default: false }
+      goodWill: { type: boolean, default: false }
+      # Class levels (a kobold's warrior 1), in step.
+      classes: { type: list, of: class, default: [] }
+      classLevels: { type: list, of: integer, default: [] }
+      # Ability scores; the abilities it lacks ("con": an undead or construct).
+      str: { type: integer, default: 10, min: 0 }
+      dex: { type: integer, default: 10, min: 0 }
+      con: { type: integer, default: 10, min: 0 }
+      int: { type: integer, default: 10, min: 0 }
+      wis: { type: integer, default: 10, min: 0 }
+      cha: { type: integer, default: 10, min: 0 }
+      none: { type: list, of: string, default: [] }
+      naturalArmor: { type: integer, default: 0 }
+      # Its land speed (0: none, a swimmer's), and its speeds as the bestiary writes them.
+      speed: { type: integer, default: 30, min: 0 }
+      speeds: { type: string, default: '' }
+      space: { type: string, default: '5 ft.' }
+      reach: { type: string, default: '5 ft.' }
+      senses: { type: string, default: '' }
+      languages: { type: string, default: '' }
+      # Hit points: the base the bestiary's total gives (Hit Dice and Constitution added).
+      hpBase: { type: integer, default: 1, min: 1 }
+      feats: { type: list, of: feat, default: [] }
+      # Feats with a choice and what they choose, in step: a weapon (Weapon Focus: the creature's
+      # bite), a skill (Skill Focus: "perception"), a school (Spell Focus: "enchantment").
+      weaponFeats: { type: list, of: feat, default: [] }
+      weaponPicks: { type: list, of: weapon, default: [] }
+      skillFeats: { type: list, of: feat, default: [] }
+      skillPicks: { type: list, of: string, default: [] }
+      schoolFeats: { type: list, of: feat, default: [] }
+      schoolPicks: { type: list, of: string, default: [] }
+      # Skill ranks by skill (local keys: "perception"), in step; their total.
+      skillNames: { type: list, of: string, default: [] }
+      skillRanks: { type: list, of: integer, default: [] }
+      ranksTotal: { type: integer, default: 0, min: 0 }
+      # Its attacks: natural ones (content/natural-attacks/: a kind, its damage, primary or
+      # secondary) and weapons (a Large creature's at their damage: content/creature-weapons/),
+      # one copy each, ready; how many of each (2 claws), in step.
+      attacks: { type: list, of: weapon, default: [] }
+      attackCounts: { type: list, of: integer, default: [] }
+    effects:
+      - { target: creature.size, op: set, value: item.size }
+      - { target: ac.natural, op: add, value: item.naturalArmor }
+      - { target: speed.base, op: set, value: item.speed }
+      - { target: creature.ofType, op: set, value: item.creatureType }
+
+creation:
+  - { id: creature, action: create-creature }
+
+actions:
+  # A creature sheet: the creature picked, its ability scores, racial Hit Dice and class levels,
+  # hit points, feats, skill ranks and attacks (ready); full hit points. It is finished at once:
+  # the game master plays it.
+  - id: create-creature
+    tags: [creation]
+    available: character.creating
+    results: [created]
+    steps:
+      - id: creature
+        kind: choice
+        options: { content: { type: creature } }
+        recommend: options[0]
+        changes:
+          - { type: addItem, entry: { item: picked.id } }
+      - id: abilities
+        kind: changes
+        changes:
+          - { type: set, field: abilities.str.base, value: steps.creature.item.str }
+          - { type: set, field: abilities.dex.base, value: steps.creature.item.dex }
+          - { type: set, field: abilities.con.base, value: steps.creature.item.con }
+          - { type: set, field: abilities.int.base, value: steps.creature.item.int }
+          - { type: set, field: abilities.wis.base, value: steps.creature.item.wis }
+          - { type: set, field: abilities.cha.base, value: steps.creature.item.cha }
+          - type: set
+            forEach: steps.creature.item.none
+            field: { formula: "'abilities.' + x + '.none'" }
+            value: true
+          - { type: set, field: creature.sheet, value: true }
+          - { type: set, field: identity.alignment, value: steps.creature.item.alignment }
+          - { type: set, field: identity.languages, value: steps.creature.item.languages }
+          - { type: set, field: hp.base, value: steps.creature.item.hpBase }
+      - id: levels
+        kind: changes
+        changes:
+          - type: addItem
+            when: steps.creature.item.hitDice > 0
+            entry:
+              item: steps.creature.item.creatureType
+              state:
+                level: steps.creature.item.hitDice
+                ranks: steps.creature.item.ranksTotal
+          # The creature's own good saves on its type's copy.
+          - type: setField
+            when: steps.creature.item.hitDice > 0
+            copies: { type: class, where: item.id == steps.creature.item.creatureType }
+            key: goodFort
+            value: steps.creature.item.goodFort
+          - type: setField
+            when: steps.creature.item.hitDice > 0
+            copies: { type: class, where: item.id == steps.creature.item.creatureType }
+            key: goodRef
+            value: steps.creature.item.goodRef
+          - type: setField
+            when: steps.creature.item.hitDice > 0
+            copies: { type: class, where: item.id == steps.creature.item.creatureType }
+            key: goodWill
+            value: steps.creature.item.goodWill
+          - type: addItem
+            forEach: steps.creature.item.classes
+            entry:
+              item: x
+              state:
+                level: 'steps.creature.item.classLevels[i]'
+                ranks: 'steps.creature.item.hitDice > 0 ? 0 : steps.creature.item.ranksTotal'
+      - id: kit
+        kind: changes
+        changes:
+          - { type: addItem, forEach: steps.creature.item.feats, entry: { item: x } }
+          - type: addItem
+            forEach: steps.creature.item.weaponFeats
+            entry:
+              item: x
+              choices:
+                weapon: [{ option: { formula: 'steps.creature.item.weaponPicks[i]' } }]
+          - type: addItem
+            forEach: steps.creature.item.skillFeats
+            entry:
+              item: x
+              choices:
+                skill: [{ option: { formula: 'steps.creature.item.skillPicks[i]' } }]
+          - type: addItem
+            forEach: steps.creature.item.schoolFeats
+            entry:
+              item: x
+              choices:
+                school: [{ option: { formula: 'steps.creature.item.schoolPicks[i]' } }]
+          - type: set
+            forEach: steps.creature.item.skillNames
+            field: { formula: "'skills.' + x + '.ranks'" }
+            value: 'steps.creature.item.skillRanks[i]'
+          - type: addItem
+            forEach: steps.creature.item.attacks
+            entry: { item: x, equipped: true, quantity: 'steps.creature.item.attackCounts[i]' }
+      - id: finish
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: set, field: hp.current, value: hp.max }
+          - { type: finishCreation }
+      - id: result
+        kind: outcome
+        result: "'created'"

@@ -1,0 +1,102 @@
+id: creatures.planetar
+type: creature
+fields:
+  cr: '16'
+  xp: 76800
+  alignment: neutral-good
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 17
+  subtypes:
+    - angel
+    - extraplanar
+    - good
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 19
+  con: 24
+  int: 22
+  wis: 25
+  cha: 24
+  none: []
+  naturalArmor: 19
+  speed: 30
+  speeds: 30 ft., fly 90 ft. (good)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., detect evil, detect snares and pits, low-light vision, true seeing
+  languages: Celestial, Draconic, Infernal; truespeech
+  hpBase: 93
+  feats:
+    - feats.blind-fight
+    - feats.cleave
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.improved-sunder
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.power-attack
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - craft
+    - diplomacy
+    - fly
+    - heal
+    - intimidate
+    - knowledgeHistory
+    - knowledgePlanes
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+  ranksTotal: 204
+  attacks:
+    - creature-weapons.greatsword-3d6
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatsword-3d6'
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3

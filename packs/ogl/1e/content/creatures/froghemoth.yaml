@@ -1,0 +1,64 @@
+id: creatures.froghemoth
+type: creature
+fields:
+  cr: '13'
+  xp: 25600
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.aberration
+  hitDice: 16
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 30
+  dex: 13
+  con: 24
+  int: 2
+  wis: 13
+  cha: 11
+  none: []
+  naturalArmor: 19
+  speed: 20
+  speeds: 20 ft., swim 30 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: all-around vision, blindsight 30 ft., darkvision 60 ft.
+  languages: ''
+  hpBase: 72
+  feats:
+    - feats.cleave
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.lunge
+    - monster-feats.multiattack
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 12
+    - 15
+    - 13
+  ranksTotal: 40
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.tentacle-1d8-secondary
+    - natural-attacks.tongue-1d4-secondary
+  attackCounts:
+    - 1
+    - 4
+    - 1

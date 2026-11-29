@@ -5,22 +5,22 @@
 # maneuvers and initiative; damage and healing.
 fields:
   combat.bab: { type: integer, formula: 0 }
+  # The natural attacks ready (a creature with only one adds 1.5 times its Strength to damage).
+  combat.naturalAttacks: { type: integer, formula: 0 }
   'saves.fort.base': { type: integer, formula: 0 }
   'saves.ref.base': { type: integer, formula: 0 }
   'saves.will.base': { type: integer, formula: 0 }
   # A resistance bonus to every save (a cloak of resistance: the best one counts).
   saves.resistance: { type: integer, formula: 0 }
   saves.fort.total:
-    { type: integer, formula: saves.fort.base + abilities.con.mod + saves.resistance, tags: [save] }
+    { type: integer, formula: saves.fort.base + creature.conMod + saves.resistance, tags: [save] }
   saves.ref.total:
     { type: integer, formula: saves.ref.base + abilities.dex.mod + saves.resistance, tags: [save] }
   saves.will.total:
     { type: integer, formula: saves.will.base + abilities.wis.mod + saves.resistance, tags: [save] }
 
   # Size modifier to attack rolls and AC (Table 8–1); combat maneuvers use its opposite.
-  size.mod:
-    type: integer
-    formula: "[2, 1, 0, -1, -2][indexOf(['tiny', 'small', 'medium', 'large', 'huge'], creature.size)]"
+  size.mod: { type: integer, formula: '[8, 4, 2, 1, 0, -1, -2, -4, -8][size.index]' }
 
   # Armor Class: the armor and shield worn give theirs (equipment.yaml), the other bonuses come
   # with later lots; the maximum Dexterity bonus is the armor's or the load's, the lower; the
@@ -53,7 +53,13 @@ fields:
     formula: >-
       10 + ac.armor + ac.shield + min(0, ac.dex) + size.mod + ac.natural + ac.deflection + ac.misc
 
-  cmb.total: { type: integer, formula: 'combat.bab + abilities.str.mod - size.mod' }
+  # A Tiny or smaller creature, or one without Strength (incorporeal), uses its Dexterity for its
+  # combat maneuvers.
+  cmb.total:
+    type: integer
+    formula: >-
+      combat.bab + (size.index <= 2 || abilities.str.none ? abilities.dex.mod : abilities.str.mod)
+        - size.mod
   cmd.total:
     type: integer
     formula: >-

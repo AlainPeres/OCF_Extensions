@@ -1,0 +1,51 @@
+id: creatures.giant-wasp
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.vermin
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 12
+  con: 18
+  int: 10
+  wis: 13
+  cha: 11
+  none:
+    - int
+  naturalArmor: 4
+  speed: 5
+  speeds: 5 ft., fly 40 ft. (good)
+  space: 10 ft.
+  reach: 0 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 18
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+  skillRanks:
+    - 4
+    - 4
+  ranksTotal: 8
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 4

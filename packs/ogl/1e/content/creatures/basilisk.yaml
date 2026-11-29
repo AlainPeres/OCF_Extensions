@@ -1,0 +1,57 @@
+id: creatures.basilisk
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.magical-beast
+  hitDice: 7
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 8
+  con: 15
+  int: 2
+  wis: 13
+  cha: 11
+  none: []
+  naturalArmor: 8
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 38
+  feats:
+    - feats.blind-fight
+    - feats.great-fortitude
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 7
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 1

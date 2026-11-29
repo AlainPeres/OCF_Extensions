@@ -1,0 +1,65 @@
+id: creatures.huge-fire-elemental
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 10
+  subtypes:
+    - elemental
+    - extraplanar
+    - fire
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 25
+  con: 16
+  int: 6
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 5
+  speed: 50
+  speeds: 50 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 55
+  feats:
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.mobility
+    - feats.spring-attack
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - escapeArtist
+    - intimidate
+    - knowledgePlanes
+    - perception
+  skillRanks:
+    - 7
+    - 5
+    - 5
+    - 9
+    - 4
+    - 8
+  ranksTotal: 38
+  attacks:
+    - natural-attacks.slam-1d6-secondary
+  attackCounts:
+    - 1

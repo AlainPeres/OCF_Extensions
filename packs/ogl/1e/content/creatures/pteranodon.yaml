@@ -1,0 +1,57 @@
+id: creatures.pteranodon
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 19
+  con: 15
+  int: 2
+  wis: 15
+  cha: 12
+  none: []
+  naturalArmor: 2
+  speed: 20
+  speeds: 20 ft., swim 50 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.dodge
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+  skillRanks:
+    - 0
+    - 3
+  ranksTotal: 3
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: -3
+  - target: cmd.total
+    op: add
+    value: -1

@@ -1,0 +1,5 @@
+id: monster-feats.flyby-attack
+type: feat
+fields:
+  category: general
+  repeatable: false

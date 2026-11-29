@@ -1,0 +1,65 @@
+id: creatures.sea-hag
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 4
+  subtypes:
+    - aquatic
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 16
+  con: 18
+  int: 12
+  wis: 13
+  cha: 15
+  none: []
+  naturalArmor: 3
+  speed: 30
+  speeds: 30 ft., swim 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Giant
+  hpBase: 22
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - knowledgeArcana
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+  ranksTotal: 20
+  attacks:
+    - natural-attacks.claw-1d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.bluff.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 3
+  - target: skills.swim.bonus
+    op: add
+    value: 8

@@ -1,0 +1,75 @@
+id: creatures.frost-giant
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 14
+  subtypes:
+    - cold
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 29
+  dex: 9
+  con: 21
+  int: 10
+  wis: 14
+  cha: 11
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision
+  languages: Common, Giant
+  hpBase: 63
+  feats:
+    - feats.cleave
+    - feats.great-cleave
+    - feats.improved-overrun
+    - feats.improved-sunder
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - craft
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 4
+    - 7
+    - 8
+    - 7
+  ranksTotal: 27
+  attacks:
+    - creature-weapons.greataxe-3d6
+    - natural-attacks.slam-1d8
+    - natural-attacks.rock-1d8
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greataxe-3d6'
+  - target: ac.armor
+    op: add
+    value: 4

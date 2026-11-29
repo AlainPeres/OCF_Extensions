@@ -1,0 +1,92 @@
+id: creatures.werewolf
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - human
+    - shapechanger
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.fighter
+  classLevels:
+    - 2
+  str: 19
+  dex: 15
+  con: 17
+  int: 8
+  wis: 14
+  cha: 8
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft. (20 ft. in armor) Human natural werewolf fighter 2
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: Common
+  hpBase: 14
+  feats:
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - intimidate
+    - perception
+  skillRanks:
+    - 0
+    - 2
+    - 2
+  ranksTotal: 4
+  attacks:
+    - weapons.longsword
+    - natural-attacks.bite-1d6-secondary
+    - weapons.crossbow-light
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longsword'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-light'
+  - target: ac.armor
+    op: add
+    value: 3
+  - target: ac.dodge
+    op: add
+    value: 1
+  - target: saves.fort.total
+    op: add
+    value: -3
+  - target: saves.ref.total
+    op: add
+    value: 4
+  - target: saves.will.total
+    op: add
+    value: 1
+  - target: initiative.total
+    op: add
+    value: -1
+  - target: cmd.total
+    op: add
+    value: -1

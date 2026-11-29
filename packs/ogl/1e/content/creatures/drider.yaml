@@ -1,0 +1,70 @@
+id: creatures.drider
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 9
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 15
+  con: 18
+  int: 15
+  wis: 16
+  cha: 16
+  none: []
+  naturalArmor: 8
+  speed: 40
+  speeds: 40 ft., fly 30 ft. (poor)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft., detect good, detect law, detect magic
+  languages: Common, Elven, Undercommon
+  hpBase: 40
+  feats:
+    - feats.blind-fight
+    - feats.dodge
+    - feats.combat-casting
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 54
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 8
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.stealth.bonus
+    op: add
+    value: 4
+  - target: cmd.total
+    op: add
+    value: -1

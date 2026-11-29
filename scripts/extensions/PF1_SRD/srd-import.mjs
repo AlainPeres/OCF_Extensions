@@ -145,10 +145,8 @@ const skillKey = (name) => {
 };
 
 // rules/skills.yaml. The size bonus: Stealth +4 a size below Medium (×2 each step), Fly +2.
-const SIZE_STEALTH =
-  "[8, 4, 0, -4, -8][indexOf(['tiny', 'small', 'medium', 'large', 'huge'], creature.size)]";
-const SIZE_FLY =
-  "[4, 2, 0, -2, -4][indexOf(['tiny', 'small', 'medium', 'large', 'huge'], creature.size)]";
+const SIZE_STEALTH = '[16, 12, 8, 4, 0, -4, -8, -12, -16][size.index]';
+const SIZE_FLY = '[8, 6, 4, 2, 0, -2, -4, -6, -8][size.index]';
 const skillFields = {};
 for (const s of skills) {
   const p = `skills.${s.key}`;
@@ -184,7 +182,7 @@ const rulesSkills = {
       input: true,
       default: 0,
       min: 0,
-      max: 20,
+      max: 60,
       limits: { max: 'level.total' },
       tags: ['skill-ranks'],
     },
@@ -1166,9 +1164,10 @@ const FLAGS = {
   'greater-vital-strike': 'vitalStrike',
 };
 // A sub-choice: the weapon (proficiency feats, focus, specialization, critical), the skill, the
-// school. Each feat's eligible weapons; the attack reads the picks (picksOf).
+// school. Each feat's eligible weapons (a creature's natural attacks too); the attack reads the
+// picks (picksOf).
 const PROFICIENT =
-  "item.id in proficiencies.weapons || (item.category == 'simple' && proficiency.simple) || (item.category == 'martial' && proficiency.martial)";
+  "item.id in proficiencies.weapons || (item.category == 'simple' && proficiency.simple) || (item.category == 'martial' && proficiency.martial) || item.category == 'natural'";
 const WEAPON_CHOICE = {
   'exotic-weapon-proficiency': `item.category == 'exotic' && !(item.id in proficiencies.weapons)`,
   'martial-weapon-proficiency': `item.category == 'martial' && !proficiency.martial && !(item.id in proficiencies.weapons)`,
@@ -3282,6 +3281,11 @@ const write = (folder, list) => {
 };
 rmSync(`${PACK}/content/skills`, { recursive: true, force: true });
 write('races', races);
+// A creature's class levels (the bestiary's creature start) make no choices on its sheet: its
+// domains, bloodline or spells are in its stat block (creature.sheet, an input the start sets).
+for (const c of classes)
+  for (const ch of c.choices ?? [])
+    ch.when = ch.when ? `(${ch.when}) && !creature.sheet` : '!creature.sheet';
 write('classes', classes);
 write('weapons', weapons);
 write('armor', armor);

@@ -1,0 +1,78 @@
+id: creatures.half-fiend-minotaur
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 6
+  subtypes:
+    - native
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 14
+  con: 19
+  int: 9
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 6
+  speed: 30
+  speeds: 30 ft., fly 60 ft. (average)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: Giant
+  hpBase: 33
+  feats:
+    - feats.great-fortitude
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - knowledgeReligion
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 0
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+  ranksTotal: 30
+  attacks:
+    - creature-weapons.greataxe-3d6
+    - natural-attacks.bite-1d8-secondary
+    - natural-attacks.gore-1d6-secondary
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greataxe-3d6'
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 4
+  - target: skills.survival.bonus
+    op: add
+    value: 7

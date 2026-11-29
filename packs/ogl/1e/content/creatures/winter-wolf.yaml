@@ -1,0 +1,55 @@
+id: creatures.winter-wolf
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral-evil
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 6
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 13
+  con: 18
+  int: 9
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 7
+  speed: 30
+  speeds: 30 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Common, Giant
+  hpBase: 33
+  feats:
+    - feats.improved-initiative
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 4
+    - 4
+    - 4
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 1

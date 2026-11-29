@@ -1,0 +1,9 @@
+id: natural-attacks.hoof-1d3-secondary
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d3
+  damageType: B
+  natural: secondary

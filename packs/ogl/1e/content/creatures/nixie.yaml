@@ -1,0 +1,65 @@
+id: creatures.nixie
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: small
+  creatureType: creature-types.fey
+  hitDice: 2
+  subtypes:
+    - aquatic
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 7
+  dex: 16
+  con: 13
+  int: 12
+  wis: 13
+  cha: 18
+  none: []
+  naturalArmor: 0
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Aquan, Sylvan Nymph
+  hpBase: 7
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - craft
+    - escapeArtist
+    - handleAnimal
+    - perception
+    - perform
+    - senseMotive
+    - stealth
+    - swim
+  skillRanks:
+    - 2
+    - 1
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 2
+    - 2
+  ranksTotal: 15
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 7

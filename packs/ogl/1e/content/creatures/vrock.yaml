@@ -1,0 +1,87 @@
+id: creatures.vrock
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 9
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 15
+  con: 25
+  int: 14
+  wis: 16
+  cha: 16
+  none: []
+  naturalArmor: 11
+  speed: 30
+  speeds: 30 ft., fly 50 ft. (average)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Celestial, Common; telepathy 100 ft.
+  hpBase: 49
+  feats:
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - survival
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.claw-2d6
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: skills.survival.bonus
+    op: add
+    value: 3

@@ -1,0 +1,45 @@
+id: creatures.gelatinous-cube
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.ooze
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 1
+  con: 26
+  int: 10
+  wis: 1
+  cha: 1
+  none:
+    - int
+  naturalArmor: 0
+  speed: 15
+  speeds: 15 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: blindsight 60 ft.
+  languages: ''
+  hpBase: 18
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-1d6
+  attackCounts:
+    - 1

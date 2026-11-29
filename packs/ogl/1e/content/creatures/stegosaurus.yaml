@@ -1,0 +1,51 @@
+id: creatures.stegosaurus
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 12
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 14
+  con: 17
+  int: 2
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 12
+  speed: 10
+  speeds: 10 ft., fly 50 ft. (clumsy)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 54
+  feats:
+    - feats.cleave
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.improved-overrun
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 12
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.bite-2d6-secondary
+  attackCounts:
+    - 1

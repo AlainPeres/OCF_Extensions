@@ -1,0 +1,58 @@
+id: creatures.raven
+type: creature
+fields:
+  cr: 1/6
+  xp: 65
+  alignment: neutral
+  size: tiny
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 2
+  dex: 15
+  con: 8
+  int: 2
+  wis: 15
+  cha: 7
+  none: []
+  naturalArmor: 0
+  speed: 10
+  speeds: 10 ft., fly 40 ft. (average)
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+  skillRanks:
+    - 0
+    - 0
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-1d3
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: -1
+  - target: skills.perception.bonus
+    op: add
+    value: 1

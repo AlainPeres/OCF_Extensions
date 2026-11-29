@@ -1,0 +1,88 @@
+id: creatures.greater-barghest
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 9
+  subtypes:
+    - evil
+    - extraplanar
+    - lawful
+    - shapechanger
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 15
+  con: 19
+  int: 18
+  wis: 18
+  cha: 18
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., scent
+  languages: Infernal, Goblin, Worg
+  hpBase: 49
+  feats:
+    - feats.combat-casting
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.great-fortitude
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - climb
+    - diplomacy
+    - intimidate
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+    - swim
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 90
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-1d6
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.survival.bonus
+    op: add
+    value: 3

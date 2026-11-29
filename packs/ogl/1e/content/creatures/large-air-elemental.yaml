@@ -1,0 +1,63 @@
+id: creatures.large-air-elemental
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - air
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 25
+  con: 16
+  int: 6
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 4
+  speed: 0
+  speeds: fly 100 ft. (perfect)
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 44
+  feats:
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - fly
+  skillRanks:
+    - 0
+    - 0
+    - 8
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.slam-2d6
+  attackCounts:
+    - 2
+effects:
+  - target: ac.dodge
+    op: add
+    value: 1
+  - target: skills.fly.bonus
+    op: add
+    value: 4

@@ -1,0 +1,46 @@
+id: creatures.iron-golem
+type: creature
+fields:
+  cr: '13'
+  xp: 25600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.construct
+  hitDice: 18
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 32
+  dex: 9
+  con: 10
+  int: 10
+  wis: 11
+  cha: 1
+  none:
+    - con
+    - int
+  naturalArmor: 20
+  speed: 20
+  speeds: 20 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 99
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-2d10
+  attackCounts:
+    - 2

@@ -1,0 +1,18 @@
+id: creature-weapons.falchion-2d6
+type: weapon
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 2d6
+  damageMedium: 2d6
+  threat: 18
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 8
+  cost: 75
+tags:
+  - martial
+  - melee
+  - two-handed
+  - group.heavy-blades

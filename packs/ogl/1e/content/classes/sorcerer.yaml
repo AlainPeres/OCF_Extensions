@@ -92,8 +92,9 @@ choices:
       type: classOption
       where: item.kind == 'bloodline'
     recommend: options[0]
+    when: '!creature.sheet'
   - id: spells-known-0
-    when: self.level >= 1
+    when: (self.level >= 1) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -110,7 +111,7 @@ choices:
       where: item.levelWizard == 0
     recommend: options[0]
   - id: spells-known-1
-    when: self.level >= 1
+    when: (self.level >= 1) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -127,7 +128,7 @@ choices:
       where: item.levelWizard == 1
     recommend: options[0]
   - id: spells-known-2
-    when: self.level >= 4
+    when: (self.level >= 4) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -144,7 +145,7 @@ choices:
       where: item.levelWizard == 2
     recommend: options[0]
   - id: spells-known-3
-    when: self.level >= 6
+    when: (self.level >= 6) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -161,7 +162,7 @@ choices:
       where: item.levelWizard == 3
     recommend: options[0]
   - id: spells-known-4
-    when: self.level >= 8
+    when: (self.level >= 8) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -178,7 +179,7 @@ choices:
       where: item.levelWizard == 4
     recommend: options[0]
   - id: spells-known-5
-    when: self.level >= 10
+    when: (self.level >= 10) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -195,7 +196,7 @@ choices:
       where: item.levelWizard == 5
     recommend: options[0]
   - id: spells-known-6
-    when: self.level >= 12
+    when: (self.level >= 12) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -212,7 +213,7 @@ choices:
       where: item.levelWizard == 6
     recommend: options[0]
   - id: spells-known-7
-    when: self.level >= 14
+    when: (self.level >= 14) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -229,7 +230,7 @@ choices:
       where: item.levelWizard == 7
     recommend: options[0]
   - id: spells-known-8
-    when: self.level >= 16
+    when: (self.level >= 16) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,
@@ -246,7 +247,7 @@ choices:
       where: item.levelWizard == 8
     recommend: options[0]
   - id: spells-known-9
-    when: self.level >= 18
+    when: (self.level >= 18) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1,

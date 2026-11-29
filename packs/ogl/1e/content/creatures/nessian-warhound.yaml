@@ -1,0 +1,76 @@
+id: creatures.nessian-warhound
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 12
+  subtypes:
+    - evil
+    - extraplanar
+    - fire
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 15
+  con: 21
+  int: 4
+  wis: 12
+  cha: 6
+  none: []
+  naturalArmor: 7
+  speed: 40
+  speeds: 40 ft. rounds, 2d6 fire damage, Reflex DC 14 for half)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., scent
+  languages:
+    Infernal A typical hell hound stands 4-5 feet tall at the shoulder and weighs 120 pounds.
+    Efficient hunters, a favorite pack tactic is to surround prey quietly, then attack with one or
+    two hounds, driving prey toward the rest of the pack with their fiery breath. If the prey
+    doesn't run, the pack closes in. Hell hounds track fleeing creatures relentlessly.
+  hpBase: 66
+  feats:
+    - feats.alertness
+    - feats.improved-initiative
+  weaponFeats:
+    - feats.improved-critical
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.bite-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 12
+    - 6
+    - 12
+    - 12
+  ranksTotal: 42
+  attacks:
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: ac.armor
+    op: add
+    value: 6
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 2
+  - target: skills.stealth.bonus
+    op: add
+    value: 8

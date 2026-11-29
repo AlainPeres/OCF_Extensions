@@ -1,0 +1,67 @@
+id: creatures.crag-linnorm
+type: creature
+fields:
+  cr: '14'
+  xp: 38400
+  alignment: chaotic-evil
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 15
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 34
+  dex: 18
+  con: 25
+  int: 5
+  wis: 18
+  cha: 21
+  none: []
+  naturalArmor: 19
+  speed: 40
+  speeds: 40 ft., fly 100 ft. (average), swim 60 ft.
+  space: 20 ft.
+  reach: 20 ft.
+  senses: darkvision 120 ft., low-light vision, scent, true seeing
+  languages: Aklo, Draconic, Sylvan
+  hpBase: 97
+  feats:
+    - feats.blind-fight
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - swim
+  skillRanks:
+    - 15
+    - 15
+    - 15
+  ranksTotal: 45
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-1d8
+    - natural-attacks.tail-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 8

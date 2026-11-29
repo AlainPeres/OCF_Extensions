@@ -1,0 +1,71 @@
+id: creatures.hill-giant
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 10
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 8
+  con: 19
+  int: 6
+  wis: 10
+  cha: 7
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft. (30 ft. in armor)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision
+  languages: Giant
+  hpBase: 45
+  feats:
+    - feats.cleave
+    - feats.intimidating-prowess
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - creature-weapons.greatclub-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - intimidate
+    - perception
+  skillRanks:
+    - 1
+    - 7
+    - 6
+  ranksTotal: 14
+  attacks:
+    - creature-weapons.greatclub-2d8
+    - natural-attacks.slam-1d8
+    - natural-attacks.rock-1d8
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatclub-2d8'
+  - target: ac.armor
+    op: add
+    value: 4
+  - target: skills.climb.bonus
+    op: add
+    value: -1

@@ -1,0 +1,9 @@
+id: natural-attacks.incorporeal-touch-1d8
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d8
+  damageMedium: 1d8
+  damageType: B
+  natural: primary

@@ -1,0 +1,84 @@
+id: creatures.young-gold-dragon
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: lawful-good
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 12
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 19
+  int: 16
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 13
+  speed: 60
+  speeds: 60 ft., fly 200 ft. (poor), swim 60 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Common, Draconic, Elven, Halfling
+  hpBase: 78
+  feats:
+    - feats.alertness
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.claw-1d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - heal
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - swim
+  skillRanks:
+    - 12
+    - 8
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  ranksTotal: 92
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

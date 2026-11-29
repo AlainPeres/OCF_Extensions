@@ -1,0 +1,19 @@
+id: creature-weapons.flail-2d6
+type: weapon
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 2d6
+  damageMedium: 2d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B
+  weight: 5
+  cost: 8
+tags:
+  - martial
+  - melee
+  - disarm
+  - trip
+  - group.flails

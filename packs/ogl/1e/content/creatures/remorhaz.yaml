@@ -1,0 +1,52 @@
+id: creatures.remorhaz
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.magical-beast
+  hitDice: 9
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 13
+  con: 21
+  int: 5
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 11
+  speed: 30
+  speeds: 30 ft., burrow 20 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., low-light vision, tremorsense 60 ft.
+  languages: Giant (cannot speak)
+  hpBase: 49
+  feats:
+    - monster-feats.awesome-blow
+    - feats.cleave
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 9
+  ranksTotal: 9
+  attacks:
+    - natural-attacks.bite-3d6
+  attackCounts:
+    - 1

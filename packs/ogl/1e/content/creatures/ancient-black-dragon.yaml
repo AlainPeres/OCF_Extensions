@@ -1,0 +1,94 @@
+id: creatures.ancient-black-dragon
+type: creature
+fields:
+  cr: '16'
+  xp: 76800
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 22
+  subtypes:
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 33
+  dex: 10
+  con: 25
+  int: 18
+  wis: 21
+  cha: 18
+  none: []
+  naturalArmor: 30
+  speed: 60
+  speeds: 60 ft., fly 200 ft. (poor), swim 60 ft. Chromatic Dragon, Blue
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses
+  languages: Common, Draconic, Giant, Goblin, Orc
+  hpBase: 143
+  feats:
+    - feats.alertness
+    - feats.combat-expertise
+    - monster-feats.flyby-attack
+    - feats.greater-vital-strike
+    - feats.improved-initiative
+    - feats.improved-vital-strike
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - handleAnimal
+    - intimidate
+    - knowledgeArcana
+    - knowledgeHistory
+    - knowledgeGeography
+    - perception
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 18
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+  ranksTotal: 216
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.wing-1d8-secondary
+    - natural-attacks.tail-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.stealth.bonus
+    op: add
+    value: 3
+  - target: skills.swim.bonus
+    op: add
+    value: 8

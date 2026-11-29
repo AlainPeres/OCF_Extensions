@@ -1,0 +1,20 @@
+id: creature-weapons.dagger-1d3
+type: weapon
+fields:
+  category: simple
+  use: light
+  damageSmall: 1d3
+  damageMedium: 1d3
+  threat: 19
+  multiplier: 2
+  range: 10
+  damageType: P or S
+  weight: 1
+  cost: 2
+tags:
+  - simple
+  - melee
+  - light
+  - thrown
+  - group.light-blades
+  - group.thrown

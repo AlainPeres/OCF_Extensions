@@ -1,0 +1,21 @@
+id: creature-weapons.spear-2d6
+type: weapon
+fields:
+  category: simple
+  use: two-handed
+  damageSmall: 2d6
+  damageMedium: 2d6
+  threat: 20
+  multiplier: 3
+  range: 20
+  damageType: P
+  weight: 6
+  cost: 2
+tags:
+  - simple
+  - melee
+  - two-handed
+  - thrown
+  - brace
+  - group.spears
+  - group.thrown

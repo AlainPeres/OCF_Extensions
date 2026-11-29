@@ -1,0 +1,33 @@
+id: creature-types.humanoid
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 2
+  bab: medium
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true

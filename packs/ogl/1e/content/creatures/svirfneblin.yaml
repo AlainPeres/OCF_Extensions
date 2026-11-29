@@ -1,0 +1,92 @@
+id: creatures.svirfneblin
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: small
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - gnome
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.ranger
+  classLevels:
+    - 1
+  str: 13
+  dex: 15
+  con: 14
+  int: 10
+  wis: 10
+  cha: 8
+  none: []
+  naturalArmor: 0
+  speed: 20
+  speeds: 20 ft. (15 ft. in armor)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft., low-light vision
+  languages: Gnome, Undercommon
+  hpBase: 10
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - craft
+    - heal
+    - knowledgeDungeoneering
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  ranksTotal: 6
+  attacks:
+    - creature-weapons.pick-heavy-1d4
+    - creature-weapons.crossbow-light-1d6
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.pick-heavy-1d4'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.crossbow-light-1d6'
+  - target: ac.dodge
+    op: add
+    value: 2
+  - target: skills.craft.bonus
+    op: add
+    value: 2
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.stealth.bonus
+    op: add
+    value: 2
+  - target: saves.fort.total
+    op: add
+    value: 2
+  - target: saves.ref.total
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 2

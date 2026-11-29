@@ -1,0 +1,96 @@
+id: creatures.ancient-brass-dragon
+type: creature
+fields:
+  cr: '16'
+  xp: 76800
+  alignment: chaotic-good
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 22
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 33
+  dex: 10
+  con: 25
+  int: 20
+  wis: 21
+  cha: 20
+  none: []
+  naturalArmor: 18
+  speed: 60
+  speeds: 60 ft., burrow 30 ft., fly 200 ft. (poor)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Common, Draconic, plus any 22 others
+  hpBase: 143
+  feats:
+    - feats.alertness
+    - monster-feats.flyby-attack
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.improved-vital-strike
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.quicken-spell
+    - feats.vital-strike
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats:
+    - feats.greater-spell-focus
+    - feats.spell-focus
+  schoolPicks:
+    - enchantment
+    - enchantment
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - heal
+    - knowledgeArcana
+    - linguistics
+    - perception
+    - senseMotive
+    - spellcraft
+    - survival
+  skillRanks:
+    - 22
+    - 22
+    - 18
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+  ranksTotal: 216
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-2d6
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: ac.dodge
+    op: add
+    value: 1
+  - target: ac.deflection
+    op: add
+    value: 1
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: cmd.total
+    op: add
+    value: -2

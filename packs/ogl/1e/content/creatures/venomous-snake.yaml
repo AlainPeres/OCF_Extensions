@@ -1,0 +1,72 @@
+id: creatures.venomous-snake
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 8
+  dex: 13
+  con: 14
+  int: 1
+  wis: 13
+  cha: 2
+  none: []
+  naturalArmor: 3
+  speed: 20
+  speeds: 20 ft., climb 20 ft., swim 20 ft. powerlessness
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 9
+  feats:
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.climb.bonus
+    op: add
+    value: 5
+  - target: skills.perception.bonus
+    op: add
+    value: 3
+  - target: skills.stealth.bonus
+    op: add
+    value: 3
+  - target: skills.swim.bonus
+    op: add
+    value: 5

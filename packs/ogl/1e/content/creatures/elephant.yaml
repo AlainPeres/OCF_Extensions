@@ -1,0 +1,59 @@
+id: creatures.elephant
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 11
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 30
+  dex: 10
+  con: 19
+  int: 2
+  wis: 13
+  cha: 7
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 49
+  feats:
+    - feats.endurance
+    - feats.great-fortitude
+    - feats.improved-bull-rush
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 11
+  ranksTotal: 11
+  attacks:
+    - natural-attacks.gore-2d8
+    - natural-attacks.slam-2d6
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3

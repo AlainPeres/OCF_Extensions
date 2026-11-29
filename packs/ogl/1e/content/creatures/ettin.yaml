@@ -1,0 +1,68 @@
+id: creatures.ettin
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 10
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 8
+  con: 15
+  int: 6
+  wis: 10
+  cha: 11
+  none: []
+  naturalArmor: 10
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision
+  languages: pidgin of Giant, Goblin, and Orc
+  hpBase: 45
+  feats:
+    - feats.cleave
+    - feats.improved-initiative
+    - feats.improved-overrun
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - handleAnimal
+    - perception
+  skillRanks:
+    - 5
+    - 10
+  ranksTotal: 15
+  attacks:
+    - creature-weapons.flail-2d6
+    - creature-weapons.javelin-1d8
+  attackCounts:
+    - 2
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.flail-2d6'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.javelin-1d8'
+  - target: skills.perception.bonus
+    op: add
+    value: 2

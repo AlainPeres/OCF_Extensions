@@ -1,0 +1,61 @@
+id: creatures.rakshasa
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 10
+  subtypes:
+    - native
+    - shapechanger
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 20
+  con: 22
+  int: 13
+  wis: 13
+  cha: 17
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 55
+  feats:
+    - feats.combat-expertise
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - weapons.kukri
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - weapons.kukri
+    - natural-attacks.claw-1d4-secondary
+    - natural-attacks.bite-1d6-secondary
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.kukri'

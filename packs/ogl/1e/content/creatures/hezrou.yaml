@@ -1,0 +1,88 @@
+id: creatures.hezrou
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 10
+  subtypes:
+    - aquatic
+    - chaotic
+    - demon
+    - evil
+    - Statistics extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 11
+  con: 29
+  int: 14
+  wis: 14
+  cha: 18
+  none: []
+  naturalArmor: 16
+  speed: 30
+  speeds: 30 ft., swim 30 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 55
+  feats:
+    - feats.blind-fight
+    - feats.cleave
+    - feats.great-cleave
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - escapeArtist
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+  ranksTotal: 80
+  attacks:
+    - natural-attacks.bite-4d4
+    - natural-attacks.claw-1d8
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: skills.swim.bonus
+    op: add
+    value: 11

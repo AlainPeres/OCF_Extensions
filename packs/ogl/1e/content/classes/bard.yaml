@@ -222,7 +222,7 @@ grants:
     when: self.level >= 20
 choices:
   - id: spells-known-0
-    when: self.level >= 1
+    when: (self.level >= 1) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,
@@ -240,7 +240,7 @@ choices:
       where: item.levelBard == 0
     recommend: options[0]
   - id: spells-known-1
-    when: self.level >= 1
+    when: (self.level >= 1) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,
@@ -258,7 +258,7 @@ choices:
       where: item.levelBard == 1
     recommend: options[0]
   - id: spells-known-2
-    when: self.level >= 4
+    when: (self.level >= 4) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,
@@ -276,7 +276,7 @@ choices:
       where: item.levelBard == 2
     recommend: options[0]
   - id: spells-known-3
-    when: self.level >= 7
+    when: (self.level >= 7) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,
@@ -294,7 +294,7 @@ choices:
       where: item.levelBard == 3
     recommend: options[0]
   - id: spells-known-4
-    when: self.level >= 10
+    when: (self.level >= 10) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,
@@ -312,7 +312,7 @@ choices:
       where: item.levelBard == 4
     recommend: options[0]
   - id: spells-known-5
-    when: self.level >= 13
+    when: (self.level >= 13) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,
@@ -330,7 +330,7 @@ choices:
       where: item.levelBard == 5
     recommend: options[0]
   - id: spells-known-6
-    when: self.level >= 16
+    when: (self.level >= 16) && !creature.sheet
     addAs: copy
     pick:
       '[[4, 2, -1, -1, -1, -1, -1, -1, -1, -1], [5, 3, -1, -1, -1, -1, -1, -1, -1, -1], [6, 4, -1,

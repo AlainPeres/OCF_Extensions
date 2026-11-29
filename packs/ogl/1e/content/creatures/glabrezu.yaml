@@ -1,0 +1,75 @@
+id: creatures.glabrezu
+type: creature
+fields:
+  cr: '13'
+  xp: 25600
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 12
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 31
+  dex: 11
+  con: 31
+  int: 16
+  wis: 16
+  cha: 20
+  none: []
+  naturalArmor: 20
+  speed: 40
+  speeds: 40 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., true seeing
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 66
+  feats:
+    - feats.cleave
+    - feats.great-cleave
+    - feats.persuasive
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.pincers-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - intimidate
+  skillRanks:
+    - 12
+    - 12
+    - 12
+  ranksTotal: 36
+  attacks:
+    - natural-attacks.pincers-2d8
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.bluff.bonus
+    op: add
+    value: 8
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3

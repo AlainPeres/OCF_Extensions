@@ -1,0 +1,110 @@
+id: creatures.pit-fiend
+type: creature
+fields:
+  cr: '20'
+  xp: 307200
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 20
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 37
+  dex: 29
+  con: 35
+  int: 26
+  wis: 30
+  cha: 26
+  none: []
+  naturalArmor: 20
+  speed: 40
+  speeds: 40 ft., fly 60 ft. (average)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., see in darkness
+  languages: Celestial, Common, Draconic, Infernal; telepathy 100 ft.
+  hpBase: 110
+  feats:
+    - feats.cleave
+    - feats.great-cleave
+    - feats.improved-initiative
+    - feats.improved-iron-will
+    - feats.improved-vital-strike
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - monster-feats.quicken-spell-like-ability
+    - feats.vital-strike
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - bluff
+    - diplomacy
+    - disguise
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - knowledgePlanes
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - survival
+    - useMagicDevice
+  skillRanks:
+    - 9
+    - 20
+    - 20
+    - 19
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 12
+    - 20
+  ranksTotal: 280
+  attacks:
+    - natural-attacks.claw-2d8
+    - natural-attacks.wing-2d6-secondary
+    - natural-attacks.bite-4d6
+    - natural-attacks.tail-slap-2d8-secondary
+  attackCounts:
+    - 2
+    - 2
+    - 1
+    - 1
+effects:
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3

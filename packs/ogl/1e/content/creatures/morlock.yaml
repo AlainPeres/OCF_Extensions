@@ -1,0 +1,65 @@
+id: creatures.morlock
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 3
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 19
+  con: 15
+  int: 5
+  wis: 14
+  cha: 6
+  none: []
+  naturalArmor: 1
+  speed: 40
+  speeds: 40 ft., climb 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft., scent
+  languages: Undercommon
+  hpBase: 16
+  feats:
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+    - 1
+  ranksTotal: 7
+  attacks:
+    - weapons.club
+    - natural-attacks.bite-1d4-secondary
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.club'
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 6
+  - target: skills.climb.bonus
+    op: add
+    value: 14

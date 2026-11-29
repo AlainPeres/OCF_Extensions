@@ -1,0 +1,5 @@
+id: monster-feats.awesome-blow
+type: feat
+fields:
+  category: combat
+  repeatable: false

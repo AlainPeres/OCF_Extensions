@@ -1,0 +1,61 @@
+id: creatures.ettercap
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.aberration
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 17
+  con: 17
+  int: 6
+  wis: 15
+  cha: 8
+  none: []
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft., climb 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common
+  hpBase: 18
+  feats:
+    - feats.great-fortitude
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - craft
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 1
+  ranksTotal: 13
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 5
+  - target: skills.craft.bonus
+    op: add
+    value: 6

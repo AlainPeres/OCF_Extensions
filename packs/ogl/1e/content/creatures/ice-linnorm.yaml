@@ -1,0 +1,70 @@
+id: creatures.ice-linnorm
+type: creature
+fields:
+  cr: '17'
+  xp: 102400
+  alignment: chaotic-evil
+  size: colossal
+  creatureType: creature-types.dragon
+  hitDice: 18
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 38
+  dex: 22
+  con: 29
+  int: 5
+  wis: 20
+  cha: 23
+  none: []
+  naturalArmor: 24
+  speed: 40
+  speeds: 40 ft., climb 40 ft., fly 100 ft. (average), swim 40 ft.
+  space: 30 ft.
+  reach: 30 ft.
+  senses: darkvision 120 ft., low-light vision, scent, true seeing
+  languages: Aklo, Draconic, Sylvan
+  hpBase: 117
+  feats:
+    - feats.blind-fight
+    - feats.combat-reflexes
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.improved-vital-strike
+    - feats.lightning-reflexes
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-3d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - fly
+    - perception
+    - swim
+  skillRanks:
+    - 18
+    - 18
+    - 18
+    - 5
+  ranksTotal: 59
+  attacks:
+    - natural-attacks.bite-3d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.tail-3d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 8

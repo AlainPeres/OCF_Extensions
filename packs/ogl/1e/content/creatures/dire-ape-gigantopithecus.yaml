@@ -1,0 +1,65 @@
+id: creatures.dire-ape-gigantopithecus
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 3
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 15
+  con: 14
+  int: 2
+  wis: 12
+  cha: 7
+  none: []
+  naturalArmor: 3
+  speed: 30
+  speeds: 30 ft., climb 30 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 13
+  feats:
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - perception
+  skillRanks:
+    - 1
+    - 3
+    - 1
+  ranksTotal: 5
+  attacks:
+    - natural-attacks.bite-1d6
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 6
+  - target: cmb.total
+    op: add
+    value: 1
+  - target: cmd.total
+    op: add
+    value: 1

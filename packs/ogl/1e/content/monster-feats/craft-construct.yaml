@@ -1,0 +1,5 @@
+id: monster-feats.craft-construct
+type: feat
+fields:
+  category: item-creation
+  repeatable: false

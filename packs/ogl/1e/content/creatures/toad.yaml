@@ -1,0 +1,54 @@
+id: creatures.toad
+type: creature
+fields:
+  cr: 1/8
+  xp: 50
+  alignment: neutral
+  size: diminutive
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 1
+  dex: 12
+  con: 6
+  int: 1
+  wis: 15
+  cha: 4
+  none: []
+  naturalArmor: 0
+  speed: 5
+  speeds: 5 ft.
+  space: 1 ft.
+  reach: 0 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 4
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 0
+    - 1
+  ranksTotal: 1
+  attacks:
+    - natural-attacks.bite-1d2
+  attackCounts:
+    - 1
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 4

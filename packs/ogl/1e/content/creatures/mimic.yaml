@@ -1,0 +1,63 @@
+id: creatures.mimic
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.aberration
+  hitDice: 7
+  subtypes:
+    - shapechanger
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 12
+  con: 17
+  int: 10
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 5
+  speed: 10
+  speeds: 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 31
+  feats:
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.slam-1d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - disguise
+    - knowledgeDungeoneering
+    - perception
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 4
+  ranksTotal: 25
+  attacks:
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.disguise.bonus
+    op: add
+    value: 3

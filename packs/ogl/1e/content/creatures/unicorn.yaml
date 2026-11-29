@@ -1,0 +1,59 @@
+id: creatures.unicorn
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 17
+  con: 16
+  int: 11
+  wis: 21
+  cha: 24
+  none: []
+  naturalArmor: 3
+  speed: 60
+  speeds: 60 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Common, Sylvan
+  hpBase: 22
+  feats:
+    - monster-feats.multiattack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 2
+    - 2
+    - 4
+    - 2
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.gore-1d8
+    - natural-attacks.hoof-1d3-secondary
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 2

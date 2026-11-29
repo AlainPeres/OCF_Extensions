@@ -1,0 +1,55 @@
+id: creatures.adult-white-dragon
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 13
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 21
+  int: 12
+  wis: 15
+  cha: 12
+  none: []
+  naturalArmor: 17
+  speed: 30
+  speeds: 30 ft., burrow 30 ft., fly 200 ft. (poor), swim 60 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses snow vision
+  languages: ''
+  hpBase: 84
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-slap-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: initiative.total
+    op: add
+    value: 4

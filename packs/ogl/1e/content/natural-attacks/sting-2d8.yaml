@@ -1,0 +1,9 @@
+id: natural-attacks.sting-2d8
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 2d8
+  damageMedium: 2d8
+  damageType: P
+  natural: primary

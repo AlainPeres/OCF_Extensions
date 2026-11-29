@@ -1,0 +1,75 @@
+id: creatures.centaur
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 14
+  con: 15
+  int: 11
+  wis: 14
+  cha: 12
+  none: []
+  naturalArmor: 1
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Elven, Sylvan
+  hpBase: 22
+  feats:
+    - feats.improved-initiative
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - intimidate
+    - knowledgeNature
+    - perception
+    - survival
+  skillRanks:
+    - 4
+    - 2
+    - 4
+    - 2
+    - 4
+  ranksTotal: 16
+  attacks:
+    - weapons.longsword
+    - natural-attacks.hoof-1d6-secondary
+    - weapons.spear
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longsword'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.spear'
+  - target: ac.armor
+    op: add
+    value: 6
+  - target: ac.shield
+    op: add
+    value: 2

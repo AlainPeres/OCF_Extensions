@@ -1,0 +1,97 @@
+id: creatures.lich
+type: creature
+fields:
+  cr: '12'
+  xp: 19200
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 0
+  subtypes:
+    - augmented humanoid
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes:
+    - classes.wizard
+  classLevels:
+    - 11
+  str: 10
+  dex: 14
+  con: 10
+  int: 22
+  wis: 14
+  cha: 16
+  none:
+    - con
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., life sight*
+  languages:
+    Abyssal, Aklo, Aquan, Celestial, Common, Draconic, Dwarven, Elven, Giant, Gnome, Goblin,
+    Ignan, Infernal, Orc, Undercommon
+  hpBase: 67
+  feats:
+    - feats.craft-wondrous-item
+    - feats.defensive-combat-training
+    - feats.extend-spell
+    - feats.improved-lightning-reflexes
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.maximize-spell
+    - feats.quicken-spell
+    - feats.scribe-scroll
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - craft
+    - intimidate
+    - knowledgeArcana
+    - knowledgePlanes
+    - linguistics
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+  ranksTotal: 99
+  attacks:
+    - natural-attacks.touch-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: ac.armor
+    op: add
+    value: 4
+  - target: ac.deflection
+    op: add
+    value: 2
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 11
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 11
+  - target: skills.stealth.bonus
+    op: add
+    value: 11

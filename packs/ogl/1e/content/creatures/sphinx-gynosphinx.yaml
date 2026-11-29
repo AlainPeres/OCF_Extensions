@@ -1,0 +1,71 @@
+id: creatures.sphinx-gynosphinx
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 12
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 13
+  con: 16
+  int: 18
+  wis: 19
+  cha: 19
+  none: []
+  naturalArmor: 11
+  speed: 40
+  speeds: 40 ft., fly 60 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common, Draconic, Sphinx
+  hpBase: 66
+  feats:
+    - feats.alertness
+    - feats.combat-casting
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.claw-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+  skillRanks:
+    - 10
+    - 10
+    - 5
+    - 10
+    - 2
+    - 12
+    - 12
+    - 8
+  ranksTotal: 69
+  attacks:
+    - natural-attacks.claw-2d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 1

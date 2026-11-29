@@ -1,0 +1,73 @@
+id: creatures.goblin
+type: creature
+fields:
+  cr: 1/3
+  xp: 135
+  alignment: neutral-evil
+  size: small
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - goblinoid
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.warrior
+  classLevels:
+    - 1
+  str: 11
+  dex: 15
+  con: 12
+  int: 10
+  wis: 9
+  cha: 6
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Goblin
+  hpBase: 5
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - ride
+    - stealth
+    - swim
+  skillRanks:
+    - 1
+    - 1
+    - 1
+  ranksTotal: 3
+  attacks:
+    - creature-weapons.sword-short-1d4
+    - natural-attacks.short-bow-1d4
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.sword-short-1d4'
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: ac.shield
+    op: add
+    value: 1
+  - target: skills.ride.bonus
+    op: add
+    value: 4
+  - target: skills.stealth.bonus
+    op: add
+    value: 3

@@ -1,0 +1,55 @@
+id: creatures.giant-leech
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.vermin
+  hitDice: 3
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 11
+  dex: 12
+  con: 14
+  int: 10
+  wis: 10
+  cha: 1
+  none:
+    - int
+  naturalArmor: 0
+  speed: 5
+  speeds: 5 ft., swim 30 ft. Modifiers +8 Stealth in swamps
+  space: 10 ft.
+  reach: 0 ft.
+  senses: blindsight 30 ft., scent
+  languages: ''
+  hpBase: 13
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - stealth
+    - swim
+  skillRanks:
+    - 0
+    - 3
+  ranksTotal: 3
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 5
+  - target: saves.fort.total
+    op: add
+    value: -1

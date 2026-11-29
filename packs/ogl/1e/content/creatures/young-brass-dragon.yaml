@@ -1,0 +1,68 @@
+id: creatures.young-brass-dragon
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-good
+  size: medium
+  creatureType: creature-types.dragon
+  hitDice: 8
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 14
+  con: 17
+  int: 12
+  wis: 13
+  cha: 12
+  none: []
+  naturalArmor: 9
+  speed: 60
+  speeds: 60 ft., burrow 30 ft., fly 150 ft. (average)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsense 60 ft., dragon senses
+  languages: Common, Draconic, plus any 8 others
+  hpBase: 52
+  feats:
+    - feats.alertness
+    - monster-feats.hover
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats:
+    - feats.spell-focus
+  schoolPicks:
+    - enchantment
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - heal
+    - linguistics
+    - perception
+    - senseMotive
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 56
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-1d6
+    - natural-attacks.wing-1d4-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2

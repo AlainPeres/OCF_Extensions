@@ -1,0 +1,74 @@
+id: creatures.quasit
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-evil
+  size: tiny
+  creatureType: creature-types.outsider
+  hitDice: 3
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 8
+  dex: 14
+  con: 11
+  int: 11
+  wis: 12
+  cha: 11
+  none: []
+  naturalArmor: 2
+  speed: 20
+  speeds: 20 ft., fly 50 ft. (perfect)
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Common; telepathy (touch)
+  hpBase: 16
+  feats:
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - fly
+    - intimidate
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+  ranksTotal: 18
+  attacks:
+    - natural-attacks.claw-1d3
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 11
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: cmb.total
+    op: add
+    value: -3

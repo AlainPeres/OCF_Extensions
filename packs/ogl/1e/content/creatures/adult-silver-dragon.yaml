@@ -1,0 +1,61 @@
+id: creatures.adult-silver-dragon
+type: creature
+fields:
+  cr: '14'
+  xp: 38400
+  alignment: lawful-good
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 17
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 10
+  con: 21
+  int: 20
+  wis: 21
+  cha: 20
+  none: []
+  naturalArmor: 21
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (average); cloudwalking, graceful
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses, fog vision
+  languages: ''
+  hpBase: 110
+  feats:
+    - monster-feats.flyby-attack
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.wing-1d8-secondary
+    - natural-attacks.tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

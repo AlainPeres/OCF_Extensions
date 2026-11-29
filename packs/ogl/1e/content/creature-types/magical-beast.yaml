@@ -1,0 +1,30 @@
+id: creature-types.magical-beast
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 2
+  bab: full
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true

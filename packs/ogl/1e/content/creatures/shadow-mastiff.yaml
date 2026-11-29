@@ -1,0 +1,82 @@
+id: creatures.shadow-mastiff
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 6
+  subtypes:
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 20
+  con: 10
+  int: 6
+  wis: 12
+  cha: 15
+  none:
+    - str
+    - con
+  naturalArmor: 5
+  speed: 0
+  speeds: fly 40 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., scent
+  languages: ''
+  hpBase: 51
+  feats:
+    - feats.dodge
+    - monster-feats.flyby-attack
+    - feats.mobility
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 6
+    - 6
+    - 6
+  ranksTotal: 18
+  attacks:
+    - natural-attacks.incorporeal-touch-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: -4
+  - target: skills.fly.bonus
+    op: add
+    value: 4
+  - target: skills.perception.bonus
+    op: add
+    value: 3
+  - target: skills.stealth.bonus
+    op: add
+    value: 6
+  - target: saves.fort.total
+    op: add
+    value: 3
+  - target: saves.will.total
+    op: add
+    value: -1
+  - target: initiative.total
+    op: add
+    value: 1
+  - target: cmd.total
+    op: add
+    value: 6

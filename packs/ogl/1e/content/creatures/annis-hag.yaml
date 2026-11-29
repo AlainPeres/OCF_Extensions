@@ -1,0 +1,56 @@
+id: creatures.annis-hag
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 7
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 18
+  int: 13
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 10
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Giant
+  hpBase: 38
+  feats:
+    - feats.alertness
+    - feats.blind-fight
+    - feats.great-fortitude
+    - feats.intimidating-prowess
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 35
+  attacks: []
+  attackCounts: []

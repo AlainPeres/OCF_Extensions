@@ -1,0 +1,61 @@
+id: creatures.lamia
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 9
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 16
+  con: 14
+  int: 13
+  wis: 17
+  cha: 13
+  none: []
+  naturalArmor: 7
+  speed: 60
+  speeds: 60 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 49
+  feats:
+    - feats.dodge
+    - feats.great-fortitude
+    - feats.iron-will
+    - feats.mobility
+    - feats.spring-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - weapons.dagger
+    - natural-attacks.touch-1d4-secondary
+    - natural-attacks.claw-1d4-secondary
+  attackCounts:
+    - 1
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.dagger'
+  - target: saves.fort.total
+    op: add
+    value: -1

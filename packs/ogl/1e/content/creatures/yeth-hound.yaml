@@ -1,0 +1,64 @@
+id: creatures.yeth-hound
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - evil
+    - extraplanar
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 15
+  con: 15
+  int: 6
+  wis: 14
+  cha: 10
+  none: []
+  naturalArmor: 3
+  speed: 40
+  speeds: 40 ft., fly 60 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., scent
+  languages: Abyssal or Infernal (cannot speak)
+  hpBase: 22
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - fly
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+  ranksTotal: 16
+  attacks:
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.survival.bonus
+    op: add
+    value: 3

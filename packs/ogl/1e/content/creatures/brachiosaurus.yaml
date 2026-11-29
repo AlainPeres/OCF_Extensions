@@ -1,0 +1,65 @@
+id: creatures.brachiosaurus
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: neutral
+  size: gargantuan
+  creatureType: creature-types.animal
+  hitDice: 18
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 37
+  dex: 10
+  con: 21
+  int: 2
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 12
+  speed: 30
+  speeds: 30 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 81
+  feats:
+    - feats.cleave
+    - feats.great-cleave
+    - feats.great-fortitude
+    - feats.greater-overrun
+    - feats.improved-bull-rush
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.tail-3d6-secondary
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 18
+  ranksTotal: 32
+  attacks:
+    - natural-attacks.tail-3d6-secondary
+  attackCounts:
+    - 1
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 6

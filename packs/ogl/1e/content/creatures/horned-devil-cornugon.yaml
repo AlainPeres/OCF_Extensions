@@ -1,0 +1,94 @@
+id: creatures.horned-devil-cornugon
+type: creature
+fields:
+  cr: '16'
+  xp: 76800
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 15
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 31
+  dex: 27
+  con: 28
+  int: 14
+  wis: 22
+  cha: 23
+  none: []
+  naturalArmor: 18
+  speed: 30
+  speeds: 30 ft., fly 50 ft. (average)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: ''
+  languages: Celestial, Common, Draconic, Infernal; telepathy 100 ft.
+  hpBase: 82
+  feats:
+    - feats.improved-bull-rush
+    - feats.improved-sunder
+    - feats.improved-vital-strike
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - creature-weapons.chain-spiked-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 15
+    - 15
+    - 9
+    - 15
+    - 15
+    - 15
+    - 12
+    - 15
+    - 15
+  ranksTotal: 126
+  attacks:
+    - creature-weapons.chain-spiked-2d6
+    - natural-attacks.bite-2d8-secondary
+    - natural-attacks.tail-2d6-secondary
+    - natural-attacks.claw-2d6
+    - natural-attacks.bite-2d8
+  attackCounts:
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.chain-spiked-2d6'
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3

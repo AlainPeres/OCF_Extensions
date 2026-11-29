@@ -1,0 +1,53 @@
+id: creatures.elasmosaurus
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 10
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 26
+  dex: 15
+  con: 20
+  int: 2
+  wis: 13
+  cha: 9
+  none: []
+  naturalArmor: 9
+  speed: 20
+  speeds: 20 ft., swim 50 ft.
+  space: 15 ft.
+  reach: 20 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 45
+  feats:
+    - feats.dodge
+    - feats.great-fortitude
+    - feats.iron-will
+    - feats.mobility
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 10
+    - 5
+  ranksTotal: 15
+  attacks:
+    - natural-attacks.bite-2d8
+  attackCounts:
+    - 1

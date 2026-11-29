@@ -1,0 +1,42 @@
+id: creature-types.aberration
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 4
+  bab: medium
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true

@@ -1,0 +1,49 @@
+id: creatures.lemure
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 2
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 11
+  dex: 10
+  con: 12
+  int: 10
+  wis: 11
+  cha: 5
+  none:
+    - int
+  naturalArmor: 4
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., see in darkness; Perception
+  languages: ''
+  hpBase: 11
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 2

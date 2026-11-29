@@ -1,0 +1,63 @@
+id: creatures.gargoyle
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 5
+  subtypes:
+    - earth
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 14
+  con: 16
+  int: 6
+  wis: 11
+  cha: 7
+  none: []
+  naturalArmor: 4
+  speed: 40
+  speeds: 40 ft., fly 60 ft. (average)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Terran
+  hpBase: 27
+  feats:
+    - monster-feats.hover
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - fly
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 2
+    - 5
+  ranksTotal: 11
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d4
+    - natural-attacks.gore-1d4
+  attackCounts:
+    - 2
+    - 1
+    - 1
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 1

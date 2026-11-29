@@ -1,0 +1,58 @@
+id: creatures.hydra
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.magical-beast
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 12
+  con: 18
+  int: 2
+  wis: 11
+  cha: 9
+  none: []
+  naturalArmor: 6
+  speed: 20
+  speeds: 20 ft., swim 20 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: ''
+  hpBase: 27
+  feats:
+    - feats.combat-reflexes
+    - feats.iron-will
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 5
+    - 5
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 5
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: saves.fort.total
+    op: add
+    value: 1

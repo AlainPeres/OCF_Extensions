@@ -1,0 +1,63 @@
+id: creatures.shadow
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 3
+  subtypes:
+    - incorporeal
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 14
+  con: 10
+  int: 6
+  wis: 12
+  cha: 15
+  none:
+    - str
+    - con
+  naturalArmor: 0
+  speed: 0
+  speeds: fly 40 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 13
+  feats:
+    - feats.dodge
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 1
+    - 3
+  ranksTotal: 7
+  attacks:
+    - natural-attacks.incorporeal-touch-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: ac.deflection
+    op: add
+    value: 2
+  - target: skills.fly.bonus
+    op: add
+    value: 3

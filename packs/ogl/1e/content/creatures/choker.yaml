@@ -1,0 +1,55 @@
+id: creatures.choker
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-evil
+  size: small
+  creatureType: creature-types.aberration
+  hitDice: 3
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 14
+  con: 13
+  int: 4
+  wis: 13
+  cha: 7
+  none: []
+  naturalArmor: 4
+  speed: 20
+  speeds: 20 ft., climb 10 ft.
+  space: 5 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 13
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - stealth
+  skillRanks:
+    - 3
+    - 1
+  ranksTotal: 4
+  attacks:
+    - natural-attacks.tentacle-1d4
+  attackCounts:
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 7

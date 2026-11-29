@@ -1,0 +1,66 @@
+id: creature-types.fey
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 6
+  bab: half
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.disguise.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.perform.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.sleightOfHand.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true

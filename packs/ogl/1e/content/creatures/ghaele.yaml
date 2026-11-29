@@ -1,0 +1,108 @@
+id: creatures.ghaele
+type: creature
+fields:
+  cr: '13'
+  xp: 25600
+  alignment: chaotic-good
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 13
+  subtypes:
+    - azata
+    - chaotic
+    - extraplanar
+    - good
+    - Ecology shapechanger
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 20
+  int: 16
+  wis: 19
+  cha: 17
+  none: []
+  naturalArmor: 12
+  speed: 50
+  speeds: 50 ft., fly 150 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., detect evil, low-light vision, see invisibility
+  languages: ''
+  hpBase: 71
+  feats:
+    - feats.combat-casting
+    - feats.combat-expertise
+    - feats.dodge
+    - feats.improved-disarm
+    - feats.improved-initiative
+    - feats.improved-trip
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - escapeArtist
+    - fly
+    - handleAnimal
+    - knowledgeNature
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 13
+    - 13
+    - 13
+    - 13
+    - 13
+    - 13
+    - 13
+    - 13
+    - 13
+  ranksTotal: 117
+  attacks:
+    - weapons.greatsword
+    - natural-attacks.light-ray-2d12
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.greatsword'
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: ac.deflection
+    op: add
+    value: 4
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 11
+  - target: skills.handleAnimal.bonus
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: 4
+  - target: saves.will.total
+    op: add
+    value: 4
+  - target: cmd.total
+    op: add
+    value: -4

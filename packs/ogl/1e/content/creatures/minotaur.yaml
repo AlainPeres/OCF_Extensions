@@ -1,0 +1,66 @@
+id: creatures.minotaur
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 6
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 10
+  con: 15
+  int: 7
+  wis: 10
+  cha: 8
+  none: []
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: ''
+  languages: Giant
+  hpBase: 33
+  feats:
+    - feats.great-fortitude
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - intimidate
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 3
+    - 6
+    - 3
+    - 6
+  ranksTotal: 18
+  attacks:
+    - creature-weapons.greataxe-3d6
+  attackCounts:
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greataxe-3d6'
+  - target: skills.perception.bonus
+    op: add
+    value: 1
+  - target: skills.survival.bonus
+    op: add
+    value: 1

@@ -1,0 +1,83 @@
+id: creatures.barbed-devil-hamatula
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 12
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 23
+  con: 22
+  int: 12
+  wis: 15
+  cha: 18
+  none: []
+  naturalArmor: 10
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., see in darkness
+  languages: Celestial, Common, Draconic, Infernal; telepathy 100 ft.
+  hpBase: 66
+  feats:
+    - feats.alertness
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.claw-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - diplomacy
+    - intimidate
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - survival
+  skillRanks:
+    - 9
+    - 9
+    - 12
+    - 12
+    - 12
+    - 12
+    - 11
+    - 4
+    - 12
+  ranksTotal: 93
+  attacks:
+    - natural-attacks.claw-2d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2

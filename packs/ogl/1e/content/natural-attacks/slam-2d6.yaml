@@ -1,0 +1,9 @@
+id: natural-attacks.slam-2d6
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 2d6
+  damageMedium: 2d6
+  damageType: B
+  natural: primary

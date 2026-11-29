@@ -1,0 +1,59 @@
+id: creatures.tiger
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 6
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 15
+  con: 17
+  int: 2
+  wis: 12
+  cha: 6
+  none: []
+  naturalArmor: 3
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 27
+  feats:
+    - feats.improved-initiative
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.claw-1d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 5
+    - 1
+    - 6
+    - 2
+  ranksTotal: 14
+  attacks:
+    - natural-attacks.claw-1d8
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 2
+    - 1

@@ -1,0 +1,92 @@
+id: creatures.ancient-green-dragon
+type: creature
+fields:
+  cr: '17'
+  xp: 102400
+  alignment: lawful-evil
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 23
+  subtypes:
+    - air
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 8
+  con: 25
+  int: 20
+  wis: 21
+  cha: 20
+  none: []
+  naturalArmor: 31
+  speed: 40
+  speeds: 40 ft., fly 250 ft. (clumsy), swim 40 ft.
+  space: 20 ft.
+  reach: 15 ft.
+  senses: dragon senses
+  languages: Abyssal, Common, Draconic, Elven, Giant, Sylvan
+  hpBase: 149
+  feats:
+    - feats.alertness
+    - feats.bleeding-critical
+    - feats.cleave
+    - feats.critical-focus
+    - monster-feats.flyby-attack
+    - feats.great-cleave
+    - feats.greater-sunder
+    - feats.improved-sunder
+    - feats.iron-will
+    - monster-feats.multiattack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-4d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - knowledgeArcana
+    - knowledgeLocal
+    - knowledgeNature
+    - knowledgePlanes
+    - perception
+    - spellcraft
+    - stealth
+    - survival
+    - swim
+    - useMagicDevice
+  skillRanks:
+    - 13
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+  ranksTotal: 243
+  attacks:
+    - natural-attacks.bite-4d6
+    - natural-attacks.claw-2d8
+    - natural-attacks.wing-2d6-secondary
+    - natural-attacks.tail-slap-2d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

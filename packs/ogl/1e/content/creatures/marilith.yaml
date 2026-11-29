@@ -1,0 +1,114 @@
+id: creatures.marilith
+type: creature
+fields:
+  cr: '17'
+  xp: 102400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 16
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 19
+  con: 32
+  int: 18
+  wis: 18
+  cha: 25
+  none: []
+  naturalArmor: 15
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., true seeing
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 88
+  feats:
+    - feats.bleeding-critical
+    - feats.combat-expertise
+    - feats.combat-reflexes
+    - feats.critical-focus
+    - feats.improved-disarm
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+    - feats.weapon-focus
+  weaponPicks:
+    - creature-weapons.longsword-2d6
+    - creature-weapons.longsword-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeEngineering
+    - perception
+    - senseMotive
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+  ranksTotal: 160
+  attacks:
+    - creature-weapons.longsword-2d6
+    - natural-attacks.tail-slap-2d6
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 5
+    - 1
+    - 6
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longsword-2d6'
+  - target: ac.deflection
+    op: add
+    value: 4
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: 4
+  - target: saves.ref.total
+    op: add
+    value: 4
+  - target: saves.will.total
+    op: add
+    value: -1

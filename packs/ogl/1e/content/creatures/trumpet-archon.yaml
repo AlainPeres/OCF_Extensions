@@ -1,0 +1,96 @@
+id: creatures.trumpet-archon
+type: creature
+fields:
+  cr: '14'
+  xp: 38400
+  alignment: lawful-good
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 14
+  subtypes:
+    - archon
+    - extraplanar
+    - good
+    - lawful
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 17
+  con: 25
+  int: 16
+  wis: 20
+  cha: 17
+  none: []
+  naturalArmor: 14
+  speed: 40
+  speeds: 40 ft., fly 90 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Celestial, Draconic, Infernal; truespeech
+  hpBase: 77
+  feats:
+    - feats.blind-fight
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.persuasive
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - escapeArtist
+    - fly
+    - handleAnimal
+    - knowledgeReligion
+    - perception
+    - perform
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+  ranksTotal: 126
+  attacks:
+    - weapons.greatsword
+  attackCounts:
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.greatsword'
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 5
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.handleAnimal.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3
+  - target: skills.perform.bonus
+    op: add
+    value: 3
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2

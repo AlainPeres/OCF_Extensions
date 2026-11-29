@@ -1,0 +1,71 @@
+id: creatures.huge-water-elemental
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 10
+  subtypes:
+    - elemental
+    - extraplanar
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 24
+  dex: 18
+  con: 19
+  int: 6
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 8
+  speed: 20
+  speeds: 20 ft., swim 90 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 55
+  feats:
+    - feats.cleave
+    - feats.dodge
+    - feats.great-cleave
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - knowledgePlanes
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 7
+    - 10
+    - 6
+    - 10
+    - 4
+    - 10
+  ranksTotal: 47
+  attacks:
+    - natural-attacks.slam-1d8-secondary
+  attackCounts:
+    - 1
+effects:
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 1
+  - target: skills.swim.bonus
+    op: add
+    value: 9

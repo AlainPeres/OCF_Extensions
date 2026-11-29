@@ -1,0 +1,71 @@
+id: creatures.storm-giant
+type: creature
+fields:
+  cr: '13'
+  xp: 25600
+  alignment: chaotic-good
+  size: huge
+  creatureType: creature-types.humanoid
+  hitDice: 19
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 39
+  dex: 14
+  con: 23
+  int: 16
+  wis: 20
+  cha: 15
+  none: []
+  naturalArmor: 12
+  speed: 50
+  speeds: 50 ft., swim 40 ft. (35 ft., swim 30 ft. in armor)
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 85
+  feats:
+    - monster-feats.awesome-blow
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.improved-bull-rush
+    - feats.improved-sunder
+    - feats.improved-vital-strike
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - creature-weapons.greatsword-4d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - creature-weapons.greatsword-4d6
+    - natural-attacks.slam-2d6
+    - creature-weapons.longbow-composite-3d6
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatsword-4d6'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longbow-composite-3d6'
+  - target: ac.armor
+    op: add
+    value: 6

@@ -1,0 +1,59 @@
+id: creatures.homunculus
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: tiny
+  creatureType: creature-types.construct
+  hitDice: 2
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 8
+  dex: 15
+  con: 10
+  int: 10
+  wis: 12
+  cha: 7
+  none:
+    - con
+  naturalArmor: 0
+  speed: 20
+  speeds: 20 ft., fly 50 ft. (good)
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common (cannot speak); telepathic link
+  hpBase: 11
+  feats:
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 2
+    - 2
+    - 2
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 2
+  - target: cmb.total
+    op: add
+    value: -3

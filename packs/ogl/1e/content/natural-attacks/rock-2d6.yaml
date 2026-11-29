@@ -1,0 +1,10 @@
+id: natural-attacks.rock-2d6
+type: weapon
+fields:
+  category: natural
+  use: ranged
+  damageSmall: 2d6
+  damageMedium: 2d6
+  damageType: B
+  natural: primary
+  range: 10

@@ -1,0 +1,9 @@
+id: natural-attacks.bite-2d6
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 2d6
+  damageMedium: 2d6
+  damageType: B, P, S
+  natural: primary

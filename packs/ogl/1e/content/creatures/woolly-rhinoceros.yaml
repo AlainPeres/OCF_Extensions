@@ -1,0 +1,53 @@
+id: creatures.woolly-rhinoceros
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 8
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 10
+  con: 21
+  int: 2
+  wis: 13
+  cha: 3
+  none: []
+  naturalArmor: 10
+  speed: 30
+  speeds: 30 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: ''
+  hpBase: 36
+  feats:
+    - feats.diehard
+    - feats.endurance
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 8
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.gore-2d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3

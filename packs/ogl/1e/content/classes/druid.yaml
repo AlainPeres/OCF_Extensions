@@ -173,3 +173,4 @@ choices:
         - options.domain-water
         - options.domain-weather
     recommend: options[0]
+    when: '!creature.sheet'

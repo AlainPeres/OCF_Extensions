@@ -1,0 +1,60 @@
+id: creatures.wight
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 12
+  con: 10
+  int: 11
+  wis: 13
+  cha: 15
+  none:
+    - con
+  naturalArmor: 4
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 18
+  feats:
+    - feats.blind-fight
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - intimidate
+    - knowledgeReligion
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+  ranksTotal: 16
+  attacks:
+    - natural-attacks.slam-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: 8

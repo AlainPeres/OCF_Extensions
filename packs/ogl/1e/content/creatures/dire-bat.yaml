@@ -1,0 +1,57 @@
+id: creatures.dire-bat
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 15
+  con: 13
+  int: 2
+  wis: 14
+  cha: 6
+  none: []
+  naturalArmor: 3
+  speed: 20
+  speeds: 20 ft., fly 40 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsense 40 ft.
+  languages: ''
+  hpBase: 18
+  feats:
+    - feats.alertness
+    - feats.stealthy
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 1
+  ranksTotal: 9
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 2
+  - target: skills.perception.bonus
+    op: add
+    value: 1

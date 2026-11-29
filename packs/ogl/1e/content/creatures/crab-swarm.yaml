@@ -1,0 +1,51 @@
+id: creatures.crab-swarm
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: diminutive
+  creatureType: creature-types.vermin
+  hitDice: 7
+  subtypes:
+    - aquatic
+    - swarm
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 1
+  dex: 14
+  con: 13
+  int: 10
+  wis: 10
+  cha: 2
+  none:
+    - int
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft., swim 20 ft.
+  space: 10 ft.
+  reach: 0 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 31
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - swim
+  skillRanks:
+    - 7
+  ranksTotal: 7
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 8

@@ -1,0 +1,60 @@
+id: creatures.dire-bear-cave-bear
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 10
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 13
+  con: 21
+  int: 2
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 8
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 45
+  feats:
+    - feats.endurance
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 5
+    - 9
+  ranksTotal: 14
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: saves.will.total
+    op: add
+    value: -2

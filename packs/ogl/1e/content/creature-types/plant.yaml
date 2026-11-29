@@ -1,0 +1,18 @@
+id: creature-types.plant
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 2
+  bab: medium
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true

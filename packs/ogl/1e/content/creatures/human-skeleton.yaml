@@ -1,0 +1,59 @@
+id: creatures.human-skeleton
+type: creature
+fields:
+  cr: 1/3
+  xp: 135
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 1
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 14
+  con: 10
+  int: 10
+  wis: 10
+  cha: 10
+  none:
+    - con
+    - int
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - weapons.scimitar
+    - natural-attacks.claw-1d4-secondary
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 1
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.scimitar'
+  - target: ac.armor
+    op: add
+    value: 2

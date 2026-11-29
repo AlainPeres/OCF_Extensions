@@ -1,0 +1,78 @@
+id: creatures.adult-blue-dragon
+type: creature
+fields:
+  cr: '13'
+  xp: 25600
+  alignment: lawful-evil
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 16
+  subtypes:
+    - earth
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 10
+  con: 21
+  int: 16
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 20
+  speed: 40
+  speeds: 40 ft., burrow 20 ft., fly 200 ft. (poor)
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses
+  languages: Auran, Common, Draconic, Giant
+  hpBase: 104
+  feats:
+    - feats.combat-casting
+    - feats.dazzling-display
+    - feats.deadly-stroke
+    - monster-feats.hover
+    - feats.improved-initiative
+    - monster-feats.multiattack
+    - feats.shatter-defenses
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - fly
+    - intimidate
+    - knowledgeLocal
+    - knowledgeGeography
+    - perception
+    - spellcraft
+    - stealth
+    - survival
+  skillRanks:
+    - 16
+    - 12
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+    - 16
+  ranksTotal: 140
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.wing-1d8-secondary
+    - natural-attacks.tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

@@ -1,0 +1,39 @@
+id: creature-types.monstrous-humanoid
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 4
+  bab: full
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true

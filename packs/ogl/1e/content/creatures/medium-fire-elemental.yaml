@@ -1,0 +1,75 @@
+id: creatures.medium-fire-elemental
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - elemental
+    - extraplanar
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 17
+  con: 14
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.mobility
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - escapeArtist
+    - intimidate
+    - knowledgePlanes
+    - perception
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 1
+    - 4
+  ranksTotal: 21
+  attacks:
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 1
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 1
+  - target: skills.intimidate.bonus
+    op: add
+    value: 1
+  - target: cmd.total
+    op: add
+    value: -1

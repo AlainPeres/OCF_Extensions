@@ -1,0 +1,51 @@
+id: creatures.bison
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 3
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 10
+  con: 17
+  int: 2
+  wis: 11
+  cha: 4
+  none: []
+  naturalArmor: 4
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 13
+  feats:
+    - feats.endurance
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 3
+  ranksTotal: 3
+  attacks:
+    - natural-attacks.gore-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3

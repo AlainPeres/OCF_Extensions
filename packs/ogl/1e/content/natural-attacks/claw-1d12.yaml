@@ -1,0 +1,9 @@
+id: natural-attacks.claw-1d12
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d12
+  damageMedium: 1d12
+  damageType: B, S
+  natural: primary

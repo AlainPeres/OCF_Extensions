@@ -1,0 +1,70 @@
+id: creatures.vargouille
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral-evil
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 3
+  subtypes:
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 13
+  con: 13
+  int: 5
+  wis: 12
+  cha: 8
+  none: []
+  naturalArmor: 3
+  speed: 0
+  speeds: fly 30 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Infernal Poison (Su) Bite—injury; save
+  hpBase: 16
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+    - 3
+    - 0
+  ranksTotal: 9
+  attacks:
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: ac.deflection
+    op: add
+    value: -1
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: cmd.total
+    op: add
+    value: 1

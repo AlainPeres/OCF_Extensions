@@ -1,0 +1,69 @@
+id: creatures.medium-air-elemental
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - air
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 21
+  con: 14
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 0
+  speeds: fly 100 ft. (perfect)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.dodge
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - fly
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 1
+    - 4
+    - 2
+  ranksTotal: 19
+  attacks:
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 2
+  - target: skills.fly.bonus
+    op: add
+    value: 8

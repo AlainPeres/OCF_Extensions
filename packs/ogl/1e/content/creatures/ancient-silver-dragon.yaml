@@ -1,0 +1,85 @@
+id: creatures.ancient-silver-dragon
+type: creature
+fields:
+  cr: '19'
+  xp: 204800
+  alignment: lawful-good
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 25
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 8
+  con: 25
+  int: 24
+  wis: 25
+  cha: 24
+  none: []
+  naturalArmor: 33
+  speed: 40
+  speeds: 40 ft., fly 250 ft. (poor); cloudwalking, graceful flight
+  space: 20 ft.
+  reach: 15 ft.
+  senses: dragon senses, fog vision
+  languages: Auran, Common, Draconic, Dwarven, Elven, Halfling, Giant, Terran
+  hpBase: 162
+  feats:
+    - feats.critical-focus
+    - monster-feats.flyby-attack
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.quicken-spell
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-4d6
+    - natural-attacks.bite-4d6
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - fly
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - diplomacy
+    - fly
+    - heal
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+  skillRanks:
+    - 25
+    - 25
+    - 22
+    - 25
+    - 25
+    - 25
+    - 25
+    - 25
+    - 25
+  ranksTotal: 222
+  attacks:
+    - natural-attacks.bite-4d6
+    - natural-attacks.claw-2d8
+    - natural-attacks.wing-2d6-secondary
+    - natural-attacks.tail-slap-2d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

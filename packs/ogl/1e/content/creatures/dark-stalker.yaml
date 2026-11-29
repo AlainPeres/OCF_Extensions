@@ -1,0 +1,67 @@
+id: creatures.dark-stalker
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-neutral
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 6
+  subtypes:
+    - dark folk
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 18
+  con: 14
+  int: 9
+  wis: 11
+  cha: 13
+  none: []
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: see in darkness
+  languages: Dark Folk, Undercommon
+  hpBase: 27
+  feats:
+    - feats.double-slice
+    - feats.two-weapon-fighting
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+    - sleightOfHand
+    - stealth
+  skillRanks:
+    - 5
+    - 6
+    - 1
+    - 4
+  ranksTotal: 16
+  attacks:
+    - weapons.sword-short
+  attackCounts:
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.sword-short'
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: skills.perception.bonus
+    op: add
+    value: 2

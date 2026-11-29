@@ -1,0 +1,58 @@
+id: creatures.giant-frog
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 13
+  con: 16
+  int: 1
+  wis: 8
+  cha: 6
+  none: []
+  naturalArmor: 1
+  speed: 30
+  speeds: 30 ft., swim 30 ft.
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 9
+  feats:
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 2
+    - 1
+    - 1
+    - 2
+  ranksTotal: 6
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.swim.bonus
+    op: add
+    value: 3

@@ -1,0 +1,71 @@
+id: creatures.aasimar
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral-good
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 0
+  subtypes:
+    - native
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes:
+    - classes.cleric
+  classLevels:
+    - 1
+  str: 8
+  dex: 10
+  con: 14
+  int: 13
+  wis: 17
+  cha: 14
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft. (20 ft. in armor)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Celestial, Common, Draconic Aboleth
+  hpBase: 9
+  feats:
+    - feats.turn-undead
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - heal
+    - knowledgeReligion
+  skillRanks:
+    - 1
+    - 1
+    - 1
+  ranksTotal: 3
+  attacks:
+    - weapons.mace-heavy
+    - weapons.crossbow-light
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.mace-heavy'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-light'
+  - target: ac.armor
+    op: add
+    value: 5
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 2

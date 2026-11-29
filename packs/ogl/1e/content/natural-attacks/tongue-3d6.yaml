@@ -1,0 +1,9 @@
+id: natural-attacks.tongue-3d6
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 3d6
+  damageMedium: 3d6
+  damageType: B
+  natural: primary

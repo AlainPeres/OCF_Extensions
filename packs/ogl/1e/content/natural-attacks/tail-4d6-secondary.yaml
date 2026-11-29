@@ -1,0 +1,9 @@
+id: natural-attacks.tail-4d6-secondary
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 4d6
+  damageMedium: 4d6
+  damageType: B
+  natural: secondary

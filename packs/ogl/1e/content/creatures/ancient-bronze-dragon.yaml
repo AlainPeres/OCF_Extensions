@@ -1,0 +1,101 @@
+id: creatures.ancient-bronze-dragon
+type: creature
+fields:
+  cr: '18'
+  xp: 153600
+  alignment: lawful-good
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 24
+  subtypes:
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 8
+  con: 25
+  int: 24
+  wis: 25
+  cha: 24
+  none: []
+  naturalArmor: 32
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor), swim 60 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses
+  languages:
+    Aquan, Common, Draconic, Elven, Gnome, 3 more Climb Stone (Ex) A copper dragon can climb
+    on stone surfaces as though using the spider climb spell. Deadly Joke (Sp) Once per day, as a
+    standard action, a great wyrm copper dragon can tell a joke that kills. This affects one target,
+    and functions as power word kill . This is a language-dependent sonic effect. Mass Laughter (Sp)
+    An ancient copper dragon can tell a fantastic joke once per day as a standard action. All
+    creatures within 10 feet per age category must make a Will save or laugh for 1 round per age
+    category, as if affected by hideous laughter . The save DC is Charisma-based. This is equal to a
+    6th-level spell. Slow
+  hpBase: 156
+  feats:
+    - feats.alertness
+    - feats.cleave
+    - monster-feats.flyby-attack
+    - feats.great-cleave
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.improved-vital-strike
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d8-secondary
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - handleAnimal
+    - heal
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 24
+    - 14
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+  ranksTotal: 254
+  attacks:
+    - natural-attacks.bite-2d8-secondary
+    - natural-attacks.claw-2d6-secondary
+    - natural-attacks.wings-20-size-1d8-4-tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

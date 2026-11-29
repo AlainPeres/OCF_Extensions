@@ -1,0 +1,62 @@
+id: creatures.mephit
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 3
+  subtypes:
+    - varies
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 15
+  con: 12
+  int: 6
+  wis: 11
+  cha: 14
+  none: []
+  naturalArmor: 3
+  speed: 30
+  speeds: 30 ft., fly 40 ft. (average)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, one appropriate elemental language (Aquan, Auran, Ignan, or Terran)
+  hpBase: 16
+  feats:
+    - feats.dodge
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+    - 3
+    - 3
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.claw-1d3
+  attackCounts:
+    - 2
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: skills.fly.bonus
+    op: add
+    value: 3

@@ -1,0 +1,71 @@
+id: creatures.leech-swarm
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: diminutive
+  creatureType: creature-types.vermin
+  hitDice: 6
+  subtypes:
+    - aquatic
+    - swarm
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 1
+  dex: 18
+  con: 15
+  int: 10
+  wis: 10
+  cha: 2
+  none:
+    - int
+  naturalArmor: 0
+  speed: 5
+  speeds: 5 ft., swim 20 ft.
+  space: 10 ft.
+  reach: 0 ft.
+  senses: blindsight 30 ft.
+  languages: ''
+  hpBase: 27
+  feats:
+    - feats.blind-fight
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - stealth
+    - swim
+  skillRanks:
+    - 0
+    - 6
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.stealth.bonus
+    op: add
+    value: -15
+  - target: skills.swim.bonus
+    op: add
+    value: 7
+  - target: saves.ref.total
+    op: add
+    value: -2
+  - target: saves.will.total
+    op: add
+    value: -2
+  - target: initiative.total
+    op: add
+    value: -4

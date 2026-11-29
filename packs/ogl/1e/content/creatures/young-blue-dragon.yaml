@@ -1,0 +1,71 @@
+id: creatures.young-blue-dragon
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 10
+  subtypes:
+    - earth
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 12
+  con: 17
+  int: 12
+  wis: 13
+  cha: 12
+  none: []
+  naturalArmor: 11
+  speed: 40
+  speeds: 40 ft., burrow 20 ft., fly 200 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Common, Draconic
+  hpBase: 65
+  feats:
+    - feats.dazzling-display
+    - feats.improved-initiative
+    - monster-feats.multiattack
+    - feats.shatter-defenses
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - fly
+    - intimidate
+    - knowledgeLocal
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 10
+    - 6
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+  ranksTotal: 66
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-slap-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

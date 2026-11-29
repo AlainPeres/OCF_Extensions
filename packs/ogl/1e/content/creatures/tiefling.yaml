@@ -1,0 +1,98 @@
+id: creatures.tiefling
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 0
+  subtypes:
+    - native
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes:
+    - classes.rogue
+  classLevels:
+    - 1
+  str: 13
+  dex: 17
+  con: 14
+  int: 12
+  wis: 12
+  cha: 6
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Common, Infernal
+  hpBase: 8
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - disableDevice
+    - escapeArtist
+    - intimidate
+    - perception
+    - senseMotive
+    - sleightOfHand
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  ranksTotal: 8
+  attacks:
+    - weapons.sword-short
+    - weapons.crossbow-light
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.sword-short'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-light'
+  - target: ac.armor
+    op: add
+    value: 3
+  - target: skills.acrobatics.bonus
+    op: add
+    value: -1
+  - target: skills.bluff.bonus
+    op: add
+    value: 2
+  - target: skills.disableDevice.bonus
+    op: add
+    value: 2
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: -1
+  - target: skills.sleightOfHand.bonus
+    op: add
+    value: -1
+  - target: skills.stealth.bonus
+    op: add
+    value: 1

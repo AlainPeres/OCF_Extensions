@@ -1,0 +1,45 @@
+id: creatures.violet-fungus
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.plant
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 8
+  con: 16
+  int: 10
+  wis: 11
+  cha: 9
+  none:
+    - int
+  naturalArmor: 6
+  speed: 10
+  speeds: 10 ft.
+  space: 5 ft.
+  reach: 10 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 18
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.tentacle-1d4
+  attackCounts:
+    - 4

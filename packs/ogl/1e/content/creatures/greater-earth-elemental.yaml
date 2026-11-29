@@ -1,0 +1,71 @@
+id: creatures.greater-earth-elemental
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 13
+  subtypes:
+    - earth
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 30
+  dex: 8
+  con: 21
+  int: 8
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 14
+  speed: 20
+  speeds: 20 ft., burrow 20 ft., earth glide
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: Ignan
+  hpBase: 71
+  feats:
+    - monster-feats.awesome-blow
+    - feats.cleave
+    - feats.greater-bull-rush
+    - feats.greater-overrun
+    - feats.improved-bull-rush
+    - feats.improved-overrun
+    - feats.improved-sunder
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - climb
+    - knowledgeDungeoneering
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 11
+    - 13
+    - 11
+    - 11
+    - 13
+    - 13
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.slam-2d10
+  attackCounts:
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 2

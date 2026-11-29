@@ -1,0 +1,71 @@
+id: creatures.dragon-turtle
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 12
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 10
+  con: 19
+  int: 12
+  wis: 13
+  cha: 12
+  none: []
+  naturalArmor: 15
+  speed: 20
+  speeds: 20 ft., swim 30 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: low-light vision, darkvision 60 ft., scent
+  languages: Aquan, Common, Draconic
+  hpBase: 78
+  feats:
+    - monster-feats.awesome-blow
+    - feats.blind-fight
+    - feats.cleave
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - intimidate
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+    - swim
+  skillRanks:
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  ranksTotal: 84
+  attacks:
+    - natural-attacks.bite-3d6
+    - natural-attacks.claw-2d6
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 8

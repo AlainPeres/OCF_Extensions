@@ -1,0 +1,54 @@
+id: creatures.otyugh
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 6
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 10
+  con: 13
+  int: 5
+  wis: 13
+  cha: 6
+  none: []
+  naturalArmor: 8
+  speed: 20
+  speeds: 20 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., scent
+  languages: Common
+  hpBase: 27
+  feats:
+    - feats.alertness
+    - feats.toughness
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.tentacle-1d6-secondary
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.tentacle-1d6-secondary
+  attackCounts:
+    - 1
+    - 2

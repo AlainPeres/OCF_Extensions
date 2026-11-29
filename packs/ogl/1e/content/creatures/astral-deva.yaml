@@ -1,0 +1,106 @@
+id: creatures.astral-deva
+type: creature
+fields:
+  cr: '14'
+  xp: 38400
+  alignment: neutral-good
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 15
+  subtypes:
+    - angel
+    - extraplanar
+    - good
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 26
+  dex: 19
+  con: 21
+  int: 18
+  wis: 18
+  cha: 23
+  none: []
+  naturalArmor: 15
+  speed: 50
+  speeds: 50 ft., fly 100 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Celestial, Draconic, Infernal; truespeech
+  hpBase: 82
+  feats:
+    - feats.alertness
+    - feats.cleave
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.power-attack
+    - feats.toughness
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - weapons.warhammer
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - craft
+    - diplomacy
+    - escapeArtist
+    - fly
+    - intimidate
+    - knowledgePlanes
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 15
+    - 15
+    - 15
+    - 5
+    - 15
+    - 15
+    - 15
+    - 15
+    - 15
+    - 15
+    - 15
+  ranksTotal: 155
+  attacks:
+    - weapons.warhammer
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.warhammer'
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2

@@ -1,0 +1,78 @@
+id: creatures.adult-red-dragon
+type: creature
+fields:
+  cr: '14'
+  xp: 38400
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 17
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 31
+  dex: 10
+  con: 23
+  int: 16
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 21
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor)
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses, smoke vision
+  languages: Common, Draconic, Dwarven, Orc
+  hpBase: 110
+  feats:
+    - feats.cleave
+    - feats.greater-vital-strike
+    - feats.improved-initiative
+    - feats.improved-iron-will
+    - feats.improved-vital-strike
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - bluff
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 17
+    - 17
+    - 13
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+    - 17
+  ranksTotal: 149
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.wing-1d8-secondary
+    - natural-attacks.tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

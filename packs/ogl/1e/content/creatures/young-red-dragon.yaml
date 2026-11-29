@@ -1,0 +1,71 @@
+id: creatures.young-red-dragon
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 11
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 19
+  int: 12
+  wis: 13
+  cha: 12
+  none: []
+  naturalArmor: 12
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses, smoke vision
+  languages: Common, Draconic
+  hpBase: 71
+  feats:
+    - feats.cleave
+    - feats.improved-initiative
+    - feats.improved-vital-strike
+    - feats.iron-will
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - bluff
+    - fly
+    - intimidate
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 11
+    - 11
+    - 7
+    - 11
+    - 11
+    - 11
+    - 11
+  ranksTotal: 73
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-slap-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

@@ -1,0 +1,90 @@
+id: creatures.nabasu
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 9
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - native
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 17
+  con: 22
+  int: 15
+  wis: 16
+  cha: 19
+  none: []
+  naturalArmor: 8
+  speed: 30
+  speeds: 30 ft., fly 60 ft. (average)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 49
+  feats:
+    - feats.cleave
+    - feats.combat-expertise
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - fly
+    - knowledgeArcana
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.survival.bonus
+    op: add
+    value: 3

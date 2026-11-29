@@ -1,0 +1,65 @@
+id: creatures.kobold
+type: creature
+fields:
+  cr: 1/4
+  xp: 100
+  alignment: lawful-evil
+  size: small
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - reptilian
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.warrior
+  classLevels:
+    - 1
+  str: 9
+  dex: 13
+  con: 10
+  int: 10
+  wis: 9
+  cha: 8
+  none: []
+  naturalArmor: 1
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Draconic
+  hpBase: 4
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - craft
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 1
+  ranksTotal: 3
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: skills.craft.bonus
+    op: add
+    value: 2
+  - target: skills.perception.bonus
+    op: add
+    value: 1

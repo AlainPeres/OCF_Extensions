@@ -1,0 +1,59 @@
+id: creatures.orca
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 9
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 15
+  con: 16
+  int: 2
+  wis: 15
+  cha: 6
+  none: []
+  naturalArmor: 6
+  speed: 0
+  speeds: swim 80 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: blindsight 120 ft., low-light vision
+  languages: ''
+  hpBase: 40
+  feats:
+    - feats.endurance
+    - feats.improved-initiative
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 9
+    - 9
+  ranksTotal: 18
+  attacks:
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 5
+  - target: skills.swim.bonus
+    op: add
+    value: 8

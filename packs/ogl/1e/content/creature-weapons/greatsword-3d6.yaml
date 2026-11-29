@@ -1,0 +1,18 @@
+id: creature-weapons.greatsword-3d6
+type: weapon
+fields:
+  category: martial
+  use: two-handed
+  damageSmall: 3d6
+  damageMedium: 3d6
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 8
+  cost: 50
+tags:
+  - martial
+  - melee
+  - two-handed
+  - group.heavy-blades

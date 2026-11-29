@@ -1,0 +1,61 @@
+id: creatures.gorilla
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 15
+  con: 16
+  int: 2
+  wis: 12
+  cha: 7
+  none: []
+  naturalArmor: 4
+  speed: 30
+  speeds: 30 ft., climb 30 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 18
+  feats:
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 4
+    - 1
+    - 1
+  ranksTotal: 7
+  attacks:
+    - natural-attacks.bite-1d6
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 5

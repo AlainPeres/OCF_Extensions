@@ -1,0 +1,82 @@
+id: creatures.barghest
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 6
+  subtypes:
+    - evil
+    - extraplanar
+    - lawful
+    - shapechanger
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 15
+  con: 15
+  int: 14
+  wis: 14
+  cha: 14
+  none: []
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., scent
+  languages: Infernal, Goblin, Worg
+  hpBase: 33
+  feats:
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - intimidate
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+  skillRanks:
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+  ranksTotal: 48
+  attacks:
+    - natural-attacks.bite-1d6
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.survival.bonus
+    op: add
+    value: 3

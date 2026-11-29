@@ -1,0 +1,56 @@
+id: creatures.stone-giant
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 12
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 15
+  con: 19
+  int: 10
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 11
+  speed: 40
+  speeds: 40 ft. Stone Giant Elders
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common, Giant
+  hpBase: 54
+  feats:
+    - feats.iron-will
+    - feats.point-blank-shot
+    - feats.power-attack
+    - feats.precise-shot
+    - feats.quick-draw
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 12
+    - 11
+    - 6
+  ranksTotal: 30
+  attacks: []
+  attackCounts: []

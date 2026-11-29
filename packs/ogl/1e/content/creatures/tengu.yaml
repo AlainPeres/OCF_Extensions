@@ -1,0 +1,85 @@
+id: creatures.tengu
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - tengu
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.rogue
+  classLevels:
+    - 1
+  str: 12
+  dex: 17
+  con: 12
+  int: 10
+  wis: 15
+  cha: 8
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Common, Goblin, Halfling, Tengu
+  hpBase: 8
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - appraise
+    - bluff
+    - climb
+    - knowledgeLocal
+    - linguistics
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  ranksTotal: 8
+  attacks:
+    - weapons.dagger
+    - natural-attacks.bite-1d3-secondary
+    - natural-attacks.short-bow-1d6
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.dagger'
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: skills.linguistics.bonus
+    op: add
+    value: 4
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.stealth.bonus
+    op: add
+    value: 2

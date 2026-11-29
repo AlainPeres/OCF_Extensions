@@ -156,7 +156,7 @@ choices:
       - 10
       - 15
       - 20
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     unique: favored-enemies
     from:
       type: classOption
@@ -168,21 +168,21 @@ choices:
       - 8
       - 13
       - 18
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     unique: favored-terrains
     from:
       type: classOption
       where: item.kind == 'favored-terrain'
     recommend: options[0]
   - id: combat-style
-    when: self.level >= 2
+    when: (self.level >= 2) && !creature.sheet
     from:
       values:
         - archery
         - two-weapon
     recommend: "'archery'"
   - id: hunters-bond
-    when: self.level >= 4
+    when: (self.level >= 4) && !creature.sheet
     from:
       items:
         - options.bond-hunter-s-companions
@@ -195,7 +195,7 @@ choices:
       - 10
       - 14
       - 18
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     addAs: copy
     from:
       type: feat

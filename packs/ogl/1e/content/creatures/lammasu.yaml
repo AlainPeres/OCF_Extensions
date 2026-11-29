@@ -1,0 +1,52 @@
+id: creatures.lammasu
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: lawful-good
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 9
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 12
+  con: 19
+  int: 16
+  wis: 17
+  cha: 14
+  none: []
+  naturalArmor: 10
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 49
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks: []
+  attackCounts: []
+effects:
+  - target: saves.ref.total
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 2
+  - target: initiative.total
+    op: add
+    value: 4

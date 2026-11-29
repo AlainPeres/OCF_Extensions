@@ -1,0 +1,88 @@
+id: creatures.shadow-demon
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 7
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+    - incorporeal
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 18
+  con: 17
+  int: 14
+  wis: 14
+  cha: 19
+  none:
+    - str
+  naturalArmor: 0
+  speed: 0
+  speeds: fly 40 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Common; telepathy 100 ft.
+  hpBase: 38
+  feats:
+    - feats.blind-fight
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - fly
+    - knowledgeLocal
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 56
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: ac.deflection
+    op: add
+    value: 4
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 11
+  - target: skills.knowledgeLocal.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8

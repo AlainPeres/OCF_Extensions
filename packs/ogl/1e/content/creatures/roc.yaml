@@ -1,0 +1,61 @@
+id: creatures.roc
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: gargantuan
+  creatureType: creature-types.animal
+  hitDice: 16
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 15
+  con: 17
+  int: 2
+  wis: 12
+  cha: 11
+  none: []
+  naturalArmor: 14
+  speed: 20
+  speeds: 20 ft., fly 80 ft. (average)
+  space: 20 ft.
+  reach: 15 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 72
+  feats:
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.talon-2d6
+    - natural-attacks.talon-2d6
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+  skillRanks:
+    - 8
+    - 8
+  ranksTotal: 16
+  attacks:
+    - natural-attacks.talon-2d6
+    - natural-attacks.bite-2d8
+  attackCounts:
+    - 2
+    - 1

@@ -1,0 +1,85 @@
+id: creatures.erinyes
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 9
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 23
+  con: 21
+  int: 14
+  wis: 18
+  cha: 21
+  none: []
+  naturalArmor: 6
+  speed: 30
+  speeds: 30 ft., fly 50 ft. (good) Poison (Ex) Sting—injury; save
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., see in darkness, true seeing
+  languages: Celestial, Common, Draconic, Infernal; telepathy 100 ft.
+  hpBase: 49
+  feats:
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.mobility
+    - feats.point-blank-shot
+    - feats.precise-shot
+    - feats.rapid-shot
+    - feats.shot-on-the-run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - escapeArtist
+    - fly
+    - intimidate
+    - knowledgePlanes
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 6
+    - 9
+    - 9
+    - 3
+    - 6
+    - 9
+    - 3
+    - 6
+  ranksTotal: 78
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 4
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3

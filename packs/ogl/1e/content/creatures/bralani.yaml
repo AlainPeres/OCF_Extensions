@@ -1,0 +1,78 @@
+id: creatures.bralani
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-good
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 7
+  subtypes:
+    - azata
+    - chaotic
+    - extraplanar
+    - good
+    - shapechanger
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 18
+  con: 19
+  int: 13
+  wis: 14
+  cha: 15
+  none: []
+  naturalArmor: 6
+  speed: 40
+  speeds: 40 ft., fly 100 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 38
+  feats:
+    - feats.blind-fight
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - fly
+    - handleAnimal
+    - perception
+    - ride
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 49
+  attacks:
+    - natural-attacks.slam-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 9
+  - target: skills.handleAnimal.bonus
+    op: add
+    value: 3
+  - target: skills.ride.bonus
+    op: add
+    value: 3

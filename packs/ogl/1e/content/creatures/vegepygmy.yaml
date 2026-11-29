@@ -1,0 +1,57 @@
+id: creatures.vegepygmy
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral
+  size: small
+  creatureType: creature-types.plant
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 11
+  dex: 14
+  con: 12
+  int: 8
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Undercommon, Vegepygmy (cannot speak)
+  hpBase: 4
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+  ranksTotal: 2
+  attacks:
+    - natural-attacks.claw-1d4
+    - creature-weapons.longspear-1d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longspear-1d6'

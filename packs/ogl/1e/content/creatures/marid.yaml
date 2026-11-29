@@ -1,0 +1,85 @@
+id: creatures.marid
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: chaotic-neutral
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 12
+  subtypes:
+    - extraplanar
+    - water
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 19
+  con: 18
+  int: 14
+  wis: 15
+  cha: 16
+  none: []
+  naturalArmor: 9
+  speed: 20
+  speeds: 20 ft., swim 60 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: Aquan, Auran, Common, Ignan, Terran; telepathy 100 ft.
+  hpBase: 66
+  feats:
+    - feats.combat-casting
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - monster-feats.improved-natural-attack
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - craft
+    - diplomacy
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  ranksTotal: 96
+  attacks:
+    - natural-attacks.slam-2d6
+    - creature-weapons.trident-2d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.trident-2d6'
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: skills.swim.bonus
+    op: add
+    value: 11

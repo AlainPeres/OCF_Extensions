@@ -1,0 +1,101 @@
+id: creatures.xill
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 9
+  subtypes:
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 18
+  con: 14
+  int: 15
+  wis: 12
+  cha: 11
+  none: []
+  naturalArmor: 5
+  speed: 40
+  speeds: 40 ft. Wyverns are nasty, brutish, and violent reptilian beasts akin to more powerful
+    dragons. They are always aggressive and impatient, and are quick to resort to force in order to
+    accomplish their goals. For this reason, dragons generally look down upon wyverns, considering
+    their distant cousins nothing more than primitive savages with a distinct lack of style or wit.
+    In most cases, this generalization is spot-on. Although far from animalistic in intellect, and
+    capable of speech, most wyverns simply can't be bothered with the subtlety of diplomacy, and
+    prefer to fight first and parley later, and even then only if faced with a foe they can neither
+    defeat nor flee from.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Infernal
+  hpBase: 49
+  feats:
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - intimidate
+    - knowledgeArcana
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 72
+  attacks:
+    - weapons.sword-short
+    - natural-attacks.claw-1d4
+    - natural-attacks.bite-1d3-secondary
+    - natural-attacks.bite-1d3
+    - weapons.longbow
+  attackCounts:
+    - 1
+    - 4
+    - 1
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.sword-short'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longbow'
+  - target: ac.shield
+    op: add
+    value: 2
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3

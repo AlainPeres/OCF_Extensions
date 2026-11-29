@@ -1,0 +1,76 @@
+id: creatures.guardian-naga
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: lawful-good
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 12
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 23
+  con: 20
+  int: 16
+  wis: 19
+  cha: 18
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft. Detect Thoughts (Su) A dark naga can continuously use detect thoughts as per the
+    spell (caster level 9th; Will DC 18
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Celestial, Common
+  hpBase: 54
+  feats:
+    - feats.alertness
+    - feats.blind-fight
+    - feats.combat-casting
+    - feats.combat-expertise
+    - feats.eschew-materials
+    - feats.improved-trip
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+  skillRanks:
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: saves.ref.total
+    op: add
+    value: 2

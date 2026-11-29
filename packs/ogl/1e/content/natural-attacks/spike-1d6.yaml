@@ -1,0 +1,10 @@
+id: natural-attacks.spike-1d6
+type: weapon
+fields:
+  category: natural
+  use: ranged
+  damageSmall: 1d6
+  damageMedium: 1d6
+  damageType: B
+  natural: primary
+  range: 10

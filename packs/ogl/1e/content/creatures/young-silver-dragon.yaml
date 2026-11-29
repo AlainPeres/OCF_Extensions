@@ -1,0 +1,104 @@
+id: creatures.young-silver-dragon
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: lawful-good
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 11
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 12
+  con: 17
+  int: 16
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 12
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (average); cloudwalking, graceful flight
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Auran, Common, Draconic, Dwarven, Giant, Terran
+  hpBase: 71
+  feats:
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - diplomacy
+    - fly
+    - heal
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+  skillRanks:
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+    - 11
+  ranksTotal: 99
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 5
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 8
+  - target: skills.fly.bonus
+    op: add
+    value: 3
+  - target: skills.heal.bonus
+    op: add
+    value: 8
+  - target: skills.intimidate.bonus
+    op: add
+    value: 8
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 8
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 8
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 8

@@ -1,0 +1,108 @@
+id: creatures.nalfeshnee
+type: creature
+fields:
+  cr: '14'
+  xp: 38400
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 14
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 32
+  dex: 13
+  con: 29
+  int: 23
+  wis: 22
+  cha: 20
+  none: []
+  naturalArmor: 16
+  speed: 30
+  speeds: 30 ft., fly 40 ft. (poor)
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., true seeing
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 77
+  feats:
+    - monster-feats.awesome-blow
+    - feats.cleave
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-3d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 14
+    - 14
+    - 13
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+  ranksTotal: 153
+  attacks:
+    - natural-attacks.bite-3d8
+    - natural-attacks.claw-2d6
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: ac.deflection
+    op: add
+    value: 4
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: 4
+  - target: saves.ref.total
+    op: add
+    value: -1
+  - target: saves.will.total
+    op: add
+    value: 4

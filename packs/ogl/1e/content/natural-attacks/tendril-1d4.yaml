@@ -1,0 +1,9 @@
+id: natural-attacks.tendril-1d4
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d4
+  damageType: B
+  natural: primary

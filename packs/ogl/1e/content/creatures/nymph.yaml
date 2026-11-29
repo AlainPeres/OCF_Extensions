@@ -1,0 +1,86 @@
+id: creatures.nymph
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-good
+  size: medium
+  creatureType: creature-types.fey
+  hitDice: 8
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 21
+  con: 18
+  int: 16
+  wis: 17
+  cha: 25
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft., swim 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Common, Sylvan
+  hpBase: 28
+  feats:
+    - feats.agile-maneuvers
+    - feats.combat-casting
+    - feats.dodge
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - escapeArtist
+    - handleAnimal
+    - heal
+    - knowledgeNature
+    - perception
+    - senseMotive
+    - stealth
+    - swim
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 72
+  attacks:
+    - weapons.dagger
+  attackCounts:
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.dagger'
+  - target: ac.deflection
+    op: add
+    value: 7
+  - target: skills.swim.bonus
+    op: add
+    value: 8
+  - target: saves.fort.total
+    op: add
+    value: 7
+  - target: saves.ref.total
+    op: add
+    value: 7
+  - target: saves.will.total
+    op: add
+    value: 7

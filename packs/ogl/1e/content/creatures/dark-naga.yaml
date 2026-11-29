@@ -1,0 +1,79 @@
+id: creatures.dark-naga
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 10
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 21
+  con: 18
+  int: 16
+  wis: 15
+  cha: 17
+  none: []
+  naturalArmor: 7
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., detect thoughts
+  languages: Common, Infernal
+  hpBase: 45
+  feats:
+    - feats.alertness
+    - feats.combat-casting
+    - feats.dodge
+    - feats.eschew-materials
+    - feats.lightning-reflexes
+    - feats.stealthy
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 10
+    - 6
+    - 6
+    - 3
+    - 6
+    - 10
+    - 10
+    - 6
+    - 6
+    - 10
+  ranksTotal: 73
+  attacks:
+    - natural-attacks.bite-1d4
+    - natural-attacks.sting-2d4
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.stealth.bonus
+    op: add
+    value: 2

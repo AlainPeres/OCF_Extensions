@@ -1,0 +1,17 @@
+id: creature-weapons.longsword-2d6
+type: weapon
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 2d6
+  damageMedium: 2d6
+  threat: 19
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 4
+  cost: 15
+tags:
+  - martial
+  - melee
+  - group.heavy-blades

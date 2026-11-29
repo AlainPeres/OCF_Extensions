@@ -1,0 +1,80 @@
+id: creatures.medium-water-elemental
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - elemental
+    - extraplanar
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 12
+  con: 15
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 6
+  speed: 20
+  speeds: 20 ft., swim 90 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.cleave
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - knowledgeArcana
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 2
+    - 2
+    - 4
+  ranksTotal: 20
+  attacks:
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 2
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: ac.deflection
+    op: add
+    value: 1
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 1
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 1
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 1
+  - target: skills.swim.bonus
+    op: add
+    value: 9

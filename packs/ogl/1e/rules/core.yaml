@@ -15,8 +15,9 @@ fields:
     type: integer
     input: true
     default: 10
-    min: 3
-    max: 30
+    # A creature's may be below 3 (an animal's Intelligence 2) or far above (a dragon's Strength).
+    min: 0
+    max: 70
     tags: [ability-base]
   # An enhancement bonus (a belt, a headband: the best one counts).
   'abilities.{ability}.enhancement': { type: integer, formula: 0 }
@@ -24,16 +25,47 @@ fields:
     type: integer
     formula: 'abilities.{ability}.base + abilities.{ability}.enhancement'
     min: 0
-    max: 40
+    max: 80
     tags: [ability]
+  # A creature without the ability (an undead's or construct's Constitution, an incorporeal
+  # creature's Strength, a mindless one's Intelligence): its modifier is 0.
+  'abilities.{ability}.none': { type: boolean, input: true, default: false }
   'abilities.{ability}.mod':
-    { type: integer, formula: 'floor((abilities.{ability}.score - 10) / 2)', tags: [ability-mod] }
+    type: integer
+    formula: 'abilities.{ability}.none ? 0 : floor((abilities.{ability}.score - 10) / 2)'
+    tags: [ability-mod]
 
   level.total: { type: integer, formula: "sumCopies(copy.state.level, copy.type == 'class')" }
   classes.held: { type: set, of: class }
   creature.race: { type: string, formula: "''" }
   creature.size:
-    { type: enum, values: [tiny, small, medium, large, huge], input: true, default: medium }
+    type: enum
+    values: [fine, diminutive, tiny, small, medium, large, huge, gargantuan, colossal]
+    input: true
+    default: medium
+  # The size's place, 0 (Fine) to 8 (Colossal): the size tables read it.
+  size.index:
+    type: integer
+    formula: >-
+      indexOf(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan',
+        'colossal'], creature.size)
+  # The creature's type (the bestiary's creature types are classes, creature-types/): an undead
+  # adds its Charisma, not Constitution, to hit points and Fortitude; a construct gets bonus hit
+  # points by size.
+  # Its racial Hit Dice's type, or the creature's own (a vampire: a human sorcerer, undead).
+  creature.undead:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @creature-types.undead) > 0
+        || creature.ofType == @creature-types.undead
+  creature.construct:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @creature-types.construct) > 0
+        || creature.ofType == @creature-types.construct
+  creature.conMod:
+    type: integer
+    formula: 'creature.undead ? abilities.cha.mod : abilities.con.mod'
 
   # Experience: the medium track, or the slow or fast one (Table 3–1).
   xp.track: { type: enum, values: [slow, medium, fast], input: true, default: medium }
@@ -56,8 +88,12 @@ fields:
   # favored class's extra points. Below 0 the character is dying, at minus Constitution dead.
   hp.base: { type: integer, input: true, default: 1, min: 1 }
   hp.favored: { type: integer, formula: 0 }
+  hp.construct:
+    type: integer
+    formula: 'creature.construct ? [0, 0, 0, 10, 20, 30, 40, 60, 80][size.index] : 0'
   hp.max:
-    { type: integer, formula: 'max(1, hp.base + abilities.con.mod * level.total + hp.favored)' }
+    type: integer
+    formula: 'max(1, hp.base + creature.conMod * level.total + hp.favored + hp.construct)'
   hp.current: { type: integer, input: true, default: 1, min: -100, max: hp.max }
   hp.nonlethal: { type: integer, input: true, default: 0, min: 0 }
   state.disabled: { type: boolean, formula: 'hp.current == 0' }
@@ -121,9 +157,10 @@ contentTypes:
       hitDie: { type: dice, required: true }
       skillRanks: { type: integer, required: true }
       bab: { type: enum, values: [full, medium, half], required: true }
-      goodFort: { type: boolean, default: false }
-      goodRef: { type: boolean, default: false }
-      goodWill: { type: boolean, default: false }
+      # A creature type's good saves are the creature's own (an outsider has two, its own): per copy.
+      goodFort: { type: boolean, default: false, perCopy: true }
+      goodRef: { type: boolean, default: false, perCopy: true }
+      goodWill: { type: boolean, default: false, perCopy: true }
       # Starting wealth: these dice × 10 gp.
       wealth: { type: dice, required: true }
       # The abilities a recommended start raises first, and the skills its ranks go to first.
@@ -154,8 +191,12 @@ contentTypes:
       npc: { type: boolean, default: false }
       prestige: { type: boolean, default: false }
       castingLevels: { type: list, of: integer, default: [] }
+      # A creature type (the bestiary's racial Hit Dice: content/creature-types/), never offered
+      # to a character.
+      creatureType: { type: boolean, default: false }
     state:
-      level: { type: integer, default: 1, min: 1, max: 20 }
+      # A creature's racial Hit Dice may pass 20 (a creature type's copy).
+      level: { type: integer, default: 1, min: 1, max: 60 }
       startingClass: { type: boolean, default: false }
       favored: { type: boolean, default: false }
       ranks: { type: integer, default: 0, min: 0 }

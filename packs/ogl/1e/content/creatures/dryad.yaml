@@ -1,0 +1,58 @@
+id: creatures.dryad
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-good
+  size: medium
+  creatureType: creature-types.fey
+  hitDice: 6
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 19
+  con: 13
+  int: 14
+  wis: 15
+  cha: 18
+  none: []
+  naturalArmor: 3
+  speed: 30
+  speeds: 30 ft. At will— dancing lights, deeper darkness, faerie fire, feather fall, levitate
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 21
+  feats:
+    - feats.great-fortitude
+    - feats.stealthy
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - weapons.dagger
+    - weapons.longbow
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.dagger'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longbow'

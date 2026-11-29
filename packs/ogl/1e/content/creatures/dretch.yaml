@@ -1,0 +1,61 @@
+id: creatures.dretch
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-evil
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 2
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 10
+  con: 14
+  int: 5
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal (cannot speak); telepathy 100 ft. (limited to Abyssal-speaking targets)
+  hpBase: 11
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - escapeArtist
+    - perception
+    - stealth
+  skillRanks:
+    - 2
+    - 2
+    - 2
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.claw-1d4
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 3

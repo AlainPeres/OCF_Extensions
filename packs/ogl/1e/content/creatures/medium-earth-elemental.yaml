@@ -1,0 +1,69 @@
+id: creatures.medium-earth-elemental
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - earth
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 8
+  con: 17
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 9
+  speed: 20
+  speeds: 20 ft., burrow 20 ft., earth glide
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.cleave
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - climb
+    - knowledgeDungeoneering
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 2
+    - 4
+    - 1
+  ranksTotal: 19
+  attacks:
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 1
+  - target: skills.knowledgeDungeoneering.bonus
+    op: add
+    value: 1

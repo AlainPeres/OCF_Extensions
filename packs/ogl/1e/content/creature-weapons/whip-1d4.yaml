@@ -1,0 +1,22 @@
+id: creature-weapons.whip-1d4
+type: weapon
+fields:
+  category: exotic
+  use: one-handed
+  damageSmall: 1d4
+  damageMedium: 1d4
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 2
+  cost: 1
+tags:
+  - exotic
+  - melee
+  - disarm
+  - nonlethal
+  - reach
+  - trip
+  - finesse
+  - group.flails

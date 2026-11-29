@@ -1,0 +1,86 @@
+id: creatures.ghost
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 0
+  subtypes:
+    - augmented humanoid
+    - incorporeal
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes:
+    - classes.aristocrat
+  classLevels:
+    - 7
+  str: 10
+  dex: 12
+  con: 10
+  int: 10
+  wis: 11
+  cha: 20
+  none:
+    - str
+    - con
+  naturalArmor: 0
+  speed: 0
+  speeds: fly 30 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 31
+  feats:
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - knowledgeHistory
+    - knowledgeNobility
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 42
+  attacks:
+    - natural-attacks.corrupting-touch-7d6
+  attackCounts:
+    - 1
+effects:
+  - target: ac.deflection
+    op: add
+    value: 5
+  - target: skills.fly.bonus
+    op: add
+    value: 1
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.stealth.bonus
+    op: add
+    value: 1
+  - target: saves.ref.total
+    op: add
+    value: 1
+  - target: cmb.total
+    op: add
+    value: -1

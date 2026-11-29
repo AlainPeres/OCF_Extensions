@@ -1,0 +1,55 @@
+id: creatures.dire-shark-megalodon
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: gargantuan
+  creatureType: creature-types.animal
+  hitDice: 15
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 30
+  dex: 15
+  con: 17
+  int: 1
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 15
+  speed: 0
+  speeds: swim 60 ft.
+  space: 20 ft.
+  reach: 20 ft.
+  senses: blindsense 30 ft., keen scent
+  languages: ''
+  hpBase: 67
+  feats:
+    - feats.bleeding-critical
+    - feats.critical-focus
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-1d8-secondary
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-1d8-secondary
+  attackCounts:
+    - 1

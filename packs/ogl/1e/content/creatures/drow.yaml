@@ -1,0 +1,66 @@
+id: creatures.drow
+type: creature
+fields:
+  cr: 1/3
+  xp: 135
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - elf
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.warrior
+  classLevels:
+    - 1
+  str: 11
+  dex: 15
+  con: 10
+  int: 10
+  wis: 9
+  cha: 10
+  none: []
+  naturalArmor: 0
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft.
+  languages: Elven, Undercommon
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 0
+  ranksTotal: 1
+  attacks:
+    - weapons.rapier
+  attackCounts:
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.rapier'
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: ac.shield
+    op: add
+    value: 1
+  - target: skills.perception.bonus
+    op: add
+    value: 2

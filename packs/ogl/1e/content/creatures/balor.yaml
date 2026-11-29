@@ -1,0 +1,125 @@
+id: creatures.balor
+type: creature
+fields:
+  cr: '20'
+  xp: 307200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 20
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 25
+  con: 36
+  int: 24
+  wis: 24
+  cha: 27
+  none: []
+  naturalArmor: 16
+  speed: 40
+  speeds: 40 ft., fly 90 ft. (good)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision, true seeing
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 110
+  feats:
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.greater-two-weapon-fighting
+    - feats.improved-initiative
+    - feats.improved-two-weapon-fighting
+    - feats.iron-will
+    - feats.power-attack
+    - monster-feats.quicken-spell-like-ability
+    - feats.two-weapon-fighting
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - creature-weapons.longsword-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeHistory
+    - knowledgeNobility
+    - knowledgePlanes
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+  ranksTotal: 260
+  attacks:
+    - creature-weapons.longsword-2d6
+    - creature-weapons.whip-1d4
+    - natural-attacks.slam-1d10
+  attackCounts:
+    - 1
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longsword-2d6'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.whip-1d4'
+  - target: ac.deflection
+    op: add
+    value: 4
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: 4
+  - target: saves.ref.total
+    op: add
+    value: -2
+  - target: saves.will.total
+    op: add
+    value: 4

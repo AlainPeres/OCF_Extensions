@@ -1,0 +1,58 @@
+id: creatures.lizard
+type: creature
+fields:
+  cr: 1/6
+  xp: 65
+  alignment: neutral
+  size: tiny
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 3
+  dex: 15
+  con: 8
+  int: 1
+  wis: 12
+  cha: 2
+  none: []
+  naturalArmor: 0
+  speed: 20
+  speeds: 20 ft., climb 20 ft.
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 1
+  ranksTotal: 3
+  attacks:
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 4
+  - target: skills.climb.bonus
+    op: add
+    value: 10

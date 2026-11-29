@@ -1,0 +1,92 @@
+id: creatures.ancient-copper-dragon
+type: creature
+fields:
+  cr: '17'
+  xp: 102400
+  alignment: chaotic-good
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 23
+  subtypes:
+    - earth
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 33
+  dex: 10
+  con: 25
+  int: 22
+  wis: 23
+  cha: 22
+  none: []
+  naturalArmor: 31
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor); climb stone
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses
+  languages: Common, Draconic, Dwarven, Elven, Giant, Gnome, Halfling
+  hpBase: 149
+  feats:
+    - feats.combat-expertise
+    - feats.greater-disarm
+    - feats.greater-trip
+    - feats.improved-initiative
+    - feats.improved-trip
+    - feats.improved-vital-strike
+    - feats.power-attack
+    - feats.quicken-spell
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats:
+    - feats.spell-focus
+  schoolPicks:
+    - illusion
+  skillNames:
+    - bluff
+    - craft
+    - diplomacy
+    - fly
+    - knowledgeGeography
+    - knowledgeHistory
+    - perception
+    - perform
+    - senseMotive
+    - spellcraft
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 23
+    - 23
+    - 23
+    - 19
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+    - 23
+  ranksTotal: 272
+  attacks:
+    - natural-attacks.bite-2d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.wing-1d8-secondary
+    - natural-attacks.tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.craft.bonus
+    op: add
+    value: 10

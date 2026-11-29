@@ -1,0 +1,87 @@
+id: creatures.shaitan
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: lawful-neutral
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 9
+  subtypes:
+    - earth
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 13
+  con: 19
+  int: 14
+  wis: 14
+  cha: 15
+  none: []
+  naturalArmor: 10
+  speed: 20
+  speeds: 20 ft., burrow 60 ft., climb 20 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: Aquan, Auran, Common, Ignan, Terran; telepathy 100 ft.
+  hpBase: 49
+  feats:
+    - feats.combat-casting
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - monster-feats.improved-natural-attack
+    - feats.power-attack
+    - monster-feats.quicken-spell-like-ability
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - bluff
+    - climb
+    - craft
+    - knowledgeEngineering
+    - perception
+    - senseMotive
+    - spellcraft
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.slam-2d6
+    - creature-weapons.scimitar-1d8
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.scimitar-1d8'
+  - target: skills.appraise.bonus
+    op: add
+    value: 3
+  - target: skills.climb.bonus
+    op: add
+    value: 11
+  - target: skills.knowledgeEngineering.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3

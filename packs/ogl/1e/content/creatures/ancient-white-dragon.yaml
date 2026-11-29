@@ -1,0 +1,80 @@
+id: creatures.ancient-white-dragon
+type: creature
+fields:
+  cr: '15'
+  xp: 51200
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 21
+  subtypes:
+    - cold
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 33
+  dex: 10
+  con: 25
+  int: 16
+  wis: 19
+  cha: 16
+  none: []
+  naturalArmor: 29
+  speed: 30
+  speeds: 30 ft., burrow 30 ft., fly 200 ft. (poor), swim 60 ft. Base
+  space: 5 ft.
+  reach: 5 ft.
+  senses: dragon senses, snow vision
+  languages: Common, Draconic
+  hpBase: 136
+  feats:
+    - feats.alertness
+    - monster-feats.flyby-attack
+    - feats.greater-vital-strike
+    - feats.improved-initiative
+    - feats.improved-sunder
+    - feats.improved-vital-strike
+    - feats.lightning-reflexes
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - knowledgeHistory
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 17
+    - 21
+    - 21
+    - 21
+    - 21
+    - 21
+    - 21
+    - 21
+    - 21
+  ranksTotal: 185
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

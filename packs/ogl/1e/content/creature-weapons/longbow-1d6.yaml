@@ -1,0 +1,18 @@
+id: creature-weapons.longbow-1d6
+type: weapon
+fields:
+  category: martial
+  use: ranged
+  damageSmall: 1d6
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 3
+  range: 100
+  damageType: P
+  weight: 3
+  cost: 75
+  ammunition: arrows
+tags:
+  - martial
+  - ranged
+  - group.bows

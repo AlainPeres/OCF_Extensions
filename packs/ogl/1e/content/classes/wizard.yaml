@@ -141,19 +141,21 @@ choices:
       type: classOption
       where: item.kind == 'school'
     recommend: (filterList(options, x == @options.school-universalist) + options)[0]
+    when: '!creature.sheet'
   - id: arcane-bond
     from:
       items:
         - options.bond-arcane-bonded-object
         - options.bond-arcane-familiar
     recommend: options[0]
+    when: '!creature.sheet'
   - id: bonus-feat
     slots:
       - 5
       - 10
       - 15
       - 20
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     addAs: copy
     from:
       type: feat
@@ -186,6 +188,7 @@ choices:
       type: spell
       where: item.levelWizard == 0
     recommend: options[0]
+    when: '!creature.sheet'
   - id: spellbook-first
     addAs: copy
     pick: max(1, 3 + abilities.int.mod)
@@ -194,6 +197,7 @@ choices:
       type: spell
       where: item.levelWizard == 1
     recommend: options[0]
+    when: '!creature.sheet'
   - id: spellbook
     slots:
       - 2
@@ -215,7 +219,7 @@ choices:
       - 18
       - 19
       - 20
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     addAs: copy
     pick: 2
     unique: spells

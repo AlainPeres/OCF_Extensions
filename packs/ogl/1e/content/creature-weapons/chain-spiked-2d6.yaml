@@ -1,0 +1,21 @@
+id: creature-weapons.chain-spiked-2d6
+type: weapon
+fields:
+  category: exotic
+  use: two-handed
+  damageSmall: 2d6
+  damageMedium: 2d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: P
+  weight: 10
+  cost: 25
+tags:
+  - exotic
+  - melee
+  - two-handed
+  - disarm
+  - trip
+  - finesse
+  - group.flails

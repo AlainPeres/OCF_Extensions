@@ -1,0 +1,61 @@
+id: creatures.mohrg
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 14
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 19
+  con: 10
+  int: 11
+  wis: 10
+  cha: 14
+  none:
+    - con
+  naturalArmor: 8
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 63
+  feats:
+    - monster-feats.ability-focus
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.mobility
+    - feats.spring-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 14
+    - 14
+    - 14
+    - 14
+  ranksTotal: 56
+  attacks:
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 2

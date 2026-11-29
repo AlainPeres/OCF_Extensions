@@ -1,0 +1,69 @@
+id: creatures.harpy
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 7
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 15
+  con: 10
+  int: 7
+  wis: 12
+  cha: 17
+  none: []
+  naturalArmor: 1
+  speed: 20
+  speeds: 20 ft., fly 80 ft. (average)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 38
+  feats:
+    - feats.dodge
+    - monster-feats.flyby-attack
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - bluff
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - fly
+    - intimidate
+    - perception
+    - perform
+  skillRanks:
+    - 1
+    - 7
+    - 1
+    - 3
+    - 2
+  ranksTotal: 14
+  attacks:
+    - weapons.morningstar
+    - natural-attacks.talon-1d6-secondary
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.morningstar'
+  - target: ac.armor
+    op: add
+    value: 2

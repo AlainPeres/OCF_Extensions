@@ -1,0 +1,57 @@
+id: creatures.giant-scorpion
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.vermin
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 10
+  con: 16
+  int: 10
+  wis: 10
+  cha: 2
+  none:
+    - int
+  naturalArmor: 0
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: ''
+  hpBase: 22
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.sting-1d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: ac.armor
+    op: add
+    value: 7

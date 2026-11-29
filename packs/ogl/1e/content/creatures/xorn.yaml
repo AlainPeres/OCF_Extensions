@@ -1,0 +1,80 @@
+id: creatures.xorn
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 7
+  subtypes:
+    - earth
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 10
+  con: 17
+  int: 10
+  wis: 11
+  cha: 10
+  none: []
+  naturalArmor: 11
+  speed: 20
+  speeds: 20 ft., burrow 20 ft.; earth glide
+  space: 5 ft.
+  reach: 5 ft.
+  senses: all-around vision, darkvision 60 ft., tremorsense 60 ft.
+  languages: ''
+  hpBase: 38
+  feats:
+    - feats.cleave
+    - feats.improved-bull-rush
+    - feats.power-attack
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - intimidate
+    - knowledgeDungeoneering
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 42
+  attacks:
+    - natural-attacks.bite-4d6
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 1
+    - 3
+effects:
+  - target: skills.appraise.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeDungeoneering.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 4
+  - target: skills.survival.bonus
+    op: add
+    value: 3

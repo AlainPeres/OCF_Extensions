@@ -1,0 +1,72 @@
+id: creatures.large-earth-elemental
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - earth
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 24
+  dex: 8
+  con: 17
+  int: 6
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 10
+  speed: 20
+  speeds: 20 ft., burrow 20 ft., earth glide
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: ''
+  hpBase: 44
+  feats:
+    - monster-feats.awesome-blow
+    - feats.cleave
+    - feats.greater-bull-rush
+    - feats.improved-bull-rush
+    - feats.improved-overrun
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - climb
+    - knowledgeDungeoneering
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 8
+    - 8
+    - 6
+    - 6
+    - 8
+    - 6
+  ranksTotal: 42
+  attacks:
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 2

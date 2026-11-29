@@ -1,0 +1,86 @@
+id: creatures.adult-black-dragon
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 14
+  subtypes:
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 21
+  int: 14
+  wis: 17
+  cha: 14
+  none: []
+  naturalArmor: 18
+  speed: 60
+  speeds: 60 ft., fly 200 ft. (poor), swim 60 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Common, Draconic, Giant
+  hpBase: 91
+  feats:
+    - feats.alertness
+    - feats.improved-initiative
+    - feats.improved-vital-strike
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - handleAnimal
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 10
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+    - 14
+  ranksTotal: 108
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8
+  - target: cmb.total
+    op: add
+    value: 2

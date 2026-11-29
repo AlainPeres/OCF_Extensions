@@ -1,0 +1,17 @@
+id: creature-weapons.scimitar-1d8
+type: weapon
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 1d8
+  damageMedium: 1d8
+  threat: 18
+  multiplier: 2
+  range: 0
+  damageType: S
+  weight: 4
+  cost: 15
+tags:
+  - martial
+  - melee
+  - group.heavy-blades

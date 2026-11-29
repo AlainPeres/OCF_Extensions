@@ -1,0 +1,87 @@
+id: creatures.ancient-red-dragon
+type: creature
+fields:
+  cr: '19'
+  xp: 204800
+  alignment: chaotic-evil
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 25
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 39
+  dex: 8
+  con: 27
+  int: 20
+  wis: 21
+  cha: 20
+  none: []
+  naturalArmor: 33
+  speed: 40
+  speeds: 40 ft., fly 250 ft. (clumsy)
+  space: 20 ft.
+  reach: 15 ft.
+  senses: dragon senses, smoke vision
+  languages: Abyssal, Common, Draconic, Dwarven, Giant, Orc
+  hpBase: 162
+  feats:
+    - feats.cleave
+    - feats.critical-mastery
+    - feats.greater-vital-strike
+    - feats.improved-initiative
+    - feats.improved-iron-will
+    - feats.improved-vital-strike
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.quicken-spell
+    - feats.stunning-critical
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-4d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - knowledgeHistory
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 25
+    - 25
+    - 25
+    - 15
+    - 25
+    - 25
+    - 25
+    - 25
+    - 25
+    - 25
+    - 25
+  ranksTotal: 265
+  attacks:
+    - natural-attacks.bite-4d6
+    - natural-attacks.claw-2d8
+    - natural-attacks.wing-2d6-secondary
+    - natural-attacks.tail-slap-2d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

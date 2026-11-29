@@ -1,0 +1,66 @@
+id: creatures.lantern-archon
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: lawful-good
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 2
+  subtypes:
+    - archon
+    - extraplanar
+    - good
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 1
+  dex: 11
+  con: 12
+  int: 6
+  wis: 11
+  cha: 10
+  none: []
+  naturalArmor: 4
+  speed: 0
+  speeds: fly 60 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Celestial, Draconic, Infernal; truespeech
+  hpBase: 11
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - knowledgePlanes
+    - perception
+    - senseMotive
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 1
+    - 2
+  ranksTotal: 9
+  attacks:
+    - natural-attacks.light-ray-1d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 10

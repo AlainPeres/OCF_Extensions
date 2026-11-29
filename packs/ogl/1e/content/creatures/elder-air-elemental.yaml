@@ -1,0 +1,72 @@
+id: creatures.elder-air-elemental
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 16
+  subtypes:
+    - air
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 33
+  con: 18
+  int: 10
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 8
+  speed: 0
+  speeds: fly 100 ft. (perfect)
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 88
+  feats:
+    - feats.blind-fight
+    - feats.combat-reflexes
+    - feats.dodge
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.mobility
+    - feats.power-attack
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - fly
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 14
+    - 12
+    - 16
+    - 9
+    - 13
+    - 9
+  ranksTotal: 73
+  attacks:
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 4

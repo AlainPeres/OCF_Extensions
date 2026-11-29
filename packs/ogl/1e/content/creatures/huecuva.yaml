@@ -1,0 +1,52 @@
+id: creatures.huecuva
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 3
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 14
+  con: 10
+  int: 4
+  wis: 12
+  cha: 12
+  none:
+    - con
+  naturalArmor: 5
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 13
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 2
+  ranksTotal: 3
+  attacks: []
+  attackCounts: []
+effects:
+  - target: cmd.total
+    op: add
+    value: -1

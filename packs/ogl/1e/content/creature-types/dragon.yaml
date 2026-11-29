@@ -1,0 +1,90 @@
+id: creature-types.dragon
+type: class
+fields:
+  hitDie: 1d12
+  skillRanks: 6
+  bab: full
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeEngineering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true

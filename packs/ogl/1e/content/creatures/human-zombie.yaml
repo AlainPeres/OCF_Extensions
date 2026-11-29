@@ -1,0 +1,44 @@
+id: creatures.human-zombie
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 2
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 10
+  con: 10
+  int: 10
+  wis: 10
+  cha: 10
+  none:
+    - con
+    - int
+  naturalArmor: 2
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 12
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks: []
+  attackCounts: []

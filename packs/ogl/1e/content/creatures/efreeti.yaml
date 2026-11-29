@@ -1,0 +1,89 @@
+id: creatures.efreeti
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 10
+  subtypes:
+    - extraplanar
+    - fire
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 17
+  con: 18
+  int: 12
+  wis: 14
+  cha: 15
+  none: []
+  naturalArmor: 8
+  speed: 20
+  speeds: 20 ft., fly 40 ft. (perfect)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., detect magic; Perception
+  languages: Auran, Aquan, Common, Ignan, Terran; telepathy 100 ft.
+  hpBase: 55
+  feats:
+    - feats.combat-casting
+    - feats.combat-reflexes
+    - feats.deceitful
+    - feats.dodge
+    - feats.improved-initiative
+    - monster-feats.quicken-spell-like-ability
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - craft
+    - disguise
+    - fly
+    - intimidate
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 10
+    - 10
+    - 6
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 6
+  ranksTotal: 82
+  attacks:
+    - natural-attacks.slam-1d8
+    - creature-weapons.falchion-2d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.falchion-2d6'
+  - target: skills.bluff.bonus
+    op: add
+    value: 2
+  - target: skills.fly.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3

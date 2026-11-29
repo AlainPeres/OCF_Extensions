@@ -1,0 +1,11 @@
+id: creature-types.ooze
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 2
+  bab: medium
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  wealth: 1d6
+  creatureType: true

@@ -1,0 +1,51 @@
+id: creatures.cave-fisher
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.vermin
+  hitDice: 3
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 12
+  con: 17
+  int: 10
+  wis: 10
+  cha: 4
+  none:
+    - int
+  naturalArmor: 4
+  speed: 20
+  speeds: 20 ft., climb 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 13
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+  skillRanks:
+    - 3
+  ranksTotal: 3
+  attacks:
+    - natural-attacks.claw-1d4
+  attackCounts:
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 5

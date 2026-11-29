@@ -1,0 +1,58 @@
+id: creatures.young-bronze-dragon
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: lawful-good
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 10
+  subtypes:
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 12
+  con: 17
+  int: 16
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 11
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor), swim 60 ft. animals
+  space: 5 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Aquan, Common, Draconic, Elven, Gnome, 2 (arcana) +16, Percep. +20, S. Motive +20,
+    Spellcraft +16, Stealth +10, Swim +26 more
+  hpBase: 65
+  feats:
+    - feats.alertness
+    - monster-feats.flyby-attack
+    - monster-feats.multiattack
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - intimidate
+  skillRanks:
+    - 10
+    - 6
+    - 10
+  ranksTotal: 26
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+  attackCounts:
+    - 1
+    - 2

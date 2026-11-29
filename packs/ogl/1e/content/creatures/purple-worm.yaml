@@ -1,0 +1,59 @@
+id: creatures.purple-worm
+type: creature
+fields:
+  cr: '12'
+  xp: 19200
+  alignment: neutral
+  size: gargantuan
+  creatureType: creature-types.magical-beast
+  hitDice: 16
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 6
+  con: 25
+  int: 1
+  wis: 8
+  cha: 8
+  none: []
+  naturalArmor: 22
+  speed: 20
+  speeds: 20 ft., burrow 20 ft., swim 10 ft.
+  space: 20 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: ''
+  hpBase: 88
+  feats:
+    - monster-feats.awesome-blow
+    - feats.critical-focus
+    - feats.improved-bull-rush
+    - feats.power-attack
+    - feats.staggering-critical
+  weaponFeats:
+    - feats.improved-critical
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-4d8
+    - natural-attacks.bite-4d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 16
+    - 5
+  ranksTotal: 21
+  attacks:
+    - natural-attacks.bite-4d8
+    - natural-attacks.sting-2d8
+  attackCounts:
+    - 1
+    - 1

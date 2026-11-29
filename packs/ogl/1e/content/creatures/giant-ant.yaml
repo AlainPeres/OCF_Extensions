@@ -1,0 +1,64 @@
+id: creatures.giant-ant
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.vermin
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 10
+  con: 17
+  int: 10
+  wis: 13
+  cha: 11
+  none:
+    - int
+  naturalArmor: 5
+  speed: 50
+  speeds: 50 ft., climb 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., scent
+  languages: ''
+  hpBase: 9
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+    - survival
+  skillRanks:
+    - 2
+    - 2
+    - 2
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.bite-1d6
+    - natural-attacks.sting-1d4
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 6
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.survival.bonus
+    op: add
+    value: 2

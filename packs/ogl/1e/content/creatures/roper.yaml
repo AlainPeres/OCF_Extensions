@@ -1,0 +1,72 @@
+id: creatures.roper
+type: creature
+fields:
+  cr: '12'
+  xp: 19200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 12
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 34
+  dex: 13
+  con: 29
+  int: 13
+  wis: 16
+  cha: 12
+  none: []
+  naturalArmor: 17
+  speed: 10
+  speeds: 10 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Aklo, Undercommon
+  hpBase: 54
+  feats:
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats:
+    - feats.improved-critical
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-4d8
+    - natural-attacks.strand-1d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - knowledgeDungeoneering
+    - knowledgeReligion
+    - perception
+    - stealth
+  skillRanks:
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  ranksTotal: 60
+  attacks:
+    - natural-attacks.bite-4d8
+    - natural-attacks.strand-1d6
+  attackCounts:
+    - 1
+    - 6
+effects:
+  - target: skills.knowledgeDungeoneering.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 6
+  - target: skills.stealth.bonus
+    op: add
+    value: 6

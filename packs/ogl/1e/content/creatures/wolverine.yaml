@@ -1,0 +1,57 @@
+id: creatures.wolverine
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 3
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 15
+  con: 15
+  int: 2
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft., burrow 10 ft., climb 10 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 13
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+  skillRanks:
+    - 3
+    - 3
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 2

@@ -1,0 +1,74 @@
+id: creatures.small-earth-elemental
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 2
+  subtypes:
+    - earth
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 8
+  con: 13
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 7
+  speed: 20
+  speeds:
+    20 ft., burrow 20 ft., earth glide Elemental, Earth This hulking, roughly humanoid creature
+    of dirt and stone explodes up from the earth, faceless save for two glowing gemstone eyes. Earth
+    Elemental
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., tremorsense 60 ft.
+  languages: ''
+  hpBase: 11
+  feats:
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - climb
+    - knowledgeDungeoneering
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+  ranksTotal: 9
+  attacks:
+    - natural-attacks.slam-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.appraise.bonus
+    op: add
+    value: 2
+  - target: skills.climb.bonus
+    op: add
+    value: 2
+  - target: skills.knowledgeDungeoneering.bonus
+    op: add
+    value: 2

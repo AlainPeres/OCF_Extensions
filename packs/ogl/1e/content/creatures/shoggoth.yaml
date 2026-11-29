@@ -1,0 +1,53 @@
+id: creatures.shoggoth
+type: creature
+fields:
+  cr: '19'
+  xp: 204800
+  alignment: chaotic-neutral
+  size: huge
+  creatureType: creature-types.ooze
+  hitDice: 23
+  subtypes:
+    - aquatic
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 40
+  dex: 24
+  con: 31
+  int: 5
+  wis: 22
+  cha: 13
+  none: []
+  naturalArmor: 18
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: all-around vision, darkvision 120 ft., lowlight vision, scent, tremorsense 60 ft.
+  languages: ''
+  hpBase: 103
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks: []
+  attackCounts: []
+effects:
+  - target: saves.fort.total
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 2
+  - target: initiative.total
+    op: add
+    value: 4

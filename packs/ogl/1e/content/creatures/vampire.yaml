@@ -1,0 +1,96 @@
+id: creatures.vampire
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 0
+  subtypes:
+    - augmented humanoid
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes:
+    - classes.sorcerer
+  classLevels:
+    - 8
+  str: 16
+  dex: 18
+  con: 10
+  int: 14
+  wis: 16
+  cha: 26
+  none:
+    - con
+  naturalArmor: 6
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: Abyssal, Common, Draconic
+  hpBase: 30
+  feats:
+    - feats.alertness
+    - feats.blind-fight
+    - feats.combat-casting
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.eschew-materials
+    - feats.extend-spell
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.silent-spell
+    - feats.still-spell
+    - feats.toughness
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - knowledgeArcana
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 64
+  attacks:
+    - natural-attacks.slam-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: ac.deflection
+    op: add
+    value: 2
+  - target: skills.bluff.bonus
+    op: add
+    value: 8
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: 3
+  - target: saves.ref.total
+    op: add
+    value: 3
+  - target: saves.will.total
+    op: add
+    value: 3

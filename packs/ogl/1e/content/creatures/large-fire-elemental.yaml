@@ -1,0 +1,81 @@
+id: creatures.large-fire-elemental
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - elemental
+    - extraplanar
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 21
+  con: 14
+  int: 6
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 4
+  speed: 60
+  speeds: 60 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 44
+  feats:
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - escapeArtist
+    - intimidate
+    - knowledgePlanes
+    - perception
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 6
+    - 8
+  ranksTotal: 46
+  attacks:
+    - natural-attacks.slam-2d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.climb.bonus
+    op: add
+    value: 3
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 1
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 2

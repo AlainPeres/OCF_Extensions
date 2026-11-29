@@ -1,0 +1,50 @@
+id: creatures.deinonychus
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 15
+  con: 19
+  int: 2
+  wis: 12
+  cha: 14
+  none: []
+  naturalArmor: 3
+  speed: 60
+  speeds: 60 ft.
+  space: 15 ft.
+  reach: 20 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 18
+  feats:
+    - feats.improved-initiative
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.talon-1d8
+    - natural-attacks.bite-1d6
+    - natural-attacks.foreclaw-1d4-secondary
+  attackCounts:
+    - 2
+    - 1
+    - 1

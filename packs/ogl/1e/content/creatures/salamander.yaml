@@ -1,0 +1,83 @@
+id: creatures.salamander
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - extraplanar
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 13
+  con: 18
+  int: 14
+  wis: 15
+  cha: 13
+  none: []
+  naturalArmor: 7
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Ignan
+  hpBase: 44
+  feats:
+    - feats.cleave
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - craft
+    - intimidate
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 64
+  attacks:
+    - weapons.spear
+    - natural-attacks.tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.spear'
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.craft.bonus
+    op: add
+    value: 4
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3

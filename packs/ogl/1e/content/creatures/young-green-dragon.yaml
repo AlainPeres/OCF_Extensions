@@ -1,0 +1,55 @@
+id: creatures.young-green-dragon
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 9
+  subtypes:
+    - air
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 12
+  con: 17
+  int: 12
+  wis: 13
+  cha: 12
+  none: []
+  naturalArmor: 10
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor), swim 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: ''
+  hpBase: 58
+  feats:
+    - feats.alertness
+    - feats.cleave
+    - feats.great-cleave
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-slap-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

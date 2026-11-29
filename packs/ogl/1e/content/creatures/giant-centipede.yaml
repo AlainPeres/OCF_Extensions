@@ -1,0 +1,62 @@
+id: creatures.giant-centipede
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.vermin
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 9
+  dex: 15
+  con: 12
+  int: 10
+  wis: 10
+  cha: 2
+  none:
+    - int
+  naturalArmor: 2
+  speed: 40
+  speeds: 40 ft., climb 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 1
+  ranksTotal: 3
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 10
+  - target: skills.perception.bonus
+    op: add
+    value: 3
+  - target: skills.stealth.bonus
+    op: add
+    value: 7

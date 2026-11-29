@@ -1,0 +1,48 @@
+id: creatures.horse
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 14
+  con: 17
+  int: 2
+  wis: 13
+  cha: 7
+  none: []
+  naturalArmor: 0
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 9
+  feats:
+    - feats.endurance
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 2
+  ranksTotal: 2
+  attacks:
+    - natural-attacks.hoof-1d4-secondary
+  attackCounts:
+    - 2

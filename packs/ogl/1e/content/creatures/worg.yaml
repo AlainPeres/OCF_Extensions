@@ -1,0 +1,60 @@
+id: creatures.worg
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.magical-beast
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 15
+  con: 13
+  int: 6
+  wis: 14
+  cha: 10
+  none: []
+  naturalArmor: 4
+  speed: 30
+  speeds: 30 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Common, Goblin
+  hpBase: 22
+  feats:
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 3
+    - 4
+    - 3
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: 1
+  - target: ac.deflection
+    op: add
+    value: -1

@@ -205,3 +205,4 @@ choices:
             - target: skills.useMagicDevice.classSkill
               op: set
               value: true
+    when: '!creature.sheet'

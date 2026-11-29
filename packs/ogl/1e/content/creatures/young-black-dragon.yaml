@@ -1,0 +1,71 @@
+id: creatures.young-black-dragon
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.dragon
+  hitDice: 8
+  subtypes:
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 14
+  con: 17
+  int: 10
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 9
+  speed: 60
+  speeds: 60 ft., fly 150 ft. (average), swim 60 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Draconic
+  hpBase: 52
+  feats:
+    - feats.alertness
+    - feats.improved-initiative
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-1d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - handleAnimal
+    - intimidate
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 48
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-1d6
+    - natural-attacks.wing-1d4-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 8

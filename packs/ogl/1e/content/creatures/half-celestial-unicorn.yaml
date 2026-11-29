@@ -1,0 +1,75 @@
+id: creatures.half-celestial-unicorn
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - native
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 19
+  con: 20
+  int: 13
+  wis: 25
+  cha: 26
+  none: []
+  naturalArmor: 4
+  speed: 60
+  speeds: 60 ft., fly 120 ft. (good)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Common, Sylvan
+  hpBase: 22
+  feats:
+    - monster-feats.multiattack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - fly
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+  skillRanks:
+    - 4
+    - 4
+    - 1
+    - 4
+    - 4
+    - 4
+    - 4
+  ranksTotal: 25
+  attacks:
+    - natural-attacks.gore-1d8
+    - natural-attacks.hoof-1d3-secondary
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.stealth.bonus
+    op: add
+    value: 4
+  - target: skills.survival.bonus
+    op: add
+    value: 3

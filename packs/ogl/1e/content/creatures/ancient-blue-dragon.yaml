@@ -1,0 +1,85 @@
+id: creatures.ancient-blue-dragon
+type: creature
+fields:
+  cr: '18'
+  xp: 153600
+  alignment: lawful-evil
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 24
+  subtypes:
+    - earth
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 8
+  con: 25
+  int: 20
+  wis: 21
+  cha: 20
+  none: []
+  naturalArmor: 32
+  speed: 40
+  speeds: 40 ft., burrow 20 ft., fly 250 ft. (clumsy)
+  space: 20 ft.
+  reach: 15 ft.
+  senses: dragon senses
+  languages: Auran, Common, Draconic, Giant, Ignan, Infernal
+  hpBase: 156
+  feats:
+    - feats.combat-casting
+    - feats.dazzling-display
+    - feats.deadly-stroke
+    - feats.extend-spell
+    - monster-feats.hover
+    - feats.improved-initiative
+    - monster-feats.multiattack
+    - feats.quicken-spell
+    - feats.silent-spell
+    - feats.shatter-defenses
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-4d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - knowledgeHistory
+    - knowledgeLocal
+    - knowledgeGeography
+    - perception
+    - spellcraft
+    - stealth
+    - survival
+  skillRanks:
+    - 24
+    - 14
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+    - 24
+  ranksTotal: 254
+  attacks:
+    - natural-attacks.bite-4d6
+    - natural-attacks.claw-2d8
+    - natural-attacks.wing-2d6-secondary
+    - natural-attacks.tail-slap-2d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1

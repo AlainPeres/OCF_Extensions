@@ -1,0 +1,61 @@
+id: creatures.mastodon
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 14
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 34
+  dex: 12
+  con: 21
+  int: 2
+  wis: 13
+  cha: 7
+  none: []
+  naturalArmor: 12
+  speed: 40
+  speeds: 40 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 63
+  feats:
+    - feats.endurance
+    - feats.improved-bull-rush
+    - feats.improved-iron-will
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.gore-2d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 14
+  ranksTotal: 14
+  attacks:
+    - natural-attacks.gore-2d8
+    - natural-attacks.slam-2d6
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3

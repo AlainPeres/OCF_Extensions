@@ -1,0 +1,74 @@
+id: creatures.fire-giant
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 15
+  subtypes:
+    - fire
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 31
+  dex: 9
+  con: 21
+  int: 10
+  wis: 14
+  cha: 10
+  none: []
+  naturalArmor: 8
+  speed: 40
+  speeds: 40 ft. (30 ft. in armor)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision
+  languages: Common, Giant
+  hpBase: 67
+  feats:
+    - feats.cleave
+    - feats.great-cleave
+    - feats.improved-overrun
+    - feats.improved-sunder
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - creature-weapons.greatsword-3d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - craft
+    - intimidate
+    - perception
+  skillRanks:
+    - 1
+    - 5
+    - 11
+    - 12
+  ranksTotal: 29
+  attacks:
+    - creature-weapons.greatsword-3d6
+    - natural-attacks.slam-1d8
+    - natural-attacks.rock-1d8
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatsword-3d6'
+  - target: ac.armor
+    op: add
+    value: 7

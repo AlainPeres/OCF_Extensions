@@ -1,0 +1,70 @@
+id: creatures.derro
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-evil
+  size: small
+  creatureType: creature-types.humanoid
+  hitDice: 3
+  subtypes:
+    - derro
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 11
+  dex: 15
+  con: 18
+  int: 10
+  wis: 5
+  cha: 16
+  none: []
+  naturalArmor: 2
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Aklo, Undercommon
+  hpBase: 13
+  feats:
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+  skillRanks:
+    - 3
+    - 3
+  ranksTotal: 6
+  attacks:
+    - creature-weapons.sword-short-1d4
+    - natural-attacks.akly-1d6
+    - weapons.crossbow-repeating-light
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.sword-short-1d4'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-repeating-light'
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 6

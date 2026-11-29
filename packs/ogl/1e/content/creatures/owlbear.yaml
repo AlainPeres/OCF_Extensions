@@ -1,0 +1,52 @@
+id: creatures.owlbear
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 12
+  con: 18
+  int: 2
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: ''
+  hpBase: 27
+  feats:
+    - feats.improved-initiative
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 5
+  ranksTotal: 5
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 2
+    - 1

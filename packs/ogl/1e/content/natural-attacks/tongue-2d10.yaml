@@ -1,0 +1,9 @@
+id: natural-attacks.tongue-2d10
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 2d10
+  damageMedium: 2d10
+  damageType: B
+  natural: primary

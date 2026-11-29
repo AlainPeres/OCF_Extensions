@@ -1,0 +1,77 @@
+id: creatures.devourer
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: neutral-evil
+  size: large
+  creatureType: creature-types.undead
+  hitDice: 14
+  subtypes:
+    - extraplanar
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 16
+  con: 10
+  int: 19
+  wis: 16
+  cha: 21
+  none:
+    - con
+  naturalArmor: 13
+  speed: 30
+  speeds: 30 ft., fly 20 ft. (perfect)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Celestial, Common, Infernal; telepathy 100 ft.
+  hpBase: 63
+  feats:
+    - feats.blind-fight
+    - feats.cleave
+    - feats.combat-casting
+    - feats.combat-expertise
+    - feats.improved-initiative
+    - feats.improved-sunder
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - knowledgePlanes
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 14
+    - 9
+    - 14
+    - 11
+    - 14
+    - 14
+    - 14
+    - 11
+    - 14
+    - 11
+  ranksTotal: 126
+  attacks:
+    - natural-attacks.claw-1d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 1

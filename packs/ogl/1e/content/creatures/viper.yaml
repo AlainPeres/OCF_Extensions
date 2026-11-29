@@ -1,0 +1,63 @@
+id: creatures.viper
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral
+  size: tiny
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 4
+  dex: 17
+  con: 8
+  int: 1
+  wis: 13
+  cha: 2
+  none: []
+  naturalArmor: 1
+  speed: 20
+  speeds: 20 ft., climb 20 ft., swim 20 ft.
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+  ranksTotal: 4
+  attacks:
+    - natural-attacks.bite-1d2
+  attackCounts:
+    - 1
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 10
+  - target: skills.perception.bonus
+    op: add
+    value: 4
+  - target: skills.swim.bonus
+    op: add
+    value: 10

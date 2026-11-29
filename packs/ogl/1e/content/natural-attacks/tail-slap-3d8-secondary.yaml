@@ -1,0 +1,9 @@
+id: natural-attacks.tail-slap-3d8-secondary
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 3d8
+  damageMedium: 3d8
+  damageType: B
+  natural: secondary

@@ -1,0 +1,75 @@
+id: creatures.intellect-devourer
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: chaotic-evil
+  size: small
+  creatureType: creature-types.aberration
+  hitDice: 8
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 23
+  con: 21
+  int: 16
+  wis: 10
+  cha: 17
+  none: []
+  naturalArmor: 5
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: blindsight 60 ft., detect magic
+  languages: Undercommon (cannot speak); telepathy 100 ft.
+  hpBase: 36
+  feats:
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.toughness
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - disguise
+    - knowledgeLocal
+    - perception
+    - senseMotive
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 56
+  attacks:
+    - natural-attacks.bite-2d6-secondary
+  attackCounts:
+    - 1
+effects:
+  - target: skills.bluff.bonus
+    op: add
+    value: 8
+  - target: skills.knowledgeLocal.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.stealth.bonus
+    op: add
+    value: 8

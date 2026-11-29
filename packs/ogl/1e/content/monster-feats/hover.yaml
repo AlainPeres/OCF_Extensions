@@ -1,0 +1,5 @@
+id: monster-feats.hover
+type: feat
+fields:
+  category: general
+  repeatable: false

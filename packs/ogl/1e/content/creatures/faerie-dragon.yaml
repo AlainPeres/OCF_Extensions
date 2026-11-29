@@ -1,0 +1,78 @@
+id: creatures.faerie-dragon
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: chaotic-good
+  size: tiny
+  creatureType: creature-types.dragon
+  hitDice: 3
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 9
+  dex: 17
+  con: 13
+  int: 16
+  wis: 14
+  cha: 16
+  none: []
+  naturalArmor: 2
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common, Draconic, Elven, Sylvan; telepathy 100 ft.
+  hpBase: 19
+  feats:
+    - feats.acrobatic
+    - feats.dodge
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - fly
+    - perception
+    - senseMotive
+    - stealth
+    - swim
+    - useMagicDevice
+  skillRanks:
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+  ranksTotal: 27
+  attacks: []
+  attackCounts: []
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: skills.fly.bonus
+    op: add
+    value: 4
+  - target: skills.swim.bonus
+    op: add
+    value: 8
+  - target: cmb.total
+    op: add
+    value: 4
+  - target: cmd.total
+    op: add
+    value: 4

@@ -1,0 +1,75 @@
+id: creatures.small-fire-elemental
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 2
+  subtypes:
+    - elemental
+    - extraplanar
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 13
+  con: 10
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 50
+  speeds: 50 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 11
+  feats:
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - escapeArtist
+    - intimidate
+    - knowledgePlanes
+    - perception
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.slam-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 2
+  - target: skills.climb.bonus
+    op: add
+    value: 2
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 2
+  - target: skills.intimidate.bonus
+    op: add
+    value: 2

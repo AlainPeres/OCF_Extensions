@@ -1,0 +1,73 @@
+id: creatures.darkmantle
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: small
+  creatureType: creature-types.magical-beast
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 11
+  dex: 15
+  con: 14
+  int: 2
+  wis: 11
+  cha: 10
+  none: []
+  naturalArmor: 2
+  speed: 20
+  speeds: 20 ft., fly 30 ft. (poor)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsight 90 ft., darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 11
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 0
+    - 1
+    - 1
+  ranksTotal: 2
+  attacks:
+    - natural-attacks.slam-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: -2
+  - target: skills.fly.bonus
+    op: add
+    value: -2
+  - target: skills.stealth.bonus
+    op: add
+    value: -1
+  - target: saves.ref.total
+    op: add
+    value: -2
+  - target: initiative.total
+    op: add
+    value: -2
+  - target: cmb.total
+    op: add
+    value: 3
+  - target: cmd.total
+    op: add
+    value: 3

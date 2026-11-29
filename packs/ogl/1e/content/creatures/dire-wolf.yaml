@@ -1,0 +1,59 @@
+id: creatures.dire-wolf
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 15
+  con: 17
+  int: 2
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 3
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 27
+  feats:
+    - feats.run
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-1d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 3
+    - 2
+    - 0
+  ranksTotal: 5
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: saves.ref.total
+    op: add
+    value: 1

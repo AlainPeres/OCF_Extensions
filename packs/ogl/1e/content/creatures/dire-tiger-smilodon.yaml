@@ -1,0 +1,55 @@
+id: creatures.dire-tiger-smilodon
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 14
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 15
+  con: 17
+  int: 2
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 6
+  speed: 30
+  speeds: 30 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 63
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 1
+    - 8
+    - 7
+    - 2
+  ranksTotal: 18
+  attacks:
+    - natural-attacks.slam-2d6
+    - natural-attacks.rock-2d6
+  attackCounts:
+    - 2
+    - 1

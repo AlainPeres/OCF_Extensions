@@ -1,0 +1,59 @@
+id: creatures.yeti
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 6
+  subtypes:
+    - cold
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 12
+  con: 15
+  int: 9
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 7
+  speed: 40
+  speeds: 40 ft., climb 30 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., scent
+  languages: Aklo
+  hpBase: 33
+  feats:
+    - feats.cleave
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 6
+    - 6
+    - 6
+    - 1
+  ranksTotal: 19
+  attacks:
+    - natural-attacks.claw-1d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 8

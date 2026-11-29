@@ -1,0 +1,59 @@
+id: creatures.retriever
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.construct
+  hitDice: 15
+  subtypes:
+    - extraplanar
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 16
+  con: 10
+  int: 3
+  wis: 11
+  cha: 1
+  none:
+    - con
+  naturalArmor: 14
+  speed: 50
+  speeds: 50 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., low-light vision,
+  languages: Abyssal (cannot speak)
+  hpBase: 82
+  feats:
+    - feats.cleave
+    - feats.improved-bull-rush
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.power-attack
+    - feats.toughness
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.claw-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 15
+  ranksTotal: 15
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-2d6
+  attackCounts:
+    - 1
+    - 4

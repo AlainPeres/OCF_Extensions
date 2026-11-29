@@ -1,0 +1,44 @@
+id: creatures.iron-cobra
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: small
+  creatureType: creature-types.construct
+  hitDice: 1
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 15
+  con: 10
+  int: 10
+  wis: 11
+  cha: 1
+  none:
+    - con
+    - int
+  naturalArmor: 7
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: ''
+  hpBase: 5
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks: []
+  attackCounts: []

@@ -8,10 +8,14 @@ contentTypes:
     carried: true
     equippable: true
     fields:
-      category: { type: enum, values: [simple, martial, exotic], required: true }
+      # A creature's natural attack (content/natural-attacks/) is of the natural category.
+      category: { type: enum, values: [simple, martial, exotic, natural], required: true }
       use: { type: enum, values: [unarmed, light, one-handed, two-handed, ranged], required: true }
       damageSmall: { type: dice, required: true }
       damageMedium: { type: dice, required: true }
+      # A natural attack: primary (full Strength, 1.5 times as the only one) or secondary (−5, or
+      # −2 with Multiattack; half Strength).
+      natural: { type: enum, values: [none, primary, secondary], default: none }
       # Critical: the lowest natural roll that threatens, and the multiplier.
       threat: { type: integer, default: 20 }
       multiplier: { type: integer, default: 2 }
@@ -29,6 +33,10 @@ contentTypes:
       enhancement: { type: integer, default: 0, min: 0, max: 5 }
     effects:
       - { target: combat.wielded, op: grant, value: { formula: item.id }, when: self.equipped }
+      - target: combat.naturalAttacks
+        op: add
+        value: self.quantity
+        when: self.equipped && item.natural != 'none'
     actions:
       - use: weapon-attack
       - use: improve-item
@@ -145,8 +153,7 @@ fields:
           400, 460, 520, 600, 700, 800, 920, 1040, 1200, 1400][min(28, max(0,
           abilities.str.score - 1 - 10 * max(0, ceil((abilities.str.score - 29) / 10))))]
         * [1, 4, 16, 64][min(3, max(0, ceil((abilities.str.score - 29) / 10)))]
-        * [0.5, 0.75, 1, 2, 4][indexOf(['tiny', 'small', 'medium', 'large', 'huge'],
-          creature.size)])
+        * [0.125, 0.25, 0.5, 0.75, 1, 2, 4, 8, 16][size.index])
   carrying.light: { type: integer, formula: 'floor(carrying.heavy / 3)' }
   carrying.medium: { type: integer, formula: 'floor(carrying.heavy * 2 / 3)' }
   carrying.load:
@@ -221,7 +228,8 @@ actions:
               ranged: "item.use == 'ranged' || (params.thrown && item.range > 0)"
               light: "item.use in ['light', 'unarmed'] || 'finesse' in item.tags"
               proficient: >-
-                item.id == @weapons.unarmed-strike || item.id in proficiencies.weapons
+                item.id == @weapons.unarmed-strike || item.category == 'natural'
+                  || item.id in proficiencies.weapons
                   || (item.category == 'simple' && proficiency.simple)
                   || (item.category == 'martial' && proficiency.martial)
               focus: >-
@@ -239,7 +247,11 @@ actions:
                   : self.grip == 'off-hand' ? (combat.offHandLight ? -8 : -10)
                   : combat.offHandLight ? -4 : -6
               strength: >-
-                item.use == 'ranged' && !params.thrown
+                item.natural == 'secondary'
+                  ? (abilities.str.mod > 0 ? floor(abilities.str.mod / 2) : abilities.str.mod)
+                : item.natural == 'primary' && combat.naturalAttacks == 1 && abilities.str.mod > 0
+                  ? floor(abilities.str.mod * 3 / 2)
+                : item.use == 'ranged' && !params.thrown
                   ? (has(item.ammunition) && item.ammunition == 'arrows'
                     ? min(0, abilities.str.mod)
                     : item.id in [@weapons.sling, @weapons.sling-staff-halfling]
@@ -250,8 +262,10 @@ actions:
                     ? floor(abilities.str.mod / 2)
                   : abilities.str.mod
               # A monk's unarmed strike: the monk's damage by level.
+              # A natural attack: the creature's own dice, whatever its size.
               dice: >-
-                item.id == @weapons.unarmed-strike && classes.monk.level > 0 ? monk.unarmedDamage
+                item.natural != 'none' ? item.damageMedium
+                  : item.id == @weapons.unarmed-strike && classes.monk.level > 0 ? monk.unarmedDamage
                   : creature.size == 'small' ? item.damageSmall : item.damageMedium
               # Weapon training: the best of the weapon's groups.
               training: >-
@@ -298,6 +312,7 @@ actions:
             flags:
               attackMod: >-
                 (flags.proficient ? 0 : -4) - armor.nonproficient - 5 * (params.attack - 1)
+                  - (item.natural == 'secondary' ? (feat.multiattack > 0 ? 2 : 5) : 0)
                   + flags.twoWeaponPenalty - 2 * params.increments + flags.focus + flags.finesse
                   - (flags.power || flags.aim ? combat.tradeOff : 0) + (flags.pointBlank ? 1 : 0)
                   - (flags.rapid ? 2 : 0) - (flags.intoMelee ? 4 : 0) + params.bonus

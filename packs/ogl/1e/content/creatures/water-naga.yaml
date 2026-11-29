@@ -1,0 +1,65 @@
+id: creatures.water-naga
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 8
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 23
+  con: 20
+  int: 10
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 5
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Aquan, Common
+  hpBase: 36
+  feats:
+    - feats.combat-casting
+    - feats.eschew-materials
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+    - feats.skill-focus
+  skillPicks:
+    - perception
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - knowledgeLocal
+    - perception
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 4
+    - 7
+    - 8
+    - 8
+    - 4
+    - 8
+  ranksTotal: 39
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 4

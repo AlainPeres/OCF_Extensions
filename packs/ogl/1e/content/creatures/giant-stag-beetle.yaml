@@ -1,0 +1,51 @@
+id: creatures.giant-stag-beetle
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.vermin
+  hitDice: 7
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 10
+  con: 15
+  int: 10
+  wis: 10
+  cha: 9
+  none:
+    - int
+  naturalArmor: 8
+  speed: 30
+  speeds: 30 ft., fly 30 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 31
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+  skillRanks:
+    - 0
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-1d4-secondary
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: -4

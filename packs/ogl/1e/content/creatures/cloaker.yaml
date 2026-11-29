@@ -1,0 +1,76 @@
+id: creatures.cloaker
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: chaotic-neutral
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 6
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 16
+  con: 19
+  int: 14
+  wis: 15
+  cha: 14
+  none: []
+  naturalArmor: 7
+  speed: 10
+  speeds:
+    10 ft., fly 40 ft. (average) tentacles, paralyzed or not, a victim automatically takes 1d8+7
+    points of damage each round from the creature's
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages:
+    Undercommon Chuuls are surprisingly intelligent, leading many to speculate fruitlessly on
+    their origins and motivations. They speak a chittering, burbling dialect of Common, but few are
+    inclined to speak to those outside their race, and if chuul society exists beyond their frenzied
+    mating season, humanoids have yet to record it. Instead, chuul intellects seem entirely devoted
+    to seeking out the perfect ambush sites to attack other intelligent creatures and decorating
+    their elaborate lairs with trophies from their kills. Though the chuuls themselves seem
+    uninterested in using tools of any kind, they have an almost compulsive need to collect
+    keepsakes from their victims.
+  hpBase: 27
+  feats:
+    - feats.combat-reflexes
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - disguise
+    - fly
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 3
+  ranksTotal: 33
+  attacks:
+    - natural-attacks.bite-1d6
+    - natural-attacks.tail-slap-1d8-secondary
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3

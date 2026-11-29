@@ -1,0 +1,88 @@
+id: creatures.satyr
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-neutral
+  size: medium
+  creatureType: creature-types.fey
+  hitDice: 8
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 15
+  con: 15
+  int: 12
+  wis: 14
+  cha: 19
+  none: []
+  naturalArmor: 5
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Common, Sylvan
+  hpBase: 28
+  feats:
+    - feats.dodge
+    - feats.mobility
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - disguise
+    - intimidate
+    - knowledgeNature
+    - perception
+    - perform
+    - stealth
+    - survival
+  skillRanks:
+    - 8
+    - 8
+    - 2
+    - 5
+    - 6
+    - 8
+    - 8
+    - 8
+    - 5
+  ranksTotal: 58
+  attacks:
+    - weapons.dagger
+    - natural-attacks.horn-1d6-secondary
+    - natural-attacks.short-bow-1d6
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.dagger'
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.perform.bonus
+    op: add
+    value: 6
+  - target: skills.stealth.bonus
+    op: add
+    value: 4

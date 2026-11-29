@@ -1,0 +1,78 @@
+id: creatures.pixie
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral-good
+  size: small
+  creatureType: creature-types.fey
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 7
+  dex: 21
+  con: 12
+  int: 16
+  wis: 15
+  cha: 16
+  none: []
+  naturalArmor: 1
+  speed: 20
+  speeds: 20 ft., fly 60 ft. (good)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Common, Sylvan
+  hpBase: 14
+  feats:
+    - feats.dodge
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - escapeArtist
+    - fly
+    - knowledgeNature
+    - perception
+    - senseMotive
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+  ranksTotal: 36
+  attacks:
+    - creature-weapons.sword-short-1d4
+    - creature-weapons.longbow-1d6
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.sword-short-1d4'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longbow-1d6'
+  - target: skills.fly.bonus
+    op: add
+    value: 4

@@ -1,0 +1,20 @@
+id: creature-weapons.trident-2d6
+type: weapon
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 2d6
+  damageMedium: 2d6
+  threat: 20
+  multiplier: 2
+  range: 10
+  damageType: P
+  weight: 4
+  cost: 15
+tags:
+  - martial
+  - melee
+  - thrown
+  - brace
+  - group.spears
+  - group.thrown

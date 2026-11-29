@@ -1,0 +1,71 @@
+id: creatures.spectre
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 8
+  subtypes:
+    - incorporeal
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 16
+  con: 10
+  int: 14
+  wis: 16
+  cha: 15
+  none:
+    - str
+    - con
+  naturalArmor: 3
+  speed: 0
+  speeds: fly 80 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common Poison (Ex) Bite—injury; save
+  hpBase: 36
+  feats:
+    - feats.blind-fight
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - knowledgeHistory
+  skillRanks:
+    - 5
+    - 8
+    - 8
+  ranksTotal: 21
+  attacks:
+    - natural-attacks.incorporeal-touch-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: 8
+  - target: ac.deflection
+    op: add
+    value: -10
+  - target: cmb.total
+    op: add
+    value: -3
+  - target: cmd.total
+    op: add
+    value: 4

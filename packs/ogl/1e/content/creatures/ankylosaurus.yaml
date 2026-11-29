@@ -1,0 +1,52 @@
+id: creatures.ankylosaurus
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 10
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 10
+  con: 17
+  int: 2
+  wis: 13
+  cha: 8
+  none: []
+  naturalArmor: 14
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 45
+  feats:
+    - feats.great-fortitude
+    - feats.improved-bull-rush
+    - feats.improved-overrun
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.tail-3d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 10
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.tail-3d6
+  attackCounts:
+    - 1

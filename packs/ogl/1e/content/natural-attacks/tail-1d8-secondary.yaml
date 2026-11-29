@@ -1,0 +1,9 @@
+id: natural-attacks.tail-1d8-secondary
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d8
+  damageMedium: 1d8
+  damageType: B
+  natural: secondary

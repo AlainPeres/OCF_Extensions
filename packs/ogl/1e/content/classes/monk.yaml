@@ -218,7 +218,7 @@ choices:
       - 10
       - 14
       - 18
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     addAs: copy
     from:
       type: feat

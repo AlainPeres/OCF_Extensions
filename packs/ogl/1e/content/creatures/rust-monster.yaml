@@ -1,0 +1,52 @@
+id: creatures.rust-monster
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.aberration
+  hitDice: 5
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 17
+  con: 13
+  int: 2
+  wis: 13
+  cha: 8
+  none: []
+  naturalArmor: 5
+  speed: 40
+  speeds: 40 ft., climb 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., scent metals 90 ft.
+  languages: ''
+  hpBase: 22
+  feats:
+    - monster-feats.ability-focus
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+  skillRanks:
+    - 5
+    - 5
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d3
+  attackCounts:
+    - 1

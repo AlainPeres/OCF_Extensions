@@ -1,0 +1,65 @@
+id: creatures.electric-eel
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: small
+  creatureType: creature-types.animal
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 14
+  con: 19
+  int: 1
+  wis: 10
+  cha: 6
+  none: []
+  naturalArmor: 2
+  speed: 10
+  speeds: 10 ft., fly 80 ft. (average) Perception
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 9
+  feats:
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - escapeArtist
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 2
+    - 1
+    - 1
+    - 2
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.claw-1d8
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 6
+  - target: skills.swim.bonus
+    op: add
+    value: 3
+  - target: initiative.total
+    op: add
+    value: -3

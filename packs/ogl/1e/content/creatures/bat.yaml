@@ -1,0 +1,53 @@
+id: creatures.bat
+type: creature
+fields:
+  cr: 1/8
+  xp: 50
+  alignment: neutral
+  size: diminutive
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 1
+  dex: 15
+  con: 6
+  int: 2
+  wis: 14
+  cha: 5
+  none: []
+  naturalArmor: 0
+  speed: 5
+  speeds: 5 ft., fly 40 ft. (good)
+  space: 1 ft.
+  reach: 0 ft.
+  senses: blindsense 20 ft., low-light vision
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+  skillRanks:
+    - 1
+    - 1
+  ranksTotal: 2
+  attacks:
+    - natural-attacks.bite-1d3
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 4

@@ -1,0 +1,59 @@
+id: creatures.gnoll
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 2
+  subtypes:
+    - gnoll
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 10
+  con: 13
+  int: 8
+  wis: 11
+  cha: 8
+  none: []
+  naturalArmor: 1
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Gnoll
+  hpBase: 9
+  feats:
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 2
+  ranksTotal: 2
+  attacks:
+    - weapons.spear
+  attackCounts:
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.spear'
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: ac.shield
+    op: add
+    value: 2

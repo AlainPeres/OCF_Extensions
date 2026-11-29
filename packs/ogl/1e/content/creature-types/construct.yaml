@@ -1,0 +1,11 @@
+id: creature-types.construct
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 2
+  bab: full
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  wealth: 1d6
+  creatureType: true

@@ -1,0 +1,77 @@
+id: creatures.phoenix
+type: creature
+fields:
+  cr: '15'
+  xp: 51200
+  alignment: neutral-good
+  size: gargantuan
+  creatureType: creature-types.magical-beast
+  hitDice: 20
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 25
+  con: 20
+  int: 23
+  wis: 22
+  cha: 22
+  none: []
+  naturalArmor: 14
+  speed: 30
+  speeds: 30 ft., fly 90 ft. (good)
+  space: 20 ft.
+  reach: 20 ft.
+  senses: darkvision 60 ft., detect magic, detect poison, low-light vision, see invisibility
+  languages: Auran, Celestial, Common, Ignan
+  hpBase: 110
+  feats:
+    - feats.blinding-critical
+    - feats.combat-reflexes
+    - feats.critical-focus
+    - feats.dodge
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.mobility
+    - monster-feats.quicken-spell-like-ability
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.talon-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+  skillRanks:
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+  ranksTotal: 140
+  attacks:
+    - natural-attacks.talon-2d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 4
+  - target: skills.perception.bonus
+    op: add
+    value: 8

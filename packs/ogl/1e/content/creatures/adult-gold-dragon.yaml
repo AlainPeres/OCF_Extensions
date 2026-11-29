@@ -1,0 +1,76 @@
+id: creatures.adult-gold-dragon
+type: creature
+fields:
+  cr: '15'
+  xp: 51200
+  alignment: lawful-good
+  size: huge
+  creatureType: creature-types.dragon
+  hitDice: 18
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 31
+  dex: 10
+  con: 23
+  int: 20
+  wis: 21
+  cha: 20
+  none: []
+  naturalArmor: 22
+  speed: 40
+  speeds: 40 ft. Natural Armor +6; Breath Weapon cone, 2d8 cold
+  space: 5 ft.
+  reach: 5 ft.
+  senses: dragon senses
+  languages: Celestial, Common, Draconic, 3 more
+  hpBase: 117
+  feats:
+    - feats.alertness
+    - feats.critical-focus
+    - feats.extend-spell
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - heal
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - swim
+  skillRanks:
+    - 18
+    - 14
+    - 18
+    - 18
+    - 18
+    - 18
+    - 18
+    - 18
+  ranksTotal: 140
+  attacks: []
+  attackCounts: []
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

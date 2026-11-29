@@ -1,0 +1,64 @@
+id: creatures.giant-squid
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.animal
+  hitDice: 12
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 17
+  con: 19
+  int: 2
+  wis: 12
+  cha: 2
+  none: []
+  naturalArmor: 9
+  speed: 0
+  speeds: swim 60 ft., jet 260 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 54
+  feats:
+    - feats.combat-reflexes
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - monster-feats.multiattack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 12
+    - 5
+  ranksTotal: 17
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.arm-1d6
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3

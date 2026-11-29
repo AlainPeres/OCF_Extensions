@@ -1,0 +1,63 @@
+id: creatures.hell-hound
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 4
+  subtypes:
+    - evil
+    - extraplanar
+    - fire
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 13
+  con: 15
+  int: 6
+  wis: 10
+  cha: 6
+  none: []
+  naturalArmor: 5
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., scent
+  languages: Infernal (cannot speak)
+  hpBase: 22
+  feats:
+    - feats.improved-initiative
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.stealth.bonus
+    op: add
+    value: 5

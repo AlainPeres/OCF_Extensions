@@ -1,0 +1,87 @@
+id: creatures.lillend
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 7
+  subtypes:
+    - azata
+    - chaotic
+    - extraplanar
+    - good
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 17
+  con: 21
+  int: 14
+  wis: 16
+  cha: 19
+  none: []
+  naturalArmor: 8
+  speed: 30
+  speeds: 30 ft., fly 70 ft. (average)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision, darkvision 60 ft.
+  languages: Celestial, Draconic, Infernal; truespeech
+  hpBase: 38
+  feats:
+    - feats.combat-casting
+    - monster-feats.hover
+    - feats.iron-will
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - fly
+    - knowledgeNature
+    - perception
+    - perform
+    - senseMotive
+    - survival
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 56
+  attacks:
+    - creature-weapons.longsword-2d6
+    - natural-attacks.tail-slap-2d6-secondary
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longsword-2d6'
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 3
+  - target: skills.perform.bonus
+    op: add
+    value: 5
+  - target: skills.survival.bonus
+    op: add
+    value: 4

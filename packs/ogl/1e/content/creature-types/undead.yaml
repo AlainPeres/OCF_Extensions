@@ -1,0 +1,42 @@
+id: creature-types.undead
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 4
+  bab: medium
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.disguise.classSkill
+    op: set
+    value: true
+  - target: skills.fly.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true

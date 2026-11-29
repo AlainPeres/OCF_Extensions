@@ -1,0 +1,9 @@
+id: monster-feats.multiattack
+type: feat
+fields:
+  category: combat
+  repeatable: false
+effects:
+  - target: feat.multiattack
+    op: add
+    value: 1

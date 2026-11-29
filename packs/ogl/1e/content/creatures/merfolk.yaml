@@ -1,0 +1,67 @@
+id: creatures.merfolk
+type: creature
+fields:
+  cr: 1/3
+  xp: 135
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - aquatic
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.warrior
+  classLevels:
+    - 1
+  str: 13
+  dex: 13
+  con: 14
+  int: 10
+  wis: 9
+  cha: 10
+  none: []
+  naturalArmor: 2
+  speed: 5
+  speeds: 5 ft., swim 50 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Aquan, Common
+  hpBase: 5
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 1
+    - 1
+  ranksTotal: 2
+  attacks:
+    - weapons.trident
+    - creature-weapons.crossbow-heavy-1d8
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.trident'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.crossbow-heavy-1d8'
+  - target: skills.swim.bonus
+    op: add
+    value: 8

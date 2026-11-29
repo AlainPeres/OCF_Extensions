@@ -1,0 +1,45 @@
+id: creatures.yellow-musk-creeper
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.plant
+  hitDice: 3
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 15
+  con: 16
+  int: 10
+  wis: 11
+  cha: 8
+  none:
+    - int
+  naturalArmor: 2
+  speed: 5
+  speeds: 5 ft.
+  space: 5 ft.
+  reach: 10 ft.
+  senses: tremorsense 30 ft.
+  languages: ''
+  hpBase: 13
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.tendril-1d4
+  attackCounts:
+    - 1

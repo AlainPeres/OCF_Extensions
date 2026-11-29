@@ -6,7 +6,8 @@ generic name (`pack.yaml` and `LICENSE` hold the license, its section 15 and the
 statement).
 
 The first six lots hold the core of a character, its combat, its equipment, its feats, its
-class features, its spells, its magic items, and the prestige and NPC classes:
+class features, its spells, its magic items, and the prestige and NPC classes; the bestiary adds
+the creatures:
 
 - six ability scores (point buy at 10, 15, 20 or 25 points, or 4d6 drop the lowest, 3d6 or
   2d6 + 6), their modifiers, an increase every 4th level;
@@ -53,10 +54,16 @@ class features, its spells, its magic items, and the prestige and NPC classes:
   (enhancement +1 to +5); potions, scrolls and wands of a spell;
 - 5 NPC classes and 10 prestige classes (their requirements checked where they are numbers,
   their features by level, their spellcasting levels);
+- the bestiary: 357 creatures computed by the same rules as a character (a creature start,
+  `create-creature`), their racial Hit Dice as levels of the 13 creature types (classes never
+  offered to a character), their class levels, feats, skill ranks and natural attacks (primary
+  or secondary, Multiattack); nine sizes, abilities a creature lacks, undead and constructs'
+  hit points; each gives the book's AC, saves, initiative, base attack, CMB and CMD;
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
   kit per class, and level-up;
 - a sheet of its own in the extensions (`scripts/extensions/PF1_SRD/pf1.ts`: Create and Play).
 
 Not yet modelled: the spells' effects, metamagic, more than one casting class a character, the
 powers of domains, bloodlines and schools, animal companions and familiars, flurry of blows,
-magic weapon and armor special abilities, special materials, conditions.
+magic weapon and armor special abilities, special materials, conditions; the creatures'
+special abilities, spells and ecology (their text), templates and monster advancement.

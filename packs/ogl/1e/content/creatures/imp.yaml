@@ -1,0 +1,80 @@
+id: creatures.imp
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: lawful-evil
+  size: tiny
+  creatureType: creature-types.outsider
+  hitDice: 3
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 17
+  con: 10
+  int: 13
+  wis: 12
+  cha: 14
+  none: []
+  naturalArmor: 1
+  speed: 20
+  speeds: 20 ft., fly 50 ft. (perfect)
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: darkvision 60 ft., detect good, detect magic, see in darkness
+  languages: Common, Infernal A roiling wave of flesh gushes forward. Amid the fatty surge wriggle half-form
+  hpBase: 16
+  feats:
+    - feats.dodge
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - fly
+    - knowledgeArcana
+    - knowledgePlanes
+    - perception
+    - spellcraft
+  skillRanks:
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+  ranksTotal: 21
+  attacks:
+    - natural-attacks.sting-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 11
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: cmb.total
+    op: add
+    value: -3

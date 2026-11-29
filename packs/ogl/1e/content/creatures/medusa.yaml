@@ -1,0 +1,74 @@
+id: creatures.medusa
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 8
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 15
+  con: 18
+  int: 12
+  wis: 13
+  cha: 15
+  none: []
+  naturalArmor: 3
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: all-around vision, darkvision 60 ft.
+  languages: Common
+  hpBase: 44
+  feats:
+    - feats.improved-initiative
+    - feats.point-blank-shot
+    - feats.precise-shot
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - disguise
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 40
+  attacks:
+    - weapons.dagger
+    - natural-attacks.snake-bite-1d4-secondary
+    - weapons.longbow
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.dagger'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longbow'
+  - target: skills.perception.bonus
+    op: add
+    value: 4

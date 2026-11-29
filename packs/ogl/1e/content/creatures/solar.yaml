@@ -1,0 +1,119 @@
+id: creatures.solar
+type: creature
+fields:
+  cr: '23'
+  xp: 819200
+  alignment: neutral-good
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 22
+  subtypes:
+    - angel
+    - extraplanar
+    - good
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 20
+  con: 30
+  int: 23
+  wis: 27
+  cha: 25
+  none: []
+  naturalArmor: 19
+  speed: 50
+  speeds: 50 ft., fly 150 ft. (good)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision, detect evil, detect snares and pits, true seeing
+  languages: Celestial, Draconic, Infernal; truespeech
+  hpBase: 121
+  feats:
+    - feats.cleave
+    - feats.deadly-aim
+    - feats.dodge
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.improved-sunder
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.mobility
+    - feats.power-attack
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - craft
+    - diplomacy
+    - fly
+    - knowledgeHistory
+    - knowledgeNature
+    - knowledgePlanes
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
+    - survival
+  skillRanks:
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 22
+    - 17
+    - 22
+  ranksTotal: 259
+  attacks:
+    - creature-weapons.greatsword-3d6
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatsword-3d6'
+  - target: ac.armor
+    op: add
+    value: 14
+  - target: ac.dodge
+    op: add
+    value: -4
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.knowledgeHistory.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeNature.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeReligion.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: skills.survival.bonus
+    op: add
+    value: 1
+  - target: cmd.total
+    op: add
+    value: 3

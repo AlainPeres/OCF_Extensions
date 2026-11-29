@@ -1,0 +1,45 @@
+id: creatures.gray-ooze
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.ooze
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 1
+  con: 26
+  int: 10
+  wis: 1
+  cha: 1
+  none:
+    - int
+  naturalArmor: 0
+  speed: 10
+  speeds: 10 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsight 60 ft.
+  languages: ''
+  hpBase: 18
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-1d6
+  attackCounts:
+    - 1

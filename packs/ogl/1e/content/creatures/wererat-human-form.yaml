@@ -1,0 +1,83 @@
+id: creatures.wererat-human-form
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - human
+    - shapechanger
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.rogue
+  classLevels:
+    - 2
+  str: 15
+  dex: 17
+  con: 16
+  int: 10
+  wis: 16
+  cha: 6
+  none: []
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 12
+  feats:
+    - feats.dodge
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - climb
+    - intimidate
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 2
+  ranksTotal: 8
+  attacks:
+    - weapons.sword-short
+    - natural-attacks.bite-1d4-secondary
+    - weapons.crossbow-light
+  attackCounts:
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.sword-short'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-light'
+  - target: ac.armor
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: -1
+  - target: saves.ref.total
+    op: add
+    value: -1
+  - target: initiative.total
+    op: add
+    value: -1

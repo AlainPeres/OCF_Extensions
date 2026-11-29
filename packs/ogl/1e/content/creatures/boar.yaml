@@ -1,0 +1,47 @@
+id: creatures.boar
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 10
+  con: 17
+  int: 2
+  wis: 13
+  cha: 4
+  none: []
+  naturalArmor: 4
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: ''
+  hpBase: 9
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 2
+  ranksTotal: 2
+  attacks:
+    - natural-attacks.gore-1d8
+  attackCounts:
+    - 1

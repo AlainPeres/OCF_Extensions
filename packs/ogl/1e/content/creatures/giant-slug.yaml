@@ -1,0 +1,47 @@
+id: creatures.giant-slug
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.vermin
+  hitDice: 12
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 2
+  con: 18
+  int: 10
+  wis: 10
+  cha: 1
+  none:
+    - int
+  naturalArmor: 16
+  speed: 20
+  speeds: 20 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: blindsight 60 ft.
+  languages: ''
+  hpBase: 54
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.tongue-2d10
+    - natural-attacks.spit-acid-10d6
+  attackCounts:
+    - 1
+    - 1

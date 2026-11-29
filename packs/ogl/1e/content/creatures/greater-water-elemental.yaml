@@ -1,0 +1,73 @@
+id: creatures.greater-water-elemental
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 13
+  subtypes:
+    - elemental
+    - extraplanar
+    - water
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 20
+  con: 19
+  int: 8
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 9
+  speed: 20
+  speeds: 20 ft., swim 90 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 71
+  feats:
+    - feats.cleave
+    - feats.dodge
+    - feats.great-cleave
+    - feats.improved-bull-rush
+    - feats.improved-sunder
+    - feats.lightning-reflexes
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - knowledgePlanes
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 13
+    - 13
+    - 10
+    - 13
+    - 10
+    - 13
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

@@ -1,0 +1,50 @@
+id: creatures.rhinoceros
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 10
+  con: 19
+  int: 2
+  wis: 13
+  cha: 5
+  none: []
+  naturalArmor: 7
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: scent
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.endurance
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 5
+  ranksTotal: 5
+  attacks:
+    - natural-attacks.gore-2d6
+  attackCounts:
+    - 1

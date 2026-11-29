@@ -1,0 +1,9 @@
+id: natural-attacks.gore-1d10
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d10
+  damageMedium: 1d10
+  damageType: P
+  natural: primary

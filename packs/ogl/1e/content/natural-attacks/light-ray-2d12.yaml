@@ -1,0 +1,10 @@
+id: natural-attacks.light-ray-2d12
+type: weapon
+fields:
+  category: natural
+  use: ranged
+  damageSmall: 2d12
+  damageMedium: 2d12
+  damageType: B
+  natural: primary
+  range: 10

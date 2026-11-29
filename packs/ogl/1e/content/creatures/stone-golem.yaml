@@ -1,0 +1,46 @@
+id: creatures.stone-golem
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: neutral
+  size: large
+  creatureType: creature-types.construct
+  hitDice: 14
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 9
+  con: 10
+  int: 10
+  wis: 11
+  cha: 1
+  none:
+    - con
+    - int
+  naturalArmor: 18
+  speed: 20
+  speeds: 20 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 77
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-2d10
+  attackCounts:
+    - 2

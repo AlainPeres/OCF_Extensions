@@ -1,0 +1,49 @@
+id: creatures.aurochs
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 27
+  dex: 10
+  con: 19
+  int: 2
+  wis: 11
+  cha: 4
+  none: []
+  naturalArmor: 8
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.endurance
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 5
+  ranksTotal: 5
+  attacks:
+    - natural-attacks.gore-2d6
+  attackCounts:
+    - 1

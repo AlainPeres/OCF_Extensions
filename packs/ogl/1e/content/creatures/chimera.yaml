@@ -1,0 +1,66 @@
+id: creatures.chimera
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 9
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 12
+  con: 17
+  int: 4
+  wis: 13
+  cha: 10
+  none: []
+  naturalArmor: 9
+  speed: 30
+  speeds: 30 ft., fly 50 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Draconic
+  hpBase: 49
+  feats:
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 3
+    - 4
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.bite-1d8
+    - natural-attacks.gore-1d8
+    - natural-attacks.claw-1d6
+  attackCounts:
+    - 1
+    - 1
+    - 1
+    - 2
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: -1

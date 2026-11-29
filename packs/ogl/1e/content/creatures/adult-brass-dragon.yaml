@@ -1,0 +1,81 @@
+id: creatures.adult-brass-dragon
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 14
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 21
+  int: 16
+  wis: 17
+  cha: 16
+  none: []
+  naturalArmor: 30
+  speed: 40
+  speeds:
+    40 ft., swim 60 ft. Natural Armor +5; Breath Weapon line, 2d6 electricity Natural Armor +5;
+    Breath Weapon line, 2d6 electricity
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsense 60 ft., dragon senses
+  languages: Common, Draconic, plus any 14 others
+  hpBase: 91
+  feats:
+    - feats.alertness
+    - monster-feats.flyby-attack
+    - monster-feats.hover
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats:
+    - feats.greater-spell-focus
+    - feats.spell-focus
+  schoolPicks:
+    - enchantment
+    - enchantment
+  skillNames:
+    - bluff
+    - fly
+    - heal
+    - senseMotive
+    - spellcraft
+    - stealth
+    - survival
+  skillRanks:
+    - 14
+    - 10
+    - 14
+    - 14
+    - 14
+    - 3
+    - 14
+  ranksTotal: 83
+  attacks: []
+  attackCounts: []
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: ac.deflection
+    op: add
+    value: -1
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: cmd.total
+    op: add
+    value: 2

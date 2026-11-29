@@ -1,0 +1,66 @@
+id: creatures.pseudodragon
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral-good
+  size: tiny
+  creatureType: creature-types.dragon
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 7
+  dex: 15
+  con: 13
+  int: 10
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 2
+  speed: 15
+  speeds: 15 ft., fly 60 ft. (good)
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: blindsense 60 ft., darkvision 60 ft., low-light vision
+  languages: Draconic; telepathy (60 ft.)
+  hpBase: 13
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+  ranksTotal: 12
+  attacks:
+    - natural-attacks.sting-1d3
+    - natural-attacks.bite-1d2
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 4
+  - target: skills.stealth.bonus
+    op: add
+    value: 4

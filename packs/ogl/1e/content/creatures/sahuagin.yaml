@@ -1,0 +1,79 @@
+id: creatures.sahuagin
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 2
+  subtypes:
+    - aquatic
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 14
+  dex: 13
+  con: 14
+  int: 14
+  wis: 13
+  cha: 9
+  none: []
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft., swim 60 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsense 30 ft., darkvision 60 ft.; attack that causes any metal object they touch to
+    swiftly rust
+  languages: Aquan, Common; speak with sharks
+  hpBase: 11
+  feats:
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - handleAnimal
+    - perception
+    - ride
+    - stealth
+    - survival
+    - swim
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+  ranksTotal: 12
+  attacks:
+    - weapons.trident
+    - natural-attacks.bite-1d4-secondary
+    - natural-attacks.claw-1d4
+    - natural-attacks.bite-1d4
+    - weapons.crossbow-heavy
+  attackCounts:
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.trident'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-heavy'
+  - target: skills.swim.bonus
+    op: add
+    value: 8

@@ -1,0 +1,68 @@
+id: creatures.ogre
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 4
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 8
+  con: 15
+  int: 6
+  wis: 10
+  cha: 7
+  none: []
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft. (40 ft. base)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Giant
+  hpBase: 18
+  feats:
+    - feats.iron-will
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+  skillRanks:
+    - 0
+    - 2
+  ranksTotal: 2
+  attacks:
+    - creature-weapons.greatclub-2d8
+    - creature-weapons.javelin-1d8
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatclub-2d8'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.javelin-1d8'
+  - target: ac.armor
+    op: add
+    value: 4
+  - target: skills.climb.bonus
+    op: add
+    value: 2

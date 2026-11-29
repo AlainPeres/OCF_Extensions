@@ -20,7 +20,7 @@ actions:
       - id: class
         tags: [level-up.class]
         kind: choice
-        options: { content: { type: class } }
+        options: { content: { type: class, where: '!item.creatureType' } }
         # The favored class first, then the highest level held.
         prefer: >-
           countCopies(copy.type == 'class' && copy.item == item.id && copy.state.favored) * 100

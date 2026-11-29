@@ -1,0 +1,76 @@
+id: creatures.tarrasque
+type: creature
+fields:
+  cr: '25'
+  xp: 1638400
+  alignment: neutral
+  size: colossal
+  creatureType: creature-types.magical-beast
+  hitDice: 30
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 41
+  dex: 16
+  con: 34
+  int: 3
+  wis: 15
+  cha: 14
+  none: []
+  naturalArmor: 35
+  speed: 40
+  speeds: 40 ft.
+  space: 30 ft.
+  reach: 30 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 165
+  feats:
+    - monster-feats.awesome-blow
+    - feats.blind-fight
+    - feats.bleeding-critical
+    - feats.cleave
+    - feats.combat-reflexes
+    - feats.critical-focus
+    - feats.great-cleave
+    - feats.great-fortitude
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+    - feats.power-attack
+    - feats.run
+    - feats.stunning-critical
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-4d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+  skillRanks:
+    - 0
+    - 30
+  ranksTotal: 30
+  attacks:
+    - natural-attacks.bite-4d8
+    - natural-attacks.claw-1d12
+    - natural-attacks.gore-1d10
+    - natural-attacks.tail-slap-3d8-secondary
+    - natural-attacks.spine-2d10
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+    - 6
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 8

@@ -1,0 +1,9 @@
+id: natural-attacks.sting-3d4
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 3d4
+  damageMedium: 3d4
+  damageType: P
+  natural: primary

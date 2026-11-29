@@ -1,0 +1,9 @@
+id: natural-attacks.claw-1d6
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d6
+  damageMedium: 1d6
+  damageType: B, S
+  natural: primary

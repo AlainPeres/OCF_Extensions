@@ -1,0 +1,77 @@
+id: creatures.tarn-linnorm
+type: creature
+fields:
+  cr: '20'
+  xp: 307200
+  alignment: chaotic-evil
+  size: colossal
+  creatureType: creature-types.dragon
+  hitDice: 22
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 42
+  dex: 26
+  con: 32
+  int: 7
+  wis: 25
+  cha: 27
+  none: []
+  naturalArmor: 26
+  speed: 40
+  speeds: 40 ft., fly 100 ft. (average), swim 80 ft.
+  space: 30 ft.
+  reach: 30 ft.
+  senses: all-around vision, darkvision 120 ft., lowlight vision, scent, true seeing
+  languages: Aklo, Draconic, Sylvan This great cat's muscles flex visibly under its skin as it bares
+    its fangs and shakes its thick mane of hair.
+  hpBase: 143
+  feats:
+    - monster-feats.awesome-blow
+    - feats.blind-fight
+    - feats.combat-reflexes
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.improved-overrun
+    - feats.improved-vital-strike
+    - feats.lightning-reflexes
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-3d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 22
+    - 22
+    - 22
+    - 22
+  ranksTotal: 88
+  attacks:
+    - natural-attacks.bite-3d8
+    - natural-attacks.claw-2d6
+    - natural-attacks.tail-3d6-secondary
+  attackCounts:
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.swim.bonus
+    op: add
+    value: 8

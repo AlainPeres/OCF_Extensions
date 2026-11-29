@@ -1,0 +1,68 @@
+id: creatures.chuul
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 10
+  subtypes:
+    - aquatic
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 16
+  con: 18
+  int: 10
+  wis: 14
+  cha: 5
+  none: []
+  naturalArmor: 10
+  speed: 30
+  speeds: 30 ft., swim 20 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common (sometimes Undercommon for subterranean variants)
+  hpBase: 45
+  feats:
+    - feats.alertness
+    - feats.blind-fight
+    - feats.combat-reflexes
+    - feats.improved-initiative
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.claw-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - knowledgeNature
+    - perception
+    - senseMotive
+    - stealth
+    - swim
+  skillRanks:
+    - 8
+    - 10
+    - 5
+    - 7
+    - 10
+  ranksTotal: 40
+  attacks:
+    - natural-attacks.claw-2d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

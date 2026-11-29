@@ -1,0 +1,75 @@
+id: creatures.bearded-devil-barbazu
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 6
+  subtypes:
+    - devil
+    - evil
+    - extraplanar
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 15
+  con: 19
+  int: 6
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 7
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., see in darkness
+  languages: Celestial, Common, Draconic, Infernal; telepathy 100 ft. Devil, Bone
+  hpBase: 33
+  feats:
+    - feats.improved-initiative
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - weapons.glaive
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - intimidate
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 6
+    - 6
+    - 6
+    - 2
+    - 6
+  ranksTotal: 26
+  attacks:
+    - weapons.glaive
+    - natural-attacks.claw-1d6
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.glaive'
+  - target: skills.climb.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 1

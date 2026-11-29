@@ -1,0 +1,77 @@
+id: creatures.mite
+type: creature
+fields:
+  cr: 1/4
+  xp: 100
+  alignment: lawful-evil
+  size: small
+  creatureType: creature-types.fey
+  hitDice: 1
+  subtypes: []
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 8
+  dex: 13
+  con: 11
+  int: 8
+  wis: 13
+  cha: 8
+  none: []
+  naturalArmor: 0
+  speed: 20
+  speeds: 20 ft., climb 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft., low-light vision, scent
+  languages: Undercommon
+  hpBase: 3
+  feats:
+    - feats.point-blank-shot
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - handleAnimal
+    - perception
+    - ride
+    - sleightOfHand
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  ranksTotal: 6
+  attacks:
+    - creature-weapons.dagger-1d3
+    - creature-weapons.dart-1d3
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.dagger-1d3'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.dart-1d3'
+  - target: skills.climb.bonus
+    op: add
+    value: 4
+  - target: skills.sleightOfHand.bonus
+    op: add
+    value: 4
+  - target: skills.stealth.bonus
+    op: add
+    value: 4

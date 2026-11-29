@@ -121,3 +121,4 @@ choices:
       type: classOption
       where: item.kind == 'domain'
     recommend: options[0]
+    when: '!creature.sheet'

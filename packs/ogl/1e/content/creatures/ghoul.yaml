@@ -1,0 +1,56 @@
+id: creatures.ghoul
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 2
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 15
+  con: 10
+  int: 13
+  wis: 14
+  cha: 14
+  none:
+    - con
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 9
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1

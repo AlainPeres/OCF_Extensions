@@ -1,0 +1,17 @@
+id: creature-weapons.morningstar-4d6
+type: weapon
+fields:
+  category: simple
+  use: one-handed
+  damageSmall: 4d6
+  damageMedium: 4d6
+  threat: 20
+  multiplier: 2
+  range: 0
+  damageType: B and P
+  weight: 6
+  cost: 8
+tags:
+  - simple
+  - melee
+  - group.flails

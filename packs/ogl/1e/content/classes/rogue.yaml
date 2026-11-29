@@ -178,7 +178,7 @@ choices:
       - 16
       - 18
       - 20
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     unique: rogue-talents
     from:
       type: classOption

@@ -1,0 +1,61 @@
+id: creatures.pegasus
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 15
+  con: 16
+  int: 10
+  wis: 13
+  cha: 13
+  none: []
+  naturalArmor: 3
+  speed: 60
+  speeds: 60 ft., fly 120 ft. (average)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., detect evil, detect good, low-light vision, scent
+  languages: Common (cannot speak)
+  hpBase: 22
+  feats:
+    - monster-feats.flyby-attack
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - senseMotive
+  skillRanks:
+    - 2
+    - 4
+    - 4
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.bite-1d3
+    - natural-attacks.hoof-1d6-secondary
+  attackCounts:
+    - 1
+    - 2
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2

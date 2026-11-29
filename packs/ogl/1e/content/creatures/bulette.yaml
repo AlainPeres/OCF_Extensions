@@ -1,0 +1,54 @@
+id: creatures.bulette
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.magical-beast
+  hitDice: 8
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 15
+  con: 20
+  int: 2
+  wis: 13
+  cha: 6
+  none: []
+  naturalArmor: 12
+  speed: 40
+  speeds: 40 ft., burrow 20 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision, scent, tremorsense 60 ft.
+  languages: ''
+  hpBase: 44
+  feats:
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-2d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+  skillRanks:
+    - 4
+    - 4
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.bite-2d8
+  attackCounts:
+    - 1

@@ -46,7 +46,7 @@ fields:
     input: true
     default: 0
     min: 0
-    max: 20
+    max: 60
     limits:
       max: level.total
     tags:
@@ -132,9 +132,8 @@ fields:
   skills.fly.bonus:
     type: integer
     formula:
-      "skills.fly.ranks + abilities.dex.mod + (skills.fly.classSkill && skills.fly.ranks > 0 ? 3
-      : 0) - armor.checkPenalty + [4, 2, 0, -2, -4][indexOf(['tiny', 'small', 'medium', 'large',
-      'huge'], creature.size)]"
+      'skills.fly.ranks + abilities.dex.mod + (skills.fly.classSkill && skills.fly.ranks > 0 ? 3
+      : 0) - armor.checkPenalty + [8, 6, 4, 2, 0, -2, -4, -6, -8][size.index]'
     tags:
       - skill
       - armor-check
@@ -306,9 +305,9 @@ fields:
       - formula: "skills.spellcraft.ranks == 0 ? ['untrained'] : []"
   skills.stealth.bonus:
     type: integer
-    formula: "skills.stealth.ranks + abilities.dex.mod + (skills.stealth.classSkill &&
-      skills.stealth.ranks > 0 ? 3 : 0) - armor.checkPenalty + [8, 4, 0, -4, -8][indexOf(['tiny',
-      'small', 'medium', 'large', 'huge'], creature.size)]"
+    formula: 'skills.stealth.ranks + abilities.dex.mod + (skills.stealth.classSkill &&
+      skills.stealth.ranks > 0 ? 3 : 0) - armor.checkPenalty + [16, 12, 8, 4, 0, -4, -8, -12,
+      -16][size.index]'
     tags:
       - skill
       - armor-check

@@ -8,7 +8,8 @@ creation:
 
 constraints:
   - id: creation-race-and-class
-    check: '!character.creating || (creature.race != "" && level.total > 0)'
+    # A creature (the creature start) has no race.
+    check: '!character.creating || ((creature.race != "" || creature.present) && level.total > 0)'
 
 actions:
   - id: create-character
@@ -29,7 +30,7 @@ actions:
         tags: [creation.class]
         kind: choice
         # A prestige class comes later.
-        options: { content: { type: class, where: '!item.prestige' } }
+        options: { content: { type: class, where: '!item.prestige && !item.creatureType' } }
         changes:
           - type: addItem
             entry:
@@ -171,7 +172,8 @@ actions:
       - id: class
         tags: [creation.class]
         kind: choice
-        options: { content: { type: class, where: '!item.prestige && !item.npc' } }
+        options:
+          { content: { type: class, where: '!item.prestige && !item.npc && !item.creatureType' } }
         random: true
         changes:
           - type: addItem

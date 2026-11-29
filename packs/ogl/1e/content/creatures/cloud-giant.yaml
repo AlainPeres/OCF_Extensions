@@ -1,0 +1,77 @@
+id: creatures.cloud-giant
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: neutral-evil
+  size: huge
+  creatureType: creature-types.humanoid
+  hitDice: 16
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 35
+  dex: 13
+  con: 23
+  int: 12
+  wis: 16
+  cha: 12
+  none: []
+  naturalArmor: 12
+  speed: 50
+  speeds: 50 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision, scent
+  languages: Common, Giant
+  hpBase: 72
+  feats:
+    - monster-feats.awesome-blow
+    - feats.cleave
+    - feats.great-cleave
+    - feats.greater-bull-rush
+    - feats.greater-overrun
+    - feats.intimidating-prowess
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - craft
+    - diplomacy
+    - intimidate
+    - perception
+    - perform
+  skillRanks:
+    - 4
+    - 6
+    - 8
+    - 13
+    - 14
+    - 7
+  ranksTotal: 52
+  attacks:
+    - creature-weapons.morningstar-4d6
+    - natural-attacks.slam-2d6
+    - natural-attacks.rock-2d6
+  attackCounts:
+    - 1
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.morningstar-4d6'
+  - target: ac.armor
+    op: add
+    value: 4

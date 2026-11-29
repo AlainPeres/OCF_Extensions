@@ -1,0 +1,30 @@
+id: creature-types.outsider
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 6
+  bab: full
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  wealth: 1d6
+  creatureType: true
+effects:
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true

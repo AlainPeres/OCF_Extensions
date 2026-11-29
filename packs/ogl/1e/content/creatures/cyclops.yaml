@@ -1,0 +1,72 @@
+id: creatures.cyclops
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral-evil
+  size: large
+  creatureType: creature-types.humanoid
+  hitDice: 10
+  subtypes:
+    - giant
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 8
+  con: 15
+  int: 10
+  wis: 13
+  cha: 8
+  none: []
+  naturalArmor: 7
+  speed: 30
+  speeds: 30 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: low-light vision
+  languages: Common, Cyclops, Giant
+  hpBase: 45
+  feats:
+    - feats.alertness
+    - feats.cleave
+    - feats.great-cleave
+    - feats.improved-bull-rush
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - intimidate
+    - perception
+    - profession
+    - survival
+  skillRanks:
+    - 10
+    - 8
+    - 6
+    - 2
+  ranksTotal: 26
+  attacks:
+    - creature-weapons.greataxe-3d6
+    - creature-weapons.crossbow-heavy-2d8
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greataxe-3d6'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.crossbow-heavy-2d8'
+  - target: ac.armor
+    op: add
+    value: 4

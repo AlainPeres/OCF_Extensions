@@ -1,0 +1,72 @@
+id: creatures.djinni
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 7
+  subtypes:
+    - air
+    - extraplanar
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 19
+  con: 14
+  int: 14
+  wis: 15
+  cha: 15
+  none: []
+  naturalArmor: 5
+  speed: 20
+  speeds: 20 ft., fly 60 ft. (perfect)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: Aquan, Auran, Common, Ignan, Terran; telepathy 100 ft.
+  hpBase: 38
+  feats:
+    - feats.combat-casting
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.wind-stance
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - craft
+    - fly
+  skillRanks:
+    - 7
+    - 7
+    - 7
+  ranksTotal: 21
+  attacks:
+    - natural-attacks.slam-1d8
+    - creature-weapons.scimitar-1d8
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.scimitar-1d8'
+  - target: skills.appraise.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 11
+  - target: initiative.total
+    op: add
+    value: 4

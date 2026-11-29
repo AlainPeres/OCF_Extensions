@@ -1,0 +1,59 @@
+id: creatures.giant-flytrap
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.plant
+  hitDice: 13
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 18
+  con: 25
+  int: 1
+  wis: 12
+  cha: 6
+  none: []
+  naturalArmor: 10
+  speed: 10
+  speeds: 10 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision, tremorsense 60 ft.; poisonous bite can be deadly.
+  languages: ''
+  hpBase: 58
+  feats:
+    - feats.cleave
+    - feats.great-fortitude
+    - feats.improved-initiative
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-1d8
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - escapeArtist
+  skillRanks:
+    - 6
+    - 3
+    - 2
+  ranksTotal: 11
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 4

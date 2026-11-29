@@ -1,0 +1,81 @@
+id: creatures.drow-noble
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - elf
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.cleric
+  classLevels:
+    - 3
+  str: 12
+  dex: 17
+  con: 12
+  int: 10
+  wis: 17
+  cha: 12
+  none: []
+  naturalArmor: 0
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft.
+  languages: Elven, Undercommon (wood)
+  hpBase: 17
+  feats:
+    - feats.channel-smite
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - craft
+    - escapeArtist
+  skillRanks:
+    - 3
+    - 3
+    - 3
+  ranksTotal: 9
+  attacks:
+    - weapons.rapier
+    - weapons.crossbow-hand
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.rapier'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-hand'
+  - target: ac.armor
+    op: add
+    value: 6
+  - target: ac.shield
+    op: add
+    value: 2
+  - target: skills.climb.bonus
+    op: add
+    value: 5
+  - target: skills.craft.bonus
+    op: add
+    value: 5
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 9

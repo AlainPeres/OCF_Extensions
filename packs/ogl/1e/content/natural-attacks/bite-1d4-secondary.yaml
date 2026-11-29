@@ -1,0 +1,9 @@
+id: natural-attacks.bite-1d4-secondary
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d4
+  damageType: B, P, S
+  natural: secondary

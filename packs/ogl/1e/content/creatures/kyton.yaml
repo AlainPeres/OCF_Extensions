@@ -1,0 +1,81 @@
+id: creatures.kyton
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - evil
+    - extraplanar
+    - kyton
+    - lawful
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 17
+  con: 14
+  int: 11
+  wis: 12
+  cha: 12
+  none: []
+  naturalArmor: 4
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common, Infernal
+  hpBase: 44
+  feats:
+    - feats.alertness
+    - feats.blind-fight
+    - feats.improved-initiative
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.chain-2d4
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - craft
+    - escapeArtist
+    - intimidate
+    - perception
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 48
+  attacks:
+    - natural-attacks.chain-2d4
+  attackCounts:
+    - 4
+effects:
+  - target: ac.armor
+    op: add
+    value: 4
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.climb.bonus
+    op: add
+    value: 3
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3

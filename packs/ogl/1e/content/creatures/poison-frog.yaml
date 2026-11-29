@@ -1,0 +1,53 @@
+id: creatures.poison-frog
+type: creature
+fields:
+  cr: 1/2
+  xp: 200
+  alignment: neutral
+  size: tiny
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 2
+  dex: 12
+  con: 11
+  int: 1
+  wis: 9
+  cha: 10
+  none: []
+  naturalArmor: 0
+  speed: 10
+  speeds: 10 ft., swim 20 ft.
+  space: 2-1/2 ft.
+  reach: 0 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 4
+  feats:
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - stealth
+  skillRanks:
+    - 1
+    - 1
+    - 1
+  ranksTotal: 3
+  attacks: []
+  attackCounts: []
+effects:
+  - target: cmd.total
+    op: add
+    value: 2

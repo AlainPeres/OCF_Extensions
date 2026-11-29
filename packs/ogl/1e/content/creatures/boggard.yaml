@@ -1,0 +1,55 @@
+id: creatures.boggard
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 23
+  dex: 10
+  con: 17
+  int: 2
+  wis: 13
+  cha: 8
+  none: []
+  naturalArmor: 6
+  speed: 20
+  speeds: 20 ft., swim 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 22
+  feats:
+    - feats.improved-initiative
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 5
+  ranksTotal: 5
+  attacks:
+    - weapons.morningstar
+  attackCounts:
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.morningstar'

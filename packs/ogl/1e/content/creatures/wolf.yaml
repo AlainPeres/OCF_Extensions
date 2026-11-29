@@ -1,0 +1,52 @@
+id: creatures.wolf
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 2
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 15
+  con: 15
+  int: 2
+  wis: 12
+  cha: 6
+  none: []
+  naturalArmor: 2
+  speed: 50
+  speeds: 50 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 9
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 1
+    - 1
+    - 0
+  ranksTotal: 2
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1

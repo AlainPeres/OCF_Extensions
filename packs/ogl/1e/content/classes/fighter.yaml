@@ -239,7 +239,7 @@ choices:
       - 16
       - 18
       - 20
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     addAs: copy
     from:
       type: feat
@@ -272,7 +272,7 @@ choices:
       - 9
       - 13
       - 17
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     unique: weapon-groups
     from:
       type: classOption

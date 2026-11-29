@@ -1,0 +1,70 @@
+id: creatures.dire-wolverine
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 5
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 17
+  con: 17
+  int: 2
+  wis: 12
+  cha: 10
+  none: []
+  naturalArmor: 2
+  speed: 30
+  speeds: 30 ft., climb 10 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 17
+  feats:
+    - feats.improved-initiative
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - climb
+    - perception
+  skillRanks:
+    - 5
+    - 5
+  ranksTotal: 10
+  attacks:
+    - natural-attacks.claw-1d8
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: ac.deflection
+    op: add
+    value: 1
+  - target: saves.fort.total
+    op: add
+    value: 2
+  - target: saves.ref.total
+    op: add
+    value: -1
+  - target: saves.will.total
+    op: add
+    value: 1

@@ -1,0 +1,10 @@
+id: natural-attacks.short-bow-1d4
+type: weapon
+fields:
+  category: natural
+  use: ranged
+  damageSmall: 1d4
+  damageMedium: 1d4
+  damageType: B
+  natural: primary
+  range: 10

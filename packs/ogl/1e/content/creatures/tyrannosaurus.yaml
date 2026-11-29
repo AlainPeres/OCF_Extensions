@@ -1,0 +1,59 @@
+id: creatures.tyrannosaurus
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral
+  size: gargantuan
+  creatureType: creature-types.animal
+  hitDice: 18
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 32
+  dex: 13
+  con: 19
+  int: 2
+  wis: 15
+  cha: 10
+  none: []
+  naturalArmor: 14
+  speed: 30
+  speeds: 30 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: low-light vision, scent
+  languages: ''
+  hpBase: 81
+  feats:
+    - feats.bleeding-critical
+    - feats.critical-focus
+    - feats.diehard
+    - feats.endurance
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.run
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+  skillRanks:
+    - 18
+  ranksTotal: 18
+  attacks:
+    - natural-attacks.tail-4d6-secondary
+  attackCounts:
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 11

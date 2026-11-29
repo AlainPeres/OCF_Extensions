@@ -1,0 +1,10 @@
+id: natural-attacks.spit-acid-10d6
+type: weapon
+fields:
+  category: natural
+  use: ranged
+  damageSmall: 10d6
+  damageMedium: 10d6
+  damageType: B
+  natural: primary
+  range: 10

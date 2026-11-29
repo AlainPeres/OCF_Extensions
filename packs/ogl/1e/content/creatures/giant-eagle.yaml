@@ -1,0 +1,61 @@
+id: creatures.giant-eagle
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral-good
+  size: large
+  creatureType: creature-types.magical-beast
+  hitDice: 4
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 17
+  con: 12
+  int: 10
+  wis: 15
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 10
+  speeds: 10 ft., fly 80 ft. (average)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Auran (cannot speak)
+  hpBase: 22
+  feats:
+    - feats.alertness
+    - monster-feats.flyby-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - senseMotive
+  skillRanks:
+    - 4
+    - 4
+    - 0
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.claw-1d8
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 4
+  - target: initiative.total
+    op: add
+    value: 3

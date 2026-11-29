@@ -1,0 +1,83 @@
+id: creatures.adult-copper-dragon
+type: creature
+fields:
+  cr: '12'
+  xp: 19200
+  alignment: chaotic-good
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 15
+  subtypes:
+    - earth
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 25
+  dex: 12
+  con: 21
+  int: 18
+  wis: 19
+  cha: 18
+  none: []
+  naturalArmor: 19
+  speed: 40
+  speeds: 40 ft., fly 200 ft. (poor); climb stone
+  space: 10 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: Common, Draconic, Elven, Gnome, Halfling
+  hpBase: 97
+  feats:
+    - feats.combat-expertise
+    - feats.greater-trip
+    - feats.improved-initiative
+    - feats.improved-trip
+    - feats.power-attack
+    - feats.vital-strike
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - craft
+    - diplomacy
+    - fly
+    - perception
+    - perform
+    - senseMotive
+    - spellcraft
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 15
+    - 15
+    - 15
+    - 11
+    - 15
+    - 15
+    - 15
+    - 15
+    - 15
+    - 15
+  ranksTotal: 146
+  attacks:
+    - natural-attacks.bite-2d6
+    - natural-attacks.claw-1d8
+    - natural-attacks.wing-1d6-secondary
+    - natural-attacks.tail-1d8-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.craft.bonus
+    op: add
+    value: 6

@@ -1,0 +1,87 @@
+id: creatures.ancient-gold-dragon
+type: creature
+fields:
+  cr: '20'
+  xp: 307200
+  alignment: lawful-good
+  size: gargantuan
+  creatureType: creature-types.dragon
+  hitDice: 26
+  subtypes:
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 39
+  dex: 8
+  con: 27
+  int: 24
+  wis: 25
+  cha: 24
+  none: []
+  naturalArmor: 34
+  speed: 60
+  speeds: 60 ft., fly 250 ft. (poor), swim 60 ft.
+  space: 15 ft.
+  reach: 10 ft.
+  senses: dragon senses
+  languages: Celestial, Common, Draconic, 5 more
+  hpBase: 169
+  feats:
+    - feats.alertness
+    - feats.critical-focus
+    - feats.extend-spell
+    - feats.iron-will
+    - monster-feats.multiattack
+    - feats.power-attack
+    - feats.quicken-spell
+    - feats.stunning-critical
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-2d8-secondary
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - fly
+    - heal
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - swim
+  skillRanks:
+    - 26
+    - 17
+    - 26
+    - 26
+    - 26
+    - 26
+    - 26
+    - 26
+  ranksTotal: 199
+  attacks:
+    - natural-attacks.bite-2d8-secondary
+    - natural-attacks.claw-2d6-secondary
+    - natural-attacks.wing-1d8-secondary
+    - natural-attacks.tail-2d6-secondary
+  attackCounts:
+    - 1
+    - 2
+    - 2
+    - 1
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 8

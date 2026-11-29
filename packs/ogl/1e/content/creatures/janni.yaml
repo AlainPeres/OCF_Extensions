@@ -1,0 +1,92 @@
+id: creatures.janni
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 6
+  subtypes:
+    - native
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 16
+  dex: 15
+  con: 12
+  int: 14
+  wis: 15
+  cha: 13
+  none: []
+  naturalArmor: 1
+  speed: 20
+  speeds: 20 ft., fly 20 ft. (perfect); 30 ft., fly 15 ft. (perfect) in chainmail
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: "Common, one elemental language (Aquan, Auran, Ignan, or Terran), one planar language
+    (Abyssal, Celestial, or Infernal); telepathy 100 ft. called sheikhs or amirs, have 9 Hit Dice,
+    Strength 19, and Intelligence 18, and gain the following spell-like abilities: 3/day— augury,
+    detect magic, and divination . A noble janni's caster level for its spell-like abilities is
+    12th. Noble jann are CR 7."
+  hpBase: 33
+  feats:
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.mobility
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - appraise
+    - craft
+    - fly
+    - perception
+    - ride
+    - senseMotive
+    - spellcraft
+    - stealth
+  skillRanks:
+    - 6
+    - 6
+    - 6
+    - 6
+    - 4
+    - 6
+    - 6
+    - 1
+  ranksTotal: 41
+  attacks:
+    - weapons.scimitar
+    - weapons.longbow-composite
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.scimitar'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longbow-composite'
+  - target: ac.armor
+    op: add
+    value: 6
+  - target: skills.appraise.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 6
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3

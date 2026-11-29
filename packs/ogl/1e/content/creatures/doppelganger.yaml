@@ -1,0 +1,66 @@
+id: creatures.doppelganger
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.monstrous-humanoid
+  hitDice: 4
+  subtypes:
+    - shapechanger
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 13
+  con: 12
+  int: 13
+  wis: 14
+  cha: 13
+  none: []
+  naturalArmor: 4
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 22
+  feats:
+    - feats.dodge
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - disguise
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 4
+    - 3
+    - 4
+    - 4
+    - 4
+    - 1
+  ranksTotal: 20
+  attacks:
+    - natural-attacks.claw-1d8
+  attackCounts:
+    - 2
+effects:
+  - target: skills.bluff.bonus
+    op: add
+    value: 4
+  - target: skills.disguise.bonus
+    op: add
+    value: 4

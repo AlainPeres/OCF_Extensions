@@ -1,0 +1,51 @@
+id: creatures.small-air-elemental
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: small
+  creatureType: creature-types.outsider
+  hitDice: 2
+  subtypes:
+    - air
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 17
+  con: 12
+  int: 4
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 3
+  speed: 0
+  speeds: fly 100 ft. (perfect)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 11
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: initiative.total
+    op: add
+    value: 4

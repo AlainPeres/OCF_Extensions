@@ -1,0 +1,94 @@
+id: creatures.night-hag
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: neutral-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 19
+  con: 22
+  int: 18
+  wis: 16
+  cha: 17
+  none: []
+  naturalArmor: 11
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Celestial, Common, Infernal
+  hpBase: 44
+  feats:
+    - feats.alertness
+    - feats.combat-casting
+    - feats.deceitful
+    - feats.mounted-combat
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - diplomacy
+    - disguise
+    - intimidate
+    - knowledgeArcana
+    - knowledgePlanes
+    - perception
+    - ride
+    - senseMotive
+    - spellcraft
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 80
+  attacks:
+    - natural-attacks.claw-1d4
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 2
+    - 1
+effects:
+  - target: skills.disguise.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.ride.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: saves.fort.total
+    op: add
+    value: 2
+  - target: saves.ref.total
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 2

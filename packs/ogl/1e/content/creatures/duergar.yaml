@@ -1,0 +1,76 @@
+id: creatures.duergar
+type: creature
+fields:
+  cr: 1/3
+  xp: 135
+  alignment: lawful-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 0
+  subtypes:
+    - dwarf
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  classes:
+    - classes.warrior
+  classLevels:
+    - 1
+  str: 12
+  dex: 9
+  con: 15
+  int: 10
+  wis: 13
+  cha: 4
+  none: []
+  naturalArmor: 0
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 120 ft
+  languages: Common, Dwarven, Undercommon
+  hpBase: 4
+  feats: []
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - weapons.warhammer
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - intimidate
+    - stealth
+  skillRanks:
+    - 1
+    - 0
+  ranksTotal: 1
+  attacks:
+    - weapons.warhammer
+    - weapons.crossbow-light
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.warhammer'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.crossbow-light'
+  - target: ac.armor
+    op: add
+    value: 6
+  - target: ac.shield
+    op: add
+    value: 2
+  - target: skills.intimidate.bonus
+    op: add
+    value: -1
+  - target: skills.stealth.bonus
+    op: add
+    value: -1

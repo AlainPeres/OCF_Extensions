@@ -1,0 +1,5 @@
+id: monster-feats.ability-focus
+type: feat
+fields:
+  category: general
+  repeatable: true

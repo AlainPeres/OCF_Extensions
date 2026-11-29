@@ -1,0 +1,98 @@
+id: creatures.babau
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.outsider
+  hitDice: 7
+  subtypes:
+    - chaotic
+    - demon
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 13
+  con: 20
+  int: 14
+  wis: 13
+  cha: 16
+  none: []
+  naturalArmor: 8
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: Abyssal, Celestial, Draconic; telepathy 100 ft.
+  hpBase: 38
+  feats:
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - stealth
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - disableDevice
+    - escapeArtist
+    - perception
+    - senseMotive
+    - sleightOfHand
+    - stealth
+  skillRanks:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  ranksTotal: 56
+  attacks:
+    - natural-attacks.claw-1d6
+    - natural-attacks.bite-1d6
+    - weapons.longspear
+    - natural-attacks.bite-1d6-secondary
+  attackCounts:
+    - 2
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.longspear'
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.disableDevice.bonus
+    op: add
+    value: 3
+  - target: skills.escapeArtist.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 8
+  - target: skills.sleightOfHand.bonus
+    op: add
+    value: 3
+  - target: skills.stealth.bonus
+    op: add
+    value: 8

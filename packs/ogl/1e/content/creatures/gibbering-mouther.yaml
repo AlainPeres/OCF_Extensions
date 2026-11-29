@@ -1,0 +1,58 @@
+id: creatures.gibbering-mouther
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.aberration
+  hitDice: 4
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 17
+  con: 24
+  int: 4
+  wis: 13
+  cha: 12
+  none: []
+  naturalArmor: 6
+  speed: 10
+  speeds: 10 ft., swim 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: all-around vision, darkvision 60 ft.
+  languages: ''
+  hpBase: 18
+  feats:
+    - feats.weapon-finesse
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.bite-1d4
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 4
+    - 4
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 6
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 4
+  - target: skills.swim.bonus
+    op: add
+    value: 1

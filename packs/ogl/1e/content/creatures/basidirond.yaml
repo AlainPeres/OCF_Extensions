@@ -1,0 +1,45 @@
+id: creatures.basidirond
+type: creature
+fields:
+  cr: '5'
+  xp: 1600
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.plant
+  hitDice: 7
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 13
+  con: 16
+  int: 10
+  wis: 11
+  cha: 1
+  none:
+    - int
+  naturalArmor: 7
+  speed: 20
+  speeds: 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: low-light vision, tremorsense
+  languages: ''
+  hpBase: 31
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-1d8
+  attackCounts:
+    - 1

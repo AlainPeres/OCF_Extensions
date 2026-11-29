@@ -1,0 +1,62 @@
+id: creatures.treant
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: neutral-good
+  size: huge
+  creatureType: creature-types.plant
+  hitDice: 12
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 29
+  dex: 8
+  con: 21
+  int: 12
+  wis: 16
+  cha: 13
+  none: []
+  naturalArmor: 14
+  speed: 40
+  speeds: 40 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: Common, Sylvan, Treant
+  hpBase: 54
+  feats:
+    - feats.alertness
+    - feats.improved-sunder
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - diplomacy
+    - intimidate
+    - knowledgeNature
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 8
+    - 8
+    - 8
+    - 4
+    - 4
+    - 0
+  ranksTotal: 32
+  attacks:
+    - natural-attacks.claw-2d4
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 2
+    - 1

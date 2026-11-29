@@ -1,0 +1,76 @@
+id: creatures.bebilith
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: chaotic-evil
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 12
+  subtypes:
+    - chaotic
+    - evil
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 28
+  dex: 12
+  con: 24
+  int: 11
+  wis: 13
+  cha: 13
+  none: []
+  naturalArmor: 13
+  speed: 40
+  speeds: 40 ft., climb 20 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft., scent
+  languages: Abyssal (cannot speak); telepathy 100 ft.
+  hpBase: 66
+  feats:
+    - feats.cleave
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - perception
+    - senseMotive
+    - stealth
+    - survival
+  skillRanks:
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.climb.bonus
+    op: add
+    value: 11
+  - target: skills.stealth.bonus
+    op: add
+    value: 8
+  - target: skills.survival.bonus
+    op: add
+    value: 3

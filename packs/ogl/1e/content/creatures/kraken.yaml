@@ -1,0 +1,78 @@
+id: creatures.kraken
+type: creature
+fields:
+  cr: '18'
+  xp: 153600
+  alignment: neutral-evil
+  size: gargantuan
+  creatureType: creature-types.magical-beast
+  hitDice: 20
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 30
+  dex: 10
+  con: 29
+  int: 21
+  wis: 20
+  cha: 21
+  none: []
+  naturalArmor: 26
+  speed: 10
+  speeds: 10 ft., swim 40 ft., jet 280 ft.
+  space: 20 ft.
+  reach: 20 ft.
+  senses: darkvision 120 ft., low-light vision
+  languages: Aquan, Common
+  hpBase: 110
+  feats:
+    - feats.bleeding-critical
+    - feats.blind-fight
+    - feats.cleave
+    - feats.combat-expertise
+    - feats.critical-focus
+    - feats.improved-initiative
+    - feats.improved-trip
+    - monster-feats.multiattack
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.arm-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - intimidate
+    - knowledgeGeography
+    - knowledgeNature
+    - perception
+    - stealth
+    - swim
+    - useMagicDevice
+  skillRanks:
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+    - 20
+  ranksTotal: 140
+  attacks:
+    - natural-attacks.arm-2d6
+    - natural-attacks.tentacle-1d8-secondary
+    - natural-attacks.bite-2d8
+  attackCounts:
+    - 2
+    - 8
+    - 1
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 8

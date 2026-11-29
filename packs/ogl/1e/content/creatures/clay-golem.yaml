@@ -1,0 +1,46 @@
+id: creatures.clay-golem
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.construct
+  hitDice: 13
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 24
+  dex: 9
+  con: 10
+  int: 10
+  wis: 11
+  cha: 1
+  none:
+    - con
+    - int
+  naturalArmor: 16
+  speed: 20
+  speeds: 20 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: ''
+  hpBase: 71
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames: []
+  skillRanks: []
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.slam-2d10
+  attackCounts:
+    - 2

@@ -1,0 +1,45 @@
+id: creatures.giant-lacewing
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.vermin
+  hitDice: 10
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 24
+  dex: 16
+  con: 19
+  int: 10
+  wis: 11
+  cha: 10
+  none:
+    - int
+  naturalArmor: 8
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision
+  languages: ''
+  hpBase: 45
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+  skillRanks:
+    - 6
+  ranksTotal: 6
+  attacks: []
+  attackCounts: []

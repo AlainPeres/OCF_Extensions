@@ -1,0 +1,51 @@
+id: creatures.fire-beetle
+type: creature
+fields:
+  cr: 1/3
+  xp: 135
+  alignment: neutral
+  size: small
+  creatureType: creature-types.vermin
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 11
+  con: 11
+  int: 10
+  wis: 10
+  cha: 7
+  none:
+    - int
+  naturalArmor: 1
+  speed: 20
+  speeds: 20 ft., fly 20 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision
+  languages: ''
+  hpBase: 4
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+  skillRanks:
+    - 0
+  ranksTotal: 0
+  attacks:
+    - natural-attacks.bite-2d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: -4

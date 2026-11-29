@@ -1,0 +1,74 @@
+id: creatures.greater-shadow
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 9
+  subtypes:
+    - incorporeal
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 15
+  con: 17
+  int: 4
+  wis: 12
+  cha: 13
+  none: []
+  naturalArmor: 0
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: Common (cannot speak)
+  hpBase: 49
+  feats:
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - survival
+  skillRanks:
+    - 6
+    - 6
+    - 9
+  ranksTotal: 21
+  attacks: []
+  attackCounts: []
+effects:
+  - target: ac.dodge
+    op: add
+    value: 4
+  - target: ac.deflection
+    op: add
+    value: 2
+  - target: saves.fort.total
+    op: add
+    value: 1
+  - target: saves.ref.total
+    op: add
+    value: 3
+  - target: saves.will.total
+    op: add
+    value: -2
+  - target: initiative.total
+    op: add
+    value: -1
+  - target: cmd.total
+    op: add
+    value: -6

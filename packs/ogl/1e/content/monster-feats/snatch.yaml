@@ -1,0 +1,5 @@
+id: monster-feats.snatch
+type: feat
+fields:
+  category: general
+  repeatable: false

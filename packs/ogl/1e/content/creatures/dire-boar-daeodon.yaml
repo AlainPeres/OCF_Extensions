@@ -1,0 +1,59 @@
+id: creatures.dire-boar-daeodon
+type: creature
+fields:
+  cr: '4'
+  xp: 1200
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 3
+  subtypes:
+    - boggard
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 9
+  con: 14
+  int: 8
+  wis: 11
+  cha: 10
+  none: []
+  naturalArmor: 3
+  speed: 40
+  speeds: 40 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Boggard
+  hpBase: 13
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - stealth
+    - swim
+  skillRanks:
+    - 3
+    - 0
+    - 3
+  ranksTotal: 6
+  attacks:
+    - natural-attacks.gore-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: ac.armor
+    op: add
+    value: 2
+  - target: skills.swim.bonus
+    op: add
+    value: 5

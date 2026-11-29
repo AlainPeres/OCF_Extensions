@@ -1,0 +1,20 @@
+id: creature-weapons.longspear-1d6
+type: weapon
+fields:
+  category: simple
+  use: two-handed
+  damageSmall: 1d6
+  damageMedium: 1d6
+  threat: 20
+  multiplier: 3
+  range: 0
+  damageType: P
+  weight: 9
+  cost: 5
+tags:
+  - simple
+  - melee
+  - two-handed
+  - brace
+  - reach
+  - group.spears

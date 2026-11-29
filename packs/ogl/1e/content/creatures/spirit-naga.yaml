@@ -1,0 +1,74 @@
+id: creatures.spirit-naga
+type: creature
+fields:
+  cr: '9'
+  xp: 6400
+  alignment: chaotic-evil
+  size: large
+  creatureType: creature-types.aberration
+  hitDice: 10
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 18
+  dex: 20
+  con: 21
+  int: 12
+  wis: 17
+  cha: 17
+  none: []
+  naturalArmor: 9
+  speed: 40
+  speeds: 40 ft., swim 20 ft. Poison (Ex) Bite—injury or spit—contact; save
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Abyssal, Common
+  hpBase: 45
+  feats:
+    - monster-feats.ability-focus
+    - feats.combat-casting
+    - feats.eschew-materials
+    - feats.lightning-reflexes
+    - feats.stealthy
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - escapeArtist
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - spellcraft
+    - stealth
+    - swim
+  skillRanks:
+    - 10
+    - 3
+    - 3
+    - 10
+    - 10
+    - 7
+    - 9
+    - 5
+  ranksTotal: 57
+  attacks:
+    - natural-attacks.bite-2d6
+  attackCounts:
+    - 1
+effects:
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.perception.bonus
+    op: add
+    value: 3

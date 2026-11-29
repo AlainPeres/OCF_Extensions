@@ -1,0 +1,72 @@
+id: creatures.will-o-wisp
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: chaotic-evil
+  size: small
+  creatureType: creature-types.aberration
+  hitDice: 9
+  subtypes:
+    - air
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 1
+  dex: 29
+  con: 10
+  int: 15
+  wis: 16
+  cha: 14
+  none: []
+  naturalArmor: 0
+  speed: 0
+  speeds: fly 50 ft. (perfect)
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Aklo, Common
+  hpBase: 40
+  feats:
+    - feats.alertness
+    - feats.blind-fight
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - escapeArtist
+    - fly
+    - perception
+    - stealth
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 7
+    - 9
+  ranksTotal: 52
+  attacks:
+    - natural-attacks.shock-2d8
+  attackCounts:
+    - 1
+effects:
+  - target: ac.dodge
+    op: add
+    value: -1
+  - target: ac.deflection
+    op: add
+    value: 5
+  - target: skills.fly.bonus
+    op: add
+    value: 8

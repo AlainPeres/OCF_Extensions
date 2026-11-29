@@ -1,0 +1,75 @@
+id: creatures.neothelid
+type: creature
+fields:
+  cr: '15'
+  xp: 51200
+  alignment: chaotic-evil
+  size: gargantuan
+  creatureType: creature-types.aberration
+  hitDice: 20
+  subtypes: []
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 30
+  dex: 7
+  con: 24
+  int: 16
+  wis: 15
+  cha: 21
+  none: []
+  naturalArmor: 26
+  speed: 30
+  speeds: 30 ft., fly 60 ft. (good)
+  space: 20 ft.
+  reach: 20 ft.
+  senses: blindsight 100 ft., trace teleport 60 ft.
+  languages: Aklo, Terran, Undercommon; telepathy 100 ft. Neothelid Its slime-drenched length coiled
+    upon itself in a shuddering mountain, this huge worm's tentacled head rises like a snake's.
+  hpBase: 90
+  feats:
+    - feats.cleave
+    - feats.great-cleave
+    - feats.great-fortitude
+    - feats.improved-bull-rush
+    - feats.improved-initiative
+    - feats.improved-overrun
+    - feats.iron-will
+    - feats.power-attack
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.tongue-3d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - climb
+    - diplomacy
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - spellcraft
+  skillRanks:
+    - 20
+    - 20
+    - 20
+    - 1
+    - 20
+    - 20
+    - 20
+    - 20
+  ranksTotal: 141
+  attacks:
+    - natural-attacks.tongue-3d6
+  attackCounts:
+    - 4
+effects:
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3

@@ -1,0 +1,17 @@
+id: creature-weapons.dart-1d3
+type: weapon
+fields:
+  category: simple
+  use: ranged
+  damageSmall: 1d3
+  damageMedium: 1d3
+  threat: 20
+  multiplier: 2
+  range: 20
+  damageType: P
+  weight: 0.5
+  cost: 0.5
+tags:
+  - simple
+  - ranged
+  - group.thrown

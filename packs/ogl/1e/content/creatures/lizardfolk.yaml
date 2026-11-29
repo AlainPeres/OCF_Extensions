@@ -1,0 +1,77 @@
+id: creatures.lizardfolk
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 2
+  subtypes:
+    - reptilian
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 13
+  dex: 10
+  con: 13
+  int: 9
+  wis: 10
+  cha: 10
+  none: []
+  naturalArmor: 5
+  speed: 30
+  speeds: 30 ft., swim 15 ft.
+  space: 10 ft.
+  reach: 5 ft.
+  senses: low-light vision, scent
+  languages: Draconic
+  hpBase: 9
+  feats: []
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats:
+    - feats.skill-focus
+  skillPicks:
+    - perception
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - perception
+    - swim
+  skillRanks:
+    - 2
+    - 0
+    - 2
+  ranksTotal: 4
+  attacks:
+    - weapons.morningstar
+    - natural-attacks.claw-1d4
+    - natural-attacks.bite-1d4
+    - weapons.javelin
+  attackCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.morningstar'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.javelin'
+  - target: ac.shield
+    op: add
+    value: 2
+  - target: skills.perception.bonus
+    op: add
+    value: -2
+  - target: skills.swim.bonus
+    op: add
+    value: 7

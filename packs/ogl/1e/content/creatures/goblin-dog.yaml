@@ -1,0 +1,50 @@
+id: creatures.goblin-dog
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: neutral
+  size: medium
+  creatureType: creature-types.animal
+  hitDice: 1
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 15
+  dex: 14
+  con: 15
+  int: 2
+  wis: 12
+  cha: 8
+  none: []
+  naturalArmor: 1
+  speed: 50
+  speeds: 50 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: ": Goblins begin play speaking Goblin. Goblins with high Intelligence scores can choose
+    any of these bonus languages: Common, Draconic, Dwarven, Gnoll, Gnome, Halfling, Orc. Goblin Dog
+    This mangy canine's face has the same flat nose, beady eyes, and protruding teeth as a rat grown
+    grotesquely large."
+  hpBase: 4
+  feats:
+    - feats.toughness
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - stealth
+  skillRanks:
+    - 1
+  ranksTotal: 1
+  attacks:
+    - natural-attacks.bite-1d6
+  attackCounts:
+    - 1

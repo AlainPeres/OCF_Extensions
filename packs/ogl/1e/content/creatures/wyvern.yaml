@@ -1,0 +1,63 @@
+id: creatures.wyvern
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: neutral
+  size: large
+  creatureType: creature-types.dragon
+  hitDice: 7
+  subtypes: []
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 12
+  con: 18
+  int: 7
+  wis: 12
+  cha: 9
+  none: []
+  naturalArmor: 9
+  speed: 20
+  speeds: 20 ft., fly 60 ft. (poor)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., low-light vision, scent
+  languages: Draconic
+  hpBase: 45
+  feats:
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - perception
+    - senseMotive
+    - stealth
+  skillRanks:
+    - 3
+    - 7
+    - 7
+    - 7
+  ranksTotal: 24
+  attacks:
+    - natural-attacks.sting-1d6
+    - natural-attacks.bite-2d6
+    - natural-attacks.wing-1d6-secondary
+  attackCounts:
+    - 1
+    - 1
+    - 2
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 7

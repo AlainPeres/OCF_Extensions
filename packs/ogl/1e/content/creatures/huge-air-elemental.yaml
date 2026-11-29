@@ -1,0 +1,72 @@
+id: creatures.huge-air-elemental
+type: creature
+fields:
+  cr: '7'
+  xp: 3200
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 10
+  subtypes:
+    - air
+    - elemental
+    - extraplanar
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 22
+  dex: 29
+  con: 18
+  int: 6
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 4
+  speed: 0
+  speeds: fly 100 ft. (perfect)
+  space: 15 ft.
+  reach: 15 ft.
+  senses: darkvision 60 ft.
+  languages: ''
+  hpBase: 55
+  feats:
+    - feats.combat-reflexes
+    - feats.dodge
+    - monster-feats.flyby-attack
+    - feats.improved-initiative
+    - feats.mobility
+    - feats.weapon-finesse
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - escapeArtist
+    - fly
+    - knowledgePlanes
+    - perception
+    - stealth
+  skillRanks:
+    - 6
+    - 6
+    - 10
+    - 4
+    - 8
+    - 7
+  ranksTotal: 41
+  attacks:
+    - natural-attacks.slam-2d6
+  attackCounts:
+    - 2
+effects:
+  - target: skills.fly.bonus
+    op: add
+    value: 6
+  - target: saves.will.total
+    op: add
+    value: 2

@@ -1,0 +1,65 @@
+id: creatures.allip
+type: creature
+fields:
+  cr: '3'
+  xp: 800
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.undead
+  hitDice: 4
+  subtypes:
+    - incorporeal
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 10
+  dex: 12
+  con: 10
+  int: 11
+  wis: 11
+  cha: 16
+  none:
+    - str
+    - con
+  naturalArmor: 0
+  speed: 0
+  speeds: ''
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft.
+  languages: Common
+  hpBase: 18
+  feats:
+    - feats.improved-initiative
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - fly
+    - intimidate
+    - perception
+    - stealth
+  skillRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+  ranksTotal: 16
+  attacks: []
+  attackCounts: []
+effects:
+  - target: ac.deflection
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 8
+  - target: cmb.total
+    op: add
+    value: -1

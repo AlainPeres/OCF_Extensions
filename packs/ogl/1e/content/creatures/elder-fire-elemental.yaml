@@ -1,0 +1,68 @@
+id: creatures.elder-fire-elemental
+type: creature
+fields:
+  cr: '11'
+  xp: 12800
+  alignment: neutral
+  size: huge
+  creatureType: creature-types.outsider
+  hitDice: 16
+  subtypes:
+    - elemental
+    - extraplanar
+    - fire
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 26
+  dex: 29
+  con: 18
+  int: 10
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 8
+  speed: 60
+  speeds: 60 ft.
+  space: 15 ft.
+  reach: 15 ft.
+  senses: ''
+  languages: ''
+  hpBase: 88
+  feats:
+    - feats.blind-fight
+    - feats.combat-reflexes
+    - feats.dodge
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.mobility
+    - feats.spring-attack
+    - feats.weapon-finesse
+    - feats.wind-stance
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - climb
+    - escapeArtist
+    - intimidate
+    - knowledgePlanes
+    - perception
+  skillRanks:
+    - 14
+    - 12
+    - 12
+    - 15
+    - 7
+    - 13
+  ranksTotal: 73
+  attacks:
+    - natural-attacks.slam-2d8
+  attackCounts:
+    - 2

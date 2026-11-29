@@ -1,0 +1,55 @@
+id: creatures.shark
+type: creature
+fields:
+  cr: '2'
+  xp: 600
+  alignment: neutral
+  size: large
+  creatureType: creature-types.animal
+  hitDice: 4
+  subtypes:
+    - aquatic
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 17
+  dex: 12
+  con: 13
+  int: 1
+  wis: 12
+  cha: 2
+  none: []
+  naturalArmor: 4
+  speed: 40
+  speeds: 40 ft., climb 20 ft., swim 20 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: blindsense 30 ft., keen scent
+  languages: ''
+  hpBase: 18
+  feats:
+    - feats.great-fortitude
+    - feats.improved-initiative
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - swim
+  skillRanks:
+    - 4
+    - 4
+  ranksTotal: 8
+  attacks:
+    - natural-attacks.bite-1d4
+  attackCounts:
+    - 1
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 1

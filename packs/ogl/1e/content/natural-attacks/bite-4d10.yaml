@@ -1,0 +1,9 @@
+id: natural-attacks.bite-4d10
+type: weapon
+fields:
+  category: natural
+  use: light
+  damageSmall: 4d10
+  damageMedium: 4d10
+  damageType: B, P, S
+  natural: primary

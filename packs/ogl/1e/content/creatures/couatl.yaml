@@ -1,0 +1,90 @@
+id: creatures.couatl
+type: creature
+fields:
+  cr: '10'
+  xp: 9600
+  alignment: lawful-good
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 12
+  subtypes:
+    - native
+  goodFort: false
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 20
+  dex: 16
+  con: 20
+  int: 17
+  wis: 19
+  cha: 17
+  none: []
+  naturalArmor: 9
+  speed: 20
+  speeds: 20 ft., fly 60 ft. (good)
+  space: 10 ft.
+  reach: 5 ft.
+  senses: darkvision 60 ft., detect chaos/evil/good/law
+  languages: Celestial, Common, Draconic; telepathy 100 ft.
+  hpBase: 66
+  feats:
+    - feats.alertness
+    - feats.dodge
+    - feats.empower-spell
+    - feats.eschew-materials
+    - feats.improved-initiative
+    - feats.iron-will
+    - feats.lightning-reflexes
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - fly
+    - knowledgeArcana
+    - knowledgeReligion
+    - perception
+    - senseMotive
+    - spellcraft
+    - survival
+    - useMagicDevice
+  skillRanks:
+    - 12
+    - 3
+    - 12
+    - 12
+    - 6
+    - 9
+    - 12
+    - 6
+    - 12
+    - 12
+    - 12
+  ranksTotal: 108
+  attacks:
+    - natural-attacks.bite-1d8
+  attackCounts:
+    - 1
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 3
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+  - target: skills.fly.bonus
+    op: add
+    value: 7
+  - target: skills.perception.bonus
+    op: add
+    value: 2
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 3

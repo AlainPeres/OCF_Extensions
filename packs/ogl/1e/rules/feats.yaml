@@ -83,6 +83,8 @@ fields:
 
   # The feats the attack and the defenses read: how many of each the character holds.
   feat.powerAttack: { type: integer, formula: 0 }
+  # Multiattack (a monster feat): secondary natural attacks at −2, not −5.
+  feat.multiattack: { type: integer, formula: 0 }
   feat.deadlyAim: { type: integer, formula: 0 }
   feat.combatExpertise: { type: integer, formula: 0 }
   feat.pointBlank: { type: integer, formula: 0 }

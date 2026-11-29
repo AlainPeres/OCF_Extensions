@@ -132,7 +132,7 @@ choices:
       - 12
       - 15
       - 18
-    when: self.level >= slot
+    when: (self.level >= slot) && !creature.sheet
     unique: mercies
     from:
       type: classOption
@@ -140,7 +140,7 @@ choices:
     eligible: self.level >= item.minLevel
     recommend: options[0]
   - id: divine-bond
-    when: self.level >= 5
+    when: (self.level >= 5) && !creature.sheet
     from:
       items:
         - options.bond-divine-weapon

@@ -1,0 +1,99 @@
+id: creatures.ogre-mage
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: lawful-evil
+  size: large
+  creatureType: creature-types.outsider
+  hitDice: 8
+  subtypes:
+    - giant
+    - native
+    - oni
+    - shapechanger
+  goodFort: true
+  goodRef: false
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 24
+  dex: 17
+  con: 23
+  int: 14
+  wis: 14
+  cha: 17
+  none: []
+  naturalArmor: 5
+  speed: 40
+  speeds: 40 ft., fly 60 ft. (good)
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common, Giant
+  hpBase: 44
+  feats:
+    - feats.combat-expertise
+    - feats.combat-reflexes
+    - feats.improved-initiative
+    - feats.iron-will
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - disguise
+    - fly
+    - intimidate
+    - knowledgeArcana
+    - perception
+    - senseMotive
+    - spellcraft
+    - useMagicDevice
+  skillRanks:
+    - 8
+    - 8
+    - 4
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+    - 8
+  ranksTotal: 68
+  attacks:
+    - creature-weapons.greatsword-3d6
+    - creature-weapons.longbow-composite-2d6
+  attackCounts:
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.greatsword-3d6'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@creature-weapons.longbow-composite-2d6'
+  - target: ac.armor
+    op: add
+    value: 4
+  - target: skills.disguise.bonus
+    op: add
+    value: 3
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+  - target: skills.knowledgeArcana.bonus
+    op: add
+    value: 3
+  - target: skills.spellcraft.bonus
+    op: add
+    value: 3
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 3

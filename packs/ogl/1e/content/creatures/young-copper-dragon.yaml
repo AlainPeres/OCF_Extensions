@@ -1,0 +1,68 @@
+id: creatures.young-copper-dragon
+type: creature
+fields:
+  cr: '8'
+  xp: 4800
+  alignment: chaotic-good
+  size: medium
+  creatureType: creature-types.dragon
+  hitDice: 9
+  subtypes:
+    - earth
+  goodFort: true
+  goodRef: true
+  goodWill: true
+  classes: []
+  classLevels: []
+  str: 19
+  dex: 14
+  con: 17
+  int: 14
+  wis: 15
+  cha: 14
+  none: []
+  naturalArmor: 10
+  speed: 40
+  speeds: 40 ft., fly 150 ft. (average); climb stone slow breath
+  space: 5 ft.
+  reach: 5 ft.
+  senses: ''
+  languages: ''
+  hpBase: 58
+  feats:
+    - feats.combat-expertise
+    - feats.improved-initiative
+    - feats.improved-trip
+  weaponFeats:
+    - feats.improved-critical
+  weaponPicks:
+    - natural-attacks.bite-1d8
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - bluff
+    - craft
+    - fly
+    - perception
+    - perform
+    - senseMotive
+    - stealth
+    - useMagicDevice
+  skillRanks:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  ranksTotal: 72
+  attacks:
+    - natural-attacks.bite-1d8
+    - natural-attacks.claw-1d6
+  attackCounts:
+    - 1
+    - 2

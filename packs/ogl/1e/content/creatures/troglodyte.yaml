@@ -1,0 +1,68 @@
+id: creatures.troglodyte
+type: creature
+fields:
+  cr: '1'
+  xp: 400
+  alignment: chaotic-evil
+  size: medium
+  creatureType: creature-types.humanoid
+  hitDice: 2
+  subtypes:
+    - reptilian
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 12
+  dex: 9
+  con: 14
+  int: 8
+  wis: 11
+  cha: 11
+  none: []
+  naturalArmor: 6
+  speed: 30
+  speeds: 30 ft.
+  space: 5 ft.
+  reach: 5 ft.
+  senses: darkvision 90 ft.
+  languages: Draconic
+  hpBase: 9
+  feats:
+    - feats.great-fortitude
+  weaponFeats: []
+  weaponPicks: []
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - stealth
+  skillRanks:
+    - 2
+  ranksTotal: 2
+  attacks:
+    - weapons.club
+    - natural-attacks.claw-1d4-secondary
+    - natural-attacks.bite-1d4-secondary
+    - natural-attacks.bite-1d4
+    - weapons.javelin
+  attackCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+effects:
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.club'
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      formula: '@weapons.javelin'
+  - target: skills.stealth.bonus
+    op: add
+    value: 4

@@ -1,0 +1,56 @@
+id: creatures.shambling-mound
+type: creature
+fields:
+  cr: '6'
+  xp: 2400
+  alignment: neutral
+  size: large
+  creatureType: creature-types.plant
+  hitDice: 9
+  subtypes: []
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  classes: []
+  classLevels: []
+  str: 21
+  dex: 10
+  con: 17
+  int: 7
+  wis: 10
+  cha: 9
+  none: []
+  naturalArmor: 10
+  speed: 20
+  speeds: 20 ft., swim 20 ft.
+  space: 10 ft.
+  reach: 10 ft.
+  senses: darkvision 60 ft., low-light vision
+  languages: Common, Sylvan (cannot speak)
+  hpBase: 40
+  feats:
+    - feats.cleave
+    - feats.iron-will
+    - feats.lightning-reflexes
+    - feats.power-attack
+  weaponFeats:
+    - feats.weapon-focus
+  weaponPicks:
+    - natural-attacks.slam-2d6
+  skillFeats: []
+  skillPicks: []
+  schoolFeats: []
+  schoolPicks: []
+  skillNames:
+    - perception
+    - stealth
+    - swim
+  skillRanks:
+    - 8
+    - 9
+    - 8
+  ranksTotal: 25
+  attacks:
+    - natural-attacks.slam-2d6
+  attackCounts:
+    - 2

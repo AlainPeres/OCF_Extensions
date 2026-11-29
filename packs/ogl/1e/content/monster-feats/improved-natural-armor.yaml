@@ -1,0 +1,5 @@
+id: monster-feats.improved-natural-armor
+type: feat
+fields:
+  category: general
+  repeatable: false
