@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jazz Age: play</title>
+    <style>
+      :root {
+        --bg: #f4f3ef;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #dcdbd5;
+        --accent: #2f5d62;
+        --accent-ink: #fff;
+        --bad: #b3261e;
+        --good: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16181a;
+          --card: #212427;
+          --ink: #ececee;
+          --muted: #a0a0a6;
+          --line: #373a3e;
+          --accent: #8fc1c6;
+          --accent-ink: #111;
+          --bad: #f2b8b5;
+          --good: #a5d6a7;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 7px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary,
+      button.rec {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      input[type='number'] {
+        width: 56px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 2px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .grid div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .grid small {
+        display: block;
+        color: var(--muted);
+      }
+      .grid b {
+        font-size: 18px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 6px;
+      }
+      .stats div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px 6px;
+      }
+      .stats small {
+        display: block;
+        color: var(--muted);
+      }
+      .bad {
+        color: var(--bad);
+      }
+      .badge {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0 8px;
+        margin: 2px;
+        font-size: 12px;
+      }
+      .badge.bad {
+        border-color: var(--bad);
+        color: var(--bad);
+      }
+      .msg {
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 8px 16px 0;
+      }
+      .msg.err {
+        background: color-mix(in srgb, var(--bad) 15%, transparent);
+        color: var(--bad);
+      }
+      .msg.ok {
+        background: color-mix(in srgb, var(--good) 15%, transparent);
+      }
+      .issues li {
+        color: var(--bad);
+      }
+      .hidden {
+        display: none;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 3px;
+        align-items: center;
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 320px;
+        overflow: auto;
+      }
+      #log .entry {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0;
+      }
+      details summary {
+        cursor: pointer;
+      }
+      .desc {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .skills {
+        columns: 2;
+        column-gap: 12px;
+      }
+      .skills div {
+        break-inside: avoid;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .skills div:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Jazz Age: play</h1>
+      <select id="charList"></select>
+      <button id="btnLoad" class="primary">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnYaml">YAML</button>
+      <label class="inline" style="margin-left: auto"
+        >Difficulty
+        <select id="difficulty">
+          <option value="very-easy">very easy (+40%)</option>
+          <option value="easy">easy (+20%)</option>
+          <option value="normal" selected>normal</option>
+          <option value="hard">hard (−20%)</option>
+          <option value="very-hard">very hard (−40%)</option>
+        </select></label
+      >
+    </header>
+    <div id="messages"></div>
+    <main id="main" class="hidden">
+      <div>
+        <section>
+          <div id="identity"></div>
+          <ul class="issues" id="issues"></ul>
+          <div id="conditions"></div>
+          <h3>Statistics (click: a test at × 5)</h3>
+          <div class="grid" id="statGrid"></div>
+          <h3>Attributes</h3>
+          <div class="stats" id="derived"></div>
+          <div class="row">
+            <button id="btnLuck">Luck roll (50%)</button>
+            <span id="resourcesRow">
+              <select id="resWhere">
+                <option value="at-hand">Resources at hand</option>
+                <option value="nearby">with what is stowed</option>
+                <option value="home">all of them</option>
+              </select>
+              <button id="btnResources">Resources test</button>
+            </span>
+          </div>
+        </section>
+        <section id="secPause" class="hidden">
+          <h2 id="pauseTitle"></h2>
+          <div id="pauseBody"></div>
+        </section>
+        <section>
+          <h2>Sanity</h2>
+          <div class="row">
+            <label class="inline"
+              >Loss on a success <input id="sSuccess" value="0" size="5"
+            /></label>
+            <label class="inline">on a failure <input id="sFailure" value="1d4" size="5" /></label>
+            <button id="btnSanTest" class="primary">SAN test</button>
+          </div>
+          <div class="row" id="witnessRow">
+            <select id="witness" style="max-width: 260px"></select>
+            <button id="btnWitness">Witness it</button>
+            <span class="muted" id="witnessLoss"></span>
+          </div>
+          <div class="row">
+            <input type="number" id="sAmount" value="1" min="0" />
+            <button id="btnLoseSan">Lose SAN (no test)</button>
+            <button id="btnRegainSan">Regain SAN</button>
+          </div>
+        </section>
+        <section>
+          <h2>Combat</h2>
+          <table id="weapons"></table>
+          <div class="row">
+            <label class="inline"><input type="checkbox" id="aCritical" /> critical hit</label>
+          </div>
+          <h3>Damage taken</h3>
+          <div class="row">
+            <input type="number" id="dAmount" value="1" min="0" />
+            <label class="inline"
+              >armor piercing <input type="number" id="dAp" value="0" min="0"
+            /></label>
+            <label class="inline"><input type="checkbox" id="dIgnore" /> ignores armor</label>
+            <label class="inline"><input type="checkbox" id="dLethal" /> lethal</label>
+            <button id="btnTakeDamage">Take damage</button>
+          </div>
+          <h3>Damage dealt without a weapon on the sheet</h3>
+          <div class="row">
+            <label class="inline">dice <input id="iDice" value="1d6" size="6" /></label>
+            <label class="inline"
+              >or Lethality % <input type="number" id="iLethality" value="0" min="0"
+            /></label>
+            <label class="inline"><input type="checkbox" id="iBonus" /> damage bonus</label>
+            <button id="btnInflict">Inflict damage</button>
+          </div>
+        </section>
+        <section>
+          <h2>Health and Willpower</h2>
+          <div class="row">
+            <select id="hKind">
+              <option value="first-aid">First Aid</option>
+              <option value="treatment">treatment (Medicine)</option>
+            </select>
+            <select id="hResult">
+              <option value="success">a success</option>
+              <option value="critical">a critical</option>
+              <option value="fumble">a fumble</option>
+            </select>
+            <button id="btnHealing">Healing received</button>
+            <button id="btnRecuperate">Recuperate (a day)</button>
+          </div>
+          <div class="row">
+            <input type="number" id="wAmount" value="1" min="1" />
+            <button id="btnSpendWp">Spend Willpower</button>
+            <button id="btnRegainWp">Regain Willpower</button>
+          </div>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Skills</h2>
+          <p class="muted" style="margin: 0 0 6px">
+            Click a skill to test it at the difficulty above.
+          </p>
+          <div class="skills" id="skills"></div>
+        </section>
+        <section id="secBonds">
+          <h2>Bonds</h2>
+          <table id="bonds"></table>
+        </section>
+        <section>
+          <h2>Rituals</h2>
+          <table id="rituals"></table>
+          <div class="row">
+            <label class="inline"
+              >WP <input type="number" id="rWp" value="0" min="0" title="0: the ritual's dice"
+            /></label>
+            <label class="inline"
+              >POW <input type="number" id="rPow" value="0" min="0" title="10 WP each, for good"
+            /></label>
+            <select id="rOnFailure">
+              <option value="abandon">if it fails: abandon</option>
+              <option value="force">if it fails: force it (1 POW)</option>
+            </select>
+            <label class="inline"
+              >SAN if it fails <input id="rFailureLoss" value="1" size="4"
+            /></label>
+          </div>
+          <div class="row">
+            <select id="learnRitual" style="max-width: 240px"></select>
+            <button id="btnLearn">Learn the ritual (study finished)</button>
+          </div>
+        </section>
+        <section>
+          <h2>Equipment, tomes and artifacts</h2>
+          <table id="gear"></table>
+          <div class="row">
+            <select id="acqKind">
+              <option value="weapon">a weapon</option>
+              <option value="armor">an armor</option>
+              <option value="tome">a tome</option>
+              <option value="artifact">an artifact</option>
+            </select>
+            <select id="acqItem" style="max-width: 240px"></select>
+            <button id="btnAcquire">Acquire</button>
+          </div>
+        </section>
+        <section>
+          <h2>Log</h2>
+          <div id="log"></div>
+        </section>
+        <section id="secYaml" class="hidden">
+          <h2>YAML</h2>
+          <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
+        </section>
+      </div>
+    </main>
+    <script>
+      const PACK = 'lovecraft-jazz-age';
+      const P = (id) => `${PACK}:${id}`;
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
+      const up = (d) => String(d ?? '').toUpperCase();
+      let state = null;
+      let DATA = { items: {} };
+      const history = [];
+
+      async function api(path, body) {
+        const res = await fetch(
+          path,
+          body === undefined
+            ? {}
+            : {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(body),
+              },
+        );
+        const type = res.headers.get('content-type') || '';
+        const data = type.includes('json') ? await res.json() : await res.text();
+        if (!res.ok) throw new Error(data.error || data || res.statusText);
+        return data;
+      }
+      const flash = (text, kind = 'ok') =>
+        ($('messages').innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : '');
+      async function call(path, body) {
+        try {
+          const v = await api(path, body);
+          render(v);
+          return v;
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      }
+      // An action of the rules or of a copy (entry); `answers`, the choices given ahead.
+      const run = (action, params = {}, entry, answers) =>
+        call('/api/run', {
+          sid: state.sid,
+          action: P(action),
+          ...(entry ? { entry } : {}),
+          params,
+          auto: false,
+          ...(answers ? { answers } : {}),
+        });
+      const diff = () => $('difficulty').value;
+      const num = (id) => Math.trunc(Number($(id).value) || 0);
+
+      const fieldsOf = (v) => {
+        const out = {};
+        for (const g of v.groups) for (const f of g.fields) out[local(f.id)] = f;
+        return out;
+      };
+      const raw = (id) =>
+        [...(state.character.features ?? []), ...(state.character.inventory ?? [])].find(
+          (x) => x.id === id,
+        );
+      const stateOf = (c, key) => raw(c.id)?.state?.[key];
+      const item = (id) => DATA.items[id] ?? { fields: {}, name: local(id) };
+      const copiesOf = (v, type) => v.copies.filter((c) => local(c.typeId) === type);
+      const actionsOf = (v, entry) =>
+        v.actions.filter((a) => a.entry === entry).map((a) => local(a.id));
+      const rating = (c) => stateOf(c, 'rating') ?? item(c.item).fields.base ?? 0;
+
+      // An item's description, loaded when its <details> opens.
+      const descDetails = (id, label = 'Description') =>
+        `<details data-desc="${esc(id)}"><summary>${esc(label)}</summary><div class="desc">…</div></details>`;
+      function bindDescriptions(root) {
+        root.querySelectorAll('details[data-desc]').forEach((d) => {
+          d.ontoggle = async () => {
+            if (!d.open || d.dataset.loaded) return;
+            const r = await api('/api/item', { id: d.dataset.desc });
+            d.dataset.loaded = '1';
+            d.querySelector('.desc').innerHTML = (r.description || 'No description.')
+              .split(/\n\n+/)
+              .map((p) => `<p>${esc(p)}</p>`)
+              .join('');
+          };
+        });
+      }
+
+      // The sheet (jazz.html) frames this page as its Play mode: the character is the server's
+      // session, passed by its ID.
+      window.ocfCharacter = {
+        get: () => state && { sid: state.sid },
+        set: ({ sid }) => call('/api/mode', { sid, mode: 'play' }),
+      };
+
+      function render(v) {
+        state = v;
+        $('main').classList.remove('hidden');
+        if (v.error) flash(v.error, 'err');
+        else if (v.message) flash(v.message);
+        const f = fieldsOf(v);
+        const val = (k) => f[k]?.value ?? '–';
+        const name = f['identity.name']?.value || v.character.id;
+        const creature = copiesOf(v, 'creature')[0];
+        const archetype = copiesOf(v, 'archetype')[0];
+        if (creature) {
+          const it = item(creature.item);
+          const x = it.fields;
+          $('identity').innerHTML =
+            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(creature.label)} · ${esc(it.status ?? '')} · ${esc(String(x.size ?? '').replace('-', ' '))} · SAN to witness ${esc(up(x.sanSuccess))}/${esc(up(x.sanFailure))}</span>` +
+            descDetails(creature.item);
+        } else
+          $('identity').innerHTML =
+            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(archetype?.label ?? 'no archetype')} · ${esc(val('upbringing'))} upbringing${f['identity.age']?.value ? ` · ${esc(f['identity.age'].value)}` : ''}${f['identity.home']?.value ? ` · ${esc(f['identity.home'].value)}` : ''}</span>` +
+            (f['identity.disorders']?.value
+              ? `<div><span class="muted">Disorders</span> ${esc(f['identity.disorders'].value)}</div>`
+              : '');
+        bindDescriptions($('identity'));
+        $('issues').innerHTML = v.issues.map((i) => `<li>${esc(i)}</li>`).join('');
+        $('conditions').innerHTML = [
+          ['state.dead', 'Dead'],
+          ['state.unconscious', 'Unconscious'],
+          ['state.insane', 'Irretrievably insane'],
+          ['state.disorderDue', 'Breaking Point reached'],
+          ['state.collapse', 'Out of control (0 WP)'],
+          ['state.breakdown', 'Emotional breakdown (−20%)'],
+        ]
+          .filter(([k]) => String(f[k]?.value) === 'true')
+          .map(([, l]) => `<span class="badge bad">${l}</span>`)
+          .join('');
+        $('statGrid').innerHTML = ['str', 'con', 'dex', 'int', 'pow', 'cha']
+          .map((s) => {
+            const x = Number(f[`stats.${s}`]?.value ?? 0);
+            return `<div data-stat="${s}" style="cursor:pointer" title="${s.toUpperCase()} × 5"><small>${s.toUpperCase()}</small><b>${esc(x)}</b><br><span class="muted">${Math.min(99, x * 5)}%</span></div>`;
+          })
+          .join('');
+        $('statGrid')
+          .querySelectorAll('[data-stat]')
+          .forEach(
+            (d) =>
+              (d.onclick = () =>
+                run('stat-test', { stat: P(`stats.${d.dataset.stat}`), difficulty: diff() })),
+          );
+        const stat = (label, value, cls = '') =>
+          `<div><small>${esc(label)}</small><b class="${cls}">${esc(value)}</b></div>`;
+        $('derived').innerHTML = [
+          stat(
+            'Hit Points',
+            `${val('hp.current')} / ${val('hp.max')}`,
+            String(f['state.unconscious']?.value) === 'true' ? 'bad' : '',
+          ),
+          stat(
+            'Willpower',
+            `${val('wp.current')} / ${val('wp.max')}`,
+            String(f['state.breakdown']?.value) === 'true' ? 'bad' : '',
+          ),
+          stat(
+            'Sanity',
+            val('san.current'),
+            String(f['state.disorderDue']?.value) === 'true' ? 'bad' : '',
+          ),
+          stat('Breaking Point', val('san.breaking')),
+          stat('Max / Recovery SAN', `${val('san.max')} / ${val('san.recovery')}`),
+          stat('Unnatural', `${val('unnatural.rating')}%`),
+          stat('Disorders', val('san.disorders')),
+          stat('Damage bonus', val('damage.bonus')),
+          stat('Armor', val('armor.worn')),
+          creature
+            ? ''
+            : stat(
+                'Resources',
+                `${val('resources.rating')} (${val('resources.used')}/${val('resources.checks')} checks)`,
+              ),
+        ].join('');
+        $('resourcesRow').classList.toggle('hidden', !!creature);
+        renderSkills(v);
+        renderBonds(v);
+        renderWeapons(v);
+        renderRituals(v);
+        renderGear(v);
+        renderPause(v);
+        if (v.outcome) {
+          history.unshift(v.outcome);
+          history.length = Math.min(history.length, 40);
+        }
+        renderLog();
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      }
+
+      // Every skill above 0% (a creature: the ones it has), best first; a click tests it.
+      function renderSkills(v) {
+        const skills = copiesOf(v, 'skill')
+          .map((c) => ({ c, r: rating(c), sp: stateOf(c, 'specialty') }))
+          .filter((x) => x.r > 0)
+          .toSorted((a, b) => b.r - a.r || a.c.label.localeCompare(b.c.label));
+        $('skills').innerHTML = skills
+          .map(
+            ({ c, r, sp }) =>
+              `<div data-skill="${esc(c.id)}"><span>${esc(c.label)}${sp ? ` <span class="muted">(${esc(sp)})</span>` : ''}</span><b>${esc(r)}%</b></div>`,
+          )
+          .join('');
+        $('skills')
+          .querySelectorAll('[data-skill]')
+          .forEach(
+            (d) => (d.onclick = () => run('skill-test', { difficulty: diff() }, d.dataset.skill)),
+          );
+      }
+
+      function renderBonds(v) {
+        const bonds = copiesOf(v, 'bond');
+        $('secBonds').classList.toggle('hidden', !bonds.length);
+        $('bonds').innerHTML = bonds
+          .map(
+            (c) =>
+              `<tr><td>${esc(stateOf(c, 'name') || '(unnamed)')} <span class="muted">${stateOf(c, 'community') ? 'community' : 'individual'}</span></td><td class="num"><b class="${Number(stateOf(c, 'score') ?? 0) <= 0 ? 'bad' : ''}">${esc(stateOf(c, 'score') ?? 0)}</b></td><td><button data-bond="${esc(c.id)}" data-change="-1">−1</button> <button data-bond="${esc(c.id)}" data-change="1">+1</button></td></tr>`,
+          )
+          .join('');
+        $('bonds')
+          .querySelectorAll('[data-bond]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run('adjust-bond', { change: Number(b.dataset.change) }, b.dataset.bond)),
+          );
+      }
+
+      // Each weapon: its skill or chance, damage or Lethality, armor piercing; attack, damage
+      // (doubled by a critical hit), drop.
+      function renderWeapons(v) {
+        const weapons = copiesOf(v, 'weapon');
+        $('weapons').innerHTML =
+          '<tr><th>Weapon</th><th>Attack</th><th>Damage</th><th></th></tr>' +
+          weapons
+            .map((c) => {
+              const x = item(c.item).fields;
+              const chance = x.natural
+                ? `${esc(stateOf(c, 'chance') ?? 0)}%`
+                : (() => {
+                    const s = copiesOf(v, 'skill').find((k) => k.item === x.skill);
+                    return `${esc(item(x.skill).name)} ${esc(s ? rating(s) : 0)}%`;
+                  })();
+              const dmg = [
+                x.lethality
+                  ? `Lethality ${x.lethality}%`
+                  : x.damage
+                    ? up(x.damage) + (x.damageBonus ? ' + bonus' : '')
+                    : '—',
+                x.armorPiercing ? `AP ${x.armorPiercing}` : '',
+              ]
+                .filter(Boolean)
+                .join(', ');
+              const acts = actionsOf(v, c.id);
+              return `<tr><td>${esc(c.label)}</td><td>${chance}</td><td>${esc(dmg)}</td><td>
+                <button data-w="attack" data-e="${esc(c.id)}">Attack</button>
+                ${acts.includes('damage') ? `<button data-w="damage" data-e="${esc(c.id)}">Damage</button>` : ''}
+                ${acts.includes('drop-item') ? `<button data-w="drop-item" data-e="${esc(c.id)}">Drop</button>` : ''}</td></tr>`;
+            })
+            .join('');
+        $('weapons')
+          .querySelectorAll('[data-w]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run(
+                  b.dataset.w,
+                  b.dataset.w === 'attack'
+                    ? { difficulty: diff() }
+                    : b.dataset.w === 'damage'
+                      ? { critical: $('aCritical').checked }
+                      : {},
+                  b.dataset.e,
+                )),
+          );
+      }
+
+      // The rituals known: their costs, Perform (with the settings below), their description.
+      function renderRituals(v) {
+        const known = copiesOf(v, 'ritual');
+        $('rituals').innerHTML = known.length
+          ? '<tr><th>Ritual</th><th>Activation</th><th></th></tr>' +
+            known
+              .map((c) => {
+                const x = item(c.item).fields;
+                return `<tr><td>${esc(c.label)}${descDetails(c.item, 'text')}</td><td>${esc(x.activationWp ? up(x.activationWp) : 'GM')} WP, ${esc(up(x.activationSan ?? '0'))} SAN</td><td><button data-perform="${esc(c.id)}" class="primary">Perform</button></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">No ritual learned.</td></tr>';
+        bindDescriptions($('rituals'));
+        $('rituals')
+          .querySelectorAll('[data-perform]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run(
+                  'perform-ritual',
+                  {
+                    wp: num('rWp'),
+                    pow: num('rPow'),
+                    onFailure: $('rOnFailure').value,
+                    failureLoss: $('rFailureLoss').value || '1',
+                  },
+                  b.dataset.perform,
+                )),
+          );
+        const held = new Set(known.map((c) => c.item));
+        // Those a tome on the sheet holds first.
+        const fromTomes = new Set(
+          copiesOf(v, 'tome').flatMap((c) => item(c.item).fields.rituals ?? []),
+        );
+        const options = Object.entries(DATA.items)
+          .filter(([id, it]) => it.type === 'ritual' && !held.has(id))
+          .toSorted(
+            ([a, x], [b, y]) =>
+              Number(fromTomes.has(b)) - Number(fromTomes.has(a)) || x.name.localeCompare(y.name),
+          );
+        $('learnRitual').innerHTML = options
+          .map(
+            ([id, it]) =>
+              `<option value="${esc(id)}">${esc(it.name)}${fromTomes.has(id) ? ' (in a tome)' : ''} — study ${esc(up(it.fields.studySan))} SAN${it.fields.elaborate ? ', Elaborate' : ''}</option>`,
+          )
+          .join('');
+      }
+
+      // Weapons aside: armor, tomes (Study), artifacts (Use), with their descriptions.
+      function renderGear(v) {
+        const gear = v.copies.filter(
+          (c) => ['armor', 'tome', 'artifact'].includes(local(c.typeId)) && c.where === 'inventory',
+        );
+        $('gear').innerHTML = gear.length
+          ? gear
+              .map((c) => {
+                const type = local(c.typeId);
+                const x = item(c.item).fields;
+                const what =
+                  type === 'armor'
+                    ? `Armor ${x.armor}${c.equipped ? ' (worn)' : ''}`
+                    : type === 'tome'
+                      ? `study ${up(x.studySan)}${x.studySanOther ? ` / ${up(x.studySanOther)}` : ''} SAN, as much Unnatural`
+                      : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN`;
+                const buttons =
+                  type === 'tome'
+                    ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>`
+                    : type === 'artifact'
+                      ? `<button data-g="use-artifact" data-e="${esc(c.id)}">Use</button>`
+                      : '';
+                return `<tr><td>${esc(c.label)}${type !== 'armor' ? descDetails(c.item, 'text') : ''}</td><td class="muted">${esc(what)}</td><td>${buttons} <button data-g="drop-item" data-e="${esc(c.id)}">Drop</button></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">No armor, tome or artifact.</td></tr>';
+        bindDescriptions($('gear'));
+        $('gear')
+          .querySelectorAll('[data-g]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run(
+                  b.dataset.g,
+                  b.dataset.g === 'study-tome'
+                    ? { other: !!document.querySelector(`[data-other="${b.dataset.e}"]`)?.checked }
+                    : {},
+                  b.dataset.e,
+                )),
+          );
+      }
+
+      function fillAcquire() {
+        const kind = $('acqKind').value;
+        $('acqItem').innerHTML = Object.entries(DATA.items)
+          .filter(
+            ([id, it]) =>
+              it.type === kind && !it.fields.natural && !id.endsWith('weapons.bare-hands-and-feet'),
+          )
+          .toSorted(([, a], [, b]) => a.name.localeCompare(b.name))
+          .map(([id, it]) => `<option value="${esc(id)}">${esc(it.name)}</option>`)
+          .join('');
+      }
+
+      // The entities whose sight costs SAN, for "Witness it".
+      function fillWitness() {
+        const list = Object.entries(DATA.items)
+          .filter(([, it]) => it.type === 'creature' && it.fields.sanFailure)
+          .toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
+        $('witness').innerHTML = list
+          .map(([id, it]) => `<option value="${esc(id)}">${esc(it.name)}</option>`)
+          .join('');
+        const show = () => {
+          const it = item($('witness').value);
+          $('witnessLoss').textContent = it.fields.sanFailure
+            ? `${up(it.fields.sanSuccess)}/${up(it.fields.sanFailure)} SAN`
+            : '';
+        };
+        $('witness').onchange = show;
+        show();
+      }
+
+      function renderPause(v) {
+        const p = v.paused;
+        $('secPause').classList.toggle('hidden', !p);
+        if (!p) return;
+        $('pauseTitle').textContent = p.title || p.action;
+        const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
+        if (p.kind === 'choice') {
+          $('pauseBody').innerHTML =
+            `${p.options.length > 12 ? '<input id="pFilter" placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}<div class="options">${p.options.map((o) => `<button data-id="${esc(o.id)}" class="${o.id === p.recommended ? 'rec' : ''}">${esc(o.id === '#done' ? 'Done' : o.label)}</button>`).join('')}</div>
+            <div class="row"><button id="pCancel">Cancel</button></div>`;
+          $('pauseBody')
+            .querySelectorAll('[data-id]')
+            .forEach((b) => (b.onclick = () => answer({ option: b.dataset.id })));
+          if ($('pFilter'))
+            $('pFilter').oninput = (e) => {
+              const q = e.target.value.toLowerCase();
+              $('pauseBody')
+                .querySelectorAll('[data-id]')
+                .forEach((b) =>
+                  b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q)),
+                );
+            };
+        } else if (p.kind === 'dice') {
+          $('pauseBody').innerHTML =
+            `<p>${esc(p.dice?.label ?? 'Roll the dice')}</p><div class="row"><button id="pRoll" class="primary">Roll</button><button id="pCancel">Cancel</button></div>`;
+          $('pRoll').onclick = () => answer({ roll: 'auto' });
+        } else
+          $('pauseBody').innerHTML =
+            `<p class="muted">This page can't answer a ${esc(p.kind)} pause.</p><div class="row"><button id="pCancel">Cancel</button></div>`;
+        $('pCancel').onclick = () => call('/api/cancel', { sid: v.sid });
+      }
+
+      function renderLog() {
+        $('log').innerHTML = history.length
+          ? history
+              .map(
+                (
+                  o,
+                ) => `<div class="entry"><b>${esc(o.action)}</b> → <b>${esc(o.result || 'done')}</b>
+                ${o.rolls.map((r) => `<div class="muted">${esc(r.label)}: ${esc(r.roll)} = <b>${esc(r.total)}</b>${r.band ? ' (' + esc(r.band) + ')' : ''}</div>`).join('')}
+                ${o.data.length ? `<div>${o.data.map((d) => `${esc(d.key)} ${esc(d.value)}`).join(' · ')}</div>` : ''}
+                ${o.changed.length ? `<div class="muted">${o.changed.map((c) => `${esc(c.label)}: ${esc(c.from)} → ${esc(c.to)}`).join('; ')}</div>` : ''}</div>`,
+              )
+              .join('')
+          : '<p class="muted">Nothing rolled yet.</p>';
+      }
+
+      // ---- The controls
+      $('btnLuck').onclick = () => run('luck-roll');
+      $('btnResources').onclick = () =>
+        run('resources-test', { where: $('resWhere').value, difficulty: diff() });
+      $('btnSanTest').onclick = () =>
+        run('sanity-test', {
+          success: $('sSuccess').value || '0',
+          failure: $('sFailure').value || '1',
+        });
+      $('btnWitness').onclick = () =>
+        $('witness').value &&
+        run('witness-creature', {}, undefined, [{ option: $('witness').value }]);
+      $('btnLoseSan').onclick = () => run('lose-sanity', { amount: num('sAmount') });
+      $('btnRegainSan').onclick = () =>
+        run('regain-sanity', { amount: Math.max(1, num('sAmount')) });
+      $('btnTakeDamage').onclick = () =>
+        run('take-damage', {
+          amount: num('dAmount'),
+          armorPiercing: num('dAp'),
+          ignoreArmor: $('dIgnore').checked,
+          lethal: $('dLethal').checked,
+        });
+      $('btnInflict').onclick = () =>
+        run('inflict-damage', {
+          dice: $('iDice').value || '1d4',
+          lethality: num('iLethality'),
+          bonus: $('iBonus').checked,
+          critical: $('aCritical').checked,
+        });
+      $('btnHealing').onclick = () =>
+        run('healing-received', { kind: $('hKind').value, result: $('hResult').value });
+      $('btnRecuperate').onclick = () => run('recuperate');
+      $('btnSpendWp').onclick = () =>
+        run('spend-willpower', { amount: Math.max(1, num('wAmount')) });
+      $('btnRegainWp').onclick = () =>
+        run('regain-willpower', { amount: Math.max(1, num('wAmount')) });
+      $('btnLearn').onclick = () =>
+        $('learnRitual').value &&
+        run('learn-ritual', {}, undefined, [{ option: $('learnRitual').value }]);
+      $('acqKind').onchange = fillAcquire;
+      $('btnAcquire').onclick = () =>
+        $('acqItem').value &&
+        run('acquire-item', { kind: $('acqKind').value }, undefined, [
+          { option: $('acqItem').value },
+        ]);
+
+      async function showYaml() {
+        $('yaml').textContent = await api('/api/yaml', { sid: state.sid });
+      }
+      $('btnYaml').onclick = () => {
+        if (!state) return;
+        $('secYaml').classList.toggle('hidden');
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      };
+      $('btnSave').onclick = async () => {
+        if (!state) return;
+        try {
+          const r = await api('/api/save', { sid: state.sid, file: state.file });
+          flash('Saved: ' + r.saved);
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      };
+      async function listCharacters() {
+        const list = await api('/api/characters?pack=' + PACK);
+        $('charList').innerHTML = list.length
+          ? list.map((f) => `<option>${esc(f)}</option>`).join('')
+          : '<option value="">(no character yet)</option>';
+        try {
+          const last = localStorage.getItem('jazz.file');
+          if (last && list.includes(last)) $('charList').value = last;
+        } catch {}
+      }
+      $('btnLoad').onclick = () => {
+        if (!$('charList').value) return;
+        try {
+          localStorage.setItem('jazz.file', $('charList').value);
+        } catch {}
+        history.length = 0;
+        call('/api/load', { pack: PACK, file: $('charList').value });
+      };
+      (async () => {
+        try {
+          DATA = await api('/api/data', {});
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+        fillAcquire();
+        fillWitness();
+        await listCharacters().catch((e) => flash(e.message, 'err'));
+      })();
+    </script>
+  </body>
+</html>
