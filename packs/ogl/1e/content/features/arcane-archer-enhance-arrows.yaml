@@ -1,0 +1,6 @@
+id: features.arcane-archer-enhance-arrows
+type: feature
+fields:
+  class: classes.arcane-archer
+  level: 1
+effects: []

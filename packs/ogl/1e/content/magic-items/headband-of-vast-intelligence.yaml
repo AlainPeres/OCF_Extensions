@@ -1,0 +1,17 @@
+id: magic-items.headband-of-vast-intelligence
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: head
+  price: 4000
+  weight: 1
+  casterLevel: 8
+  bonusMin: 2
+  bonusMax: 6
+effects:
+  - target: abilities.int.enhancement
+    op: atLeast
+    value: self.bonus
+    when: self.equipped

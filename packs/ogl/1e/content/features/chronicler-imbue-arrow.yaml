@@ -1,0 +1,6 @@
+id: features.chronicler-imbue-arrow
+type: feature
+fields:
+  class: classes.chronicler
+  level: 2
+effects: []

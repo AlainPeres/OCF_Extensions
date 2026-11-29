@@ -1,0 +1,54 @@
+id: classes.mystic-theurge
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 2
+  bab: half
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 4d6
+  skillPriority:
+    - knowledgeArcana
+    - knowledgeReligion
+    - senseMotive
+    - spellcraft
+  prestige: true
+  castingLevels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+effects:
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+prerequisites:
+  - id: skill-knowledge-arcana
+    when: skills.knowledgeArcana.ranks >= 3
+  - id: skill-knowledge-religion
+    when: skills.knowledgeReligion.ranks >= 3
+  - id: arcane-spells
+    when: casting.arcane && casting.maxLevel >= 2
+  - id: divine-spells
+    when: '!casting.arcane && casting.maxLevel >= 2'
+grants:
+  - item: features.mystic-theurge-combined-spells
+    when: self.level >= 1
+  - item: features.mystic-theurge-spell-synthesis
+    when: self.level >= 10

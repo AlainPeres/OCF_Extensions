@@ -1,0 +1,10 @@
+id: magic-items.periapt-of-health
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 7500
+  weight: 0
+  casterLevel: 5

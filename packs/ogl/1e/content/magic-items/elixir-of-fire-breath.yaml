@@ -1,0 +1,10 @@
+id: magic-items.elixir-of-fire-breath
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 1100
+  weight: 0
+  casterLevel: 11

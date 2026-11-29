@@ -1,0 +1,6 @@
+id: features.chronicler-seeker-arrow
+type: feature
+fields:
+  class: classes.chronicler
+  level: 4
+effects: []

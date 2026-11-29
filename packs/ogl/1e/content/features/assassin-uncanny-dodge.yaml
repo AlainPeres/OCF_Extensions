@@ -1,0 +1,6 @@
+id: features.assassin-uncanny-dodge
+type: feature
+fields:
+  class: classes.assassin
+  level: 2
+effects: []

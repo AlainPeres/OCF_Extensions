@@ -1,0 +1,6 @@
+id: features.shadowdancer-shadow-power
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 8
+effects: []

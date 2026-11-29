@@ -1,0 +1,10 @@
+id: magic-items.horn-of-valhalla
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 50000
+  weight: 2
+  casterLevel: 13

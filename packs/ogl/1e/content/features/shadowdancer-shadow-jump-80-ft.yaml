@@ -1,0 +1,6 @@
+id: features.shadowdancer-shadow-jump-80-ft
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 6
+effects: []

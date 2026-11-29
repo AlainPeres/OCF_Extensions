@@ -1,0 +1,10 @@
+id: magic-items.sustaining-spoon
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 5400
+  weight: 0
+  casterLevel: 5

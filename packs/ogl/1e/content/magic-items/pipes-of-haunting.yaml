@@ -1,0 +1,10 @@
+id: magic-items.pipes-of-haunting
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 6000
+  weight: 3
+  casterLevel: 4

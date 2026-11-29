@@ -1,0 +1,6 @@
+id: features.duelist-parry
+type: feature
+fields:
+  class: classes.duelist
+  level: 2
+effects: []

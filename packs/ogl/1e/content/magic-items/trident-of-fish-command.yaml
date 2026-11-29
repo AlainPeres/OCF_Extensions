@@ -1,0 +1,10 @@
+id: magic-items.trident-of-fish-command
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 18650
+  weight: 4
+  casterLevel: 7

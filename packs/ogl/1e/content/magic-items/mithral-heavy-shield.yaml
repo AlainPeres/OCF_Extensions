@@ -1,0 +1,10 @@
+id: magic-items.mithral-heavy-shield
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: shield
+  price: 1020
+  weight: 5
+  casterLevel: 0

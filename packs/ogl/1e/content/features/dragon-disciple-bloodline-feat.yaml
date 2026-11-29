@@ -1,0 +1,6 @@
+id: features.dragon-disciple-bloodline-feat
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 2
+effects: []

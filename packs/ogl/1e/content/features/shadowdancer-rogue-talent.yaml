@@ -1,0 +1,6 @@
+id: features.shadowdancer-rogue-talent
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 3
+effects: []

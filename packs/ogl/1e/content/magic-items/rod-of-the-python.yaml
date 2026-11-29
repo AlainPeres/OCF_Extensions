@@ -1,0 +1,10 @@
+id: magic-items.rod-of-the-python
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 13000
+  weight: 5
+  casterLevel: 10

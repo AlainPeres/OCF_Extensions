@@ -165,15 +165,17 @@ fields:
       formula: "casting.class in ['cleric', 'druid', 'paladin', 'ranger', 'wizard']",
     }
   casting.arcane: { type: boolean, formula: "casting.class in ['bard', 'sorcerer', 'wizard']" }
-  # Caster level: the class level, a paladin's or ranger's less 3.
+  # The spellcasting levels prestige classes add ("+1 level of existing class").
+  casting.prestige: { type: integer, formula: 0 }
+  # Caster level: the class level (with the prestige levels), a paladin's or ranger's less 3.
   casting.casterLevel:
     type: integer
     formula: >-
-      casting.class == 'bard' ? classes.bard.level : casting.class == 'cleric' ? classes.cleric.level
+      casting.prestige + (casting.class == 'bard' ? classes.bard.level : casting.class == 'cleric' ? classes.cleric.level
         : casting.class == 'druid' ? classes.druid.level : casting.class == 'sorcerer' ? classes.sorcerer.level
         : casting.class == 'wizard' ? classes.wizard.level
         : casting.class == 'paladin' ? classes.paladin.level - 3
-        : casting.class == 'ranger' ? classes.ranger.level - 3 : 0
+        : casting.class == 'ranger' ? classes.ranger.level - 3 : 0)
   # The highest spell level it can cast now (its slots), −1 for none.
   casting.maxLevel:
     type: integer

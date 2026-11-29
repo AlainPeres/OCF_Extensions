@@ -1,0 +1,10 @@
+id: magic-items.robe-of-the-archmagi
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: body
+  price: 75000
+  weight: 1
+  casterLevel: 14

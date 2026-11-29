@@ -1,0 +1,10 @@
+id: magic-items.elixir-of-vision
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 250
+  weight: 0
+  casterLevel: 2

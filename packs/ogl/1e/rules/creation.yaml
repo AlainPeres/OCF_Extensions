@@ -27,7 +27,8 @@ actions:
         recommend: options[0]
         tags: [creation.class]
         kind: choice
-        options: { content: { type: class } }
+        # A prestige class comes later; an NPC class only by choice.
+        options: { content: { type: class, where: '!item.prestige' } }
         changes:
           - type: addItem
             entry:
@@ -169,7 +170,7 @@ actions:
       - id: class
         tags: [creation.class]
         kind: choice
-        options: { content: { type: class } }
+        options: { content: { type: class, where: '!item.prestige && !item.npc' } }
         random: true
         changes:
           - type: addItem

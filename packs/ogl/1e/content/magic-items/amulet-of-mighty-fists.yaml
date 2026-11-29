@@ -1,0 +1,10 @@
+id: magic-items.amulet-of-mighty-fists
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 5000
+  weight: 0
+  casterLevel: 5

@@ -1,0 +1,6 @@
+id: features.duelist-grace
+type: feature
+fields:
+  class: classes.duelist
+  level: 4
+effects: []

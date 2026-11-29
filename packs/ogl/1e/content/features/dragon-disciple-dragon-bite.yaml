@@ -1,0 +1,6 @@
+id: features.dragon-disciple-dragon-bite
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 2
+effects: []

@@ -1,0 +1,10 @@
+id: magic-items.strand-of-prayer-beads
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 9600
+  weight: 0.5
+  casterLevel: 1

@@ -1,0 +1,10 @@
+id: magic-items.frost-brand
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 54475
+  weight: 8
+  casterLevel: 14

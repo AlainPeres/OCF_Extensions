@@ -1,0 +1,10 @@
+id: magic-items.ring-gates
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 40000
+  weight: 1
+  casterLevel: 17

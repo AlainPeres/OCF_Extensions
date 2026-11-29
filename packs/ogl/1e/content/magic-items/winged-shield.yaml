@@ -1,0 +1,10 @@
+id: magic-items.winged-shield
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: shield
+  price: 17257
+  weight: 10
+  casterLevel: 5

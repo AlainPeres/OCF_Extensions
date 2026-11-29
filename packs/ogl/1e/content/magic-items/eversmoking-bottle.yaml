@@ -1,0 +1,10 @@
+id: magic-items.eversmoking-bottle
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 5400
+  weight: 1
+  casterLevel: 3

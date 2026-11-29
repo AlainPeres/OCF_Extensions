@@ -1,0 +1,6 @@
+id: features.dragon-disciple-blood-of-dragons
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 1
+effects: []

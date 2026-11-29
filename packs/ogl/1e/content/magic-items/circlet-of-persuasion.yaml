@@ -1,0 +1,39 @@
+id: magic-items.circlet-of-persuasion
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: head
+  price: 4500
+  weight: 0
+  casterLevel: 5
+effects:
+  - target: skills.bluff.bonus
+    op: add
+    value: 3
+    when: self.equipped
+  - target: skills.diplomacy.bonus
+    op: add
+    value: 3
+    when: self.equipped
+  - target: skills.disguise.bonus
+    op: add
+    value: 3
+    when: self.equipped
+  - target: skills.handleAnimal.bonus
+    op: add
+    value: 3
+    when: self.equipped
+  - target: skills.intimidate.bonus
+    op: add
+    value: 3
+    when: self.equipped
+  - target: skills.perform.bonus
+    op: add
+    value: 3
+    when: self.equipped
+  - target: skills.useMagicDevice.bonus
+    op: add
+    value: 3
+    when: self.equipped

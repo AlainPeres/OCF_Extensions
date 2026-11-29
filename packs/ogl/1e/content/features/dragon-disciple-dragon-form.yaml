@@ -1,0 +1,6 @@
+id: features.dragon-disciple-dragon-form
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 7
+effects: []

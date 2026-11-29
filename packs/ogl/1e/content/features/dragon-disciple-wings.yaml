@@ -1,0 +1,6 @@
+id: features.dragon-disciple-wings
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 9
+effects: []

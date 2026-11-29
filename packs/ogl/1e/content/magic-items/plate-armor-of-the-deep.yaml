@@ -1,0 +1,10 @@
+id: magic-items.plate-armor-of-the-deep
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 24650
+  weight: 50
+  casterLevel: 11

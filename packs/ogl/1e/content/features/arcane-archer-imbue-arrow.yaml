@@ -1,0 +1,6 @@
+id: features.arcane-archer-imbue-arrow
+type: feature
+fields:
+  class: classes.arcane-archer
+  level: 2
+effects: []

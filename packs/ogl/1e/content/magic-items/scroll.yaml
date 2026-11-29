@@ -1,0 +1,17 @@
+id: magic-items.scroll
+type: magicItem
+tags:
+  - consumable
+fields:
+  category: scroll
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 1
+choices:
+  - id: spell
+    recommend: options[0]
+    from:
+      type: spell
+      where: (item.levelWizard >= 0 && item.levelWizard <= 9) || (item.levelCleric >= 0 &&
+        item.levelCleric <= 9) || (item.levelDruid >= 0 && item.levelDruid <= 9)

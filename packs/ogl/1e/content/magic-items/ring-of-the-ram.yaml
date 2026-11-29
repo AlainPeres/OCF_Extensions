@@ -1,0 +1,10 @@
+id: magic-items.ring-of-the-ram
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 8600
+  weight: 0
+  casterLevel: 9

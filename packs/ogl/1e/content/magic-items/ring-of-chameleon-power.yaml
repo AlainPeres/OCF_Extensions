@@ -1,0 +1,10 @@
+id: magic-items.ring-of-chameleon-power
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 12700
+  weight: 0
+  casterLevel: 3

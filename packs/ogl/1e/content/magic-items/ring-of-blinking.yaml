@@ -1,0 +1,10 @@
+id: magic-items.ring-of-blinking
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 27000
+  weight: 0
+  casterLevel: 7

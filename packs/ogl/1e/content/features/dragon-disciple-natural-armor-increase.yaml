@@ -1,0 +1,6 @@
+id: features.dragon-disciple-natural-armor-increase
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 1
+effects: []

@@ -1,0 +1,10 @@
+id: magic-items.universal-solvent
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 50
+  weight: 0
+  casterLevel: 3

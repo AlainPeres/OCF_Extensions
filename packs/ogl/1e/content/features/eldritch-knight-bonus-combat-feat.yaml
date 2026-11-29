@@ -1,0 +1,6 @@
+id: features.eldritch-knight-bonus-combat-feat
+type: feature
+fields:
+  class: classes.eldritch-knight
+  level: 1
+effects: []

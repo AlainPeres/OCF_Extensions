@@ -1,0 +1,10 @@
+id: magic-items.rod-of-rulership
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 60000
+  weight: 8
+  casterLevel: 20

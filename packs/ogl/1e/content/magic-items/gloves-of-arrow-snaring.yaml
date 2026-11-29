@@ -1,0 +1,10 @@
+id: magic-items.gloves-of-arrow-snaring
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: hands
+  price: 4000
+  weight: 0
+  casterLevel: 3

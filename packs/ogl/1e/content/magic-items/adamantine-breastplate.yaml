@@ -1,0 +1,10 @@
+id: magic-items.adamantine-breastplate
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 10200
+  weight: 30
+  casterLevel: 0

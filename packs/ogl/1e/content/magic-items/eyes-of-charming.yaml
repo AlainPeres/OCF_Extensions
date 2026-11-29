@@ -1,0 +1,10 @@
+id: magic-items.eyes-of-charming
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: eyes
+  price: 56000
+  weight: 0
+  casterLevel: 7

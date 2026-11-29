@@ -1,0 +1,15 @@
+id: magic-items.ring-of-swimming-improved
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 10000
+  weight: 0
+  casterLevel: 7
+effects:
+  - target: skills.swim.bonus
+    op: add
+    value: 10
+    when: self.equipped

@@ -1,0 +1,10 @@
+id: magic-items.pipes-of-sounding
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 1800
+  weight: 3
+  casterLevel: 2

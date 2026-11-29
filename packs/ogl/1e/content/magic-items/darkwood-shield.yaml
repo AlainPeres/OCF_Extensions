@@ -1,0 +1,10 @@
+id: magic-items.darkwood-shield
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: shield
+  price: 257
+  weight: 5
+  casterLevel: 0

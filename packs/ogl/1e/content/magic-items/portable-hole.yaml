@@ -1,0 +1,10 @@
+id: magic-items.portable-hole
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 20000
+  weight: 0
+  casterLevel: 12

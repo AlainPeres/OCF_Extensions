@@ -1,0 +1,6 @@
+id: features.assassin-quiet-death
+type: feature
+fields:
+  class: classes.assassin
+  level: 6
+effects: []

@@ -1,0 +1,10 @@
+id: magic-items.sword-of-the-planes
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 22315
+  weight: 4
+  casterLevel: 15

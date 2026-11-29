@@ -4,20 +4,18 @@ packs:
   - id: ogl-1e
     version: 0.1.0
 values:
-  ogl-1e:abilities.str.base: 15
+  ogl-1e:abilities.str.base: 10
   ogl-1e:abilities.dex.base: 13
   ogl-1e:abilities.con.base: 14
   ogl-1e:abilities.int.base: 10
-  ogl-1e:abilities.wis.base: 10
+  ogl-1e:abilities.wis.base: 15
   ogl-1e:abilities.cha.base: 10
-  ogl-1e:skills.acrobatics.ranks: 1
-  ogl-1e:skills.climb.ranks: 1
-  ogl-1e:skills.intimidate.ranks: 1
-  ogl-1e:skills.perception.ranks: 1
-  ogl-1e:hp.base: 12
-  ogl-1e:money.gp: 90
+  ogl-1e:skills.craft.ranks: 1
+  ogl-1e:skills.handleAnimal.ranks: 1
+  ogl-1e:hp.base: 6
+  ogl-1e:money.gp: 60
   ogl-1e:feats.gained: 1
-  ogl-1e:hp.current: 16
+  ogl-1e:hp.current: 10
   ogl-1e:identity.name: Borri Stonefist
   ogl-1e:identity.alignment: chaotic-good
   ogl-1e:identity.languages: Common, Dwarven
@@ -25,27 +23,19 @@ features:
   - id: race
     item: ogl-1e:races.dwarf
   - id: class
-    item: ogl-1e:classes.barbarian
+    item: ogl-1e:classes.adept
     state:
       level: 1
       startingClass: true
       favored: true
-      ranks: 4
+      ranks: 2
       favoredHp: 1
-  - id: ogl-1e-feats-power-attack_pick
-    item: ogl-1e:feats.power-attack
+  - id: ogl-1e-feats-acrobatic_pick
+    item: ogl-1e:feats.acrobatic
 inventory:
   - id: gear-explorer-s-outfit-1
     item: ogl-1e:gear.explorer-s-outfit
-  - id: weapons-greataxe-1
-    item: ogl-1e:weapons.greataxe
-    equipped: true
-    state:
-      grip: two-handed
-  - id: armor-leather-1
-    item: ogl-1e:armor.leather
-    equipped: true
 choices:
   feat-1:
-    - option: ogl-1e:feats.power-attack
-      entry: ogl-1e-feats-power-attack_pick
+    - option: ogl-1e:feats.acrobatic
+      entry: ogl-1e-feats-acrobatic_pick

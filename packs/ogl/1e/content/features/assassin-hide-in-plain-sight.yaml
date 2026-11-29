@@ -1,0 +1,6 @@
+id: features.assassin-hide-in-plain-sight
+type: feature
+fields:
+  class: classes.assassin
+  level: 8
+effects: []

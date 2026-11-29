@@ -1,0 +1,78 @@
+id: classes.duelist
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 4
+  bab: full
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  wealth: 4d6
+  skillPriority:
+    - acrobatics
+    - bluff
+    - escapeArtist
+    - perception
+    - perform
+    - senseMotive
+  prestige: true
+  castingLevels: []
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.perform.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+prerequisites:
+  - id: base-attack
+    when: combat.bab >= 6
+  - id: skill-acrobatics
+    when: skills.acrobatics.ranks >= 2
+  - id: skill-perform
+    when: skills.perform.ranks >= 2
+  - id: feat-weapon-finesse
+    when: '@feats.weapon-finesse in feats.held'
+  - id: feat-mobility
+    when: '@feats.mobility in feats.held'
+  - id: feat-dodge
+    when: '@feats.dodge in feats.held'
+grants:
+  - item: features.duelist-canny-defense
+    when: self.level >= 1
+  - item: features.duelist-precise-strike
+    when: self.level >= 1
+  - item: features.duelist-improved-reaction
+    when: self.level >= 2
+  - item: features.duelist-parry
+    when: self.level >= 2
+  - item: features.duelist-enhanced-mobility
+    when: self.level >= 3
+  - item: features.duelist-combat-reflexes
+    when: self.level >= 4
+  - item: features.duelist-grace
+    when: self.level >= 4
+  - item: features.duelist-riposte
+    when: self.level >= 5
+  - item: features.duelist-acrobatic-charge
+    when: self.level >= 6
+  - item: features.duelist-elaborate-defense
+    when: self.level >= 7
+  - item: features.duelist-deflect-arrows
+    when: self.level >= 9
+  - item: features.duelist-no-retreat
+    when: self.level >= 9
+  - item: features.duelist-crippling-critical
+    when: self.level >= 10

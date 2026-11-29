@@ -1,0 +1,10 @@
+id: magic-items.dimensional-shackles
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: wrist
+  price: 28000
+  weight: 5
+  casterLevel: 11

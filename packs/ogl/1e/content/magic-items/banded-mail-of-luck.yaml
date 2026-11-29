@@ -1,0 +1,10 @@
+id: magic-items.banded-mail-of-luck
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 52260
+  weight: 50
+  casterLevel: 12

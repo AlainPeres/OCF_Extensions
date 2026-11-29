@@ -1,0 +1,10 @@
+id: magic-items.restorative-ointment
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 4000
+  weight: 0.5
+  casterLevel: 5

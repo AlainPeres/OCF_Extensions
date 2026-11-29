@@ -1,0 +1,10 @@
+id: magic-items.dagger-of-venom
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 8302
+  weight: 1
+  casterLevel: 5

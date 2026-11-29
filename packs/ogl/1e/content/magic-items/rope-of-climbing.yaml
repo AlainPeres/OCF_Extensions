@@ -1,0 +1,10 @@
+id: magic-items.rope-of-climbing
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 3000
+  weight: 3
+  casterLevel: 3

@@ -1,0 +1,17 @@
+id: magic-items.ring-of-protection
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 2000
+  weight: 0
+  casterLevel: 5
+  bonusMin: 1
+  bonusMax: 5
+effects:
+  - target: ac.deflection
+    op: atLeast
+    value: self.bonus
+    when: self.equipped

@@ -1,0 +1,10 @@
+id: magic-items.golem-manual
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 12000
+  weight: 5
+  casterLevel: 0

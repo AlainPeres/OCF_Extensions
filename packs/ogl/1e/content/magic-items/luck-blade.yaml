@@ -1,0 +1,10 @@
+id: magic-items.luck-blade
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 22060
+  weight: 2
+  casterLevel: 17

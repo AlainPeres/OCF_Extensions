@@ -1,0 +1,10 @@
+id: magic-items.longsword-cold-iron-masterwork
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 330
+  weight: 4
+  casterLevel: 0

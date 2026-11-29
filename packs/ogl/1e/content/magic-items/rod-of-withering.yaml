@@ -1,0 +1,10 @@
+id: magic-items.rod-of-withering
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 25000
+  weight: 5
+  casterLevel: 13

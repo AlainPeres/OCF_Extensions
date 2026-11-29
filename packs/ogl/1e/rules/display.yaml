@@ -90,6 +90,14 @@ display:
           type: field,
           where: 'item.id in [@casting.class, @casting.score, @casting.mod, @casting.casterLevel, @casting.maxLevel, @casting.concentration, @casting.dcBase, @casting.failure, @spells.slots0.max, @spells.slots0.prepared, @spells.slots0.used, @spells.slots0.left, @spells.known0.max, @spells.slots1.max, @spells.slots1.prepared, @spells.slots1.used, @spells.slots1.left, @spells.known1.max, @spells.slots2.max, @spells.slots2.prepared, @spells.slots2.used, @spells.slots2.left, @spells.known2.max, @spells.slots3.max, @spells.slots3.prepared, @spells.slots3.used, @spells.slots3.left, @spells.known3.max, @spells.slots4.max, @spells.slots4.prepared, @spells.slots4.used, @spells.slots4.left, @spells.known4.max, @spells.slots5.max, @spells.slots5.prepared, @spells.slots5.used, @spells.slots5.left, @spells.known5.max, @spells.slots6.max, @spells.slots6.prepared, @spells.slots6.used, @spells.slots6.left, @spells.known6.max, @spells.slots7.max, @spells.slots7.prepared, @spells.slots7.used, @spells.slots7.left, @spells.known7.max, @spells.slots8.max, @spells.slots8.prepared, @spells.slots8.used, @spells.slots8.left, @spells.known8.max, @spells.slots9.max, @spells.slots9.prepared, @spells.slots9.used, @spells.slots9.left, @spells.known9.max]',
         }
+    - id: magic-items
+      kind: fields
+      priority: 11
+      members:
+        {
+          type: field,
+          where: 'item.id in [@items.worn.belt, @items.worn.body, @items.worn.chest, @items.worn.eyes, @items.worn.feet, @items.worn.hands, @items.worn.head, @items.worn.headband, @items.worn.neck, @items.worn.ring, @items.worn.shoulders, @items.worn.wrist, @saves.resistance, @abilities.str.enhancement, @abilities.dex.enhancement, @abilities.con.enhancement, @abilities.int.enhancement, @abilities.wis.enhancement, @abilities.cha.enhancement]',
+        }
     - id: notes
       kind: fields
       priority: 10
@@ -189,3 +197,4 @@ display:
     spells.slots7.preparedLeft: { hidden: true }
     spells.slots8.preparedLeft: { hidden: true }
     spells.slots9.preparedLeft: { hidden: true }
+    casting.prestige: { hidden: true }

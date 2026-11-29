@@ -1,0 +1,10 @@
+id: magic-items.sword-of-subtlety
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 22310
+  weight: 2
+  casterLevel: 7

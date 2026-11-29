@@ -1,0 +1,10 @@
+id: magic-items.boots-of-teleportation
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 49000
+  weight: 3
+  casterLevel: 9

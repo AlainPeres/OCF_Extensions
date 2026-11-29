@@ -1,0 +1,63 @@
+id: classes.eldritch-knight
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 2
+  bab: full
+  goodFort: true
+  goodRef: false
+  goodWill: false
+  wealth: 4d6
+  skillPriority:
+    - climb
+    - knowledgeArcana
+    - linguistics
+    - ride
+    - senseMotive
+    - spellcraft
+    - swim
+  prestige: true
+  castingLevels:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+prerequisites:
+  - id: arcane-spells
+    when: casting.arcane && casting.maxLevel >= 3
+  - id: martial
+    when: proficiency.martial
+grants:
+  - item: features.eldritch-knight-bonus-combat-feat
+    when: self.level >= 1
+  - item: features.eldritch-knight-diverse-training
+    when: self.level >= 1
+  - item: features.eldritch-knight-spell-critical
+    when: self.level >= 10

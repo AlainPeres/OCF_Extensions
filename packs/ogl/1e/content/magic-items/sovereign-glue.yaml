@@ -1,0 +1,10 @@
+id: magic-items.sovereign-glue
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 2400
+  weight: 0
+  casterLevel: 20

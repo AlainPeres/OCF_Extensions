@@ -1,0 +1,10 @@
+id: magic-items.sun-blade
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 50335
+  weight: 2
+  casterLevel: 10

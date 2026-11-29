@@ -1,0 +1,6 @@
+id: features.assassin-angel-of-death
+type: feature
+fields:
+  class: classes.assassin
+  level: 10
+effects: []

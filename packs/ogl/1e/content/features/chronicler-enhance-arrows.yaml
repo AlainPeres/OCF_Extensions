@@ -1,0 +1,6 @@
+id: features.chronicler-enhance-arrows
+type: feature
+fields:
+  class: classes.chronicler
+  level: 1
+effects: []

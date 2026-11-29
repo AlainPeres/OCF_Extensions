@@ -1,0 +1,10 @@
+id: magic-items.ring-of-sustenance
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 2500
+  weight: 0
+  casterLevel: 5

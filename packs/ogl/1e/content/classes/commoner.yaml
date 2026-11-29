@@ -1,0 +1,52 @@
+id: classes.commoner
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 2
+  bab: half
+  goodFort: false
+  goodRef: false
+  goodWill: false
+  wealth: 1d4
+  abilityPriority:
+    - abilities.str.score
+    - abilities.con.score
+    - abilities.dex.score
+    - abilities.wis.score
+    - abilities.int.score
+    - abilities.cha.score
+  skillPriority:
+    - climb
+    - craft
+    - handleAnimal
+    - perception
+    - profession
+    - ride
+    - swim
+  npc: true
+effects:
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: proficiencies.weapons
+    op: grant
+    value:
+      item: weapons.club

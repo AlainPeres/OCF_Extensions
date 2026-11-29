@@ -1,0 +1,15 @@
+id: magic-items.eyes-of-the-eagle
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: eyes
+  price: 2500
+  weight: 0
+  casterLevel: 3
+effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 5
+    when: self.equipped

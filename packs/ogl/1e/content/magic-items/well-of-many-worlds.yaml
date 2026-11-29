@@ -1,0 +1,10 @@
+id: magic-items.well-of-many-worlds
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 82000
+  weight: 0
+  casterLevel: 17

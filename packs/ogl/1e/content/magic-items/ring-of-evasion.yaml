@@ -1,0 +1,10 @@
+id: magic-items.ring-of-evasion
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 25000
+  weight: 0
+  casterLevel: 7

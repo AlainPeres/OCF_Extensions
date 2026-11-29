@@ -1,0 +1,10 @@
+id: magic-items.vest-of-escape
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: chest
+  price: 5200
+  weight: 0
+  casterLevel: 4

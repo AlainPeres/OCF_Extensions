@@ -1,0 +1,10 @@
+id: magic-items.pearl-of-the-sirines
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 15300
+  weight: 0
+  casterLevel: 8

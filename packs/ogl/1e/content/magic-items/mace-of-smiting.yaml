@@ -1,0 +1,10 @@
+id: magic-items.mace-of-smiting
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 40320
+  weight: 12
+  casterLevel: 13

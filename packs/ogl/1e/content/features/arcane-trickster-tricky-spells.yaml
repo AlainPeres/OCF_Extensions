@@ -1,0 +1,6 @@
+id: features.arcane-trickster-tricky-spells
+type: feature
+fields:
+  class: classes.arcane-trickster
+  level: 5
+effects: []

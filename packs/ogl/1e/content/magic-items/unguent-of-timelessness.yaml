@@ -1,0 +1,10 @@
+id: magic-items.unguent-of-timelessness
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 150
+  weight: 0
+  casterLevel: 3

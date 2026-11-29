@@ -1,0 +1,6 @@
+id: features.duelist-combat-reflexes
+type: feature
+fields:
+  class: classes.duelist
+  level: 4
+effects: []

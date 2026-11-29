@@ -1,0 +1,10 @@
+id: magic-items.belt-of-dwarvenkind
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: belt
+  price: 14900
+  weight: 1
+  casterLevel: 12

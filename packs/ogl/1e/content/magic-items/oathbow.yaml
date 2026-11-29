@@ -1,0 +1,10 @@
+id: magic-items.oathbow
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 25600
+  weight: 3
+  casterLevel: 15

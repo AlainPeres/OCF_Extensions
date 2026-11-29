@@ -1,0 +1,6 @@
+id: features.duelist-acrobatic-charge
+type: feature
+fields:
+  class: classes.duelist
+  level: 6
+effects: []

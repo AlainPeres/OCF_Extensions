@@ -1,0 +1,10 @@
+id: magic-items.ring-of-three-wishes
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 120000
+  weight: 0
+  casterLevel: 20

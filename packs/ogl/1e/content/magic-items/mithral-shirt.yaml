@@ -1,0 +1,10 @@
+id: magic-items.mithral-shirt
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 1100
+  weight: 10
+  casterLevel: 0

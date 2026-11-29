@@ -1,0 +1,10 @@
+id: magic-items.mattock-of-the-titans
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 23348
+  weight: 120
+  casterLevel: 16

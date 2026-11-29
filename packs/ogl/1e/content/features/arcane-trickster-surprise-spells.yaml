@@ -1,0 +1,6 @@
+id: features.arcane-trickster-surprise-spells
+type: feature
+fields:
+  class: classes.arcane-trickster
+  level: 10
+effects: []

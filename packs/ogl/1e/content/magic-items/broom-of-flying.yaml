@@ -1,0 +1,10 @@
+id: magic-items.broom-of-flying
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 17000
+  weight: 3
+  casterLevel: 9

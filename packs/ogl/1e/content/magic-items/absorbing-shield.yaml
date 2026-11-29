@@ -1,0 +1,10 @@
+id: magic-items.absorbing-shield
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: shield
+  price: 50170
+  weight: 15
+  casterLevel: 17

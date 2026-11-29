@@ -1,0 +1,6 @@
+id: features.dragon-disciple-blindsense-60-ft
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 10
+effects: []

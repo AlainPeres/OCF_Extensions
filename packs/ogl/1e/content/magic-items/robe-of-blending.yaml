@@ -1,0 +1,10 @@
+id: magic-items.robe-of-blending
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: body
+  price: 8400
+  weight: 1
+  casterLevel: 10

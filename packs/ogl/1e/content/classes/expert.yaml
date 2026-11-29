@@ -1,0 +1,207 @@
+id: classes.expert
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 6
+  bab: medium
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 3d6
+  abilityPriority:
+    - abilities.int.score
+    - abilities.dex.score
+    - abilities.con.score
+    - abilities.wis.score
+    - abilities.cha.score
+    - abilities.str.score
+  skillPriority: []
+  npc: true
+effects:
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+choices:
+  - id: class-skills
+    pick: 10
+    recommend: options[0]
+    from:
+      options:
+        - id: acrobatics
+          effects:
+            - target: skills.acrobatics.classSkill
+              op: set
+              value: true
+        - id: appraise
+          effects:
+            - target: skills.appraise.classSkill
+              op: set
+              value: true
+        - id: bluff
+          effects:
+            - target: skills.bluff.classSkill
+              op: set
+              value: true
+        - id: climb
+          effects:
+            - target: skills.climb.classSkill
+              op: set
+              value: true
+        - id: craft
+          effects:
+            - target: skills.craft.classSkill
+              op: set
+              value: true
+        - id: diplomacy
+          effects:
+            - target: skills.diplomacy.classSkill
+              op: set
+              value: true
+        - id: disable-device
+          effects:
+            - target: skills.disableDevice.classSkill
+              op: set
+              value: true
+        - id: disguise
+          effects:
+            - target: skills.disguise.classSkill
+              op: set
+              value: true
+        - id: escape-artist
+          effects:
+            - target: skills.escapeArtist.classSkill
+              op: set
+              value: true
+        - id: fly
+          effects:
+            - target: skills.fly.classSkill
+              op: set
+              value: true
+        - id: handle-animal
+          effects:
+            - target: skills.handleAnimal.classSkill
+              op: set
+              value: true
+        - id: heal
+          effects:
+            - target: skills.heal.classSkill
+              op: set
+              value: true
+        - id: intimidate
+          effects:
+            - target: skills.intimidate.classSkill
+              op: set
+              value: true
+        - id: knowledge-arcana
+          effects:
+            - target: skills.knowledgeArcana.classSkill
+              op: set
+              value: true
+        - id: knowledge-dungeoneering
+          effects:
+            - target: skills.knowledgeDungeoneering.classSkill
+              op: set
+              value: true
+        - id: knowledge-engineering
+          effects:
+            - target: skills.knowledgeEngineering.classSkill
+              op: set
+              value: true
+        - id: knowledge-geography
+          effects:
+            - target: skills.knowledgeGeography.classSkill
+              op: set
+              value: true
+        - id: knowledge-history
+          effects:
+            - target: skills.knowledgeHistory.classSkill
+              op: set
+              value: true
+        - id: knowledge-local
+          effects:
+            - target: skills.knowledgeLocal.classSkill
+              op: set
+              value: true
+        - id: knowledge-nature
+          effects:
+            - target: skills.knowledgeNature.classSkill
+              op: set
+              value: true
+        - id: knowledge-nobility
+          effects:
+            - target: skills.knowledgeNobility.classSkill
+              op: set
+              value: true
+        - id: knowledge-planes
+          effects:
+            - target: skills.knowledgePlanes.classSkill
+              op: set
+              value: true
+        - id: knowledge-religion
+          effects:
+            - target: skills.knowledgeReligion.classSkill
+              op: set
+              value: true
+        - id: linguistics
+          effects:
+            - target: skills.linguistics.classSkill
+              op: set
+              value: true
+        - id: perception
+          effects:
+            - target: skills.perception.classSkill
+              op: set
+              value: true
+        - id: perform
+          effects:
+            - target: skills.perform.classSkill
+              op: set
+              value: true
+        - id: profession
+          effects:
+            - target: skills.profession.classSkill
+              op: set
+              value: true
+        - id: ride
+          effects:
+            - target: skills.ride.classSkill
+              op: set
+              value: true
+        - id: sense-motive
+          effects:
+            - target: skills.senseMotive.classSkill
+              op: set
+              value: true
+        - id: sleight-of-hand
+          effects:
+            - target: skills.sleightOfHand.classSkill
+              op: set
+              value: true
+        - id: spellcraft
+          effects:
+            - target: skills.spellcraft.classSkill
+              op: set
+              value: true
+        - id: stealth
+          effects:
+            - target: skills.stealth.classSkill
+              op: set
+              value: true
+        - id: survival
+          effects:
+            - target: skills.survival.classSkill
+              op: set
+              value: true
+        - id: swim
+          effects:
+            - target: skills.swim.classSkill
+              op: set
+              value: true
+        - id: use-magic-device
+          effects:
+            - target: skills.useMagicDevice.classSkill
+              op: set
+              value: true

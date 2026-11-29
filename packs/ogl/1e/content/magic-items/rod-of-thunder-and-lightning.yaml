@@ -1,0 +1,10 @@
+id: magic-items.rod-of-thunder-and-lightning
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 33000
+  weight: 5
+  casterLevel: 9

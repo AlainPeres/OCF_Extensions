@@ -1,0 +1,10 @@
+id: magic-items.ring-of-counterspells
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 4000
+  weight: 0
+  casterLevel: 11

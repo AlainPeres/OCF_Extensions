@@ -1,0 +1,10 @@
+id: magic-items.rod-of-enemy-detection
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 23500
+  weight: 5
+  casterLevel: 10

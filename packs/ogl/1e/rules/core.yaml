@@ -18,8 +18,14 @@ fields:
     min: 3
     max: 30
     tags: [ability-base]
+  # An enhancement bonus (a belt, a headband: the best one counts).
+  'abilities.{ability}.enhancement': { type: integer, formula: 0 }
   'abilities.{ability}.score':
-    { type: integer, formula: 'abilities.{ability}.base', min: 0, max: 40, tags: [ability] }
+    type: integer
+    formula: 'abilities.{ability}.base + abilities.{ability}.enhancement'
+    min: 0
+    max: 40
+    tags: [ability]
   'abilities.{ability}.mod':
     { type: integer, formula: 'floor((abilities.{ability}.score - 10) / 2)', tags: [ability-mod] }
 
@@ -143,6 +149,11 @@ contentTypes:
       outfit: { type: string, default: gear.explorer-s-outfit }
       # The feats a recommended start takes first.
       featPriority: { type: list, of: feat, default: [] }
+      # An NPC class (chapter 14), a prestige class (chapter 11: its good saves +1 at 1st level,
+      # its levels that add a level of spellcasting to the class the character casts with).
+      npc: { type: boolean, default: false }
+      prestige: { type: boolean, default: false }
+      castingLevels: { type: list, of: integer, default: [] }
     state:
       level: { type: integer, default: 1, min: 1, max: 20 }
       startingClass: { type: boolean, default: false }
@@ -160,12 +171,22 @@ contentTypes:
             : item.bab == 'medium' ? floor(self.level * 3 / 4) : floor(self.level / 2)
       - target: saves.fort.base
         op: add
-        value: 'item.goodFort ? 2 + floor(self.level / 2) : floor(self.level / 3)'
+        value: >-
+          item.prestige ? (item.goodFort ? floor((self.level + 1) / 2) : floor((self.level + 1) / 3))
+            : item.goodFort ? 2 + floor(self.level / 2) : floor(self.level / 3)
       - target: saves.ref.base
         op: add
-        value: 'item.goodRef ? 2 + floor(self.level / 2) : floor(self.level / 3)'
+        value: >-
+          item.prestige ? (item.goodRef ? floor((self.level + 1) / 2) : floor((self.level + 1) / 3))
+            : item.goodRef ? 2 + floor(self.level / 2) : floor(self.level / 3)
       - target: saves.will.base
         op: add
-        value: 'item.goodWill ? 2 + floor(self.level / 2) : floor(self.level / 3)'
+        value: >-
+          item.prestige ? (item.goodWill ? floor((self.level + 1) / 2) : floor((self.level + 1) / 3))
+            : item.goodWill ? 2 + floor(self.level / 2) : floor(self.level / 3)
+      - target: casting.prestige
+        op: add
+        value: countList(item.castingLevels, x <= self.level)
+        when: item.prestige
       - { target: skills.ranksAvailable, op: add, value: self.ranks + self.favoredSkill }
       - { target: hp.favored, op: add, value: self.favoredHp }

@@ -1,0 +1,10 @@
+id: magic-items.cubic-gate
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 164000
+  weight: 2
+  casterLevel: 13

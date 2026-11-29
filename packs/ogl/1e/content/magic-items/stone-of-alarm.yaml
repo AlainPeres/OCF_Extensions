@@ -1,0 +1,10 @@
+id: magic-items.stone-of-alarm
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 2700
+  weight: 2
+  casterLevel: 3

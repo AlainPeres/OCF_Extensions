@@ -1,0 +1,10 @@
+id: magic-items.rope-of-entanglement
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 21000
+  weight: 5
+  casterLevel: 12

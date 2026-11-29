@@ -1,0 +1,10 @@
+id: magic-items.rod-of-flailing
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 50000
+  weight: 5
+  casterLevel: 9

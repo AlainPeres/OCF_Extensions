@@ -1,0 +1,10 @@
+id: magic-items.rod-of-lordly-might
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 70000
+  weight: 10
+  casterLevel: 19

@@ -1,0 +1,10 @@
+id: magic-items.sword-of-life-stealing
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 25715
+  weight: 4
+  casterLevel: 17

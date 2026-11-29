@@ -1,0 +1,10 @@
+id: magic-items.mantle-of-faith
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: chest
+  price: 76000
+  weight: 0
+  casterLevel: 20

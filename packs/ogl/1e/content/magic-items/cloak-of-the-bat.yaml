@@ -1,0 +1,10 @@
+id: magic-items.cloak-of-the-bat
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: shoulders
+  price: 26000
+  weight: 1
+  casterLevel: 7

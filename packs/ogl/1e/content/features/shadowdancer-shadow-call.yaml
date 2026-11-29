@@ -1,0 +1,6 @@
+id: features.shadowdancer-shadow-call
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 4
+effects: []

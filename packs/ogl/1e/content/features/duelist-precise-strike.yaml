@@ -1,0 +1,6 @@
+id: features.duelist-precise-strike
+type: feature
+fields:
+  class: classes.duelist
+  level: 1
+effects: []

@@ -1,0 +1,163 @@
+# Magic items (chapter 16): the `magicItem` type (its category, body slot, price, weight, caster
+# level; the bonus range of an item that comes in steps, its copy's `bonus`), one item a slot
+# worn (two rings), the potions, scrolls and wands of a spell used up; acquire-magic-item. The
+# items' numbers (ring of protection, cloak of resistance, belts and headbands, bracers of
+# armor, amulet of natural armor, the skill items) are their own effects, the rest their text.
+# Masterwork and magic weapons and armor are the weapon and armor copies' state
+# (equipment.yaml: improve-item).
+contentTypes:
+  magicItem:
+    carried: true
+    equippable: true
+    fields:
+      category:
+        type: enum
+        values: [armor, shield, weapon, ring, rod, staff, wondrous, potion, scroll, wand]
+        required: true
+      slot:
+        type: enum
+        values:
+          [
+            armor,
+            belt,
+            body,
+            chest,
+            eyes,
+            feet,
+            hands,
+            head,
+            headband,
+            neck,
+            ring,
+            shield,
+            shoulders,
+            wrist,
+            none,
+          ]
+        required: true
+      price: { type: decimal, default: 0 }
+      weight: { type: decimal, default: 0 }
+      casterLevel: { type: integer, default: 0 }
+      # A bonus that comes in steps (+1 to +5, +2/+4/+6): its lowest and highest.
+      bonusMin: { type: integer, default: 0 }
+      bonusMax: { type: integer, default: 0 }
+    state:
+      bonus: { type: integer, default: 1, min: 0, max: 8 }
+      # A wand's charges.
+      charges: { type: integer, default: 50, min: 0, max: 50 }
+    actions:
+      - use: use-magic-item
+      - use: set-item-bonus
+      - use: drop-item
+
+fields:
+  # The items worn in each slot (one; two rings).
+  'items.worn.{slot}':
+    type: integer
+    formula: >-
+      countCopies(copy.type == 'magicItem' && copy.equipped
+        && itemField(copy.item, 'slot', 'none') == '{slot}')
+
+families:
+  slot: [belt, body, chest, eyes, feet, hands, head, headband, neck, ring, shoulders, wrist]
+
+constraints:
+  - id: one-item-a-slot
+    check: >-
+      items.worn.belt <= 1 && items.worn.body <= 1 && items.worn.chest <= 1
+        && items.worn.eyes <= 1 && items.worn.feet <= 1 && items.worn.hands <= 1
+        && items.worn.head <= 1 && items.worn.headband <= 1 && items.worn.neck <= 1
+        && items.worn.ring <= 2 && items.worn.shoulders <= 1 && items.worn.wrist <= 1
+
+actions:
+  # A potion drunk, a scroll read (gone), a wand's charge spent; its spell, cast at the item's
+  # caster level.
+  - id: use-magic-item
+    tags: [magic]
+    available: item.category in ['potion', 'scroll', 'wand']
+    results: [used, empty]
+    steps:
+      - id: empty
+        kind: outcome
+        when: "item.category == 'wand' && self.charges < 1"
+        result: "'empty'"
+      - id: use
+        kind: changes
+        changes:
+          - type: removeItem
+            entry: self
+            when: "item.category != 'wand' && self.quantity <= 1"
+          - type: adjustQuantity
+            entry: self
+            by: -1
+            when: "item.category != 'wand' && self.quantity > 1"
+          - type: adjustState
+            entry: self
+            key: charges
+            by: -1
+            when: "item.category == 'wand'"
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data:
+          charges: "item.category == 'wand' ? self.charges - 1 : 0"
+
+  # The bonus of an item that comes in steps (a +3 ring of protection).
+  - id: set-item-bonus
+    tags: [gear]
+    available: has(item.bonusMax) && item.bonusMax > 0
+    params:
+      bonus: { type: integer, default: 1, min: 1, max: 8 }
+    results: [set]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - type: setState
+            entry: self
+            key: bonus
+            value: 'has(item.bonusMax) ? max(item.bonusMin, min(item.bonusMax, params.bonus)) : params.bonus'
+      - id: result
+        kind: outcome
+        result: "'set'"
+
+  # A magic item acquired: bought (its price from the gold, else "not enough gold") or found;
+  # worn at once unless it is a potion, a scroll or a wand.
+  - id: acquire-magic-item
+    tags: [gear]
+    params:
+      category:
+        type: enum
+        values: [ring, rod, staff, wondrous, armor, shield, weapon, potion, scroll, wand]
+        default: wondrous
+      pay: { type: boolean, default: true }
+    results: [acquired, not-enough-gold]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags: { category: params.category }
+      - id: item
+        kind: choice
+        options: { content: { type: magicItem, where: item.category == flags.category } }
+        recommend: options[0]
+      - id: broke
+        kind: outcome
+        when: params.pay && money.gp < steps.item.item.price
+        result: "'not-enough-gold'"
+        data:
+          cost: steps.item.item.price
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            when: "!(params.category in ['potion', 'scroll', 'wand'])"
+            entry: { item: steps.item.picked, equipped: true }
+          - type: addItem
+            when: "params.category in ['potion', 'scroll', 'wand']"
+            entry: { item: steps.item.picked }
+          - { type: adjust, field: money.gp, by: -steps.item.item.price, when: params.pay }
+      - id: result
+        kind: outcome
+        result: "'acquired'"

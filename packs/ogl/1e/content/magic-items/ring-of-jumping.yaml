@@ -1,0 +1,15 @@
+id: magic-items.ring-of-jumping
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 2500
+  weight: 0
+  casterLevel: 2
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 5
+    when: self.equipped

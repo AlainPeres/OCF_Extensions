@@ -1,0 +1,6 @@
+id: features.mystic-theurge-combined-spells
+type: feature
+fields:
+  class: classes.mystic-theurge
+  level: 1
+effects: []

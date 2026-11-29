@@ -1,0 +1,6 @@
+id: features.assassin-swift-death
+type: feature
+fields:
+  class: classes.assassin
+  level: 9
+effects: []

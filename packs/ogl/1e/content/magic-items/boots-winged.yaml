@@ -1,0 +1,10 @@
+id: magic-items.boots-winged
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 16000
+  weight: 1
+  casterLevel: 8

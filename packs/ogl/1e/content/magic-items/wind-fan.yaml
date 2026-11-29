@@ -1,0 +1,10 @@
+id: magic-items.wind-fan
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 5500
+  weight: 0
+  casterLevel: 5

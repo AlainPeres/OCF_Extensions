@@ -1,0 +1,10 @@
+id: magic-items.blessed-book
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 12500
+  weight: 1
+  casterLevel: 7

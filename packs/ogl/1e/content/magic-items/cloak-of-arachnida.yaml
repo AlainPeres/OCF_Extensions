@@ -1,0 +1,10 @@
+id: magic-items.cloak-of-arachnida
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: shoulders
+  price: 14000
+  weight: 1
+  casterLevel: 6

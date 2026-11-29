@@ -1,0 +1,10 @@
+id: magic-items.boots-of-the-winterlands
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 2500
+  weight: 1
+  casterLevel: 5

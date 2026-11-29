@@ -1,0 +1,10 @@
+id: magic-items.mace-of-terror
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 38552
+  weight: 8
+  casterLevel: 13

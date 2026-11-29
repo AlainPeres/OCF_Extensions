@@ -1,0 +1,6 @@
+id: features.loremaster-lore
+type: feature
+fields:
+  class: classes.loremaster
+  level: 2
+effects: []

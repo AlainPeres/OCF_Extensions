@@ -1,0 +1,6 @@
+id: features.loremaster-true-lore
+type: feature
+fields:
+  class: classes.loremaster
+  level: 10
+effects: []

@@ -1,0 +1,10 @@
+id: magic-items.staff-of-defense
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 62000
+  weight: 5
+  casterLevel: 15

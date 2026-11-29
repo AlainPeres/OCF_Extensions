@@ -1,0 +1,10 @@
+id: magic-items.spined-shield
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: shield
+  price: 205
+  weight: 0
+  casterLevel: 6

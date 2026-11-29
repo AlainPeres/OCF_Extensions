@@ -1,0 +1,10 @@
+id: magic-items.mirror-of-opposition
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 92000
+  weight: 45
+  casterLevel: 15

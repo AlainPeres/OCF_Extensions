@@ -1,0 +1,10 @@
+id: magic-items.pipes-of-the-sewers
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 1150
+  weight: 3
+  casterLevel: 2

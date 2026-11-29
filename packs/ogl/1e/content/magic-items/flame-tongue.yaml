@@ -1,0 +1,10 @@
+id: magic-items.flame-tongue
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 20715
+  weight: 4
+  casterLevel: 12

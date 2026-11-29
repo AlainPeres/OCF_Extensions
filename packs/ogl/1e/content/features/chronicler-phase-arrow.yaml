@@ -1,0 +1,6 @@
+id: features.chronicler-phase-arrow
+type: feature
+fields:
+  class: classes.chronicler
+  level: 6
+effects: []

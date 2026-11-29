@@ -1,0 +1,6 @@
+id: features.assassin-hidden-weapons
+type: feature
+fields:
+  class: classes.assassin
+  level: 4
+effects: []

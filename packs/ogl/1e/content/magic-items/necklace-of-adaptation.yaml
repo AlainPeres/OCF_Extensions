@@ -1,0 +1,10 @@
+id: magic-items.necklace-of-adaptation
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 9000
+  weight: 1
+  casterLevel: 7

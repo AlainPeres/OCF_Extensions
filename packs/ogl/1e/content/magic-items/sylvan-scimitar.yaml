@@ -1,0 +1,10 @@
+id: magic-items.sylvan-scimitar
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 47315
+  weight: 4
+  casterLevel: 11

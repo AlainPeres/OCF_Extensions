@@ -1,0 +1,10 @@
+id: magic-items.goggles-of-night
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: hands
+  price: 10000
+  weight: 0
+  casterLevel: 3

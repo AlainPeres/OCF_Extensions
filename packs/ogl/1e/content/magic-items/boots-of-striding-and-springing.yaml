@@ -1,0 +1,15 @@
+id: magic-items.boots-of-striding-and-springing
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 5500
+  weight: 1
+  casterLevel: 3
+effects:
+  - target: speed.land
+    op: add
+    value: 10
+    when: self.equipped

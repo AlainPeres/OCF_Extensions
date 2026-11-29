@@ -1,0 +1,10 @@
+id: magic-items.cloak-of-etherealness
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: shoulders
+  price: 55000
+  weight: 1
+  casterLevel: 15

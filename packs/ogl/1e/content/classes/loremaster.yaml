@@ -1,0 +1,46 @@
+id: classes.loremaster
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 4
+  bab: half
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 4d6
+  skillPriority:
+    - appraise
+    - diplomacy
+  prestige: true
+  castingLevels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+effects:
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+prerequisites:
+  - id: feat-skill-focus
+    when: '@feats.skill-focus in feats.held'
+grants:
+  - item: features.loremaster-secret
+    when: self.level >= 1
+  - item: features.loremaster-lore
+    when: self.level >= 2
+  - item: features.loremaster-bonus-language
+    when: self.level >= 4
+  - item: features.loremaster-greater-lore
+    when: self.level >= 6
+  - item: features.loremaster-true-lore
+    when: self.level >= 10

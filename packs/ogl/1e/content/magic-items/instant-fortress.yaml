@@ -1,0 +1,10 @@
+id: magic-items.instant-fortress
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 55000
+  weight: 1
+  casterLevel: 13

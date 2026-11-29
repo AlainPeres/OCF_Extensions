@@ -1,0 +1,6 @@
+id: features.assassin-true-death
+type: feature
+fields:
+  class: classes.assassin
+  level: 4
+effects: []

@@ -1,0 +1,6 @@
+id: features.loremaster-bonus-language
+type: feature
+fields:
+  class: classes.loremaster
+  level: 4
+effects: []

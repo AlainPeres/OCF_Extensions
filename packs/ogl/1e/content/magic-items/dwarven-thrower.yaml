@@ -1,0 +1,10 @@
+id: magic-items.dwarven-thrower
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 60312
+  weight: 5
+  casterLevel: 10

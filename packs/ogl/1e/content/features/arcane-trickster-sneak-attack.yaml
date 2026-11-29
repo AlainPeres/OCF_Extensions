@@ -1,0 +1,6 @@
+id: features.arcane-trickster-sneak-attack
+type: feature
+fields:
+  class: classes.arcane-trickster
+  level: 2
+effects: []

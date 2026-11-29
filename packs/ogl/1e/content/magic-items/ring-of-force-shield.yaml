@@ -1,0 +1,10 @@
+id: magic-items.ring-of-force-shield
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 8500
+  weight: 0
+  casterLevel: 9

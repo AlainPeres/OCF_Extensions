@@ -1,0 +1,25 @@
+id: magic-items.belt-of-physical-perfection
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: belt
+  price: 16000
+  weight: 1
+  casterLevel: 16
+  bonusMin: 2
+  bonusMax: 6
+effects:
+  - target: abilities.str.enhancement
+    op: atLeast
+    value: self.bonus
+    when: self.equipped
+  - target: abilities.dex.enhancement
+    op: atLeast
+    value: self.bonus
+    when: self.equipped
+  - target: abilities.con.enhancement
+    op: atLeast
+    value: self.bonus
+    when: self.equipped

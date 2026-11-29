@@ -1,0 +1,6 @@
+id: features.chronicler-arrow-of-death
+type: feature
+fields:
+  class: classes.chronicler
+  level: 10
+effects: []

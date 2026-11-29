@@ -1,0 +1,6 @@
+id: features.dragon-disciple-ability-boost
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 2
+effects: []

@@ -1,0 +1,10 @@
+id: magic-items.horn-of-blasting-greater
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 70000
+  weight: 1
+  casterLevel: 16

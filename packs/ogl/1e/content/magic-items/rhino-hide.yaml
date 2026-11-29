@@ -1,0 +1,10 @@
+id: magic-items.rhino-hide
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 5165
+  weight: 25
+  casterLevel: 9

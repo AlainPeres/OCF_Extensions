@@ -1,0 +1,10 @@
+id: magic-items.dwarven-plate
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 16500
+  weight: 50
+  casterLevel: 0

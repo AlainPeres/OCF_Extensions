@@ -1,0 +1,10 @@
+id: magic-items.shifter-s-sorrow
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 12780
+  weight: 10
+  casterLevel: 15

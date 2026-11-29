@@ -1,0 +1,10 @@
+id: magic-items.shatterspike
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 4315
+  weight: 4
+  casterLevel: 13

@@ -1,0 +1,10 @@
+id: magic-items.nine-lives-stealer
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 23057
+  weight: 4
+  casterLevel: 13

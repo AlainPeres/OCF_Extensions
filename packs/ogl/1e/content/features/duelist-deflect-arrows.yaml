@@ -1,0 +1,6 @@
+id: features.duelist-deflect-arrows
+type: feature
+fields:
+  class: classes.duelist
+  level: 9
+effects: []

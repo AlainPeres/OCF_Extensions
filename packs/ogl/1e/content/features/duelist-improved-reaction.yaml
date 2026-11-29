@@ -1,0 +1,6 @@
+id: features.duelist-improved-reaction
+type: feature
+fields:
+  class: classes.duelist
+  level: 2
+effects: []

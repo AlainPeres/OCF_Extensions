@@ -1,0 +1,6 @@
+id: features.duelist-enhanced-mobility
+type: feature
+fields:
+  class: classes.duelist
+  level: 3
+effects: []

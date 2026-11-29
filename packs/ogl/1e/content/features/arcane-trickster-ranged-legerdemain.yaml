@@ -1,0 +1,6 @@
+id: features.arcane-trickster-ranged-legerdemain
+type: feature
+fields:
+  class: classes.arcane-trickster
+  level: 1
+effects: []

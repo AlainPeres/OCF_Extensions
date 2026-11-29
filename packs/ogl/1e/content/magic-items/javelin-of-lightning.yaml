@@ -1,0 +1,10 @@
+id: magic-items.javelin-of-lightning
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 1500
+  weight: 2
+  casterLevel: 5

@@ -1,0 +1,10 @@
+id: magic-items.necklace-of-fireballs
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 1650
+  weight: 1
+  casterLevel: 10

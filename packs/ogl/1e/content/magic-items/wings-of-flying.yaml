@@ -1,0 +1,10 @@
+id: magic-items.wings-of-flying
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: shoulders
+  price: 54000
+  weight: 2
+  casterLevel: 10

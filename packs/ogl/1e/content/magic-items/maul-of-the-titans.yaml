@@ -1,0 +1,10 @@
+id: magic-items.maul-of-the-titans
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 25305
+  weight: 160
+  casterLevel: 15

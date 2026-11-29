@@ -1,0 +1,10 @@
+id: magic-items.caster-s-shield
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: shield
+  price: 3153
+  weight: 5
+  casterLevel: 6

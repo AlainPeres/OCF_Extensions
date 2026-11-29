@@ -1,0 +1,10 @@
+id: magic-items.elven-chain
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 5150
+  weight: 20
+  casterLevel: 0

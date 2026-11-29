@@ -1,0 +1,10 @@
+id: magic-items.rod-of-metal-and-mineral-detection
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 10500
+  weight: 5
+  casterLevel: 9

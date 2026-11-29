@@ -1,0 +1,10 @@
+id: magic-items.cape-of-the-mountebank
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: shoulders
+  price: 10080
+  weight: 1
+  casterLevel: 9

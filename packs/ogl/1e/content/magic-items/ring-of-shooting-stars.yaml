@@ -1,0 +1,10 @@
+id: magic-items.ring-of-shooting-stars
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: none
+  price: 50000
+  weight: 0
+  casterLevel: 12

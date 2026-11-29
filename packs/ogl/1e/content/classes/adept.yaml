@@ -1,0 +1,87 @@
+id: classes.adept
+type: class
+fields:
+  hitDie: 1d6
+  skillRanks: 2
+  bab: half
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 1d6
+  abilityPriority:
+    - abilities.wis.score
+    - abilities.con.score
+    - abilities.dex.score
+    - abilities.int.score
+    - abilities.cha.score
+    - abilities.str.score
+  skillPriority:
+    - craft
+    - handleAnimal
+    - heal
+    - knowledgeArcana
+    - knowledgeDungeoneering
+    - knowledgeEngineering
+    - knowledgeGeography
+    - knowledgeHistory
+    - knowledgeLocal
+    - knowledgeNature
+    - knowledgeNobility
+    - knowledgePlanes
+    - knowledgeReligion
+    - profession
+    - spellcraft
+    - survival
+  npc: true
+effects:
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.heal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeEngineering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.spellcraft.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: proficiency.simple
+    op: set
+    value: true

@@ -1,0 +1,141 @@
+id: classes.aristocrat
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 4
+  bab: medium
+  goodFort: false
+  goodRef: false
+  goodWill: true
+  wealth: 4d6
+  abilityPriority:
+    - abilities.cha.score
+    - abilities.int.score
+    - abilities.dex.score
+    - abilities.con.score
+    - abilities.wis.score
+    - abilities.str.score
+  skillPriority:
+    - appraise
+    - bluff
+    - craft
+    - diplomacy
+    - disguise
+    - handleAnimal
+    - intimidate
+    - knowledgeArcana
+    - knowledgeDungeoneering
+    - knowledgeEngineering
+    - knowledgeGeography
+    - knowledgeHistory
+    - knowledgeLocal
+    - knowledgeNature
+    - knowledgeNobility
+    - knowledgePlanes
+    - knowledgeReligion
+    - linguistics
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - swim
+    - survival
+  npc: true
+effects:
+  - target: skills.appraise.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.craft.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.disguise.classSkill
+    op: set
+    value: true
+  - target: skills.handleAnimal.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeArcana.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeDungeoneering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeEngineering.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeGeography.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeHistory.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeLocal.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNature.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeNobility.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgePlanes.classSkill
+    op: set
+    value: true
+  - target: skills.knowledgeReligion.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.perform.classSkill
+    op: set
+    value: true
+  - target: skills.profession.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+  - target: proficiency.simple
+    op: set
+    value: true
+  - target: proficiency.martial
+    op: set
+    value: true
+  - target: proficiency.light
+    op: set
+    value: true
+  - target: proficiency.medium
+    op: set
+    value: true
+  - target: proficiency.heavy
+    op: set
+    value: true
+  - target: proficiency.shield
+    op: set
+    value: true
+  - target: proficiency.tower
+    op: set
+    value: true

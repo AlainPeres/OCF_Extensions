@@ -1,0 +1,10 @@
+id: magic-items.staff-of-frost
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 41400
+  weight: 5
+  casterLevel: 10

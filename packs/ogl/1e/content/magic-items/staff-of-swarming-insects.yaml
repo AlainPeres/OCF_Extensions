@@ -1,0 +1,10 @@
+id: magic-items.staff-of-swarming-insects
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 22800
+  weight: 5
+  casterLevel: 9

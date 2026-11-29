@@ -1,0 +1,10 @@
+id: magic-items.bottle-of-air
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 7250
+  weight: 2
+  casterLevel: 7

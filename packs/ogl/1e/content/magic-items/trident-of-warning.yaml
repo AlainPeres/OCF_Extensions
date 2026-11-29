@@ -1,0 +1,10 @@
+id: magic-items.trident-of-warning
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 10115
+  weight: 4
+  casterLevel: 7

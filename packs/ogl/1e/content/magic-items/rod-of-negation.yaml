@@ -1,0 +1,10 @@
+id: magic-items.rod-of-negation
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 37000
+  weight: 5
+  casterLevel: 15

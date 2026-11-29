@@ -1,0 +1,6 @@
+id: features.assassin-sneak-attack
+type: feature
+fields:
+  class: classes.assassin
+  level: 1
+effects: []

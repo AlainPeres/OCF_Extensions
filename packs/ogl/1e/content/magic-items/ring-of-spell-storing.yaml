@@ -1,0 +1,10 @@
+id: magic-items.ring-of-spell-storing
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 50000
+  weight: 0
+  casterLevel: 9

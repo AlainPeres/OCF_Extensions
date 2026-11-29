@@ -1,0 +1,6 @@
+id: features.shadowdancer-improved-evasion
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 10
+effects: []

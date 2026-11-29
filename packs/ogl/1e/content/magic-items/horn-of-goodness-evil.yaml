@@ -1,0 +1,10 @@
+id: magic-items.horn-of-goodness-evil
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 6500
+  weight: 1
+  casterLevel: 6

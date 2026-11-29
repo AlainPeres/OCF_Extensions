@@ -8,9 +8,14 @@ fields:
   'saves.fort.base': { type: integer, formula: 0 }
   'saves.ref.base': { type: integer, formula: 0 }
   'saves.will.base': { type: integer, formula: 0 }
-  saves.fort.total: { type: integer, formula: saves.fort.base + abilities.con.mod, tags: [save] }
-  saves.ref.total: { type: integer, formula: saves.ref.base + abilities.dex.mod, tags: [save] }
-  saves.will.total: { type: integer, formula: saves.will.base + abilities.wis.mod, tags: [save] }
+  # A resistance bonus to every save (a cloak of resistance: the best one counts).
+  saves.resistance: { type: integer, formula: 0 }
+  saves.fort.total:
+    { type: integer, formula: saves.fort.base + abilities.con.mod + saves.resistance, tags: [save] }
+  saves.ref.total:
+    { type: integer, formula: saves.ref.base + abilities.dex.mod + saves.resistance, tags: [save] }
+  saves.will.total:
+    { type: integer, formula: saves.will.base + abilities.wis.mod + saves.resistance, tags: [save] }
 
   # Size modifier to attack rolls and AC (Table 8–1); combat maneuvers use its opposite.
   size.mod:

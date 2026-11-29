@@ -1,0 +1,10 @@
+id: magic-items.staff-of-size-alteration
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 26150
+  weight: 5
+  casterLevel: 8

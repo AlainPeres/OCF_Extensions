@@ -5,13 +5,13 @@ fields:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots0.max:
     type: integer
@@ -35,20 +35,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
-      6][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9][max(0, classes.sorcerer.level - 1)])
+      6][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base1:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots1.max:
     type: integer
@@ -73,20 +73,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [2, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6,
-      6][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, classes.sorcerer.level - 1)])
+      6][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base2:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots2.max:
     type: integer
@@ -111,20 +111,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, 2, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6,
-      6][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, classes.sorcerer.level - 1)])
+      6][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base3:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots3.max:
     type: integer
@@ -149,20 +149,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, 2, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6,
-      6, 6][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.sorcerer.level - 1)])
+      6, 6][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base4:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 3][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 3][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 3][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 2, 2, 3][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots4.max:
     type: integer
@@ -187,20 +187,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, 2, 3, 4, 4, 4, 4, 5, 5,
-      5, 5, 6][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, classes.sorcerer.level - 1)])
+      5, 5, 6][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base5:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 3, 4, 4, 5, 5][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 3, 4, 4, 5, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots5.max:
     type: integer
@@ -225,20 +225,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, 3, 4, 4,
-      4, 4, 5, 5][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4][max(0, classes.sorcerer.level - 1)])
+      4, 4, 5, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base6:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4, 5][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots6.max:
     type: integer
@@ -263,20 +263,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-      2, 3, 4, 4, 5][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 3, 3, 3][max(0, classes.sorcerer.level - 1)])
+      2, 3, 4, 4, 5][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 3, 3, 3][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base7:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 4, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots7.max:
     type: integer
@@ -301,20 +301,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-      -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 3][max(0, classes.sorcerer.level - 1)])
+      -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 3, 3][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base8:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 5, 6, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots8.max:
     type: integer
@@ -339,20 +339,20 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-      -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3][max(0, classes.sorcerer.level - 1)])
+      -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 2, 3, 3][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
   spells.base9:
     type: integer
     formula: >-
       casting.class == 'none' ? -1
-        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)]
-        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4][max(0, classes.cleric.level - 1)]
-        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4][max(0, classes.druid.level - 1)]
-        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.paladin.level - 1)]
-        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, classes.ranger.level - 1)]
-        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 6][max(0, classes.sorcerer.level - 1)]
-        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4][max(0, classes.wizard.level - 1)]
+        : casting.class == 'bard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)]
+        : casting.class == 'cleric' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4][max(0, min(20, classes.cleric.level + casting.prestige) - 1)]
+        : casting.class == 'druid' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4][max(0, min(20, classes.druid.level + casting.prestige) - 1)]
+        : casting.class == 'paladin' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.paladin.level + casting.prestige) - 1)]
+        : casting.class == 'ranger' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1][max(0, min(20, classes.ranger.level + casting.prestige) - 1)]
+        : casting.class == 'sorcerer' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 4, 6][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)]
+        : casting.class == 'wizard' ? [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4][max(0, min(20, classes.wizard.level + casting.prestige) - 1)]
         : -1
   spells.slots9.max:
     type: integer
@@ -377,8 +377,8 @@ fields:
     type: integer
     formula: >-
       casting.class == 'bard' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-      -1, -1, -1, -1, -1][max(0, classes.bard.level - 1)])
-        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3][max(0, classes.sorcerer.level - 1)])
+      -1, -1, -1, -1, -1][max(0, min(20, classes.bard.level + casting.prestige) - 1)])
+        : casting.class == 'sorcerer' ? max(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3][max(0, min(20, classes.sorcerer.level + casting.prestige) - 1)])
         : 0
 constraints:
   - id: spells-prepared-0

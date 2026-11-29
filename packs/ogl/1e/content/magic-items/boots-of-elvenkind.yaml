@@ -1,0 +1,15 @@
+id: magic-items.boots-of-elvenkind
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 2500
+  weight: 1
+  casterLevel: 5
+effects:
+  - target: skills.acrobatics.bonus
+    op: add
+    value: 5
+    when: self.equipped

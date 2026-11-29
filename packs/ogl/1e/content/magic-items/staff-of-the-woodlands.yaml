@@ -1,0 +1,10 @@
+id: magic-items.staff-of-the-woodlands
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 100400
+  weight: 5
+  casterLevel: 13

@@ -1,0 +1,63 @@
+id: classes.arcane-archer
+type: class
+fields:
+  hitDie: 1d10
+  skillRanks: 4
+  bab: full
+  goodFort: true
+  goodRef: true
+  goodWill: false
+  wealth: 4d6
+  skillPriority:
+    - perception
+    - ride
+    - stealth
+    - survival
+  prestige: true
+  castingLevels:
+    - 2
+    - 3
+    - 4
+    - 6
+    - 7
+    - 8
+    - 10
+effects:
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.ride.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.survival.classSkill
+    op: set
+    value: true
+prerequisites:
+  - id: base-attack
+    when: combat.bab >= 6
+  - id: feat-point-blank-shot
+    when: '@feats.point-blank-shot in feats.held'
+  - id: feat-precise-shot
+    when: '@feats.precise-shot in feats.held'
+  - id: feat-weapon-focus
+    when: '@feats.weapon-focus in feats.held'
+  - id: race
+    when: creature.race in [@races.elf, @races.half-elf]
+  - id: arcane-spells
+    when: casting.arcane && casting.maxLevel >= 1
+grants:
+  - item: features.arcane-archer-enhance-arrows
+    when: self.level >= 1
+  - item: features.arcane-archer-imbue-arrow
+    when: self.level >= 2
+  - item: features.arcane-archer-seeker-arrow
+    when: self.level >= 4
+  - item: features.arcane-archer-phase-arrow
+    when: self.level >= 6
+  - item: features.arcane-archer-hail-of-arrows
+    when: self.level >= 8
+  - item: features.arcane-archer-arrow-of-death
+    when: self.level >= 10

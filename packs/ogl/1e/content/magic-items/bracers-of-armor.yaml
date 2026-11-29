@@ -1,0 +1,17 @@
+id: magic-items.bracers-of-armor
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: wrist
+  price: 1000
+  weight: 1
+  casterLevel: 7
+  bonusMin: 1
+  bonusMax: 8
+effects:
+  - target: ac.armor
+    op: atLeast
+    value: self.bonus
+    when: self.equipped

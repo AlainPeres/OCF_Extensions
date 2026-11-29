@@ -1,0 +1,15 @@
+id: magic-items.ring-of-climbing-improved
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 125000
+  weight: 0
+  casterLevel: 0
+effects:
+  - target: skills.climb.bonus
+    op: add
+    value: 10
+    when: self.equipped

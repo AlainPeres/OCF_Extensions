@@ -1,0 +1,10 @@
+id: magic-items.lantern-of-revealing
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 30000
+  weight: 2
+  casterLevel: 5

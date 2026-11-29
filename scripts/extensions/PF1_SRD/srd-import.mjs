@@ -2477,7 +2477,7 @@ for (let L = 0; L <= 9; L++) {
   const base = Object.entries(CASTERS)
     .map(
       ([c, k]) =>
-        `casting.class == '${c}' ? [${k.table.map((r) => r[L]).join(', ')}][max(0, classes.${c}.level - 1)]`,
+        `casting.class == '${c}' ? [${k.table.map((r) => r[L]).join(', ')}][max(0, min(20, classes.${c}.level + casting.prestige) - 1)]`,
     )
     .join('\n  : ');
   slotFields[`spells.base${L}`] = {
@@ -2506,7 +2506,7 @@ for (let L = 0; L <= 9; L++) {
     .filter(([, k]) => k.known)
     .map(
       ([c, k]) =>
-        `casting.class == '${c}' ? max(0, [${k.known.map((r) => r[L]).join(', ')}][max(0, classes.${c}.level - 1)])`,
+        `casting.class == '${c}' ? max(0, [${k.known.map((r) => r[L]).join(', ')}][max(0, min(20, classes.${c}.level + casting.prestige) - 1)])`,
     )
     .join('\n  : ');
   slotFields[`spells.known${L}.max`] = { type: 'integer', formula: `${knownFormula}\n  : 0` };
@@ -2596,6 +2596,653 @@ for (const c of classes) {
   }
 }
 
+// --- NPC classes (chapter 14) --------------------------------------------------------------------
+// The five NPC classes (written: the chapter's tables and paragraphs are mixed), with the
+// classes' type: hit die, ranks, base attack, good saves, class skills, proficiencies, wealth.
+const NPC_CLASSES = [
+  [
+    'Adept',
+    'd6',
+    2,
+    'half',
+    ['will'],
+    'Craft, Handle Animal, Heal, Knowledge (all), Profession, Spellcraft, Survival',
+    '1d6',
+    'wis con dex int cha str',
+    { simple: 1 },
+  ],
+  [
+    'Aristocrat',
+    'd8',
+    4,
+    'medium',
+    ['will'],
+    'Appraise, Bluff, Craft, Diplomacy, Disguise, Handle Animal, Intimidate, Knowledge (all), Linguistics, Perception, Perform, Profession, Ride, Sense Motive, Swim, Survival',
+    '4d6',
+    'cha int dex con wis str',
+    { simple: 1, martial: 1, light: 1, medium: 1, heavy: 1, shield: 1, tower: 1 },
+  ],
+  [
+    'Commoner',
+    'd6',
+    2,
+    'half',
+    [],
+    'Climb, Craft, Handle Animal, Perception, Profession, Ride, Swim',
+    '1d4',
+    'str con dex wis int cha',
+    { weapons: ['weapons.club'] },
+  ],
+  [
+    'Expert',
+    'd8',
+    6,
+    'medium',
+    ['will'],
+    '',
+    '3d6',
+    'int dex con wis cha str',
+    { simple: 1, light: 1 },
+  ],
+  [
+    'Warrior',
+    'd10',
+    2,
+    'full',
+    ['fort'],
+    'Climb, Craft, Handle Animal, Intimidate, Profession, Ride, Swim',
+    '2d6',
+    'str con dex wis int cha',
+    { simple: 1, martial: 1, light: 1, medium: 1, heavy: 1, shield: 1, tower: 1 },
+  ],
+];
+const npcLines = readFileSync(`${SRD}/15_14_NPC_Classes.md`, 'utf8')
+  .replace(/\r\n/g, '\n')
+  .split('\n');
+for (const [name, hitDie, ranks, bab, good, list, wealth, priority, prof] of NPC_CLASSES) {
+  const id = `classes.${slug(name)}`;
+  const classSkills = list ? list.split(', ').flatMap(skillKey) : [];
+  const effects = classSkills.map((k) => ({
+    target: `skills.${k}.classSkill`,
+    op: 'set',
+    value: true,
+  }));
+  for (const k of ['simple', 'martial', 'light', 'medium', 'heavy', 'shield', 'tower'])
+    if (prof[k]) effects.push({ target: `proficiency.${k}`, op: 'set', value: true });
+  for (const w of prof.weapons ?? [])
+    effects.push({ target: 'proficiencies.weapons', op: 'grant', value: { item: w } });
+  const item = {
+    id,
+    type: 'class',
+    fields: {
+      hitDie: `1${hitDie}`,
+      skillRanks: ranks,
+      bab,
+      goodFort: good.includes('fort'),
+      goodRef: good.includes('ref'),
+      goodWill: good.includes('will'),
+      wealth,
+      abilityPriority: priority.split(' ').map((a) => `abilities.${a}.score`),
+      skillPriority: classSkills,
+      npc: true,
+    },
+    effects,
+  };
+  // The expert's ten class skills, of the player's choice.
+  if (name === 'Expert')
+    item.choices = [
+      {
+        id: 'class-skills',
+        pick: 10,
+        recommend: 'options[0]',
+        from: {
+          options: skills.map((s) => ({
+            id: slug(s.name),
+            effects: [{ target: `skills.${s.key}.classSkill`, op: 'set', value: true }],
+          })),
+        },
+      },
+    ];
+  if (name === 'Expert') {
+    texts[`${id}.choices.class-skills.prompt`] = 'Ten class skills';
+    for (const s of skills)
+      texts[`${id}.choices.class-skills.options.${slug(s.name)}.name`] = s.name;
+  }
+  // Its description: the chapter's paragraphs about it, from its heading.
+  const at = npcLines.findIndex((l) => l.trim() === `## **${name}**`);
+  const text =
+    at < 0
+      ? ''
+      : npcLines
+          .slice(at + 1, at + 14)
+          .filter(
+            (l) =>
+              l.trim() &&
+              !l.startsWith('|') &&
+              !/^Page \d+/.test(l.trim()) &&
+              !l.startsWith('_Table'),
+          )
+          .map(clean)
+          .join('\n\n')
+          .slice(0, 1500);
+  texts[`${id}.name`] = name;
+  if (text) texts[`${id}.description`] = text;
+  classes.push(item);
+}
+
+// --- Prestige classes (chapter 11) ---------------------------------------------------------------
+// Each one's table (Tables 11–1 to 11–11: base attack and saves by level, the special column, the
+// levels that add a spellcasting level), requirements (as prerequisites the sheet checks where
+// they are numbers: base attack, ranks, feats, race, sneak attack, spells; the rest as text),
+// hit die, ranks, class skills, and its features by level with their descriptions. The
+// chronicler is the book's "Pathfinder chronicler", a name the publisher keeps as Product
+// Identity.
+const presLines = readFileSync(`${SRD}/12_11_Prestige_Classes.md`, 'utf8')
+  .replace(/\r\n/g, '\n')
+  .replace(/Pathfinder [Cc]hronicler/g, (m) => (m[10] === 'C' ? 'Chronicler' : 'chronicler'))
+  .replace(/Pathfinder/g, 'chronicler')
+  .split('\n');
+const PRESTIGE = {
+  'Arcane Archer': { hd: 'd10', wealth: '4d6' },
+  'Arcane Trickster': { hd: 'd6', wealth: '4d6' },
+  Assassin: { hd: 'd8', wealth: '4d6' },
+  'Dragon Disciple': { hd: 'd12', wealth: '4d6' },
+  Duelist: { hd: 'd10', wealth: '4d6' },
+  'Eldritch Knight': { hd: 'd10', wealth: '4d6' },
+  Loremaster: { hd: 'd6', wealth: '4d6' },
+  'Mystic Theurge': { hd: 'd6', wealth: '4d6' },
+  Chronicler: { hd: 'd8', wealth: '4d6' },
+  Shadowdancer: { hd: 'd8', wealth: '4d6' },
+};
+const reqStarts = presLines
+  .map((l, i) => (/^#+ \*\*(?:[A-Za-z ]+ )?Requirements\*\*/.test(l.trim()) ? i : -1))
+  .filter((i) => i >= 0);
+const prestigeNames = Object.keys(PRESTIGE);
+const prestigeFeatures = [];
+prestigeNames.forEach((name, k) => {
+  const id = `classes.${slug(name)}`;
+  const s = reqStarts[k];
+  const e = reqStarts[k + 1] ?? presLines.length;
+  const section = presLines.slice(s, e);
+  // The table: "_Table 11-N: Name_", its rows by level.
+  const t = presLines.findIndex((l) => new RegExp(`^_Table 11-\\d+: ${name}_`).test(l.trim()));
+  const rows = [];
+  for (let i = t + 1; i < presLines.length && rows.length < 10; i++) {
+    const l = presLines[i];
+    if (!l.startsWith('|') || /^\|\s*-/.test(l)) continue;
+    const c = l.split('|').slice(1, -1).map(clean);
+    const lv = /^(\d+)(st|nd|rd|th)$/.exec(c[0]);
+    if (lv)
+      rows.push({
+        level: Number(lv[1]),
+        bab: Number(c[1].replace(/[^\d]/g, '')),
+        fort: Number(c[2].replace(/[^\d]/g, '')),
+        ref: Number(c[3].replace(/[^\d]/g, '')),
+        will: Number(c[4].replace(/[^\d]/g, '')),
+        special: c[5] ?? '',
+        spells: c.slice(6).join(' '),
+      });
+  }
+  if (rows.length !== 10) report.push(`${name}: ${rows.length} table rows`);
+  const babOf = rows.at(-1)?.bab === 10 ? 'full' : rows.at(-1)?.bab === 7 ? 'medium' : 'half';
+  const good = (k2) => (rows.at(-1)?.[k2] ?? 0) >= 5;
+  // "+1 level of existing class" in the special or spells column (a spellcasting level).
+  const castingLevels = rows
+    .filter((r) => /\+1 level of existing/.test(`${r.special} ${r.spells}`))
+    .map((r) => r.level);
+  const text = section.map(clean).join(' ');
+  const ranks = Number(/Skill Ranks at Each Level\s*:\s*(\d+)/.exec(text)?.[1] ?? 2);
+  const skillLine =
+    /class skills \(and the key ability for each skill\) are (.+?)\./.exec(text)?.[1] ?? '';
+  const classSkills = [
+    ...skillLine.matchAll(/([A-Z][A-Za-z ]+?(?: \([a-z ]+\))?) \((?:Str|Dex|Con|Int|Wis|Cha)\)/g),
+  ]
+    .map((m) => m[1].replace(/^and /, '').trim())
+    .flatMap((n) =>
+      /^Knowledge \(all\)$/.test(n)
+        ? skillKey(n)
+        : /^(Craft|Perform|Profession) \(/.test(n)
+          ? skillKey(n.replace(/ \(.*\)/, ''))
+          : skills.some((x) => x.name === n)
+            ? skillKey(n)
+            : [],
+    );
+  // Requirements: the bold labels of the requirements' part, up to the class skills.
+  const reqText = section
+    .slice(0, section.findIndex((l) => /Class Skills/.test(l)) + 1 || undefined)
+    .join(' ');
+  const req = (label) =>
+    clean(
+      new RegExp(`\\*\\*${label}\\*\\*\\s*:\\s*(.*?)(?=\\*\\*[A-Z][A-Za-z ]+\\*\\*\\s*:|$)`).exec(
+        reqText,
+      )?.[1] ?? '',
+    );
+  const prerequisites = [];
+  const pre = (pid, when, phrase) => {
+    prerequisites.push({ id: pid, when });
+    texts[`${id}.prerequisites.${pid}`] = phrase;
+  };
+  const bab = /\+(\d+)/.exec(req('Base Attack Bonus'));
+  if (bab) pre('base-attack', `combat.bab >= ${bab[1]}`, `Base attack bonus +${bab[1]}`);
+  for (const [, n, r] of req('Skills').matchAll(
+    /([A-Z][A-Za-z ]+?(?: \([a-z ]+\))?) (\d+) ranks/g,
+  )) {
+    const sk = n.startsWith('Knowledge (any')
+      ? null
+      : skillKey(n.replace(/ \((oratory|scribe|dance)\)/, ''))[0];
+    if (sk) pre(`skill-${slug(n)}`, `skills.${sk}.ranks >= ${r}`, `${n} ${r} ranks`);
+  }
+  for (const f of featNames)
+    // "Point Blank Shot" in the requirements is the feat "Point-Blank Shot".
+    if (
+      new RegExp(`\\b${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[- ]/g, '[- ]')}\\b`).test(
+        req('Feats'),
+      )
+    )
+      if (!prerequisites.some((p) => p.id === `feat-${slug(f)}`))
+        pre(`feat-${slug(f)}`, `@${featId(f)} in feats.held`, f);
+  const race = req('Race');
+  if (race.startsWith('Elf or half-elf'))
+    pre('race', 'creature.race in [@races.elf, @races.half-elf]', 'Elf or half-elf');
+  const sneak = /Sneak attack \+(\d)d6/.exec(req('Special'));
+  if (sneak) pre('sneak-attack', `sneakAttack.dice >= ${sneak[1]}`, `Sneak attack +${sneak[1]}d6`);
+  const spellReq = `${req('Spells')} ${req('Spellcasting')}`;
+  const arcane = /(\d)(?:st|nd|rd|th)[- ]level arcane|arcane spell of (\d)(?:st|nd|rd|th)/.exec(
+    spellReq,
+  );
+  if (arcane)
+    pre(
+      'arcane-spells',
+      `casting.arcane && casting.maxLevel >= ${arcane[1] ?? arcane[2]}`,
+      `Arcane spells of level ${arcane[1] ?? arcane[2]}`,
+    );
+  const divine = /(\d)(?:st|nd|rd|th)-level divine/.exec(spellReq);
+  if (divine)
+    pre(
+      'divine-spells',
+      `!casting.arcane && casting.maxLevel >= ${divine[1]}`,
+      `Divine spells of level ${divine[1]}`,
+    );
+  if (/proficient with all martial/i.test(req('Weapon Proficiency')))
+    pre('martial', 'proficiency.martial', 'Proficient with all martial weapons');
+  const requirementText = [
+    'Race',
+    'Alignment',
+    'Base Attack Bonus',
+    'Skills',
+    'Feats',
+    'Languages',
+    'Spells',
+    'Spellcasting',
+    'Weapon Proficiency',
+    'Special',
+  ]
+    .map((l) => [l, req(l)])
+    .filter(([, v]) => v)
+    .map(([l, v]) => `**${l}** ${v}`)
+    .join('; ');
+  // Its features: the special column's entries by level (numbered tiers folded: "Sneak attack
+  // +2d6"), described by the section's bold or italic paragraphs.
+  const grants = [];
+  for (const r of rows)
+    for (const raw of r.special.replace(/\+1 level of existing class/g, '').split(/,(?![^(]*\))/)) {
+      const fname = clean(raw)
+        .replace(/\s*\+\d+(d6)?.*$/, '')
+        .replace(/\s*\(.*$/, '')
+        .replace(/^\+\d+ /, '')
+        .replace(/\s+\d+\/day$/, '')
+        .trim();
+      if (!fname || fname === '—') continue;
+      const fid = `features.${slug(name)}-${slug(fname)}`;
+      if (prestigeFeatures.some((x) => x.id === fid)) continue;
+      const at = section.findIndex((l) => {
+        const m = /^\*\*([^*]+)\*\*|^_([^_]+)_\s*:/.exec(l.trim());
+        return (
+          m &&
+          clean(m[1] ?? m[2])
+            .toLowerCase()
+            .replace(/\s*\((ex|su|sp)\)$/, '')
+            .startsWith(fname.toLowerCase())
+        );
+      });
+      const description =
+        at < 0
+          ? ''
+          : (() => {
+              const out = [];
+              for (let j = s + at; j < e && out.join(' ').length < 1200; j++) {
+                const l = presLines[j].trim();
+                if (!l || /^Page \d+/.test(l) || l.startsWith('|')) continue;
+                if (j > s + at && /^(\*\*|#)/.test(l)) break;
+                out.push(clean(l.replace(/^\*\*[^*]+\*\*\s*:?\s*/, '')));
+              }
+              return out.join(' ');
+            })();
+      prestigeFeatures.push({
+        id: fid,
+        type: 'feature',
+        fields: { class: id, level: r.level },
+        effects: [],
+      });
+      texts[`${fid}.name`] = fname[0].toUpperCase() + fname.slice(1);
+      if (description) texts[`${fid}.description`] = description;
+      grants.push({ item: fid, when: `self.level >= ${r.level}` });
+    }
+  texts[`${id}.name`] = name;
+  texts[`${id}.description`] = `${requirementText}`;
+  classes.push({
+    id,
+    type: 'class',
+    fields: {
+      hitDie: `1${PRESTIGE[name].hd}`,
+      skillRanks: ranks,
+      bab: babOf,
+      goodFort: good('fort'),
+      goodRef: good('ref'),
+      goodWill: good('will'),
+      wealth: PRESTIGE[name].wealth,
+      skillPriority: classSkills,
+      prestige: true,
+      castingLevels,
+    },
+    effects: classSkills.map((sk) => ({
+      target: `skills.${sk}.classSkill`,
+      op: 'set',
+      value: true,
+    })),
+    prerequisites,
+    grants,
+  });
+});
+features.push(...prestigeFeatures);
+
+// --- Magic items (chapter 16) --------------------------------------------------------------------
+// Each item of the chapter ("## **<mark>Ring of Blinking</mark>**", then "**Aura** …; **CL** 7th",
+// "**Slot** ring; **Price** 27,000 gp; **Weight** —", its description): its category (specific
+// armor, shield or weapon, ring, rod, staff, wondrous item), slot, price, weight and caster level,
+// its text as the description. What the sheet computes of the common ones is written below
+// (ITEM_EFFECTS); a potion, a scroll and a wand of a spell are generic items.
+const itemLines = readFileSync(`${SRD}/17_16_Magic_Items.md`, 'utf8')
+  .replace(/\r\n/g, '\n')
+  .split('\n');
+const SLOTS = [
+  'armor',
+  'belt',
+  'body',
+  'chest',
+  'eyes',
+  'feet',
+  'hands',
+  'head',
+  'headband',
+  'neck',
+  'ring',
+  'shield',
+  'shoulders',
+  'wrist',
+  'none',
+];
+const magicItems = [];
+{
+  const mark = (re) => itemLines.findIndex((l) => re.test(l));
+  const shieldsAt = mark(/Specific Shields/);
+  const weaponsAt = mark(/^# \*\*Weapons\*\*/);
+  const potionsAt = mark(/^# \*\*Potions\*\*/);
+  const wondrousAt = mark(/<mark>Amulet of Mighty Fists<\/mark>/);
+  const heads = [];
+  for (let i = 0; i < itemLines.length; i++) {
+    const m = /^#+ \*\*<mark>(.+?)<\/mark>\*\*\s*$/.exec(itemLines[i].trim());
+    if (m) heads.push([i, clean(m[1])]);
+  }
+  heads.forEach(([i, name], k) => {
+    const end = heads[k + 1]?.[0] ?? itemLines.length;
+    const lines = itemLines
+      .slice(i + 1, end)
+      .map((l) => l.replace(/^#+ /, '').trim())
+      .filter((l) => l && !/^Page \d+$/.test(l) && !l.startsWith('|'));
+    const head = lines.filter((l) => /\*\*(Aura|CL|Slot|Price|Weight)\*\*/.test(l)).join(' ');
+    const field = (label) =>
+      clean(
+        new RegExp(`\\*\\*${label}\\*\\*\\s*([^*]*?)\\s*(?=\\*\\*[A-Z]|$)`).exec(head)?.[1] ?? '',
+      ).replace(/;$/, '');
+    const price = field('Price');
+    if (!price) return;
+    const id = `magic-items.${slug(name)}`;
+    if (magicItems.some((x) => x.id === id)) return;
+    const slotText = field('Slot').toLowerCase();
+    const slot = SLOTS.find((s) => slotText.startsWith(s)) ?? 'none';
+    const category =
+      i < shieldsAt
+        ? 'armor'
+        : i < weaponsAt
+          ? 'shield'
+          : i < potionsAt
+            ? 'weapon'
+            : name.startsWith('Ring of')
+              ? 'ring'
+              : /^Rod of|^Rod\b|^Immovable Rod/.test(name)
+                ? 'rod'
+                : name.startsWith('Staff of')
+                  ? 'staff'
+                  : i >= wondrousAt
+                    ? 'wondrous'
+                    : 'wondrous';
+    const priceGp = Number((/([\d,]+)\s*gp/.exec(price)?.[1] ?? '0').replace(/,/g, ''));
+    const fields = {
+      category,
+      slot,
+      price: priceGp,
+      weight: lbs(field('Weight')) ?? 0,
+      casterLevel: Number(/(\d+)/.exec(field('CL'))?.[1] ?? 0),
+    };
+    // The description: what follows "Description" up to "Construction".
+    const d = lines.findIndex((l) => /^\*\*Description\*\*$/.test(l));
+    const c = lines.findIndex((l) => /^\*\*Construction\*\*$/.test(l));
+    const body = lines
+      .slice(d < 0 ? 0 : d + 1, c < 0 ? lines.length : c)
+      .filter((l) => !/\*\*(Aura|CL|Slot|Price|Weight|Requirements|Cost)\*\*/.test(l));
+    magicItems.push({ id, type: 'magicItem', tags: [category], fields });
+    texts[`${id}.name`] = name;
+    texts[`${id}.description`] = [
+      `**Aura** ${field('Aura')}; **CL** ${field('CL')}; **Slot** ${field('Slot')}; **Price** ${price}; **Weight** ${field('Weight')}`,
+      body.map(clean).join('\n\n').slice(0, 2000),
+    ]
+      .join('\n\n')
+      .trim();
+  });
+}
+// The common items' numbers. A bonus that comes in steps (+1 to +5, +2/+4/+6) is the copy's state
+// `bonus`; bonuses of one kind don't stack (atLeast: the best counts).
+const ab = (a, v = 'self.bonus') => [
+  { target: `abilities.${a}.enhancement`, op: 'atLeast', value: v, when: 'self.equipped' },
+];
+const skill = (s, v) => ({
+  target: `skills.${s}.bonus`,
+  op: 'add',
+  value: v,
+  when: 'self.equipped',
+});
+const ITEM_EFFECTS = {
+  'amulet-of-natural-armor': [
+    [1, 5],
+    [{ target: 'ac.natural', op: 'atLeast', value: 'self.bonus', when: 'self.equipped' }],
+  ],
+  'ring-of-protection': [
+    [1, 5],
+    [{ target: 'ac.deflection', op: 'atLeast', value: 'self.bonus', when: 'self.equipped' }],
+  ],
+  'cloak-of-resistance': [
+    [1, 5],
+    [{ target: 'saves.resistance', op: 'atLeast', value: 'self.bonus', when: 'self.equipped' }],
+  ],
+  'bracers-of-armor': [
+    [1, 8],
+    [{ target: 'ac.armor', op: 'atLeast', value: 'self.bonus', when: 'self.equipped' }],
+  ],
+  'belt-of-giant-strength': [[2, 6], ab('str')],
+  'belt-of-incredible-dexterity': [[2, 6], ab('dex')],
+  'belt-of-mighty-constitution': [[2, 6], ab('con')],
+  'belt-of-physical-perfection': [
+    [2, 6],
+    [...ab('str'), ...ab('dex'), ...ab('con')],
+  ],
+  'headband-of-alluring-charisma': [[2, 6], ab('cha')],
+  'headband-of-inspired-wisdom': [[2, 6], ab('wis')],
+  'headband-of-vast-intelligence': [[2, 6], ab('int')],
+  'headband-of-mental-superiority': [
+    [2, 6],
+    [...ab('int'), ...ab('wis'), ...ab('cha')],
+  ],
+  'boots-of-elvenkind': [null, [skill('acrobatics', 5)]],
+  'cloak-of-elvenkind': [null, [skill('stealth', 5)]],
+  'eyes-of-the-eagle': [null, [skill('perception', 5)]],
+  'gloves-of-swimming-and-climbing': [null, [skill('climb', 5), skill('swim', 5)]],
+  'ring-of-climbing': [null, [skill('climb', 5)]],
+  'ring-of-climbing-improved': [null, [skill('climb', 10)]],
+  'ring-of-jumping': [null, [skill('acrobatics', 5)]],
+  'ring-of-jumping-improved': [null, [skill('acrobatics', 10)]],
+  'ring-of-swimming': [null, [skill('swim', 5)]],
+  'ring-of-swimming-improved': [null, [skill('swim', 10)]],
+  'circlet-of-persuasion': [
+    null,
+    [
+      'bluff',
+      'diplomacy',
+      'disguise',
+      'handleAnimal',
+      'intimidate',
+      'perform',
+      'useMagicDevice',
+    ].map((s) => skill(s, 3)),
+  ],
+  'boots-of-striding-and-springing': [
+    null,
+    [{ target: 'speed.land', op: 'add', value: 10, when: 'self.equipped' }],
+  ],
+};
+// Items whose entry the Markdown loses (its columns mixed, or only in the price tables): their
+// name, slot, price (the lowest bonus's), caster level and what they do, as the SRD gives them.
+const ITEM_FALLBACK = {
+  'cloak-of-resistance': [
+    'Cloak of Resistance',
+    'shoulders',
+    1000,
+    5,
+    'A +1 to +5 resistance bonus on all saving throws.',
+  ],
+  'headband-of-inspired-wisdom': [
+    'Headband of Inspired Wisdom',
+    'headband',
+    4000,
+    8,
+    'A +2, +4 or +6 enhancement bonus to Wisdom.',
+  ],
+  'cloak-of-elvenkind': [
+    'Cloak of Elvenkind',
+    'shoulders',
+    2500,
+    3,
+    'A +5 competence bonus on Stealth checks.',
+  ],
+  'ring-of-jumping-improved': [
+    'Ring of Jumping, Improved',
+    'ring',
+    10000,
+    7,
+    'A +10 competence bonus on Acrobatics checks to jump.',
+  ],
+  'ring-of-swimming': [
+    'Ring of Swimming',
+    'ring',
+    2500,
+    2,
+    'A +5 competence bonus on Swim checks.',
+  ],
+  'ring-of-swimming-improved': [
+    'Ring of Swimming, Improved',
+    'ring',
+    10000,
+    7,
+    'A +10 competence bonus on Swim checks.',
+  ],
+};
+for (const [key, [range, effects]] of Object.entries(ITEM_EFFECTS)) {
+  let it = magicItems.find((x) => x.id === `magic-items.${key}`);
+  const fb = ITEM_FALLBACK[key];
+  if (!it && fb) {
+    it = {
+      id: `magic-items.${key}`,
+      type: 'magicItem',
+      tags: [fb[1] === 'ring' ? 'ring' : 'wondrous'],
+      fields: {
+        category: fb[1] === 'ring' ? 'ring' : 'wondrous',
+        slot: fb[1],
+        price: fb[2],
+        weight: fb[1] === 'shoulders' ? 1 : 0,
+        casterLevel: fb[3],
+      },
+    };
+    magicItems.push(it);
+    texts[`${it.id}.name`] = fb[0];
+    texts[`${it.id}.description`] = fb[4];
+  }
+  if (!it) {
+    report.push(`no magic item ${key}`);
+    continue;
+  }
+  it.effects = effects;
+  if (range) Object.assign(it.fields, { bonusMin: range[0], bonusMax: range[1] });
+}
+// A potion, a scroll, a wand: of a spell (a potion up to 3rd level, a wand up to 4th), used once
+// (a wand has 50 charges).
+for (const [key, name, max, text] of [
+  [
+    'potion',
+    'Potion',
+    3,
+    'A potion holds a spell of up to 3rd level (one that targets a creature); drinking it casts the spell on the drinker.',
+  ],
+  [
+    'scroll',
+    'Scroll',
+    9,
+    'A scroll holds a spell; reading it casts the spell, by a caster who has it on their list.',
+  ],
+  [
+    'wand',
+    'Wand',
+    4,
+    'A wand holds a spell of up to 4th level and 50 charges; each use casts the spell and spends a charge.',
+  ],
+]) {
+  const id = `magic-items.${key}`;
+  magicItems.push({
+    id,
+    type: 'magicItem',
+    tags: ['consumable'],
+    fields: {
+      category: key,
+      slot: 'none',
+      price: 0,
+      weight: key === 'potion' ? 0.1 : key === 'wand' ? 0.1 : 0,
+      casterLevel: 1,
+    },
+    choices: [
+      {
+        id: 'spell',
+        recommend: 'options[0]',
+        from: {
+          type: 'spell',
+          where: `(item.levelWizard >= 0 && item.levelWizard <= ${max}) || (item.levelCleric >= 0 && item.levelCleric <= ${max}) || (item.levelDruid >= 0 && item.levelDruid <= ${max})`,
+        },
+      },
+    ],
+  });
+  texts[`${id}.name`] = name;
+  texts[`${id}.description`] = text;
+  texts[`${id}.choices.spell.prompt`] = 'Of which spell?';
+}
+
 // --- Writing ---------------------------------------------------------------------------------------
 const write = (folder, list) => {
   rmSync(`${PACK}/content/${folder}`, { recursive: true, force: true });
@@ -2616,6 +3263,7 @@ write('feats', feats);
 write('features', features);
 write('options', options);
 write('spells', spells);
+write('magic-items', magicItems);
 writeFileSync(
   `${PACK}/rules/spell-slots.yaml`,
   '# The spells a day, prepared, cast and known (chapters 3 and 9), generated by\n' +
@@ -2646,6 +3294,6 @@ writeFileSync(
     stringify(texts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 console.log(
-  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options, ${spells.length} spells`,
+  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options, ${spells.length} spells, ${magicItems.length} magic items`,
 );
 if (report.length) console.log(report.join('\n'));

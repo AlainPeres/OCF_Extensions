@@ -1,0 +1,10 @@
+id: magic-items.ring-of-elemental-command
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 200000
+  weight: 0
+  casterLevel: 15

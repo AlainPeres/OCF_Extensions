@@ -5,8 +5,8 @@ gives them. The document's trademarks are its publisher's Product Identity: this
 generic name (`pack.yaml` and `LICENSE` hold the license, its section 15 and the Product Identity
 statement).
 
-The first five lots hold the core of a character, its combat, its equipment, its feats, its
-class features and its spells:
+The first six lots hold the core of a character, its combat, its equipment, its feats, its
+class features, its spells, its magic items, and the prestige and NPC classes:
 
 - six ability scores (point buy at 10, 15, 20 or 25 points, or 4d6 drop the lowest, 3d6 or
   2d6 + 6), their modifiers, an increase every 4th level;
@@ -47,10 +47,15 @@ class features and its spells:
   classes (with the bonus spells of the ability and the cleric's domain slot), the spells known of
   the sorcerer and bard, the wizard's spellbook; preparing and casting (save DC, caster level,
   arcane spell failure), rest;
+- 259 magic items with their slot, price and text, the common ones' numbers (ring of
+  protection, cloak of resistance, amulet of natural armor, bracers of armor, belts and
+  headbands, skill items), one item a body slot; masterwork and magic weapons and armor
+  (enhancement +1 to +5); potions, scrolls and wands of a spell;
+- 5 NPC classes and 10 prestige classes (their requirements checked where they are numbers,
+  their features by level, their spellcasting levels);
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
   kit per class, and level-up.
 
-Not yet modelled: magic items, the spells' effects, metamagic, more than one casting class a
-character, the powers of domains, bloodlines and schools, animal companions and familiars, flurry
-of blows, masterwork items and special materials, prestige and
-NPC classes, conditions.
+Not yet modelled: the spells' effects, metamagic, more than one casting class a character, the
+powers of domains, bloodlines and schools, animal companions and familiars, flurry of blows,
+magic weapon and armor special abilities, special materials, conditions.

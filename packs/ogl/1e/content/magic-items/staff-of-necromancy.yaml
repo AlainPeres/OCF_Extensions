@@ -1,0 +1,10 @@
+id: magic-items.staff-of-necromancy
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 82000
+  weight: 5
+  casterLevel: 13

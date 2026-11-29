@@ -1,0 +1,6 @@
+id: features.dragon-disciple-breath-weapon
+type: feature
+fields:
+  class: classes.dragon-disciple
+  level: 3
+effects: []

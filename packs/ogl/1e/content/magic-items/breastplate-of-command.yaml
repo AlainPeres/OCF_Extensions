@@ -1,0 +1,10 @@
+id: magic-items.breastplate-of-command
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 25400
+  weight: 30
+  casterLevel: 15

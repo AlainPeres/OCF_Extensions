@@ -1,0 +1,10 @@
+id: magic-items.bag-of-holding
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 9

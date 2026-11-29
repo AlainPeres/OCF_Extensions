@@ -1,0 +1,6 @@
+id: features.eldritch-knight-diverse-training
+type: feature
+fields:
+  class: classes.eldritch-knight
+  level: 1
+effects: []

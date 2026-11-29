@@ -1,0 +1,10 @@
+id: magic-items.rod-of-security
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 61000
+  weight: 5
+  casterLevel: 20

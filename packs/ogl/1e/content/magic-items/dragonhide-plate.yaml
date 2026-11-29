@@ -1,0 +1,10 @@
+id: magic-items.dragonhide-plate
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 3300
+  weight: 50
+  casterLevel: 0

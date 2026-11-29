@@ -1,0 +1,6 @@
+id: features.loremaster-greater-lore
+type: feature
+fields:
+  class: classes.loremaster
+  level: 6
+effects: []

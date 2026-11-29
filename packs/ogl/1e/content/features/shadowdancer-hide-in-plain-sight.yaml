@@ -1,0 +1,6 @@
+id: features.shadowdancer-hide-in-plain-sight
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 1
+effects: []

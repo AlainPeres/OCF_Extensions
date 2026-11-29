@@ -1,0 +1,10 @@
+id: magic-items.cube-of-force
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: head
+  price: 23760
+  weight: 1
+  casterLevel: 10

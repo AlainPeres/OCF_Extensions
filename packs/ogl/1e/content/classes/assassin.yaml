@@ -1,0 +1,102 @@
+id: classes.assassin
+type: class
+fields:
+  hitDie: 1d8
+  skillRanks: 4
+  bab: medium
+  goodFort: false
+  goodRef: true
+  goodWill: false
+  wealth: 4d6
+  skillPriority:
+    - acrobatics
+    - bluff
+    - climb
+    - diplomacy
+    - disableDevice
+    - disguise
+    - escapeArtist
+    - intimidate
+    - linguistics
+    - perception
+    - senseMotive
+    - sleightOfHand
+    - stealth
+    - swim
+    - useMagicDevice
+  prestige: true
+  castingLevels: []
+effects:
+  - target: skills.acrobatics.classSkill
+    op: set
+    value: true
+  - target: skills.bluff.classSkill
+    op: set
+    value: true
+  - target: skills.climb.classSkill
+    op: set
+    value: true
+  - target: skills.diplomacy.classSkill
+    op: set
+    value: true
+  - target: skills.disableDevice.classSkill
+    op: set
+    value: true
+  - target: skills.disguise.classSkill
+    op: set
+    value: true
+  - target: skills.escapeArtist.classSkill
+    op: set
+    value: true
+  - target: skills.intimidate.classSkill
+    op: set
+    value: true
+  - target: skills.linguistics.classSkill
+    op: set
+    value: true
+  - target: skills.perception.classSkill
+    op: set
+    value: true
+  - target: skills.senseMotive.classSkill
+    op: set
+    value: true
+  - target: skills.sleightOfHand.classSkill
+    op: set
+    value: true
+  - target: skills.stealth.classSkill
+    op: set
+    value: true
+  - target: skills.swim.classSkill
+    op: set
+    value: true
+  - target: skills.useMagicDevice.classSkill
+    op: set
+    value: true
+prerequisites:
+  - id: skill-disguise
+    when: skills.disguise.ranks >= 2
+  - id: skill-stealth
+    when: skills.stealth.ranks >= 5
+grants:
+  - item: features.assassin-sneak-attack
+    when: self.level >= 1
+  - item: features.assassin-death-attack
+    when: self.level >= 1
+  - item: features.assassin-poison-use
+    when: self.level >= 1
+  - item: features.assassin-uncanny-dodge
+    when: self.level >= 2
+  - item: features.assassin-hidden-weapons
+    when: self.level >= 4
+  - item: features.assassin-true-death
+    when: self.level >= 4
+  - item: features.assassin-improved-uncannydodge
+    when: self.level >= 5
+  - item: features.assassin-quiet-death
+    when: self.level >= 6
+  - item: features.assassin-hide-in-plain-sight
+    when: self.level >= 8
+  - item: features.assassin-swift-death
+    when: self.level >= 9
+  - item: features.assassin-angel-of-death
+    when: self.level >= 10

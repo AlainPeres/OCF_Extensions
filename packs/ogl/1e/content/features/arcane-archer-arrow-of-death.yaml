@@ -1,0 +1,6 @@
+id: features.arcane-archer-arrow-of-death
+type: feature
+fields:
+  class: classes.arcane-archer
+  level: 10
+effects: []

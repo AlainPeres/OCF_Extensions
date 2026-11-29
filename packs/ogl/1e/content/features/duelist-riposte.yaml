@@ -1,0 +1,6 @@
+id: features.duelist-riposte
+type: feature
+fields:
+  class: classes.duelist
+  level: 5
+effects: []

@@ -1,0 +1,10 @@
+id: magic-items.tome-of-leadership-and-influence
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 27500
+  weight: 5
+  casterLevel: 17

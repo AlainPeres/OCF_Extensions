@@ -1,0 +1,10 @@
+id: magic-items.staff-of-fire
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 18950
+  weight: 5
+  casterLevel: 8

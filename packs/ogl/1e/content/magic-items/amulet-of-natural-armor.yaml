@@ -1,0 +1,17 @@
+id: magic-items.amulet-of-natural-armor
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 2000
+  weight: 0
+  casterLevel: 5
+  bonusMin: 1
+  bonusMax: 5
+effects:
+  - target: ac.natural
+    op: atLeast
+    value: self.bonus
+    when: self.equipped

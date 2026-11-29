@@ -1,0 +1,6 @@
+id: features.arcane-trickster-invisible-thief
+type: feature
+fields:
+  class: classes.arcane-trickster
+  level: 9
+effects: []

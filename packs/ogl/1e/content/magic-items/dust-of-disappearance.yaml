@@ -1,0 +1,10 @@
+id: magic-items.dust-of-disappearance
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 3500
+  weight: 0
+  casterLevel: 7

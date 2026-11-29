@@ -1,0 +1,10 @@
+id: magic-items.horseshoes-of-speed
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 3000
+  weight: 12
+  casterLevel: 3

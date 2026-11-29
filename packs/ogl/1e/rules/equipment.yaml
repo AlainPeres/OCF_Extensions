@@ -24,10 +24,14 @@ contentTypes:
     # How it is held: in the main hand, in both hands, or in the off hand.
     state:
       grip: { type: enum, values: [main, two-handed, off-hand], default: main }
+      # Masterwork (+1 to hit), or magic: an enhancement bonus to attack and damage.
+      masterwork: { type: boolean, default: false }
+      enhancement: { type: integer, default: 0, min: 0, max: 5 }
     effects:
       - { target: combat.wielded, op: grant, value: { formula: item.id }, when: self.equipped }
     actions:
       - use: weapon-attack
+      - use: improve-item
       - use: drop-item
 
   armor:
@@ -41,19 +45,26 @@ contentTypes:
       spellFailure: { type: integer, default: 0 }
       weight: { type: decimal, default: 0 }
       cost: { type: decimal, default: 0 }
+    # Masterwork (its check penalty 1 less), or magic: an enhancement bonus to its AC bonus.
+    state:
+      masterwork: { type: boolean, default: false }
+      enhancement: { type: integer, default: 0, min: 0, max: 5 }
     effects:
       - id: armor-bonus
         target: ac.armor
         op: set
-        value: item.bonus
+        value: item.bonus + self.enhancement
         when: self.equipped && item.category in ['light', 'medium', 'heavy']
       - id: shield-bonus
         target: ac.shield
         op: set
-        value: item.bonus
+        value: item.bonus + self.enhancement
         when: self.equipped && item.category in ['shield', 'tower']
       - { target: armor.wornMaxDex, op: atMost, value: item.maxDex, when: self.equipped }
-      - { target: armor.wornPenalty, op: add, value: item.checkPenalty, when: self.equipped }
+      - target: armor.wornPenalty
+        op: add
+        value: 'max(0, item.checkPenalty - (self.masterwork || self.enhancement > 0 ? 1 : 0))'
+        when: self.equipped
       - target: armor.shieldPenalty
         op: add
         value: item.checkPenalty
@@ -74,6 +85,7 @@ contentTypes:
             || (item.category == 'shield' && proficiency.shield)
             || (item.category == 'tower' && proficiency.tower))
     actions:
+      - use: improve-item
       - use: drop-item
 
   gear:
@@ -125,7 +137,7 @@ fields:
     type: decimal
     formula: >-
       sumCopies(copy.quantity * itemField(copy.item, 'weight', 0),
-        copy.type in ['weapon', 'armor', 'gear'] && copy.item != @weapons.unarmed-strike)
+        copy.type in ['weapon', 'armor', 'gear', 'magicItem'] && copy.item != @weapons.unarmed-strike)
   carrying.heavy:
     type: integer
     formula: >-
@@ -290,6 +302,7 @@ actions:
                   - (flags.power || flags.aim ? combat.tradeOff : 0) + (flags.pointBlank ? 1 : 0)
                   - (flags.rapid ? 2 : 0) - (flags.intoMelee ? 4 : 0) + params.bonus
                   + flags.training + (flags.smite ? max(0, abilities.cha.mod) : 0)
+                  + (self.enhancement > 0 ? self.enhancement : self.masterwork ? 1 : 0)
               # Power Attack's damage: 2 a step, ×1.5 two-handed, ×0.5 in the off hand.
               powerDamage: >-
                 flags.aim ? 2 * combat.tradeOff
@@ -337,7 +350,7 @@ actions:
               damageMod: >-
                 flags.strength + flags.specialization + flags.powerDamage
                   + (flags.pointBlank ? 1 : 0) + params.damageBonus + flags.training
-                  + (flags.smite ? classes.paladin.level : 0)
+                  + (flags.smite ? classes.paladin.level : 0) + self.enhancement
       - id: damage
         kind: roll
         when: flags.result in ['rolled', 'threat', 'hit', 'critical']
@@ -441,3 +454,25 @@ actions:
       - id: result
         kind: outcome
         result: "'dropped'"
+
+  # Masterwork or magic: a weapon's or armor's masterwork quality and enhancement bonus (bought,
+  # found or made: the price is the player's).
+  - id: improve-item
+    tags: [gear]
+    available: item.id != @weapons.unarmed-strike
+    params:
+      enhancement: { type: integer, default: 0, min: 0, max: 5 }
+      masterwork: { type: boolean, default: true }
+    results: [improved]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: enhancement, value: params.enhancement }
+          - type: setState
+            entry: self
+            key: masterwork
+            value: params.masterwork || params.enhancement > 0
+      - id: result
+        kind: outcome
+        result: "'improved'"

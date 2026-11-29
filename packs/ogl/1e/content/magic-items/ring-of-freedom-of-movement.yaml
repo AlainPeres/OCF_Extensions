@@ -1,0 +1,10 @@
+id: magic-items.ring-of-freedom-of-movement
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 40000
+  weight: 0
+  casterLevel: 7

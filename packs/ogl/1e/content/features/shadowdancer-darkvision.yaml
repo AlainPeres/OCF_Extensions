@@ -1,0 +1,6 @@
+id: features.shadowdancer-darkvision
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 2
+effects: []

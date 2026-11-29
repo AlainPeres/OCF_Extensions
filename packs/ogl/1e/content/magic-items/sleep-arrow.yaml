@@ -1,0 +1,10 @@
+id: magic-items.sleep-arrow
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 132
+  weight: 0.1
+  casterLevel: 5

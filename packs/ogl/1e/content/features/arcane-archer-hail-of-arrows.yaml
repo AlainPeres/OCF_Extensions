@@ -1,0 +1,6 @@
+id: features.arcane-archer-hail-of-arrows
+type: feature
+fields:
+  class: classes.arcane-archer
+  level: 8
+effects: []

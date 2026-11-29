@@ -1,0 +1,10 @@
+id: magic-items.robe-of-bones
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: body
+  price: 2400
+  weight: 1
+  casterLevel: 6

@@ -1,0 +1,10 @@
+id: magic-items.screaming-bolt
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 267
+  weight: 0.1
+  casterLevel: 5

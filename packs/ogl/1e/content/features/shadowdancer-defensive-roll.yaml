@@ -1,0 +1,6 @@
+id: features.shadowdancer-defensive-roll
+type: feature
+fields:
+  class: classes.shadowdancer
+  level: 5
+effects: []

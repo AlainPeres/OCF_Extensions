@@ -1,0 +1,6 @@
+id: features.mystic-theurge-spell-synthesis
+type: feature
+fields:
+  class: classes.mystic-theurge
+  level: 10
+effects: []

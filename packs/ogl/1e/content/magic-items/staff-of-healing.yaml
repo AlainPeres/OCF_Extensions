@@ -1,0 +1,10 @@
+id: magic-items.staff-of-healing
+type: magicItem
+tags:
+  - staff
+fields:
+  category: staff
+  slot: none
+  price: 29600
+  weight: 5
+  casterLevel: 8

@@ -1,0 +1,10 @@
+id: magic-items.carpet-of-flying
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 10

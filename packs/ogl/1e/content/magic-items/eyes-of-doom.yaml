@@ -1,0 +1,10 @@
+id: magic-items.eyes-of-doom
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: eyes
+  price: 25000
+  weight: 0
+  casterLevel: 11

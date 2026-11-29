@@ -1,0 +1,10 @@
+id: magic-items.mithral-full-plate-of-speed
+type: magicItem
+tags:
+  - shield
+fields:
+  category: shield
+  slot: armor
+  price: 26500
+  weight: 25
+  casterLevel: 5
