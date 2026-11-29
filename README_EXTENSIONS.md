@@ -2,12 +2,13 @@
 
 Additions to the Open Character Format (OCF) repository: a pack for the _Rules of SagaS 0.995 LLL
 (OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System Reference
-Document, a D100 heroic fantasy pack from a System Resource Document under Creative Commons
-Attribution 4.0, and a first edition d20 fantasy pack from an OGL Reference Document (its rules,
-bestiary and sheet pages), each with a sheet to create and play characters in the browser, and a
-universal sheet for any pack. This repository (<https://github.com/AlainPeres/OCF_Extensions>, the
-`origin` remote) keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of
-the additions is part of OCF; the rest of the repo (spec, engine, other packs) is OCF's, unchanged.
+Document (with the creatures, rituals, tomes, artifacts and cults of the Open Cthulhu Mythos), a
+D100 heroic fantasy pack from a System Resource Document under Creative Commons Attribution 4.0, and
+a first edition d20 fantasy pack from an OGL Reference Document (its rules, bestiary and sheet
+pages), each with a sheet to create and play characters in the browser, and a universal sheet for
+any pack. This repository (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote)
+keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of the additions is
+part of OCF; the rest of the repo (spec, engine, other packs) is OCF's, unchanged.
 
 Everything runs from the repo's TypeScript sources, so nothing needs a build: the scripts import
 `packages/engine/src` and `packages/text/src` directly.
@@ -336,10 +337,11 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 | `scripts/extensions/d100/d100-play.html`                    | The D100 heroic sheet's Play mode                                                            |
 | `scripts/extensions/validate-pack.ts`                       | `pnpm validate`'s checks on one pack and its characters                                      |
 | `scripts/extensions/check-links.ts`                         | Before deleting a folder: where its links point, without following                           |
-| `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 20 weapons, 3 armor)         |
-| `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
+| `packs/lovecraft/jazz-age/`                                 | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)    |
+| `scripts/extensions/Eternal_C_Jazz/`                        | The Jazz Age SRD and the Open Cthulhu Mythos the pack models (Markdown), and their OGL       |
 | `scripts/extensions/Eternal_C_Jazz/jazz.ts`                 | Jazz Age sheet: Create and Play in one page (the universal page, for this pack)              |
 | `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`          | The SRD into the pack: skills, archetypes, weapons, armor                                    |
+| `scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs`     | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures           |
 | `packs/ogl/1e/`                                             | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)       |
 | `scripts/extensions/PF1_SRD/`                               | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
 | `scripts/extensions/PF1_SRD/pf1.ts` + `.html`               | First edition fantasy sheet: Create and Play in one page                                     |
@@ -386,15 +388,17 @@ second.
 
 They print their result and end; no server.
 
-| Tool                                | Does                                                                                                                                                  |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate-pack.ts <pack> […]`       | `pnpm validate`'s checks on the packs given (IDs or folders) and their characters                                                                     |
-| `check-links.ts <folder> [--all]`   | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions))                   |
-| `sagas/bestiary-import.mjs`         | The SagaS bestiary into the pack: creatures, their attacks, species                                                                                   |
-| `sagas/bestiary-import.mjs --check` | Each creature through the creature start, against the bestiary                                                                                        |
-| `Eternal_C_Jazz/srd-import.mjs`     | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
-| `PF1_SRD/srd-import.mjs`            | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
-| `PF1_SRD/bestiary-import.mjs`       | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
+| Tool                                         | Does                                                                                                                                                  |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `validate-pack.ts <pack> […]`                | `pnpm validate`'s checks on the packs given (IDs or folders) and their characters                                                                     |
+| `check-links.ts <folder> [--all]`            | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions))                   |
+| `sagas/bestiary-import.mjs`                  | The SagaS bestiary into the pack: creatures, their attacks, species                                                                                   |
+| `sagas/bestiary-import.mjs --check`          | Each creature through the creature start, against the bestiary                                                                                        |
+| `Eternal_C_Jazz/srd-import.mjs`              | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
+| `Eternal_C_Jazz/bestiary-import.mjs`         | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures (after `srd-import.mjs`)                                           |
+| `Eternal_C_Jazz/bestiary-import.mjs --check` | Each creature through the creature start, against its entry                                                                                           |
+| `PF1_SRD/srd-import.mjs`                     | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
+| `PF1_SRD/bestiary-import.mjs`                | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -402,6 +406,8 @@ node --import tsx scripts/extensions/check-links.ts D:\Developpement\FichiersTyp
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs --check
 node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
+node scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs --check
 node scripts/extensions/PF1_SRD/srd-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/bestiary-import.mjs --differences
 ```
@@ -1042,35 +1048,45 @@ Age (the world between the World Wars); its chapters are in `scripts/extensions/
 All its text is Open Game Content but the game's name and logo, its publisher's Product Identity:
 the pack, its ID and its sheet carry a generic name, and that name appears only in the section 15
 notices the license requires (`pack.yaml` and `LICENSE` hold the license, section 15 with the pack's
-own line, and the Product Identity statement).
+own line, and the Product Identity statement). Its creatures, rituals, tomes, artifacts and cults
+come from the _Open Cthulhu Mythos_ (`scripts/extensions/Eternal_C_Jazz/Bestiary_and_Magic/`), Open
+Game Content under the same license but for three game names; its line in section 15 and its Product
+Identity statement are in `pack.yaml` and `LICENSE` too.
 
 ### Rules (`rules/`)
 
-- **`stats.yaml`**: six stats (3 to 18, tested at ×5), the upbringing's harshness, Hit Points
-  ((STR + CON) / 2 rounded up; unconscious at 2, dead at 0), Willpower Points (POW; a breakdown at
-  1 or 2, −20% to every test; no control at 0), Sanity (POW × 5, or × 4 after a harsh upbringing),
-  the Breaking Point (SAN − POW), Maximum SAN (99 − Unnatural) and Recovery SAN, the damage bonus.
-- **`skills.yaml`**: the `skill` type, a rating from its base; every skill is a standard copy,
-  a typed one (Science, Foreign Language…) with a specialty (`name-specialty`), another
-  specialty another copy (`learn-specialty`). No skill above 80% at creation.
+- **`stats.yaml`**: six stats (3 to 18, tested at ×5; a creature's up to hundreds, 0 for a stat it
+  lacks), the upbringing's harshness, Hit Points ((STR + CON) / 2 rounded up; unconscious at 2, dead
+  at 0), Willpower Points (POW; a breakdown at 1 or 2, −20% to every test; no control at 0), Sanity
+  (POW × 5, or × 4 after a harsh upbringing), the Breaking Point (SAN − POW), Maximum SAN (99 −
+  Unnatural) and Recovery SAN, the damage bonus.
+- **`skills.yaml`**: the `skill` type, a rating from its base; every skill is a standard copy, a
+  typed one (Science, Foreign Language…) with a specialty (`name-specialty`), another specialty
+  another copy (`learn-specialty`). No skill above 80% at creation (a creature's aside). A
+  creature's own skill (Dreaming, Fly, Flicker, Pursue) is no standard copy: only the creatures that
+  have it hold it.
 - **`checks.yaml`**: the test on 1D100 (critical on 01 or matching digits, fumble on 100 or
   matching digits; ±20% or ±40%; 1% to 99%), `skill-test`, `stat-test`, `luck-roll` (50%),
   `resources-test` (at hand, with what is stowed, or all of it, × 5).
 - **`archetypes.yaml`**: the `archetype` type: its skills and ratings, those to choose from, its
-  starting Resources and number of Bonds.
+  starting Resources and number of Bonds; bare hands and feet, its standard copy.
 - **`resources.yaml`** and **`bonds.yaml`**: Resources (at hand, stowed, in storage, check
   boxes) and Bonds, each a copy with its name, its kind (individual: at most CHA; community: at
   most 20) and its score (`name-bond`, `adjust-bond`).
-- **`combat.yaml`**: weapons (skill, damage dice or Lethality, the damage bonus, armor piercing)
-  and armor; `attack` (the weapon's skill), `damage` (dice and bonus, or a Lethality roll whose
-  failure deals the two dice's sum; doubled by a critical), `take-damage` (the best armor worn,
-  less armor piercing). Bare hands and feet are a standard copy, on every sheet with their
-  attack and damage; `inflict-damage` deals damage without a weapon on the sheet (an improvised
+- **`combat.yaml`**: weapons (skill, damage dice or Lethality, the damage bonus, armor piercing) and
+  armor; `attack` (the weapon's skill), `damage` (dice and bonus, or a Lethality roll whose failure
+  deals the two dice's sum; doubled by a critical), `take-damage` (the best armor worn, less armor
+  piercing). Bare hands and feet are a standard copy of every archetype, so of every character (a
+  creature, without one, has only its own attacks), with their attack and damage. A creature's
+  natural attack (`natural`) attacks at its own chance, the copy's (`chance`), not its skill's; one
+  without damage dice or Lethality (a grab, a wind blast) has no damage action, its effect is the
+  creature's description. `inflict-damage` deals damage without a weapon on the sheet (an improvised
   one, or the GM's dice or Lethality).
 - **`health.yaml`**: `healing-received` (first aid or treatment, 1D4, as the healer's test
   went), `recuperate` (CON×5, 1 HP a day), Willpower spent and regained.
 - **`sanity.yaml`**: `sanity-test` (the loss on a success and on a failure; a critical loses the
-  least, a fumble the most; the Breaking Point gives a disorder and resets), `regain-sanity`.
+  least, a fumble the most; the Breaking Point gives a disorder and resets), `regain-sanity`,
+  `lose-sanity` (a loss without a test: a ritual's cost, an Unnatural Insight).
 - **`creation.yaml`**: `create-character`, guided and random, in the book's order: the
   upbringing, the stats (72 points or 4D6 drop the lowest, placed at will), the Harsh bonuses,
   SAN and the Breaking Point, the archetype (its skills, those chosen from its list, its
@@ -1078,8 +1094,35 @@ own line, and the Product Identity statement).
   Training, Regional Lore or Survival), Resources traded for bonus picks, the ten bonus picks
   (+20, 80% at most, never Unnatural). The guided start leaves the character being created, to
   name the Bonds and specialties, then `finish-creation`; the random start finishes.
-- **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, bare hands aside, or
-  an armor: its kind, then the item picked) and `drop-item` on each one.
+- **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, bare hands and the
+  natural attacks aside, an armor, a tome or an artifact: its kind, then the item picked) and
+  `drop-item` on each one (a natural attack aside).
+- **`creatures.yaml`**: the `creature` type and the **creature** start (`create-creature`), for
+  the Game Moderator: the creature a copy, its stats (CHA 0), Hit Points and Armor as its entry
+  gives them (effects of the copy), its skill ratings (a specialty from the entry: Alertness
+  (odors), Dreamlands Lore as Regional Lore (Dreamlands), Military Science as Military Training),
+  its own skills, its attacks at their chances and the rituals it knows; SAN POW × 5; the sheet
+  finished at once. Willpower is POW, as the entries give it. The 11 god-like powers (POW and a
+  physical attack only, their encounters the story's) have no sheet: their entry is their
+  description. A range in an entry (a Resurrected Corpse's STR 8–16, Athletics 30–60%) is its
+  middle; the Colour Out Of Space has a Medium one's 30 HP.
+- **`rituals.yaml`**: the `ritual` type, a ritual learned a copy. `learn-ritual` (after the time
+  of study): a SAN test that must fail to learn it, then the study's SAN loss (a success costs
+  nothing and teaches nothing); an Elaborate ritual (months or years of study) adds 1% to
+  Unnatural. `perform-ritual`, on the copy: the Willpower sacrificed (the ritual's dice, or as
+  many as the Game Moderator sets where the entry gives a rule), POW sacrificed for good (10 WP
+  each), the Ritual Activation Test (a roll above SAN activates it, matching digits above it a
+  critical success, matching digits under it a fumble), on a failure abandon (half the points
+  back) or force it (1 POW), then the SAN loss (the ritual's, or the one the Game Moderator sets
+  for a failure), with the Breaking Point.
+- **`lore.yaml`**: the `tome`, `artifact` and `cult` types. A tome is carried; `study-tome`, on its
+  copy once its study is finished, costs its SAN loss without a test (or the other version's, where
+  the entry gives two: the Necronomicon in English or not) and adds as many percentiles to
+  Unnatural; its rituals are listed, each then learned with `learn-ritual`; its other benefits are
+  its description's. An artifact is carried; `use-artifact` needs no learning and no activation
+  test: its Willpower dice (or as many as the Game Moderator sets), then its SAN loss, without a
+  test or as a SAN test where the entry gives two (the Mi-Go brain cylinder's 0/1D4). A cult is its
+  text.
 - **`display.yaml`**, **`identity.yaml`**, **`tags.yaml`**: the sheet's field and action groups,
   the free text (name, age, home, motivations, disorders, equipment), the tags.
 
@@ -1093,25 +1136,51 @@ example weapons (20) and armor (3); and the Bond item. Run it again after changi
 node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
 ```
 
+From `scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs`, which reads the Open Cthulhu Mythos'
+Markdown (`Bestiary_and_Magic/`): its 21 rituals and the 5 summonings of one entity that Summon
+Entities gives as examples (Night-gaunt, Winged Servant, the Dark Man, Shoggoth, Star Spawn: each
+learned on its own, at its own cost), each with its study and activation costs and its text; its 40
+entries and the Elder Zoogs as 41 creatures; their attacks as 45 natural weapons
+(`natural-attacks/`, one per name, chance aside, damage or Lethality and armor piercing); the 4
+skills only creatures have (`creature-skills/`); and its 14 tomes (their study's SAN loss, a second
+version's, the rituals they hold), 8 artifacts (their Willpower and SAN costs, the rituals they
+allow) and 8 cults, each with its whole entry as its description. A creature's description is its
+whole entry: its status from the quick reference tables, its text, its size, movement, how Lethal
+damage affects it, its attacks and skills as written, its special abilities, its SAN loss, its
+Yog-Sothothery and quotations (the Cthulhu worshippers' chant, which holds a name the Mythos
+reserves, is "[…]" where they quote it). What a sheet can't hold stays text: the Great Race's
+knowledge skills at 80%, the Mi-Go's lightning gun, the Night-gaunt's clasp, the Polyp's wind blast.
+Run it after `srd-import.mjs`, then `--check` builds each creature with the engine and compares its
+sheet with its entry (all 30 match); format the pack after it (the import writes plain YAML):
+
+```sh
+node scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs --check
+npx oxfmt packs/lovecraft/jazz-age
+```
+
 `examples/characters/extensions/jazz-test.yaml` is a character made by the random start;
 `lovecraft-jazz-age-mx0iotmx.yaml` one made in the sheet by the guided start, still being created.
 
 ### Not yet modelled
 
-Opposed tests and pursuits, exhaustion and sleeplessness, called shots and the other combat
-options, explosions, fear in combat, the other threats (poison, falls, fire…), the effects of
-disorders, adapting to violence and helplessness, projecting SAN loss onto a Bond, Community Bond
-trade-ins at creation, the mental damage of a harsh upbringing, downtime, Mythos research, rituals
-and supernatural effects, creatures.
+Opposed tests and pursuits, exhaustion and sleeplessness, called shots and the other combat options,
+explosions, fear in combat, the other threats (poison, falls, fire…), the effects of disorders,
+adapting to violence and helplessness, projecting SAN loss onto a Bond, Community Bond trade-ins at
+creation, the mental damage of a harsh upbringing, downtime, Mythos research (but its end,
+`study-tome`), the rituals', tomes' and artifacts' effects and the creatures' special abilities
+(their text).
 
 ## The Jazz Age sheet
 
 **`jazz.ts`** (port 5182) is the universal sheet (`universal.html`, [below](#the-universal-tools))
 served for this pack alone: the server answers `/api/sheet` with the pack and the title, and the
-page then hides its pack list. Create and Play work as there: the creation starts, each pause as
-a form, the actions by the pack's groups (the creation's while creating, the others in Play), the
-skills, Bonds, weapons and armor as copies with their actions, the log. Pages of its own, laid
-out for the game as SagaS and D100 heroic have, may follow.
+page then hides its pack list. Create and Play work as there: the creation starts, each pause as a
+form, the actions by the pack's groups (the creation's while creating, the others in Play), the
+skills, Bonds, weapons and armor as copies with their actions, the log. The **Creature** start makes
+a creature's sheet; the rituals are a group of Play (Learn a ritual) and copies (Perform the
+ritual); tomes and artifacts are acquired (Acquire an item), then studied or used on their copies.
+Pages of its own, laid out for the game as SagaS and D100 heroic have, may follow.
 
 ## The first edition fantasy pack (`packs/ogl/1e`)
 
