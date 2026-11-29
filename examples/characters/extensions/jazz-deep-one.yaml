@@ -1,0 +1,48 @@
+specVersion: 0.4.0
+id: jazz-deep-one
+packs:
+  - id: lovecraft-jazz-age
+    version: 0.1.0
+features:
+  - id: creatures-deep-ones-1
+    item: lovecraft-jazz-age:creatures.deep-ones
+  - id: lovecraft-jazz-age-skills-alertness
+    item: lovecraft-jazz-age:skills.alertness
+    state:
+      rating: 60
+      specialty: ''
+  - id: lovecraft-jazz-age-skills-athletics
+    item: lovecraft-jazz-age:skills.athletics
+    state:
+      rating: 40
+      specialty: ''
+  - id: lovecraft-jazz-age-skills-stealth
+    item: lovecraft-jazz-age:skills.stealth
+    state:
+      rating: 40
+      specialty: ''
+  - id: lovecraft-jazz-age-skills-swim
+    item: lovecraft-jazz-age:skills.swim
+    state:
+      rating: 80
+      specialty: ''
+  - id: rituals-aklo-sabaoth-1
+    item: lovecraft-jazz-age:rituals.aklo-sabaoth
+  - id: rituals-summon-entities-1
+    item: lovecraft-jazz-age:rituals.summon-entities
+values:
+  lovecraft-jazz-age:stats.str: 25
+  lovecraft-jazz-age:stats.con: 30
+  lovecraft-jazz-age:stats.dex: 18
+  lovecraft-jazz-age:stats.int: 13
+  lovecraft-jazz-age:stats.pow: 15
+  lovecraft-jazz-age:stats.cha: 0
+  lovecraft-jazz-age:san.current: 75
+  lovecraft-jazz-age:san.breaking: 0
+  lovecraft-jazz-age:identity.name: A Deep One of Devil Reef
+inventory:
+  - id: natural-attacks-claw-rake-l10-1
+    item: lovecraft-jazz-age:natural-attacks.claw-rake-l10
+    equipped: true
+    state:
+      chance: 50
