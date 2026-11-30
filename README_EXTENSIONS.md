@@ -322,46 +322,46 @@ Each game's folder in `scripts/extensions/` keeps what its pack is made from apa
 `sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos), with its
 own license where it has one; the imports, the sheet's server and its pages stay beside `sources/`.
 
-| Path                                                       | What                                                                                         |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `packs/sagas/core/`                                        | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)   |
-| `scripts/extensions/sagas/sagas.ts` + `.html`              | SagaS sheet: Create and Play in one page                                                     |
-| `scripts/extensions/sagas/sagas-create.html`               | The SagaS sheet's Create mode                                                                |
-| `scripts/extensions/sagas/sagas-play.html`                 | The SagaS sheet's Play mode                                                                  |
-| `scripts/extensions/sagas/sagas-lib.ts`                    | The SagaS pages' own routes: their data, a random character                                  |
-| `scripts/extensions/universal-lib.ts`                      | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools         |
-| `scripts/extensions/display-lib.ts`                        | What a pack's display hints hide, for the SagaS and universal tools                          |
-| `scripts/extensions/universal.ts` + `.html`                | Universal sheet for any pack: Create and Play                                                |
-| `scripts/extensions/sagas/sources/rules/`                  | The rules the pack models (OGL)                                                              |
-| `scripts/extensions/sagas/sources/supplements/creatures/`  | The bestiary the creatures come from (Open Game Content)                                     |
-| `scripts/extensions/sagas/bestiary-import.mjs`             | The bestiary into the pack: creatures, species (`--check`: each creature)                    |
-| `packs/d100/heroic/`                                       | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)  |
-| `scripts/extensions/d100/sources/rules/`                   | The SRD chapters the pack models (Markdown), and its terms of use                            |
-| `scripts/extensions/d100/d100.ts` + `.html`                | D100 heroic sheet: Create and Play in one page                                               |
-| `scripts/extensions/d100/d100-create.html`                 | The D100 heroic sheet's Create mode                                                          |
-| `scripts/extensions/d100/d100-play.html`                   | The D100 heroic sheet's Play mode                                                            |
-| `scripts/extensions/validate-pack.ts`                      | `pnpm validate`'s checks on one pack and its characters                                      |
-| `scripts/extensions/check-links.ts`                        | Before deleting a folder: where its links point, without following                           |
-| `packs/lovecraft/jazz-age/`                                | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)    |
-| `scripts/extensions/Eternal_C_Jazz/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
-| `scripts/extensions/Eternal_C_Jazz/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                |
-| `scripts/extensions/Eternal_C_Jazz/jazz.ts` + `.html`      | Jazz Age sheet: Create and Play in one page                                                  |
-| `scripts/extensions/Eternal_C_Jazz/jazz-create.html`       | The Jazz Age sheet's Create mode                                                             |
-| `scripts/extensions/Eternal_C_Jazz/jazz-play.html`         | The Jazz Age sheet's Play mode                                                               |
-| `scripts/extensions/Eternal_C_Jazz/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                       |
-| `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                    |
-| `scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures           |
-| `packs/ogl/1e/`                                            | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)       |
-| `scripts/extensions/PF1_SRD/sources/rules/`                | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
-| `scripts/extensions/PF1_SRD/pf1.ts` + `.html`              | First edition fantasy sheet: Create and Play in one page                                     |
-| `scripts/extensions/PF1_SRD/pf1-create.html`               | The first edition fantasy sheet's Create mode                                                |
-| `scripts/extensions/PF1_SRD/pf1-play.html`                 | The first edition fantasy sheet's Play mode                                                  |
-| `scripts/extensions/PF1_SRD/pf1-lib.ts`                    | The first edition fantasy pages' own routes: the pack's data, an item's description          |
-| `scripts/extensions/PF1_SRD/srd-import.mjs`                | The SRD into the pack: races, classes, feats, spells, equipment and magic items              |
-| `scripts/extensions/PF1_SRD/sources/supplements/bestiary/` | The bestiary the pack models (Markdown), and its OGL                                         |
-| `scripts/extensions/PF1_SRD/bestiary-import.mjs`           | The bestiary into the pack: creature types, creatures, natural attacks, monster feats        |
-| `examples/characters/extensions/`                          | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save |
-| `.vscode/launch.json`, `.vscode/settings.json`             | Run and debug the current TS file from VS Code                                               |
+| Path                                                           | What                                                                                         |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `packs/sagas/core/`                                            | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)   |
+| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page                                                     |
+| `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                |
+| `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                  |
+| `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data, a random character                                  |
+| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools         |
+| `scripts/extensions/display-lib.ts`                            | What a pack's display hints hide, for the SagaS and universal tools                          |
+| `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                |
+| `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                              |
+| `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                     |
+| `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                    |
+| `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)  |
+| `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                            |
+| `scripts/extensions/d100-heroic/d100.ts` + `.html`             | D100 heroic sheet: Create and Play in one page                                               |
+| `scripts/extensions/d100-heroic/d100-create.html`              | The D100 heroic sheet's Create mode                                                          |
+| `scripts/extensions/d100-heroic/d100-play.html`                | The D100 heroic sheet's Play mode                                                            |
+| `scripts/extensions/validate-pack.ts`                          | `pnpm validate`'s checks on one pack and its characters                                      |
+| `scripts/extensions/check-links.ts`                            | Before deleting a folder: where its links point, without following                           |
+| `packs/lovecraft/jazz-age/`                                    | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)    |
+| `scripts/extensions/lovecraft-jazz-age/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
+| `scripts/extensions/lovecraft-jazz-age/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                |
+| `scripts/extensions/lovecraft-jazz-age/jazz.ts` + `.html`      | Jazz Age sheet: Create and Play in one page                                                  |
+| `scripts/extensions/lovecraft-jazz-age/jazz-create.html`       | The Jazz Age sheet's Create mode                                                             |
+| `scripts/extensions/lovecraft-jazz-age/jazz-play.html`         | The Jazz Age sheet's Play mode                                                               |
+| `scripts/extensions/lovecraft-jazz-age/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                       |
+| `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                    |
+| `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures           |
+| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)       |
+| `scripts/extensions/ogl-1e/sources/rules/`                     | The first edition fantasy SRD the pack models (Markdown), and its OGL                        |
+| `scripts/extensions/ogl-1e/ogl-1e.ts` + `.html`                | First edition fantasy sheet: Create and Play in one page                                     |
+| `scripts/extensions/ogl-1e/ogl-1e-create.html`                 | The first edition fantasy sheet's Create mode                                                |
+| `scripts/extensions/ogl-1e/ogl-1e-play.html`                   | The first edition fantasy sheet's Play mode                                                  |
+| `scripts/extensions/ogl-1e/ogl-1e-lib.ts`                      | The first edition fantasy pages' own routes: the pack's data, an item's description          |
+| `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items              |
+| `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                         |
+| `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats        |
+| `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save |
+| `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                               |
 
 Our files stay apart from OCF's: scripts in `scripts/extensions/`, characters in
 `examples/characters/extensions/`. `pnpm validate` reads `examples/characters/` with its
@@ -382,13 +382,13 @@ Each starts a local server (127.0.0.1 only) and opens its page in the browser; C
 terminal stops it. `--port N` changes the port, `--no-open` doesn't open the browser. Run the
 `.ts` file, not the `.html`: the page needs its server.
 
-| Sheet                                 | Port | Command                                                                                          |
-| ------------------------------------- | ---- | ------------------------------------------------------------------------------------------------ |
-| SagaS (Create and Play)               | 5180 | `node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/sagas.ts`         |
-| Jazz Age (Create and Play)            | 5182 | `node --import tsx --conditions @opencharacter/source scripts/extensions/Eternal_C_Jazz/jazz.ts` |
-| D100 heroic (Create and Play)         | 5181 | `node --import tsx --conditions @opencharacter/source scripts/extensions/d100/d100.ts`           |
-| First edition fantasy (Create, Play)  | 5183 | `node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/pf1.ts`         |
-| Universal (any pack, Create and Play) | 5176 | `node --import tsx --conditions @opencharacter/source scripts/extensions/universal.ts`           |
+| Sheet                                 | Port | Command                                                                                              |
+| ------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
+| SagaS (Create and Play)               | 5180 | `node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/sagas.ts`        |
+| Jazz Age (Create and Play)            | 5182 | `node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/jazz.ts` |
+| D100 heroic (Create and Play)         | 5181 | `node --import tsx --conditions @opencharacter/source scripts/extensions/d100-heroic/d100.ts`        |
+| First edition fantasy (Create, Play)  | 5183 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/ogl-1e.ts`           |
+| Universal (any pack, Create and Play) | 5176 | `node --import tsx --conditions @opencharacter/source scripts/extensions/universal.ts`               |
 
 The five can run at once, on their own ports. Two copies of one sheet need `--port` for the
 second.
@@ -397,28 +397,28 @@ second.
 
 They print their result and end; no server.
 
-| Tool                                         | Does                                                                                                                                                  |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate-pack.ts <pack> […]`                | `pnpm validate`'s checks on the packs given (IDs or folders) and their characters                                                                     |
-| `check-links.ts <folder> [--all]`            | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions))                   |
-| `sagas/bestiary-import.mjs`                  | The SagaS bestiary into the pack: creatures, their attacks, species                                                                                   |
-| `sagas/bestiary-import.mjs --check`          | Each creature through the creature start, against the bestiary                                                                                        |
-| `Eternal_C_Jazz/srd-import.mjs`              | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
-| `Eternal_C_Jazz/bestiary-import.mjs`         | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures (after `srd-import.mjs`)                                           |
-| `Eternal_C_Jazz/bestiary-import.mjs --check` | Each creature through the creature start, against its entry                                                                                           |
-| `PF1_SRD/srd-import.mjs`                     | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
-| `PF1_SRD/bestiary-import.mjs`                | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
+| Tool                                             | Does                                                                                                                                                  |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `validate-pack.ts <pack> […]`                    | `pnpm validate`'s checks on the packs given (IDs or folders) and their characters                                                                     |
+| `check-links.ts <folder> [--all]`                | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions))                   |
+| `sagas-core/bestiary-import.mjs`                 | The SagaS bestiary into the pack: creatures, their attacks, species                                                                                   |
+| `sagas-core/bestiary-import.mjs --check`         | Each creature through the creature start, against the bestiary                                                                                        |
+| `lovecraft-jazz-age/srd-import.mjs`              | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
+| `lovecraft-jazz-age/bestiary-import.mjs`         | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures (after `srd-import.mjs`)                                           |
+| `lovecraft-jazz-age/bestiary-import.mjs --check` | Each creature through the creature start, against its entry                                                                                           |
+| `ogl-1e/srd-import.mjs`                          | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
+| `ogl-1e/bestiary-import.mjs`                     | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
 node --import tsx scripts/extensions/check-links.ts D:\Developpement\FichiersTypescript\OCF_Test
-node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs
-node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs --check
-node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
-node scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs
-node --import tsx --conditions @opencharacter/source scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs --check
-node scripts/extensions/PF1_SRD/srd-import.mjs
-node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/bestiary-import.mjs --differences
+node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs --check
+node scripts/extensions/lovecraft-jazz-age/srd-import.mjs
+node scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs --check
+node scripts/extensions/ogl-1e/srd-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/bestiary-import.mjs --differences
 ```
 
 ### From VS Code
@@ -598,10 +598,10 @@ mode uses to show them first when a pack has no action groups.
 
 ### Creatures (`rules/creatures.yaml`)
 
-From the bestiary `scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md` (draft
-v0.3, 123 creatures: animals, fantasy peoples, undead, monsters; Open Game Content for SagaS 0.995
-LLL), by `scripts/extensions/sagas/bestiary-import.mjs`. A creature sheet is a character made with
-the **creature** start (`create-creature`): it asks the creature, then sets its eight
+From the bestiary `scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md`
+(draft v0.3, 123 creatures: animals, fantasy peoples, undead, monsters; Open Game Content for SagaS
+0.995 LLL), by `scripts/extensions/sagas-core/bestiary-import.mjs`. A creature sheet is a character
+made with the **creature** start (`create-creature`): it asks the creature, then sets its eight
 characteristics, its species' base Speed and its protection, raises its skills, adds its attacks
 (equipped) and finishes the sheet at once.
 
@@ -628,8 +628,8 @@ characteristics, its species' base Speed and its protection, raises its skills, 
   `validate-pack.ts sagas-core`:
 
   ```sh
-  node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs
-  node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs --check
+  node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs
+  node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs --check
   ```
 
 ### Species (`rules/species.yaml`)
@@ -769,8 +769,8 @@ come from the engine.
 ## The D100 heroic pack (`packs/d100/heroic`)
 
 Pack ID `d100-heroic`, version 0.1.0, spec 0.4.0, licensed under `CC-BY-4.0`. It models a System
-Resource Document (v1.2) whose chapters are in `scripts/extensions/d100/sources/rules/`, with its
-"How to Use the SRD" (`how_to_use_the_openquest_srd.md`). That document sets the terms the pack
+Resource Document (v1.2) whose chapters are in `scripts/extensions/d100-heroic/sources/rules/`, with
+its "How to Use the SRD" (`how_to_use_the_openquest_srd.md`). That document sets the terms the pack
 follows:
 
 - its **Attribution Notice**, verbatim, is the pack's `credit` (in `pack.yaml` and `LICENSE`);
@@ -1055,14 +1055,14 @@ sheet doesn't use.
 Pack ID `lovecraft-jazz-age`, version 0.1.0, spec 0.4.0, licensed under OGL 1.0a. It models an
 any-time Lovecraftian investigation game's OGL System Reference Document, as localized for the Jazz
 Age (the world between the World Wars); its chapters are in
-`scripts/extensions/Eternal_C_Jazz/sources/rules/`. All its text is Open Game Content but the game's
-name and logo, its publisher's Product Identity: the pack, its ID and its sheet carry a generic
-name, and that name appears only in the section 15 notices the license requires (`pack.yaml` and
-`LICENSE` hold the license, section 15 with the pack's own line, and the Product Identity
+`scripts/extensions/lovecraft-jazz-age/sources/rules/`. All its text is Open Game Content but the
+game's name and logo, its publisher's Product Identity: the pack, its ID and its sheet carry a
+generic name, and that name appears only in the section 15 notices the license requires (`pack.yaml`
+and `LICENSE` hold the license, section 15 with the pack's own line, and the Product Identity
 statement). Its creatures, rituals, tomes, artifacts and cults come from the _Open Cthulhu Mythos_
-(`scripts/extensions/Eternal_C_Jazz/sources/supplements/open-cthulhu-mythos/`), Open Game Content
-under the same license but for three game names; its line in section 15 and its Product Identity
-statement are in `pack.yaml` and `LICENSE` too.
+(`scripts/extensions/lovecraft-jazz-age/sources/supplements/open-cthulhu-mythos/`), Open Game
+Content under the same license but for three game names; its line in section 15 and its Product
+Identity statement are in `pack.yaml` and `LICENSE` too.
 
 ### Rules (`rules/`)
 
@@ -1141,34 +1141,34 @@ statement are in `pack.yaml` and `LICENSE` too.
 
 ### Content (`content/`)
 
-From `scripts/extensions/Eternal_C_Jazz/srd-import.mjs`, which reads the SRD's Markdown: the 44
+From `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`, which reads the SRD's Markdown: the 44
 skills of the base ratings table with each one's description, the 11 Jazz Age archetypes, the
 example weapons (20) and armor (3); and the Bond item. Run it again after changing the SRD:
 
 ```sh
-node scripts/extensions/Eternal_C_Jazz/srd-import.mjs
+node scripts/extensions/lovecraft-jazz-age/srd-import.mjs
 ```
 
-From `scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs`, which reads the Open Cthulhu Mythos'
-Markdown (`sources/supplements/open-cthulhu-mythos/`): its 21 rituals and the 5 summonings of one
-entity that Summon Entities gives as examples (Night-gaunt, Winged Servant, the Dark Man, Shoggoth,
-Star Spawn: each learned on its own, at its own cost), each with its study and activation costs and
-its text; its 40 entries and the Elder Zoogs as 41 creatures; their attacks as 45 natural weapons
-(`natural-attacks/`, one per name, chance aside, damage or Lethality and armor piercing); the 4
-skills only creatures have (`creature-skills/`); and its 14 tomes (their study's SAN loss, a second
-version's, the rituals they hold), 8 artifacts (their Willpower and SAN costs, the rituals they
-allow) and 8 cults, each with its whole entry as its description. A creature's description is its
-whole entry: its status from the quick reference tables, its text, its size, movement, how Lethal
-damage affects it, its attacks and skills as written, its special abilities, its SAN loss, its
-Yog-Sothothery and quotations (the Cthulhu worshippers' chant, which holds a name the Mythos
+From `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`, which reads the Open Cthulhu
+Mythos' Markdown (`sources/supplements/open-cthulhu-mythos/`): its 21 rituals and the 5 summonings
+of one entity that Summon Entities gives as examples (Night-gaunt, Winged Servant, the Dark Man,
+Shoggoth, Star Spawn: each learned on its own, at its own cost), each with its study and activation
+costs and its text; its 40 entries and the Elder Zoogs as 41 creatures; their attacks as 45 natural
+weapons (`natural-attacks/`, one per name, chance aside, damage or Lethality and armor piercing);
+the 4 skills only creatures have (`creature-skills/`); and its 14 tomes (their study's SAN loss, a
+second version's, the rituals they hold), 8 artifacts (their Willpower and SAN costs, the rituals
+they allow) and 8 cults, each with its whole entry as its description. A creature's description is
+its whole entry: its status from the quick reference tables, its text, its size, movement, how
+Lethal damage affects it, its attacks and skills as written, its special abilities, its SAN loss,
+its Yog-Sothothery and quotations (the Cthulhu worshippers' chant, which holds a name the Mythos
 reserves, is "[…]" where they quote it). What a sheet can't hold stays text: the Great Race's
 knowledge skills at 80%, the Mi-Go's lightning gun, the Night-gaunt's clasp, the Polyp's wind blast.
 Run it after `srd-import.mjs`, then `--check` builds each creature with the engine and compares its
 sheet with its entry (all 30 match); format the pack after it (the import writes plain YAML):
 
 ```sh
-node scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs
-node --import tsx --conditions @opencharacter/source scripts/extensions/Eternal_C_Jazz/bestiary-import.mjs --check
+node scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs --check
 npx oxfmt packs/lovecraft/jazz-age
 ```
 
@@ -1228,7 +1228,7 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
 
 Pack ID `ogl-1e`, version 0.1.0, spec 0.4.0, licensed under OGL 1.0a. It models a first edition d20
 fantasy game's OGL Reference Document; its chapters are in
-`scripts/extensions/PF1_SRD/sources/rules/`. The game mechanics are Open Game Content; the
+`scripts/extensions/ogl-1e/sources/rules/`. The game mechanics are Open Game Content; the
 trademarks, proper names (characters, deities…), places and the like are its publisher's Product
 Identity: the pack, its ID and its sheet carry a generic name, the trademarks appear only in the
 section 15 notices the license requires, and the pack holds no proper name (`pack.yaml` and
@@ -1385,7 +1385,7 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
 
 ### Content (`content/`)
 
-From `scripts/extensions/PF1_SRD/srd-import.mjs`: the 7 races (ability modifiers or a +2 of the
+From `scripts/extensions/ogl-1e/srd-import.mjs`: the 7 races (ability modifiers or a +2 of the
 player's choice, size, speed, the racial skill and save bonuses, the human's bonus feat and rank;
 the other traits as their description) and the 11 classes (hit die, ranks a level, base attack and
 saves, class skills, starting wealth, weapon and armor proficiencies, a starting kit, and for a
@@ -1425,10 +1425,10 @@ scroll and wand of a spell. It also writes `rules/skills.yaml`, `rules/feat-slot
 `rules/spell-slots.yaml`, and the texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
 
 ```sh
-node scripts/extensions/PF1_SRD/srd-import.mjs
+node scripts/extensions/ogl-1e/srd-import.mjs
 ```
 
-From `scripts/extensions/PF1_SRD/bestiary-import.mjs`, the bestiary
+From `scripts/extensions/ogl-1e/bestiary-import.mjs`, the bestiary
 (`sources/supplements/bestiary/`, Monsters A-Z): the 13 creature types (`creature-types/`: Hit Die,
 base attack, good saves, skill ranks, class skills), the 12 monster feats (`monster-feats/`:
 Multiattack's effect, the others as text), 111 natural attacks (`natural-attacks/`, one a kind,
@@ -1455,7 +1455,7 @@ gear), its ecology (environment, organization, treasure) and its special abiliti
 …"); the prose paragraphs, which the columns often mix between neighbours, are left out.
 
 ```sh
-node --import tsx --conditions @opencharacter/source scripts/extensions/PF1_SRD/bestiary-import.mjs --differences
+node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/bestiary-import.mjs --differences
 ```
 
 `examples/characters/extensions/ogl-1e-test.yaml` is a dwarf barbarian made by the guided start
@@ -1497,16 +1497,16 @@ random treasure tables are text or left out.
 
 ## The first edition fantasy sheet
 
-**`pf1.ts`** (port 5183) is the first edition fantasy sheet: one page with two modes, Create
-(`pf1-create.html`) and Play (`pf1-play.html`), switched in its header, as the D100 heroic sheet's
-([above](#the-d100-heroic-tools)): each mode its page, framed and kept loaded, the character the
-server's session passed from one to the other. The server is the universal tools'
-(`universal-lib.ts`) with the routes of `pf1-lib.ts`: `/api/data`, the pack's data the view doesn't
-carry (a spell's level on each list, a weapon's, item's or creature's fields, each class's features
-by level, with their names), and `/api/item`, one item's description. It lists the characters of
-`examples/characters/` that use `ogl-1e` and saves to `extensions/`.
+**`ogl-1e.ts`** (port 5183) is the first edition fantasy sheet: one page with two modes, Create
+(`ogl-1e-create.html`) and Play (`ogl-1e-play.html`), switched in its header, as the D100 heroic
+sheet's ([above](#the-d100-heroic-tools)): each mode its page, framed and kept loaded, the character
+the server's session passed from one to the other. The server is the universal tools'
+(`universal-lib.ts`) with the routes of `ogl-1e-lib.ts`: `/api/data`, the pack's data the view
+doesn't carry (a spell's level on each list, a weapon's, item's or creature's fields, each class's
+features by level, with their names), and `/api/item`, one item's description. It lists the
+characters of `examples/characters/` that use `ogl-1e` and saves to `extensions/`.
 
-- **Create** (`pf1-create.html`): a new character, then the guided, random or creature start (the
+- **Create** (`ogl-1e-create.html`): a new character, then the guided, random or creature start (the
   bestiary's creatures in a table: name, CR, type, size, alignment, filtered by name, type and CR
   range, a click picking one); each pause of the guided one as a form: a choice (race, class,
   method, points, favored class bonus, equipment, feats…) as buttons, the recommended one marked,
@@ -1518,7 +1518,7 @@ by level, with their names), and `/api/item`, one item's description. It lists t
   spells and equipment, the rules issues. While the guided start is paused, that panel is a preview:
   the choices made so far, the rest as recommended (the server's view carries it, `preview`, worked
   out by finishing the action on a copy).
-- **Play** (`pf1-play.html`):
+- **Play** (`ogl-1e-play.html`):
   - the character: race, classes and levels, alignment, experience, gold (a creature: its CR and XP,
     alignment, size, type and subtypes, Hit Dice and class levels, speeds, space and reach, senses,
     languages, its description on demand); conditions as badges (dying, staggered, raging…); ability
