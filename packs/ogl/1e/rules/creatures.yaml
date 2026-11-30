@@ -1,12 +1,13 @@
-# Creatures (the bestiary, scripts/extensions/PF1_SRD/Bestiary/): a creature sheet is a character
-# made with the "creature" start, computed by the same rules as any character. The creature's copy
-# gives its size, natural armor and speed, and its own modifiers (racial skill bonuses…, the item's
-# effects); the start sets its ability scores (an undead's or construct's Constitution none), adds
-# its racial Hit Dice as levels of its creature type (content/creature-types/, its good saves the
-# creature's own), its class levels, feats, skill ranks and attacks (natural ones from
-# content/natural-attacks/ at the creature's own damage, weapons). Its hit points and skill ranks
-# are those that give the bestiary's numbers (bestiary-import.mjs works them out with the engine);
-# AC, saves, attacks, CMB and CMD are computed, and checked against the bestiary's.
+# Creatures (the bestiary, scripts/extensions/PF1_SRD/sources/supplements/bestiary/): a creature
+# sheet is a character made with the "creature" start, computed by the same rules as any character.
+# The creature's copy gives its size, natural armor and speed, and its own modifiers (racial skill
+# bonuses…, the item's effects); the start sets its ability scores (an undead's or construct's
+# Constitution none), adds its racial Hit Dice as levels of its creature type
+# (content/creature-types/, its good saves the creature's own), its class levels, feats, skill ranks
+# and attacks (natural ones from content/natural-attacks/ at the creature's own damage, weapons).
+# Its hit points and skill ranks are those that give the bestiary's numbers (bestiary-import.mjs
+# works them out with the engine); AC, saves, attacks, CMB and CMD are computed, and checked against
+# the bestiary's.
 fields:
   creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
   # The creature's type (its item's), whatever its Hit Dice.
