@@ -1077,8 +1077,8 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   creature's own skill (Dreaming, Fly, Flicker, Pursue) is no standard copy: only the creatures that
   have it hold it.
 - **`checks.yaml`**: the test on 1D100 (critical on 01 or matching digits, fumble on 100 or
-  matching digits; ±20% or ±40%; 1% to 99%), `skill-test`, `stat-test`, `luck-roll` (50%),
-  `resources-test` (at hand, with what is stowed, or all of it, × 5).
+  matching digits, as the bands' names say; ±20% or ±40%; 1% to 99%), `skill-test`, `stat-test`,
+  `luck-roll` (50%), `resources-test` (at hand, with what is stowed, or all of it, × 5).
 - **`archetypes.yaml`**: the `archetype` type: its skills and ratings, those to choose from, its
   starting Resources and number of Bonds; bare hands and feet, its standard copy.
 - **`resources.yaml`** and **`bonds.yaml`**: Resources (at hand, stowed, in storage, check
