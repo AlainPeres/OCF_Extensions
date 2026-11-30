@@ -1,4 +1,4 @@
-# Creatures (the bestiary, scripts/extensions/PF1_SRD/sources/supplements/bestiary/): a creature
+# Creatures (the bestiary, scripts/extensions/ogl-1e/sources/supplements/bestiary/): a creature
 # sheet is a character made with the "creature" start, computed by the same rules as any character.
 # The creature's copy gives its size, natural armor and speed, and its own modifiers (racial skill
 # bonuses…, the item's effects); the start sets its ability scores (an undead's or construct's

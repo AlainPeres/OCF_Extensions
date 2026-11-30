@@ -436,7 +436,7 @@
       const num = (id) =>
         ($(id).value ?? '') === '' ? undefined : Math.trunc(Number($(id).value));
 
-      // The sheet (pf1.html) frames this page as its Play mode: the character is the server's
+      // The sheet (ogl-1e.html) frames this page as its Play mode: the character is the server's
       // session, passed by its ID.
       window.ocfCharacter = {
         get: () => state && { sid: state.sid },
@@ -1139,14 +1139,14 @@
           ? list.map((f) => `<option>${esc(f)}</option>`).join('')
           : '<option value="">(no character yet)</option>';
         try {
-          const last = localStorage.getItem('pf1.file');
+          const last = localStorage.getItem('ogl-1e.file');
           if (last && list.includes(last)) $('charList').value = last;
         } catch {}
       }
       $('btnLoad').onclick = () => {
         if (!$('charList').value) return;
         try {
-          localStorage.setItem('pf1.file', $('charList').value);
+          localStorage.setItem('ogl-1e.file', $('charList').value);
         } catch {}
         history.length = 0;
         call('/api/load', { pack: PACK, file: $('charList').value });

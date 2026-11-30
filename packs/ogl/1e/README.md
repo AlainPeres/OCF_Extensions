@@ -61,7 +61,7 @@ the creatures:
   hit points; each gives the book's AC, saves, initiative, base attack, CMB and CMD;
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
   kit per class, and level-up;
-- a sheet of its own in the extensions (`scripts/extensions/PF1_SRD/pf1.ts`: Create and Play).
+- a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
 Not yet modelled: the spells' effects, metamagic, more than one casting class a character, the
 powers of domains, bloodlines and schools, animal companions and familiars, flurry of blows,

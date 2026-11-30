@@ -118,7 +118,7 @@
         );
       let mode = 'create';
       try {
-        mode = localStorage.getItem('pf1.mode') === 'play' ? 'play' : 'create';
+        mode = localStorage.getItem('ogl-1e.mode') === 'play' ? 'play' : 'create';
       } catch {}
       const seen = { create: 0, play: 0 }; // each page's version when last passed on or given
       function show(m) {
@@ -127,7 +127,7 @@
         for (const b of document.querySelectorAll('.seg button'))
           b.classList.toggle('on', b.dataset.mode === m);
         try {
-          localStorage.setItem('pf1.mode', m);
+          localStorage.setItem('ogl-1e.mode', m);
         } catch {}
       }
       async function switchTo(m) {
