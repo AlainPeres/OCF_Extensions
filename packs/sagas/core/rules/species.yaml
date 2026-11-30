@@ -1,10 +1,10 @@
 # Species: the peoples a player character may belong to, from the bestiary's fantasy peoples
-# (scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md: each one's "Racial
-# template", modifiers to the human baseline of 5, and its base Speed). Humans are the rules'
-# baseline (section 3.1: base 5, base Speed 6). A species is a copy on the character: its modifiers
-# add to the main characteristics, free (the creation points are the cost of each final value less
-# that of its species' baseline, 5 + the modifier), and its base Speed is the character's. One at
-# most.
+# (scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md: each one's
+# "Racial template", modifiers to the human baseline of 5, and its base Speed). Humans are the
+# rules' baseline (section 3.1: base 5, base Speed 6). A species is a copy on the character: its
+# modifiers add to the main characteristics, free (the creation points are the cost of each final
+# value less that of its species' baseline, 5 + the modifier), and its base Speed is the
+# character's. One at most.
 fields:
   # The species' modifier to each main characteristic (0 for a human): the baseline it starts from.
   race.str: { type: integer, formula: '0' }

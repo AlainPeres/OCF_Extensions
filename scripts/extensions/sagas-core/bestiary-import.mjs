@@ -1,13 +1,14 @@
-// The SagaS bestiary (scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md,
-// Open Game Content for SagaS 0.995 LLL) into the sagas-core pack: content/creatures/*.yaml (each
-// creature's characteristics, base Speed, protection, skills as learning levels, attacks and their
-// scores), its attacks as natural weapons (content/weapons/cr-*.yaml), and the texts
+// The SagaS bestiary
+// (scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md, Open Game
+// Content for SagaS 0.995 LLL) into the sagas-core pack: content/creatures/*.yaml (each creature's
+// characteristics, base Speed, protection, skills as learning levels, attacks and their scores),
+// its attacks as natural weapons (content/weapons/cr-*.yaml), and the texts
 // (i18n/en/creatures.yaml: each creature's name, and the rest of its stat block as its
 // description). Run it again after changing the bestiary; it replaces those files and reports what
 // the pack can't keep as written (a learning level below 0 that isn't a step of 5, a skill below
 // its initial level).
 //
-//   node --import tsx --conditions @opencharacter/source scripts/extensions/sagas/bestiary-import.mjs [--check]
+//   node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs [--check]
 //
 // --check: instead, runs each creature through the pack's creature start and compares its sheet
 // with the bestiary (derived values, Reflex Dodge, attack scores), and lists its rules issues.
@@ -15,7 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'nod
 import { parse, stringify } from 'yaml';
 
 const PACK = 'packs/sagas/core';
-const BESTIARY = 'scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md';
+const BESTIARY = 'scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md';
 
 /** A table row's cells. */
 const cells = (l) =>
@@ -398,7 +399,7 @@ for (const s of species)
   );
 writeFileSync(
   `${PACK}/i18n/en/species.yaml`,
-  "# The species (the bestiary's fantasy peoples,\n# scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md): generated from it.\n" +
+  "# The species (the bestiary's fantasy peoples,\n# scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md):\n# generated from it.\n" +
     stringify(speciesTexts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 rmSync(`${PACK}/content/creatures`, { recursive: true, force: true });
@@ -417,7 +418,7 @@ for (const w of weapons.values()) {
 mkdirSync(`${PACK}/i18n/en`, { recursive: true });
 writeFileSync(
   `${PACK}/i18n/en/creatures.yaml`,
-  "# The creatures of the bestiary\n# (scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md) and their attacks:\n# generated from it, with the rest of the stat block as each creature's description.\n" +
+  "# The creatures of the bestiary\n# (scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md)\n# and their attacks: generated from it, with the rest of the stat block as each creature's description.\n" +
     stringify(texts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 console.log(

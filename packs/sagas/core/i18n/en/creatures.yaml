@@ -1,6 +1,6 @@
 # The creatures of the bestiary
-# (scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md) and their attacks:
-# generated from it, with the rest of the stat block as each creature's description.
+# (scripts/extensions/sagas-core/sources/supplements/creatures/SagaS_Creatures.md)
+# and their attacks: generated from it, with the rest of the stat block as each creature's description.
 creatures.domestic-dog-guard-hunting.name: Domestic Dog (Guard / Hunting)
 creatures.domestic-dog-guard-hunting.description: |-
   *A medium-to-large dog trained to guard, hunt or track. Loyal, fast, and able to pin down an unarmed person.*
