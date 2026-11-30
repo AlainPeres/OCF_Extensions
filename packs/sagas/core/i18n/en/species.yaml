@@ -1,5 +1,5 @@
-# The species (the bestiary's fantasy peoples, scripts/extensions/sagas/SagaS_Creatures.md):
-# generated from it.
+# The species (the bestiary's fantasy peoples,
+# scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md): generated from it.
 species.human.description: "The rules' baseline: 5 in every main characteristic, base Speed 6."
 species.high-elf.description: |-
   **Racial template:** AGI +2, DEX +2, WIT +1, WIL +1, PRE +2, INS +2 (vs. human baseline 5). Warden training adds AGI +2, DEX +1, INS +1.

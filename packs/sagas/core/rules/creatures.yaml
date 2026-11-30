@@ -1,11 +1,12 @@
-# Creatures, for the referee: the bestiary for SagaS 0.995 LLL (scripts/extensions/sagas/
-# SagaS_Creatures.md, Open Game Content). A creature sheet is a character made with the
-# "creature" start, the creature a copy on it: its eight characteristics, its species' base Speed
-# and its natural protection, the skills it has (each as a learning level over its
-# characteristic, so that the total is the bestiary's), and its attacks with their scores. The
-# derived values (Initiative, Close and Ranged Combat, Speed, hit points, shock thresholds, Max
-# Impact, Reflex Dodge) are the usual formulas: the bestiary uses them too. Size, weight, the
-# other movement modes, special abilities and variants are text: the creature's description.
+# Creatures, for the referee: the bestiary for SagaS 0.995 LLL
+# (scripts/extensions/sagas/sources/supplements/creatures/SagaS_Creatures.md, Open Game Content). A
+# creature sheet is a character made with the "creature" start, the creature a copy on it: its eight
+# characteristics, its species' base Speed and its natural protection, the skills it has (each as a
+# learning level over its characteristic, so that the total is the bestiary's), and its attacks with
+# their scores. The derived values (Initiative, Close and Ranged Combat, Speed, hit points, shock
+# thresholds, Max Impact, Reflex Dodge) are the usual formulas: the bestiary uses them too. Size,
+# weight, the other movement modes, special abilities and variants are text: the creature's
+# description.
 fields:
   creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
 
