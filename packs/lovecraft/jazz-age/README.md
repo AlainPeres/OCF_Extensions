@@ -28,7 +28,7 @@ artifacts and cults come from the _Open Cthulhu Mythos_, Open Game Content under
 - 14 tomes (studying one costs its SAN loss and adds as much to Unnatural; the rituals it holds),
   8 artifacts (used without an activation test: Willpower, then SAN) and 8 cults (their text);
 - creation, guided and random (`create-character`);
-- a sheet of its own in the extensions (`scripts/extensions/Eternal_C_Jazz/jazz.ts`: Create and
+- a sheet of its own in the extensions (`scripts/extensions/lovecraft-jazz-age/jazz.ts`: Create and
   Play).
 
 Not yet modelled: opposed tests and pursuits, the effects of disorders, adapting and projecting onto

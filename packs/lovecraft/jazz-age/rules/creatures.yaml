@@ -1,11 +1,12 @@
 # Creatures, for the Game Moderator: the unnatural entities of the Open Cthulhu Mythos
-# (scripts/extensions/Eternal_C_Jazz/sources/supplements/open-cthulhu-mythos/, Open Game Content). A
-# creature sheet is a character made with the "creature" start, the creature a copy on it: its stats
-# (a stat it lacks is 0, CHA included), its Hit Points and Armor as the entry gives them, its skill
-# ratings, its attacks with their chances and the rituals it knows. Willpower Points are POW, as for
-# a character. The god-like powers (POW and a physical attack only, to be played as the story needs)
-# have no sheet: their entry is their description. Size, movement, how Lethal damage affects them,
-# their special abilities and the SAN loss to witness them are text, the Game Moderator's to apply.
+# (scripts/extensions/lovecraft-jazz-age/sources/supplements/open-cthulhu-mythos/, Open Game
+# Content). A creature sheet is a character made with the "creature" start, the creature a copy on
+# it: its stats (a stat it lacks is 0, CHA included), its Hit Points and Armor as the entry gives
+# them, its skill ratings, its attacks with their chances and the rituals it knows. Willpower Points
+# are POW, as for a character. The god-like powers (POW and a physical attack only, to be played as
+# the story needs) have no sheet: their entry is their description. Size, movement, how Lethal
+# damage affects them, their special abilities and the SAN loss to witness them are text, the Game
+# Moderator's to apply.
 fields:
   creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
 
