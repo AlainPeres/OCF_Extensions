@@ -1,0 +1,12 @@
+specVersion: 0.4.0
+id: ogl-1e-mx6gts9j
+packs:
+  - id: ogl-1e
+    version: 0.1.0
+creating: true
+values:
+  ogl-1e:identity.deity: Mystra
+  ogl-1e:identity.gender: Male
+  ogl-1e:identity.age: '20'
+  ogl-1e:identity.height: '1.7'
+  ogl-1e:identity.weight: '70'

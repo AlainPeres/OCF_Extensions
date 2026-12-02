@@ -1,0 +1,77 @@
+specVersion: 0.4.0
+id: ogl-1e-norrin-trin
+packs:
+  - id: ogl-1e
+    version: 0.1.0
+values:
+  ogl-1e:identity.name: Norrin Trin
+  ogl-1e:identity.age: '20'
+  ogl-1e:identity.height: 1,7
+  ogl-1e:identity.weight: '70'
+  ogl-1e:identity.gender: Male
+  ogl-1e:xp.track: fast
+  ogl-1e:identity.alignment: chaotic-good
+  ogl-1e:abilities.str.base: 12
+  ogl-1e:abilities.dex.base: 17
+  ogl-1e:abilities.con.base: 13
+  ogl-1e:abilities.int.base: 13
+  ogl-1e:abilities.wis.base: 13
+  ogl-1e:abilities.cha.base: 12
+  ogl-1e:skills.acrobatics.ranks: 1
+  ogl-1e:skills.bluff.ranks: 1
+  ogl-1e:skills.climb.ranks: 1
+  ogl-1e:skills.disableDevice.ranks: 1
+  ogl-1e:skills.escapeArtist.ranks: 1
+  ogl-1e:skills.perception.ranks: 1
+  ogl-1e:skills.senseMotive.ranks: 1
+  ogl-1e:skills.sleightOfHand.ranks: 1
+  ogl-1e:skills.stealth.ranks: 1
+  ogl-1e:skills.useMagicDevice.ranks: 1
+  ogl-1e:hp.base: 8
+  ogl-1e:money.gp: 96
+  ogl-1e:feats.gained: 2
+  ogl-1e:hp.current: 10
+features:
+  - id: race
+    item: ogl-1e:races.human
+    choices:
+      ability-bonus:
+        - option: dex
+  - id: class
+    item: ogl-1e:classes.rogue
+    state:
+      level: 1
+      startingClass: true
+      favored: true
+      ranks: 9
+      favoredHp: 1
+  - id: languages-common-1
+    item: ogl-1e:languages.common
+  - id: languages-dwarven-1
+    item: ogl-1e:languages.dwarven
+  - id: ogl-1e-feats-lightning-reflexes_pick
+    item: ogl-1e:feats.lightning-reflexes
+  - id: ogl-1e-feats-improved-initiative_pick
+    item: ogl-1e:feats.improved-initiative
+inventory:
+  - id: gear-explorer-s-outfit-1
+    item: ogl-1e:gear.explorer-s-outfit
+  - id: weapons-rapier-1
+    item: ogl-1e:weapons.rapier
+    equipped: true
+  - id: weapons-dagger-1
+    item: ogl-1e:weapons.dagger
+    equipped: true
+  - id: armor-leather-1
+    item: ogl-1e:armor.leather
+    equipped: true
+  - id: gear-backpack-empty-1
+    item: ogl-1e:gear.backpack-empty
+    quantity: 1
+choices:
+  feat-1:
+    - option: ogl-1e:feats.lightning-reflexes
+      entry: ogl-1e-feats-lightning-reflexes_pick
+  feat-2:
+    - option: ogl-1e:feats.improved-initiative
+      entry: ogl-1e-feats-improved-initiative_pick

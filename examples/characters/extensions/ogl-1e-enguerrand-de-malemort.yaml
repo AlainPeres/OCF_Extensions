@@ -1,0 +1,75 @@
+specVersion: 0.4.0
+id: ogl-1e-enguerrand-de-malemort
+packs:
+  - id: ogl-1e
+    version: 0.1.0
+values:
+  ogl-1e:identity.alignment: lawful-good
+  ogl-1e:identity.name: Enguerrand de Malemort
+  ogl-1e:identity.age: '20'
+  ogl-1e:identity.height: 1,8
+  ogl-1e:identity.weight: '80'
+  ogl-1e:identity.deity: Helm
+  ogl-1e:identity.gender: Male
+  ogl-1e:abilities.str.base: 13
+  ogl-1e:abilities.dex.base: 12
+  ogl-1e:abilities.con.base: 15
+  ogl-1e:abilities.int.base: 11
+  ogl-1e:abilities.wis.base: 16
+  ogl-1e:abilities.cha.base: 12
+  ogl-1e:skills.heal.ranks: 1
+  ogl-1e:skills.knowledgeReligion.ranks: 1
+  ogl-1e:skills.spellcraft.ranks: 1
+  ogl-1e:hp.base: 8
+  ogl-1e:money.gp: 122
+  ogl-1e:feats.gained: 2
+  ogl-1e:hp.current: 11
+features:
+  - id: race
+    item: ogl-1e:races.human
+    choices:
+      ability-bonus:
+        - option: wis
+  - id: class
+    item: ogl-1e:classes.cleric
+    state:
+      level: 1
+      startingClass: true
+      favored: true
+      ranks: 2
+      favoredHp: 1
+    choices:
+      domains:
+        - option: ogl-1e:options.domain-air
+        - option: ogl-1e:options.domain-protection
+  - id: languages-common-1
+    item: ogl-1e:languages.common
+  - id: ogl-1e-feats-combat-casting_pick
+    item: ogl-1e:feats.combat-casting
+  - id: ogl-1e-feats-iron-will_pick
+    item: ogl-1e:feats.iron-will
+inventory:
+  - id: gear-explorer-s-outfit-1
+    item: ogl-1e:gear.explorer-s-outfit
+  - id: weapons-mace-heavy-1
+    item: ogl-1e:weapons.mace-heavy
+    equipped: true
+  - id: armor-leather-1
+    item: ogl-1e:armor.leather
+    equipped: true
+  - id: armor-shield-light-wooden-1
+    item: ogl-1e:armor.shield-light-wooden
+    equipped: true
+  - id: gear-holy-symbol-wooden-1
+    item: ogl-1e:gear.holy-symbol-wooden
+    quantity: 1
+  - id: gear-backpack-empty-1
+    item: ogl-1e:gear.backpack-empty
+    quantity: 1
+choices:
+  feat-1:
+    - option: ogl-1e:feats.combat-casting
+      entry: ogl-1e-feats-combat-casting_pick
+  feat-2:
+    - option: ogl-1e:feats.iron-will
+      entry: ogl-1e-feats-iron-will_pick

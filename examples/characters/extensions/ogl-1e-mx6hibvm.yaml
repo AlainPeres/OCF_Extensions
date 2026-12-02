@@ -1,0 +1,82 @@
+specVersion: 0.4.0
+id: ogl-1e-mx6hibvm
+packs:
+  - id: ogl-1e
+    version: 0.1.0
+values:
+  ogl-1e:identity.name: Brandon
+  ogl-1e:identity.alignment: lawful-good
+  ogl-1e:identity.gender: Male
+  ogl-1e:identity.age: '19'
+  ogl-1e:identity.height: '1.8'
+  ogl-1e:identity.weight: '80'
+  ogl-1e:identity.deity: ilmater
+  ogl-1e:xp.track: fast
+  ogl-1e:abilities.str.base: 13
+  ogl-1e:abilities.dex.base: 15
+  ogl-1e:abilities.con.base: 12
+  ogl-1e:abilities.int.base: 12
+  ogl-1e:abilities.wis.base: 16
+  ogl-1e:abilities.cha.base: 10
+  ogl-1e:skills.acrobatics.ranks: 1
+  ogl-1e:skills.climb.ranks: 1
+  ogl-1e:skills.escapeArtist.ranks: 1
+  ogl-1e:skills.perception.ranks: 1
+  ogl-1e:skills.senseMotive.ranks: 1
+  ogl-1e:skills.stealth.ranks: 1
+  ogl-1e:hp.base: 8
+  ogl-1e:money.gp: 7.9
+  ogl-1e:feats.gained: 2
+  ogl-1e:hp.current: 10
+features:
+  - id: race
+    item: ogl-1e:races.human
+    choices:
+      ability-bonus:
+        - option: wis
+  - id: class
+    item: ogl-1e:classes.monk
+    state:
+      level: 1
+      startingClass: true
+      favored: true
+      ranks: 5
+      favoredHp: 1
+    choices:
+      bonus-feat-1:
+        - option: ogl-1e:feats.improved-grapple
+          entry: ogl-1e-feats-improved-grapple_pick
+  - id: languages-common-1
+    item: ogl-1e:languages.common
+  - id: languages-draconic-1
+    item: ogl-1e:languages.draconic
+  - id: ogl-1e-feats-dodge_pick
+    item: ogl-1e:feats.dodge
+  - id: ogl-1e-feats-improved-initiative_pick
+    item: ogl-1e:feats.improved-initiative
+  - id: ogl-1e-feats-improved-grapple_pick
+    item: ogl-1e:feats.improved-grapple
+inventory:
+  - id: gear-monk-s-outfit-1
+    item: ogl-1e:gear.monk-s-outfit
+  - id: weapons-quarterstaff-1
+    item: ogl-1e:weapons.quarterstaff
+    equipped: true
+    state:
+      grip: two-handed
+  - id: weapons-sling-1
+    item: ogl-1e:weapons.sling
+    equipped: true
+  - id: gear-bullets-1
+    item: ogl-1e:gear.bullets
+    quantity: 10
+  - id: gear-backpack-empty-1
+    item: ogl-1e:gear.backpack-empty
+    quantity: 1
+choices:
+  feat-1:
+    - option: ogl-1e:feats.dodge
+      entry: ogl-1e-feats-dodge_pick
+  feat-2:
+    - option: ogl-1e:feats.improved-initiative
+      entry: ogl-1e-feats-improved-initiative_pick

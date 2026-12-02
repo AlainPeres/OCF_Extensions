@@ -1,0 +1,200 @@
+specVersion: 0.4.0
+id: ogl-1e-mx6jfjtf
+packs:
+  - id: ogl-1e
+    version: 0.1.0
+values:
+  ogl-1e:identity.alignment: neutral-good
+  ogl-1e:identity.name: Cornelius
+  ogl-1e:identity.age: '25'
+  ogl-1e:identity.height: '1.8'
+  ogl-1e:identity.weight: '90'
+  ogl-1e:identity.deity: mystra
+  ogl-1e:identity.gender: male
+  ogl-1e:xp.track: fast
+  ogl-1e:abilities.str.base: 10
+  ogl-1e:abilities.dex.base: 16
+  ogl-1e:abilities.con.base: 15
+  ogl-1e:abilities.int.base: 16
+  ogl-1e:abilities.wis.base: 15
+  ogl-1e:abilities.cha.base: 10
+  ogl-1e:skills.knowledgeArcana.ranks: 1
+  ogl-1e:skills.knowledgeDungeoneering.ranks: 1
+  ogl-1e:skills.knowledgeHistory.ranks: 1
+  ogl-1e:skills.knowledgeNature.ranks: 1
+  ogl-1e:skills.knowledgePlanes.ranks: 1
+  ogl-1e:skills.linguistics.ranks: 1
+  ogl-1e:skills.spellcraft.ranks: 1
+  ogl-1e:hp.base: 6
+  ogl-1e:money.gp: 11
+  ogl-1e:feats.gained: 2
+  ogl-1e:hp.current: 9
+features:
+  - id: race
+    item: ogl-1e:races.human
+    choices:
+      ability-bonus:
+        - option: int
+  - id: class
+    item: ogl-1e:classes.wizard
+    state:
+      level: 1
+      startingClass: true
+      favored: true
+      ranks: 6
+      favoredHp: 1
+    choices:
+      arcane-school:
+        - option: ogl-1e:options.school-universalist
+      arcane-bond:
+        - option: ogl-1e:options.bond-arcane-bonded-object
+      spellbook-cantrips:
+        - option: ogl-1e:spells.arcane-mark
+          entry: ogl-1e-spells-arcane-mark_pick
+        - option: ogl-1e:spells.bleed
+          entry: ogl-1e-spells-bleed_pick
+        - option: ogl-1e:spells.acid-splash
+          entry: ogl-1e-spells-acid-splash_pick
+        - option: ogl-1e:spells.dancing-lights
+          entry: ogl-1e-spells-dancing-lights_pick
+        - option: ogl-1e:spells.daze
+          entry: ogl-1e-spells-daze_pick
+        - option: ogl-1e:spells.detect-magic
+          entry: ogl-1e-spells-detect-magic_pick
+        - option: ogl-1e:spells.detect-poison
+          entry: ogl-1e-spells-detect-poison_pick
+        - option: ogl-1e:spells.disrupt-undead
+          entry: ogl-1e-spells-disrupt-undead_pick
+        - option: ogl-1e:spells.flare
+          entry: ogl-1e-spells-flare_pick
+        - option: ogl-1e:spells.ghost-sound
+          entry: ogl-1e-spells-ghost-sound_pick
+        - option: ogl-1e:spells.light
+          entry: ogl-1e-spells-light_pick
+        - option: ogl-1e:spells.mage-hand
+          entry: ogl-1e-spells-mage-hand_pick
+        - option: ogl-1e:spells.mending
+          entry: ogl-1e-spells-mending_pick
+        - option: ogl-1e:spells.message
+          entry: ogl-1e-spells-message_pick
+        - option: ogl-1e:spells.open-close
+          entry: ogl-1e-spells-open-close_pick
+        - option: ogl-1e:spells.prestidigitation
+          entry: ogl-1e-spells-prestidigitation_pick
+        - option: ogl-1e:spells.ray-of-frost
+          entry: ogl-1e-spells-ray-of-frost_pick
+        - option: ogl-1e:spells.read-magic
+          entry: ogl-1e-spells-read-magic_pick
+        - option: ogl-1e:spells.resistance
+          entry: ogl-1e-spells-resistance_pick
+        - option: ogl-1e:spells.touch-of-fatigue
+          entry: ogl-1e-spells-touch-of-fatigue_pick
+      spellbook-first:
+        - option: ogl-1e:spells.alarm
+          entry: ogl-1e-spells-alarm_pick
+        - option: ogl-1e:spells.animate-rope
+          entry: ogl-1e-spells-animate-rope_pick
+        - option: ogl-1e:spells.burning-hands
+          entry: ogl-1e-spells-burning-hands_pick
+        - option: ogl-1e:spells.cause-fear
+          entry: ogl-1e-spells-cause-fear_pick
+        - option: ogl-1e:spells.charm-person
+          entry: ogl-1e-spells-charm-person_pick
+        - option: ogl-1e:spells.chill-touch
+          entry: ogl-1e-spells-chill-touch_pick
+        - option: ogl-1e:spells.color-spray
+          entry: ogl-1e-spells-color-spray_pick
+  - id: languages-common-1
+    item: ogl-1e:languages.common
+  - id: languages-draconic-1
+    item: ogl-1e:languages.draconic
+  - id: languages-dwarven-1
+    item: ogl-1e:languages.dwarven
+  - id: languages-elven-1
+    item: ogl-1e:languages.elven
+  - id: languages-giant-1
+    item: ogl-1e:languages.giant
+  - id: languages-celestial-1
+    item: ogl-1e:languages.celestial
+  - id: ogl-1e-feats-combat-casting_pick
+    item: ogl-1e:feats.combat-casting
+  - id: ogl-1e-feats-silent-spell_pick
+    item: ogl-1e:feats.silent-spell
+  - id: ogl-1e-spells-arcane-mark_pick
+    item: ogl-1e:spells.arcane-mark
+  - id: ogl-1e-spells-bleed_pick
+    item: ogl-1e:spells.bleed
+  - id: ogl-1e-spells-acid-splash_pick
+    item: ogl-1e:spells.acid-splash
+  - id: ogl-1e-spells-dancing-lights_pick
+    item: ogl-1e:spells.dancing-lights
+  - id: ogl-1e-spells-daze_pick
+    item: ogl-1e:spells.daze
+  - id: ogl-1e-spells-detect-magic_pick
+    item: ogl-1e:spells.detect-magic
+  - id: ogl-1e-spells-detect-poison_pick
+    item: ogl-1e:spells.detect-poison
+  - id: ogl-1e-spells-disrupt-undead_pick
+    item: ogl-1e:spells.disrupt-undead
+  - id: ogl-1e-spells-flare_pick
+    item: ogl-1e:spells.flare
+  - id: ogl-1e-spells-ghost-sound_pick
+    item: ogl-1e:spells.ghost-sound
+  - id: ogl-1e-spells-light_pick
+    item: ogl-1e:spells.light
+  - id: ogl-1e-spells-mage-hand_pick
+    item: ogl-1e:spells.mage-hand
+  - id: ogl-1e-spells-mending_pick
+    item: ogl-1e:spells.mending
+  - id: ogl-1e-spells-message_pick
+    item: ogl-1e:spells.message
+  - id: ogl-1e-spells-open-close_pick
+    item: ogl-1e:spells.open-close
+  - id: ogl-1e-spells-prestidigitation_pick
+    item: ogl-1e:spells.prestidigitation
+  - id: ogl-1e-spells-ray-of-frost_pick
+    item: ogl-1e:spells.ray-of-frost
+  - id: ogl-1e-spells-read-magic_pick
+    item: ogl-1e:spells.read-magic
+  - id: ogl-1e-spells-resistance_pick
+    item: ogl-1e:spells.resistance
+  - id: ogl-1e-spells-touch-of-fatigue_pick
+    item: ogl-1e:spells.touch-of-fatigue
+  - id: ogl-1e-spells-alarm_pick
+    item: ogl-1e:spells.alarm
+  - id: ogl-1e-spells-animate-rope_pick
+    item: ogl-1e:spells.animate-rope
+  - id: ogl-1e-spells-burning-hands_pick
+    item: ogl-1e:spells.burning-hands
+  - id: ogl-1e-spells-cause-fear_pick
+    item: ogl-1e:spells.cause-fear
+  - id: ogl-1e-spells-charm-person_pick
+    item: ogl-1e:spells.charm-person
+  - id: ogl-1e-spells-chill-touch_pick
+    item: ogl-1e:spells.chill-touch
+  - id: ogl-1e-spells-color-spray_pick
+    item: ogl-1e:spells.color-spray
+inventory:
+  - id: gear-explorer-s-outfit-1
+    item: ogl-1e:gear.explorer-s-outfit
+  - id: weapons-quarterstaff-1
+    item: ogl-1e:weapons.quarterstaff
+    equipped: true
+    state:
+      grip: two-handed
+  - id: weapons-dagger-1
+    item: ogl-1e:weapons.dagger
+    equipped: true
+  - id: gear-spell-component-pouch-1
+    item: ogl-1e:gear.spell-component-pouch
+    quantity: 1
+  - id: gear-backpack-empty-1
+    item: ogl-1e:gear.backpack-empty
+    quantity: 1
+choices:
+  feat-1:
+    - option: ogl-1e:feats.combat-casting
+      entry: ogl-1e-feats-combat-casting_pick
+  feat-2:
+    - option: ogl-1e:feats.silent-spell
+      entry: ogl-1e-feats-silent-spell_pick
