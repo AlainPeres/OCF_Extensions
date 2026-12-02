@@ -147,6 +147,8 @@
         } catch (e) {
           note.textContent = 'The character could not be passed on: ' + e.message;
         }
+        // Its list of saved characters read again: the other mode may have saved one.
+        to?.listed?.()?.catch?.(() => {});
         show(m);
       }
       // A character changed since it was last passed on or given.

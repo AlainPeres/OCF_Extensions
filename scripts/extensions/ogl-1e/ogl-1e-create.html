@@ -201,7 +201,7 @@
           <h2 id="pauseTitle"></h2>
           <div id="pauseBody"></div>
         </section>
-        <section>
+        <section id="secIdentity">
           <h2>Identity</h2>
           <table class="inputs" id="identity"></table>
         </section>
@@ -221,6 +221,8 @@
           <table id="combat"></table>
           <h3>Skills with ranks</h3>
           <table id="skills"></table>
+          <h3>Languages</h3>
+          <div id="languages"></div>
           <h3>Feats</h3>
           <div id="feats"></div>
           <h3>Class features</h3>
@@ -292,6 +294,9 @@
       window.ocfCharacter = {
         get: () => state && { sid: state.sid },
         set: ({ sid }) => call('/api/mode', { sid, mode: 'create' }),
+        // The saved characters read again when the frame shows this mode: the other mode may
+        // have saved one since.
+        listed: () => listCharacters(),
       };
 
       function render(v) {
@@ -389,6 +394,10 @@
                 .map((x) => esc(x.name)),
             )
             .join(', ') || '<span class="muted">None yet.</span>';
+        // The languages: the race's and the bonus ones (copies), and any written in.
+        const langs = copiesOf(sv, 'language').map((c) => esc(c.label));
+        if (f['identity.languages']?.value) langs.push(esc(f['identity.languages'].value));
+        $('languages').innerHTML = langs.join(', ') || '<span class="muted">None yet.</span>';
         const spells = copiesOf(sv, 'spell');
         $('spells').innerHTML = spells.length
           ? spells.map((c) => esc(c.label)).join(', ')
@@ -430,15 +439,16 @@
           );
       }
 
-      // The identity: the free text and the alignment, set as they are typed.
+      // The identity: the free text and the alignment, set as they are typed. The creation asks
+      // for them after the alignment (a step tagged identity): the table shows in that pause.
       const IDENTITY = [
         'identity.name',
         'identity.alignment',
-        'identity.deity',
-        'identity.gender',
         'identity.age',
         'identity.height',
         'identity.weight',
+        'identity.deity',
+        'identity.gender',
         'identity.languages',
         'skills.craft.specialty',
         'skills.perform.specialty',
@@ -471,6 +481,9 @@
       function renderPause(v) {
         const p = v.paused;
         $('secPause').classList.toggle('hidden', !p);
+        // The identity table back in its section, unless this pause asks for it.
+        $('secIdentity').append($('identity'));
+        $('secIdentity').classList.toggle('hidden', !!p?.identity);
         if (!p) return;
         $('pauseTitle').textContent = p.title || p.action;
         const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
@@ -500,6 +513,7 @@
                 );
             };
           if ($('pAuto')) $('pAuto').onclick = () => answer({ option: p.recommended }, true);
+          if (p.identity) $('pauseBody').prepend($('identity'));
         } else if (p.kind === 'allocate') {
           const a = p.allocate;
           const rec = a.recommended || {};
@@ -582,11 +596,31 @@
         if (!$('secYaml').classList.contains('hidden')) showYaml();
       };
       $('btnNew').onclick = () => call('/api/new', { pack: PACK });
+      // A new character's file: the system's name (the pack's ID), then a suffix the player
+      // chooses (its name suggested): extensions/<pack>-<suffix>.yaml, its ID the same name.
+      async function saveNew() {
+        const suffix = prompt(
+          `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+          state.suffix || '',
+        );
+        if (suffix === null) return null;
+        const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+          if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+          return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+        });
+        state.file = r.file;
+        state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+        return r;
+      }
       $('btnSave').onclick = async () => {
         if (!state) return;
         try {
-          const r = await api('/api/save', { sid: state.sid, file: state.file });
+          const r = state.file
+            ? await api('/api/save', { sid: state.sid, file: state.file })
+            : await saveNew();
+          if (!r) return;
           flash('Saved: ' + r.saved);
+          listCharacters?.();
         } catch (e) {
           flash(e.message, 'err');
         }

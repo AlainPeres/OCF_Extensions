@@ -312,6 +312,9 @@
       window.ocfCharacter = {
         get: () => state && { sid: state.sid },
         set: ({ sid }) => call('/api/mode', { sid, mode: 'create' }),
+        // The saved characters read again when the frame shows this mode: the other mode may
+        // have saved one since.
+        listed: () => listCharacters(),
       };
 
       function render(v) {
@@ -622,11 +625,31 @@
         if (!$('secYaml').classList.contains('hidden')) showYaml();
       };
       $('btnNew').onclick = () => call('/api/new', { pack: PACK });
+      // A new character's file: the system's name (the pack's ID), then a suffix the player
+      // chooses (its name suggested): extensions/<pack>-<suffix>.yaml, its ID the same name.
+      async function saveNew() {
+        const suffix = prompt(
+          `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+          state.suffix || '',
+        );
+        if (suffix === null) return null;
+        const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+          if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+          return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+        });
+        state.file = r.file;
+        state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+        return r;
+      }
       $('btnSave').onclick = async () => {
         if (!state) return;
         try {
-          const r = await api('/api/save', { sid: state.sid, file: state.file });
+          const r = state.file
+            ? await api('/api/save', { sid: state.sid, file: state.file })
+            : await saveNew();
+          if (!r) return;
           flash('Saved: ' + r.saved);
+          listCharacters?.();
         } catch (e) {
           flash(e.message, 'err');
         }

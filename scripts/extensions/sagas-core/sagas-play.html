@@ -1056,8 +1056,19 @@
       // The SagaS sheet (sagas.html) frames this page as one of its modes: it takes the
       // character from here, and gives it, when the mode changes. `version` counts the changes, so
       // a character nobody touched isn't passed on.
+      // The SagaS characters of examples/characters/ (extensions/ included), in the load list.
+      async function listFiles() {
+        const files = await api('/api/characters?pack=sagas-core');
+        $('loadSelect').innerHTML =
+          '<option value="">Load a character…</option>' +
+          files.map((f) => `<option>${esc(f)}</option>`).join('');
+        return files;
+      }
       const sheetMode = (window.ocfCharacter = {
         version: 0,
+        // The saved characters read again when the frame shows this mode: Create may have saved
+        // one since.
+        listed: () => listFiles(),
         get: () => ch && { character: ch, file },
         set: async ({ character, file: f }) => {
           ch = structuredClone(character);
@@ -2231,11 +2242,7 @@
             answers: [{ option: id }],
           });
         };
-        // The SagaS characters of examples/characters/ (extensions/ included).
-        const files = await api('/api/characters?pack=sagas-core');
-        $('loadSelect').innerHTML =
-          '<option value="">Load a character…</option>' +
-          files.map((f) => `<option>${esc(f)}</option>`).join('');
+        const files = await listFiles();
         const first = files.find((f) => !f.endsWith('/sagas-test.yaml')) ?? files[0];
         if (first) await loadFile(first);
         sheetMode.version = 0; // the first character, loaded on its own: nothing to pass on

@@ -448,6 +448,9 @@
       window.ocfCharacter = {
         get: () => state && { sid: state.sid },
         set: ({ sid }) => call('/api/mode', { sid, mode: 'create' }),
+        // The saved characters read again when the frame shows this mode: the other mode may
+        // have saved one since.
+        listed: () => listCharacters(),
       };
       function render(v) {
         state = v;
@@ -781,7 +784,8 @@
           ? gear.map((c) => `${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}`).join(', ')
           : 'Nothing yet.';
         if (!$('saveFile').value || $('saveFile').dataset.sid !== v.sid) {
-          $('saveFile').value = v.file || `extensions/${v.character.id}.yaml`;
+          $('saveFile').value = v.file || '';
+          $('saveFile').placeholder = `${v.pack}-<suffix>.yaml, asked on save`;
           $('saveFile').dataset.sid = v.sid;
         }
         if (!$('secYaml').classList.contains('hidden')) showYaml();
@@ -794,14 +798,37 @@
         $('secYaml').classList.toggle('hidden');
         if (!$('secYaml').classList.contains('hidden')) showYaml();
       };
+      // A new character's file: the system's name (the pack's ID), then a suffix the player
+      // chooses (its name suggested): extensions/<pack>-<suffix>.yaml, its ID the same name.
+      async function saveNew() {
+        const suffix = prompt(
+          `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+          state.suffix || '',
+        );
+        if (suffix === null) return null;
+        const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+          if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+          return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+        });
+        state.file = r.file;
+        state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+        return r;
+      }
       $('btnSave').onclick = async () => {
         if (!state) return;
         try {
+          // A new character (no file yet, none typed): its file is asked for.
           const file = $('saveFile').value.trim();
-          const r = await api('/api/save', { sid: state.sid, file }).catch(async (e) => {
-            if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
-            return api('/api/save', { sid: state.sid, file, overwrite: true });
-          });
+          const r =
+            !state.file && !file
+              ? await saveNew()
+              : await api('/api/save', { sid: state.sid, file }).catch(async (e) => {
+                  if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?'))
+                    throw e;
+                  return api('/api/save', { sid: state.sid, file, overwrite: true });
+                });
+          if (!r) return;
+          $('saveFile').value = r.saved.replace(/^examples\/characters\//, '');
           flash('Saved: ' + r.saved);
           listCharacters();
         } catch (e) {

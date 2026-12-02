@@ -594,6 +594,8 @@
       const $ = (id) => document.getElementById(id);
       let D; // pack data
       let ch; // character being edited
+      let fromFile; // the ID of the file it was loaded from or saved to
+      let idByHand = false; // the file ID typed in its field
       let sheet = { values: {}, copies: {}, issues: [] };
 
       const k = (f) => `${D.pack}:${f}`;
@@ -637,7 +639,7 @@
 
       const fresh = () => ({
         specVersion: '0.4.0',
-        id: `sagas-${Date.now().toString(36)}`,
+        id: `${D.pack}-${Date.now().toString(36)}`,
         packs: [{ id: D.pack, version: '0.1.0' }],
         values: { [`${D.pack}:creation.points`]: 150, [`${D.pack}:universe.techLevel`]: 2 },
         features: [],
@@ -678,6 +680,8 @@
       // a character nobody touched isn't passed on.
       const sheetMode = (window.ocfCharacter = {
         version: 0,
+        // The saved characters read again when the frame shows this mode.
+        listed: () => refreshList(),
         get: () => ch && { character: ch },
         set: ({ character }) => {
           ch = { features: [], inventory: [], values: {}, ...structuredClone(character) };
@@ -1177,6 +1181,7 @@
       function bind() {
         $('charId').onchange = (e) => {
           ch.id = e.target.value.trim();
+          idByHand = true;
         };
         $('speciesSelect').onchange = (e) => setSpecies(e.target.value);
         // The species' base Speed (6, a human's, is left out of the file).
@@ -1189,21 +1194,6 @@
           const f = el.dataset.identity;
           // Text is kept as typed; an empty field (or the default species) is left out of the file.
           el.oninput = () => setV(`identity.${f}`, el.value, IDENTITY_DEFAULTS[f] ?? '');
-          // The file ID follows the name until it is edited by hand.
-          if (f === 'name') {
-            el.addEventListener('change', () => {
-              const slug = el.value
-                .normalize('NFD')
-                .replace(/\p{M}/gu, '')
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-|-$/g, '');
-              if (slug && /^sagas-[a-z0-9]+$/.test(ch.id)) {
-                ch.id = `sagas-${slug}`;
-                $('charId').value = ch.id;
-              }
-            });
-          }
         }
         for (const b of $('power').children)
           b.onclick = () => {
@@ -1289,6 +1279,7 @@
           const loaded = await api(`/api/file?file=${encodeURIComponent(e.target.value)}`);
           ch = { features: [], inventory: [], values: {}, ...loaded };
           for (const f of ch.features) f.state ??= { learning: 0 };
+          fromFile = ch.id;
           e.target.value = '';
           change();
           toast(`Loaded: ${ch.id}`);
@@ -1302,14 +1293,38 @@
           a.click();
           URL.revokeObjectURL(a.href);
         };
+        // A character not from a file: its file is the system's name (the pack's ID) and a suffix
+        // the player chooses (its name suggested), extensions/<pack>-<suffix>.yaml.
+        const slug = (s) =>
+          String(s ?? '')
+            .normalize('NFD')
+            .replace(/\p{M}/gu, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
         $('btnSave').onclick = async () => {
+          if (ch.id !== fromFile) {
+            const prefix = `${D.pack}-`;
+            const suffix = prompt(
+              `File name: ${prefix}<suffix>.yaml\nWhich suffix?`,
+              slug(V('identity.name')) ||
+                (idByHand && ch.id.startsWith(prefix) ? ch.id.slice(prefix.length) : ''),
+            );
+            if (suffix === null) return;
+            if (!slug(suffix)) return toast('The file name needs a suffix');
+            ch.id = prefix + slug(suffix);
+            $('charId').value = ch.id;
+          }
           const save = (overwrite) => api('/api/save-file', { character: ch, overwrite });
           try {
-            const r = await save(false);
+            // Its own file is saved over without asking.
+            const r = await save(ch.id === fromFile);
+            fromFile = ch.id;
             toast(`Saved: ${r.file}`);
           } catch (e) {
             if (e.status === 409 && confirm(`${ch.id}.yaml already exists. Replace it?`)) {
               const r = await save(true);
+              fromFile = ch.id;
               toast(`Replaced: ${r.file}`);
             } else if (e.status !== 409) alert(e.message);
           }

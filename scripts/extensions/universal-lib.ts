@@ -481,6 +481,10 @@ function view(sid: string, extra: Record<string, unknown> = {}) {
     sid,
     pack: S.pack,
     file: S.file,
+    // A new character's file is <pack>-<suffix>.yaml: the suffix suggested, from its name.
+    suffix: fileSuffix(
+      Object.entries(S.character.values ?? {}).find(([k]) => /(^|:)identity\.name$/.test(k))?.[1],
+    ),
     character: S.character,
     creating: !!S.character.creating,
     mode: modeOf(S),
@@ -557,6 +561,32 @@ function previewView(sid: string) {
 }
 
 /** A pause as the page shows it: the step's title, the options or fields with their labels. */
+/**
+ * The tags of the step a pause is on (its path's last step, in the action that defines it): a
+ * pause on a step tagged `identity` (or `<x>.identity`) shows the character's identity fields.
+ */
+function stepTags(L: Loaded, needs: Any): string[] {
+  const id = String(needs.step ?? '')
+    .split('/')
+    .pop()
+    ?.replace(/\[\d+\]$/, '');
+  // A rules action by its qualified ID, or an item's (`<item>#<action>`).
+  const [owner = '', own] = String(needs.action ?? '').split('#');
+  const R: Any = L.ruleset;
+  const action: Any = own
+    ? (R.content?.[owner]?.actions ?? []).find((a: Any) => a.id === own)
+    : R.rules?.actions?.[owner];
+  const find = (steps: Any[] | undefined): Any => {
+    for (const s of steps ?? []) {
+      if (s.id === id) return s;
+      const inner = find(s.steps) ?? (s.cases ?? []).map((c: Any) => find(c.steps)).find(Boolean);
+      if (inner) return inner;
+    }
+    return undefined;
+  };
+  return (find(action?.steps)?.tags ?? []).filter((x: unknown) => typeof x === 'string');
+}
+
 function pauseView(L: Loaded, S: Session) {
   const needs = S.paused.needs;
   const described: Any = describeNeed(L.ruleset, L.text, needs, { character: S.character });
@@ -595,6 +625,7 @@ function pauseView(L: Loaded, S: Session) {
         }
       : undefined,
     dice: described.dice,
+    identity: stepTags(L, needs).some((x) => x === 'identity' || x.endsWith('.identity')),
     unsupported: !['choice', 'allocate', 'dice'].includes(needs.kind),
   };
 }
@@ -848,6 +879,14 @@ const session = (sid: string) => {
   return S;
 };
 const safeName = (s: string) => s.replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '');
+/** A file name's suffix from free text: lower case, accents dropped, words joined by dashes. */
+export const fileSuffix = (s: unknown) =>
+  String(s ?? '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
 // Character files are named relative to examples/characters/: `name.yaml` (OCF's examples) or
 // `extensions/name.yaml` (ours). Nothing else gets through, so no path leaves those two folders.
@@ -1106,6 +1145,20 @@ export function serve(
         return send(res, 200, stringify(session(b.sid).character), 'text/yaml; charset=utf-8');
       if (p === '/api/save') {
         const S = session(b.sid);
+        // A new character with a suffix: extensions/<pack>-<suffix>.yaml, its ID the same name.
+        if (b.suffix !== undefined) {
+          const suffix = fileSuffix(b.suffix);
+          if (!suffix) return send(res, 400, { error: 'the file name needs a suffix' });
+          const name = `${S.pack}-${suffix}`;
+          const file = `${EXT}/${name}.yaml`;
+          if (existsSync(charPath(file)) && !b.overwrite)
+            return send(res, 409, { error: `${file} already exists` });
+          S.character = { ...S.character, id: name };
+          mkdirSync(join(charsDir, EXT), { recursive: true });
+          writeFileSync(charPath(file), stringify(S.character));
+          S.file = file;
+          return send(res, 200, { saved: `examples/characters/${file}`, file });
+        }
         // A loaded character is saved back where it was; any other file goes to extensions/.
         let file = charFile(b.file || S.file || `${S.character.id}.yaml`).replace(
           /(\.yaml)?$/,

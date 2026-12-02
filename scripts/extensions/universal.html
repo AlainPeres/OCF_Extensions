@@ -1120,6 +1120,19 @@
             `${many ? '<input id="pFilter" placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}
       <div class="options" id="pOptions">${p.options.map((o) => `<button data-id="${esc(o.id)}" class="${o.id === p.recommended ? 'rec' : ''}">${esc(o.label)}${o.id === p.recommended ? ' <span class="badge">recommended</span>' : ''}</button>`).join('')}</div>` +
             footer(p.recommended !== undefined);
+          // A step tagged identity: the character's identity fields (name, age…) are filled in
+          // here, the languages and notes aside, before the step goes on.
+          if (p.identity) {
+            body.insertAdjacentHTML(
+              'afterbegin',
+              '<table id="pIdentity" style="margin-bottom:10px"></table>',
+            );
+            inputRows(
+              $('pIdentity'),
+              v,
+              v.inputs.filter((f) => /(^|:)identity\.(?!languages$|notes$)/.test(f.id)),
+            );
+          }
           body
             .querySelectorAll('#pOptions button')
             .forEach((b) => (b.onclick = () => answer({ option: b.dataset.id })));
@@ -1319,7 +1332,11 @@
       // ---- Input fields: a `set` change each
       function renderInputs(v, busy) {
         $('secInputs').classList.toggle('hidden', busy || !v.inputs.length);
-        $('inputs').innerHTML = v.inputs
+        inputRows($('inputs'), v, v.inputs);
+      }
+      // Rows of input fields in a table, each set as it changes.
+      function inputRows(table, v, list) {
+        table.innerHTML = list
           .map((f, i) => {
             const id = `data-i="${i}"`;
             let el;
@@ -1333,30 +1350,29 @@
             return `<tr><td>${esc(f.label)}</td><td>${el}</td></tr>`;
           })
           .join('');
-        $('inputs')
-          .querySelectorAll('[data-i]')
-          .forEach(
-            (el) =>
-              (el.onchange = () => {
-                const f = v.inputs[el.dataset.i];
-                const value =
-                  f.type === 'boolean'
-                    ? el.checked
-                    : f.type === 'integer'
-                      ? Math.trunc(Number(el.value))
-                      : f.type === 'decimal'
-                        ? Number(el.value)
-                        : el.value;
-                call('/api/set', { sid: v.sid, field: f.id, value });
-              }),
-          );
+        table.querySelectorAll('[data-i]').forEach(
+          (el) =>
+            (el.onchange = () => {
+              const f = list[el.dataset.i];
+              const value =
+                f.type === 'boolean'
+                  ? el.checked
+                  : f.type === 'integer'
+                    ? Math.trunc(Number(el.value))
+                    : f.type === 'decimal'
+                      ? Number(el.value)
+                      : el.value;
+              call('/api/set', { sid: v.sid, field: f.id, value });
+            }),
+        );
       }
 
       // ---- File: save (a loaded character back where it was, any other to extensions/), YAML
       function renderFile(v) {
         $('secFile').classList.remove('hidden');
         if (!$('saveFile').value || $('saveFile').dataset.sid !== v.sid) {
-          $('saveFile').value = v.file || `extensions/${v.character.id}.yaml`;
+          $('saveFile').value = v.file || '';
+          $('saveFile').placeholder = `${v.pack}-<suffix>.yaml, asked on save`;
           $('saveFile').dataset.sid = v.sid;
         }
         if (!$('yaml').classList.contains('hidden')) showYaml();
@@ -1368,13 +1384,36 @@
         $('yaml').classList.toggle('hidden');
         if (!$('yaml').classList.contains('hidden')) showYaml();
       };
+      // A new character's file: the system's name (the pack's ID), then a suffix the player
+      // chooses (its name suggested): extensions/<pack>-<suffix>.yaml, its ID the same name.
+      async function saveNew() {
+        const suffix = prompt(
+          `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+          state.suffix || '',
+        );
+        if (suffix === null) return null;
+        const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+          if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+          return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+        });
+        state.file = r.file;
+        state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+        return r;
+      }
       $('btnSave').onclick = async () => {
         try {
+          // A new character (no file yet, none typed): its file is asked for.
           const file = $('saveFile').value.trim();
-          const r = await api('/api/save', { sid: state.sid, file }).catch(async (e) => {
-            if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
-            return api('/api/save', { sid: state.sid, file, overwrite: true });
-          });
+          const r =
+            !state.file && !file
+              ? await saveNew()
+              : await api('/api/save', { sid: state.sid, file }).catch(async (e) => {
+                  if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?'))
+                    throw e;
+                  return api('/api/save', { sid: state.sid, file, overwrite: true });
+                });
+          if (!r) return;
+          $('saveFile').value = r.saved.replace(/^examples\/characters\//, '');
           flash('Saved: ' + r.saved);
           state.file = r.saved.replace(/^examples\/characters\//, '');
           $('who').textContent = `${state.character.id} — ${state.file}`;
