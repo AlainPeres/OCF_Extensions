@@ -1,7 +1,9 @@
-# Creation (chapter 1): race, class (its favored class bonus), ability scores (point buy, or the
-# standard, classic or heroic rolls), the race's +2 where it has one, skill ranks, the first hit
-# die at its maximum and the starting wealth. The random start rolls 4d6 drop the lowest and
-# takes every recommended pick.
+# Creation (chapter 1): race, class, alignment (one the class allows), then the name, age, height,
+# weight and deity (free text the sheet asks for at the identity step); ability scores (point
+# buy, or the standard, classic or heroic rolls), the race's +2 where it has one, the favored class
+# bonus, skill ranks, then the languages (the race's, and a bonus language a point of Intelligence
+# modifier and a rank of Linguistics), the first hit die at its maximum and the starting wealth.
+# The random start rolls 4d6 drop the lowest and draws the race, class, alignment and languages.
 creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-random-character, random: true }
@@ -39,6 +41,20 @@ actions:
                 item: picked.id,
                 state: { level: 1, startingClass: true, favored: true },
               }
+      # The alignment, among those the class allows.
+      - id: alignment
+        tags: [creation.alignment]
+        kind: choice
+        options: { values: { formula: "itemField(steps.class.picked, 'alignments', [])" } }
+        recommend: "'neutral' in options ? 'neutral' : options[0]"
+        changes:
+          - { type: set, field: identity.alignment, value: picked.id }
+      # The name, age, height, weight and deity: free text, which the sheet asks for here.
+      - id: identity
+        tags: [creation.identity]
+        kind: choice
+        options: [{ id: done }]
+        recommend: "'done'"
       - id: priority
         kind: branch
         cases:
@@ -183,6 +199,21 @@ actions:
                 item: picked.id,
                 state: { level: 1, startingClass: true, favored: true },
               }
+      # The alignment, among those the class allows.
+      - id: alignment
+        tags: [creation.alignment]
+        kind: choice
+        options: { values: { formula: "itemField(steps.class.picked, 'alignments', [])" } }
+        recommend: "'neutral' in options ? 'neutral' : options[0]"
+        random: true
+        changes:
+          - { type: set, field: identity.alignment, value: picked.id }
+      # The name, age, height, weight and deity: free text, which the sheet asks for here.
+      - id: identity
+        tags: [creation.identity]
+        kind: choice
+        options: [{ id: done }]
+        recommend: "'done'"
       # The highest roll goes to the class's first ability, and so on.
       - id: priority
         kind: branch
@@ -211,16 +242,18 @@ actions:
       - id: start
         kind: action
         use: start-class
-        params: { cls: steps.class.picked }
+        params: { cls: steps.class.picked, random: true }
 
   # The end of both starts: the first level's skill ranks (and the favored class bonus), the
-  # ranks spent on the class's skills first, the first hit die at its maximum, the starting
+  # ranks spent on the class's skills first, the languages, the first hit die at its maximum, the starting
   # wealth (the class's dice × 10 gp), full hit points.
   - id: start-class
     tags: [creation]
     available: character.creating
     params:
       cls: { type: string }
+      # The random start draws the bonus languages.
+      random: { type: boolean, default: false }
     steps:
       - id: favored
         kind: choice
@@ -270,6 +303,34 @@ actions:
         recommend:
           'skills.{skill}.ranks': >-
             indexOf(flags.rec, '{skill}') >= 0 && indexOf(flags.rec, '{skill}') < flags.left ? 1 : 0
+      # The race's languages, then its bonus languages (any but a secret one when it lists none):
+      # one a point of Intelligence modifier, one a rank of Linguistics (chapters 2 and 4).
+      - id: racialLanguages
+        kind: changes
+        sheet: proposed
+        changes:
+          - type: addItem
+            forEach: "itemField(creature.race, 'languages', [])"
+            entry: { item: x }
+      - id: languages
+        kind: choice
+        tags: [creation.languages]
+        sheet: proposed
+        options:
+          content:
+            type: language
+            where: >-
+              picks == 0 && !item.secret && !(item.id in itemField(creature.race, 'languages', []))
+                && (size(itemField(creature.race, 'bonusLanguages', [])) == 0
+                  || item.id in itemField(creature.race, 'bonusLanguages', []))
+        repeat:
+          max: max(0, abilities.int.mod) + skills.linguistics.ranks
+          min: max(0, abilities.int.mod) + skills.linguistics.ranks
+        recommend: options[0]
+        random: params.random
+        changes:
+          - type: addItem
+            entry: { item: picked.id }
       - id: hitDie
         kind: changes
         changes:

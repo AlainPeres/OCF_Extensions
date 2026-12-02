@@ -531,6 +531,48 @@ fields.skills.profession.specialty.name: 'Profession: specialty'
 fields.skills.ranksSpent.name: Skill ranks spent
 fields.skills.ranksAvailable.name: Skill ranks
 fields.skills.ranksLeft.name: Skill ranks left
+languages.abyssal.name: Abyssal
+languages.abyssal.description: Spoken by demons and other chaotic evil outsiders.
+languages.aklo.name: Aklo
+languages.aklo.description: Spoken by derros, inhuman or otherworldly monsters, evil fey.
+languages.aquan.name: Aquan
+languages.aquan.description: Spoken by aquatic creatures, water-based creatures.
+languages.auran.name: Auran
+languages.auran.description: Spoken by flying creatures, air-based creatures.
+languages.celestial.name: Celestial
+languages.celestial.description: Spoken by angels and other good outsiders.
+languages.common.name: Common
+languages.common.description: Spoken by humans and the core races.
+languages.draconic.name: Draconic
+languages.draconic.description: Spoken by dragons, reptilian humanoids.
+languages.druidic.name: Druidic
+languages.druidic.description: Spoken by druids only.
+languages.dwarven.name: Dwarven
+languages.dwarven.description: Spoken by dwarves.
+languages.elven.name: Elven
+languages.elven.description: Spoken by elves, half-elves.
+languages.giant.name: Giant
+languages.giant.description: Spoken by cyclopses, ettins, giants, ogres, trolls.
+languages.gnome.name: Gnome
+languages.gnome.description: Spoken by gnomes.
+languages.goblin.name: Goblin
+languages.goblin.description: Spoken by bugbears, goblins, hobgoblins.
+languages.gnoll.name: Gnoll
+languages.gnoll.description: Spoken by gnolls.
+languages.halfling.name: Halfling
+languages.halfling.description: Spoken by halflings.
+languages.ignan.name: Ignan
+languages.ignan.description: Spoken by fire-based creatures.
+languages.infernal.name: Infernal
+languages.infernal.description: Spoken by devils and other lawful evil outsiders.
+languages.orc.name: Orc
+languages.orc.description: Spoken by orcs, half-orcs.
+languages.sylvan.name: Sylvan
+languages.sylvan.description: Spoken by centaurs, fey creatures, plant creatures, unicorns.
+languages.terran.name: Terran
+languages.terran.description: Spoken by earth-based creatures.
+languages.undercommon.name: Undercommon
+languages.undercommon.description: Spoken by drow, duergar, morlocks, svirfneblin.
 races.dwarf.name: Dwarf
 races.dwarf.description: 'Slow and Steady (speed never modified by armor or encumbrance), darkvision
   60 ft., defensive training (+4 dodge AC against giants), greed (+2 Appraise on precious metals and

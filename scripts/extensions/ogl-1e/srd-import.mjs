@@ -4,10 +4,12 @@
 //   ability, +3 trained in a class skill, the armor check penalty, size; a trained-only skill
 //   without ranks tagged untrained) and the ranks spent;
 // - content/races (chapter 2): ability modifiers (or a +2 of the player's choice), size, speed,
-//   racial skill and save bonuses, the human's bonus feat and skill ranks;
+//   racial skill and save bonuses, the human's bonus feat and skill ranks, the languages it
+//   speaks and those it may learn;
+// - content/languages (chapter 4, Linguistics): the languages, Druidic a secret one;
 // - content/classes (chapter 3): hit die, skill ranks a level, base attack and save progressions
 //   (the class type turns them into numbers), class skills, starting wealth, priorities for a
-//   recommended start;
+//   recommended start, the alignments it allows;
 // - their texts (i18n/en/srd.yaml).
 // Races and classes are data here, read from the chapters; skills are parsed. Run it again after
 // changing the SRD's Markdown or this data; it replaces those files.
@@ -269,6 +271,52 @@ const RACES = [
     'A +2 to one ability score, a bonus feat at 1st level, skilled (an additional skill rank at 1st level and each level). Languages: Common.',
   ],
 ];
+// --- Languages (chapter 4, Linguistics) ----------------------------------------------------------
+// The common languages and their typical speakers; Druidic, the druids' secret language, is never
+// a bonus language.
+const LANGUAGES = [
+  ['Abyssal', 'demons and other chaotic evil outsiders'],
+  ['Aklo', 'derros, inhuman or otherworldly monsters, evil fey'],
+  ['Aquan', 'aquatic creatures, water-based creatures'],
+  ['Auran', 'flying creatures, air-based creatures'],
+  ['Celestial', 'angels and other good outsiders'],
+  ['Common', 'humans and the core races'],
+  ['Draconic', 'dragons, reptilian humanoids'],
+  ['Druidic', 'druids only'],
+  ['Dwarven', 'dwarves'],
+  ['Elven', 'elves, half-elves'],
+  ['Giant', 'cyclopses, ettins, giants, ogres, trolls'],
+  ['Gnome', 'gnomes'],
+  ['Goblin', 'bugbears, goblins, hobgoblins'],
+  ['Gnoll', 'gnolls'],
+  ['Halfling', 'halflings'],
+  ['Ignan', 'fire-based creatures'],
+  ['Infernal', 'devils and other lawful evil outsiders'],
+  ['Orc', 'orcs, half-orcs'],
+  ['Sylvan', 'centaurs, fey creatures, plant creatures, unicorns'],
+  ['Terran', 'earth-based creatures'],
+  ['Undercommon', 'drow, duergar, morlocks, svirfneblin'],
+];
+const languages = LANGUAGES.map(([name, speakers]) => {
+  const id = `languages.${slug(name)}`;
+  texts[`${id}.name`] = name;
+  texts[`${id}.description`] = `Spoken by ${speakers}.`;
+  return name === 'Druidic'
+    ? { id, type: 'language', fields: { secret: true } }
+    : { id, type: 'language' };
+});
+// What each race speaks from the start, and the bonus languages it chooses from (none listed:
+// any but a secret one).
+const RACE_LANGUAGES = {
+  Dwarf: ['Common Dwarven', 'Giant Gnome Goblin Orc Terran Undercommon'],
+  Elf: ['Common Elven', 'Celestial Draconic Gnoll Gnome Goblin Orc Sylvan'],
+  Gnome: ['Common Gnome Sylvan', 'Draconic Dwarven Elven Giant Goblin Orc'],
+  'Half-elf': ['Common Elven', ''],
+  'Half-orc': ['Common Orc', 'Abyssal Draconic Giant Gnoll Goblin'],
+  Halfling: ['Common Halfling', 'Dwarven Elven Gnome Goblin'],
+  Human: ['Common', ''],
+};
+const languageIds = (s) => (s ? s.split(' ').map((n) => `languages.${slug(n)}`) : []);
 const races = RACES.map(([name, mods, size, speed, bonus, traits]) => {
   const id = `races.${slug(name)}`;
   const effects = [];
@@ -288,7 +336,12 @@ const races = RACES.map(([name, mods, size, speed, bonus, traits]) => {
   const item = {
     id,
     type: 'race',
-    fields: { size, speed },
+    fields: {
+      size,
+      speed,
+      languages: languageIds(RACE_LANGUAGES[name][0]),
+      bonusLanguages: languageIds(RACE_LANGUAGES[name][1]),
+    },
     effects,
     standardCopies: [{ type: 'weapon', where: 'item.id == @weapons.unarmed-strike' }],
   };
@@ -3288,6 +3341,28 @@ const write = (folder, list) => {
     );
 };
 rmSync(`${PACK}/content/skills`, { recursive: true, force: true });
+// The alignments a class allows (chapter 3): a barbarian any nonlawful, a druid any neutral, a
+// monk any lawful, a paladin lawful good; the others any (a cleric's within one step of the
+// deity's, which the player keeps to).
+const ALIGNMENTS = [
+  'lawful-good',
+  'neutral-good',
+  'chaotic-good',
+  'lawful-neutral',
+  'neutral',
+  'chaotic-neutral',
+  'lawful-evil',
+  'neutral-evil',
+  'chaotic-evil',
+];
+const ALLOWED = {
+  'classes.barbarian': ALIGNMENTS.filter((a) => !a.startsWith('lawful')),
+  'classes.druid': ALIGNMENTS.filter((a) => a.includes('neutral')),
+  'classes.monk': ALIGNMENTS.filter((a) => a.startsWith('lawful')),
+  'classes.paladin': ['lawful-good'],
+};
+for (const c of classes) if (ALLOWED[c.id]) c.fields.alignments = ALLOWED[c.id];
+write('languages', languages);
 write('races', races);
 // A creature's class levels (the bestiary's creature start) make no choices on its sheet: its
 // domains, bloodline or spells are in its stat block (creature.sheet, an input the start sets).
@@ -3333,6 +3408,6 @@ writeFileSync(
     stringify(texts, { lineWidth: 100, blockQuote: 'literal' }),
 );
 console.log(
-  `${skills.length} skills, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options, ${spells.length} spells, ${magicItems.length} magic items`,
+  `${skills.length} skills, ${languages.length} languages, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options, ${spells.length} spells, ${magicItems.length} magic items`,
 );
 if (report.length) console.log(report.join('\n'));

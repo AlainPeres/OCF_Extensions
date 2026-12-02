@@ -3,6 +3,16 @@ type: race
 fields:
   size: medium
   speed: 20
+  languages:
+    - languages.common
+    - languages.dwarven
+  bonusLanguages:
+    - languages.giant
+    - languages.gnome
+    - languages.goblin
+    - languages.orc
+    - languages.terran
+    - languages.undercommon
 effects:
   - target: abilities.con.score
     op: add

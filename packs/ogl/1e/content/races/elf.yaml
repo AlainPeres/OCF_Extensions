@@ -3,6 +3,17 @@ type: race
 fields:
   size: medium
   speed: 30
+  languages:
+    - languages.common
+    - languages.elven
+  bonusLanguages:
+    - languages.celestial
+    - languages.draconic
+    - languages.gnoll
+    - languages.gnome
+    - languages.goblin
+    - languages.orc
+    - languages.sylvan
 effects:
   - target: abilities.dex.score
     op: add

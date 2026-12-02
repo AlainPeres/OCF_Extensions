@@ -1,0 +1,4 @@
+id: languages.druidic
+type: language
+fields:
+  secret: true

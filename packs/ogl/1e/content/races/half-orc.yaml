@@ -3,6 +3,15 @@ type: race
 fields:
   size: medium
   speed: 30
+  languages:
+    - languages.common
+    - languages.orc
+  bonusLanguages:
+    - languages.abyssal
+    - languages.draconic
+    - languages.giant
+    - languages.gnoll
+    - languages.goblin
 effects:
   - target: skills.intimidate.bonus
     op: add

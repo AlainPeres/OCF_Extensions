@@ -3,6 +3,9 @@ type: race
 fields:
   size: medium
   speed: 30
+  languages:
+    - languages.common
+  bonusLanguages: []
 effects:
   - target: feats.bonus
     op: add

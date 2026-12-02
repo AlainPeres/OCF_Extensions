@@ -3,6 +3,14 @@ type: race
 fields:
   size: small
   speed: 20
+  languages:
+    - languages.common
+    - languages.halfling
+  bonusLanguages:
+    - languages.dwarven
+    - languages.elven
+    - languages.gnome
+    - languages.goblin
 effects:
   - target: abilities.dex.score
     op: add

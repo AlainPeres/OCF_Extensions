@@ -49,6 +49,10 @@ fields:
     - feats.mobility
     - feats.iron-will
     - feats.great-fortitude
+  alignments:
+    - lawful-good
+    - lawful-neutral
+    - lawful-evil
 effects:
   - target: skills.acrobatics.classSkill
     op: set

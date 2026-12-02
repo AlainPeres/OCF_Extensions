@@ -43,6 +43,8 @@ fields:
     - feats.great-fortitude
     - feats.dodge
     - feats.great-cleave
+  alignments:
+    - lawful-good
 effects:
   - target: skills.craft.classSkill
     op: set

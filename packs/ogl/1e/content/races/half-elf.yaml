@@ -3,6 +3,10 @@ type: race
 fields:
   size: medium
   speed: 30
+  languages:
+    - languages.common
+    - languages.elven
+  bonusLanguages: []
 effects:
   - target: skills.perception.bonus
     op: add

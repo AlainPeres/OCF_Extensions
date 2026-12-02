@@ -126,11 +126,11 @@ fields:
       ]
     input: true
     default: neutral
-  identity.deity: { type: string, input: true, default: '' }
-  identity.gender: { type: string, input: true, default: '' }
   identity.age: { type: string, input: true, default: '' }
   identity.height: { type: string, input: true, default: '' }
   identity.weight: { type: string, input: true, default: '' }
+  identity.deity: { type: string, input: true, default: '' }
+  identity.gender: { type: string, input: true, default: '' }
   identity.languages: { type: string, input: true, default: '' }
   identity.notes: { type: string, input: true, default: '' }
   # Gold pieces, silver and copper as tenths and hundredths.
@@ -142,10 +142,21 @@ contentTypes:
     fields:
       size: { type: enum, values: [small, medium], required: true }
       speed: { type: integer, required: true }
+      # The languages it speaks from the start, and the bonus languages it chooses from (none
+      # listed: any but a secret one).
+      languages: { type: list, of: language, default: [] }
+      bonusLanguages: { type: list, of: language, default: [] }
     effects:
       - { target: creature.size, op: set, value: item.size }
       - { target: speed.base, op: set, value: item.speed }
       - { target: creature.race, op: set, value: item.id }
+
+  # A language the character speaks and reads (chapter 4, Linguistics): the race's, a bonus
+  # language a point of Intelligence modifier, one a rank of Linguistics. Druidic is secret.
+  language:
+    copies: { perItem: 1 }
+    fields:
+      secret: { type: boolean, default: false }
 
   # A class's level is its copy's; its base attack bonus and base saves add up across classes
   # (Table 3–1's progressions), its skill ranks are those gained at each of its levels (state
@@ -194,6 +205,22 @@ contentTypes:
       # A creature type (the bestiary's racial Hit Dice: content/creature-types/), never offered
       # to a character.
       creatureType: { type: boolean, default: false }
+      # The alignments the class allows (chapter 3).
+      alignments:
+        type: list
+        of: string
+        default:
+          [
+            lawful-good,
+            neutral-good,
+            chaotic-good,
+            lawful-neutral,
+            neutral,
+            chaotic-neutral,
+            lawful-evil,
+            neutral-evil,
+            chaotic-evil,
+          ]
     state:
       # A creature's racial Hit Dice may pass 20 (a creature type's copy).
       level: { type: integer, default: 1, min: 1, max: 60 }

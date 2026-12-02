@@ -47,6 +47,12 @@ fields:
     - feats.lightning-reflexes
     - feats.spell-focus
     - feats.dodge
+  alignments:
+    - neutral-good
+    - lawful-neutral
+    - neutral
+    - chaotic-neutral
+    - neutral-evil
 effects:
   - target: skills.climb.classSkill
     op: set

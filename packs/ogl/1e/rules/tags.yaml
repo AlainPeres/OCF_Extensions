@@ -16,10 +16,13 @@ tags:
   - untrained
   - creation.race
   - creation.class
+  - creation.alignment
+  - creation.identity
   - creation.method
   - creation.budget
   - creation.favored
   - creation.skills
+  - creation.languages
   - creation.finish
   - level-up.class
   - level-up.gain

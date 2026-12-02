@@ -45,6 +45,13 @@ fields:
     - feats.dodge
     - feats.great-cleave
     - feats.improved-critical
+  alignments:
+    - neutral-good
+    - chaotic-good
+    - neutral
+    - chaotic-neutral
+    - neutral-evil
+    - chaotic-evil
 effects:
   - target: skills.acrobatics.classSkill
     op: set

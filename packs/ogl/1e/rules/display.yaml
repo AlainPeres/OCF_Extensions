@@ -8,7 +8,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@identity.name, @identity.alignment, @identity.deity, @identity.gender, @identity.age, @identity.height, @identity.weight, @identity.languages, @creature.size, @level.total, @xp.track, @xp.current, @xp.nextLevel, @money.gp]',
+          where: 'item.id in [@identity.name, @identity.alignment, @identity.age, @identity.height, @identity.weight, @identity.deity, @identity.gender, @identity.languages, @creature.size, @level.total, @xp.track, @xp.current, @xp.nextLevel, @money.gp]',
         }
     - id: abilities
       kind: fields
@@ -146,6 +146,11 @@ display:
 
   # What the rules compute for themselves: the feats' flags and what their prerequisites read.
   fields:
+    # Craft, Perform and Profession are a skill each, its specialty noted as text: worth filling
+    # in once the skill has a rank.
+    skills.craft.specialty: { showWhen: 'skills.craft.ranks > 0' }
+    skills.perform.specialty: { showWhen: 'skills.perform.ranks > 0' }
+    skills.profession.specialty: { showWhen: 'skills.profession.ranks > 0' }
     feat.powerAttack: { hidden: true }
     feat.deadlyAim: { hidden: true }
     feat.combatExpertise: { hidden: true }
