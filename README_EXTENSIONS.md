@@ -441,7 +441,10 @@ without asking). The SagaS, Jazz Age, D100 heroic and first edition sheets list 
 of `examples/characters/` that use their pack. The universal sheet lists OCF's example characters
 (`examples/characters/`) and ours
 (`extensions/…`); a loaded character is saved back where it was, and a new one, or one saved under
-another name, goes to `extensions/`.
+another name, goes to `extensions/`. Every sheet names a new character's file after the system, the
+pack's ID, and a suffix it asks for on the first save (the character's name suggested, in lower
+case and without accents): `extensions/ogl-1e-elise-dupont.yaml`, the character's ID the same name.
+The universal and D100 heroic sheets also take a file name typed in their field.
 
 ## The SagaS pack (`packs/sagas/core`)
 
@@ -692,7 +695,9 @@ translation.
 (`sagas-play.html`), switched in its header. Each mode is its page, framed and kept loaded, so each
 keeps what it shows. Changing modes passes the character on when it changed since it was last
 passed on (a load, a roll, an edit), with the file it came from. Each page asks for its own data
-(`/api/data?for=create|play`) and has a small hook (`window.ocfCharacter`) the sheet uses.
+(`/api/data?for=create|play`) and has a small hook (`window.ocfCharacter`) the sheet uses; the
+page shown reads its list of saved characters again (`listed`), so one Create just saved can be
+loaded in Play.
 
 The sheet is the universal tools' server (`universal-lib.ts`) with pages of its own, like the
 D100 heroic sheet. Unlike it, the SagaS pages keep the character themselves and send it with each
@@ -1008,7 +1013,8 @@ and transport's costs. Breaking objects is an Athletics test. Creatures' special
 its page, framed and kept loaded, so each keeps what it shows. The character is the server's
 session: changing modes gives the other page the session, which sets its own mode (`/api/mode`),
 so the play actions show in Play only. Each page has a small hook (`window.ocfCharacter`) the
-sheet uses.
+sheet uses; the page shown reads its list of saved characters again (`listed`), so one Create just
+saved can be loaded in Play. The Jazz Age and first edition sheets work the same way.
 
 The sheet is the universal tools' server (`universal-lib.ts`) with pages of its own: the pack's
 actions, pauses and texts come from the engine, the pages lay them out for this pack. It lists the
@@ -1250,14 +1256,16 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
   race's, an ability increase every 4th level; identity and gold. The nine sizes (Fine to Colossal,
   `size.index` for the tables); an ability a creature lacks (`abilities.con.none`: its modifier 0);
   an undead adds its Charisma to hit points and Fortitude, a construct gets hit points by size. The
-  `race` type sets size and speed; the `class` type, one copy a class with its level, adds its base
-  attack bonus (full, three quarters, half) and saves (good 2 + level/2, poor level/3) across
-  classes, its skill ranks (state `ranks`, gained level by level, so a later Intelligence increase
-  gives none back) and its favored class bonuses (`favoredHp`, `favoredSkill`). An NPC class (`npc`)
-  is a class like the others; a prestige class (`prestige`) has its good saves +1 at 1st level, poor
-  ones (level + 1)/3, and its levels in `castingLevels` add a spellcasting level. A creature type
-  (`creatureType`, the bestiary's racial Hit Dice) is a class never offered to a character, up to 60
-  levels, its good saves per copy (`perCopy`: an outsider's two are its own).
+  `race` type sets size and speed, and lists the languages it speaks and the bonus languages it
+  chooses from; the `language` type, one copy a language spoken (Druidic secret); the `class` type,
+  one copy a class with its level, adds its base attack bonus (full, three quarters, half) and saves
+  (good 2 + level/2, poor level/3) across classes, its skill ranks (state `ranks`, gained level by
+  level, so a later Intelligence increase gives none back) and its favored class bonuses
+  (`favoredHp`, `favoredSkill`). An NPC class (`npc`) is a class like the others; a prestige class
+  (`prestige`) has its good saves +1 at 1st level, poor ones (level + 1)/3, and its levels in
+  `castingLevels` add a spellcasting level. A creature type (`creatureType`, the bestiary's racial
+  Hit Dice) is a class never offered to a character, up to 60 levels, its good saves per copy
+  (`perCopy`: an outsider's two are its own).
 - **`skills.yaml`** (generated): 35 skills, each with its ranks (never above the level), a
   class skill flag (set by the classes) and its bonus: ranks, the ability modifier, +3 in a class
   skill with a rank, the armor check penalty where it applies, the size bonus to Stealth and
@@ -1361,14 +1369,18 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
 - **`checks.yaml`**: `ability-check` and `skill-check` (a d20 plus the bonus, against a DC
   when given; a trained-only skill without ranks: `untrained`).
 - **`creation.yaml`**: `create-character`, guided: the race, the class (the favored class), the
-  ability scores (point buy at 10, 15, 20 or 25 points, each score from 7, or 4d6 drop the
-  lowest, 3d6, 2d6 + 6 placed at will), the race's +2 where it has one, then `start-class`: the
-  favored class bonus, the skill ranks (one at most a skill, the class's first recommended), the
-  first hit die at its maximum, the starting wealth (the class's dice × 10 gp), the class's
-  starting kit (or all the gold), a free outfit, the feats (and a fighter's bonus feat), full
-  hit points.
-  `create-random-character`: 4d6 drop the lowest placed by the class's priorities, a random race
-  and class, every other pick recommended.
+  alignment (one the class allows: a barbarian any nonlawful, a druid any neutral, a monk any
+  lawful, a paladin lawful good), then a step tagged `creation.identity` where the sheet asks for
+  the name, age, height, weight and deity (free text, which no step can ask for); the ability
+  scores (point buy at 10, 15, 20 or 25 points, each score from 7, or 4d6 drop the lowest, 3d6,
+  2d6 + 6 placed at will), the race's +2 where it has one, then `start-class`: the favored class
+  bonus, the skill ranks (one at most a skill, the class's first recommended), the languages (the
+  race's, then a bonus language a point of Intelligence modifier and a rank of Linguistics, from
+  the race's list, any but Druidic for a human or half-elf), the first hit die at its maximum, the
+  starting wealth (the class's dice × 10 gp), the class's starting kit (or all the gold), a free
+  outfit, the feats (and a fighter's bonus feat), full hit points.
+  `create-random-character`: 4d6 drop the lowest placed by the class's priorities, a random race,
+  class, alignment and bonus languages, every other pick recommended.
 - **`creatures.yaml`**: the `creature` type (CR and XP, alignment, size, creature type and
   racial Hit Dice, subtypes, good saves, class levels, ability scores and those it lacks,
   natural armor, speeds, space and reach, senses, languages, hit points, feats and those with a
@@ -1381,14 +1393,18 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
   class held or a new one (multiclassing has no requirement), its hit die (rolled, or half the
   die + 1), its skill ranks, the favored class bonus in the favored class, +1 to an ability every
   4th level, the ranks to spend, the feat of an odd level and a fighter's bonus feat.
-- **`display.yaml`**, **`tags.yaml`**: the sheet's field and action groups, the tags.
+- **`display.yaml`**, **`tags.yaml`**: the sheet's field and action groups, the tags. The
+  specialty of Craft, Perform or Profession (one skill each, its specialty noted as text, which no
+  rule reads) shows once the skill has a rank; "Other languages" is free text for the languages
+  learned after creation (the race's and the bonus ones are copies).
 
 ### Content (`content/`)
 
-From `scripts/extensions/ogl-1e/srd-import.mjs`: the 7 races (ability modifiers or a +2 of the
-player's choice, size, speed, the racial skill and save bonuses, the human's bonus feat and rank;
-the other traits as their description) and the 11 classes (hit die, ranks a level, base attack and
-saves, class skills, starting wealth, weapon and armor proficiencies, a starting kit, and for a
+From `scripts/extensions/ogl-1e/srd-import.mjs`: the 21 languages of Linguistics; the 7 races
+(ability modifiers or a +2 of the player's choice, size, speed, the racial skill and save bonuses,
+the human's bonus feat and rank, their languages and bonus languages; the other traits as their
+description) and the 11 classes (hit die, ranks a level, base attack and saves, class skills,
+starting wealth, weapon and armor proficiencies, a starting kit, the alignments allowed, and for a
 recommended start the abilities and skills first); the 71 weapons, 18 armor and shields and 111
 items of gear of Tables 6–5, 6–6 and 6–9 (adventuring gear, special substances, tools and kits,
 clothing; ammunition sold by the bundle); the 176 feats of Table 5–1, their prerequisites read from
@@ -1509,21 +1525,23 @@ characters of `examples/characters/` that use `ogl-1e` and saves to `extensions/
 - **Create** (`ogl-1e-create.html`): a new character, then the guided, random or creature start (the
   bestiary's creatures in a table: name, CR, type, size, alignment, filtered by name, type and CR
   range, a click picking one); each pause of the guided one as a form: a choice (race, class,
-  method, points, favored class bonus, equipment, feats…) as buttons, the recommended one marked,
-  "Recommended for the rest" taking it and every later one; points to spend (ability scores, skill
-  ranks) as amounts, with the recommended ones. The identity (name, alignment, deity, languages, the
-  specialties of Craft, Perform and Profession, the advancement track…) as fields. Beside it, the
-  character as it stands: race and classes (a creature: its CR and XP, type and Hit Dice), ability
-  scores, hit points, AC, saves, attacks, CMB and CMD, skills with ranks, feats, class features,
-  spells and equipment, the rules issues. While the guided start is paused, that panel is a preview:
-  the choices made so far, the rest as recommended (the server's view carries it, `preview`, worked
-  out by finishing the action on a copy).
+  alignment, method, points, favored class bonus, languages, equipment, feats…) as buttons, the
+  recommended one marked, "Recommended for the rest" taking it and every later one; points to spend
+  (ability scores, skill ranks) as amounts, with the recommended ones. The identity (name,
+  alignment, age, height, weight, deity, other languages, the specialties of Craft, Perform and
+  Profession with a rank, the advancement track…) as fields, shown in the pause after the alignment, then in
+  their own section. Beside it, the character as it stands: race and classes (a creature: its CR and
+  XP, type and Hit Dice), ability scores, hit points, AC, saves, attacks, CMB and CMD, skills with
+  ranks, languages, feats, class features, spells and equipment, the rules issues. While the guided
+  start is paused, that panel is a preview: the choices made so far, the rest as recommended (the
+  server's view carries it, `preview`, worked out by finishing the action on a copy).
 - **Play** (`ogl-1e-play.html`):
-  - the character: race, classes and levels, alignment, experience, gold (a creature: its CR and XP,
-    alignment, size, type and subtypes, Hit Dice and class levels, speeds, space and reach, senses,
-    languages, its description on demand); conditions as badges (dying, staggered, raging…); ability
-    scores (a click: an ability check); hit points, AC, touch and flat-footed, saves, base attack,
-    melee and ranged, CMB and CMD, initiative, speed, damage reduction, spell resistance, vision;
+  - the character: race, classes and levels, alignment, experience, gold, languages (a creature: its
+    CR and XP, alignment, size, type and subtypes, Hit Dice and class levels, speeds, space and
+    reach, senses, languages, its description on demand); conditions as badges (dying, staggered,
+    raging…); ability scores (a click: an ability check); hit points, AC, touch and flat-footed,
+    saves, base attack, melee and ranged, CMB and CMD, initiative, speed, damage reduction, spell
+    resistance, vision;
   - saving throws with what they are against (fear, poison, spells…) and a DC; the toggles the
     character has (fighting defensively, total defense, Combat Expertise, rage, inspire courage,
     smite evil); each weapon with its damage and critical, Attack (target AC, the attack of a
@@ -1567,7 +1585,9 @@ loaded character back where it was, any other to `extensions/`) and shows the YA
 
   - **Pauses**: each pause becomes a form: a list of options with the recommendation, a budget
     allocation with the cost of each amount, or values to hand out. "Finish automatically" takes
-    every recommendation.
+    every recommendation. A pause on a step tagged `identity` (or `<x>.identity`, the first
+    edition's `creation.identity`) shows the character's `identity.*` input fields above its
+    options, the languages and notes aside: the name, age and the like are typed there.
   - **Actions**: with the pack's action groups, the actions of the groups shown, under each
     group's heading, the others folded away; without groups, the actions tagged `creation` come
     first and the others are folded away. One click opens the action's form, built from its
