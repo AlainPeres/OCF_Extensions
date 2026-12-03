@@ -1,0 +1,88 @@
+specVersion: 0.4.0
+id: sagas-core-jason-darnell
+packs:
+  - id: sagas-core
+    version: 0.1.0
+values:
+  sagas-core:creation.points: 350
+  sagas-core:universe.techLevel: 5
+  sagas-core:identity.name: Jason Darnell
+  sagas-core:identity.species: ''
+  sagas-core:identity.description: Caquette et polo de marin. Grand, brun.
+  sagas-core:chars.end: 16
+  sagas-core:chars.str: 11
+  sagas-core:chars.wit: 8
+  sagas-core:chars.wil: 8
+  sagas-core:chars.agi: 10
+  sagas-core:chars.dex: 10
+  sagas-core:chars.ins: 9
+  sagas-core:chars.pre: 8
+  sagas-core:identity.background: Ancien marin et gladiateur en chine.
+features:
+  - id: species-human
+    item: sagas-core:species.human
+  - id: sagas-core-skills-dodge
+    item: sagas-core:skills.dodge
+    state:
+      learning: 4
+  - id: sagas-core-skills-driving-aquatic-machine
+    item: sagas-core:skills.driving-aquatic-machine
+    state:
+      learning: 2
+  - id: sagas-core-skills-driving-car
+    item: sagas-core:skills.driving-car
+    state:
+      learning: 0
+  - id: foreign-languages-chinese
+    item: sagas-core:skills.foreign-languages
+    state:
+      learning: 0
+      specialty: chinese
+  - id: sagas-core-skills-mechanical
+    item: sagas-core:skills.mechanical
+    state:
+      learning: 0
+  - id: sagas-core-skills-interrogation
+    item: sagas-core:skills.interrogation
+    state:
+      learning: 3
+  - id: sagas-core-skills-intimidation
+    item: sagas-core:skills.intimidation
+    state:
+      learning: 3
+  - id: sagas-core-skills-perception
+    item: sagas-core:skills.perception
+    state:
+      learning: 2
+  - id: sagas-core-skills-psychology
+    item: sagas-core:skills.psychology
+    state:
+      learning: 0
+  - id: sagas-core-skills-survival
+    item: sagas-core:skills.survival
+    state:
+      learning: 0
+  - id: sagas-core-skills-martial-arts
+    item: sagas-core:skills.martial-arts
+    state:
+      learning: 8
+  - id: sagas-core-skills-pistol
+    item: sagas-core:skills.pistol
+    state:
+      learning: 8
+  - id: sagas-core-skills-swimming
+    item: sagas-core:skills.swimming
+    state:
+      learning: 0
+  - id: sagas-core-skills-sail
+    item: sagas-core:skills.sail
+    state:
+      learning: 0
+  - id: sagas-core-skills-stealth
+    item: sagas-core:skills.stealth
+    state:
+      learning: 5
+inventory:
+  - id: example-mauser-c96-30
+    item: sagas-core:weapons.example-mauser-c96-30
+    equipped: true
