@@ -1,0 +1,79 @@
+specVersion: 0.4.0
+id: lovecraft-jazz-age-john-caldwell
+packs:
+  - id: lovecraft-jazz-age
+    version: 0.1.0
+values:
+  lovecraft-jazz-age:upbringing: normal
+  lovecraft-jazz-age:stats.str: 12
+  lovecraft-jazz-age:stats.con: 12
+  lovecraft-jazz-age:stats.dex: 12
+  lovecraft-jazz-age:stats.int: 12
+  lovecraft-jazz-age:stats.pow: 12
+  lovecraft-jazz-age:stats.cha: 12
+  lovecraft-jazz-age:san.current: 60
+  lovecraft-jazz-age:san.breaking: 48
+  lovecraft-jazz-age:resources.rating: 5
+  lovecraft-jazz-age:identity.name: John Caldwell
+  lovecraft-jazz-age:identity.age: '50'
+  lovecraft-jazz-age:identity.sex: Male
+  lovecraft-jazz-age:identity.birthplace: Boston
+  lovecraft-jazz-age:identity.home: Boston
+  lovecraft-jazz-age:identity.appearance: Bald, glasses, 1.8m 65 kg
+  lovecraft-jazz-age:identity.motivations: Curiosity
+features:
+  - id: archetypes-alienist-1
+    item: lovecraft-jazz-age:archetypes.alienist
+  - id: lovecraft-jazz-age-skills-anthropology
+    item: lovecraft-jazz-age:skills.anthropology
+    state:
+      rating: 70
+  - id: lovecraft-jazz-age-skills-insight
+    item: lovecraft-jazz-age:skills.insight
+    state:
+      rating: 80
+  - id: lovecraft-jazz-age-skills-medicine
+    item: lovecraft-jazz-age:skills.medicine
+    state:
+      rating: 80
+  - id: lovecraft-jazz-age-skills-psychoanalyze
+    item: lovecraft-jazz-age:skills.psychoanalyze
+    state:
+      rating: 70
+  - id: lovecraft-jazz-age-skills-science
+    item: lovecraft-jazz-age:skills.science
+    state:
+      rating: 70
+      specialty: biology
+  - id: lovecraft-jazz-age-skills-social-etiquette
+    item: lovecraft-jazz-age:skills.social-etiquette
+    state:
+      rating: 80
+  - id: bonds-bond-1
+    item: lovecraft-jazz-age:bonds.bond
+    state:
+      score: 12
+      name: Martha Caldwell
+      community: false
+  - id: bonds-bond-2
+    item: lovecraft-jazz-age:bonds.bond
+    state:
+      score: 2
+      name: Boston University
+      community: true
+  - id: bonds-bond-3
+    item: lovecraft-jazz-age:bonds.bond
+    state:
+      score: 12
+  - id: lovecraft-jazz-age-skills-alertness
+    item: lovecraft-jazz-age:skills.alertness
+    state:
+      rating: 80
+  - id: lovecraft-jazz-age-skills-charm
+    item: lovecraft-jazz-age:skills.charm
+    state:
+      rating: 80
+  - id: lovecraft-jazz-age-skills-administration
+    item: lovecraft-jazz-age:skills.administration
+    state:
+      rating: 70
