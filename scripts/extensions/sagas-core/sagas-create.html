@@ -419,7 +419,7 @@
           <option value="">Load…</option>
         </select>
         <button id="btnReset">New</button>
-        <button id="btnYaml">Download YAML</button>
+        <button id="btnYaml">YAML</button>
         <button id="btnSave" class="primary">Save</button>
       </div>
     </header>
@@ -585,6 +585,19 @@
           <dl id="summary"></dl>
           <div id="issues"></div>
         </div>
+        <div id="secYaml" hidden style="position: static">
+          <h2>YAML</h2>
+          <pre
+            id="yaml"
+            style="
+              white-space: pre-wrap;
+              font-size: 12px;
+              margin: 0;
+              max-height: 70vh;
+              overflow: auto;
+            "
+          ></pre>
+        </div>
       </aside>
     </main>
     <div id="toast"></div>
@@ -595,6 +608,7 @@
       let D; // pack data
       let ch; // character being edited
       let fromFile; // the ID of the file it was loaded from or saved to
+      let filePath; // that file, under examples/characters/
       let idByHand = false; // the file ID typed in its field
       let sheet = { values: {}, copies: {}, issues: [] };
 
@@ -682,8 +696,11 @@
         version: 0,
         // The saved characters read again when the frame shows this mode.
         listed: () => refreshList(),
-        get: () => ch && { character: ch },
-        set: ({ character }) => {
+        // Its file goes with it while the ID is the file's, so Play saves it back there.
+        get: () => ch && { character: ch, file: ch.id === fromFile ? filePath : undefined },
+        set: ({ character, file }) => {
+          fromFile = file ? character.id : undefined;
+          filePath = file;
           ch = { features: [], inventory: [], values: {}, ...structuredClone(character) };
           for (const f of ch.features) f.state ??= { learning: 0 };
           change();
@@ -1112,7 +1129,18 @@
         }
       }
 
+      // The character as YAML, shown beside the sheet (the YAML button) and kept up to date.
+      async function showYaml() {
+        const r = await fetch('/api/yaml-file', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ character: ch }),
+        });
+        $('yaml').textContent = await r.text();
+      }
+
       function render() {
+        if (!$('secYaml').hidden) showYaml();
         const budget = V('points.budget') ?? 0,
           spent = V('points.spent') ?? 0,
           rem = V('points.remaining') ?? 0;
@@ -1193,7 +1221,12 @@
         for (const el of document.querySelectorAll('[data-identity]')) {
           const f = el.dataset.identity;
           // Text is kept as typed; an empty field (or the default species) is left out of the file.
-          el.oninput = () => setV(`identity.${f}`, el.value, IDENTITY_DEFAULTS[f] ?? '');
+          // A change counts (Play gets the character), and the summary and YAML follow it.
+          el.oninput = () => {
+            setV(`identity.${f}`, el.value, IDENTITY_DEFAULTS[f] ?? '');
+            sheetMode.version++;
+            recompute();
+          };
         }
         for (const b of $('power').children)
           b.onclick = () => {
@@ -1280,18 +1313,14 @@
           ch = { features: [], inventory: [], values: {}, ...loaded };
           for (const f of ch.features) f.state ??= { learning: 0 };
           fromFile = ch.id;
+          filePath = e.target.value;
           e.target.value = '';
           change();
           toast(`Loaded: ${ch.id}`);
         };
-        $('btnYaml').onclick = async () => {
-          const text = await api('/api/yaml-file', { character: ch });
-          const a = Object.assign(document.createElement('a'), {
-            href: URL.createObjectURL(new Blob([text], { type: 'text/yaml' })),
-            download: `${ch.id}.yaml`,
-          });
-          a.click();
-          URL.revokeObjectURL(a.href);
+        $('btnYaml').onclick = () => {
+          $('secYaml').hidden = !$('secYaml').hidden;
+          if (!$('secYaml').hidden) showYaml();
         };
         // A character not from a file: its file is the system's name (the pack's ID) and a suffix
         // the player chooses (its name suggested), extensions/<pack>-<suffix>.yaml.
@@ -1320,11 +1349,13 @@
             // Its own file is saved over without asking.
             const r = await save(ch.id === fromFile);
             fromFile = ch.id;
+            filePath = r.file.replace(/^examples\/characters\//, '');
             toast(`Saved: ${r.file}`);
           } catch (e) {
             if (e.status === 409 && confirm(`${ch.id}.yaml already exists. Replace it?`)) {
               const r = await save(true);
               fromFile = ch.id;
+              filePath = r.file.replace(/^examples\/characters\//, '');
               toast(`Replaced: ${r.file}`);
             } else if (e.status !== 409) alert(e.message);
           }

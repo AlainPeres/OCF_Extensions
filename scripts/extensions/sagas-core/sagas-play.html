@@ -135,6 +135,13 @@
         }
       }
       section,
+      #secYaml {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+      }
       .log {
         background: var(--panel);
         border: 1px solid var(--line);
@@ -508,6 +515,7 @@
       <select id="loadSelect">
         <option value="">Load a character…</option>
       </select>
+      <button id="btnYaml">YAML</button>
       <button id="btnSave" class="primary">Save</button>
     </header>
 
@@ -954,6 +962,19 @@
       </div>
 
       <aside>
+        <div id="secYaml" hidden style="position: static">
+          <h2>YAML</h2>
+          <pre
+            id="yaml"
+            style="
+              white-space: pre-wrap;
+              font-size: 12px;
+              margin: 0;
+              max-height: 70vh;
+              overflow: auto;
+            "
+          ></pre>
+        </div>
         <div class="log">
           <h2>Roll log <button id="btnClearLog" class="roll">Clear</button></h2>
           <div id="log"><div class="empty">Rolls appear here.</div></div>
@@ -1509,8 +1530,19 @@
         return b;
       }
 
+      // The character as YAML, shown beside the sheet (the YAML button) and kept up to date.
+      async function showYaml() {
+        const r = await fetch('/api/yaml-file', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ character: ch }),
+        });
+        $('yaml').textContent = await r.text();
+      }
+
       function render() {
         if (!ch) return;
+        if (!$('secYaml').hidden) showYaml();
         const name = V('identity.name');
         $('title').textContent = name || ch.id;
         // Its species (rules/species.yaml), or a creature sheet's creature, the species field
@@ -1936,11 +1968,51 @@
           if (dirty && !confirm('Discard the unsaved changes?')) return;
           await loadFile(f);
         };
+        // Saved over its file; a character without one (made in Create, not saved yet) gets the
+        // system's name (the pack's ID) and a suffix the player chooses, its name suggested.
+        const slug = (s) =>
+          String(s ?? '')
+            .normalize('NFD')
+            .replace(/\p{M}/gu, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
         $('btnSave').onclick = async () => {
-          if (!ch || !file) return toast('Load a character first');
-          const r = await api('/api/save-file', { character: ch, file, overwrite: true });
-          setDirty(false);
-          toast(`Saved: ${r.file}`);
+          if (!ch) return toast('Load a character first');
+          try {
+            let r;
+            if (file) r = await api('/api/save-file', { character: ch, file, overwrite: true });
+            else {
+              const prefix = `${D.pack}-`;
+              const suffix = prompt(
+                `File name: ${prefix}<suffix>.yaml
+Which suffix?`,
+                slug(sheet?.values?.['identity.name']),
+              );
+              if (suffix === null) return;
+              if (!slug(suffix)) return toast('The file name needs a suffix');
+              const named = { ...ch, id: prefix + slug(suffix) };
+              const target = `extensions/${named.id}.yaml`;
+              r = await api('/api/save-file', { character: named, file: target }).catch((e) => {
+                if (e.message !== 'exists') throw e;
+                if (!confirm(`${named.id}.yaml already exists. Replace it?`)) return null;
+                return api('/api/save-file', { character: named, file: target, overwrite: true });
+              });
+              if (!r) return;
+              ch = named;
+              file = target;
+              listFiles();
+            }
+            setDirty(false);
+            toast(`Saved: ${r.file}`);
+          } catch (e) {
+            toast(`Not saved: ${e.message}`);
+          }
+        };
+        $('btnYaml').onclick = () => {
+          if (!ch) return toast('Load a character first');
+          $('secYaml').hidden = !$('secYaml').hidden;
+          if (!$('secYaml').hidden) showYaml();
         };
         $('btnClearOptions').onclick = () => {
           $('difficulty').value = 'normal';
