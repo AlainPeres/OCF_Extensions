@@ -1,0 +1,6 @@
+id: gear.keelboat
+type: gear
+fields:
+  category: transport
+  cost: 3000
+  weight: 0

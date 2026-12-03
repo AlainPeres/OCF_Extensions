@@ -1,0 +1,11 @@
+id: gear.shield-spikes
+type: gear
+fields:
+  category: extra
+  cost: 10
+  weight: 5
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.spiked-shield-light
+  - type: weapon
+    where: item.id == @weapons.spiked-shield-heavy

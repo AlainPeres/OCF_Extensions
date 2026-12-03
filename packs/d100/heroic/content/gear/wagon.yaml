@@ -1,0 +1,4 @@
+id: gear.wagon
+type: gear
+fields:
+  cost: 300

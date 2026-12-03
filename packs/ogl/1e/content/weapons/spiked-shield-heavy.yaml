@@ -1,0 +1,14 @@
+id: weapons.spiked-shield-heavy
+type: weapon
+tags:
+  - martial
+  - melee
+fields:
+  category: martial
+  use: one-handed
+  damageSmall: 1d4
+  damageMedium: 1d6
+  damageType: P
+  withArmor:
+    - armor.shield-heavy-wooden
+    - armor.shield-heavy-steel

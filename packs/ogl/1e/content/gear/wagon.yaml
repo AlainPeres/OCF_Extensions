@@ -1,0 +1,6 @@
+id: gear.wagon
+type: gear
+fields:
+  category: transport
+  cost: 35
+  weight: 0

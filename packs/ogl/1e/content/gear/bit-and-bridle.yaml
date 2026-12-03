@@ -1,0 +1,6 @@
+id: gear.bit-and-bridle
+type: gear
+fields:
+  category: mount-gear
+  cost: 2
+  weight: 1

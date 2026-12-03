@@ -1,0 +1,6 @@
+id: gear.saddle-exotic-riding
+type: gear
+fields:
+  category: mount-gear
+  cost: 30
+  weight: 30

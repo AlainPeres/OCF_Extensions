@@ -1,0 +1,6 @@
+id: gear.bread-loaf-of
+type: gear
+fields:
+  category: food
+  cost: 0.02
+  weight: 0.5

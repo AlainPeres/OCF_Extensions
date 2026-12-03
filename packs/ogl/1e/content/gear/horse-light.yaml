@@ -1,0 +1,6 @@
+id: gear.horse-light
+type: gear
+fields:
+  category: mount
+  cost: 75
+  weight: 0

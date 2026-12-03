@@ -8,7 +8,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@identity.name, @identity.alignment, @identity.age, @identity.height, @identity.weight, @identity.deity, @identity.gender, @identity.languages, @creature.size, @level.total, @xp.track, @xp.current, @xp.nextLevel, @money.gp]',
+          where: 'item.id in [@identity.name, @identity.alignment, @identity.age, @identity.height, @identity.weight, @identity.deity, @identity.gender, @identity.languages, @identity.possessions, @creature.size, @level.total, @xp.track, @xp.current, @xp.nextLevel, @money.gp]',
         }
     - id: abilities
       kind: fields

@@ -466,6 +466,29 @@ gear.sling-bullets-10.name: Sling bullets (10)
 gear.food-poor.name: Food & Drink, Poor, 1 day
 gear.food-average.name: Food & Drink, Average, 1 day
 gear.food-superior.name: Food & Drink, Superior, 1 day
+gear.trail-rations.name: Trail Rations, 1 day
+gear.saddle-and-bridle.name: Saddle & Bridle
+gear.cart.name: Cart
+gear.chariot.name: Chariot
+gear.wagon.name: Wagon
+gear.bison.name: Bison
+gear.bull.name: Bull
+gear.cat.name: Cat
+gear.cow.name: Cow
+gear.dog-domestic.name: Dog, Domestic
+gear.dog-hunting.name: Dog, Hunting
+gear.fowl.name: Fowl
+gear.goat.name: Goat
+gear.hawk.name: Hawk
+gear.horse-draft.name: Horse, Draft
+gear.horse-riding.name: Horse, Riding
+gear.horse-combat-trained.name: Horse, Combat Trained
+gear.mule.name: Mule
+gear.ox.name: Ox
+gear.pig.name: Pig
+gear.rhino.name: Rhino
+gear.sheep.name: Sheep
+gear.zebra.name: Zebra
 personal.animal-whisperer.name: Animal Whisperer
 personal.babel.name: Babel
 personal.back-eyes.name: Back Eyes

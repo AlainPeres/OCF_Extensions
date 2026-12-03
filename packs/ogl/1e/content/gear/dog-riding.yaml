@@ -1,0 +1,6 @@
+id: gear.dog-riding
+type: gear
+fields:
+  category: mount
+  cost: 150
+  weight: 0

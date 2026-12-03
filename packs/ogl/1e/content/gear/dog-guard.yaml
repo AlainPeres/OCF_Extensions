@@ -1,0 +1,6 @@
+id: gear.dog-guard
+type: gear
+fields:
+  category: mount
+  cost: 25
+  weight: 0

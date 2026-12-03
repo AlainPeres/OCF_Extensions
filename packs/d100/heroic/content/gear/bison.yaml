@@ -1,0 +1,4 @@
+id: gear.bison
+type: gear
+fields:
+  cost: 200

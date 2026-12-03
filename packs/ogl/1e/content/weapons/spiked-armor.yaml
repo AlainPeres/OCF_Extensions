@@ -1,0 +1,26 @@
+id: weapons.spiked-armor
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+  - group.close
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d4
+  damageMedium: 1d6
+  damageType: P
+  withArmor:
+    - armor.padded
+    - armor.leather
+    - armor.studded-leather
+    - armor.chain-shirt
+    - armor.hide
+    - armor.scale-mail
+    - armor.chainmail
+    - armor.breastplate
+    - armor.splint-mail
+    - armor.banded-mail
+    - armor.half-plate
+    - armor.full-plate

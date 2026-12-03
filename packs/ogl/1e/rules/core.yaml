@@ -132,6 +132,8 @@ fields:
   identity.deity: { type: string, input: true, default: '' }
   identity.gender: { type: string, input: true, default: '' }
   identity.languages: { type: string, input: true, default: '' }
+  # Belongings that are no item of the pack, one per line.
+  identity.possessions: { type: string, input: true, default: '' }
   identity.notes: { type: string, input: true, default: '' }
   # Gold pieces, silver and copper as tenths and hundredths.
   money.gp: { type: decimal, input: true, default: 0, min: 0 }

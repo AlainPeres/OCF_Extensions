@@ -624,11 +624,9 @@ const gear = [];
       }
       continue;
     }
-    // Shields and spiked armor used as weapons come with their armor; the net has no damage.
-    if (cost === 'special' || medium === '—') {
-      report.push(`weapon left out: ${name}`);
-      continue;
-    }
+    // Shields and spiked armor used as weapons come with their armor (below); the net, which
+    // deals no damage, is gear (below).
+    if (cost === 'special' || medium === '—') continue;
     // A weapon sold by the handful ("Shuriken (5)"): one, its cost and weight divided.
     const per = /^(.+?)\s*\((\d+)\)$/.exec(name);
     const unit = per ? Number(per[2]) : 1;
@@ -678,6 +676,66 @@ const gear = [];
     texts[`${id}.name`] = (per ? per[1] : name).replace(/\s+/g, ' ');
   }
 }
+// What Table 6–5 lists without a price of its own. A shield bash, a spiked shield and spiked
+// armor are weapons the armor (or its spikes) gives: a standard copy of the shield, or of the
+// spikes, usable while one of the armor it goes with is worn (`withArmor`). The net deals no
+// damage: gear, its attack the player's.
+const SHIELDS_LIGHT = ['armor.shield-light-wooden', 'armor.shield-light-steel'];
+const SHIELDS_HEAVY = ['armor.shield-heavy-wooden', 'armor.shield-heavy-steel'];
+const BODY_ARMOR = () =>
+  armor.filter((a) => ['light', 'medium', 'heavy'].includes(a.fields.category)).map((a) => a.id);
+const ARMOR_WEAPONS = [
+  [
+    'Shield bash, light',
+    'shield-light',
+    'light',
+    '1d2',
+    '1d3',
+    'B',
+    SHIELDS_LIGHT,
+    'A bash with a light shield, as an off-hand light weapon (martial, bludgeoning). The shield loses its AC bonus until your next turn.',
+  ],
+  [
+    'Shield bash, heavy',
+    'shield-heavy',
+    'one-handed',
+    '1d3',
+    '1d4',
+    'B',
+    SHIELDS_HEAVY,
+    'A bash with a heavy shield, as an off-hand one-handed weapon (martial, bludgeoning). The shield loses its AC bonus until your next turn.',
+  ],
+  [
+    'Spiked shield, light',
+    'spiked-shield-light',
+    'light',
+    '1d3',
+    '1d4',
+    'P',
+    SHIELDS_LIGHT,
+    'A bash with a spiked light shield (martial, piercing), as a light shield bash.',
+  ],
+  [
+    'Spiked shield, heavy',
+    'spiked-shield-heavy',
+    'one-handed',
+    '1d4',
+    '1d6',
+    'P',
+    SHIELDS_HEAVY,
+    'A bash with a spiked heavy shield (martial, piercing), as a heavy shield bash.',
+  ],
+  [
+    'Spiked armor',
+    'spiked-armor',
+    'light',
+    '1d4',
+    '1d6',
+    'P',
+    null,
+    'The spikes of a suit of armor: extra piercing damage on a successful grapple, or a light off-hand melee attack (martial).',
+  ],
+];
 const armor = [];
 {
   const start = equipment.findIndex((l) => l.startsWith('_Table 6-6'));
@@ -770,6 +828,126 @@ const armor = [];
       texts[`${id}.name`] = full;
     }
   }
+}
+
+for (const [name, key, use, small, medium, type, worn, text] of ARMOR_WEAPONS) {
+  const id = `weapons.${key}`;
+  weapons.push({
+    id,
+    type: 'weapon',
+    tags: ['martial', 'melee', ...(use === 'light' ? ['light'] : [])],
+    fields: {
+      category: 'martial',
+      use,
+      damageSmall: small,
+      damageMedium: medium,
+      damageType: type,
+      withArmor: worn ?? BODY_ARMOR(),
+    },
+  });
+  texts[`${id}.name`] = name;
+  texts[`${id}.description`] = text;
+}
+// A light or heavy shield gives its bash.
+for (const a of armor) {
+  const bash = SHIELDS_LIGHT.includes(a.id)
+    ? 'weapons.shield-light'
+    : SHIELDS_HEAVY.includes(a.id)
+      ? 'weapons.shield-heavy'
+      : undefined;
+  if (bash) a.standardCopies = [{ type: 'weapon', where: `item.id == @${bash}` }];
+}
+// Table 6–6's extras, and the goods the side-by-side tables of 6–9 scramble (food and drink,
+// mounts and their gear, transport; services and lodging left out, barding priced from its
+// armor): data from the book. Mounts and vehicles weigh nothing carried.
+const GOODS = [
+  // [name, cost (gp), weight (lb.), category, description, standard copies]
+  [
+    'Armor spikes',
+    50,
+    10,
+    'extra',
+    'Spikes added to a suit of armor: they deal piercing damage on a successful grapple, or as a light off-hand weapon (spiked armor).',
+    ['weapons.spiked-armor'],
+  ],
+  [
+    'Shield spikes',
+    10,
+    5,
+    'extra',
+    "Spikes on a light or heavy shield (never a buckler or a tower shield): its bash is a spiked shield's, a martial piercing weapon.",
+    ['weapons.spiked-shield-light', 'weapons.spiked-shield-heavy'],
+  ],
+  [
+    'Gauntlet, locked',
+    8,
+    5,
+    'extra',
+    "An armored gauntlet a weapon is attached to: +10 to CMD against being disarmed. The hand can't cast spells or use skills while it is locked.",
+  ],
+  [
+    'Net',
+    20,
+    6,
+    'adventuring-gear',
+    'An exotic weapon: a ranged touch attack, 10 ft. at most, that entangles the target (−2 to attack, −4 Dex, half speed; DC 20 Escape Artist or DC 25 Strength to escape; 5 hit points).',
+  ],
+  [
+    'Holly and mistletoe',
+    0,
+    0,
+    'tool',
+    'Druids commonly use these plants as divine focuses when casting spells.',
+  ],
+  ['Ale, gallon', 0.2, 8, 'food'],
+  ['Ale, mug', 0.04, 1, 'food'],
+  ['Banquet (per person)', 10, 0, 'food'],
+  ['Bread, loaf of', 0.02, 0.5, 'food'],
+  ['Cheese, hunk of', 0.1, 0.5, 'food'],
+  ['Meat, chunk of', 0.3, 0.5, 'food'],
+  ['Wine, common (pitcher)', 0.2, 6, 'food'],
+  ['Wine, fine (bottle)', 10, 1.5, 'food'],
+  ['Bit and bridle', 2, 1, 'mount-gear'],
+  ['Feed (per day)', 0.05, 10, 'mount-gear'],
+  ['Saddle, military', 20, 30, 'mount-gear'],
+  ['Saddle, pack', 5, 15, 'mount-gear'],
+  ['Saddle, riding', 10, 25, 'mount-gear'],
+  ['Saddle, exotic, military', 60, 40, 'mount-gear'],
+  ['Saddle, exotic, pack', 15, 20, 'mount-gear'],
+  ['Saddle, exotic, riding', 30, 30, 'mount-gear'],
+  ['Saddlebags', 4, 8, 'mount-gear'],
+  ['Dog, guard', 25, 0, 'mount'],
+  ['Dog, riding', 150, 0, 'mount'],
+  ['Donkey or mule', 8, 0, 'mount'],
+  ['Horse, heavy', 200, 0, 'mount'],
+  ['Horse, heavy (combat trained)', 300, 0, 'mount'],
+  ['Horse, light', 75, 0, 'mount'],
+  ['Horse, light (combat trained)', 110, 0, 'mount'],
+  ['Pony', 30, 0, 'mount'],
+  ['Pony (combat trained)', 45, 0, 'mount'],
+  ['Carriage', 100, 0, 'transport'],
+  ['Cart', 15, 0, 'transport'],
+  ['Galley', 30000, 0, 'transport'],
+  ['Keelboat', 3000, 0, 'transport'],
+  ['Longship', 10000, 0, 'transport'],
+  ['Rowboat', 50, 0, 'transport'],
+  ['Oar', 2, 10, 'transport'],
+  ['Sailing ship', 10000, 0, 'transport'],
+  ['Sled', 20, 0, 'transport'],
+  ['Wagon', 35, 0, 'transport'],
+  ['Warship', 25000, 0, 'transport'],
+];
+for (const [name, cost, weight, category, text, copies] of GOODS) {
+  const id = `gear.${slug(name)}`;
+  if (gear.some((g) => g.id === id)) {
+    report.push(`gear already read: ${name}`);
+    continue;
+  }
+  const g = { id, type: 'gear', fields: { category, cost, weight } };
+  if (copies) g.standardCopies = copies.map((w) => ({ type: 'weapon', where: `item.id == @${w}` }));
+  gear.push(g);
+  texts[`${id}.name`] = name;
+  if (text) texts[`${id}.description`] = text;
 }
 
 // Weapon and armor proficiency (chapter 3): all simple, all martial, the weapons listed; armor by

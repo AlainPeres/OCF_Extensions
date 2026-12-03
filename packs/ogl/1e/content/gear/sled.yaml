@@ -1,0 +1,6 @@
+id: gear.sled
+type: gear
+fields:
+  category: transport
+  cost: 20
+  weight: 0

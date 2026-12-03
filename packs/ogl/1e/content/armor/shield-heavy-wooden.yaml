@@ -10,3 +10,6 @@ fields:
   spellFailure: 15
   weight: 10
   cost: 7
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.shield-heavy

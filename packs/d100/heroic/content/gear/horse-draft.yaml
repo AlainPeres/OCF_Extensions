@@ -1,0 +1,4 @@
+id: gear.horse-draft
+type: gear
+fields:
+  cost: 400

@@ -25,6 +25,9 @@ contentTypes:
       ammunition: { type: enum, values: [arrows, bolts, bullets, blowgun-darts] }
       weight: { type: decimal, default: 0 }
       cost: { type: decimal, default: 0 }
+      # A weapon an armor gives (a shield bash, spiked armor): the armor it goes with, one of
+      # which must be worn to attack with it. Neither bought nor dropped on its own.
+      withArmor: { type: list, of: armor, default: [] }
     # How it is held: in the main hand, in both hands, or in the off hand.
     state:
       grip: { type: enum, values: [main, two-handed, off-hand], default: main }
@@ -101,7 +104,21 @@ contentTypes:
     fields:
       category:
         type: enum
-        values: [adventuring-gear, ammunition, substance, tool, clothing]
+        # Table 6–9's kinds, Table 6–6's extras (spikes, a locked gauntlet), food and drink,
+        # mounts, their gear and transport.
+        values:
+          [
+            adventuring-gear,
+            ammunition,
+            substance,
+            tool,
+            clothing,
+            extra,
+            food,
+            mount,
+            mount-gear,
+            transport,
+          ]
         required: true
       cost: { type: decimal, default: 0 }
       weight: { type: decimal, default: 0 }
@@ -192,7 +209,9 @@ actions:
   # dice not).
   - id: weapon-attack
     tags: [combat, attack]
-    available: self.equipped || item.id == @weapons.unarmed-strike
+    available: >-
+      self.equipped || item.id == @weapons.unarmed-strike
+        || (size(item.withArmor) > 0 && countCopies(copy.equipped && copy.item in item.withArmor) > 0)
     params:
       ac: { type: integer, optional: true }
       bonus: { type: integer, default: 0 }
@@ -400,7 +419,14 @@ actions:
       - id: weapon
         kind: choice
         when: "params.kind == 'weapon'"
-        options: { content: { type: weapon, where: 'item.id != @weapons.unarmed-strike' } }
+        options:
+          {
+            content:
+              {
+                type: weapon,
+                where: 'item.id != @weapons.unarmed-strike && size(item.withArmor) == 0',
+              },
+          }
       - id: armor
         kind: choice
         when: "params.kind == 'armor'"
@@ -446,7 +472,7 @@ actions:
 
   - id: drop-item
     tags: [gear]
-    available: item.id != @weapons.unarmed-strike
+    available: item.id != @weapons.unarmed-strike && (item.type != 'weapon' || size(item.withArmor) == 0)
     params:
       # How many of a stack; 0, the whole of it.
       quantity: { type: integer, default: 0, min: 0 }
@@ -470,7 +496,7 @@ actions:
   # found or made: the price is the player's).
   - id: improve-item
     tags: [gear]
-    available: item.id != @weapons.unarmed-strike
+    available: item.id != @weapons.unarmed-strike && (item.type != 'weapon' || size(item.withArmor) == 0)
     params:
       enhancement: { type: integer, default: 0, min: 0, max: 5 }
       masterwork: { type: boolean, default: true }

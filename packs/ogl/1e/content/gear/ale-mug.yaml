@@ -1,0 +1,6 @@
+id: gear.ale-mug
+type: gear
+fields:
+  category: food
+  cost: 0.04
+  weight: 1

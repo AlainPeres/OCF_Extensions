@@ -1,0 +1,6 @@
+id: gear.warship
+type: gear
+fields:
+  category: transport
+  cost: 25000
+  weight: 0

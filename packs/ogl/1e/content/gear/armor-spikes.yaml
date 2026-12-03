@@ -1,0 +1,9 @@
+id: gear.armor-spikes
+type: gear
+fields:
+  category: extra
+  cost: 50
+  weight: 10
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.spiked-armor

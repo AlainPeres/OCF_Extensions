@@ -1,0 +1,6 @@
+id: gear.cheese-hunk-of
+type: gear
+fields:
+  category: food
+  cost: 0.1
+  weight: 0.5

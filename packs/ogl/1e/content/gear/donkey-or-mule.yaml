@@ -1,0 +1,6 @@
+id: gear.donkey-or-mule
+type: gear
+fields:
+  category: mount
+  cost: 8
+  weight: 0

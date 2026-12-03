@@ -1,0 +1,6 @@
+id: gear.banquet-per-person
+type: gear
+fields:
+  category: food
+  cost: 10
+  weight: 0

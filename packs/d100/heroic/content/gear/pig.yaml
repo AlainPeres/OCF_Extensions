@@ -1,0 +1,4 @@
+id: gear.pig
+type: gear
+fields:
+  cost: 50

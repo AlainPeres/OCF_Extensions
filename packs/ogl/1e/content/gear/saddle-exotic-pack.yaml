@@ -1,0 +1,6 @@
+id: gear.saddle-exotic-pack
+type: gear
+fields:
+  category: mount-gear
+  cost: 15
+  weight: 20

@@ -1,0 +1,6 @@
+id: gear.feed-per-day
+type: gear
+fields:
+  category: mount-gear
+  cost: 0.05
+  weight: 10

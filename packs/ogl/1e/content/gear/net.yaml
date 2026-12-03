@@ -1,0 +1,6 @@
+id: gear.net
+type: gear
+fields:
+  category: adventuring-gear
+  cost: 20
+  weight: 6

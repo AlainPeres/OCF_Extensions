@@ -1,0 +1,6 @@
+id: gear.saddlebags
+type: gear
+fields:
+  category: mount-gear
+  cost: 4
+  weight: 8

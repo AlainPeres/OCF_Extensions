@@ -1,0 +1,6 @@
+id: gear.horse-heavy-combat-trained
+type: gear
+fields:
+  category: mount
+  cost: 300
+  weight: 0

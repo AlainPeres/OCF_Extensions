@@ -11,3 +11,6 @@ fields:
   spellFailure: 5
   weight: 6
   cost: 9
+standardCopies:
+  - type: weapon
+    where: item.id == @weapons.shield-light

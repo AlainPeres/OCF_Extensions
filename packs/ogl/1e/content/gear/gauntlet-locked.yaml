@@ -1,0 +1,6 @@
+id: gear.gauntlet-locked
+type: gear
+fields:
+  category: extra
+  cost: 8
+  weight: 5

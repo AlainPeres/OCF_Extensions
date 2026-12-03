@@ -1,0 +1,6 @@
+id: gear.saddle-riding
+type: gear
+fields:
+  category: mount-gear
+  cost: 10
+  weight: 25

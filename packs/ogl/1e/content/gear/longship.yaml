@@ -1,0 +1,6 @@
+id: gear.longship
+type: gear
+fields:
+  category: transport
+  cost: 10000
+  weight: 0

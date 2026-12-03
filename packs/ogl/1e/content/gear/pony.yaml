@@ -1,0 +1,6 @@
+id: gear.pony
+type: gear
+fields:
+  category: mount
+  cost: 30
+  weight: 0

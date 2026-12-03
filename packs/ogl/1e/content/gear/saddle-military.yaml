@@ -1,0 +1,6 @@
+id: gear.saddle-military
+type: gear
+fields:
+  category: mount-gear
+  cost: 20
+  weight: 30

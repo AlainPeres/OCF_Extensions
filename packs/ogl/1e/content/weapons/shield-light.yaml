@@ -1,0 +1,15 @@
+id: weapons.shield-light
+type: weapon
+tags:
+  - martial
+  - melee
+  - light
+fields:
+  category: martial
+  use: light
+  damageSmall: 1d2
+  damageMedium: 1d3
+  damageType: B
+  withArmor:
+    - armor.shield-light-wooden
+    - armor.shield-light-steel

@@ -1,0 +1,6 @@
+id: gear.rowboat
+type: gear
+fields:
+  category: transport
+  cost: 50
+  weight: 0

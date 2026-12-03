@@ -1,0 +1,6 @@
+id: gear.ale-gallon
+type: gear
+fields:
+  category: food
+  cost: 0.2
+  weight: 8

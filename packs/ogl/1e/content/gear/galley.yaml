@@ -1,0 +1,6 @@
+id: gear.galley
+type: gear
+fields:
+  category: transport
+  cost: 30000
+  weight: 0

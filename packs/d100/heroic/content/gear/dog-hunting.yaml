@@ -1,0 +1,4 @@
+id: gear.dog-hunting
+type: gear
+fields:
+  cost: 25

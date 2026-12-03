@@ -1,0 +1,4 @@
+id: gear.hawk
+type: gear
+fields:
+  cost: 400

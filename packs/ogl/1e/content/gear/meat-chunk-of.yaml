@@ -1,0 +1,6 @@
+id: gear.meat-chunk-of
+type: gear
+fields:
+  category: food
+  cost: 0.3
+  weight: 0.5

@@ -1,0 +1,6 @@
+id: gear.saddle-pack
+type: gear
+fields:
+  category: mount-gear
+  cost: 5
+  weight: 15

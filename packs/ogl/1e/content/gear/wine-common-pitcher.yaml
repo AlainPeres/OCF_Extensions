@@ -1,0 +1,6 @@
+id: gear.wine-common-pitcher
+type: gear
+fields:
+  category: food
+  cost: 0.2
+  weight: 6

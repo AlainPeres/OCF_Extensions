@@ -1,0 +1,6 @@
+id: gear.saddle-exotic-military
+type: gear
+fields:
+  category: mount-gear
+  cost: 60
+  weight: 40

@@ -1,0 +1,6 @@
+id: gear.cart
+type: gear
+fields:
+  category: transport
+  cost: 15
+  weight: 0

@@ -1,0 +1,6 @@
+id: gear.oar
+type: gear
+fields:
+  category: transport
+  cost: 2
+  weight: 10

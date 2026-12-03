@@ -1,0 +1,4 @@
+id: gear.zebra
+type: gear
+fields:
+  cost: 300

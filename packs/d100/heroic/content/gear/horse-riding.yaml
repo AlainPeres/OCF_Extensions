@@ -1,0 +1,4 @@
+id: gear.horse-riding
+type: gear
+fields:
+  cost: 350

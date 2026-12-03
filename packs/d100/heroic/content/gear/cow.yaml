@@ -1,0 +1,4 @@
+id: gear.cow
+type: gear
+fields:
+  cost: 150

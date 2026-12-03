@@ -1,0 +1,6 @@
+id: gear.wine-fine-bottle
+type: gear
+fields:
+  category: food
+  cost: 10
+  weight: 1.5

@@ -1,0 +1,4 @@
+id: gear.sheep
+type: gear
+fields:
+  cost: 30

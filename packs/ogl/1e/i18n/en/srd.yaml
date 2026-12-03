@@ -842,6 +842,71 @@ gear.cleric-s-vestments.name: Cleric's vestments
 gear.cold-weather-outfit.name: Cold-weather outfit
 gear.courtier-s-outfit.name: Courtier's outfit
 gear.entertainer-s-outfit.name: Entertainer's outfit
+weapons.shield-light.name: Shield bash, light
+weapons.shield-light.description: A bash with a light shield, as an off-hand light weapon (martial,
+  bludgeoning). The shield loses its AC bonus until your next turn.
+weapons.shield-heavy.name: Shield bash, heavy
+weapons.shield-heavy.description: A bash with a heavy shield, as an off-hand one-handed weapon
+  (martial, bludgeoning). The shield loses its AC bonus until your next turn.
+weapons.spiked-shield-light.name: Spiked shield, light
+weapons.spiked-shield-light.description: A bash with a spiked light shield (martial, piercing), as a light shield bash.
+weapons.spiked-shield-heavy.name: Spiked shield, heavy
+weapons.spiked-shield-heavy.description: A bash with a spiked heavy shield (martial, piercing), as a heavy shield bash.
+weapons.spiked-armor.name: Spiked armor
+weapons.spiked-armor.description: 'The spikes of a suit of armor: extra piercing damage on a
+  successful grapple, or a light off-hand melee attack (martial).'
+gear.armor-spikes.name: Armor spikes
+gear.armor-spikes.description: 'Spikes added to a suit of armor: they deal piercing damage on a
+  successful grapple, or as a light off-hand weapon (spiked armor).'
+gear.shield-spikes.name: Shield spikes
+gear.shield-spikes.description: "Spikes on a light or heavy shield (never a buckler or a tower
+  shield): its bash is a spiked shield's, a martial piercing weapon."
+gear.gauntlet-locked.name: Gauntlet, locked
+gear.gauntlet-locked.description: "An armored gauntlet a weapon is attached to: +10 to CMD against
+  being disarmed. The hand can't cast spells or use skills while it is locked."
+gear.net.name: Net
+gear.net.description: 'An exotic weapon: a ranged touch attack, 10 ft. at most, that entangles the
+  target (−2 to attack, −4 Dex, half speed; DC 20 Escape Artist or DC 25 Strength to escape; 5 hit
+  points).'
+gear.holly-and-mistletoe.name: Holly and mistletoe
+gear.holly-and-mistletoe.description: Druids commonly use these plants as divine focuses when casting spells.
+gear.ale-gallon.name: Ale, gallon
+gear.ale-mug.name: Ale, mug
+gear.banquet-per-person.name: Banquet (per person)
+gear.bread-loaf-of.name: Bread, loaf of
+gear.cheese-hunk-of.name: Cheese, hunk of
+gear.meat-chunk-of.name: Meat, chunk of
+gear.wine-common-pitcher.name: Wine, common (pitcher)
+gear.wine-fine-bottle.name: Wine, fine (bottle)
+gear.bit-and-bridle.name: Bit and bridle
+gear.feed-per-day.name: Feed (per day)
+gear.saddle-military.name: Saddle, military
+gear.saddle-pack.name: Saddle, pack
+gear.saddle-riding.name: Saddle, riding
+gear.saddle-exotic-military.name: Saddle, exotic, military
+gear.saddle-exotic-pack.name: Saddle, exotic, pack
+gear.saddle-exotic-riding.name: Saddle, exotic, riding
+gear.saddlebags.name: Saddlebags
+gear.dog-guard.name: Dog, guard
+gear.dog-riding.name: Dog, riding
+gear.donkey-or-mule.name: Donkey or mule
+gear.horse-heavy.name: Horse, heavy
+gear.horse-heavy-combat-trained.name: Horse, heavy (combat trained)
+gear.horse-light.name: Horse, light
+gear.horse-light-combat-trained.name: Horse, light (combat trained)
+gear.pony.name: Pony
+gear.pony-combat-trained.name: Pony (combat trained)
+gear.carriage.name: Carriage
+gear.cart.name: Cart
+gear.galley.name: Galley
+gear.keelboat.name: Keelboat
+gear.longship.name: Longship
+gear.rowboat.name: Rowboat
+gear.oar.name: Oar
+gear.sailing-ship.name: Sailing ship
+gear.sled.name: Sled
+gear.wagon.name: Wagon
+gear.warship.name: Warship
 feats.acrobatic.name: Acrobatic
 feats.acrobatic.description: +2 bonus on Acrobatics and Fly checks.
 feats.agile-maneuvers.name: Agile Maneuvers

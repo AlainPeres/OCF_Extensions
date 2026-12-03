@@ -1,0 +1,6 @@
+id: gear.pony-combat-trained
+type: gear
+fields:
+  category: mount
+  cost: 45
+  weight: 0

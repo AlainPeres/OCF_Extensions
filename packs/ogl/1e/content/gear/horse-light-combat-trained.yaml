@@ -1,0 +1,6 @@
+id: gear.horse-light-combat-trained
+type: gear
+fields:
+  category: mount
+  cost: 110
+  weight: 0

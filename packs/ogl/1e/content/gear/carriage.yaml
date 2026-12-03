@@ -1,0 +1,6 @@
+id: gear.carriage
+type: gear
+fields:
+  category: transport
+  cost: 100
+  weight: 0

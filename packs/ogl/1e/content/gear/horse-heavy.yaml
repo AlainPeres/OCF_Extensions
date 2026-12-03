@@ -1,0 +1,6 @@
+id: gear.horse-heavy
+type: gear
+fields:
+  category: mount
+  cost: 200
+  weight: 0
