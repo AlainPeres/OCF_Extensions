@@ -697,7 +697,11 @@ keeps what it shows. Changing modes passes the character on when it changed sinc
 passed on (a load, a roll, an edit), with the file it came from. Each page asks for its own data
 (`/api/data?for=create|play`) and has a small hook (`window.ocfCharacter`) the sheet uses; the
 page shown reads its list of saved characters again (`listed`), so one Create just saved can be
-loaded in Play.
+loaded in Play. Play saves a character back to its file, which goes with it both ways (Create
+passes it on while the character keeps its ID); one without a file, made in Create and not saved,
+is named as in Create (`sagas-core-<suffix>.yaml`, the suffix asked for), and a failed save says
+why. In both pages, as in the other sheets, the YAML button shows the character as YAML beside
+the sheet, kept up to date, and hides it again.
 
 The sheet is the universal tools' server (`universal-lib.ts`) with pages of its own, like the
 D100 heroic sheet. Unlike it, the SagaS pages keep the character themselves and send it with each
