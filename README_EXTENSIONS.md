@@ -727,7 +727,7 @@ come from the engine.
 - **Create** (`sagas-create.html`): point costs come from the pack's formulas; the page
   recodes no rule. Its sections, in order:
 
-  1. identity: name, people ("People": the species), species (free text), **Base Speed**,
+  1. identity: name, species (picked from the pack's, none for a human), **Base Speed**,
      profession, description. Base Speed is the species' base Speed, which Speed starts from
      (Speed = base Speed + (END + AGI) / 4 + creation bonus). A species sets it (4 for a dwarf,
      5 for a halfling, 6 for a human or an elf, 13 for a centaur) and the field shows it, locked;
@@ -743,7 +743,7 @@ come from the engine.
 
   A live summary of the points and rules issues runs alongside, with a random character button,
   load and save. "Creature…" makes a creature sheet of the bestiary (the pack's creature start),
-  for the referee; natural weapons aren't offered as gear. In the identity, "People" picks the
+  for the referee; natural weapons aren't offered as gear. In the identity, "Species" picks the
   species (its copy, as `choose-species` does): each characteristic then shows its species
   modifier and its total, and Base Speed follows the species.
 
@@ -751,7 +751,8 @@ come from the engine.
   health and dangers, long-term action, progression), the header linking to each:
 
   - identity, with Initiative, Speed and Reflex Dodge in the header;
-  - characteristic and skill rolls with difficulty, modifier and situation. Skills are grouped by
+  - characteristic and skill rolls with difficulty, modifier and situation, and the Reflex Dodge
+    roll beside its value among the bonuses and thresholds. Skills are grouped by
     characteristic and filtered (all, points spent, total > 0), with one row per specialty;
   - weapons with attack, damage and parry, DMAX, AP and range (a creature's attack at its own
     score, without parry); extra dice (bursts, bullets) and charge for the damage; help,
@@ -790,8 +791,8 @@ follows:
   notice says the pack isn't the publisher's product.
 
 The D100 heroic sheet ([below](#the-d100-heroic-tools)) and the universal sheet show it;
-`examples/characters/extensions/d100-test.yaml` is a character made by its random start,
-`d100-dragon.yaml` a creature. `pnpm validate` passes with no error or warning.
+`examples/characters/extensions/d100-heroic-rurik.yaml` and `d100-heroic-tulsa.yaml` are
+characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` passes with no error or warning.
 
 ### Rules (`rules/`)
 
@@ -935,8 +936,10 @@ The D100 heroic sheet ([below](#the-d100-heroic-tools)) and the universal sheet 
   per name: "Club, Hatchet" is two items), the sorcerer's staff (`stores.yaml`), the species'
   5 natural weapons (`weapons.natural-…`: bite, claw, gore, head-butt, kick) and the creatures'
   44 attacks of their own (`weapons.cr-…`, below).
-- **Armour (5)** and **gear (43)**: the general items, ammunition and food, and the sorcerer's
-  wand.
+- **Armour (5)** and **gear (66)**: the general items, ammunition, food and trail rations, the
+  sorcerer's wand, and the animals (a horse, a mule, a hawk…), saddle and bridle, cart, chariot
+  and wagon (lodging and travel are services, not items). Belongings that are no item of the pack
+  are free text, `identity.possessions`, one per line.
 - **Species (14)**: human and the 13 non-human adventurers (`rules/species.yaml`).
 - **Spells (163)**: 70 of Personal Magic, 39 of Sorcery, 54 of Divine Magic (the Axe Maidens'
   Earth Scream included), their traits read from the chapters' italic lines by a script. A spell
@@ -1040,7 +1043,8 @@ characters of `examples/characters/` that use `d100-heroic` and saves to `extens
 - **Play** (`d100-play.html`): a play sheet in three columns.
   - The character: characteristics, hit and magic points, armour, damage modifier, movement,
     fortune, growth, encumbrance and money; the conditions as badges (mortal wound, unconscious,
-    fatigue…); every input field under "Edit the sheet"; the equipment.
+    fatigue…); every input field under "Edit the sheet"; the equipment, and the possessions as
+    free text (a box under it, saved as typed).
   - Skills by group (total, expertise, raised this downtime) with a Test button, and the test
     options shared by every test: difficulty, magic and other modifiers, assistance.
   - Combat: each weapon's Attack and Damage (aim, critical, Great Attack, charge, thrown),
@@ -1232,7 +1236,8 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
     sheet first);
   - armor, tomes (Study, the other version) and artifacts (Use), their text; Acquire a weapon,
-    an armor, a tome or an artifact; the log of the rolls and what they changed.
+    an armor, a tome or an artifact; other equipment as free text (`identity.equipment`, a box
+    under it, saved as typed); the log of the rolls and what they changed.
 
 ## The first edition fantasy pack (`packs/ogl/1e`)
 
@@ -1409,9 +1414,15 @@ From `scripts/extensions/ogl-1e/srd-import.mjs`: the 21 languages of Linguistics
 the human's bonus feat and rank, their languages and bonus languages; the other traits as their
 description) and the 11 classes (hit die, ranks a level, base attack and saves, class skills,
 starting wealth, weapon and armor proficiencies, a starting kit, the alignments allowed, and for a
-recommended start the abilities and skills first); the 71 weapons, 18 armor and shields and 111
+recommended start the abilities and skills first); the 76 weapons, 18 armor and shields and 153
 items of gear of Tables 6–5, 6–6 and 6–9 (adventuring gear, special substances, tools and kits,
-clothing; ammunition sold by the bundle); the 176 feats of Table 5–1, their prerequisites read from
+clothing; ammunition sold by the bundle). A light or heavy shield gives its bash, a weapon that
+attacks only while the shield is worn (`withArmor`), and so do armor spikes and shield spikes
+(spiked armor, a spiked shield); the net, which deals no damage, is gear. Table 6–6's extras, the
+food and drink, mounts, their gear and transport (from the book's lists: the side-by-side tables
+of 6–9 scramble them) and holly and mistletoe are gear too; lodging and services are left out,
+barding priced from its armor. Belongings that are no item of the pack are free text,
+`identity.possessions`, one per line; the 176 feats of Table 5–1, their prerequisites read from
 the table, their benefit as their description, and the effects of about 60 of them (skills, saves,
 initiative, Toughness, Dodge, proficiencies, maneuvers, Fleet, the armor and shield feats…; the
 attack feats through the weapon attack). The other feats are on the sheet with their text: those
@@ -1562,7 +1573,9 @@ characters of `examples/characters/` that use `ogl-1e` and saves to `extensions/
     name: the description), Add a spell;
   - equipment: armor, gear and magic items with Wear or Remove, Use, Bonus (an item that comes in
     steps), Drop; a potion's, scroll's or wand's spell picked from the list it allows; the load;
-    Acquire an item or a magic item (paid from the gold, or found);
+    Acquire an item or a magic item (paid from the gold, or found); a shield bash or spikes
+    with Attack while their armor is worn; the possessions as free text (a box under the
+    equipment, saved as typed);
   - the pauses (a feat or spell to pick at level-up…), the log of rolls and their outcome, the
     YAML.
 
