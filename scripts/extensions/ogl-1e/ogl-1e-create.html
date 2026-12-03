@@ -454,6 +454,7 @@
         'skills.perform.specialty',
         'skills.profession.specialty',
         'xp.track',
+        'identity.possessions',
         'identity.notes',
       ];
       function renderIdentity(v) {
@@ -464,7 +465,9 @@
             const control =
               i.type === 'enum'
                 ? `<select data-field="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
-                : `<input data-field="${esc(i.id)}" value="${esc(i.value)}">`;
+                : /identity\.(possessions|notes)$/.test(i.id)
+                  ? `<textarea data-field="${esc(i.id)}" rows="3">${esc(i.value)}</textarea>`
+                  : `<input data-field="${esc(i.id)}" value="${esc(i.value)}">`;
             return `<tr><td>${esc(i.label)}</td><td>${control}</td></tr>`;
           })
           .join('');

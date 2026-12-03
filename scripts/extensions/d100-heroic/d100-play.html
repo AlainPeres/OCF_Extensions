@@ -300,6 +300,14 @@
           <details class="fold" open>
             <summary>Equipment</summary>
             <div id="gear"></div>
+            <label style="display: block; margin-top: 8px"
+              >Possessions <small class="muted">(one per line, besides the items above)</small>
+              <textarea
+                id="freeGear"
+                rows="3"
+                style="width: 100%; box-sizing: border-box"
+              ></textarea>
+            </label>
           </details>
         </section>
       </div>
@@ -576,6 +584,7 @@
       };
       function render(v) {
         state = v;
+        renderFreeGear(v);
         $('main').classList.remove('hidden');
         flash(v.error || '', 'err');
         const f = fieldsOf(v);
@@ -1104,6 +1113,19 @@
         state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
         return r;
       }
+      // Belongings that are no item of the pack: free text, one per line, kept as typed (as SagaS's possessions).
+      function renderFreeGear(v) {
+        const box = $('freeGear');
+        if (document.activeElement !== box)
+          box.value = v.character.values?.[`${v.pack}:identity.possessions`] ?? '';
+      }
+      $('freeGear').onchange = () =>
+        state &&
+        call('/api/set', {
+          sid: state.sid,
+          field: `${state.pack}:identity.possessions`,
+          value: $('freeGear').value,
+        });
       $('btnSave').onclick = async () => {
         if (!state) return;
         try {

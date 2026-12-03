@@ -386,6 +386,11 @@
         <section>
           <h2>Equipment, tomes and artifacts</h2>
           <table id="gear"></table>
+          <label style="display: block; margin-top: 8px"
+            >Other equipment
+            <small class="muted">(one per line, beyond the Resources rating)</small>
+            <textarea id="freeGear" rows="3" style="width: 100%; box-sizing: border-box"></textarea>
+          </label>
           <div class="row">
             <select id="acqKind">
               <option value="weapon">a weapon</option>
@@ -507,6 +512,7 @@
 
       function render(v) {
         state = v;
+        renderFreeGear(v);
         $('main').classList.remove('hidden');
         if (v.error) flash(v.error, 'err');
         else if (v.message) flash(v.message);
@@ -922,6 +928,19 @@
         state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
         return r;
       }
+      // Named equipment beyond the Resources rating: free text, one per line, kept as typed (as SagaS's possessions).
+      function renderFreeGear(v) {
+        const box = $('freeGear');
+        if (document.activeElement !== box)
+          box.value = v.character.values?.[`${v.pack}:identity.equipment`] ?? '';
+      }
+      $('freeGear').onchange = () =>
+        state &&
+        call('/api/set', {
+          sid: state.sid,
+          field: `${state.pack}:identity.equipment`,
+          value: $('freeGear').value,
+        });
       $('btnSave').onclick = async () => {
         if (!state) return;
         try {

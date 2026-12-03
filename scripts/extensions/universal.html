@@ -1130,7 +1130,9 @@
             inputRows(
               $('pIdentity'),
               v,
-              v.inputs.filter((f) => /(^|:)identity\.(?!languages$|notes$)/.test(f.id)),
+              v.inputs.filter((f) =>
+                /(^|:)identity\.(?!languages$|notes$|possessions$|equipment$)/.test(f.id),
+              ),
             );
           }
           body

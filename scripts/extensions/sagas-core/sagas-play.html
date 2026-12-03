@@ -1621,9 +1621,13 @@
         ]
           .map(
             ([label, f, tip]) =>
-              `<div class="stat" title="${esc(tip)}"><span class="name">${esc(label)}</span><span class="val">${V(f) ?? '—'}</span></div>`,
+              `<div class="stat" title="${esc(tip)}" data-f="${esc(f)}"><span class="name">${esc(label)}</span><span class="val">${V(f) ?? '—'}</span></div>`,
           )
           .join('');
+        // Reflex Dodge has its roll, as the characteristics do (the pack's reflex-dodge).
+        $('derived')
+          .querySelector('[data-f="dodge.reflex"]')
+          .append(rollButton(() => check('Reflex Dodge', { action: { id: P('reflex-dodge') } })));
 
         renderSkills();
         renderProgression();

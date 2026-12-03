@@ -332,6 +332,10 @@
         <section>
           <h2>Equipment</h2>
           <table id="gear"></table>
+          <label style="display: block; margin-top: 8px"
+            >Possessions <small class="muted">(one per line, besides the items above)</small>
+            <textarea id="freeGear" rows="3" style="width: 100%; box-sizing: border-box"></textarea>
+          </label>
           <div class="row">
             <select id="acqKind">
               <option value="weapon">a weapon</option>
@@ -448,6 +452,7 @@
 
       function render(v) {
         state = v;
+        renderFreeGear(v);
         $('main').classList.remove('hidden');
         if (v.error) flash(v.error, 'err');
         else if (v.message) flash(v.message);
@@ -652,9 +657,11 @@
               const mw = stateOf(c, 'masterwork');
               // A natural attack: how many ("2 × Claw"), neither wielded nor dropped.
               const natural = w.category === 'natural';
+              // A weapon an armor gives (a shield bash, spikes): used with that armor worn.
+              const fromArmor = (w.withArmor ?? []).length > 0;
               const label = `${natural && c.quantity > 1 ? `${c.quantity} × ` : ''}${esc(c.label)}${enh ? ` +${enh}` : mw ? ' (masterwork)' : ''}`;
               const acts = actionsOf(v, c.id).map((a) => local(a.id));
-              return `<tr><td>${label}${c.equipped || unarmed(c) || natural ? '' : ' <span class="muted">(carried)</span>'}</td><td>${esc(w.damageMedium ?? '')} ${esc(w.damageType ?? '')}</td><td>${w.threat && w.threat < 20 ? `${w.threat}–20/` : ''}×${esc(w.multiplier ?? 2)}</td><td class="num">${acts.includes('weapon-attack') ? `<button class="small primary" data-attack="${esc(c.id)}">Attack</button>` : ''}${!unarmed(c) && !natural ? ` <button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Put away' : 'Wield'}</button>` : ''}${acts.includes('drop-item') && !natural ? ` <button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
+              return `<tr><td>${label}${fromArmor ? (acts.includes('weapon-attack') ? '' : ' <span class="muted">(its armor not worn)</span>') : c.equipped || unarmed(c) || natural ? '' : ' <span class="muted">(carried)</span>'}</td><td>${esc(w.damageMedium ?? '')} ${esc(w.damageType ?? '')}</td><td>${w.threat && w.threat < 20 ? `${w.threat}–20/` : ''}×${esc(w.multiplier ?? 2)}</td><td class="num">${acts.includes('weapon-attack') ? `<button class="small primary" data-attack="${esc(c.id)}">Attack</button>` : ''}${!unarmed(c) && !natural && !fromArmor ? ` <button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Put away' : 'Wield'}</button>` : ''}${acts.includes('drop-item') && !natural ? ` <button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
             })
             .join('');
         $('weapons')
@@ -956,7 +963,13 @@
         const kind = $('acqKind').value;
         const keep = $('acqItem').value;
         const items = Object.entries(DATA.items)
-          .filter(([id, it]) => it.type === kind && id !== P('weapons.unarmed-strike'))
+          // A weapon an armor gives (a shield bash, spikes) comes with that armor or its spikes.
+          .filter(
+            ([id, it]) =>
+              it.type === kind &&
+              id !== P('weapons.unarmed-strike') &&
+              !(it.fields.withArmor ?? []).length,
+          )
           .toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
         $('acqItem').innerHTML = items
           .map(
@@ -1150,6 +1163,19 @@
         state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
         return r;
       }
+      // Belongings that are no item of the pack: free text, one per line, kept as typed (as SagaS's possessions).
+      function renderFreeGear(v) {
+        const box = $('freeGear');
+        if (document.activeElement !== box)
+          box.value = v.character.values?.[`${v.pack}:identity.possessions`] ?? '';
+      }
+      $('freeGear').onchange = () =>
+        state &&
+        call('/api/set', {
+          sid: state.sid,
+          field: `${state.pack}:identity.possessions`,
+          value: $('freeGear').value,
+        });
       $('btnSave').onclick = async () => {
         if (!state) return;
         try {

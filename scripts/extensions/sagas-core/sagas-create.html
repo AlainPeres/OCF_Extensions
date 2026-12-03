@@ -432,10 +432,9 @@
             <label>Name <input data-identity="name" placeholder="Character name" /></label>
             <label
               title="The species: its modifiers to the main characteristics (free) and its base Speed"
-              >People
+              >Species
               <select id="speciesSelect"></select
             ></label>
-            <label>Species <input data-identity="species" /></label>
             <label
               title="The species' base Speed: 6 for a human (the bestiary's peoples: 4 for a dwarf, 5 for a halfling, 7 for a giant)"
               >Base Speed
@@ -446,13 +445,6 @@
               <input
                 data-identity="profession"
                 placeholder="Needs 11+ in its skills to be competent"
-            /></label>
-            <label
-              >File ID
-              <input
-                id="charId"
-                pattern="[a-z0-9]+(-[a-z0-9]+)*"
-                title="Lowercase letters, digits and hyphens: the file name"
             /></label>
             <label class="wide"
               >Description
@@ -609,7 +601,6 @@
       let ch; // character being edited
       let fromFile; // the ID of the file it was loaded from or saved to
       let filePath; // that file, under examples/characters/
-      let idByHand = false; // the file ID typed in its field
       let sheet = { values: {}, copies: {}, issues: [] };
 
       const k = (f) => `${D.pack}:${f}`;
@@ -761,14 +752,11 @@
       }
 
       function renderInputs() {
-        $('charId').value = ch.id;
         for (const el of document.querySelectorAll('[data-identity]')) {
           const f = el.dataset.identity;
           el.value = getV(`identity.${f}`, IDENTITY_DEFAULTS[f] ?? '');
         }
-        // A creature's species: its name, as a hint; the species' base Speed.
-        document.querySelector('[data-identity="species"]').placeholder =
-          speciesOf()?.name ?? creatureName() ?? '';
+        // The species' base Speed.
         $('speciesSelect').value = speciesOf()?.id ?? '';
         // A species sets the base Speed; without one, it is typed (6 for a human).
         const sp = speciesOf();
@@ -1207,10 +1195,6 @@
       }
 
       function bind() {
-        $('charId').onchange = (e) => {
-          ch.id = e.target.value.trim();
-          idByHand = true;
-        };
         $('speciesSelect').onchange = (e) => setSpecies(e.target.value);
         // The species' base Speed (6, a human's, is left out of the file).
         $('speciesSpeed').oninput = (e) => {
@@ -1336,13 +1320,11 @@
             const prefix = `${D.pack}-`;
             const suffix = prompt(
               `File name: ${prefix}<suffix>.yaml\nWhich suffix?`,
-              slug(V('identity.name')) ||
-                (idByHand && ch.id.startsWith(prefix) ? ch.id.slice(prefix.length) : ''),
+              slug(V('identity.name')),
             );
             if (suffix === null) return;
             if (!slug(suffix)) return toast('The file name needs a suffix');
             ch.id = prefix + slug(suffix);
-            $('charId').value = ch.id;
           }
           const save = (overwrite) => api('/api/save-file', { character: ch, overwrite });
           try {
