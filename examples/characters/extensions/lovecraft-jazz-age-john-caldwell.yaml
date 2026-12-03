@@ -77,3 +77,8 @@ features:
     item: lovecraft-jazz-age:skills.administration
     state:
       rating: 70
+inventory:
+  - id: weapons-medium-pistol-1
+    item: lovecraft-jazz-age:weapons.medium-pistol
+    equipped: true
+    quantity: 1
