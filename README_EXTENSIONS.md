@@ -727,11 +727,11 @@ come from the engine.
 - **Create** (`sagas-create.html`): point costs come from the pack's formulas; the page
   recodes no rule. Its sections, in order:
 
-  1. identity: name, species (picked from the pack's, none for a human), **Base Speed**,
-     profession, description. Base Speed is the species' base Speed, which Speed starts from
-     (Speed = base Speed + (END + AGI) / 4 + creation bonus). A species sets it (4 for a dwarf,
-     5 for a halfling, 6 for a human or an elf, 13 for a centaur) and the field shows it, locked;
-     without one it is typed (6 by default, left out of the file);
+  1. identity: name, species (picked from the pack's, none for a human), or a creature,
+     **Base Speed**, profession, description. Base Speed is the species' base Speed, which Speed
+     starts from (Speed = base Speed + (END + AGI) / 4 + creation bonus). A species sets it (4 for
+     a dwarf, 5 for a halfling, 6 for a human or an elf, 13 for a centaur) and the field shows it,
+     locked; without one it is typed (6 by default, left out of the file);
   2. creation points (150/250/350 or any number), social class and the universe's technological
      level: what the pack's display hints hide isn't offered (skills, weapons and protections
      above it), and lowering it removes the skills learned above it (after a confirmation);
@@ -742,8 +742,12 @@ come from the engine.
   6. possessions and background.
 
   A live summary of the points and rules issues runs alongside, with a random character button,
-  load and save. "Creature…" makes a creature sheet of the bestiary (the pack's creature start),
-  for the referee; natural weapons aren't offered as gear. In the identity, "Species" picks the
+  load and save. In the identity, under the species, "Creature" makes a creature sheet of the
+  bestiary instead (the pack's creature start: a familiar, a mount, an opponent), at once over
+  another creature, after a confirmation over a character begun; it shows the creature of a
+  creature sheet, and "— (a character)" turns one back into an empty character; natural
+  weapons aren't offered as gear. A creature then grows in Play as a character does (experience,
+  characteristics, skills). In the identity, "Species" picks the
   species (its copy, as `choose-species` does): each characteristic then shows its species
   modifier and its total, and Base Speed follows the species.
 
