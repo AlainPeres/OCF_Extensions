@@ -409,12 +409,6 @@
         <button id="btnRandom" title="Roll a random character at the chosen power level">
           Random
         </button>
-        <select
-          id="creatureSelect"
-          title="A creature of the bestiary, ready to play (for the referee)"
-        >
-          <option value="">Creature…</option>
-        </select>
         <select id="loadSelect" title="Load an existing character">
           <option value="">Load…</option>
         </select>
@@ -435,6 +429,13 @@
               >Species
               <select id="speciesSelect"></select
             ></label>
+            <label
+              title="Or a creature of the bestiary, its sheet made at once from its stat block (a familiar, a mount, an opponent): it replaces this sheet"
+              >Creature
+              <select id="creatureSelect">
+                <option value="">— (a character)</option>
+              </select></label
+            >
             <label
               title="The species' base Speed: 6 for a human (the bestiary's peoples: 4 for a dwarf, 5 for a halfling, 7 for a giant)"
               >Base Speed
@@ -758,6 +759,9 @@
         }
         // The species' base Speed.
         $('speciesSelect').value = speciesOf()?.id ?? '';
+        // A creature sheet shows its creature.
+        $('creatureSelect').value =
+          D.creatures.find((c) => (ch.features ?? []).some((f) => f.item === c.id))?.id ?? '';
         // A species sets the base Speed; without one, it is typed (6 for a human).
         const sp = speciesOf();
         $('speciesSpeed').disabled = !!sp;
@@ -1271,10 +1275,28 @@
           toast('Random character rolled');
         };
         // A creature: the pack's creature start on a new sheet, which it finishes.
+        // A creature replaces the sheet: another creature's at once, a character's after a
+        // confirmation when it holds anything. "— (a character)" turns a creature sheet back into
+        // an empty character.
         $('creatureSelect').onchange = async (e) => {
           const id = e.target.value;
-          e.target.value = '';
-          if (!id) return;
+          const now = D.creatures.find((c) => (ch.features ?? []).some((f) => f.item === c.id));
+          e.target.value = now?.id ?? '';
+          if (!id) {
+            if (!now) return;
+            ch = fresh();
+            fromFile = undefined;
+            filePath = undefined;
+            change();
+            toast('An empty character');
+            return;
+          }
+          if (
+            !now &&
+            ((ch.features ?? []).length || (ch.inventory ?? []).length) &&
+            !confirm('The creature replaces this character. Go on?')
+          )
+            return;
           const name = D.creatures.find((c) => c.id === id)?.name ?? id;
           const sheetId = `creature-${id.split('.').pop()}-${Date.now().toString(36)}`;
           const out = await api('/api/act', {
