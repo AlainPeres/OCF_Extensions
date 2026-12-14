@@ -287,6 +287,14 @@
               >Loss on a success <input id="sSuccess" value="0" size="5"
             /></label>
             <label class="inline">on a failure <input id="sFailure" value="1d4" size="5" /></label>
+            <label class="inline"
+              >trauma
+              <select id="sTrauma">
+                <option value="unnatural">Unnatural</option>
+                <option value="violence">Violence</option>
+                <option value="helplessness">Helplessness</option>
+              </select></label
+            >
             <button id="btnSanTest" class="primary">SAN test</button>
           </div>
           <div class="row" id="witnessRow">
@@ -535,17 +543,26 @@
               : '');
         bindDescriptions($('identity'));
         $('issues').innerHTML = v.issues.map((i) => `<li>${esc(i)}</li>`).join('');
-        $('conditions').innerHTML = [
-          ['state.dead', 'Dead'],
-          ['state.unconscious', 'Unconscious'],
-          ['state.insane', 'Irretrievably insane'],
-          ['state.disorderDue', 'Breaking Point reached'],
-          ['state.collapse', 'Out of control (0 WP)'],
-          ['state.breakdown', 'Emotional breakdown (−20%)'],
-        ]
-          .filter(([k]) => String(f[k]?.value) === 'true')
-          .map(([, l]) => `<span class="badge bad">${l}</span>`)
-          .join('');
+        $('conditions').innerHTML =
+          [
+            ['state.dead', 'Dead'],
+            ['state.unconscious', 'Unconscious'],
+            ['state.insane', 'Irretrievably insane'],
+            ['state.disorderDue', 'Breaking Point reached'],
+            ['state.collapse', 'Out of control (0 WP)'],
+            ['state.breakdown', 'Emotional breakdown (−20%)'],
+          ]
+            .filter(([k]) => String(f[k]?.value) === 'true')
+            .map(([, l]) => `<span class="badge bad">${l}</span>`)
+            .join('') +
+          // Adapted to violence or helplessness: SAN tests against that trauma always succeed.
+          [
+            ['adapted.violence', 'Adapted to violence'],
+            ['adapted.helplessness', 'Adapted to helplessness'],
+          ]
+            .filter(([k]) => String(f[k]?.value) === 'true')
+            .map(([, l]) => `<span class="badge">${l}</span>`)
+            .join('');
         $('statGrid').innerHTML = ['str', 'con', 'dex', 'int', 'pow', 'cha']
           .map((s) => {
             const x = Number(f[`stats.${s}`]?.value ?? 0);
@@ -866,6 +883,7 @@
         run('sanity-test', {
           success: $('sSuccess').value || '0',
           failure: $('sFailure').value || '1',
+          trauma: $('sTrauma').value,
         });
       $('btnWitness').onclick = () =>
         $('witness').value &&

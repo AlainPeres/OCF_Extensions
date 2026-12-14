@@ -32,7 +32,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@san.current, @san.breaking, @san.max, @san.recovery, @san.disorders, @unnatural.rating]',
+          where: 'item.id in [@san.current, @san.breaking, @san.max, @san.recovery, @san.disorders, @unnatural.rating, @adapted.violence, @adapted.violenceBoxes, @adapted.helplessness, @adapted.helplessnessBoxes]',
         }
     - id: resources
       kind: fields
@@ -93,3 +93,7 @@ display:
       priority: 25
       showWhen: character.creating
       members: { type: action, where: "'creation' in item.tags" }
+
+  # An in-between value: the CHA the adaptation to violence took, for a Community Bond named later.
+  fields:
+    adapted.violenceLoss: { hidden: true }

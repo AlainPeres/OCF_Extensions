@@ -13,6 +13,15 @@ fields:
 
   # The upbringing's harshness (2.2.1): Normal(ish), Harsh or Very Harsh.
   upbringing: { type: enum, values: [normal, harsh, very-harsh], input: true, default: normal }
+  # The mental damage of a Very Harsh upbringing (2.11): adapted to violence (CHA and every Bond
+  # −1D6, the roll kept so a Community Bond named during creation loses it too) or to
+  # helplessness (POW −1D6). Adapted, the character loses no SAN to that kind of trauma (8.6).
+  adapted.violence: { type: boolean, input: true, default: false }
+  adapted.helplessness: { type: boolean, input: true, default: false }
+  adapted.violenceLoss: { type: integer, input: true, default: 0, min: 0 }
+  # The boxes toward adapting in play (7.9.1): three SAN losses in a row from that trauma.
+  adapted.violenceBoxes: { type: integer, input: true, default: 0, min: 0, max: 3 }
+  adapted.helplessnessBoxes: { type: integer, input: true, default: 0, min: 0, max: 3 }
 
   # Hit Points: unconscious at 2 or fewer, dead at 0.
   hp.max: { type: integer, formula: 'ceil((stats.str + stats.con) / 2)' }

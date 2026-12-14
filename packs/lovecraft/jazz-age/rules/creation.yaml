@@ -3,7 +3,8 @@
 # CON, the derived attributes, the Archetype (its skills, the ones chosen from its list, its
 # Resources, its Bonds), the adversity picks (+20 to First Aid, Military Training, Regional Lore or
 # Survival: 1 if Harsh, 2 if Very Harsh), then the ten bonus picks (+20 to any skill but Unnatural,
-# 80% at most), some of which may be traded for Resources. The guided start leaves the character
+# 80% at most), some of which may be traded for Resources, then the mental damage of a harsh
+# upbringing (lost Bonds, a disorder, adapted to violence or helplessness). The guided start leaves the character
 # being created, so the player names the Bonds and the typed skills' specialties, then finishes;
 # the random start rolls the stats, keeps a Normal upbringing and finishes on its own.
 creation:
@@ -88,8 +89,10 @@ actions:
                 limit: 18 - field.value
                 recommend: 9
       # Harsh upbringing: +1 to STR or CON; Very Harsh: +1 to both.
+      # The upbringing was proposed by the first step: these steps read the proposed sheet.
       - id: hardy
         kind: choice
+        sheet: proposed
         when: "upbringing == 'harsh'"
         options:
           - { id: hardy-str, changes: [{ type: adjust, field: stats.str, by: 1 }] }
@@ -97,6 +100,7 @@ actions:
         recommend: "'hardy-con'"
       - id: veryHardy
         kind: changes
+        sheet: proposed
         when: "upbringing == 'very-harsh'"
         changes:
           - { type: adjust, field: stats.str, by: 1 }
@@ -197,6 +201,82 @@ actions:
         prefer: self.rating
         changes:
           - { type: setState, entry: picked, key: rating, value: picked.self.rating + 20 }
+      # Step 7: the mental damage of a harsh upbringing (2.11). Harsh, with CHA or POW under 7:
+      # 1D4 off two Bonds. Very Harsh: a POW × 4 test, failed a starting disorder (named with the
+      # Game Moderator); with CHA or POW under 10, adapted to violence (CHA and every Bond −1D6)
+      # or to helplessness (POW −1D6, the Breaking Point following).
+      - id: scarRoll
+        kind: roll
+        sheet: proposed
+        tags: [creation]
+        when: "upbringing == 'harsh' && (stats.cha < 7 || stats.pow < 7)"
+        parts: [{ dice: 1d4 }]
+      - id: scarred
+        kind: choice
+        sheet: proposed
+        random: params.random
+        when: "upbringing == 'harsh' && (stats.cha < 7 || stats.pow < 7)"
+        repeat:
+          min: "min(2, countCopies(copy.type == 'bond'))"
+          max: "min(2, countCopies(copy.type == 'bond'))"
+        options: { copies: { type: bond, where: picks == 0 } }
+        recommend: options[0]
+        changes:
+          - type: setState
+            entry: picked
+            key: score
+            value: max(0, picked.self.score - steps.scarRoll.total)
+          - type: setState
+            entry: picked
+            key: scar
+            value: picked.self.scar + steps.scarRoll.total
+      - id: disorderTest
+        kind: roll
+        sheet: proposed
+        tags: [creation]
+        when: "upbringing == 'very-harsh'"
+        parts: [{ dice: 1d100 }]
+      - id: disorder
+        kind: changes
+        sheet: proposed
+        when: "upbringing == 'very-harsh' && steps.disorderTest.total > stats.pow * 4"
+        changes:
+          - { type: adjust, field: san.disorders, by: 1 }
+      - id: adapted
+        kind: choice
+        sheet: proposed
+        random: params.random
+        when: "upbringing == 'very-harsh' && (stats.cha < 10 || stats.pow < 10)"
+        options: [{ id: adapted-violence }, { id: adapted-helplessness }]
+        recommend: "'adapted-helplessness'"
+      - id: adaptRoll
+        kind: roll
+        sheet: proposed
+        tags: [creation]
+        when: has(steps.adapted)
+        parts: [{ dice: 1d6 }]
+      - id: violence
+        kind: changes
+        sheet: proposed
+        when: "has(steps.adapted) && steps.adapted.picked == 'adapted-violence'"
+        changes:
+          - { type: set, field: adapted.violence, value: true }
+          - { type: set, field: adapted.violenceLoss, value: steps.adaptRoll.total }
+          - { type: set, field: stats.cha, value: 'max(0, stats.cha - steps.adaptRoll.total)' }
+          - type: setState
+            copies: { type: bond }
+            key: score
+            value: max(0, self.score - steps.adaptRoll.total)
+      - id: helplessness
+        kind: changes
+        sheet: proposed
+        when: "has(steps.adapted) && steps.adapted.picked == 'adapted-helplessness'"
+        changes:
+          - { type: set, field: adapted.helplessness, value: true }
+          - { type: set, field: stats.pow, value: 'max(0, stats.pow - steps.adaptRoll.total)' }
+          - type: set
+            field: san.breaking
+            value: max(0, san.current - max(0, stats.pow - steps.adaptRoll.total))
       - id: finish
         kind: changes
         when: params.random

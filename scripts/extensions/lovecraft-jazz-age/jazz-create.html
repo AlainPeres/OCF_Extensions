@@ -337,6 +337,12 @@
             : archetype
               ? `<b>${esc(archetype.label)}</b> · ${esc(val('upbringing'))} upbringing`
               : 'No archetype yet',
+          // The mental damage of a harsh upbringing (step 7).
+          String(f['adapted.violence']?.value) === 'true' ? 'adapted to violence' : '',
+          String(f['adapted.helplessness']?.value) === 'true' ? 'adapted to helplessness' : '',
+          Number(f['san.disorders']?.value ?? 0) > 0
+            ? `${esc(f['san.disorders'].value)} disorder(s): name them (Disorders)`
+            : '',
           v.preview
             ? '<b>preview</b>: the choices made so far, the rest as recommended'
             : v.creating

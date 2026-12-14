@@ -8,6 +8,8 @@ contentTypes:
       name: { type: string, default: '' }
       community: { type: boolean, default: false }
       score: { type: integer, default: 0, min: 0 }
+      # What a Harsh upbringing took from it (2.11), kept when it is named during creation.
+      scar: { type: integer, default: 0, min: 0 }
     computed:
       broken: { type: boolean, formula: 'self.score <= 0' }
     actions:
@@ -40,7 +42,11 @@ actions:
             when: character.creating
             entry: self
             key: score
-            value: 'params.community ? floor(resources.rating / 2) : stats.cha'
+            # Less what the upbringing took (2.11): its own loss, and a Community Bond the
+            # adaptation to violence's (an Individual one has it through CHA).
+            value: >-
+              max(0, (params.community ? floor(resources.rating / 2) - adapted.violenceLoss
+                : stats.cha) - self.scar)
       - id: result
         kind: outcome
         result: "'named'"
