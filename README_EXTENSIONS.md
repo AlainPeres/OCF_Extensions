@@ -1114,15 +1114,26 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 - **`health.yaml`**: `healing-received` (first aid or treatment, 1D4, as the healer's test
   went), `recuperate` (CON×5, 1 HP a day), Willpower spent and regained.
 - **`sanity.yaml`**: `sanity-test` (the loss on a success and on a failure; a critical loses the
-  least, a fumble the most; the Breaking Point gives a disorder and resets), `regain-sanity`,
+  least, a fumble the most; the Breaking Point gives a disorder and resets; the kind of trauma,
+  unnatural, violence or helplessness: adapted to it, the test always succeeds; each loss from
+  violence or helplessness marks a box, temporary insanity (5 or more in one roll) or the
+  Breaking Point erases them, the third adapts the character, 1D6 CHA and every Bond for
+  violence, 1D6 POW for helplessness, 7.9.1), `regain-sanity`,
   `lose-sanity` (a loss without a test: a ritual's cost, an Unnatural Insight).
 - **`creation.yaml`**: `create-character`, guided and random, in the book's order: the
   upbringing, the stats (72 points or 4D6 drop the lowest, placed at will), the Harsh bonuses,
   SAN and the Breaking Point, the archetype (its skills, those chosen from its list, its
   Resources, its Bonds at CHA), the adversity picks (1 or 2, +20 to First Aid, Military
   Training, Regional Lore or Survival), Resources traded for bonus picks, the ten bonus picks
-  (+20, 80% at most, never Unnatural). The guided start leaves the character being created, to
-  name the Bonds and specialties, then `finish-creation`; the random start finishes.
+  (+20, 80% at most, never Unnatural), then the mental damage of a harsh upbringing (2.11):
+  Harsh, with CHA or POW under 7, 1D4 off two Bonds (kept as the Bond's `scar` when it is
+  named); Very Harsh, a POW × 4 test (failed: a starting disorder, counted in `san.disorders`
+  and named in the Disorders text) and, with CHA or POW under 10, adapted to violence (CHA and
+  every Bond −1D6, a Community Bond named later too) or to helplessness (POW −1D6, the
+  Breaking Point following), `adapted.violence` or `adapted.helplessness`. The steps after the
+  upbringing read the proposed sheet, so its Harsh bonuses apply. The guided start leaves the
+  character being created, to name the Bonds and specialties, then `finish-creation`; the
+  random start finishes.
 - **`inventory.yaml`**: equipment after creation: `acquire-item` (a weapon, bare hands and the
   natural attacks aside, an armor, a tome or an artifact: its kind, then the item picked) and
   `drop-item` on each one (a natural attack aside).
@@ -1199,11 +1210,10 @@ learned the Elder Sign.
 ### Not yet modelled
 
 Opposed tests and pursuits, exhaustion and sleeplessness, called shots and the other combat options,
-explosions, fear in combat, the other threats (poison, falls, fire…), the effects of disorders,
-adapting to violence and helplessness, projecting SAN loss onto a Bond, Community Bond trade-ins at
-creation, the mental damage of a harsh upbringing, downtime, Mythos research (but its end,
-`study-tome`), the rituals', tomes' and artifacts' effects and the creatures' special abilities
-(their text).
+explosions, fear in combat, the other threats (poison, falls, fire…), the effects of disorders and
+of temporary insanity (the SAN test only says it happened), projecting SAN loss onto a Bond, Community Bond trade-ins at creation, downtime,
+Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
+creatures' special abilities (their text).
 
 ## The Jazz Age sheet
 
