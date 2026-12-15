@@ -1,0 +1,6 @@
+id: psi-effects.spark-of-life
+type: psiEffect
+fields:
+  power: psi-powers.purity-of-body
+  modifier: 0
+  resistance: physical

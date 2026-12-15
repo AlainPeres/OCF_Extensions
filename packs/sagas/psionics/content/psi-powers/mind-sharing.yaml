@@ -1,0 +1,9 @@
+id: psi-powers.mind-sharing
+type: skill
+tags:
+  - psi
+fields:
+  characteristic: chars.wit
+  base: -15
+  techLevel: 0
+  acquired: true

@@ -1,0 +1,5 @@
+id: psi-effects.null-field-sparing
+type: psiEffect
+fields:
+  power: psi-powers.null-field
+  modifier: 0

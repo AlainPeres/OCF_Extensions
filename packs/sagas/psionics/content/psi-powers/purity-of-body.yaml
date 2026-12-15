@@ -1,0 +1,9 @@
+id: psi-powers.purity-of-body
+type: skill
+tags:
+  - psi
+fields:
+  characteristic: chars.end
+  base: -15
+  techLevel: 0
+  acquired: true

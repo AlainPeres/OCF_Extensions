@@ -1,0 +1,9 @@
+id: psi-powers.dream-walker
+type: skill
+tags:
+  - psi
+fields:
+  characteristic: chars.ins
+  base: -15
+  techLevel: 0
+  acquired: true

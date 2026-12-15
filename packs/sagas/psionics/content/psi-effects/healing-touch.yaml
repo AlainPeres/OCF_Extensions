@@ -1,0 +1,7 @@
+id: psi-effects.healing-touch
+type: psiEffect
+fields:
+  power: psi-powers.way-of-life
+  modifier: 0
+  multiple: true
+  area: true

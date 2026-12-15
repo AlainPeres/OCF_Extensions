@@ -1,0 +1,5 @@
+id: psi-effects.sensing-the-pattern
+type: psiEffect
+fields:
+  power: psi-powers.psychometry
+  modifier: 1

@@ -1,0 +1,6 @@
+id: psi-effects.flash
+type: psiEffect
+fields:
+  power: psi-powers.photomanipulation
+  modifier: 0
+  resistance: physical

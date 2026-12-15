@@ -1,0 +1,5 @@
+id: psi-effects.object-reading
+type: psiEffect
+fields:
+  power: psi-powers.psychometry
+  modifier: 1

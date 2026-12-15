@@ -1,0 +1,8 @@
+id: psi-effects.mind-punch
+type: psiEffect
+fields:
+  power: psi-powers.telekinesis
+  modifier: 1
+  multiple: true
+  area: true
+  precise: true

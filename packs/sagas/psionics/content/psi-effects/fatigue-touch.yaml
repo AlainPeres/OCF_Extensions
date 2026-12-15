@@ -1,0 +1,9 @@
+id: psi-effects.fatigue-touch
+type: psiEffect
+fields:
+  power: psi-powers.way-of-death
+  modifier: 1
+  damage: 2
+  damageAs: stun
+  multiple: true
+  area: true

@@ -1,0 +1,5 @@
+id: psi-effects.electromagnetic-armor
+type: psiEffect
+fields:
+  power: psi-powers.biomagnetism
+  modifier: 1

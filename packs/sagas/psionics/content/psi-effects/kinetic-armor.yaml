@@ -1,0 +1,5 @@
+id: psi-effects.kinetic-armor
+type: psiEffect
+fields:
+  power: psi-powers.telekinesis
+  modifier: 1

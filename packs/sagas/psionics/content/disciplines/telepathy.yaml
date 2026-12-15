@@ -1,0 +1,13 @@
+id: disciplines.telepathy
+type: discipline
+fields:
+  characteristic: chars.wit
+  powers:
+    - psi-powers.mind-sharing
+    - psi-powers.perfect-mind
+    - psi-powers.mind-manipulation
+  connected:
+    - disciplines.telepathy
+    - disciplines.esp
+    - disciplines.mental-fortress
+    - disciplines.mind-bending

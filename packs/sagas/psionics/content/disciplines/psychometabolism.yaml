@@ -1,0 +1,11 @@
+id: disciplines.psychometabolism
+type: discipline
+fields:
+  characteristic: chars.end
+  powers:
+    - psi-powers.purity-of-body
+    - psi-powers.unity-of-mind
+    - psi-powers.unity-of-body
+  connected:
+    - disciplines.psychometabolism
+    - disciplines.necrokinesis

@@ -1,0 +1,11 @@
+id: disciplines.mind-bending
+type: discipline
+fields:
+  characteristic: chars.pre
+  powers:
+    - psi-powers.clouding-the-mind
+    - psi-powers.influence
+    - psi-powers.mind-crush
+  connected:
+    - disciplines.mind-bending
+    - disciplines.telepathy

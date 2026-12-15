@@ -1,0 +1,239 @@
+# The disciplines, powers and effects of the psionics supplement (Psionics.md, Open Game
+# Content): generated from it by scripts/extensions/sagas-core/psionics-import.mjs.
+disciplines.mind-bending.name: Mind Bending
+disciplines.mind-bending.description: The art of influencing and controlling others. The people to influence must be able to hear or see the psion. Telepathy, if known, can be used. Associated with Presence, with a base level of −15.
+psi-powers.clouding-the-mind.name: Clouding the Mind
+psi-effects.daze.name: Daze
+psi-effects.daze.description: (Mental Resistance). The target is at −I for N rounds and has trouble remembering what happened during that time.
+psi-powers.influence.name: Influence
+psi-effects.suggestion.name: Suggestion
+psi-effects.suggestion.description: (Mental Resistance). Communication required. The target obeys the order if it has no direct negative impact on them. The order holds as long as the psion concentrates.
+psi-effects.hypnosis.name: Hypnosis
+psi-effects.hypnosis.description: "(Mental Resistance). Communication required. Needs an hour of interaction with the target. Lets the target recover memories and changes their behavior. The number of memories recovered and of behaviors changed equals the roll's degree of success. The behavior is not changed for good: at each new request, a roll under the Hypnosis skill must be made at a cumulative −I, until the roll fails and the behavior is no longer changed. This roll is opposed if the target perceives that the behavior harms them."
+psi-effects.domination.name: Domination
+psi-effects.domination.description: (Mental Resistance). The target follows orders as long as the psion concentrates. They remember the situation clearly, and communication with the target must be established. An order perceived as suicidal allows a new Mental Resistance roll at +I.
+psi-powers.mind-crush.name: Mind Crush
+psi-effects.mental-attack.name: Mental attack
+psi-effects.mental-attack.description: (Mental Resistance). N D6* of psychic injuries. Ignores the target's armor.
+psi-effects.dementia.name: Dementia
+psi-effects.dementia.description: (Mental Resistance). The target takes 2N D6* of psychic injuries, N being the degree of success. They make a Mental Resistance roll; on a failure, they also suffer a fit of dementia (the same effect as Daze) that lasts N rounds.
+disciplines.psychokinesis.name: Psychokinesis
+disciplines.psychokinesis.description: The art of moving matter with the mind at the molecular level (the level below is not affected). Associated with Will, with a base level of −15.
+psi-powers.thermokinesis.name: Thermokinesis
+psi-effects.cryokinesis.name: Cryokinesis
+psi-effects.cryokinesis.description: N D6* + effect bonus, as stun or injury at choice.
+psi-effects.pyrokinesis.name: Pyrokinesis
+psi-effects.pyrokinesis.description: 2N D6* + effect bonus, as injury.
+psi-effects.ignition.name: Ignition
+psi-effects.ignition.description: Affects a mass, on the TU, of inert fuel.
+psi-effects.freezing.name: Freezing
+psi-effects.freezing.description: Affects a mass, on the TU, of inert matter.
+psi-powers.telekinesis.name: Telekinesis
+psi-effects.mind-punch.name: Mind punch
+psi-effects.mind-punch.description: Played as a blunt physical attack, with the psi skill's score. Can be parried or dodged at −I.
+psi-effects.mind-grapple.name: Mind grapple
+psi-effects.mind-grapple.description: As a physical attack, with the psi skill's score. Can be parried or dodged at −I. Mind grapple can also be used on oneself to move, giving a levitation effect, and to move an object within the mass the TU allows. The maximum speed is the speed on the TU for the skill.
+psi-effects.throw.name: Throw
+psi-effects.throw.description: As a physical attack, with the psi skill's score. Can be parried or dodged at −I.
+psi-effects.kinetic-armor.name: Kinetic armor
+psi-effects.kinetic-armor.description: Creates a personal force field that absorbs N D6* of damage before giving way. It lasts the duration of the skill's score on the TU.
+psi-effects.kinetic-field.name: Kinetic field
+psi-effects.kinetic-field.description: Creates a force field enclosing a sphere whose radius is given by the TU, and that absorbs N D6* of damage before giving way.
+disciplines.psychometabolism.name: Psychometabolism
+disciplines.psychometabolism.description: The art of handling one's body with the mind. Associated with Endurance, with a base level of −15.
+psi-powers.purity-of-body.name: Purity of Body
+psi-effects.regeneration.name: Regeneration
+psi-effects.regeneration.description: For physical damage, while concentrating the psion recovers one stun point per round. When all stun points are recovered, they recover one injury point per round.
+psi-effects.pure-body.name: Pure body
+psi-effects.pure-body.description: Removes poison from the psion's body. The degree of success must strictly exceed the poison's strength.
+psi-effects.hibernation.name: Hibernation
+psi-effects.hibernation.description: Slows the heart rate and oxygen use. Adds +5 on the TU to the time before asphyxia, per degree of success.
+psi-effects.spark-of-life.name: Spark of life
+psi-effects.spark-of-life.description: When the psion dies, they can make a Physical Resistance roll to stay alive. On a failure, they are truly dead. The roll must be made every 10 minutes.
+psi-effects.self-healing.name: Self-healing
+psi-effects.self-healing.description: The psion recovers N D6* of physical damage.
+psi-effects.total-self-healing.name: Total self-healing
+psi-effects.total-self-healing.description: Removes all the physical damage the psion has taken.
+psi-effects.body-repair.name: Body repair
+psi-effects.body-repair.description: The psion regrows organs, limbs, etc. Needs 2 days.
+psi-effects.rejuvenation.name: Rejuvenation
+psi-effects.rejuvenation.description: Stops aging for a month.
+psi-powers.unity-of-mind.name: Unity of Mind
+psi-effects.prowess.name: Prowess
+psi-effects.prowess.description: The psion can use their score in the skill in place of their strength.
+psi-effects.sharpened-senses.name: Sharpened senses
+psi-effects.sharpened-senses.description: +II to rolls involving perception.
+psi-effects.union-of-mind.name: Union of mind
+psi-effects.union-of-mind.description: The psion can use their score in the psionic skill for a skill roll whose associated characteristic is Strength, Agility, Dexterity or Speed.
+psi-effects.unity.name: Unity
+psi-effects.unity.description: The psion can use their score in the psionic skill for a skill roll whose associated characteristic is Strength, Agility, Dexterity or Speed, with a +I situation bonus.
+psi-powers.unity-of-body.name: Unity of Body
+psi-effects.iron-body.name: Iron body
+psi-effects.iron-body.description: Adds their score in the skill / 3 to their armor.
+psi-effects.iron-fists.name: Iron fists
+psi-effects.iron-fists.description: For unarmed attacks, the psion can use their skill in this power instead of Close Combat. For damage, they can use their score in the power's skill instead of their strength. The attack's maximum number of dice becomes 4 (instead of 2).
+psi-effects.diamond-body.name: Diamond body
+psi-effects.diamond-body.description: Adds their score in the skill / 2 to their armor. The armor is still subject to the armor piercing rules.
+psi-effects.diamond-fists.name: Diamond fists
+psi-effects.diamond-fists.description: As Iron fists; the attack's maximum number of dice becomes 6.
+psi-effects.flower-body.name: Flower body
+psi-effects.flower-body.description: Adds their score in the skill / 2 to their armor. The armor is not affected by armor piercing.
+psi-effects.flower-fists.name: Flower fists
+psi-effects.flower-fists.description: As Iron fists; the attack's maximum number of dice becomes 6. The contact can be a mere caress. The immediate damage is lethal and affects the internal organs, ignoring armor. Defense against such an attack is at −I, since it only needs a light touch. The psion can delay this damage, deciding when the blow lands when it will be dealt. The delay must be at most the duration on the TU for the psionic skill.
+disciplines.electrokinesis.name: Electrokinesis
+disciplines.electrokinesis.description: The art of handling elementary particles. Associated with Will, with a base level of −15.
+psi-powers.bioelectricity.name: Bioelectricity
+psi-effects.bioelectric-bolt.name: Bioelectric bolt
+psi-effects.bioelectric-bolt.description: A bolt leaves the psion's body. The damage dealt is 2N D6* + effect bonus. Defense against this attack is at −I.
+psi-effects.electrical-detection.name: Electrical detection
+psi-effects.electrical-detection.description: Detects electrical activity, even brain activity. Blocked by conductors.
+psi-effects.shutdown.name: Shutdown
+psi-effects.shutdown.description: Affects electrical devices. No lasting damage.
+psi-effects.surge.name: Surge
+psi-effects.surge.description: Damages electrical devices for good. Damage to devices as a "mass bioelectric shock" (not defined in the original).
+psi-powers.biomagnetism.name: Biomagnetism
+psi-effects.electromagnetic-armor.name: Electromagnetic armor
+psi-effects.electromagnetic-armor.description: Creates a personal field against electricity, ionizing radiation and kinetic attacks with ferromagnetic materials. Armor = the psi skill.
+psi-effects.magnetic-manipulation.name: Magnetic manipulation
+psi-effects.magnetic-manipulation.description: As Telekinesis, but only on ferromagnetic materials.
+psi-effects.electromagnetic-field.name: Electromagnetic field
+psi-effects.electromagnetic-field.description: Creates a field that protects against attacks with ferromagnetic materials, electricity, ionizing radiation and lasers. Armor = the psi skill. The protection can be selective inside the field.
+psi-powers.photomanipulation.name: Photomanipulation
+psi-effects.spectrum-sense.name: Spectrum sense
+psi-effects.spectrum-sense.description: On a skill roll, the psion sees every part of the electromagnetic spectrum as normal light. Long wavelengths look a little blurred.
+psi-effects.spectrum-distortion.name: Spectrum distortion
+psi-effects.spectrum-distortion.description: The psion can handle electromagnetic radiation within the radius of effect, making zones of shadow or mirages by bending the radiation.
+psi-effects.electromagnetic-pulse.name: Electromagnetic pulse
+psi-effects.electromagnetic-pulse.description: One electrical device is affected, and the damage is permanent. The mass affected is limited by the TU.
+psi-effects.living-laser.name: Living laser
+psi-effects.living-laser.description: Usable in unarmed attacks. No limit on the maximum number of dice. Armor piercing 3. Lasts N rounds.
+psi-effects.flash.name: Flash
+psi-effects.flash.description: A Physical Resistance roll avoids being dazzled for N rounds. Everyone looking at the psion within a radius of TU − 5 is affected.
+disciplines.mental-fortress.name: Mental Fortress
+disciplines.mental-fortress.description: The ability to protect oneself from psionic attacks. Associated with Will, with a base level of −15.
+psi-powers.mental-barrier.name: Mental Barrier
+psi-effects.psi-wall.name: Psi wall
+psi-effects.psi-wall.description: This skill can be used as an opposition roll against any direct psionic attack, physical or mental.
+psi-effects.rebound.name: Rebound
+psi-effects.rebound.description: As Psi wall, except that the attack is sent back to whoever made it.
+psi-effects.ricochet.name: Ricochet
+psi-effects.ricochet.description: As above; the attack can be redirected against someone else (within range).
+psi-powers.null-field.name: Null Field
+psi-effects.null-field.name: Null field
+psi-effects.null-field.description: A null field is created in an area whose radius is given by the TU. It gives −II to any psionic activity in its area of effect. Needs concentration. The psion who creates the field is also affected.
+psi-effects.null-field-sparing.name: Null field (sparing the psion)
+psi-effects.null-field-sparing.description: As above, but the psion who creates the field is not affected.
+disciplines.necrokinesis.name: Necrokinesis
+disciplines.necrokinesis.description: The healer or the sower of death of the legends. The art of affecting one's own life flow and that of others. Associated with Endurance, with a base level of −15.
+psi-powers.way-of-life.name: The Way of Life
+psi-effects.healing.name: Healing
+psi-effects.healing.description: By touch, the psion can transfer to themselves a number of stun or injury points up to 1D6* per degree of success of the skill. They don't have to transfer the maximum.
+psi-effects.healing-touch.name: Healing touch
+psi-effects.healing-touch.description: The psion touches the target and heals one injury or stun point per round, for as long as they concentrate.
+psi-effects.cure-poison.name: Cure poison
+psi-effects.cure-poison.description: A psi skill roll against the poison's virulence removes it from the body.
+psi-effects.cure-disease.name: Cure disease
+psi-effects.cure-disease.description: A psi skill roll against the disease's virulence cures it.
+psi-effects.touch-of-life.name: Touch of life
+psi-effects.touch-of-life.description: Brings back to life a person dead for no longer than the duration on the TU.
+psi-powers.way-of-death.name: The Way of Death
+psi-effects.fatigue-touch.name: Fatigue touch
+psi-effects.fatigue-touch.description: On a touch (an unarmed attack), deals 2N D6* of stun to the target, N being the degree of success of the psionic roll. Armor counts.
+psi-effects.paralyzing-touch.name: Paralyzing touch
+psi-effects.paralyzing-touch.description: On a touch (an unarmed attack), gives −I to any physical action.
+psi-effects.deadly-touch.name: Deadly touch
+psi-effects.deadly-touch.description: On a touch (an unarmed attack), deals 2N D6* of injuries to the target, N being the degree of success of the psionic roll.
+psi-effects.pain-touch.name: Pain touch
+psi-effects.pain-touch.description: On a touch (an unarmed attack), forces a shock roll on the target.
+psi-effects.life-theft.name: Life theft
+psi-effects.life-theft.description: As Deadly touch; the injury points dealt can heal the psion.
+psi-effects.time-theft.name: Time theft
+psi-effects.time-theft.description: A 12-hour ritual (31 on the TU). A human sacrifice gives the psion a time credit of 1D6* (mature) / 2D6* (young adult) / 3D6* (young) days (1 day = 32 on the TU), during which they don't age.
+disciplines.telepathy.name: Telepathy
+disciplines.telepathy.description: The art of sensing, reading and handling the mind. Associated with Wit, with a base level of −15.
+psi-powers.mind-sharing.name: Mind Sharing
+psi-effects.empathy.name: Empathy
+psi-effects.empathy.description: Shares sensations. Detects lies.
+psi-effects.mind-touch.name: Mind touch
+psi-effects.mind-touch.description: The ability to receive or send raw information to another mind.
+psi-effects.read-surface-thoughts.name: Read surface thoughts
+psi-effects.sense-minds.name: Sense minds
+psi-effects.read-deep-thoughts.name: Read deep thoughts
+psi-effects.read-deep-thoughts.description: The reading stays approximate.
+psi-effects.read-deep-memory.name: Read deep memory
+psi-effects.read-deep-memory.description: Examining the subject takes 12 hours (31 on the TU). The reading stays approximate.
+psi-powers.perfect-mind.name: Perfect Mind
+psi-effects.hypermnesia.name: Hypermnesia
+psi-effects.hypermnesia.description: Can learn a number of kilobytes of information equal to the number of kg that can be carried on the TU.
+psi-effects.fast-learning.name: Fast learning
+psi-effects.fast-learning.description: "N points per month (35 on the TU) of free learning. These points don't add up: a single roll is made at the end of the learning period, and any points gained can be added."
+psi-effects.clear-mind.name: Clear mind
+psi-effects.clear-mind.description: N D6* of mental armor.
+psi-effects.fast-learning-double.name: Fast learning (2N points)
+psi-effects.fast-learning-double.description: 2N points per month (35 on the TU), as above.
+psi-effects.fast-learning-triple.name: Fast learning (3N points)
+psi-effects.fast-learning-triple.description: 3N points per month (35 on the TU), as above.
+psi-powers.mind-manipulation.name: Mind Manipulation
+psi-effects.heal-the-mind.name: Heal the mind
+psi-effects.heal-the-mind.description: Heals N D6* of mental damage, stun first, then injuries. Needs 12 hours (31 on the TU) of interaction.
+psi-effects.cure-madness.name: Heal the mind (madness)
+psi-effects.cure-madness.description: Cures a madness. Needs a week (34 on the TU) of interaction.
+psi-effects.concealment.name: Concealment
+psi-effects.concealment.description: 'The psion becomes invisible to those in the area of effect. Duration: concentration.'
+psi-effects.implant-false-memories.name: Implant false memories
+psi-effects.implant-false-memories.description: An hour of interaction (27 on the TU) implants N precise false memories.
+psi-effects.erase-memory.name: Erase memory
+psi-effects.erase-memory.description: An hour of interaction (27 on the TU) erases the last N hours of memory. If they are not the last hours, a Read deep memory is needed first.
+disciplines.esp.name: ESP
+disciplines.esp.description: The art of extrasensory perception. Associated with Instinct, with a base level of −15.
+psi-powers.psychometry.name: Psychometry
+psi-effects.danger-sense.name: Danger sense
+psi-effects.danger-sense.description: A successful roll warns of a danger imminent for the psion. This skill can be used automatically, with no concentration needed. The degree of success gives how much is known about the danger.
+psi-effects.object-reading.name: Object reading
+psi-effects.object-reading.description: An incomplete vision of the former owners of a touched object, over a period matching the TU + 15.
+psi-effects.postcognition.name: Postcognition
+psi-effects.postcognition.description: An incomplete vision of a past scene at the place where the psion is, over a period matching the TU + 10.
+psi-effects.sensing-the-pattern.name: Sensing the pattern's disturbance
+psi-effects.sensing-the-pattern.description: The Psychometry skill replaces Perception, but concentration is needed.
+psi-effects.one-with-the-pattern.name: One with the pattern
+psi-effects.one-with-the-pattern.description: The Psychometry skill replaces Perception. The psion's sensory acuity is exceptional, with a +II situation bonus. Concentration is needed.
+psi-powers.visions.name: Visions
+psi-effects.precognition.name: Precognition
+psi-effects.precognition.description: An incomplete vision of the future at the place where the psion is. The future is visible over a period matching the TU + 10. Needs 15 minutes (23 on the TU) of concentration.
+psi-effects.psychonavigation.name: Psychonavigation
+psi-effects.psychonavigation.description: 'The psion gets incomplete information on a subject after a 12-hour trance (31 on the TU). They can ask one question per degree of success. The situation modifiers depend on what was known of the subject before using the power: no information: −IV; incomplete information: −II; recent information: 0; recent, detailed information: +II.'
+psi-effects.time-sense.name: Time sense
+psi-effects.time-sense.description: A fleeting vision of the future lets the psion reroll the dice a number of times equal to the degree of success, within the next 10 rounds (4 on the TU). A new use of Time sense resets the number of rerolls left.
+psi-effects.noetic-journey.name: Noetic journey
+psi-effects.noetic-journey.description: Incomplete visions on a subject during a 1-hour meditation (27 on the TU). The degree of success gives the number of clues these visions can give. The clues can come in an obscure form. They are visual, and richer than those of Psychonavigation.
+disciplines.onirokinesis.name: Onirokinesis
+disciplines.onirokinesis.description: The art of interacting with dreams, moving among them and making them real. Associated with Instinct, with a base level of −15.
+psi-powers.dream-walker.name: The Dream Walker
+psi-effects.sleep.name: Sleep
+psi-effects.sleep.description: Puts a creature to sleep. It is a "poison" whose virulence is the skill / 3. It acts once per round, deals 1D6* + effect bonus of stun per round, and is resisted with Mental Resistance. When the target falls unconscious, it stops taking damage.
+psi-effects.dream-reading.name: Dream reading
+psi-effects.dream-reading.description: The dreamer must be within the dream walker's range; the walker then has a vision giving N slices of the dream during the sleeper's sleep.
+psi-effects.enter-the-dream.name: Enter the dream
+psi-effects.enter-the-dream.description: The dreamer must be within the dream walker's range; the walker can appear in their dream, give them a message, or even persuade them to act, with a +I situation bonus. This can be done only once per sleep sequence. On waking, the target can make a new Mental Resistance roll if they disagree with the action suggested.
+psi-effects.nightmare.name: Nightmare
+psi-effects.nightmare.description: The dreamer is assailed by a nightmare made by the dream walker. A monster, the dream walker's avatar, attacks the dreamer. The Onirokinesis skill can replace any of the walker's skills, and Mental Resistance (or Onirokinesis) any of the dreamer's skills. The injuries dealt are psychic. Only one attack is possible per sleep sequence.
+psi-powers.ectoplasm.name: Ectoplasm
+psi-effects.homunculus.name: Homunculus
+psi-effects.homunculus.description: "The psion can create a homunculus and try to give it a human or animal form. The homunculus's physical skills and characteristics are all based on the psion's Ectoplasm skill, and must be known by the psion and be at most equal to them. The only limit is the link between the homunculus's strength and its mass: its mass must match its strength on the TU. The psion can control the homunculus up to their range on the TU + 5. The homunculus lives for the duration on the TU + 5. Without control, it does nothing or follows a very simple default behavior. Beyond that range or duration, the homunculus decomposes. The number of homunculi created is limited by the possible mass. A homunculus looks like a human or an animal, but is too crude to be mistaken for one. In a null field, the psion must roll the skill again, with the field's situation penalty."
+psi-effects.simulacrum.name: Simulacrum
+psi-effects.simulacrum.description: "The psion can create a simulacrum and try to give it a human or animal form. The simulacrum must match a person or an animal the psion knows very well. For a real person or animal, this means watching them and being around them for at least a month. It is easier to make a simulacrum from one's own dreams or those of others: watching the dreams for a week is enough to create one. Its physical skills and characteristics follow the same rules as the homunculus's, including the link between strength and mass. The psion controls the simulacrum mentally up to a range of TU + 10, but this needs concentration. Without control, it does nothing or follows a very simple default behavior. To create another simulacrum, the psion has a situation penalty of −M, M being the number of simulacra already created. Unlike a homunculus, a simulacrum looks very much like what it stands for, but a Perception roll can detect that it is not quite normal. In a null field, the psion must roll the skill again, with the field's situation penalty."
+psi-effects.nightmare-killer.name: Nightmare killer
+psi-effects.nightmare-killer.description: The psion creates a simulacrum that also stands for a creature giving nightmares to its target. There can be only one target, which is at −II to all its actions against the nightmare killer.
+psi-powers.waking-dream.name: Waking Dream
+psi-effects.angelic-transformation.name: Angelic transformation
+psi-effects.angelic-transformation.description: The psion turns into a creature whose physical and mental characteristics and skills must be known by the psion and are limited by the psion's skill. Ideally, it comes from their happy dreams. They can also give themselves powers their angelic form can use with their Waking Dream skill, as long as these are psionic powers of base 0. In this form, they can thus use powers they could not have otherwise, provided these powers fully fit the chosen form. This creature is unique and must be set at the start with the referee. It matches the psion's good aspirations, and fights only if forced to, mostly in self-defense. Its psionic powers must likewise turn to healing and harmony. The creature must have a benevolent look and attitude that cannot be hidden (for instance a kindly old man, an angel, a unicorn…). When the psion falls unconscious, they return to their normal state. The duration is the one on the TU + 5. The psion can return to their normal state at any time.
+psi-effects.demonic-transformation.name: Demonic transformation
+psi-effects.demonic-transformation.description: The same, but the creature ideally comes from their nightmares. It matches the psion's evil aspirations; it fights and kills with pleasure, and its psionic powers must turn to aggression and chaos. It must have a disturbing look that cannot be hidden (for instance a vampire, a demon, a zombie, a tentacled creature…).
+psi-effects.improved-angelic-transformation.name: Improved angelic transformation
+psi-effects.improved-angelic-transformation.description: 'And _improved demonic transformation_: the same creature, which can also give itself powers among the psionic powers with modifier −I.'
+psi-effects.improved-demonic-transformation.name: Improved demonic transformation
+psi-effects.improved-demonic-transformation.description: The same creature, which can also give itself powers among the psionic powers with modifier −I.
+psi-effects.supreme-angelic-transformation.name: Supreme angelic transformation
+psi-effects.supreme-angelic-transformation.description: 'And _supreme demonic transformation_: the same creature, which can also give itself powers among the psionic powers with modifier −II.'
+psi-effects.supreme-demonic-transformation.name: Supreme demonic transformation
+psi-effects.supreme-demonic-transformation.description: The same creature, which can also give itself powers among the psionic powers with modifier −II.

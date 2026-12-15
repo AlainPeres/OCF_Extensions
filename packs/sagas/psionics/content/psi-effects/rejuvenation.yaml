@@ -1,0 +1,5 @@
+id: psi-effects.rejuvenation
+type: psiEffect
+fields:
+  power: psi-powers.purity-of-body
+  modifier: -3

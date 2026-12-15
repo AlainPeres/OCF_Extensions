@@ -1,0 +1,5 @@
+id: psi-effects.flower-fists
+type: psiEffect
+fields:
+  power: psi-powers.unity-of-body
+  modifier: -2

@@ -1,0 +1,49 @@
+pack.name: SagaS Psionics
+tags.psi.name: Psionic
+types.discipline.name: Discipline
+types.discipline.fields.characteristic.name: Characteristic
+types.discipline.fields.powers.name: Powers
+types.discipline.fields.connected.name: Connected disciplines
+types.psiEffect.name: Psionic effect
+types.psiEffect.fields.power.name: Power
+types.psiEffect.fields.modifier.name: Modifier
+types.psiEffect.fields.resistance.name: Resisted with
+types.psiEffect.fields.resistance.values.none.name: '—'
+types.psiEffect.fields.resistance.values.mental.name: Mental Resistance
+types.psiEffect.fields.resistance.values.physical.name: Physical Resistance
+types.psiEffect.fields.damage.name: Damage dice per degree of success
+types.psiEffect.fields.effectBonus.name: Plus the effect bonus
+types.psiEffect.fields.damageKind.name: Damage
+types.psiEffect.fields.damageKind.values.physical.name: Physical
+types.psiEffect.fields.damageKind.values.psychical.name: Psychic
+types.psiEffect.fields.damageAs.name: Dealt as
+types.psiEffect.fields.damageAs.values.injury.name: Injury
+types.psiEffect.fields.damageAs.values.stun.name: Stun
+types.psiEffect.fields.damageAs.values.either.name: Stun or injury, at choice
+types.psiEffect.fields.multiple.name: Multiple variant
+types.psiEffect.fields.area.name: Area variant
+types.psiEffect.fields.precise.name: Precise variant
+fields.psi.purchase.name: Creation points spent on powers
+bands.psi.works.name: Works
+bands.psi.no-effect.name: No effect
+bands.psi.backlash.name: Backlash
+actions.learn-psi-power.name: 'Learn a psionic power'
+actions.learn-psi-power.results.learned.name: 'Learned'
+actions.learn-psi-power.results.not-enough-points.name: 'Not enough points'
+actions.learn-psi-power.steps.discipline.prompt: 'Discipline'
+actions.learn-psi-power.steps.power.prompt: 'Power'
+actions.learn-psi-power.steps.raise.prompt: 'Raise the power one step'
+actions.use-psi-effect.name: 'Use a psionic effect'
+actions.use-psi-effect.params.variant.name: 'Variant'
+actions.use-psi-effect.params.variant.values.individual.name: 'Individual'
+actions.use-psi-effect.params.variant.values.multiple.name: 'Multiple (−I)'
+actions.use-psi-effect.params.variant.values.area.name: 'Area (−I)'
+actions.use-psi-effect.params.precise.name: 'Precise (−I)'
+actions.use-psi-effect.params.focus.name: 'Focus or trauma (+I)'
+actions.use-psi-effect.params.shifts.name: '+5 shifts on the TU (−I each)'
+actions.use-psi-effect.params.modifier.name: 'Other situation modifier'
+actions.use-psi-effect.results.works.name: 'Works'
+actions.use-psi-effect.results.no-effect.name: 'No effect'
+actions.use-psi-effect.results.backlash.name: 'Backlash'
+actions.use-psi-effect.results.too-hard.name: 'Beyond −II: impossible'
+actions.use-psi-effect.steps.effect.prompt: 'Effect'

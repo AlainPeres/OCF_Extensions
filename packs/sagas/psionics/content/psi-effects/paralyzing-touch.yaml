@@ -1,0 +1,5 @@
+id: psi-effects.paralyzing-touch
+type: psiEffect
+fields:
+  power: psi-powers.way-of-death
+  modifier: 1

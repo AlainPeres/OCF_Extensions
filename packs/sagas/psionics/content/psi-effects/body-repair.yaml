@@ -1,0 +1,5 @@
+id: psi-effects.body-repair
+type: psiEffect
+fields:
+  power: psi-powers.purity-of-body
+  modifier: -2

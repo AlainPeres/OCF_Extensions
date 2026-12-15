@@ -1,0 +1,5 @@
+id: psi-effects.rebound
+type: psiEffect
+fields:
+  power: psi-powers.mental-barrier
+  modifier: 0

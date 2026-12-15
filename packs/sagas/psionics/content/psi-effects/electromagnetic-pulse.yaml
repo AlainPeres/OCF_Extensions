@@ -1,0 +1,7 @@
+id: psi-effects.electromagnetic-pulse
+type: psiEffect
+fields:
+  power: psi-powers.photomanipulation
+  modifier: 1
+  multiple: true
+  area: true

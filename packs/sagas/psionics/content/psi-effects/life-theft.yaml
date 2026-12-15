@@ -1,0 +1,6 @@
+id: psi-effects.life-theft
+type: psiEffect
+fields:
+  power: psi-powers.way-of-death
+  modifier: -2
+  damage: 2

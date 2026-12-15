@@ -1,0 +1,8 @@
+id: psi-effects.daze
+type: psiEffect
+fields:
+  power: psi-powers.clouding-the-mind
+  modifier: 0
+  resistance: mental
+  multiple: true
+  area: true

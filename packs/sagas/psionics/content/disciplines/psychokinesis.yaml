@@ -1,0 +1,10 @@
+id: disciplines.psychokinesis
+type: discipline
+fields:
+  characteristic: chars.wil
+  powers:
+    - psi-powers.thermokinesis
+    - psi-powers.telekinesis
+  connected:
+    - disciplines.psychokinesis
+    - disciplines.electrokinesis

@@ -1,0 +1,6 @@
+id: psi-effects.hypnosis
+type: psiEffect
+fields:
+  power: psi-powers.influence
+  modifier: -1
+  resistance: mental

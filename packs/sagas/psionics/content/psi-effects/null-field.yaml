@@ -1,0 +1,5 @@
+id: psi-effects.null-field
+type: psiEffect
+fields:
+  power: psi-powers.null-field
+  modifier: 1

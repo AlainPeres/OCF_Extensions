@@ -1,0 +1,5 @@
+id: psi-effects.precognition
+type: psiEffect
+fields:
+  power: psi-powers.visions
+  modifier: 1

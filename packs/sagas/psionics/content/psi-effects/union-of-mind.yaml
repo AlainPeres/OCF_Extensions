@@ -1,0 +1,5 @@
+id: psi-effects.union-of-mind
+type: psiEffect
+fields:
+  power: psi-powers.unity-of-mind
+  modifier: -1

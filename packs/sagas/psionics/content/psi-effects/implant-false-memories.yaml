@@ -1,0 +1,5 @@
+id: psi-effects.implant-false-memories
+type: psiEffect
+fields:
+  power: psi-powers.mind-manipulation
+  modifier: -2

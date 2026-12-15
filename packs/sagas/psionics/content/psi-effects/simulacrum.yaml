@@ -1,0 +1,5 @@
+id: psi-effects.simulacrum
+type: psiEffect
+fields:
+  power: psi-powers.ectoplasm
+  modifier: -1

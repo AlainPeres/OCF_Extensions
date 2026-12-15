@@ -1,0 +1,5 @@
+id: psi-effects.hypermnesia
+type: psiEffect
+fields:
+  power: psi-powers.perfect-mind
+  modifier: 0

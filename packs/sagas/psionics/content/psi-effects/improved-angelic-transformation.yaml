@@ -1,0 +1,5 @@
+id: psi-effects.improved-angelic-transformation
+type: psiEffect
+fields:
+  power: psi-powers.waking-dream
+  modifier: -1

@@ -1,0 +1,7 @@
+id: psi-effects.pain-touch
+type: psiEffect
+fields:
+  power: psi-powers.way-of-death
+  modifier: 0
+  multiple: true
+  area: true

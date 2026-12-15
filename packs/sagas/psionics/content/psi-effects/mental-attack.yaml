@@ -1,0 +1,10 @@
+id: psi-effects.mental-attack
+type: psiEffect
+fields:
+  power: psi-powers.mind-crush
+  modifier: 0
+  resistance: mental
+  damage: 1
+  damageKind: psychical
+  multiple: true
+  area: true

@@ -1,0 +1,10 @@
+id: psi-effects.dementia
+type: psiEffect
+fields:
+  power: psi-powers.mind-crush
+  modifier: -1
+  resistance: mental
+  damage: 2
+  damageKind: psychical
+  multiple: true
+  area: true

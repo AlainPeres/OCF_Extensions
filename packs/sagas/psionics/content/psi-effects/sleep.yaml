@@ -1,0 +1,6 @@
+id: psi-effects.sleep
+type: psiEffect
+fields:
+  power: psi-powers.dream-walker
+  modifier: 0
+  resistance: mental

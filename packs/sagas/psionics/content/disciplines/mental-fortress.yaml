@@ -1,0 +1,10 @@
+id: disciplines.mental-fortress
+type: discipline
+fields:
+  characteristic: chars.wil
+  powers:
+    - psi-powers.mental-barrier
+    - psi-powers.null-field
+  connected:
+    - disciplines.mental-fortress
+    - disciplines.telepathy

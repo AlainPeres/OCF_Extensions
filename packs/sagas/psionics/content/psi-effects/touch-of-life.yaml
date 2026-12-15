@@ -1,0 +1,5 @@
+id: psi-effects.touch-of-life
+type: psiEffect
+fields:
+  power: psi-powers.way-of-life
+  modifier: -2

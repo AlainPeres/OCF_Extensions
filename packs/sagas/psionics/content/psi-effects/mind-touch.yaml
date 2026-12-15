@@ -1,0 +1,7 @@
+id: psi-effects.mind-touch
+type: psiEffect
+fields:
+  power: psi-powers.mind-sharing
+  modifier: 0
+  multiple: true
+  area: true

@@ -1,0 +1,7 @@
+id: psi-effects.shutdown
+type: psiEffect
+fields:
+  power: psi-powers.bioelectricity
+  modifier: 1
+  multiple: true
+  area: true

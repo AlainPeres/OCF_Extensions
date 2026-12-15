@@ -1,0 +1,11 @@
+id: psi-effects.cryokinesis
+type: psiEffect
+fields:
+  power: psi-powers.thermokinesis
+  modifier: 1
+  damage: 1
+  effectBonus: true
+  damageAs: either
+  multiple: true
+  area: true
+  precise: true

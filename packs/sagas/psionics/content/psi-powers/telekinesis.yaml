@@ -1,0 +1,9 @@
+id: psi-powers.telekinesis
+type: skill
+tags:
+  - psi
+fields:
+  characteristic: chars.wil
+  base: -15
+  techLevel: 0
+  acquired: true

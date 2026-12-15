@@ -1,0 +1,11 @@
+id: disciplines.esp
+type: discipline
+fields:
+  characteristic: chars.ins
+  powers:
+    - psi-powers.psychometry
+    - psi-powers.visions
+  connected:
+    - disciplines.esp
+    - disciplines.telepathy
+    - disciplines.onirokinesis

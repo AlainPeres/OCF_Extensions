@@ -1,0 +1,5 @@
+id: psi-effects.noetic-journey
+type: psiEffect
+fields:
+  power: psi-powers.visions
+  modifier: -1

@@ -1,0 +1,11 @@
+id: disciplines.onirokinesis
+type: discipline
+fields:
+  characteristic: chars.ins
+  powers:
+    - psi-powers.dream-walker
+    - psi-powers.ectoplasm
+    - psi-powers.waking-dream
+  connected:
+    - disciplines.onirokinesis
+    - disciplines.esp

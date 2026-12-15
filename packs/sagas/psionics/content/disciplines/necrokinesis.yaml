@@ -1,0 +1,10 @@
+id: disciplines.necrokinesis
+type: discipline
+fields:
+  characteristic: chars.end
+  powers:
+    - psi-powers.way-of-life
+    - psi-powers.way-of-death
+  connected:
+    - disciplines.necrokinesis
+    - disciplines.psychometabolism

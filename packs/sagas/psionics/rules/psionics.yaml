@@ -1,0 +1,219 @@
+# The psionics supplement (Psioniques 0.6 LLL, adapted to SagaS 0.995). Each power is a
+# sagas-core skill, acquired apart (never on every sheet) from -15 and raised as any skill: by
+# the creation points' raise, then improve-skill. Its discipline counts only in its purchase
+# price (section 4), its effects are content the activation picks among the powers known.
+tags:
+  # A psionic power (content) and its activation roll.
+  - psi
+
+contentTypes:
+  # A discipline (section 1.2): its characteristic, its powers, and the disciplines it is
+  # connected to, itself included (section 4: both ways). A copy records a discipline known.
+  discipline:
+    fields:
+      characteristic:
+        { type: id, of: field, where: "'characteristic' in item.tags", required: true }
+      powers: { type: set, of: skill, required: true }
+      connected: { type: set, of: discipline, required: true }
+  # An effect of a power (section 5), used at its modifier. Multiple and area variants are at a
+  # further -I (section 2.4), and so is a precise one; damage is N or 2N D6* (N the degree of
+  # success), plus the effect bonus of the TU line of the skill's score for some.
+  psiEffect:
+    fields:
+      power: { type: id, of: skill, required: true }
+      modifier: { type: integer, default: 0, min: -4, max: 1 }
+      # What the target resists it with: Mental or Physical Resistance (section 2.8).
+      resistance: { type: enum, values: [none, mental, physical], default: none }
+      damage: { type: integer, default: 0, min: 0, max: 2 }
+      effectBonus: { type: boolean, default: false }
+      damageKind: { type: enum, values: [physical, psychical], default: physical }
+      damageAs: { type: enum, values: [injury, stun, either], default: injury }
+      multiple: { type: boolean, default: false }
+      area: { type: boolean, default: false }
+      precise: { type: boolean, default: false }
+
+fields:
+  # The creation points spent buying powers (5 or 10 each); after the creation, a power is paid
+  # with experience points.
+  psi.purchase: { type: integer, input: true, default: 0, min: 0 }
+
+effects:
+  # Powers bought at creation count among the points spent.
+  - { target: sagas-core:points.spent, op: add, value: psi.purchase }
+
+# R (section 2.1): the degree of success with the situation modifiers, not held at 0 below: a
+# failed roll is 0, and the modifiers can take it below. R > 0 works, R = 0 does nothing, R < 0
+# costs the psion -R D6* of psychic injuries. As in sagas-core, a bonus doesn't turn an automatic
+# failure (more than twice the score) into a success; a penalty still takes it below 0.
+resultBands:
+  psi:
+    value: 'roll.total > 2 * flags.score ? min(0, flags.modifier) : (roll.total <= flags.score ? floor(flags.score / roll.total) : 0) + flags.modifier'
+    bands:
+      - { id: works, success: true, when: 'roll.value >= 1' }
+      - { id: no-effect, when: 'roll.value == 0' }
+      - { id: backlash, when: true }
+
+actions:
+  # A power (section 4): 5 points, or 10 for a discipline connected to none already known; the
+  # first power costs 5. Creation points while the character is being created, experience points
+  # afterwards. The skill starts at -15; it can then be raised one step at a time, as a
+  # generic skill learned (within the points, or paid with experience).
+  - id: learn-psi-power
+    tags: [creation, advancement]
+    results: [learned, not-enough-points]
+    steps:
+      - id: discipline
+        kind: choice
+        options: { content: { type: discipline } }
+        recommend: options[0]
+      - id: power
+        kind: choice
+        options:
+          content:
+            type: skill
+            where: 'item.id in steps.discipline.item.powers && countCopies(copy.item == item.id) == 0'
+        recommend: options[0]
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cost: >-
+                countCopies(copy.type == 'discipline') == 0
+                  || countCopies(copy.type == 'discipline' && copy.item in steps.discipline.item.connected) > 0
+                  ? 5 : 10
+      - id: short
+        kind: outcome
+        when: '(character.creating ? points.remaining : xp.current) < flags.cost'
+        result: "'not-enough-points'"
+        data: { cost: flags.cost }
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry: { item: steps.power.picked }
+          - type: addItem
+            when: 'countCopies(copy.item == steps.discipline.picked) == 0'
+            entry: { item: steps.discipline.picked }
+          - { type: adjust, when: character.creating, field: psi.purchase, by: flags.cost }
+          - { type: adjust, when: '!character.creating', field: xp.current, by: -flags.cost }
+      - id: raise
+        kind: choice
+        sheet: proposed
+        repeat: { max: 60 }
+        options:
+          copies:
+            type: skill
+            where: >-
+              item.id == steps.power.picked
+                && (self.learning < 5 ? 1 : self.learning < 10 ? 2 : self.learning < 15 ? 4 : self.learning < 20 ? 8 : 16)
+                  <= (character.creating ? points.remaining : xp.current)
+        recommend: "'#done'"
+        changes:
+          - type: setState
+            entry: picked
+            key: learning
+            value: 'picked.self.learning < 0 ? picked.self.learning + 5 : picked.self.learning + 1'
+          - type: adjust
+            when: '!character.creating'
+            field: xp.current
+            by: '-(picked.self.learning < 5 ? 1 : picked.self.learning < 10 ? 2 : picked.self.learning < 15 ? 4 : picked.self.learning < 20 ? 8 : 16)'
+      - id: result
+        kind: outcome
+        result: "'learned'"
+        data: { cost: flags.cost }
+
+  # Activating an effect (section 2): a roll under the power's skill, at the effect's modifier,
+  # -I for a multiple or an area variant, -I for a precise one from 0 (the reference: a +I
+  # effect's precise variant is at -I, as the supplement lists them), -I per +5 shift on the TU
+  # (section 2.6), +I with a focus or trauma (section 3.4), and any other situation modifier. No
+  # human psion can use it below -II overall (section 2.7). Damage (precise: doubled) goes to the
+  # target, which resists as the effect says; a backlash goes to the psion.
+  - id: use-psi-effect
+    tags: [check]
+    available: '!character.creating'
+    params:
+      variant: { type: enum, values: [individual, multiple, area], default: individual }
+      precise: { type: boolean, default: false }
+      focus: { type: boolean, default: false }
+      shifts: { type: integer, default: 0, min: 0, max: 3 }
+      modifier: { type: integer, default: 0, min: -4, max: 4 }
+    results: [works, no-effect, backlash, too-hard]
+    steps:
+      - id: effect
+        kind: choice
+        options:
+          content:
+            type: psiEffect
+            where: >-
+              countCopies(copy.item == item.power) > 0
+                && (params.variant != 'multiple' || item.multiple)
+                && (params.variant != 'area' || item.area)
+                && (!params.precise || item.precise)
+        recommend: options[0]
+      - id: power
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              characteristic: "itemField(steps.effect.item.power, 'characteristic')"
+              learning: 'sumCopies(copy.state.learning, copy.item == steps.effect.item.power)'
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: >-
+                (flags.characteristic == @chars.pre ? chars.pre : flags.characteristic == @chars.wil ? chars.wil
+                  : flags.characteristic == @chars.end ? chars.end : flags.characteristic == @chars.wit ? chars.wit
+                  : chars.ins) + flags.learning
+              modifier: >-
+                (params.precise ? min(steps.effect.item.modifier, 0) - 1 : steps.effect.item.modifier)
+                  - (params.variant == 'individual' ? 0 : 1) - params.shifts + (params.focus ? 1 : 0)
+                  + params.modifier
+      - id: tooHard
+        kind: outcome
+        when: flags.modifier < -2
+        result: "'too-hard'"
+        data: { modifier: flags.modifier, score: flags.score }
+      - id: roll
+        kind: roll
+        tags: [psi]
+        better: low
+        bands: psi
+        parts:
+          - dice: 2d6!
+      # The backlash: -R D6* of psychic injuries to the psion.
+      - id: backlash
+        kind: roll
+        when: steps.roll.bandValue < 0
+        parts:
+          - dice: '(-steps.roll.bandValue)d6!'
+      - id: hurt
+        kind: action
+        when: steps.roll.bandValue < 0
+        use: take-damage
+        params:
+          kind: "'psychical'"
+          amount: steps.backlash.total
+      # The damage the effect deals, for the target: N or 2N D6*, plus the TU's effect bonus of the
+      # skill's score for some.
+      - id: damage
+        kind: roll
+        when: steps.roll.bandValue >= 1 && steps.effect.item.damage > 0
+        parts:
+          - dice: '(steps.effect.item.damage * steps.roll.bandValue)d6!'
+          - value: >-
+              steps.effect.item.effectBonus
+                ? (flags.score <= 0 ? -10 : flags.score >= 40 ? 90 + 5 * (flags.score - 40)
+                  : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][flags.score])
+                : 0
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+        data:
+          degree: steps.roll.bandValue
+          score: flags.score
+          modifier: flags.modifier
+          damage: 'has(steps.damage) ? max(0, steps.damage.total) * (params.precise ? 2 : 1) : 0'
+          backlash: 'has(steps.backlash) ? steps.backlash.total : 0'

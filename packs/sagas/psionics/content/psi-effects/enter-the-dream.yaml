@@ -1,0 +1,5 @@
+id: psi-effects.enter-the-dream
+type: psiEffect
+fields:
+  power: psi-powers.dream-walker
+  modifier: 0

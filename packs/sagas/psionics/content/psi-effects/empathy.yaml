@@ -1,0 +1,5 @@
+id: psi-effects.empathy
+type: psiEffect
+fields:
+  power: psi-powers.mind-sharing
+  modifier: 0

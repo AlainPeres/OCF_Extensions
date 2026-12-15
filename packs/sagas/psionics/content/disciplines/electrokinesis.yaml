@@ -1,0 +1,11 @@
+id: disciplines.electrokinesis
+type: discipline
+fields:
+  characteristic: chars.wil
+  powers:
+    - psi-powers.bioelectricity
+    - psi-powers.biomagnetism
+    - psi-powers.photomanipulation
+  connected:
+    - disciplines.electrokinesis
+    - disciplines.psychokinesis

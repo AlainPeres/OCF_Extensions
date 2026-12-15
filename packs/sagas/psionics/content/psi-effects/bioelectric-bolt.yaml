@@ -1,0 +1,9 @@
+id: psi-effects.bioelectric-bolt
+type: psiEffect
+fields:
+  power: psi-powers.bioelectricity
+  modifier: 1
+  damage: 2
+  effectBonus: true
+  multiple: true
+  area: true
