@@ -14,6 +14,9 @@ contentTypes:
       # A skill the character acquires apart, at a price of its own (an add-on's psionic power):
       # never on every sheet, only once bought.
       acquired: { type: boolean, default: false }
+      # A skill its pack raises with an action of its own after the creation (an add-on's spell,
+      # which needs a trainer unless natural): improve-skill leaves it out.
+      ownAdvancement: { type: boolean, default: false }
     state:
       # Learning level; a new skill starts at its initial level.
       learning: { type: integer, default: item.base, min: -15 }

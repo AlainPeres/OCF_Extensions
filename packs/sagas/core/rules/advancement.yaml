@@ -116,7 +116,7 @@ actions:
         kind: outcome
         when: >-
           countCopies(copy.type == 'skill' && copy.fields.techLevel <= universe.techLevel
-            && ceil([1, 2, 4, 8, 16][min(4, floor(max(copy.state.learning, 0) / 5))]
+            && !copy.fields.ownAdvancement && ceil([1, 2, 4, 8, 16][min(4, floor(max(copy.state.learning, 0) / 5))]
               / (params.trainer ? 2 : 1)) <= xp.current) == 0
         result: "'not-enough-points'"
       - id: skill
@@ -125,7 +125,7 @@ actions:
           copies:
             type: skill
             where: >-
-              item.techLevel <= universe.techLevel
+              item.techLevel <= universe.techLevel && !item.ownAdvancement
                 && ceil([1, 2, 4, 8, 16][min(4, floor(max(self.learning, 0) / 5))]
                   / (params.trainer ? 2 : 1)) <= xp.current
         prefer: -self.learning
