@@ -47,3 +47,25 @@ actions.use-psi-effect.results.no-effect.name: 'No effect'
 actions.use-psi-effect.results.backlash.name: 'Backlash'
 actions.use-psi-effect.results.too-hard.name: 'Beyond −II: impossible'
 actions.use-psi-effect.steps.effect.prompt: 'Effect'
+types.psiEffect.state.degree.name: Degree (R)
+types.psiEffect.state.score.name: Score activated at
+types.psiEffect.state.variant.name: Variant
+types.psiEffect.state.variant.values.individual.name: Individual
+types.psiEffect.state.variant.values.multiple.name: Multiple
+types.psiEffect.state.variant.values.area.name: Area
+types.psiEffect.state.rounds.name: 'Rounds left (0: by concentration)'
+constraints.psi-effects-end: The active psionic effects end on unconsciousness, death or confusion.
+fields.psi.active.name: Active psionic effects
+fields.psi.concentrating.name: Psionic effects kept by concentration
+actions.use-psi-effect.params.sustain.name: Keep it active (concentration)
+actions.use-psi-effect.params.timed.name: Keep it for its duration on the TU
+actions.end-psi-effect.name: End the effect
+actions.end-psi-effect.results.ended.name: Ended
+actions.psi-concentration.name: Concentration
+actions.psi-concentration.params.modifier.name: Modifier
+actions.psi-concentration.params.lost.name: Lost (unconscious, dead, confused)
+actions.psi-concentration.results.kept.name: Kept
+actions.psi-concentration.results.lost.name: Lost
+actions.psi-rounds-pass.name: Rounds pass
+actions.psi-rounds-pass.params.rounds.name: Rounds (3 s)
+actions.psi-rounds-pass.results.passed.name: Passed

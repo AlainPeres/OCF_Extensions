@@ -31,8 +31,30 @@ contentTypes:
       multiple: { type: boolean, default: false }
       area: { type: boolean, default: false }
       precise: { type: boolean, default: false }
+    # A copy is a lasting effect (section 2.3): its degree R, the score it was activated at (its
+    # range and duration on the TU), the variant used, and the rounds (3 s) left of its duration
+    # on the TU; 0 for an effect kept active while the psion concentrates instead.
+    state:
+      degree: { type: integer, default: 0 }
+      score: { type: integer, default: 0 }
+      variant: { type: enum, values: [individual, multiple, area], default: individual }
+      rounds: { type: integer, default: 0, min: 0 }
+    actions:
+      - use: end-psi-effect
+
+constraints:
+  # On unconsciousness, death or confusion, the active effects end (section 2.3).
+  - id: psi-effects-end
+    check: >-
+      countCopies(copy.type == 'psiEffect' && copy.state.rounds == 0) == 0
+        || !(state.unconscious || state.dead || state.confused || state.fainted)
+    data: {}
 
 fields:
+  # The lasting effects (copies of their effects): all, and those kept by concentration.
+  psi.active: { type: integer, formula: "countCopies(copy.type == 'psiEffect')" }
+  psi.concentrating:
+    { type: integer, formula: "countCopies(copy.type == 'psiEffect' && copy.state.rounds == 0)" }
   # The creation points spent buying powers (5 or 10 each); after the creation, a power is paid
   # with experience points.
   psi.purchase: { type: integer, input: true, default: 0, min: 0 }
@@ -138,6 +160,10 @@ actions:
       focus: { type: boolean, default: false }
       shifts: { type: integer, default: 0, min: 0, max: 3 }
       modifier: { type: integer, default: 0, min: -4, max: 4 }
+      # A lasting effect that works (section 2.3): kept active while the psion concentrates
+      # (sustain), or for its duration on the TU at the score (+5 a shift), counted in rounds.
+      sustain: { type: boolean, default: false }
+      timed: { type: boolean, default: false }
     results: [works, no-effect, backlash, too-hard]
     steps:
       - id: effect
@@ -208,12 +234,98 @@ actions:
                 ? (flags.score <= 0 ? -10 : flags.score >= 40 ? 90 + 5 * (flags.score - 40)
                   : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][flags.score])
                 : 0
+      - id: keep
+        kind: changes
+        when: (params.sustain || params.timed) && steps.roll.bandValue >= 1
+        changes:
+          - type: addItem
+            entry:
+              item: steps.effect.picked
+              state:
+                degree: steps.roll.bandValue
+                score: flags.score
+                variant: params.variant
+                rounds: >-
+                  params.sustain ? 0
+                    : floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][min(40, max(0, flags.score + 5 * params.shifts))] + 2) / 3)
       - id: result
         kind: outcome
         result: steps.roll.band
         data:
+          sustained: params.sustain && steps.roll.bandValue >= 1
+          timed: '!params.sustain && params.timed && steps.roll.bandValue >= 1'
           degree: steps.roll.bandValue
           score: flags.score
           modifier: flags.modifier
           damage: 'has(steps.damage) ? max(0, steps.damage.total) * (params.precise ? 2 : 1) : 0'
           backlash: 'has(steps.backlash) ? steps.backlash.total : 0'
+
+  # An active effect ends: the psion stops concentrating on it.
+  - id: end-psi-effect
+    tags: [psi]
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+      - id: result
+        kind: outcome
+        result: "'ended'"
+
+  # Concentration (section 2.3): on a strong disturbance (a wound, a grapple), a Mental Resistance
+  # roll (Will + its learning level) keeps the active effects; failed, they all end. Ending them
+  # all at once (unconsciousness, death, confusion) is the same action with lost.
+  - id: psi-concentration
+    tags: [psi, check]
+    available: psi.concentrating > 0
+    params:
+      modifier: { type: integer, default: 0 }
+      lost: { type: boolean, default: false }
+    results: [kept, lost]
+    steps:
+      - id: roll
+        kind: action
+        when: '!params.lost'
+        use: degree-roll
+        params:
+          score: 'chars.wil + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.mental-resistance)'
+          modifier: params.modifier
+      - id: end
+        kind: changes
+        when: params.lost || steps.roll.data.degree < 1
+        changes:
+          - { type: removeItem, copies: { type: psiEffect, where: self.rounds == 0 } }
+      - id: result
+        kind: outcome
+        result: "params.lost || steps.roll.data.degree < 1 ? 'lost' : 'kept'"
+        data: { effects: psi.concentrating }
+
+  # Time passes (rounds of 3 s): the effects with a duration count it down, and those it runs out
+  # end; those kept by concentration go on.
+  - id: psi-rounds-pass
+    tags: [psi]
+    available: psi.active > psi.concentrating
+    params:
+      rounds: { type: integer, default: 1, min: 1 }
+    results: [passed]
+    steps:
+      - id: ended
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ended: "countCopies(copy.type == 'psiEffect' && copy.state.rounds > 0 && copy.state.rounds <= params.rounds)"
+      - id: pass
+        kind: changes
+        changes:
+          - type: removeItem
+            copies: { type: psiEffect, where: self.rounds > 0 && self.rounds <= params.rounds }
+          - type: adjustState
+            copies: { type: psiEffect, where: self.rounds > params.rounds }
+            key: rounds
+            by: -params.rounds
+      - id: result
+        kind: outcome
+        result: "'passed'"
+        data: { rounds: params.rounds, ended: flags.ended }
