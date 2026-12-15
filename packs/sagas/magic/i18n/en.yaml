@@ -129,3 +129,12 @@ actions.mage-take-damage.params.melee.name: Close combat
 actions.mage-take-damage.results.taken.name: Taken
 actions.mage-take-damage.results.shock-failed.name: Shock roll failed
 actions.mage-take-damage.results.protected.name: Stopped by the magical protection
+actions.dispel-spell.name: Suppress magic
+actions.dispel-spell.params.score.name: The suppression spell's total
+actions.dispel-spell.params.modifier.name: Modifier (its difficulty and the options)
+actions.dispel-spell.params.opponentScore.name: The spell to cancel's score
+actions.dispel-spell.params.permanent.name: Suppress Permanent Magic
+actions.dispel-spell.params.targetPermanent.name: A permanent spell
+actions.dispel-spell.results.dispelled.name: Dispelled
+actions.dispel-spell.results.held.name: Held
+actions.dispel-spell.results.beyond.name: A permanent spell (Suppress Permanent Magic needed)

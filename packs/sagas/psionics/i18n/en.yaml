@@ -103,3 +103,7 @@ actions.psi-defend.results.rebounded.name: Sent back
 actions.psi-defend.results.redirected.name: Redirected
 actions.psi-defend.results.hit.name: Not stopped
 actions.psi-defend.results.too-hard.name: Too hard
+fields.psi.dazed.name: Dazed (rounds at -I)
+actions.psi-dazed.name: Dazed
+actions.psi-dazed.params.rounds.name: Rounds (the effect's R)
+actions.psi-dazed.results.dazed.name: Dazed

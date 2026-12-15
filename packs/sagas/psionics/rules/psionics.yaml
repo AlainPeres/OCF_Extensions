@@ -61,6 +61,8 @@ constraints:
     data: {}
 
 fields:
+  # Dazed (Daze, a fit of dementia): -I for these rounds, and trouble remembering them.
+  psi.dazed: { type: integer, input: true, default: 0, min: 0 }
   # The lasting effects (copies of their effects): all, and those kept by concentration.
   psi.active: { type: integer, formula: "countCopies(copy.type == 'psiEffect')" }
   # A null field of the psion's own that affects them (-II to any psionic activity).
@@ -357,7 +359,7 @@ actions:
   # end; those kept by concentration go on.
   - id: psi-rounds-pass
     tags: [psi]
-    available: psi.active > 0
+    available: psi.active > 0 || psi.dazed > 0
     params:
       rounds: { type: integer, default: 1, min: 1 }
     results: [passed]
@@ -386,6 +388,7 @@ actions:
           - type: adjust
             field: sagas-core:injury.physical
             by: -min(injury.physical, max(0, flags.regen - stun.physical))
+          - { type: adjust, field: psi.dazed, by: '-min(psi.dazed, params.rounds)' }
           - type: removeItem
             copies: { type: psiEffect, where: self.rounds > 0 && self.rounds <= params.rounds }
           - type: adjustState
@@ -396,6 +399,23 @@ actions:
         kind: outcome
         result: "'passed'"
         data: { rounds: params.rounds, ended: flags.ended, regenerated: flags.regen }
+
+  # Dazed by a psionic effect not resisted (Daze, or a fit of dementia after a failed Mental
+  # Resistance roll): -I for N rounds, N the effect's R; the longer of two dazes holds.
+  - id: psi-dazed
+    tags: [psi, health]
+    params:
+      rounds: { type: integer, default: 1, min: 1 }
+    results: [dazed]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: psi.dazed, value: 'max(psi.dazed, params.rounds)' }
+      - id: result
+        kind: outcome
+        result: "'dazed'"
+        data: { rounds: 'max(psi.dazed, params.rounds)' }
 
   # Defending against a direct psionic attack (section 2.8), as a defensive action: a parry with
   # any psionic power held, or a Mental Barrier effect (Psi wall +I, Rebound 0: sent back,

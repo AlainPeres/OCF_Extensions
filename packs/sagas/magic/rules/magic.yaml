@@ -641,6 +641,39 @@ actions:
           against: flags.against
           intensityDegree: 'has(steps.theirs) ? steps.theirs.data.degree : 0'
 
+  # Suppress Magic and Suppress Permanent Magic: an opposition between the caster's spell (its
+  # total, the difficulty in the modifier) and the spell to cancel (its score). Suppress Magic
+  # cannot cancel a permanent spell; neither works on curses or possessions (the referee's).
+  - id: dispel-spell
+    tags: [check, spell]
+    params:
+      score: { type: integer }
+      modifier: { type: integer, default: 0 }
+      opponentScore: { type: integer, default: 0, min: 0 }
+      permanent: { type: boolean, default: false }
+      targetPermanent: { type: boolean, default: false }
+    results: [dispelled, held, beyond]
+    steps:
+      - id: mine
+        kind: action
+        when: params.permanent || !params.targetPermanent
+        use: degree-roll
+        params: { score: params.score, modifier: params.modifier }
+      - id: theirs
+        kind: action
+        when: params.permanent || !params.targetPermanent
+        use: degree-roll
+        params: { score: params.opponentScore }
+      - id: result
+        kind: outcome
+        result: >-
+          !params.permanent && params.targetPermanent ? 'beyond'
+            : steps.mine.data.degree >= 1 && steps.mine.data.degree > steps.theirs.data.degree
+              ? 'dispelled' : 'held'
+        data:
+          degree: 'has(steps.mine) ? steps.mine.data.degree : 0'
+          opponentDegree: 'has(steps.theirs) ? steps.theirs.data.degree : 0'
+
   # Damage for a mage: the magical protection's barrier absorbs it first (its points go down,
   # the spell ends when they run out), then sagas-core's take-damage. A fire or cold armor
   # returns double the damage to a close combat attacker.
