@@ -752,6 +752,13 @@ const packFor = (character: Any, pack?: string): string => {
   if (!id) throw new Error('the character names no pack');
   return id;
 };
+/**
+ * The ruleset a character is computed with: its last pack, which loads the packs it depends on (an
+ * add-on such as sagas-psionics after sagas-core), else the pack given. The values keep the
+ * prefix of every pack but packFor's.
+ */
+const rulesetFor = (character: Any, pack?: string): string =>
+  (character?.packs ?? []).at(-1)?.id ?? packFor(character, pack);
 
 /**
  * The sheet as a page of a game's own uses it: values without the pack's prefix, the copies'
@@ -760,7 +767,7 @@ const packFor = (character: Any, pack?: string): string => {
  */
 export function computeFor(character: Any, pack?: string) {
   const id = packFor(character, pack);
-  const L = loadPack(id);
+  const L = loadPack(rulesetFor(character, pack));
   const s: Any = computeSheet(L.ruleset, character);
   const values: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(s.values ?? {}) as Any)
@@ -782,7 +789,7 @@ export function computeFor(character: Any, pack?: string) {
  * hyphens: sagas-core-skills-dodge): older files named them freely ("dodge").
  */
 export function adoptStandardIds(character: Any, pack?: string) {
-  const L = loadPack(packFor(character, pack));
+  const L = loadPack(rulesetFor(character, pack));
   const s: Any = computeSheet(L.ruleset, character);
   const entryOf = new Map((s.standardCopies ?? []).map((x: Any) => [x.item, x.entry]));
   for (const c of character.features ?? []) {
@@ -800,7 +807,7 @@ export function adoptStandardIds(character: Any, pack?: string) {
  * their dice, band and degree.
  */
 export function actFor(character: Any, input: Any, pack?: string) {
-  const L = loadPack(packFor(character, pack));
+  const L = loadPack(rulesetFor(character, pack));
   const run = input.answers?.length ? { ...input, policy: { choices: 'pause' } } : input;
   let r: Any = startAction(L.ruleset, character, run);
   for (let n = 0; r.status === 'paused' && n < 100; n++) {
