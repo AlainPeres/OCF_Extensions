@@ -24,6 +24,14 @@ contentTypes:
       divisor: { type: integer, default: 1, min: 1 }
       maxUnits: { type: integer, default: 0, min: 0 }
       priceGiven: { type: boolean, default: true }
+      # An attack power in play: the score its attack rolls under (Close or Ranged Combat,
+      # Presence, Instinct); with a damage per unit, a damage roll of the degree's dice (at most
+      # dmax, 0: no cap) plus the units' damage; what the target resists with; the damage's kind.
+      attack: { type: enum, values: [none, cco, rco, pre, ins], default: none }
+      damagePerUnit: { type: integer, default: 0, min: 0 }
+      dmax: { type: integer, default: 0, min: 0 }
+      defense: { type: enum, values: [none, physical, mental], default: none }
+      damageKind: { type: enum, values: [physical, psychical], default: physical }
     state:
       # The intensity bought, the attributes' modifier (summed), and what the power is chosen for
       # (a sense, a characteristic, a kind of matter, a set price…).
@@ -39,6 +47,22 @@ contentTypes:
         formula: >-
           round((item.base + item.perUnit * self.units / item.divisor) * (10 + max(-8, self.modifier)) / 10)
             + self.price
+    # An attack power is used as sagas-core's weapons are: the degree roll at its score, then the
+    # damage roll (the degree's dice, at most its DMAX, plus its units' damage; Strength's bonus
+    # for a contact weapon).
+    actions:
+      - use: natural-attack
+        available: "item.attack != 'none'"
+        params:
+          score: >-
+            item.attack == 'cco' ? sec.cco : item.attack == 'rco' ? sec.rco
+              : item.attack == 'pre' ? chars.pre : chars.ins
+      - use: damage
+        available: item.damagePerUnit > 0
+        params:
+          weaponBonus: item.damagePerUnit * self.units
+          melee: "item.attack == 'cco'"
+          dmax: item.dmax
 
   # An advantage or a disadvantage: its price (a variable one's is the copy's, from minPrice to
   # maxPrice; a limited secondary characteristic's 5 × (8 − the limit)). An advantage costs hero
@@ -92,7 +116,7 @@ constraints:
     data: {}
 
 fields:
-  # The hero's points (50; the referee may change them): spent on powers (supers.purchase) and on
+  # The hero's points (50 as a guide: the referee sets them, with set-hero-points): spent on powers (supers.purchase) and on
   # characteristics and skills (supers.boost). After the creation, all is paid with experience.
   supers.points: { type: integer, input: true, default: 50, min: 0 }
   supers.purchase: { type: integer, input: true, default: 0, min: 0 }
@@ -319,6 +343,24 @@ actions:
       - id: result
         kind: outcome
         result: "'raised'"
+
+  # The hero's points: 50 is only a guide, the referee chooses the campaign's value. While
+  # creating, before or after spending them (spending more than the new value is flagged).
+  - id: set-hero-points
+    tags: [creation]
+    available: character.creating
+    params:
+      points: { type: integer, default: 50, min: 0 }
+    results: [set]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: supers.points, value: params.points }
+      - id: result
+        kind: outcome
+        result: "'set'"
+        data: { points: params.points }
 
   # An advantage (for hero points) or a disadvantage (giving them), while creating: its price for a
   # variable one, the secondary characteristic and its limit for a limited one, and what it is

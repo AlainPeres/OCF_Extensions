@@ -5,3 +5,7 @@ fields:
   rank: intermediate
   base: 20
   perUnit: 1
+  attack: pre
+  damagePerUnit: 1
+  defense: mental
+  damageKind: psychical

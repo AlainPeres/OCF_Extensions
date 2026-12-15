@@ -4,3 +4,6 @@ fields:
   family: attack
   rank: minor
   perUnit: 1
+  attack: cco
+  damagePerUnit: 1
+  dmax: 4

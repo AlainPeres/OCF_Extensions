@@ -5,3 +5,5 @@ fields:
   rank: major
   base: 20
   perUnit: 5
+  attack: ins
+  defense: physical

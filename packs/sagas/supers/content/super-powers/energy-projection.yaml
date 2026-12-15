@@ -5,3 +5,6 @@ fields:
   rank: intermediate
   base: 10
   perUnit: 3
+  attack: rco
+  damagePerUnit: 2
+  dmax: 4

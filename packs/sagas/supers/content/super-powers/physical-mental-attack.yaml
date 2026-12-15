@@ -5,3 +5,7 @@ fields:
   rank: intermediate
   base: 10
   perUnit: 2
+  attack: pre
+  damagePerUnit: 1
+  dmax: 4
+  defense: physical

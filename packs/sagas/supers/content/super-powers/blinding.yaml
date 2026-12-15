@@ -5,3 +5,5 @@ fields:
   rank: intermediate
   base: 10
   perUnit: 5
+  attack: rco
+  defense: physical

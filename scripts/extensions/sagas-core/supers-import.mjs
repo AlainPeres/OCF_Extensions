@@ -356,6 +356,27 @@ function describe(heading) {
   );
 }
 
+// How an attack power is used in play: the score its attack rolls under (a secondary
+// characteristic, Presence or Instinct), the damage per unit added to the degree's dice (DMAX 4,
+// "4D" in the supplement), what the target resists with, and the damage's kind.
+const ATTACKS = {
+  'energy-projection': { attack: 'rco', damagePerUnit: 2, dmax: 4 },
+  'contact-weapon': { attack: 'cco', damagePerUnit: 1, dmax: 4 },
+  'physical-mental-attack': { attack: 'pre', damagePerUnit: 1, dmax: 4, defense: 'physical' },
+  'psychic-mental-attack': {
+    attack: 'pre',
+    damagePerUnit: 1,
+    dmax: 4,
+    defense: 'mental',
+    damageKind: 'psychical',
+  },
+  // The damage, divided by 3, goes to the target's Will.
+  control: { attack: 'pre', damagePerUnit: 1, defense: 'mental', damageKind: 'psychical' },
+  'transformation-of-the-living': { attack: 'ins', defense: 'physical' },
+  immobilization: { attack: 'rco' },
+  blinding: { attack: 'rco', defense: 'physical' },
+};
+
 rmSync(`${PACK}/content/super-powers`, { recursive: true, force: true });
 mkdirSync(`${PACK}/content/super-powers`, { recursive: true });
 rmSync(`${PACK}/content/traits`, { recursive: true, force: true });
@@ -372,6 +393,7 @@ for (const [name, family, rank, base, perUnit, _unit, o = {}] of POWERS) {
   if (o.max) fields.maxUnits = o.max;
   if (o.divisor) fields.divisor = o.divisor;
   if (o.none) fields.priceGiven = false;
+  Object.assign(fields, ATTACKS[id] ?? {});
   const item = { id: `super-powers.${id}`, type: 'power', fields };
   if (o.effects) item.effects = o.effects;
   writeFileSync(`${PACK}/content/super-powers/${id}.yaml`, stringify(item, { lineWidth: 0 }));

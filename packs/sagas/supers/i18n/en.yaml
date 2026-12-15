@@ -16,12 +16,27 @@ types.power.fields.perUnit.name: Price per unit
 types.power.fields.maxUnits.name: Most units
 types.power.fields.divisor.name: Units per price unit
 types.power.fields.priceGiven.name: Price given by the supplement
+types.power.fields.attack.name: Attack score
+types.power.fields.attack.values.none.name: None
+types.power.fields.attack.values.cco.name: Close Combat
+types.power.fields.attack.values.rco.name: Ranged Combat
+types.power.fields.attack.values.pre.name: Presence
+types.power.fields.attack.values.ins.name: Instinct
+types.power.fields.damagePerUnit.name: Damage per unit
+types.power.fields.dmax.name: DMAX
+types.power.fields.defense.name: Resisted with
+types.power.fields.defense.values.none.name: Nothing
+types.power.fields.defense.values.physical.name: Physical Resistance
+types.power.fields.defense.values.mental.name: Mental Resistance
+types.power.fields.damageKind.name: Damage
+types.power.fields.damageKind.values.physical.name: Physical
+types.power.fields.damageKind.values.psychical.name: Psychical
 types.power.state.units.name: Intensity (units)
 types.power.state.modifier.name: Attributes' modifier
 types.power.state.specialty.name: Chosen for
 types.power.state.price.name: Extra price
 types.power.computed.cost.name: Price
-fields.supers.points.name: Super powers points
+fields.supers.points.name: "Hero's points (50 as a guide)"
 fields.supers.purchase.name: Hero's points spent on powers
 fields.supers.boost.name: Hero's points spent on characteristics and skills
 fields.supers.remaining.name: Hero's points left
@@ -89,6 +104,9 @@ fields.supers.traits.name: Hero's points for advantages, less disadvantages
 constraints.trait-price-range: 'A chosen price outside its range.'
 constraints.limited-secondary: 'A limited secondary characteristic above its limit.'
 constraints.normal-hero: 'Normal: no super powers, characteristics at 20 at most, Speed at 16.'
+actions.set-hero-points.name: "Set the hero's points"
+actions.set-hero-points.params.points.name: "Hero's points (50 as a guide)"
+actions.set-hero-points.results.set.name: 'Set'
 actions.take-trait.name: 'Take an advantage or a disadvantage'
 actions.take-trait.params.price.name: 'Price (when chosen)'
 actions.take-trait.params.secondary.name: 'Secondary characteristic (when limited)'
