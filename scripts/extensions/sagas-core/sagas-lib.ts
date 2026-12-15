@@ -117,6 +117,8 @@ const supers = {
     dmax: 0,
     defense: 'none',
     damageKind: 'physical',
+    concentration: false,
+    regenerates: 'none',
   }),
   traits: supRead('traits', {
     price: 0,

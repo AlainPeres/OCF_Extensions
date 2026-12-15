@@ -665,7 +665,15 @@
               >+5 shifts
               <input type="number" id="psiShifts" min="0" max="3" value="0" style="width: 4em"
             /></label>
+            <label title="When it works, the effect stays active while the psion concentrates"
+              ><input type="checkbox" id="psiSustain" /> Keep it active</label
+            >
+            <label
+              title="When it works, the effect lasts its duration on the TU at the score (+5 a shift), counted in rounds"
+              ><input type="checkbox" id="psiTimed" /> Keep it for its duration</label
+            >
           </div>
+          <div id="psiActive" style="margin-bottom: 8px"></div>
           <table>
             <thead>
               <tr>
@@ -715,6 +723,8 @@
             ></select>
             <button id="supCharUp" class="roll">+1 (XP)</button>
           </div>
+          <div id="supProt" class="muted" style="margin-top: 8px"></div>
+          <div id="supConc" style="margin-top: 8px"></div>
           <div id="supTraits" class="muted" style="margin-top: 8px"></div>
         </section>
         <h2 class="theme" id="theme-combat">Combat</h2>
@@ -847,6 +857,14 @@
                 ><input type="checkbox" id="dmgIgnore" /> Ignores armor</label
               >
             </span>
+            <span id="supDmg" class="row" hidden>
+              <label title="A force field doesn't protect in close combat"
+                ><input type="checkbox" id="dmgMelee" /> Close combat</label
+              >
+              <label title="Mental armor removes a mental attack's damage"
+                ><input type="checkbox" id="dmgMental" /> Mental attack</label
+              >
+            </span>
             <button class="bad" id="btnTake">Take damage</button>
           </div>
           <div class="form">
@@ -872,6 +890,18 @@
             <label>Heal <input type="number" id="healAmount" value="5" min="1" /></label>
             <button id="btnHealPhys">physical injuries</button>
             <button id="btnHealPsy">psychical injuries</button>
+          </div>
+          <div class="form" id="timeRow" hidden>
+            <strong>Time</strong>
+            <label title="A round is 3 seconds; 20 a minute, 300 a quarter of an hour"
+              >Rounds <input type="number" id="roundsN" value="1" min="1"
+            /></label>
+            <button
+              id="btnRounds"
+              title="Psionic effects with a duration count it down; regeneration recovers its points each round; absorption's power points run out after 15 minutes"
+            >
+              Rounds pass
+            </button>
           </div>
           <div class="form">
             <strong>First aid received</strong>
@@ -1579,6 +1609,8 @@
             `<div class="line">Damage dealt: <span class="result">${o.data.damage}</span>${capped}</div>`,
           );
         }
+        if (o?.data && 'rest' in o.data && (o.data.field || o.data.mental || o.data.absorption))
+          lines.push(`<div class="line muted">${protLine(o.data)}</div>`);
         if (o?.result === 'taken' || o?.result === 'shock-failed') {
           if (o.data.absorbed)
             lines.push(`<div class="line muted">Protection absorbed ${o.data.absorbed}</div>`);
@@ -1621,6 +1653,23 @@
             `<span class="result failure">Too hard</span>: modifier ${roman(d.modifier)}, below −II`,
         }[o?.result];
         if (psi) lines.push(`<div class="line">${psi(o.data ?? {})}</div>`);
+        if (o?.result === 'works' && o.data?.sustained)
+          lines.push('<div class="line">Kept active while concentrating.</div>');
+        if (o?.result === 'works' && o.data?.timed)
+          lines.push('<div class="line">Kept for its duration on the TU.</div>');
+        // Concentration, active effects and powers, regeneration.
+        const held = {
+          ended: () => 'Ended.',
+          kept: () => '<span class="result success">Concentration kept</span>',
+          lost: () => '<span class="result failure">Concentration lost</span>: all end.',
+          on: () => 'On (concentration).',
+          off: () => 'Off.',
+          regenerated: (d) => `${d.points} damage recovered, injuries first.`,
+          passed: (d) =>
+            `${d.rounds} round(s) pass${d.ended ? ` · ${d.ended} effect(s) ended` : ''}${d.physical || d.psychical ? ` · regenerated ${[d.physical ? `${d.physical} physical` : '', d.psychical ? `${d.psychical} psychical` : ''].filter(Boolean).join(', ')}` : ''}.`,
+          protected: () => '<span class="result success">All stopped by the protections.</span>',
+        }[o?.result];
+        if (held) lines.push(`<div class="line">${held(o.data ?? {})}</div>`);
         if (o?.result === 'works' && o.data?.score !== undefined)
           lines.push(
             `<div class="line muted">${esc(psiReach(o.data.score, opts, o.data.degree))}</div>`,
@@ -1772,6 +1821,8 @@
         renderSkills();
         renderPsionics();
         renderSupers();
+        $('supDmg').hidden = !isSup();
+        $('timeRow').hidden = !isPsi() && !isSup();
         renderProgression();
 
         // Protections carried: worn ones count (the pack adds them up).
@@ -2015,9 +2066,61 @@
       const PSI = () => D.psionics.pack;
       const isPsi = () => (ch?.packs ?? []).some((p) => p.id === PSI());
       const RESISTED = { none: '—', mental: 'Mental Resistance', physical: 'Physical Resistance' };
+      // The effects kept active (copies of their effects), with what ends them: a concentration
+      // roll on a strong disturbance, all at once on unconsciousness, death or confusion.
+      function renderPsiActive() {
+        const box = $('psiActive');
+        box.replaceChildren();
+        const active = (ch.features ?? []).filter((f) =>
+          D.psionics.effects.some((e) => e.id === f.item),
+        );
+        if (!active.length) return;
+        const conc = active.filter((f) => !(f.state?.rounds > 0));
+        const head = document.createElement('div');
+        head.innerHTML = `<b>Active</b>: ${active.length} effect(s)${conc.length ? ` · ${conc.length} by concentration, only a Reflex Dodge beside them ` : ' '}`;
+        if (conc.length)
+          head.append(
+            rollButton(
+              () =>
+                check('Concentration (Mental Resistance)', {
+                  action: { id: `${PSI()}:psi-concentration` },
+                }),
+              'A strong disturbance (a wound, a grapple): Mental Resistance, or they all end',
+            ),
+            ' ',
+          );
+        const all = Object.assign(document.createElement('button'), {
+          className: 'roll',
+          textContent: 'End all',
+          title: 'Unconscious, dead or confused: every effect kept by concentration ends',
+        });
+        all.onclick = () =>
+          act('Concentration lost', {
+            action: { id: `${PSI()}:psi-concentration` },
+            params: { lost: true },
+          });
+        if (conc.length) head.append(all);
+        box.append(head);
+        for (const f of active) {
+          const e = D.psionics.effects.find((x) => x.id === f.item);
+          const line = document.createElement('div');
+          line.className = 'muted';
+          const st = f.state ?? {};
+          line.textContent = `${e.name} · R ${roman(st.degree ?? 0)} · ${st.rounds > 0 ? `${st.rounds} round(s) left · ` : 'concentration · '}${psiReach(st.score ?? 0, { variant: st.variant }, st.degree ?? 0).replace(' (or while concentrating)', '')} `;
+          const end = Object.assign(document.createElement('button'), {
+            className: 'roll',
+            textContent: 'End',
+          });
+          end.onclick = () =>
+            act(`${e.name}: ended`, { action: { id: `${PSI()}:end-psi-effect`, entry: f.id } });
+          line.append(end);
+          box.append(line);
+        }
+      }
       function renderPsionics() {
         $('secPsi').hidden = !isPsi();
         if (!isPsi()) return;
+        renderPsiActive();
         const held = new Set((ch.features ?? []).map((f) => f.item));
         const variant = $('psiVariant').value;
         const precise = $('psiPrecise').checked;
@@ -2069,6 +2172,8 @@
           focus: $('psiFocus').checked,
           shifts: Math.min(3, Math.max(0, Number($('psiShifts').value) || 0)),
           modifier: o.modifier,
+          sustain: $('psiSustain').checked,
+          timed: $('psiTimed').checked,
         };
         const extra = [
           params.variant !== 'individual' ? $('psiVariant').selectedOptions[0].textContent : '',
@@ -2114,6 +2219,15 @@
             (10 + Math.max(-8, st.modifier ?? 0))) /
             10,
         ) + (st.price ?? 0);
+      // What a hero's protections stopped (hero-take-damage).
+      const protLine = (d) =>
+        [
+          d.field ? `force field stopped ${d.field}${d.broken ? ' and broke (off)' : ''}` : '',
+          d.mental ? `mental armor removed ${d.mental}` : '',
+          d.absorption ? `absorption took ${d.absorption}` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
       const basePrice = (v) => (v <= 5 ? 3 : v <= 10 ? 6 : v <= 15 ? 12 : v <= 20 ? 24 : 48);
       function renderSupers() {
         $('secSup').hidden = !isSup();
@@ -2147,12 +2261,78 @@
               });
             tr.children[5].append(b);
           }
+          if (it.fields.concentration) {
+            const on = !!st.active;
+            const b = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: on ? '● On' : '○ Off',
+              title: 'Needs concentration: switch on or off',
+            });
+            b.onclick = () =>
+              act(`${it.name}: ${on ? 'off' : 'on'}`, {
+                action: { id: `${SUP()}:switch-power`, entry: feat.id },
+              });
+            tr.children[5].append(' ', b);
+          }
+          if (it.fields.regenerates && it.fields.regenerates !== 'none') {
+            const b = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: `Regenerate ${st.units ?? 0}`,
+              title: `A round: ${st.units ?? 0} ${it.fields.regenerates} damage recovered, injuries first`,
+            });
+            b.onclick = () =>
+              act(`${it.name}: a round`, {
+                action: { id: `${SUP()}:regenerate`, entry: feat.id },
+              });
+            tr.children[5].append(' ', b);
+          }
           if (it.fields.attack !== 'none')
             tr.children[5].append(
               ' ',
               rollButton(() => superAttack(feat), "Attack: 2d6* under the power's score"),
             );
           body.append(tr);
+        }
+        const sv = (k) => V(`${SUP()}:supers.${k}`) ?? 0;
+        const ab = powers.find((f) => supPower(f.item)?.fields.protects === 'absorption');
+        $('supProt').textContent = [
+          sv('field') ? `Force field on: protection ${sv('field')} (ranged)` : '',
+          sv('absorbs') ? `Absorbs ${sv('absorbs')} a physical attack` : '',
+          sv('powerPoints')
+            ? `${sv('powerPoints')} temporary power point(s), ${ab?.state?.absorbedRounds ?? 0} round(s) left`
+            : '',
+          sv('mentalArmor') ? `Mental armor ${sv('mentalArmor')}` : '',
+          sv('regenPhysical') ? `Regenerates ${sv('regenPhysical')} physical a round` : '',
+          sv('regenPsychical') ? `Regenerates ${sv('regenPsychical')} psychical a round` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        const conc = $('supConc');
+        conc.replaceChildren();
+        const on = powers.filter((f) => f.state?.active);
+        if (on.length) {
+          conc.innerHTML = `<b>On by concentration</b>: ${on.map((f) => esc(supPower(f.item).name)).join(', ')} · only a Reflex Dodge beside them `;
+          conc.append(
+            rollButton(
+              () =>
+                check('Concentration (Mental Resistance)', {
+                  action: { id: `${SUP()}:supers-concentration` },
+                }),
+              'A strong disturbance (a wound, a grapple): Mental Resistance, or they all go off',
+            ),
+            ' ',
+          );
+          const all = Object.assign(document.createElement('button'), {
+            className: 'roll',
+            textContent: 'All off',
+            title: 'Unconscious, dead or confused: every power goes off',
+          });
+          all.onclick = () =>
+            act('Concentration lost', {
+              action: { id: `${SUP()}:supers-concentration` },
+              params: { lost: true },
+            });
+          conc.append(all);
         }
         const sel = $('supPower');
         const was = sel.value;
@@ -2523,10 +2703,35 @@ Which suffix?`,
             else if (params.armorPiercing) notes.push(`armor piercing ${params.armorPiercing}`);
           }
           if (stun) notes.push('stun');
+          // A hero's protections first (force field, absorption, mental armor).
+          if (isSup()) {
+            params.melee = $('dmgMelee').checked;
+            params.mental = $('dmgMental').checked;
+            if (params.melee) notes.push('close combat');
+            if (params.mental) notes.push('mental attack');
+          }
           act(`Takes ${amount} ${kind} damage${notes.length ? ` (${notes.join(', ')})` : ''}`, {
-            action: { id: P('take-damage') },
+            action: { id: isSup() ? `${SUP()}:hero-take-damage` : P('take-damage') },
             params,
           });
+        };
+        $('btnRounds').onclick = async () => {
+          if (!ch) return toast('Load a character first');
+          const rounds = Math.max(1, Number($('roundsN').value) || 1);
+          const timed = (ch.features ?? []).some(
+            (f) => f.state?.rounds > 0 && D.psionics.effects.some((e) => e.id === f.item),
+          );
+          if (isPsi() && timed)
+            await act(`${rounds} round(s) pass`, {
+              action: { id: `${PSI()}:psi-rounds-pass` },
+              params: { rounds },
+            });
+          else if (isSup())
+            await act(`${rounds} round(s) pass`, {
+              action: { id: `${SUP()}:supers-rounds-pass` },
+              params: { rounds },
+            });
+          else toast('Nothing counts rounds down');
         };
         $('btnRest').onclick = () =>
           ch
