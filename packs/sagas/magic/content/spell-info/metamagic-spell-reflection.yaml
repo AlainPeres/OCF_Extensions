@@ -1,0 +1,6 @@
+id: spell-info.metamagic-spell-reflection
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-spell-reflection
+  difficulty: 2

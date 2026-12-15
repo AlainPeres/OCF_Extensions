@@ -1,0 +1,7 @@
+id: spell-info.light-ray-of-light
+type: spellInfo
+fields:
+  domain: domains.light
+  spell: spells.light-ray-of-light
+  difficulty: 2
+  damage: intensity

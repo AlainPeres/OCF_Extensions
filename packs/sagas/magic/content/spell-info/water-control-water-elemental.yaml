@@ -1,0 +1,6 @@
+id: spell-info.water-control-water-elemental
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-control-water-elemental
+  difficulty: 2

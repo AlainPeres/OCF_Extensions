@@ -1,0 +1,7 @@
+id: spell-info.healing-heal-psychic-wounds
+type: spellInfo
+fields:
+  domain: domains.healing
+  spell: spells.healing-heal-psychic-wounds
+  difficulty: 2
+  heals: psychical

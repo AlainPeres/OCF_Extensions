@@ -1,0 +1,6 @@
+id: spell-info.darkness-create
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-create
+  difficulty: 2

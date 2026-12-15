@@ -1,0 +1,6 @@
+id: spell-info.darkness-invisibility-in-shadows
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-invisibility-in-shadows
+  difficulty: 1

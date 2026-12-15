@@ -1,0 +1,6 @@
+id: spell-info.necromancy-animate-dead-organic-matter
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-animate-dead-organic-matter
+  difficulty: 3

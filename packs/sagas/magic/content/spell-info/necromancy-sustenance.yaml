@@ -1,0 +1,6 @@
+id: spell-info.necromancy-sustenance
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-sustenance
+  difficulty: 1

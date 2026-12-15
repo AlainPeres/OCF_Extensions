@@ -1,0 +1,15 @@
+id: domains.divination
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.divination-precognition
+    - spells.divination-retrocognition
+    - spells.divination-danger-sense
+    - spells.divination-detect-living
+    - spells.divination-temporal-alteration
+    - spells.divination-clairvoyance
+    - spells.divination-clairaudience
+    - spells.divination-luck
+    - spells.divination-bad-luck
+    - spells.divination-natal-chart-horoscope

@@ -1,0 +1,7 @@
+id: spell-info.transformation-polymorph-other-into-animal
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-polymorph-other-into-animal
+  difficulty: 3
+  resistance: physical

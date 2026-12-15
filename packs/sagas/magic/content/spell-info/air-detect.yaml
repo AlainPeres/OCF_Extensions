@@ -1,0 +1,6 @@
+id: spell-info.air-detect
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-detect
+  difficulty: 0

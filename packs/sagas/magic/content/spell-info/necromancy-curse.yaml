@@ -1,0 +1,7 @@
+id: spell-info.necromancy-curse
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-curse
+  difficulty: 4
+  resistance: mental

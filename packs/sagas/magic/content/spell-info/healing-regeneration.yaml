@@ -1,0 +1,6 @@
+id: spell-info.healing-regeneration
+type: spellInfo
+fields:
+  domain: domains.healing
+  spell: spells.healing-regeneration
+  difficulty: 2

@@ -1,0 +1,71 @@
+pack.name: SagaS Magic
+tags.spell.name: Spell
+types.domain.name: Magic domain
+types.domain.fields.characteristic.name: Characteristic
+types.domain.fields.spells.name: Spells
+types.domain.fields.free.name: Usable by all
+types.domain.state.natural.name: Natural
+types.spellInfo.name: Spell
+types.spellInfo.fields.domain.name: Domain
+types.spellInfo.fields.spell.name: Skill
+types.spellInfo.fields.difficulty.name: Difficulty
+types.spellInfo.fields.ritual.name: Ritual
+types.spellInfo.fields.damage.name: Damage
+types.spellInfo.fields.damage.values.none.name: '—'
+types.spellInfo.fields.damage.values.intensity.name: The degree's dice + the intensity's effect bonus
+types.spellInfo.fields.damage.values.fixed.name: The degree's dice + a fixed bonus
+types.spellInfo.fields.bonus.name: Damage bonus
+types.spellInfo.fields.dmax.name: Maximum effect dice (DMAX)
+types.spellInfo.fields.damageKind.name: Damage kind
+types.spellInfo.fields.damageKind.values.physical.name: Physical
+types.spellInfo.fields.damageKind.values.psychical.name: Psychic
+types.spellInfo.fields.damageKind.values.both.name: Physical and psychic
+types.spellInfo.fields.resistance.name: Resisted with
+types.spellInfo.fields.resistance.values.none.name: '—'
+types.spellInfo.fields.resistance.values.mental.name: Mental Resistance
+types.spellInfo.fields.resistance.values.physical.name: Physical Resistance
+types.spellInfo.fields.armor.name: Armor while it lasts
+types.spellInfo.fields.heals.name: Heals
+types.spellInfo.fields.heals.values.none.name: '—'
+types.spellInfo.fields.heals.values.physical.name: Physical damage
+types.spellInfo.fields.heals.values.psychical.name: Psychic damage
+types.spellInfo.state.degree.name: Degree (R)
+types.spellInfo.state.intensity.name: Intensity (TU)
+types.spellInfo.state.rounds.name: Rounds left
+fields.magic.purchase.name: Creation points spent on magic domains
+fields.magic.domains.name: Magic domains bought
+fields.magic.natural.name: Natural mage
+fields.magic.active.name: Lasting spells
+bands.magic.cast.name: Cast
+bands.magic.miscast.name: Failed (energy spent)
+actions.learn-magic-domain.name: Buy a magic domain
+actions.learn-magic-domain.params.natural.name: Natural (10 points; otherwise 5)
+actions.learn-magic-domain.steps.domain.prompt: Which domain?
+actions.learn-magic-domain.results.learned.name: Bought
+actions.learn-magic-domain.results.not-enough-points.name: Not enough points
+actions.learn-spell.name: Write a spell on the sheet (at -15)
+actions.learn-spell.steps.spell.prompt: Which spell?
+actions.learn-spell.results.learned.name: Written
+actions.improve-spell.name: Improve a spell (a trainer needed unless natural)
+actions.improve-spell.params.trainer.name: With a trainer (a master or a grimoire; half price)
+actions.improve-spell.steps.spell.prompt: Which spell?
+actions.improve-spell.results.improved.name: Improved
+actions.improve-spell.results.not-enough-points.name: Not enough experience points
+actions.cast-spell.name: Cast a spell
+actions.cast-spell.params.prepared.name: A round of preparation (+I)
+actions.cast-spell.params.touch.name: Touching the target (+I)
+actions.cast-spell.params.range.name: Range +5 on the TU (-I each)
+actions.cast-spell.params.duration.name: Duration +5 on the TU (-I each)
+actions.cast-spell.params.intensity.name: Intensity +5 on the TU (-I each)
+actions.cast-spell.params.area.name: Area +5 on the TU (-I each)
+actions.cast-spell.params.modifier.name: Other modifier
+actions.cast-spell.params.keep.name: It lasts its duration
+actions.cast-spell.params.self.name: Healing on oneself
+actions.cast-spell.steps.spell.prompt: Which spell?
+actions.end-spell.name: End the spell
+actions.end-spell.results.ended.name: Ended
+actions.magic-rounds-pass.name: Rounds pass (lasting spells)
+actions.magic-rounds-pass.params.rounds.name: Rounds
+actions.magic-rounds-pass.results.passed.name: Passed
+actions.cast-spell.results.cast.name: Cast
+actions.cast-spell.results.miscast.name: Failed (energy spent)

@@ -1,0 +1,7 @@
+id: spell-info.nature-conjure-plants
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-conjure-plants
+  difficulty: 4
+  ritual: true

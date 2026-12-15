@@ -1,0 +1,12 @@
+id: spell-info.water-ice-armor
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-ice-armor
+  difficulty: 2
+  armor: 10
+effects:
+  - id: armor
+    target: sagas-core:protection
+    op: add
+    value: 10

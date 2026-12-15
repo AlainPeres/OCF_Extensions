@@ -1,0 +1,6 @@
+id: spell-info.water-detect
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-detect
+  difficulty: 0

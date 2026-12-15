@@ -1,0 +1,7 @@
+id: spell-info.transformation-permanent-transformation
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-permanent-transformation
+  difficulty: 4
+  ritual: true

@@ -1,0 +1,9 @@
+id: spell-info.illusion-nightmare
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-nightmare
+  difficulty: 4
+  damage: intensity
+  damageKind: psychical
+  resistance: mental

@@ -1,0 +1,6 @@
+id: spell-info.ether-teleport-self
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-teleport-self
+  difficulty: 4

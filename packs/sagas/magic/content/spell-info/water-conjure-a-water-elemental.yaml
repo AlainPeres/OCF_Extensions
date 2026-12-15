@@ -1,0 +1,7 @@
+id: spell-info.water-conjure-a-water-elemental
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-conjure-a-water-elemental
+  difficulty: 4
+  ritual: true

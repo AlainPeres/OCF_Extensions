@@ -1,0 +1,24 @@
+id: domains.nature
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.nature-detect-animals
+    - spells.nature-detect-plants
+    - spells.nature-mental-link-with-an-animal
+    - spells.nature-control-weather
+    - spells.nature-create-plant
+    - spells.nature-move-plant
+    - spells.nature-suppress-plant
+    - spells.nature-charm-animals
+    - spells.nature-control-plants
+    - spells.nature-speak-to-plants
+    - spells.nature-speak-to-animals
+    - spells.nature-transform-into-an-animal
+    - spells.nature-transform-into-an-animated-plant
+    - spells.nature-transform-into-an-animated-tree
+    - spells.nature-merge-with-nature
+    - spells.nature-conjure-a-large-group-of-animals
+    - spells.nature-conjure-plants
+    - spells.nature-storm
+    - spells.nature-familiar-animal

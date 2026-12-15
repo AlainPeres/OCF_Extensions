@@ -1,0 +1,6 @@
+id: spell-info.divination-temporal-alteration
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-temporal-alteration
+  difficulty: 2

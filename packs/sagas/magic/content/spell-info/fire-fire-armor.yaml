@@ -1,0 +1,6 @@
+id: spell-info.fire-fire-armor
+type: spellInfo
+fields:
+  domain: domains.fire
+  spell: spells.fire-fire-armor
+  difficulty: 2

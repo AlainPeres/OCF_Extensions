@@ -1,0 +1,6 @@
+id: spell-info.fire-control-fire-elemental
+type: spellInfo
+fields:
+  domain: domains.fire
+  spell: spells.fire-control-fire-elemental
+  difficulty: 2

@@ -1,0 +1,10 @@
+id: spells.necromancy-control-undead
+type: skill
+tags:
+  - spell
+fields:
+  characteristic: chars.pre
+  base: -15
+  techLevel: 0
+  acquired: true
+  ownAdvancement: true

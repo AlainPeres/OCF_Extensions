@@ -1,0 +1,10 @@
+id: spells.conjuration-variable-conjuration-and-enslavement-of-creatures
+type: skill
+tags:
+  - spell
+fields:
+  characteristic: chars.wit
+  base: -15
+  techLevel: 0
+  acquired: true
+  ownAdvancement: true

@@ -1,0 +1,6 @@
+id: spell-info.water-suppress-water
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-suppress-water
+  difficulty: 1

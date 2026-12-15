@@ -1,0 +1,6 @@
+id: spell-info.transformation-personal-shapeshifting-into-anything
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-personal-shapeshifting-into-anything
+  difficulty: 3

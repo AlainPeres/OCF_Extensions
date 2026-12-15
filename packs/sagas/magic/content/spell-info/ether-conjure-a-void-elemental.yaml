@@ -1,0 +1,7 @@
+id: spell-info.ether-conjure-a-void-elemental
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-conjure-a-void-elemental
+  difficulty: 4
+  ritual: true

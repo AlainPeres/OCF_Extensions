@@ -1,0 +1,6 @@
+id: spell-info.air-silence
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-silence
+  difficulty: 1

@@ -1,0 +1,6 @@
+id: spell-info.ether-teleport-others
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-teleport-others
+  difficulty: 5

@@ -1,0 +1,7 @@
+id: spell-info.necromancy-rot
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-rot
+  difficulty: 3
+  resistance: physical

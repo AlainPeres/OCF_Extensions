@@ -1,0 +1,6 @@
+id: spell-info.water-purify
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-purify
+  difficulty: 0

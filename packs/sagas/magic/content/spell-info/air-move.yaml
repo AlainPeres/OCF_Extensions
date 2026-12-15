@@ -1,0 +1,6 @@
+id: spell-info.air-move
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-move
+  difficulty: 1

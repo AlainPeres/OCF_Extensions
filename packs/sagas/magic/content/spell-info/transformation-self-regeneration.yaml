@@ -1,0 +1,6 @@
+id: spell-info.transformation-self-regeneration
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-self-regeneration
+  difficulty: 1

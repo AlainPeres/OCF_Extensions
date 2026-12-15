@@ -1,0 +1,6 @@
+id: spell-info.necromancy-conjure-undead
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-conjure-undead
+  difficulty: 2

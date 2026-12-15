@@ -1,0 +1,8 @@
+id: spell-info.water-water-jet
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-water-jet
+  difficulty: 2
+  damage: intensity
+  dmax: 4

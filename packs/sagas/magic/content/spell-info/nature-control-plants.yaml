@@ -1,0 +1,6 @@
+id: spell-info.nature-control-plants
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-control-plants
+  difficulty: 3

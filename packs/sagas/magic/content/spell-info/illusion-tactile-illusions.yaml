@@ -1,0 +1,6 @@
+id: spell-info.illusion-tactile-illusions
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-tactile-illusions
+  difficulty: 1

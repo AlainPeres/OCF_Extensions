@@ -1,0 +1,9 @@
+id: spell-info.mind-mental-attack
+type: spellInfo
+fields:
+  domain: domains.mind
+  spell: spells.mind-mental-attack
+  difficulty: 2
+  damage: intensity
+  damageKind: psychical
+  resistance: mental

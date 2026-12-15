@@ -1,0 +1,7 @@
+id: spell-info.mind-control
+type: spellInfo
+fields:
+  domain: domains.mind
+  spell: spells.mind-control
+  difficulty: 3
+  resistance: mental

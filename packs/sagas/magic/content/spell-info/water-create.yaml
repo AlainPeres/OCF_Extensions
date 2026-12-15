@@ -1,0 +1,6 @@
+id: spell-info.water-create
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-create
+  difficulty: 1

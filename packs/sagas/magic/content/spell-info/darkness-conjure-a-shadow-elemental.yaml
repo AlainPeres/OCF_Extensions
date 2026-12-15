@@ -1,0 +1,7 @@
+id: spell-info.darkness-conjure-a-shadow-elemental
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-conjure-a-shadow-elemental
+  difficulty: 4
+  ritual: true

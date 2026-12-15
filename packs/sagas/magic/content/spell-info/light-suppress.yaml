@@ -1,0 +1,6 @@
+id: spell-info.light-suppress
+type: spellInfo
+fields:
+  domain: domains.light
+  spell: spells.light-suppress
+  difficulty: 2

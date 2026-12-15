@@ -1,0 +1,6 @@
+id: spell-info.necromancy-communicate-with-the-dead
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-communicate-with-the-dead
+  difficulty: 2

@@ -1,0 +1,6 @@
+id: spell-info.necromancy-spectral-form
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-spectral-form
+  difficulty: 4

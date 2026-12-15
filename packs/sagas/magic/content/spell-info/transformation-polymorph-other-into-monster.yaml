@@ -1,0 +1,7 @@
+id: spell-info.transformation-polymorph-other-into-monster
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-polymorph-other-into-monster
+  difficulty: 4
+  resistance: physical

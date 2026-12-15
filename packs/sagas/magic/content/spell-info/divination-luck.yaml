@@ -1,0 +1,6 @@
+id: spell-info.divination-luck
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-luck
+  difficulty: 1

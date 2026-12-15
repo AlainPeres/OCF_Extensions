@@ -1,0 +1,7 @@
+id: spell-info.fire-conjure-a-fire-elemental
+type: spellInfo
+fields:
+  domain: domains.fire
+  spell: spells.fire-conjure-a-fire-elemental
+  difficulty: 4
+  ritual: true

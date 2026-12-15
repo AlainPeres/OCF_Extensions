@@ -1,0 +1,20 @@
+id: domains.transformation
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.transformation-personal-shapeshifting-into-an-animal
+    - spells.transformation-personal-shapeshifting-into-anything
+    - spells.transformation-personal-shapeshifting-into-an-object
+    - spells.transformation-transmutation
+    - spells.transformation-petrification
+    - spells.transformation-polymorph-other-into-animal
+    - spells.transformation-polymorph-other-into-monster
+    - spells.transformation-polymorph-other-into-object
+    - spells.transformation-increase-secondary-skills-qs
+    - spells.transformation-decrease-secondary-skills-qs
+    - spells.transformation-enlarge
+    - spells.transformation-shrink
+    - spells.transformation-self-regeneration
+    - spells.transformation-absorption
+    - spells.transformation-permanent-transformation

@@ -1,0 +1,17 @@
+id: domains.mind
+type: domain
+fields:
+  characteristic: chars.pre
+  spells:
+    - spells.mind-detect-mental-activity
+    - spells.mind-mental-attack
+    - spells.mind-madness
+    - spells.mind-control
+    - spells.mind-telepathy
+    - spells.mind-mind-probe
+    - spells.mind-languages
+    - spells.mind-memory
+    - spells.mind-forgetfulness
+    - spells.mind-possession
+    - spells.mind-sleep
+    - spells.mind-exorcism

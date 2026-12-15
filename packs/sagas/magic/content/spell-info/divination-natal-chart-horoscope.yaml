@@ -1,0 +1,7 @@
+id: spell-info.divination-natal-chart-horoscope
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-natal-chart-horoscope
+  difficulty: 4
+  ritual: true

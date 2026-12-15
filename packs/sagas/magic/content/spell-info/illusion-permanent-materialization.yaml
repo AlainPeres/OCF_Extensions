@@ -1,0 +1,7 @@
+id: spell-info.illusion-permanent-materialization
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-permanent-materialization
+  difficulty: 4
+  ritual: true

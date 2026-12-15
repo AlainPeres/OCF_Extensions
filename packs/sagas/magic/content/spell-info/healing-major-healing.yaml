@@ -1,0 +1,6 @@
+id: spell-info.healing-major-healing
+type: spellInfo
+fields:
+  domain: domains.healing
+  spell: spells.healing-major-healing
+  difficulty: 4

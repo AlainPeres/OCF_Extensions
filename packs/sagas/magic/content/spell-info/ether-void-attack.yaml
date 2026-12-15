@@ -1,0 +1,7 @@
+id: spell-info.ether-void-attack
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-void-attack
+  difficulty: 2
+  damage: intensity

@@ -1,0 +1,6 @@
+id: spell-info.illusion-gustatory-and-olfactory-illusions
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-gustatory-and-olfactory-illusions
+  difficulty: 1

@@ -1,0 +1,6 @@
+id: spell-info.darkness-cold-resistance
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-cold-resistance
+  difficulty: 1

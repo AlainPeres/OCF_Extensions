@@ -1,0 +1,7 @@
+id: spell-info.necromancy-wound
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-wound
+  difficulty: 1
+  resistance: physical

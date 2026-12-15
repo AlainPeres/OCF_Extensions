@@ -1,0 +1,7 @@
+id: spell-info.necromancy-fear
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-fear
+  difficulty: 3
+  resistance: mental

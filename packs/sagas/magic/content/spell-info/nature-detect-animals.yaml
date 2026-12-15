@@ -1,0 +1,6 @@
+id: spell-info.nature-detect-animals
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-detect-animals
+  difficulty: 1

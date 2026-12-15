@@ -1,0 +1,15 @@
+id: domains.ether
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.ether-detect
+    - spells.ether-teleport-self
+    - spells.ether-teleport-others
+    - spells.ether-void-attack
+    - spells.ether-void-resistance
+    - spells.ether-intangibility
+    - spells.ether-force-field
+    - spells.ether-control-a-void-elemental
+    - spells.ether-disintegration
+    - spells.ether-conjure-a-void-elemental

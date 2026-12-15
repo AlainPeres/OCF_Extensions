@@ -1,0 +1,6 @@
+id: spell-info.nature-merge-with-nature
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-merge-with-nature
+  difficulty: 5

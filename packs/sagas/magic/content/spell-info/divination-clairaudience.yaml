@@ -1,0 +1,6 @@
+id: spell-info.divination-clairaudience
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-clairaudience
+  difficulty: 3

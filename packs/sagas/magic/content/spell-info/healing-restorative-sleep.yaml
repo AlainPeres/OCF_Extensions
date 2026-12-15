@@ -1,0 +1,6 @@
+id: spell-info.healing-restorative-sleep
+type: spellInfo
+fields:
+  domain: domains.healing
+  spell: spells.healing-restorative-sleep
+  difficulty: 1

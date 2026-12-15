@@ -1,0 +1,6 @@
+id: spell-info.mind-memory
+type: spellInfo
+fields:
+  domain: domains.mind
+  spell: spells.mind-memory
+  difficulty: 1

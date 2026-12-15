@@ -1,0 +1,6 @@
+id: spell-info.earth-shape-metal
+type: spellInfo
+fields:
+  domain: domains.earth
+  spell: spells.earth-shape-metal
+  difficulty: 5

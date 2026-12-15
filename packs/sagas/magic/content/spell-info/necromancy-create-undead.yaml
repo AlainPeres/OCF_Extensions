@@ -1,0 +1,6 @@
+id: spell-info.necromancy-create-undead
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-create-undead
+  difficulty: 4

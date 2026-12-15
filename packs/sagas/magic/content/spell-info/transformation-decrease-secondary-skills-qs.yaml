@@ -1,0 +1,6 @@
+id: spell-info.transformation-decrease-secondary-skills-qs
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-decrease-secondary-skills-qs
+  difficulty: 1

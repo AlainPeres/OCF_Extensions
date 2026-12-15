@@ -1,0 +1,6 @@
+id: spell-info.fire-move
+type: spellInfo
+fields:
+  domain: domains.fire
+  spell: spells.fire-move
+  difficulty: 1

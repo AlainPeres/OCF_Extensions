@@ -1,0 +1,16 @@
+id: domains.healing
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.healing-heal-physical-wounds
+    - spells.healing-heal-psychic-wounds
+    - spells.healing-heal-physical-diseases
+    - spells.healing-major-healing
+    - spells.healing-regeneration
+    - spells.healing-heal-mental-illnesses
+    - spells.healing-restorative-sleep
+    - spells.healing-resurrection
+    - spells.healing-fertility
+    - spells.healing-remove-curse
+    - spells.healing-exorcism

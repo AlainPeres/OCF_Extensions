@@ -1,0 +1,7 @@
+id: spell-info.illusion-confusion
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-confusion
+  difficulty: 3
+  resistance: mental

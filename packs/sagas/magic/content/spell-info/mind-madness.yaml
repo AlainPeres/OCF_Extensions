@@ -1,0 +1,9 @@
+id: spell-info.mind-madness
+type: spellInfo
+fields:
+  domain: domains.mind
+  spell: spells.mind-madness
+  difficulty: 3
+  damage: intensity
+  damageKind: psychical
+  resistance: mental

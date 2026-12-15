@@ -1,0 +1,7 @@
+id: spell-info.earth-conjure-an-earth-elemental
+type: spellInfo
+fields:
+  domain: domains.earth
+  spell: spells.earth-conjure-an-earth-elemental
+  difficulty: 5
+  ritual: true

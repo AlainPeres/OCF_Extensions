@@ -1,0 +1,6 @@
+id: spell-info.illusion-invisibility
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-invisibility
+  difficulty: 2

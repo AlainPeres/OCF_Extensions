@@ -1,0 +1,6 @@
+id: spell-info.darkness-night-vision
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-night-vision
+  difficulty: 1

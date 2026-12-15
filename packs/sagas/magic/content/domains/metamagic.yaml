@@ -1,0 +1,16 @@
+id: domains.metamagic
+type: domain
+fields:
+  characteristic: chars.wit
+  spells:
+    - spells.metamagic-suppress-magic
+    - spells.metamagic-suppress-permanent-magic
+    - spells.metamagic-spell-combination
+    - spells.metamagic-delayed-effect
+    - spells.metamagic-spell-reflection
+    - spells.metamagic-enchant-items
+    - spells.metamagic-magical-traps
+    - spells.metamagic-magical-protection
+    - spells.metamagic-detect-magic
+    - spells.metamagic-permanent-enchantment-of-items
+  free: true

@@ -1,0 +1,7 @@
+id: spell-info.light-conjure-a-light-elemental
+type: spellInfo
+fields:
+  domain: domains.light
+  spell: spells.light-conjure-a-light-elemental
+  difficulty: 3
+  ritual: true

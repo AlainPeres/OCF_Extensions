@@ -1,0 +1,10 @@
+id: spell-info.necromancy-death-touch
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-death-touch
+  difficulty: 1
+  damage: fixed
+  bonus: 6
+  dmax: 4
+  damageKind: both

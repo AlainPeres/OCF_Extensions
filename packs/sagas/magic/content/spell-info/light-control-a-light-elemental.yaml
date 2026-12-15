@@ -1,0 +1,6 @@
+id: spell-info.light-control-a-light-elemental
+type: spellInfo
+fields:
+  domain: domains.light
+  spell: spells.light-control-a-light-elemental
+  difficulty: 2

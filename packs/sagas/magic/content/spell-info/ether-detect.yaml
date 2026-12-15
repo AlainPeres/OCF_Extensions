@@ -1,0 +1,6 @@
+id: spell-info.ether-detect
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-detect
+  difficulty: 0

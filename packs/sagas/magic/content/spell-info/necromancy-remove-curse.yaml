@@ -1,0 +1,6 @@
+id: spell-info.necromancy-remove-curse
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-remove-curse
+  difficulty: 1

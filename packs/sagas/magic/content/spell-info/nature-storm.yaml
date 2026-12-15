@@ -1,0 +1,7 @@
+id: spell-info.nature-storm
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-storm
+  difficulty: 5
+  ritual: true

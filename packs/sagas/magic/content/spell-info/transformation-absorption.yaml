@@ -1,0 +1,6 @@
+id: spell-info.transformation-absorption
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-absorption
+  difficulty: 2

@@ -1,0 +1,6 @@
+id: spell-info.metamagic-magical-protection
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-magical-protection
+  difficulty: 3

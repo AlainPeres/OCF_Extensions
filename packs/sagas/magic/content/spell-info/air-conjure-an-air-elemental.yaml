@@ -1,0 +1,7 @@
+id: spell-info.air-conjure-an-air-elemental
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-conjure-an-air-elemental
+  difficulty: 4
+  ritual: true

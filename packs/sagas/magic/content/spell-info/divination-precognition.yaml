@@ -1,0 +1,6 @@
+id: spell-info.divination-precognition
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-precognition
+  difficulty: 3

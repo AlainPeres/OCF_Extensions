@@ -1,0 +1,6 @@
+id: spell-info.necromancy-control-undead
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-control-undead
+  difficulty: 2

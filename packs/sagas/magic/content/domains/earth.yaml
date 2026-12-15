@@ -1,0 +1,27 @@
+id: domains.earth
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.earth-detect-stone-metal
+    - spells.earth-create-earth
+    - spells.earth-create-stone
+    - spells.earth-create-metal
+    - spells.earth-animate-stone-metal
+    - spells.earth-move-earth
+    - spells.earth-move-stone
+    - spells.earth-move-metal
+    - spells.earth-move-through-earth-stone-metal
+    - spells.earth-suppress-earth
+    - spells.earth-suppress-stone
+    - spells.earth-suppress-metal
+    - spells.earth-stone-armor
+    - spells.earth-stone-projectile
+    - spells.earth-dust-projectile
+    - spells.earth-stone-body
+    - spells.earth-metal-body
+    - spells.earth-shape-earth
+    - spells.earth-shape-stone
+    - spells.earth-shape-metal
+    - spells.earth-control-earth-elemental
+    - spells.earth-conjure-an-earth-elemental

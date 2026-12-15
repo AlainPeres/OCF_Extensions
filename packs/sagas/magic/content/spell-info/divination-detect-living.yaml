@@ -1,0 +1,6 @@
+id: spell-info.divination-detect-living
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-detect-living
+  difficulty: 1

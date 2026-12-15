@@ -1,0 +1,6 @@
+id: spell-info.water-ice-blade
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-ice-blade
+  difficulty: 1

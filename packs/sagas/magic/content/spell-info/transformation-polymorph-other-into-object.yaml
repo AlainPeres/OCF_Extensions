@@ -1,0 +1,7 @@
+id: spell-info.transformation-polymorph-other-into-object
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-polymorph-other-into-object
+  difficulty: 4
+  resistance: physical

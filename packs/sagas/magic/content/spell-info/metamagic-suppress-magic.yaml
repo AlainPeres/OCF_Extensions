@@ -1,0 +1,6 @@
+id: spell-info.metamagic-suppress-magic
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-suppress-magic
+  difficulty: 1

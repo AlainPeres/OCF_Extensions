@@ -1,0 +1,12 @@
+id: spell-info.earth-metal-body
+type: spellInfo
+fields:
+  domain: domains.earth
+  spell: spells.earth-metal-body
+  difficulty: 5
+  armor: 25
+effects:
+  - id: armor
+    target: sagas-core:protection
+    op: add
+    value: 25

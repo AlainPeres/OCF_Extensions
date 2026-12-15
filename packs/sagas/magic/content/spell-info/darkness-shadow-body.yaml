@@ -1,0 +1,6 @@
+id: spell-info.darkness-shadow-body
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-shadow-body
+  difficulty: 3

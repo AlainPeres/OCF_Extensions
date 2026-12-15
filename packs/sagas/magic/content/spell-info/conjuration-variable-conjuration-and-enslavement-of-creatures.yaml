@@ -1,0 +1,6 @@
+id: spell-info.conjuration-variable-conjuration-and-enslavement-of-creatures
+type: spellInfo
+fields:
+  domain: domains.conjuration
+  spell: spells.conjuration-variable-conjuration-and-enslavement-of-creatures
+  difficulty: 0

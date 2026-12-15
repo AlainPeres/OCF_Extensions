@@ -1,0 +1,18 @@
+id: domains.darkness
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.darkness-invisibility-in-shadows
+    - spells.darkness-detect
+    - spells.darkness-create
+    - spells.darkness-move
+    - spells.darkness-cold-blade
+    - spells.darkness-suppress
+    - spells.darkness-shadow-body
+    - spells.darkness-cold
+    - spells.darkness-cold-resistance
+    - spells.darkness-cold-armor
+    - spells.darkness-night-vision
+    - spells.darkness-control-a-shadow-elemental
+    - spells.darkness-conjure-a-shadow-elemental

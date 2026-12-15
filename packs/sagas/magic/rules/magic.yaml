@@ -1,0 +1,381 @@
+# The magic supplement (adapted to SagaS 0.995). A domain bought gives access to all its spells:
+# each is a sagas-core skill, acquired apart (never on every sheet) from -15. Casting is a roll
+# under the spell's skill at its difficulty; R is the degree with the modifiers, as for the
+# psionics. A natural mage pays 10 points a domain and learns by instinct; a non-natural one pays
+# 5 and raises a spell only with a trainer (a master or a grimoire), so the spells are raised by
+# this pack's own action after the creation, not improve-skill.
+tags:
+  # A spell (a skill) and its casting roll.
+  - spell
+
+contentTypes:
+  # A domain: its characteristic and its spells. A copy records a domain bought, natural or not.
+  # Metamagic is usable by all (free): every mage has it with a domain bought.
+  domain:
+    fields:
+      characteristic:
+        { type: id, of: field, where: "'characteristic' in item.tags", required: true }
+      spells: { type: set, of: skill, required: true }
+      free: { type: boolean, default: false }
+    state:
+      natural: { type: boolean, default: false }
+  # A spell's casting data: its skill, its difficulty (subtracted when casting), whether it is a
+  # ritual, and what it does on the sheet: damage (the degree's dice, within the DMAX, plus the
+  # intensity's effect bonus on the TU, or a fixed bonus; physical, psychical or both), the
+  # target's resistance, an armor while it lasts, a healing (the degree's D6*).
+  spellInfo:
+    fields:
+      domain: { type: id, of: domain, required: true }
+      spell: { type: id, of: skill, required: true }
+      difficulty: { type: integer, default: 0, min: 0, max: 5 }
+      ritual: { type: boolean, default: false }
+      damage: { type: enum, values: [none, intensity, fixed], default: none }
+      bonus: { type: integer, default: 0, min: 0 }
+      dmax: { type: integer, default: 0, min: 0 }
+      damageKind: { type: enum, values: [physical, psychical, both], default: physical }
+      resistance: { type: enum, values: [none, mental, physical], default: none }
+      armor: { type: integer, default: 0, min: 0 }
+      heals: { type: enum, values: [none, physical, psychical], default: none }
+    # A copy is a spell that lasts: its degree R, its intensity on the TU, and the rounds (3 s)
+    # left of its duration on the TU.
+    state:
+      degree: { type: integer, default: 0 }
+      intensity: { type: integer, default: 8 }
+      rounds: { type: integer, default: 0, min: 0 }
+    actions:
+      - use: end-spell
+
+fields:
+  # The creation points spent buying domains (10 natural, 5 otherwise); after the creation, a
+  # domain is paid with experience points.
+  magic.purchase: { type: integer, input: true, default: 0, min: 0 }
+  magic.domains:
+    { type: integer, formula: "countCopies(copy.type == 'domain' && !copy.fields.free)" }
+  # A natural mage in some domain: metamagic is learned by instinct too.
+  magic.natural:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'domain' && !copy.fields.free && copy.state.natural) > 0",
+    }
+  magic.active: { type: integer, formula: "countCopies(copy.type == 'spellInfo')" }
+
+effects:
+  # Domains bought at creation count among the points spent.
+  - { target: sagas-core:points.spent, op: add, value: magic.purchase }
+
+# R: the degree of success with the modifiers, not held at 0 below (as for the psionics). As in
+# sagas-core, a bonus doesn't turn an automatic failure into a success; a penalty still takes it
+# below 0.
+resultBands:
+  magic:
+    value: 'roll.total > 2 * flags.score ? min(0, flags.modifier) : (roll.total <= flags.score ? floor(flags.score / roll.total) : 0) + flags.modifier'
+    bands:
+      - { id: cast, success: true, when: 'roll.value >= 1' }
+      - { id: miscast, when: true }
+
+actions:
+  # A domain: 10 points natural, 5 otherwise; creation points while the character is being
+  # created, experience points afterwards. It gives every spell of the domain at -15; metamagic
+  # comes with the first domain.
+  - id: learn-magic-domain
+    tags: [creation, advancement]
+    params:
+      natural: { type: boolean, default: false }
+    results: [learned, not-enough-points]
+    steps:
+      - id: domain
+        kind: choice
+        options:
+          content:
+            type: domain
+            where: '!item.free && countCopies(copy.item == item.id) == 0'
+        recommend: options[0]
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags: { cost: 'params.natural ? 10 : 5' }
+      - id: short
+        kind: outcome
+        when: '(character.creating ? points.remaining : xp.current) < flags.cost'
+        result: "'not-enough-points'"
+        data: { cost: flags.cost }
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry: { item: steps.domain.picked, state: { natural: params.natural } }
+          - type: addItem
+            when: 'countCopies(copy.item == @domains.metamagic) == 0'
+            entry: { item: '@domains.metamagic' }
+          - { type: adjust, when: character.creating, field: magic.purchase, by: flags.cost }
+          - { type: adjust, when: '!character.creating', field: xp.current, by: -flags.cost }
+      - id: result
+        kind: outcome
+        result: "'learned'"
+        data: { cost: flags.cost }
+
+  # A spell of a domain bought, written on the sheet at -15 (no price: the domain paid for it).
+  - id: learn-spell
+    tags: [creation, advancement]
+    results: [learned]
+    steps:
+      - id: spell
+        kind: choice
+        options:
+          content:
+            type: skill
+            where: >-
+              'spell' in item.tags && countCopies(copy.item == item.id) == 0
+                && countCopies(copy.type == 'domain' && item.id in copy.fields.spells) > 0
+        recommend: options[0]
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry: { item: steps.spell.picked }
+      - id: result
+        kind: outcome
+        result: "'learned'"
+
+  # A spell raised one step with experience points, at the price of a skill (halved with a
+  # trainer). A non-natural mage needs a trainer, a master or a grimoire.
+  - id: improve-spell
+    tags: [advancement]
+    available: '!character.creating'
+    params:
+      trainer: { type: boolean, default: false }
+    results: [improved, not-enough-points]
+    steps:
+      - id: short
+        kind: outcome
+        when: >-
+          countCopies('spell' in copy.tags
+            && ceil([1, 2, 4, 8, 16][min(4, floor(max(copy.state.learning, 0) / 5))]
+              / (params.trainer ? 2 : 1)) <= xp.current) == 0
+        result: "'not-enough-points'"
+      - id: spell
+        kind: choice
+        options:
+          copies:
+            type: skill
+            where: >-
+              'spell' in item.tags
+                && (params.trainer || countCopies(copy.type == 'domain' && item.id in copy.fields.spells
+                  && (copy.state.natural || (copy.fields.free && magic.natural))) > 0)
+                && ceil([1, 2, 4, 8, 16][min(4, floor(max(self.learning, 0) / 5))]
+                  / (params.trainer ? 2 : 1)) <= xp.current
+        prefer: -self.learning
+        changes:
+          - type: setState
+            entry: picked
+            key: learning
+            value: 'picked.self.learning < 0 ? picked.self.learning + 5 : picked.self.learning + 1'
+          - type: adjust
+            field: xp.current
+            by: '-ceil([1, 2, 4, 8, 16][min(4, floor(max(picked.self.learning, 0) / 5))] / (params.trainer ? 2 : 1))'
+      - id: result
+        kind: outcome
+        result: "'improved'"
+
+  # Casting a spell: a roll under its skill (-15 when not yet raised) at minus its difficulty,
+  # +I with a round of preparation, +I touching the target (a ranged spell), -I per +5 on the TU
+  # for its range, duration, intensity or area (8 at the start), and any other modifier. R >= I
+  # casts it: damage (the degree's dice within the DMAX, plus the intensity's effect bonus or a
+  # fixed one), a healing (the degree's D6*), a spell that lasts its duration on the TU (kept).
+  # A failure costs max(1, -R) D6* of psychic damage, half of it as stun.
+  - id: cast-spell
+    tags: [check, spell]
+    available: '!character.creating'
+    params:
+      prepared: { type: boolean, default: false }
+      touch: { type: boolean, default: false }
+      range: { type: integer, default: 0, min: 0, max: 6 }
+      duration: { type: integer, default: 0, min: 0, max: 6 }
+      intensity: { type: integer, default: 0, min: 0, max: 6 }
+      area: { type: integer, default: 0, min: 0, max: 6 }
+      modifier: { type: integer, default: 0, min: -6, max: 6 }
+      # A spell that works lasts its duration (counted in rounds), with its armor if it has one.
+      keep: { type: boolean, default: false }
+      # A healing spell cast on oneself: the damage recovered, injuries first.
+      self: { type: boolean, default: false }
+    results: [cast, miscast]
+    steps:
+      - id: spell
+        kind: choice
+        options:
+          content:
+            type: spellInfo
+            where: >-
+              countCopies(copy.item == item.domain) > 0
+                || (itemField(item.domain, 'free') && magic.domains > 0)
+        recommend: options[0]
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              characteristic: "itemField(steps.spell.item.domain, 'characteristic')"
+              learning: >-
+                countCopies(copy.item == steps.spell.item.spell) > 0
+                  ? sumCopies(copy.state.learning, copy.item == steps.spell.item.spell) : -15
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: >-
+                (flags.characteristic == @chars.pre ? chars.pre : flags.characteristic == @chars.wit ? chars.wit
+                  : chars.ins) + flags.learning
+              modifier: >-
+                -steps.spell.item.difficulty + (params.prepared ? 1 : 0) + (params.touch ? 1 : 0)
+                  - params.range - params.duration - params.intensity - params.area + params.modifier
+              power: 8 + 5 * params.intensity
+      - id: roll
+        kind: roll
+        tags: [spell]
+        better: low
+        bands: magic
+        parts:
+          - dice: 2d6!
+      # The energy spent on a failure: max(1, -R) D6* of psychic damage, half as stun.
+      - id: spent
+        kind: roll
+        when: steps.roll.bandValue < 1
+        parts:
+          - dice: '(max(1, -steps.roll.bandValue))d6!'
+      - id: stunned
+        kind: action
+        when: steps.roll.bandValue < 1 && floor(steps.spent.total / 2) > 0
+        use: take-damage
+        params:
+          kind: "'psychical'"
+          amount: floor(steps.spent.total / 2)
+          stun: true
+      - id: hurt
+        kind: action
+        when: steps.roll.bandValue < 1
+        use: take-damage
+        params:
+          kind: "'psychical'"
+          amount: steps.spent.total - floor(steps.spent.total / 2)
+      # Damage for the target.
+      - id: dice
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dice: 'steps.spell.item.dmax > 0 ? min(steps.roll.bandValue, steps.spell.item.dmax) : steps.roll.bandValue'
+              bonus: >-
+                steps.spell.item.damage == 'fixed' ? steps.spell.item.bonus
+                  : (flags.power >= 40 ? 90 + 5 * (flags.power - 40)
+                    : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][flags.power])
+      - id: damage
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.spell.item.damage != 'none'"
+        parts:
+          - dice: '(flags.dice)d6!'
+          - value: flags.bonus
+      - id: psychicDamage
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.spell.item.damage != 'none' && steps.spell.item.damageKind == 'both'"
+        parts:
+          - dice: '(flags.dice)d6!'
+          - value: flags.bonus
+      # Healing: the degree's D6*, on oneself when told (injuries first, then stun).
+      - id: heal
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.spell.item.heals != 'none'"
+        parts:
+          - dice: '(steps.roll.bandValue)d6!'
+      - id: healed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              physical: "has(steps.heal) && params.self && steps.spell.item.heals == 'physical' ? min(injury.physical + stun.physical, steps.heal.total) : 0"
+              psychical: "has(steps.heal) && params.self && steps.spell.item.heals == 'psychical' ? min(injury.psychical + stun.psychical, steps.heal.total) : 0"
+      - id: recover
+        kind: changes
+        when: flags.physical + flags.psychical > 0
+        changes:
+          - type: adjust
+            field: sagas-core:injury.physical
+            by: -min(injury.physical, flags.physical)
+          - type: adjust
+            field: sagas-core:stun.physical
+            by: -min(stun.physical, max(0, flags.physical - injury.physical))
+          - type: adjust
+            field: sagas-core:injury.psychical
+            by: -min(injury.psychical, flags.psychical)
+          - type: adjust
+            field: sagas-core:stun.psychical
+            by: -min(stun.psychical, max(0, flags.psychical - injury.psychical))
+      - id: keep
+        kind: changes
+        when: params.keep && steps.roll.bandValue >= 1
+        changes:
+          - type: addItem
+            entry:
+              item: steps.spell.picked
+              state:
+                degree: steps.roll.bandValue
+                intensity: flags.power
+                rounds: >-
+                  max(1, floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][min(40, 8 + 5 * params.duration)] + 2) / 3))
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+        data:
+          degree: steps.roll.bandValue
+          score: flags.score
+          modifier: flags.modifier
+          intensity: flags.power
+          damage: 'has(steps.damage) ? max(0, steps.damage.total) : 0'
+          psychicDamage: 'has(steps.psychicDamage) ? max(0, steps.psychicDamage.total) : 0'
+          healing: 'has(steps.heal) ? steps.heal.total : 0'
+          healed: flags.physical + flags.psychical
+          spent: 'has(steps.spent) ? steps.spent.total : 0'
+          kept: params.keep && steps.roll.bandValue >= 1
+
+  # A lasting spell ends.
+  - id: end-spell
+    tags: [spell]
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+      - id: result
+        kind: outcome
+        result: "'ended'"
+
+  # Time passes (rounds of 3 s): the lasting spells count down their duration, and end when it
+  # runs out.
+  - id: magic-rounds-pass
+    tags: [spell]
+    available: magic.active > 0
+    params:
+      rounds: { type: integer, default: 1, min: 1 }
+    results: [passed]
+    steps:
+      - id: ended
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ended: "countCopies(copy.type == 'spellInfo' && copy.state.rounds <= params.rounds)"
+      - id: pass
+        kind: changes
+        changes:
+          - type: removeItem
+            copies: { type: spellInfo, where: self.rounds <= params.rounds }
+          - type: adjustState
+            copies: { type: spellInfo, where: self.rounds > params.rounds }
+            key: rounds
+            by: -params.rounds
+      - id: result
+        kind: outcome
+        result: "'passed'"
+        data: { rounds: params.rounds, ended: flags.ended }

@@ -1,0 +1,6 @@
+id: spell-info.healing-resurrection
+type: spellInfo
+fields:
+  domain: domains.healing
+  spell: spells.healing-resurrection
+  difficulty: 4

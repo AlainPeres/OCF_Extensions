@@ -1,0 +1,6 @@
+id: spell-info.fire-shape
+type: spellInfo
+fields:
+  domain: domains.fire
+  spell: spells.fire-shape
+  difficulty: 1

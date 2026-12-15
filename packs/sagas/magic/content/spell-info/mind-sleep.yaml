@@ -1,0 +1,7 @@
+id: spell-info.mind-sleep
+type: spellInfo
+fields:
+  domain: domains.mind
+  spell: spells.mind-sleep
+  difficulty: 2
+  resistance: mental

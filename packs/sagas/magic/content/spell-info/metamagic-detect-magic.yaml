@@ -1,0 +1,6 @@
+id: spell-info.metamagic-detect-magic
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-detect-magic
+  difficulty: 1

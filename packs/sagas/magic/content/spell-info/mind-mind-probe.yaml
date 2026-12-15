@@ -1,0 +1,7 @@
+id: spell-info.mind-mind-probe
+type: spellInfo
+fields:
+  domain: domains.mind
+  spell: spells.mind-mind-probe
+  difficulty: 4
+  resistance: mental

@@ -1,0 +1,7 @@
+id: spell-info.darkness-cold
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-cold
+  difficulty: 2
+  damage: intensity

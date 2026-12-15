@@ -1,0 +1,6 @@
+id: spell-info.transformation-shrink
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-shrink
+  difficulty: 2

@@ -1,0 +1,7 @@
+id: spell-info.nature-conjure-a-large-group-of-animals
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-conjure-a-large-group-of-animals
+  difficulty: 4
+  ritual: true

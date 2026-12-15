@@ -1,0 +1,6 @@
+id: spell-info.nature-create-plant
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-create-plant
+  difficulty: 1

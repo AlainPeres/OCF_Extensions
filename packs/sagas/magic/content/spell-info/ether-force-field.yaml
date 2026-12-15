@@ -1,0 +1,6 @@
+id: spell-info.ether-force-field
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-force-field
+  difficulty: 3

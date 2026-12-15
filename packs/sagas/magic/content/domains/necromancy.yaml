@@ -1,0 +1,22 @@
+id: domains.necromancy
+type: domain
+fields:
+  characteristic: chars.pre
+  spells:
+    - spells.necromancy-resurrection
+    - spells.necromancy-communicate-with-the-dead
+    - spells.necromancy-sustenance
+    - spells.necromancy-death-touch
+    - spells.necromancy-fear
+    - spells.necromancy-create-undead
+    - spells.necromancy-control-undead
+    - spells.necromancy-spectral-form
+    - spells.necromancy-magical-death
+    - spells.necromancy-rot
+    - spells.necromancy-wound
+    - spells.necromancy-disease
+    - spells.necromancy-curse
+    - spells.necromancy-remove-curse
+    - spells.necromancy-conjure-undead
+    - spells.necromancy-animate-dead-organic-matter
+    - spells.necromancy-transformation-into-undead

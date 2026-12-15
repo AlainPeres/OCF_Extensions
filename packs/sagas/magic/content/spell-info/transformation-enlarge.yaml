@@ -1,0 +1,6 @@
+id: spell-info.transformation-enlarge
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-enlarge
+  difficulty: 2

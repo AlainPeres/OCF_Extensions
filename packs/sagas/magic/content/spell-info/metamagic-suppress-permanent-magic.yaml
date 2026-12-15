@@ -1,0 +1,6 @@
+id: spell-info.metamagic-suppress-permanent-magic
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-suppress-permanent-magic
+  difficulty: 4

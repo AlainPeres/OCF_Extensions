@@ -1,0 +1,7 @@
+id: spell-info.healing-heal-physical-wounds
+type: spellInfo
+fields:
+  domain: domains.healing
+  spell: spells.healing-heal-physical-wounds
+  difficulty: 1
+  heals: physical

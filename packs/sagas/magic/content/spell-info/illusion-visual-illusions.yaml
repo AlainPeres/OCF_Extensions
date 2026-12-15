@@ -1,0 +1,6 @@
+id: spell-info.illusion-visual-illusions
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-visual-illusions
+  difficulty: 1

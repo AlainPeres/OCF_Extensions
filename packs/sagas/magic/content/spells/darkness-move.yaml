@@ -1,0 +1,10 @@
+id: spells.darkness-move
+type: skill
+tags:
+  - spell
+fields:
+  characteristic: chars.ins
+  base: -15
+  techLevel: 0
+  acquired: true
+  ownAdvancement: true

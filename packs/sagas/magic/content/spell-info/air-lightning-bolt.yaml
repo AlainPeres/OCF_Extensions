@@ -1,0 +1,8 @@
+id: spell-info.air-lightning-bolt
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-lightning-bolt
+  difficulty: 2
+  damage: intensity
+  dmax: 4

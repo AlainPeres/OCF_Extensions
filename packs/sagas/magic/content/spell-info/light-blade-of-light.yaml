@@ -1,0 +1,6 @@
+id: spell-info.light-blade-of-light
+type: spellInfo
+fields:
+  domain: domains.light
+  spell: spells.light-blade-of-light
+  difficulty: 2

@@ -1,0 +1,6 @@
+id: domains.conjuration
+type: domain
+fields:
+  characteristic: chars.wit
+  spells:
+    - spells.conjuration-variable-conjuration-and-enslavement-of-creatures

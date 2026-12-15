@@ -1,0 +1,6 @@
+id: spell-info.darkness-control-a-shadow-elemental
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-control-a-shadow-elemental
+  difficulty: 2

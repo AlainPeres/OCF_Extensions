@@ -1,0 +1,6 @@
+id: spell-info.water-breathe-underwater
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-breathe-underwater
+  difficulty: 0

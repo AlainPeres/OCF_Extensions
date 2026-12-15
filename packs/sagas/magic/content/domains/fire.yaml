@@ -1,0 +1,17 @@
+id: domains.fire
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.fire-create
+    - spells.fire-move
+    - spells.fire-shape
+    - spells.fire-detect
+    - spells.fire-fire-armor
+    - spells.fire-fire-body
+    - spells.fire-fireball
+    - spells.fire-fire-resistance
+    - spells.fire-fire-blade
+    - spells.fire-suppress
+    - spells.fire-control-fire-elemental
+    - spells.fire-conjure-a-fire-elemental

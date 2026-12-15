@@ -1,0 +1,7 @@
+id: spell-info.metamagic-permanent-enchantment-of-items
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-permanent-enchantment-of-items
+  difficulty: 3
+  ritual: true

@@ -1,0 +1,7 @@
+id: spell-info.ether-disintegration
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-disintegration
+  difficulty: 4
+  damage: intensity

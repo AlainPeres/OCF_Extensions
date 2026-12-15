@@ -1,0 +1,6 @@
+id: spell-info.nature-speak-to-animals
+type: spellInfo
+fields:
+  domain: domains.nature
+  spell: spells.nature-speak-to-animals
+  difficulty: 2

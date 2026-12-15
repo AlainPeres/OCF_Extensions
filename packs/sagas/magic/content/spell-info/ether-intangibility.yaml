@@ -1,0 +1,6 @@
+id: spell-info.ether-intangibility
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-intangibility
+  difficulty: 4

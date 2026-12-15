@@ -1,0 +1,8 @@
+id: spell-info.air-sonic-attack
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-sonic-attack
+  difficulty: 1
+  damage: intensity
+  dmax: 4

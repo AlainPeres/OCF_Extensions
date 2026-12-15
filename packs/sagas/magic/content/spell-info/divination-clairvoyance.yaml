@@ -1,0 +1,6 @@
+id: spell-info.divination-clairvoyance
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-clairvoyance
+  difficulty: 3

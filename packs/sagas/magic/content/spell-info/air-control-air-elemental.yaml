@@ -1,0 +1,6 @@
+id: spell-info.air-control-air-elemental
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-control-air-elemental
+  difficulty: 2

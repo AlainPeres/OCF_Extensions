@@ -1,0 +1,6 @@
+id: spell-info.water-move
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-move
+  difficulty: 1

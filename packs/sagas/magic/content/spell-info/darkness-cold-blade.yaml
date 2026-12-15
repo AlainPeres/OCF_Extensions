@@ -1,0 +1,6 @@
+id: spell-info.darkness-cold-blade
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-cold-blade
+  difficulty: 2

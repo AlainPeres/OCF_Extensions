@@ -1,0 +1,6 @@
+id: spell-info.darkness-move
+type: spellInfo
+fields:
+  domain: domains.darkness
+  spell: spells.darkness-move
+  difficulty: 2

@@ -1,0 +1,6 @@
+id: spell-info.divination-retrocognition
+type: spellInfo
+fields:
+  domain: domains.divination
+  spell: spells.divination-retrocognition
+  difficulty: 3

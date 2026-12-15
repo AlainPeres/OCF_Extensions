@@ -1,0 +1,6 @@
+id: spell-info.earth-move-earth
+type: spellInfo
+fields:
+  domain: domains.earth
+  spell: spells.earth-move-earth
+  difficulty: 2

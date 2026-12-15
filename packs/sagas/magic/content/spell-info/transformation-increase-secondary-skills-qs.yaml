@@ -1,0 +1,6 @@
+id: spell-info.transformation-increase-secondary-skills-qs
+type: spellInfo
+fields:
+  domain: domains.transformation
+  spell: spells.transformation-increase-secondary-skills-qs
+  difficulty: 1

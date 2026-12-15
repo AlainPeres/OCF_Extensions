@@ -1,0 +1,7 @@
+id: spell-info.illusion-blindness
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-blindness
+  difficulty: 2
+  resistance: mental

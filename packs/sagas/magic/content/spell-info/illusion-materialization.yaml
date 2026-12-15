@@ -1,0 +1,6 @@
+id: spell-info.illusion-materialization
+type: spellInfo
+fields:
+  domain: domains.illusion
+  spell: spells.illusion-materialization
+  difficulty: 2

@@ -1,0 +1,20 @@
+id: domains.water
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.water-create
+    - spells.water-purify
+    - spells.water-move
+    - spells.water-detect
+    - spells.water-water-body
+    - spells.water-water-jet
+    - spells.water-breathe-underwater
+    - spells.water-ice-projectiles
+    - spells.water-ice-armor
+    - spells.water-cold-resistance
+    - spells.water-ice-blade
+    - spells.water-suppress-water
+    - spells.water-suppress-ice
+    - spells.water-control-water-elemental
+    - spells.water-conjure-a-water-elemental

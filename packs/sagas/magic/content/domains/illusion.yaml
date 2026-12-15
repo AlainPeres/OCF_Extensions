@@ -1,0 +1,15 @@
+id: domains.illusion
+type: domain
+fields:
+  characteristic: chars.wit
+  spells:
+    - spells.illusion-visual-illusions
+    - spells.illusion-auditory-illusions
+    - spells.illusion-gustatory-and-olfactory-illusions
+    - spells.illusion-tactile-illusions
+    - spells.illusion-invisibility
+    - spells.illusion-blindness
+    - spells.illusion-materialization
+    - spells.illusion-confusion
+    - spells.illusion-nightmare
+    - spells.illusion-permanent-materialization

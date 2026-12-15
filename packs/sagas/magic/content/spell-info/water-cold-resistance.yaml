@@ -1,0 +1,6 @@
+id: spell-info.water-cold-resistance
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-cold-resistance
+  difficulty: 1

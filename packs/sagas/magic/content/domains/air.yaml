@@ -1,0 +1,19 @@
+id: domains.air
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.air-detect
+    - spells.air-create
+    - spells.air-move
+    - spells.air-suppress
+    - spells.air-purify
+    - spells.air-gaseous-form
+    - spells.air-fly
+    - spells.air-lightning-bolt
+    - spells.air-poisoned-air
+    - spells.air-silence
+    - spells.air-sonic-attack
+    - spells.air-deafen
+    - spells.air-control-air-elemental
+    - spells.air-conjure-an-air-elemental

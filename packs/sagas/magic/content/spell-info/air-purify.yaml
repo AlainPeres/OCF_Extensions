@@ -1,0 +1,6 @@
+id: spell-info.air-purify
+type: spellInfo
+fields:
+  domain: domains.air
+  spell: spells.air-purify
+  difficulty: 0

@@ -1,0 +1,6 @@
+id: spell-info.necromancy-resurrection
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-resurrection
+  difficulty: 4

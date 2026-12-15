@@ -1,0 +1,6 @@
+id: spell-info.metamagic-spell-combination
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-spell-combination
+  difficulty: 2

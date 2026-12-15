@@ -1,0 +1,6 @@
+id: spell-info.metamagic-enchant-items
+type: spellInfo
+fields:
+  domain: domains.metamagic
+  spell: spells.metamagic-enchant-items
+  difficulty: 2

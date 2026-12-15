@@ -1,0 +1,14 @@
+id: domains.light
+type: domain
+fields:
+  characteristic: chars.ins
+  spells:
+    - spells.light-create
+    - spells.light-move
+    - spells.light-suppress
+    - spells.light-ray-of-light
+    - spells.light-blade-of-light
+    - spells.light-invisibility
+    - spells.light-control-a-light-elemental
+    - spells.light-blindness
+    - spells.light-conjure-a-light-elemental

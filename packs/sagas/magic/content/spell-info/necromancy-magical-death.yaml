@@ -1,0 +1,10 @@
+id: spell-info.necromancy-magical-death
+type: spellInfo
+fields:
+  domain: domains.necromancy
+  spell: spells.necromancy-magical-death
+  difficulty: 3
+  damage: fixed
+  bonus: 21
+  dmax: 4
+  resistance: mental

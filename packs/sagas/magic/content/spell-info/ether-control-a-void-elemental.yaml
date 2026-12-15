@@ -1,0 +1,6 @@
+id: spell-info.ether-control-a-void-elemental
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-control-a-void-elemental
+  difficulty: 2

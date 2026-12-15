@@ -1,0 +1,12 @@
+id: spell-info.fire-fire-body
+type: spellInfo
+fields:
+  domain: domains.fire
+  spell: spells.fire-fire-body
+  difficulty: 4
+  armor: 15
+effects:
+  - id: armor
+    target: sagas-core:protection
+    op: add
+    value: 15

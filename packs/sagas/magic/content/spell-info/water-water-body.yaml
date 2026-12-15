@@ -1,0 +1,12 @@
+id: spell-info.water-water-body
+type: spellInfo
+fields:
+  domain: domains.water
+  spell: spells.water-water-body
+  difficulty: 3
+  armor: 20
+effects:
+  - id: armor
+    target: sagas-core:protection
+    op: add
+    value: 20

@@ -1,0 +1,6 @@
+id: spell-info.ether-void-resistance
+type: spellInfo
+fields:
+  domain: domains.ether
+  spell: spells.ether-void-resistance
+  difficulty: 1

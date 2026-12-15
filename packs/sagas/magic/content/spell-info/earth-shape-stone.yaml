@@ -1,0 +1,6 @@
+id: spell-info.earth-shape-stone
+type: spellInfo
+fields:
+  domain: domains.earth
+  spell: spells.earth-shape-stone
+  difficulty: 4
