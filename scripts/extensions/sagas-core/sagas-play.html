@@ -638,6 +638,85 @@
             <tbody id="skills"></tbody>
           </table>
         </section>
+        <section id="secPsi" hidden>
+          <h2>
+            Psionic powers
+            <small
+              >an effect: 2d6* under its power, at its modifier with the variants and the roll
+              options' modifier; no more than −II</small
+            >
+          </h2>
+          <div class="row" style="margin-bottom: 8px">
+            <label
+              >Variant
+              <select id="psiVariant">
+                <option value="individual">Individual</option>
+                <option value="multiple" title="Several targets: −I">Multiple (−I)</option>
+                <option value="area" title="An area: −I">Area (−I)</option>
+              </select></label
+            >
+            <label title="Precise: −I from 0, damage doubled"
+              ><input type="checkbox" id="psiPrecise" /> Precise</label
+            >
+            <label title="A focus or a trauma: +I"
+              ><input type="checkbox" id="psiFocus" /> Focus / trauma (+I)</label
+            >
+            <label title="Each +5 on the TU (range, duration, mass…): −I"
+              >+5 shifts
+              <input type="number" id="psiShifts" min="0" max="3" value="0" style="width: 4em"
+            /></label>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Effect</th>
+                <th>Power</th>
+                <th class="num">Modifier</th>
+                <th>Resisted with</th>
+                <th>Damage</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="psiEffects"></tbody>
+          </table>
+        </section>
+        <section id="secSup" hidden>
+          <h2>
+            Super powers
+            <small>after the creation, powers and raises are paid with experience points</small>
+          </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Power</th>
+                <th class="num">Units</th>
+                <th class="num">Modifier</th>
+                <th>For</th>
+                <th class="num">Cost</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="supPowers"></tbody>
+          </table>
+          <div class="row" style="margin-top: 8px">
+            <select id="supPower" title="A new power, paid with experience points"></select>
+            <label
+              >Units <input type="number" id="supUnits" min="0" value="1" style="width: 4em"
+            /></label>
+            <label title="The attributes' modifiers, summed"
+              >Modifier <input type="number" id="supModifier" value="0" style="width: 4em"
+            /></label>
+            <button id="supBuy" class="roll">Buy (XP)</button>
+          </div>
+          <div class="row" style="margin-top: 8px">
+            <select
+              id="supChar"
+              title="+1 with experience points: the base price up to the human limit (20, 16 for SPD), then 1 per +1 (2 for a secondary)"
+            ></select>
+            <button id="supCharUp" class="roll">+1 (XP)</button>
+          </div>
+          <div id="supTraits" class="muted" style="margin-top: 8px"></div>
+        </section>
         <h2 class="theme" id="theme-combat">Combat</h2>
         <section>
           <h2>
@@ -984,6 +1063,50 @@
     <div id="toast"></div>
 
     <script>
+      // Duration column of the Universal Table (section 10), by score 0 to 40 (×4 a point above).
+      const UT_DURATION = [
+        '1 s',
+        '3 s',
+        '6 s',
+        '15 s',
+        '30 s',
+        '1 min',
+        '1 min 10 s',
+        '1 min 20 s',
+        '1 min 30 s',
+        '1 min 40 s',
+        '1 min 50 s',
+        '2 min',
+        '2 min 10 s',
+        '2 min 25 s',
+        '2 min 40 s',
+        '3 min',
+        '3 min 20 s',
+        '3 min 45 s',
+        '4 min 10 s',
+        '4 min 35 s',
+        '5 min',
+        '6 min 40 s',
+        '8 min 20 s',
+        '12 min 30 s',
+        '17 min',
+        '25 min',
+        '40 min',
+        '60 min',
+        '80 min',
+        '2 h 30 min',
+        '5 h 30 min',
+        '11 h',
+        '21 h',
+        '3 days',
+        '12 days',
+        '50 days',
+        '200 days',
+        '2 years 80 days',
+        '10 years',
+        '36 years',
+        '143 years',
+      ];
       // Distance column of the Universal Table (section 10), by score 0 to 40.
       const UT_DISTANCE = [
         '0.2 m',
@@ -1487,6 +1610,21 @@
             `<span class="result failure">Failed</span> · total <b>${d.total}</b> after ${d.steps} roll(s)`,
         }[o?.result];
         if (health) lines.push(`<div class="line">${health(o.data ?? {})}</div>`);
+        // A psionic effect (use-psi-effect): R, the damage for the target, the backlash.
+        const psi = {
+          works: (d) =>
+            `<span class="result success">Works</span> · R = <b>${roman(d.degree)}</b>${d.damage ? ` · damage for the target: <b>${d.damage}</b>` : ''}`,
+          'no-effect': () => '<span class="result failure">No effect</span> · R = 0',
+          backlash: (d) =>
+            `<span class="result failure">Backlash</span> · R = ${roman(d.degree)} · ${d.backlash} psychical damage to the psion`,
+          'too-hard': (d) =>
+            `<span class="result failure">Too hard</span>: modifier ${roman(d.modifier)}, below −II`,
+        }[o?.result];
+        if (psi) lines.push(`<div class="line">${psi(o.data ?? {})}</div>`);
+        if (o?.result === 'works' && o.data?.score !== undefined)
+          lines.push(
+            `<div class="line muted">${esc(psiReach(o.data.score, opts, o.data.degree))}</div>`,
+          );
         if (o?.result === 'rested') {
           // The rolls above are Endurance, then Presence for a day's rest.
           const healed = [
@@ -1507,6 +1645,8 @@
           'not-enough-points': () =>
             '<span class="result failure">Not enough experience points</span>',
           learned: () => 'Learned',
+          bought: (d) => `Bought · ${d.cost} XP spent`,
+          raised: (d) => (d.cost ? `Now ${d.value} · ${d.cost} XP spent` : 'Raised'),
           set: (d) =>
             `${esc(tlName(d.level))} · ${d.reset ?? 0} skill(s) back to their initial level, ${d.removed ?? 0} specialty(ies) removed`,
         }[o?.result];
@@ -1630,6 +1770,8 @@
           .append(rollButton(() => check('Reflex Dodge', { action: { id: P('reflex-dodge') } })));
 
         renderSkills();
+        renderPsionics();
+        renderSupers();
         renderProgression();
 
         // Protections carried: worn ones count (the pack adds them up).
@@ -1818,7 +1960,12 @@
         const hiddenItems = new Set(sheet.hiddenItems ?? []);
         return (
           Object.entries(D.items)
-            .filter(([, it]) => it.fields.characteristic)
+            // A skill acquired apart (a psionic power) only once held.
+            .filter(
+              ([id, it]) =>
+                it.fields.characteristic &&
+                (!it.fields.acquired || (ch.features ?? []).some((f) => f.item === id)),
+            )
             .flatMap(([id, it]) => {
               const saved = (ch.features ?? []).filter((f) => f.item === id);
               const copies = saved.length
@@ -1863,6 +2010,219 @@
       }
       const groupIndex = (r) =>
         [...D.chars, ...D.secondary].findIndex((x) => x.key === r.it.fields.characteristic);
+
+      // --- Psionics (packs/sagas/psionics): the effects of the powers held --------------------------
+      const PSI = () => D.psionics.pack;
+      const isPsi = () => (ch?.packs ?? []).some((p) => p.id === PSI());
+      const RESISTED = { none: '—', mental: 'Mental Resistance', physical: 'Physical Resistance' };
+      function renderPsionics() {
+        $('secPsi').hidden = !isPsi();
+        if (!isPsi()) return;
+        const held = new Set((ch.features ?? []).map((f) => f.item));
+        const variant = $('psiVariant').value;
+        const precise = $('psiPrecise').checked;
+        const rows = D.psionics.effects
+          .filter((e) => held.has(e.fields.power))
+          .filter((e) => variant !== 'multiple' || e.fields.multiple)
+          .filter((e) => variant !== 'area' || e.fields.area)
+          .filter((e) => !precise || e.fields.precise)
+          .toSorted(
+            (a, b) =>
+              (itemOf(a.fields.power)?.name ?? '').localeCompare(
+                itemOf(b.fields.power)?.name ?? '',
+              ) ||
+              (b.fields.modifier ?? 0) - (a.fields.modifier ?? 0) ||
+              a.name.localeCompare(b.name),
+          );
+        const body = $('psiEffects');
+        body.replaceChildren();
+        if (!rows.length) {
+          body.innerHTML =
+            '<tr><td colspan="6" class="muted">No effect of the powers held for these variants.</td></tr>';
+          return;
+        }
+        for (const e of rows) {
+          // The pack's defaults for what an effect's file doesn't write.
+          const f = {
+            modifier: 0,
+            resistance: 'none',
+            damage: 0,
+            damageKind: 'physical',
+            ...e.fields,
+          };
+          const dmg = f.damage
+            ? `${f.damage === 2 ? '2N' : 'N'} D6*${f.effectBonus ? ' + effect bonus' : ''} (${f.damageKind})`
+            : '';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td title="${esc(e.description)}">${esc(e.name)}</td><td>${esc(itemOf(f.power)?.name ?? '')}</td><td class="num">${f.modifier > 0 ? '+' : ''}${roman(f.modifier)}</td><td>${RESISTED[f.resistance] ?? ''}</td><td>${dmg}</td><td></td>`;
+          tr.children[5].append(
+            rollButton(() => usePsiEffect(e), 'Activate: 2d6* under the power'),
+          );
+          body.append(tr);
+        }
+      }
+      function usePsiEffect(e) {
+        const o = rollOptions();
+        const params = {
+          variant: $('psiVariant').value,
+          precise: $('psiPrecise').checked,
+          focus: $('psiFocus').checked,
+          shifts: Math.min(3, Math.max(0, Number($('psiShifts').value) || 0)),
+          modifier: o.modifier,
+        };
+        const extra = [
+          params.variant !== 'individual' ? $('psiVariant').selectedOptions[0].textContent : '',
+          params.precise ? 'precise' : '',
+          params.focus ? 'focus' : '',
+          params.shifts ? `${params.shifts} × +5` : '',
+          o.modifier ? `modifier ${o.modifier > 0 ? '+' : ''}${o.modifier}` : '',
+        ].filter(Boolean);
+        return act(
+          `${e.name} (${itemOf(e.fields.power)?.name ?? ''})`,
+          {
+            action: { id: `${PSI()}:use-psi-effect` },
+            params,
+            situational: o.situational,
+            answers: [{ option: e.id }],
+          },
+          { options: extra.join(', '), shifts: params.shifts, variant: params.variant },
+        );
+      }
+      // What a psionic effect reaches on the TU (sections 2.3, 2.4): range and duration at the
+      // skill's score, area radius at the score − 5, each +5 shift adding 5.
+      const tuAt = (table, s) =>
+        s < 0 ? `below ${table[0]}` : s > 40 ? `beyond ${table[40]}` : table[s];
+      // A multiple effect reaches up to R targets (section 2.4).
+      function psiReach(score, opts, degree) {
+        const s = score + 5 * (opts.shifts ?? 0);
+        const parts = [`range ${tuAt(UT_DISTANCE, s)}`];
+        if (opts.variant === 'multiple') parts.push(`up to ${degree} target(s)`);
+        if (opts.variant === 'area') parts.push(`area radius ${tuAt(UT_DISTANCE, s - 5)}`);
+        parts.push(`duration ${tuAt(UT_DURATION, s)} (or while concentrating)`);
+        return `TU ${s}: ${parts.join(' · ')}`;
+      }
+
+      // --- Supers (packs/sagas/supers): powers, advantages, raises with experience points ---------
+      const SUP = () => D.supers.pack;
+      const isSup = () => (ch?.packs ?? []).some((p) => p.id === SUP());
+      const supPower = (id) => D.supers.powers.find((p) => p.id === id);
+      const supTrait = (id) => D.supers.traits.find((p) => p.id === id);
+      // The pack's price (buy-super-power).
+      const supCost = (it, st) =>
+        Math.round(
+          ((it.fields.base + (it.fields.perUnit * (st.units ?? 0)) / it.fields.divisor) *
+            (10 + Math.max(-8, st.modifier ?? 0))) /
+            10,
+        ) + (st.price ?? 0);
+      const basePrice = (v) => (v <= 5 ? 3 : v <= 10 ? 6 : v <= 15 ? 12 : v <= 20 ? 24 : 48);
+      function renderSupers() {
+        $('secSup').hidden = !isSup();
+        if (!isSup()) return;
+        const body = $('supPowers');
+        body.replaceChildren();
+        const powers = (ch.features ?? []).filter((f) => supPower(f.item));
+        if (!powers.length)
+          body.innerHTML = '<tr><td colspan="6" class="muted">No super power.</td></tr>';
+        for (const feat of powers) {
+          const it = supPower(feat.item);
+          const st = feat.state ?? {};
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td class="num">${it.fields.perUnit ? (st.units ?? 0) : ''}</td><td class="num">${st.modifier ?? 0}</td><td>${esc(st.specialty ?? '')}</td><td class="num">${supCost(it, st)}</td><td></td>`;
+          // One more unit: the difference of price, in experience points.
+          if (
+            it.fields.priceGiven &&
+            it.fields.perUnit &&
+            (!it.fields.maxUnits || (st.units ?? 0) < it.fields.maxUnits)
+          ) {
+            const more = supCost(it, { ...st, units: (st.units ?? 0) + 1 }) - supCost(it, st);
+            const b = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: `+1 unit (${more} XP)`,
+            });
+            b.onclick = () =>
+              act(`${it.name} +1 unit`, {
+                action: { id: `${SUP()}:raise-super-power` },
+                params: { units: 1 },
+                answers: [{ option: feat.id }],
+              });
+            tr.children[5].append(b);
+          }
+          if (it.fields.attack !== 'none')
+            tr.children[5].append(
+              ' ',
+              rollButton(() => superAttack(feat), "Attack: 2d6* under the power's score"),
+            );
+          body.append(tr);
+        }
+        const sel = $('supPower');
+        const was = sel.value;
+        sel.innerHTML = Object.entries(D.supers.families)
+          .map(
+            ([fam, label]) =>
+              `<optgroup label="${esc(label)}">${D.supers.powers
+                .filter((p) => p.fields.family === fam && p.fields.priceGiven)
+                .map(
+                  (p) =>
+                    `<option value="${esc(p.id)}" title="${esc(p.description)}">${esc(p.name)} (${p.fields.base}${p.fields.perUnit ? ` + ${p.fields.perUnit}${p.fields.divisor > 1 ? `/${p.fields.divisor}` : ''} per unit` : ''})</option>`,
+                )
+                .join('')}</optgroup>`,
+          )
+          .join('');
+        if (was) sel.value = was;
+        const csel = $('supChar');
+        const cwas = csel.value;
+        csel.innerHTML = [
+          ...D.chars.map((c) => {
+            const v = V(c.key) ?? 0;
+            return `<option value="c:${c.key.split('.')[1]}">${esc(c.name)} ${v} → ${v + 1} (${v >= 20 ? 1 : basePrice(v + 1)} XP)</option>`;
+          }),
+          ...D.secondary.map((s) => {
+            const key = s.key.split('.')[1];
+            const v = V(s.key) ?? 0;
+            const cost = v >= (key === 'spd' ? 16 : 20) ? 2 : 3 * basePrice(v + 1);
+            return `<option value="s:${key}">${esc(s.name)} ${v} → ${v + 1} (${cost} XP)</option>`;
+          }),
+        ].join('');
+        if (cwas) csel.value = cwas;
+        const traits = (ch.features ?? []).filter((f) => supTrait(f.item));
+        $('supTraits').innerHTML = traits.length
+          ? `Advantages and disadvantages: ${traits
+              .map((f) => {
+                const it = supTrait(f.item);
+                const extra = [
+                  f.state?.specialty,
+                  it.fields.limited
+                    ? `${D.secondary.find((s) => s.key === `sec.${f.state?.secondary ?? 'spd'}`)?.name ?? ''} ≤ ${f.state?.limit ?? 4}`
+                    : '',
+                ].filter(Boolean);
+                return `<span title="${esc(it.description)}">${esc(it.name)}${extra.length ? ` (${esc(extra.join(', '))})` : ''}</span>`;
+              })
+              .join(', ')}`
+          : '';
+      }
+
+      // An attack power: the pack's natural-attack on its copy (the degree roll under its score:
+      // Close or Ranged Combat, Presence, Instinct), then, when it deals damage, its damage roll
+      // (the degree's dice, at most its DMAX, plus its units' damage).
+      const DEFENSE = { physical: 'Physical Resistance', mental: 'Mental Resistance' };
+      async function superAttack(feat) {
+        const it = supPower(feat.item);
+        const f = it.fields;
+        const resisted = DEFENSE[f.defense] ? `, resisted with ${DEFENSE[f.defense]}` : '';
+        const r = await check(`${it.name}: attack${resisted}`, {
+          action: { id: P('natural-attack'), entry: feat.id },
+        });
+        const degree = r?.outcome?.data?.degree ?? 0;
+        if (degree < 1 || !f.damagePerUnit) return;
+        await act(
+          `${it.name}: ${f.damageKind} damage, degree ${roman(degree)}${it.id.endsWith('.control') ? ' (÷3 to Will)' : ''}`,
+          {
+            action: { id: P('damage'), entry: feat.id },
+            params: { degree },
+          },
+          { degree, dmax: f.dmax },
+        );
+      }
 
       function renderSkills() {
         for (const b of $('skillFilter').children)
@@ -1987,7 +2347,7 @@
             let r;
             if (file) r = await api('/api/save-file', { character: ch, file, overwrite: true });
             else {
-              const prefix = `${D.pack}-`;
+              const prefix = `${ch.packs.at(-1)?.id ?? D.pack}-`;
               const suffix = prompt(
                 `File name: ${prefix}<suffix>.yaml
 Which suffix?`,
@@ -2034,6 +2394,33 @@ Which suffix?`,
           };
         }
         $('skillSearch').oninput = () => ch && renderSkills();
+        $('supBuy').onclick = () => {
+          const it = supPower($('supPower').value);
+          if (!it) return;
+          act(`Bought: ${it.name}`, {
+            action: { id: `${SUP()}:buy-super-power` },
+            params: {
+              units: Math.max(0, Number($('supUnits').value) || 0),
+              modifier: Number($('supModifier').value) || 0,
+            },
+            answers: [{ option: it.id }],
+          });
+        };
+        $('supCharUp').onclick = () => {
+          const [kind, key] = $('supChar').value.split(':');
+          const name = $('supChar').selectedOptions[0].textContent.split(' ')[0];
+          act(
+            `${name} +1`,
+            kind === 'c'
+              ? {
+                  action: { id: `${SUP()}:hero-raise-characteristic` },
+                  params: { characteristic: key },
+                }
+              : { action: { id: `${SUP()}:hero-raise-secondary` }, params: { secondary: key } },
+          );
+        };
+        for (const id of ['psiVariant', 'psiPrecise', 'psiFocus'])
+          $(id).onchange = () => ch && renderPsionics();
 
         // Progression.
         /**

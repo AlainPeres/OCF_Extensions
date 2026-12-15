@@ -122,6 +122,10 @@
         align-items: baseline;
         gap: 10px;
       }
+      h3.sub {
+        margin: 14px 0 6px;
+        font-size: 13px;
+      }
       h2 small {
         font-weight: normal;
         color: var(--muted);
@@ -461,6 +465,15 @@
         <section>
           <h2>Creation</h2>
           <div class="row">
+            <label
+              title="The universe: SagaS alone, with the psionics supplement (disciplines and psionic powers), or with the super powers one (Supers3)"
+              >Universe
+              <select id="universe">
+                <option value="core">SagaS</option>
+                <option value="psionics">SagaS Psionics</option>
+                <option value="supers">SagaS Supers</option>
+              </select></label
+            >
             <span
               >Power level
               <span class="seg" id="power">
@@ -524,6 +537,125 @@
               </thead>
               <tbody id="skills"></tbody>
             </table>
+          </div>
+        </section>
+
+        <section id="secPsi" hidden>
+          <h2>
+            Psionic powers
+            <small
+              >a power costs 5 points (the first, or one of a discipline connected to one known), 10
+              otherwise; then it is raised as a skill</small
+            >
+          </h2>
+          <div class="filters">
+            <select id="psiDiscipline" title="The discipline"></select>
+            <select id="psiPower" title="One of its powers not held"></select>
+            <button id="psiLearn" class="small">Learn</button>
+            <span class="muted" id="psiInfo"></span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Power</th>
+                  <th>Discipline</th>
+                  <th>Char.</th>
+                  <th class="num">Initial</th>
+                  <th class="num">Learning</th>
+                  <th class="num">Total</th>
+                  <th>Grade</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="psiPowers"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="secSup" hidden>
+          <h2>
+            Super powers
+            <small
+              >the hero's points, apart from the creation points: powers, advantages,
+              characteristics and skills; disadvantages give some</small
+            >
+          </h2>
+          <div class="row">
+            <label title="50 as a guide: the referee chooses the campaign's value"
+              >Hero's points
+              <input type="number" id="supPoints" min="0" step="1" style="width: 5em"
+            /></label>
+            <span id="supBudget"></span>
+          </div>
+          <h3 class="sub">Powers</h3>
+          <div class="filters">
+            <select id="supPower" title="A power: base price + price per unit"></select>
+            <button id="supBuy" class="small">Buy</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Power</th>
+                  <th>Family</th>
+                  <th class="num" title="Intensity">Units</th>
+                  <th
+                    class="num"
+                    title="The attributes' modifiers, summed: +10% of the price each, −10% below 0, −8 at most"
+                  >
+                    Modifier
+                  </th>
+                  <th>For</th>
+                  <th
+                    class="num"
+                    title="Added outside the modifier: the power a damage zone releases, a shape change's forms… the whole price where none is given"
+                  >
+                    Extra
+                  </th>
+                  <th class="num">Cost</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="supPowers"></tbody>
+            </table>
+          </div>
+          <h3 class="sub">Advantages and disadvantages</h3>
+          <div class="filters">
+            <select id="supTrait"></select>
+            <button id="supTake" class="small">Take</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Advantage / disadvantage</th>
+                <th>Price</th>
+                <th>For</th>
+                <th class="num">Points</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="supTraits"></tbody>
+          </table>
+          <h3 class="sub">
+            With the hero's points
+            <small class="muted"
+              >base prices up to the human limits (20, 16 for SPD), then 1 per +1 (2 for a
+              secondary)</small
+            >
+          </h3>
+          <div class="row" id="supRaises"></div>
+          <div class="row" style="margin-top: 6px">
+            <select id="supSkill" title="A skill: one step at the base rules' price"></select>
+            <button id="supSkillUp" class="small">+1 step</button>
+            <button
+              id="supUndo"
+              class="small"
+              disabled
+              title="Undo the last raise with the hero's points"
+            >
+              Undo
+            </button>
           </div>
         </section>
 
@@ -804,7 +936,459 @@
           sec.append(div);
         }
         renderSkills();
+        renderPsionics();
+        renderSupers();
         renderGear();
+      }
+
+      // --- Psionics (packs/sagas/psionics) -------------------------------------------------------
+      // A psion's character names the pack after sagas-core; its powers are skills learned apart,
+      // with a copy of each discipline known.
+      const PSI = () => D.psionics.pack;
+      const isPsi = () => ch.packs.some((p) => p.id === PSI());
+      const psiPower = (id) => D.psionics.powers.find((p) => p.id === id);
+      const disciplineOf = (powerId) =>
+        D.psionics.disciplines.find((d) => d.fields.powers.includes(powerId));
+      const psiHeld = () => ch.features.filter((f) => psiPower(f.item));
+      const knownDisciplines = () =>
+        ch.features
+          .filter((f) => D.psionics.disciplines.some((d) => d.id === f.item))
+          .map((f) => f.item);
+      // The rule of learn-psi-power: 5 points for the first power or one of a discipline connected
+      // to one known (a discipline is connected to itself), 10 otherwise.
+      const psiCost = (disc, known = knownDisciplines()) =>
+        !known.length || known.some((k) => disc.fields.connected.includes(k)) ? 5 : 10;
+      // After a power is taken out: what the powers left cost, in the order learned, and the
+      // disciplines still known.
+      function repricePsionics() {
+        const known = [];
+        let total = 0;
+        for (const f of psiHeld()) {
+          const disc = disciplineOf(f.item);
+          if (!disc) continue;
+          total += psiCost(disc, known);
+          if (!known.includes(disc.id)) known.push(disc.id);
+        }
+        ch.features = ch.features.filter(
+          (f) => !D.psionics.disciplines.some((d) => d.id === f.item) || known.includes(f.item),
+        );
+        if (total) ch.values[`${PSI()}:psi.purchase`] = total;
+        else delete ch.values[`${PSI()}:psi.purchase`];
+      }
+      // The universes are separate: one add-on pack at most, the other's copies and values taken
+      // out (after asking).
+      const universeOf = () => (isPsi() ? 'psionics' : isSup() ? 'supers' : 'core');
+      function setUniverse(u) {
+        const now = universeOf();
+        if (u === now) return;
+        const leaving = now === 'psionics' ? PSI() : now === 'supers' ? SUP() : undefined;
+        if (leaving) {
+          const held = ch.features.some((f) => f.item.startsWith(`${leaving}:`));
+          if (
+            held &&
+            !confirm(
+              now === 'psionics'
+                ? 'The psionic powers are taken out. Go on?'
+                : 'The super powers and the advantages and disadvantages are taken out. Go on?',
+            )
+          ) {
+            $('universe').value = now;
+            return;
+          }
+          // Raises made with the hero's points stay, at the base rules' prices.
+          ch.features = ch.features.filter((f) => !f.item.startsWith(`${leaving}:`));
+          for (const key of Object.keys(ch.values))
+            if (key.startsWith(`${leaving}:`)) delete ch.values[key];
+          ch.packs = ch.packs.filter((p) => p.id !== leaving);
+          heroUndo.length = 0;
+        }
+        if (u === 'psionics') ch.packs.push({ id: PSI(), version: '0.1.0' });
+        if (u === 'supers') ch.packs.push({ id: SUP(), version: '0.1.0' });
+        change();
+      }
+      function renderPsiChoices() {
+        const discSel = $('psiDiscipline');
+        const was = discSel.value;
+        discSel.innerHTML = D.psionics.disciplines
+          .map(
+            (d) =>
+              `<option value="${esc(d.id)}" title="${esc(d.description)}">${esc(d.name)} (${psiCost(d)} pts)</option>`,
+          )
+          .join('');
+        if (was) discSel.value = was;
+        const disc = D.psionics.disciplines.find((d) => d.id === discSel.value);
+        const held = new Set(psiHeld().map((f) => f.item));
+        const open = (disc?.fields.powers ?? []).filter((p) => !held.has(p));
+        $('psiPower').innerHTML = open.length
+          ? open
+              .map((id) => psiPower(id))
+              .map(
+                (p) =>
+                  `<option value="${esc(p.id)}" title="${esc(p.description)}">${esc(p.name)}</option>`,
+              )
+              .join('')
+          : '<option value="">— all held</option>';
+        $('psiLearn').disabled = !open.length;
+        $('psiLearn').textContent = disc ? `Learn (${psiCost(disc)} pts)` : 'Learn';
+      }
+      function renderPsionics() {
+        const on = isPsi();
+        $('universe').value = universeOf();
+        $('secPsi').hidden = !on;
+        if (!on) return;
+        renderPsiChoices();
+        const body = $('psiPowers');
+        body.replaceChildren();
+        for (const feat of psiHeld()) {
+          const p = psiPower(feat.item);
+          const base = p.fields.base ?? -15;
+          const tr = document.createElement('tr');
+          tr.className = 'taken';
+          tr.innerHTML = `<td title="${esc(p.description)}">${esc(p.name)}</td><td>${esc(disciplineOf(p.id)?.name ?? '')}</td><td>${esc(charName(p.fields.characteristic))}</td><td class="num">${base}</td><td class="num"></td><td class="num" data-total="${esc(feat.id)}"></td><td data-grade="${esc(feat.id)}"></td><td></td>`;
+          tr.children[4].append(
+            stepper(
+              feat.state.learning ?? base,
+              base,
+              (v) => {
+                feat.state.learning = v;
+                change();
+              },
+              nextLearning,
+              prevLearning,
+            ),
+          );
+          const rm = Object.assign(document.createElement('button'), {
+            className: 'small',
+            textContent: '×',
+            title: 'Take the power out (its price is given back)',
+          });
+          rm.onclick = () => {
+            ch.features = ch.features.filter((f) => f !== feat);
+            repricePsionics();
+            change();
+          };
+          tr.children[7].append(rm);
+          body.append(tr);
+        }
+        $('psiInfo').textContent = `${psiHeld().length} power(s), ${
+          ch.values[`${PSI()}:psi.purchase`] ?? 0
+        } points to learn them`;
+      }
+      async function learnPsiPower() {
+        const name = psiPower($('psiPower').value)?.name ?? '';
+        const was = ch.creating;
+        // Create edits a character being created without saying so (Play's advancement needs it
+        // finished): the action pays with the creation points when told.
+        const out = await api('/api/act', {
+          character: { ...ch, creating: true },
+          input: {
+            action: { id: `${PSI()}:learn-psi-power` },
+            answers: [{ option: $('psiDiscipline').value }, { option: $('psiPower').value }],
+          },
+        });
+        if (out.result.status !== 'finished')
+          return toast(`Not learned: ${JSON.stringify(out.result.errors ?? out.result.status)}`);
+        if (out.result.outcome?.result === 'not-enough-points')
+          return toast(`Not enough points (${out.result.outcome.data?.cost} needed)`);
+        ch = out.character;
+        if (was === undefined) delete ch.creating;
+        else ch.creating = was;
+        for (const f of ch.features) f.state ??= { learning: 0 };
+        change();
+        toast(`Learned: ${name}`);
+      }
+
+      // --- Supers (packs/sagas/supers) ----------------------------------------------------------
+      // A hero's character names sagas-supers after sagas-core. Powers and advantages are copies;
+      // what the powers cost while creating (supers.purchase) is summed here, with the pack's
+      // formula; raises with the hero's points run the pack's actions, and can be undone.
+      const SUP = () => D.supers.pack;
+      const isSup = () => ch.packs.some((p) => p.id === SUP());
+      const supPower = (id) => D.supers.powers.find((p) => p.id === id);
+      const supTrait = (id) => D.supers.traits.find((p) => p.id === id);
+      const supV = (f) => V(`${SUP()}:${f}`);
+      const heroUndo = [];
+      // The pack's price: (base + perUnit × units / divisor) × (10 + modifier) / 10, the modifier at
+      // −8 at least, rounded, plus the extra price.
+      const supCost = (it, st) =>
+        Math.round(
+          ((it.fields.base + (it.fields.perUnit * (st.units ?? 0)) / it.fields.divisor) *
+            (10 + Math.max(-8, st.modifier ?? 0))) /
+            10,
+        ) + (st.price ?? 0);
+      const traitPoints = (it, st) =>
+        it.fields.limited
+          ? 5 * (8 - (st.limit ?? 4))
+          : it.fields.variable
+            ? (st.price ?? 0)
+            : it.fields.price;
+      function repriceSupers() {
+        const total = ch.features
+          .filter((f) => supPower(f.item))
+          .reduce((n, f) => n + supCost(supPower(f.item), f.state ?? {}), 0);
+        if (total) ch.values[`${SUP()}:supers.purchase`] = total;
+        else delete ch.values[`${SUP()}:supers.purchase`];
+      }
+      const numberInput = (value, onSet, attrs = {}) => {
+        const el = Object.assign(document.createElement('input'), {
+          type: 'number',
+          value,
+          ...attrs,
+        });
+        el.style.width = '4.5em';
+        el.onchange = () => onSet(Number(el.value) || 0);
+        return el;
+      };
+      const textInput = (value, onSet, placeholder) => {
+        const el = Object.assign(document.createElement('input'), { value, placeholder });
+        el.style.width = '100%';
+        el.onchange = () => onSet(el.value.trim());
+        return el;
+      };
+      const removeButton = (onclick, title) => {
+        const b = Object.assign(document.createElement('button'), {
+          className: 'small',
+          textContent: '×',
+          title,
+        });
+        b.onclick = onclick;
+        return b;
+      };
+      // Main and secondary characteristics' price for +1 with the hero's points.
+      const basePrice = (v) => (v <= 5 ? 3 : v <= 10 ? 6 : v <= 15 ? 12 : v <= 20 ? 24 : 48);
+      const heroCharCost = (v) => (v >= 20 ? 1 : basePrice(v + 1));
+      const heroSecCost = (s, v) => (v >= (s === 'spd' ? 16 : 20) ? 2 : 3 * basePrice(v + 1));
+      function renderSupers() {
+        const on = isSup();
+        $('secSup').hidden = !on;
+        if (!on) return;
+        $('supPoints').value = ch.values[`${SUP()}:supers.points`] ?? 50;
+        // Powers: by family, with their price.
+        const sel = $('supPower');
+        const was = sel.value;
+        sel.innerHTML = Object.entries(D.supers.families)
+          .map(
+            ([fam, label]) =>
+              `<optgroup label="${esc(label)}">${D.supers.powers
+                .filter((p) => p.fields.family === fam)
+                .map((p) => {
+                  const f = p.fields;
+                  const price = !f.priceGiven
+                    ? 'price set by the referee'
+                    : `${f.base}${f.perUnit ? ` + ${f.perUnit}${f.divisor > 1 ? `/${f.divisor}` : ''} per unit` : ''}`;
+                  return `<option value="${esc(p.id)}" title="${esc(p.description)}">${esc(p.name)} (${price})</option>`;
+                })
+                .join('')}</optgroup>`,
+          )
+          .join('');
+        if (was) sel.value = was;
+        const body = $('supPowers');
+        body.replaceChildren();
+        for (const feat of ch.features.filter((f) => supPower(f.item))) {
+          const it = supPower(feat.item);
+          const st = (feat.state ??= {});
+          const set = (key) => (v) => {
+            if (v) st[key] = v;
+            else delete st[key];
+            repriceSupers();
+            change();
+          };
+          const tr = document.createElement('tr');
+          tr.className = 'taken';
+          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td>${esc(D.supers.families[it.fields.family] ?? '')}</td><td class="num"></td><td class="num"></td><td></td><td class="num"></td><td class="num"><b>${supCost(it, st)}</b></td><td></td>`;
+          const c = tr.children;
+          if (it.fields.perUnit)
+            c[2].append(
+              numberInput(st.units ?? 0, set('units'), {
+                min: 0,
+                ...(it.fields.maxUnits ? { max: it.fields.maxUnits } : {}),
+              }),
+            );
+          c[3].append(numberInput(st.modifier ?? 0, set('modifier')));
+          c[4].append(textInput(st.specialty ?? '', set('specialty'), 'A sense, a matter…'));
+          c[5].append(numberInput(st.price ?? 0, set('price'), { min: 0 }));
+          c[7].append(
+            removeButton(() => {
+              ch.features = ch.features.filter((f) => f !== feat);
+              repriceSupers();
+              change();
+            }, 'Take the power out'),
+          );
+          body.append(tr);
+        }
+
+        // Advantages, then disadvantages; one not repeatable only once.
+        const held = new Set(ch.features.map((f) => f.item));
+        const tsel = $('supTrait');
+        const twas = tsel.value;
+        tsel.innerHTML = ['advantage', 'disadvantage']
+          .map(
+            (kind) =>
+              `<optgroup label="${kind === 'advantage' ? 'Advantages (cost)' : 'Disadvantages (give)'}">${D.supers.traits
+                .filter((t) => t.fields.kind === kind && (t.fields.repeatable || !held.has(t.id)))
+                .map((t) => {
+                  const f = t.fields;
+                  const price = f.limited
+                    ? '5 × (8 − limit)'
+                    : f.variable
+                      ? `${f.minPrice} to ${f.maxPrice}`
+                      : f.price;
+                  return `<option value="${esc(t.id)}" title="${esc(t.description)}">${esc(t.name)} (${price})</option>`;
+                })
+                .join('')}</optgroup>`,
+          )
+          .join('');
+        if (twas) tsel.value = twas;
+        const tbody = $('supTraits');
+        tbody.replaceChildren();
+        for (const feat of ch.features.filter((f) => supTrait(f.item))) {
+          const it = supTrait(feat.item);
+          const st = (feat.state ??= {});
+          const set = (key) => (v) => {
+            st[key] = v;
+            change();
+          };
+          const pts = traitPoints(it, st);
+          const adv = it.fields.kind === 'advantage';
+          const tr = document.createElement('tr');
+          tr.className = 'taken';
+          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)} <span class="pill">${adv ? 'advantage' : 'disadvantage'}</span></td><td></td><td></td><td class="num"><b>${adv ? '−' : '+'}${pts}</b></td><td></td>`;
+          const c = tr.children;
+          if (it.fields.limited) {
+            const s = document.createElement('select');
+            s.innerHTML = D.secondary
+              .map(
+                (x) =>
+                  `<option value="${x.key}"${x.key === (st.secondary ?? 'spd') ? ' selected' : ''}>${esc(x.name)}</option>`,
+              )
+              .join('');
+            s.onchange = () => set('secondary')(s.value);
+            c[1].append(s, ' limit ', numberInput(st.limit ?? 4, set('limit'), { min: 0, max: 7 }));
+          } else if (it.fields.variable)
+            c[1].append(
+              numberInput(st.price ?? 0, set('price'), {
+                min: it.fields.minPrice,
+                max: it.fields.maxPrice,
+              }),
+              ` (${it.fields.minPrice} to ${it.fields.maxPrice})`,
+            );
+          else c[1].textContent = it.fields.price;
+          c[2].append(textInput(st.specialty ?? '', set('specialty'), 'A sense, a limb…'));
+          // Scholar, Gift of tongues…: one of its skills below 0 brought to 0 for 1 hero's point.
+          const low = (it.fields.skills ?? []).flatMap((local) => {
+            const sk = D.skills.find((s) => s.id === local);
+            if (!sk || !inUniverse(sk)) return [];
+            const feats = ch.features.filter((f) => f.item === k(sk.id));
+            const copies = feats.length
+              ? feats.map((f) => ({ id: f.id, learning: f.state?.learning ?? sk.fields.base ?? 0 }))
+              : sk.fields.generic || sk.fields.variableBase
+                ? []
+                : [{ id: stdId(sk.id), learning: sk.fields.base ?? 0 }];
+            return copies
+              .filter((x) => x.learning < 0)
+              .map((x) => ({
+                ...x,
+                name: featureName(x.id) === x.id ? sk.name : featureName(x.id),
+              }));
+          });
+          if (low.length) {
+            const s = document.createElement('select');
+            s.innerHTML = low
+              .map((x) => `<option value="${esc(x.id)}">${esc(x.name)} (${x.learning})</option>`)
+              .join('');
+            const b = Object.assign(document.createElement('button'), {
+              className: 'small',
+              textContent: '→ 0 (1 pt)',
+              title: "This skill to 0 for 1 hero's point",
+            });
+            b.onclick = () =>
+              heroAct('hero-skill-to-zero', {}, `${s.selectedOptions[0].textContent} → 0`, [
+                { option: s.value },
+              ]);
+            c[2].append(s, ' ', b);
+          }
+          c[4].append(
+            removeButton(() => {
+              ch.features = ch.features.filter((f) => f !== feat);
+              change();
+            }, 'Take it out'),
+          );
+          tbody.append(tr);
+        }
+
+        const skSel = $('supSkill');
+        const skWas = skSel.value;
+        // The skills of the universe: standard copies, and the saved copies of the others.
+        const skills = new Map(
+          D.skills
+            .filter((s) => !s.fields.generic && !s.fields.variableBase && inUniverse(s))
+            .map((s) => [stdId(s.id), s.name]),
+        );
+        for (const f of ch.features)
+          if (!skills.has(f.id) && D.skills.some((s) => k(s.id) === f.item))
+            skills.set(f.id, featureName(f.id));
+        skSel.innerHTML = [...skills]
+          .map(([id, name]) => ({ id, name }))
+          .toSorted((a, b) => a.name.localeCompare(b.name))
+          .map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`)
+          .join('');
+        if (skWas) skSel.value = skWas;
+        $('supUndo').disabled = !heroUndo.length;
+        renderSupComputed();
+      }
+      // What depends on the computed sheet, shown again after each computation: the hero's points
+      // left, and the price of +1 to each characteristic.
+      function renderSupComputed() {
+        if (!isSup()) return;
+        const rem = supV('supers.remaining');
+        $('supBudget').innerHTML =
+          rem === undefined
+            ? ''
+            : `<b class="${rem < 0 ? 'bad' : ''}">${rem}</b> left · powers ${supV('supers.purchase') ?? 0}, raises ${supV('supers.boost') ?? 0}, advantages − disadvantages ${supV('supers.traits') ?? 0}`;
+        $('supBudget').style.color = rem < 0 ? 'var(--bad)' : '';
+
+        // Raises with the hero's points.
+        const raises = $('supRaises');
+        raises.replaceChildren();
+        const raiseButton = (label, cost, action, params) => {
+          const b = Object.assign(document.createElement('button'), {
+            className: 'small',
+            textContent: `${label} +1 (${cost})`,
+            title: `+1 with the hero's points: ${cost}`,
+          });
+          b.onclick = () => heroAct(action, params, `${label} +1`);
+          raises.append(b);
+        };
+        for (const c of D.chars) {
+          const key = c.key.split('.')[1];
+          raiseButton(c.name, heroCharCost(V(c.key) ?? 5), 'hero-raise-characteristic', {
+            characteristic: key,
+          });
+        }
+        for (const s of D.secondary)
+          raiseButton(s.name, heroSecCost(s.key, V(`sec.${s.key}`) ?? 0), 'hero-raise-secondary', {
+            secondary: s.key,
+          });
+      }
+      // A raise with the hero's points: the pack's action, on the character marked as being created
+      // (Create's characters aren't, so that Play's advancement takes them).
+      async function heroAct(action, params, label, answers) {
+        const was = ch.creating;
+        const before = structuredClone(ch);
+        const out = await api('/api/act', {
+          character: { ...ch, creating: true },
+          input: { action: { id: `${SUP()}:${action}` }, params, ...(answers ? { answers } : {}) },
+        });
+        if (out.result.status !== 'finished')
+          return toast(`Not raised: ${JSON.stringify(out.result.errors ?? out.result.status)}`);
+        if (out.result.outcome?.result === 'not-enough-points')
+          return toast(`Not enough hero's points (${out.result.outcome.data?.cost ?? ''})`);
+        ch = out.character;
+        if (was === undefined) delete ch.creating;
+        else ch.creating = was;
+        heroUndo.push(before);
+        change();
+        toast(label);
       }
 
       function renderSkills() {
@@ -1133,6 +1717,7 @@
 
       function render() {
         if (!$('secYaml').hidden) showYaml();
+        renderSupComputed();
         const budget = V('points.budget') ?? 0,
           spent = V('points.spent') ?? 0,
           rem = V('points.remaining') ?? 0;
@@ -1164,6 +1749,8 @@
           ['Characteristics cost', V('points.chars')],
           ['Secondary cost', V('points.secondary')],
           ['Skills cost', V('points.skills')],
+          ...(isPsi() ? [['Psionic powers learned', V(`${PSI()}:psi.purchase`) ?? 0]] : []),
+          ...(isSup() ? [["Hero's points left", V(`${SUP()}:supers.remaining`)]] : []),
         ];
         $('summary').innerHTML = rows
           .map((r) =>
@@ -1268,9 +1855,16 @@
           }
         };
         $('btnRandom').onclick = async () => {
+          // A few seconds: the server prices every step with the engine. One roll at a time, the
+          // universe kept while it runs.
+          $('btnRandom').disabled = $('universe').disabled = true;
+          toast('Rolling a random character…');
           ch = await api(
-            `/api/random?points=${getV('creation.points', 150)}&tl=${techLevel()}&id=${encodeURIComponent(ch.id)}`,
-          );
+            `/api/random?points=${getV('creation.points', 150)}&tl=${techLevel()}&id=${encodeURIComponent(ch.id)}&universe=${universeOf()}`,
+          ).finally(() => {
+            $('btnRandom').disabled = $('universe').disabled = false;
+          });
+          heroUndo.length = 0;
           change();
           toast('Random character rolled');
         };
@@ -1324,6 +1918,46 @@
           change();
           toast(`Loaded: ${ch.id}`);
         };
+        $('universe').onchange = (e) => setUniverse(e.target.value);
+        $('psiDiscipline').onchange = () => renderPsiChoices();
+        $('psiLearn').onclick = () => learnPsiPower();
+        $('supPoints').onchange = (e) => {
+          const v = Math.max(0, Number(e.target.value) || 0);
+          if (v === 50) delete ch.values[`${SUP()}:supers.points`];
+          else ch.values[`${SUP()}:supers.points`] = v;
+          change();
+        };
+        $('supBuy').onclick = () => {
+          const it = supPower($('supPower').value);
+          if (!it) return;
+          const local = it.id.split('.').pop();
+          ch.features.push({
+            id: newFeatureId(local, ''),
+            item: it.id,
+            state: it.fields.perUnit ? { units: 1 } : {},
+          });
+          repriceSupers();
+          change();
+        };
+        $('supTake').onclick = () => {
+          const it = supTrait($('supTrait').value);
+          if (!it) return;
+          const state = {};
+          if (it.fields.variable) state.price = it.fields.minPrice;
+          if (it.fields.limited) Object.assign(state, { secondary: 'spd', limit: 4 });
+          ch.features.push({ id: newFeatureId(it.id.split('.').pop(), ''), item: it.id, state });
+          change();
+        };
+        $('supSkillUp').onclick = () => {
+          const id = $('supSkill').value;
+          if (id) heroAct('hero-raise-skill', {}, `${featureName(id)} +1`, [{ option: id }]);
+        };
+        $('supUndo').onclick = () => {
+          if (!heroUndo.length) return;
+          ch = heroUndo.pop();
+          change();
+          toast('Undone');
+        };
         $('btnYaml').onclick = () => {
           $('secYaml').hidden = !$('secYaml').hidden;
           if (!$('secYaml').hidden) showYaml();
@@ -1339,7 +1973,7 @@
             .replace(/^-|-$/g, '');
         $('btnSave').onclick = async () => {
           if (ch.id !== fromFile) {
-            const prefix = `${D.pack}-`;
+            const prefix = `${ch.packs.at(-1)?.id ?? D.pack}-`;
             const suffix = prompt(
               `File name: ${prefix}<suffix>.yaml\nWhich suffix?`,
               slug(V('identity.name')),
