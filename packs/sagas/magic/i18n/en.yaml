@@ -29,6 +29,20 @@ types.spellInfo.fields.heals.name: Heals
 types.spellInfo.fields.heals.values.none.name: '—'
 types.spellInfo.fields.heals.values.physical.name: Physical damage
 types.spellInfo.fields.heals.values.psychical.name: Psychic damage
+types.spellInfo.fields.weapon.name: Blade
+types.spellInfo.fields.reflects.name: Returns double damage to a close combat attacker
+types.spellInfo.fields.barrier.name: Barrier absorbing the intensity's points
+types.spellInfo.fields.secondary.name: Secondary characteristics
+types.spellInfo.fields.secondary.values.none.name: '—'
+types.spellInfo.fields.secondary.values.increase.name: Raised (caster)
+types.spellInfo.fields.secondary.values.decrease.name: Lowered (target)
+types.spellInfo.fields.mass.name: Mass multiplied
+types.spellInfo.fields.size.name: Size
+types.spellInfo.fields.size.values.none.name: '—'
+types.spellInfo.fields.size.values.enlarge.name: Enlarge
+types.spellInfo.fields.size.values.shrink.name: Shrink
+types.spellInfo.fields.shapeshift.name: Shapeshifting into anything
+types.spellInfo.fields.creature.name: A creature made real
 types.spellInfo.state.degree.name: Degree (R)
 types.spellInfo.state.intensity.name: Intensity (TU)
 types.spellInfo.state.rounds.name: Rounds left
@@ -36,6 +50,8 @@ fields.magic.purchase.name: Creation points spent on magic domains
 fields.magic.domains.name: Magic domains bought
 fields.magic.natural.name: Natural mage
 fields.magic.active.name: Lasting spells
+fields.magic.barrier.name: Magical protection left
+fields.magic.reflects.name: Returning armor
 bands.magic.cast.name: Cast
 bands.magic.miscast.name: Failed (energy spent)
 actions.learn-magic-domain.name: Buy a magic domain
@@ -69,3 +85,47 @@ actions.magic-rounds-pass.params.rounds.name: Rounds
 actions.magic-rounds-pass.results.passed.name: Passed
 actions.cast-spell.results.cast.name: Cast
 actions.cast-spell.results.miscast.name: Failed (energy spent)
+actions.spread-secondary.name: Spread the secondary characteristics
+actions.spread-secondary.params.cco.name: CCO
+actions.spread-secondary.params.rco.name: RCO
+actions.spread-secondary.params.ini.name: INI
+actions.spread-secondary.params.spd.name: SPD
+actions.spread-secondary.results.spread.name: Spread
+actions.spread-secondary.results.not-enough-points.name: Not enough points
+actions.shape-change.name: Choose the shape
+actions.shape-change.params.str.name: STR
+actions.shape-change.params.agi.name: AGI
+actions.shape-change.params.spd.name: SPD
+actions.shape-change.params.end.name: END
+actions.shape-change.params.ins.name: INS
+actions.shape-change.params.armor.name: Armor
+actions.shape-change.params.fly.name: Flight (10)
+actions.shape-change.params.water.name: Breathe underwater (5)
+actions.shape-change.params.swim.name: Swim very fast (2)
+actions.shape-change.params.jump.name: Jump (5)
+actions.shape-change.params.melee.name: Natural melee weapon (1 a +1, 4D)
+actions.shape-change.params.ranged.name: Natural ranged weapon (2 a +1, 4D)
+actions.shape-change.results.shaped.name: Shaped
+actions.shape-change.results.not-enough-points.name: Not enough points
+actions.resist-spell.name: Resist a spell
+actions.resist-spell.params.kind.name: Resistance
+actions.resist-spell.params.kind.values.mental.name: Mental Resistance
+actions.resist-spell.params.kind.values.physical.name: Physical Resistance
+actions.resist-spell.params.degree.name: Attack R
+actions.resist-spell.params.intensity.name: Intensity (0 for none)
+actions.resist-spell.params.modifier.name: Modifier
+actions.resist-spell.results.resisted.name: Resisted
+actions.resist-spell.results.not-resisted.name: Not resisted
+actions.mage-take-damage.name: Take damage (a mage)
+actions.mage-take-damage.params.kind.name: Kind
+actions.mage-take-damage.params.kind.values.physical.name: Physical
+actions.mage-take-damage.params.kind.values.psychical.name: Psychical
+actions.mage-take-damage.params.amount.name: Damage
+actions.mage-take-damage.params.stun.name: Stun
+actions.mage-take-damage.params.armorPiercing.name: Armor piercing
+actions.mage-take-damage.params.ignoreArmor.name: Ignores armor
+actions.mage-take-damage.params.bullets.name: Bullets or impact
+actions.mage-take-damage.params.melee.name: Close combat
+actions.mage-take-damage.results.taken.name: Taken
+actions.mage-take-damage.results.shock-failed.name: Shock roll failed
+actions.mage-take-damage.results.protected.name: Stopped by the magical protection

@@ -5,6 +5,7 @@ fields:
   spell: spells.earth-metal-body
   difficulty: 5
   armor: 25
+  mass: 10
 effects:
   - id: armor
     target: sagas-core:protection

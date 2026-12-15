@@ -36,14 +36,52 @@ contentTypes:
       resistance: { type: enum, values: [none, mental, physical], default: none }
       armor: { type: integer, default: 0, min: 0 }
       heals: { type: enum, values: [none, physical, psychical], default: none }
+      # A blade: the weapon in hand while the spell lasts.
+      weapon: { type: id, of: weapon }
+      # An armor that returns double the damage to a close combat attacker (fire, cold).
+      reflects: { type: boolean, default: false }
+      # Magical protection: a barrier absorbing the intensity's points of damage.
+      barrier: { type: boolean, default: false }
+      # Secondary characteristics raised (on the caster) or lowered (a target): 5 + 5 x R points.
+      secondary: { type: enum, values: [none, increase, decrease], default: none }
+      # The mass multiplied (stone x8, metal x10): STR and END adapted, as for the supers.
+      mass: { type: integer, default: 1, min: 1 }
+      # Enlarge (x2 height and x8 mass a degree, up to VI) or shrink (/2 height a degree).
+      size: { type: enum, values: [none, enlarge, shrink], default: none }
+      # Shapeshifting into anything: 10 + 10 x R modification points.
+      shapeshift: { type: boolean, default: false }
+      # A creature made real (materialization, nightmare): the magician's characteristics + 5
+      # + 5 per degree, with no skills.
+      creature: { type: boolean, default: false }
     # A copy is a spell that lasts: its degree R, its intensity on the TU, and the rounds (3 s)
-    # left of its duration on the TU.
+    # left of its duration on the TU. Points: those to spread (secondary characteristics,
+    # shapeshifting) or the barrier's left. What it adds while it lasts: STR, AGI, END, INS, SPD,
+    # CCO, RCO, INI, armor; a shape's flight, water breathing, fast swimming, jump, natural
+    # weapons (bonus, 4D).
     state:
       degree: { type: integer, default: 0 }
       intensity: { type: integer, default: 8 }
       rounds: { type: integer, default: 0, min: 0 }
+      points: { type: integer, default: 0, min: 0 }
+      str: { type: integer, default: 0, min: 0 }
+      agi: { type: integer, default: 0, min: 0 }
+      end: { type: integer, default: 0, min: 0 }
+      ins: { type: integer, default: 0, min: 0 }
+      spd: { type: integer, default: 0, min: 0 }
+      cco: { type: integer, default: 0, min: 0 }
+      rco: { type: integer, default: 0, min: 0 }
+      ini: { type: integer, default: 0, min: 0 }
+      armor: { type: integer, default: 0, min: 0 }
+      fly: { type: boolean, default: false }
+      water: { type: boolean, default: false }
+      swim: { type: boolean, default: false }
+      jump: { type: boolean, default: false }
+      melee: { type: integer, default: 0, min: 0 }
+      ranged: { type: integer, default: 0, min: 0 }
     actions:
       - use: end-spell
+      - use: spread-secondary
+      - use: shape-change
 
 fields:
   # The creation points spent buying domains (10 natural, 5 otherwise); after the creation, a
@@ -58,10 +96,49 @@ fields:
       formula: "countCopies(copy.type == 'domain' && !copy.fields.free && copy.state.natural) > 0",
     }
   magic.active: { type: integer, formula: "countCopies(copy.type == 'spellInfo')" }
+  # What the lasting spells give: a barrier's points left, a returning armor.
+  magic.barrier:
+    {
+      type: integer,
+      formula: "sumCopies(copy.state.points, copy.type == 'spellInfo' && itemField(copy.item, 'barrier'))",
+    }
+  magic.reflects:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'reflects')) > 0",
+    }
 
 effects:
   # Domains bought at creation count among the points spent.
   - { target: sagas-core:points.spent, op: add, value: magic.purchase }
+  # What the lasting spells add (secondary characteristics raised, a shape, a body of stone).
+  - target: sagas-core:chars.str
+    op: add
+    value: "sumCopies(copy.state.str, copy.type == 'spellInfo')"
+  - target: sagas-core:chars.agi
+    op: add
+    value: "sumCopies(copy.state.agi, copy.type == 'spellInfo')"
+  - target: sagas-core:chars.end
+    op: add
+    value: "sumCopies(copy.state.end, copy.type == 'spellInfo')"
+  - target: sagas-core:chars.ins
+    op: add
+    value: "sumCopies(copy.state.ins, copy.type == 'spellInfo')"
+  - target: sagas-core:sec.spd
+    op: add
+    value: "sumCopies(copy.state.spd, copy.type == 'spellInfo')"
+  - target: sagas-core:sec.cco
+    op: add
+    value: "sumCopies(copy.state.cco, copy.type == 'spellInfo')"
+  - target: sagas-core:sec.rco
+    op: add
+    value: "sumCopies(copy.state.rco, copy.type == 'spellInfo')"
+  - target: sagas-core:sec.ini
+    op: add
+    value: "sumCopies(copy.state.ini, copy.type == 'spellInfo')"
+  - target: sagas-core:protection
+    op: add
+    value: "sumCopies(copy.state.armor, copy.type == 'spellInfo')"
 
 # R: the degree of success with the modifiers, not held at 0 below (as for the psionics). As in
 # sagas-core, a bonus doesn't turn an automatic failure into a success; a penalty still takes it
@@ -311,16 +388,44 @@ actions:
           - type: adjust
             field: sagas-core:stun.psychical
             by: -min(stun.psychical, max(0, flags.psychical - injury.psychical))
+      # A body of stone or metal, an enlarged body: the mass multiplied gives STR and END (the
+      # TU's weight column, and a mass of 90 kg at 8 for the least END), as for the supers.
+      - id: body
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mass: >-
+                steps.spell.item.size == 'enlarge' ? [1, 8, 64, 512, 4096, 32768, 262144][max(0, min(steps.roll.bandValue, 6))]
+                  : steps.spell.item.mass
+              scale: '[1, 2, 4, 8, 16, 32, 64][max(0, min(steps.roll.bandValue, 6))]'
+      - id: adapted
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              str: 'flags.mass > 1 ? max(0, min(40, countList([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1000, 1500, 2500, 3750, 5000, 10000, 20000, 40000, 75000, 250000, 1000000, 4000000, 17500000, 70000000, 315000000, 1125000000, 4500000000], x < [1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1000, 1500, 2500, 3750, 5000, 10000, 20000, 40000, 75000, 250000, 1000000, 4000000, 17500000, 70000000, 315000000, 1125000000, 4500000000][min(40, chars.str)] * flags.mass)) - chars.str) : 0'
+              end: 'flags.mass > 1 ? max(0, min(40, countList([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1000, 1500, 2500, 3750, 5000, 10000, 20000, 40000, 75000, 250000, 1000000, 4000000, 17500000, 70000000, 315000000, 1125000000, 4500000000], x < 90 * flags.mass)) - chars.end) : 0'
+              points: >-
+                steps.spell.item.shapeshift ? 10 + 10 * steps.roll.bandValue
+                  : steps.spell.item.secondary == 'increase' ? 5 + 5 * steps.roll.bandValue
+                  : steps.spell.item.barrier ? flags.power : 0
       - id: keep
         kind: changes
         when: params.keep && steps.roll.bandValue >= 1
         changes:
+          - type: addItem
+            when: has(steps.spell.item.weapon)
+            entry: { item: steps.spell.item.weapon, quantity: 1, equipped: true }
           - type: addItem
             entry:
               item: steps.spell.picked
               state:
                 degree: steps.roll.bandValue
                 intensity: flags.power
+                points: flags.points
+                str: flags.str
+                end: flags.end
                 rounds: >-
                   max(1, floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][min(40, 8 + 5 * params.duration)] + 2) / 3))
       - id: result
@@ -337,15 +442,34 @@ actions:
           healed: flags.physical + flags.psychical
           spent: 'has(steps.spent) ? steps.spent.total : 0'
           kept: params.keep && steps.roll.bandValue >= 1
+          # Secondary characteristics lowered for a target, a creature made real, a size.
+          lowered: "steps.spell.item.secondary == 'decrease' && steps.roll.bandValue >= 1 ? 5 + 5 * steps.roll.bandValue : 0"
+          creature: 'steps.spell.item.creature && steps.roll.bandValue >= 1 ? 5 + 5 * steps.roll.bandValue : 0'
+          size: "steps.roll.bandValue >= 1 ? steps.spell.item.size : 'none'"
+          scale: flags.scale
+          str: 'params.keep && steps.roll.bandValue >= 1 ? flags.str : 0'
+          end: 'params.keep && steps.roll.bandValue >= 1 ? flags.end : 0'
+          points: 'params.keep && steps.roll.bandValue >= 1 ? flags.points : 0'
+          weapon: 'params.keep && steps.roll.bandValue >= 1 && has(steps.spell.item.weapon)'
 
-  # A lasting spell ends.
+  # A lasting spell ends, and its blade with it.
   - id: end-spell
     tags: [spell]
     results: [ended]
     steps:
+      - id: blade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              weapon: "has(item.weapon) ? item.weapon : ''"
       - id: end
         kind: changes
         changes:
+          - type: removeItem
+            when: flags.weapon != ''
+            copies: { type: weapon, where: item.id == flags.weapon }
+            limit: 1
           - { type: removeItem, entry: self }
       - id: result
         kind: outcome
@@ -369,6 +493,13 @@ actions:
       - id: pass
         kind: changes
         changes:
+          # The blades of the spells that end go first.
+          - type: removeItem
+            copies:
+              type: weapon
+              where: >-
+                countCopies(copy.type == 'spellInfo' && copy.state.rounds <= params.rounds
+                  && itemField(copy.item, 'weapon') == item.id) > 0
           - type: removeItem
             copies: { type: spellInfo, where: self.rounds <= params.rounds }
           - type: adjustState
@@ -379,3 +510,195 @@ actions:
         kind: outcome
         result: "'passed'"
         data: { rounds: params.rounds, ended: flags.ended }
+
+  # Secondary characteristics raised: the spell's 5 + 5 x R points spread on CCO, RCO, INI and
+  # SPD (1 a +1), while it lasts.
+  - id: spread-secondary
+    tags: [spell]
+    available: "item.secondary == 'increase'"
+    params:
+      cco: { type: integer, default: 0, min: 0 }
+      rco: { type: integer, default: 0, min: 0 }
+      ini: { type: integer, default: 0, min: 0 }
+      spd: { type: integer, default: 0, min: 0 }
+    results: [spread, not-enough-points]
+    steps:
+      - id: short
+        kind: outcome
+        when: params.cco + params.rco + params.ini + params.spd > self.points
+        result: "'not-enough-points'"
+        data: { points: self.points, spell: true }
+      - id: spread
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: cco, value: params.cco }
+          - { type: setState, entry: self, key: rco, value: params.rco }
+          - { type: setState, entry: self, key: ini, value: params.ini }
+          - { type: setState, entry: self, key: spd, value: params.spd }
+      - id: result
+        kind: outcome
+        result: "'spread'"
+        data: { points: self.points, spent: params.cco + params.rco + params.ini + params.spd }
+
+  # Shapeshifting into anything: the spell's 10 + 10 x R modification points. STR, AGI, SPD, END
+  # and INS (the old FOR, MAN, DEP, SAN and END, PER) 1 a +1, armor 1 a point, flight 10, water
+  # breathing 5, fast swimming 2, jump 5, a natural melee weapon 1 a +1 (4D), a ranged one 2 a
+  # +1 (4D).
+  - id: shape-change
+    tags: [spell]
+    available: item.shapeshift
+    params:
+      str: { type: integer, default: 0, min: 0 }
+      agi: { type: integer, default: 0, min: 0 }
+      spd: { type: integer, default: 0, min: 0 }
+      end: { type: integer, default: 0, min: 0 }
+      ins: { type: integer, default: 0, min: 0 }
+      armor: { type: integer, default: 0, min: 0 }
+      fly: { type: boolean, default: false }
+      water: { type: boolean, default: false }
+      swim: { type: boolean, default: false }
+      jump: { type: boolean, default: false }
+      melee: { type: integer, default: 0, min: 0 }
+      ranged: { type: integer, default: 0, min: 0 }
+    results: [shaped, not-enough-points]
+    steps:
+      - id: cost
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cost: >-
+                params.str + params.agi + params.spd + params.end + params.ins + params.armor
+                  + (params.fly ? 10 : 0) + (params.water ? 5 : 0) + (params.swim ? 2 : 0)
+                  + (params.jump ? 5 : 0) + params.melee + 2 * params.ranged
+      - id: short
+        kind: outcome
+        when: flags.cost > self.points
+        result: "'not-enough-points'"
+        data: { points: self.points, cost: flags.cost, spell: true }
+      - id: shape
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: str, value: params.str }
+          - { type: setState, entry: self, key: agi, value: params.agi }
+          - { type: setState, entry: self, key: spd, value: params.spd }
+          - { type: setState, entry: self, key: end, value: params.end }
+          - { type: setState, entry: self, key: ins, value: params.ins }
+          - { type: setState, entry: self, key: armor, value: params.armor }
+          - { type: setState, entry: self, key: fly, value: params.fly }
+          - { type: setState, entry: self, key: water, value: params.water }
+          - { type: setState, entry: self, key: swim, value: params.swim }
+          - { type: setState, entry: self, key: jump, value: params.jump }
+          - { type: setState, entry: self, key: melee, value: params.melee }
+          - { type: setState, entry: self, key: ranged, value: params.ranged }
+      - id: result
+        kind: outcome
+        result: "'shaped'"
+        data: { points: self.points, cost: flags.cost }
+
+  # A spell resisted: a roll of Mental or Physical Resistance (the decisions: never a
+  # characteristic). It resists the attack's R when its degree is at least R (and I); against an
+  # intensity (Magical Death), the caster's intensity is a degree roll too, and the target needs
+  # at least its degree.
+  - id: resist-spell
+    tags: [check, spell]
+    params:
+      kind: { type: enum, values: [mental, physical], default: mental }
+      degree: { type: integer, default: 1, min: 0 }
+      intensity: { type: integer, default: 0, min: 0 }
+      modifier: { type: integer, default: 0 }
+    results: [resisted, not-resisted]
+    steps:
+      - id: score
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: >-
+                params.kind == 'mental'
+                  ? chars.wil + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.mental-resistance)
+                  : chars.end + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.physical-resistance)
+      - id: mine
+        kind: action
+        use: degree-roll
+        params: { score: flags.score, modifier: params.modifier }
+      - id: theirs
+        kind: action
+        when: params.intensity > 0
+        use: degree-roll
+        params: { score: params.intensity }
+      - id: against
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              against: 'max(1, params.degree, has(steps.theirs) ? steps.theirs.data.degree : 0)'
+      - id: result
+        kind: outcome
+        result: "steps.mine.data.degree >= flags.against ? 'resisted' : 'not-resisted'"
+        data:
+          degree: steps.mine.data.degree
+          against: flags.against
+          intensityDegree: 'has(steps.theirs) ? steps.theirs.data.degree : 0'
+
+  # Damage for a mage: the magical protection's barrier absorbs it first (its points go down,
+  # the spell ends when they run out), then sagas-core's take-damage. A fire or cold armor
+  # returns double the damage to a close combat attacker.
+  - id: mage-take-damage
+    tags: [health]
+    params:
+      kind: { type: enum, values: [physical, psychical] }
+      amount: { type: integer, min: 0 }
+      stun: { type: boolean, default: false }
+      armorPiercing: { type: integer, default: 0, min: 0 }
+      ignoreArmor: { type: boolean, default: false }
+      bullets: { type: boolean, default: false }
+      melee: { type: boolean, default: false }
+    results: [taken, shock-failed, protected]
+    steps:
+      - id: barrier
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              barrier: min(params.amount, magic.barrier)
+              reflected: 'params.melee && magic.reflects ? 2 * params.amount : 0'
+      - id: rest
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rest: params.amount - flags.barrier
+      - id: absorb
+        kind: changes
+        when: flags.barrier > 0
+        changes:
+          - type: removeItem
+            when: flags.barrier >= magic.barrier
+            copies: { type: spellInfo, where: item.barrier }
+          - type: adjustState
+            when: flags.barrier < magic.barrier
+            copies: { type: spellInfo, where: item.barrier && self.points > 0 }
+            limit: 1
+            key: points
+            by: -flags.barrier
+      - id: take
+        kind: action
+        when: flags.rest > 0
+        use: take-damage
+        params:
+          kind: params.kind
+          amount: flags.rest
+          stun: params.stun
+          armorPiercing: params.armorPiercing
+          ignoreArmor: params.ignoreArmor
+          bullets: params.bullets
+      - id: result
+        kind: outcome
+        result: "flags.rest > 0 ? steps.take.result : 'protected'"
+        data:
+          barrier: flags.barrier
+          rest: flags.rest
+          reflected: flags.reflected
+          amount: 'flags.rest > 0 ? steps.take.data.amount : 0'
+          absorbed: 'flags.rest > 0 ? steps.take.data.absorbed : 0'

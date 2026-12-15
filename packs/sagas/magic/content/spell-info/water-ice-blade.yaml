@@ -4,3 +4,4 @@ fields:
   domain: domains.water
   spell: spells.water-ice-blade
   difficulty: 1
+  weapon: weapons.magic-ice-blade

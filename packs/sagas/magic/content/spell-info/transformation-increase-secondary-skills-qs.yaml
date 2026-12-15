@@ -4,3 +4,4 @@ fields:
   domain: domains.transformation
   spell: spells.transformation-increase-secondary-skills-qs
   difficulty: 1
+  secondary: increase

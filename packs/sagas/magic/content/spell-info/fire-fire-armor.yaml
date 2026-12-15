@@ -4,3 +4,4 @@ fields:
   domain: domains.fire
   spell: spells.fire-fire-armor
   difficulty: 2
+  reflects: true

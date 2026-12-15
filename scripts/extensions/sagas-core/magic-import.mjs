@@ -66,7 +66,12 @@ const PLAY = {
   'necromancy-curse': { resistance: 'mental' },
   'illusion-confusion': { resistance: 'mental' },
   'illusion-blindness': { resistance: 'mental' },
-  'illusion-nightmare': { damage: 'intensity', kind: 'psychical', resistance: 'mental' },
+  'illusion-nightmare': {
+    damage: 'intensity',
+    kind: 'psychical',
+    resistance: 'mental',
+    creature: true,
+  },
   'mind-mental-attack': { damage: 'intensity', kind: 'psychical', resistance: 'mental' },
   'mind-madness': { damage: 'intensity', kind: 'psychical', resistance: 'mental' },
   'mind-control': { resistance: 'mental' },
@@ -79,11 +84,25 @@ const PLAY = {
   'transformation-polymorph-other-into-monster': { resistance: 'physical' },
   'transformation-polymorph-other-into-object': { resistance: 'physical' },
   'fire-fire-body': { armor: 15 },
+  'fire-fire-armor': { reflects: true },
+  'darkness-cold-armor': { reflects: true },
+  'fire-fire-blade': { weapon: 'magic-fire-blade' },
+  'water-ice-blade': { weapon: 'magic-ice-blade' },
+  'light-blade-of-light': { weapon: 'magic-blade-of-light' },
+  'darkness-cold-blade': { weapon: 'magic-cold-blade' },
+  'metamagic-magical-protection': { barrier: true },
+  'transformation-increase-secondary-skills-qs': { secondary: 'increase' },
+  'transformation-decrease-secondary-skills-qs': { secondary: 'decrease' },
+  'transformation-enlarge': { size: 'enlarge' },
+  'transformation-shrink': { size: 'shrink' },
+  'transformation-personal-shapeshifting-into-anything': { shapeshift: true },
+  'illusion-materialization': { creature: true },
+  'illusion-permanent-materialization': { creature: true },
   'water-water-body': { armor: 20 },
   'water-ice-armor': { armor: 10 },
   'earth-stone-armor': { armor: 10 },
-  'earth-stone-body': { armor: 20 },
-  'earth-metal-body': { armor: 25 },
+  'earth-stone-body': { armor: 20, mass: 8 },
+  'earth-metal-body': { armor: 25, mass: 10 },
   'healing-heal-physical-wounds': { heals: 'physical' },
   'healing-heal-psychic-wounds': { heals: 'psychical' },
 };
@@ -121,11 +140,38 @@ const md = readFileSync(SOURCE, 'utf8').replace(/\r\n/g, '\n');
 const body = md.slice(md.indexOf('# DOMAINS OF MAGIC'), md.indexOf('# TAROT CORRESPONDENCES'));
 
 rmSync(`${PACK}/content`, { recursive: true, force: true });
-for (const d of ['domains', 'spells', 'spell-info'])
+for (const d of ['domains', 'spells', 'spell-info', 'weapons'])
   mkdirSync(`${PACK}/content/${d}`, { recursive: true });
 mkdirSync(`${PACK}/i18n/en`, { recursive: true });
 const write = (path, data) => writeFileSync(path, stringify(data, { lineWidth: 0 }));
 const texts = {};
+
+// The blades of the four domains: the weapon in hand while the spell lasts (a sword, so the
+// Sword skill). Fire: 12 + ignition on touch; ice: 12 + armor piercing. The light and cold
+// blades have no figure in the supplement: 12 like the others.
+const BLADES = [
+  { id: 'magic-fire-blade', name: 'Fire blade', ap: 0 },
+  { id: 'magic-ice-blade', name: 'Ice blade', ap: 1 },
+  { id: 'magic-blade-of-light', name: 'Blade of light', ap: 0 },
+  { id: 'magic-cold-blade', name: 'Cold blade', ap: 0 },
+];
+for (const b of BLADES) {
+  write(`${PACK}/content/weapons/${b.id}.yaml`, {
+    id: `weapons.${b.id}`,
+    type: 'weapon',
+    tags: ['spell'],
+    fields: {
+      kind: 'melee',
+      skill: 'skills.sword',
+      damageBonus: 12,
+      dmax: 4,
+      size: 2,
+      ...(b.ap ? { ap: b.ap } : {}),
+      techLevel: 0,
+    },
+  });
+  texts[`weapons.${b.id}.name`] = `${b.name} (spell)`;
+}
 let count = 0;
 
 for (const d of DOMAINS) {
@@ -166,6 +212,9 @@ for (const d of DOMAINS) {
     if (play.resistance) fields.resistance = play.resistance;
     if (play.armor) fields.armor = play.armor;
     if (play.heals) fields.heals = play.heals;
+    for (const k of ['reflects', 'barrier', 'secondary', 'mass', 'size', 'shapeshift', 'creature'])
+      if (play[k]) fields[k] = play[k];
+    if (play.weapon) fields.weapon = `weapons.${play.weapon}`;
     write(`${PACK}/content/spells/${id}.yaml`, {
       id: `spells.${id}`,
       type: 'skill',

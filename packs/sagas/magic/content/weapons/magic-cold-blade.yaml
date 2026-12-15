@@ -1,0 +1,11 @@
+id: weapons.magic-cold-blade
+type: weapon
+tags:
+  - spell
+fields:
+  kind: melee
+  skill: skills.sword
+  damageBonus: 12
+  dmax: 4
+  size: 2
+  techLevel: 0

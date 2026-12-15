@@ -4,3 +4,4 @@ fields:
   domain: domains.illusion
   spell: spells.illusion-materialization
   difficulty: 2
+  creature: true

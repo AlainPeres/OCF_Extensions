@@ -4,3 +4,4 @@ fields:
   domain: domains.darkness
   spell: spells.darkness-cold-armor
   difficulty: 2
+  reflects: true

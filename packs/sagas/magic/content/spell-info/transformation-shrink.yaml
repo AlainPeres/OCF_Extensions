@@ -4,3 +4,4 @@ fields:
   domain: domains.transformation
   spell: spells.transformation-shrink
   difficulty: 2
+  size: shrink

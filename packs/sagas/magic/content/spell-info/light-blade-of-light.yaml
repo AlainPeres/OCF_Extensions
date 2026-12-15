@@ -4,3 +4,4 @@ fields:
   domain: domains.light
   spell: spells.light-blade-of-light
   difficulty: 2
+  weapon: weapons.magic-blade-of-light

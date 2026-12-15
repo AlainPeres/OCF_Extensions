@@ -5,3 +5,4 @@ fields:
   spell: spells.illusion-permanent-materialization
   difficulty: 4
   ritual: true
+  creature: true

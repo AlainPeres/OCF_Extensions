@@ -4,3 +4,4 @@ fields:
   domain: domains.transformation
   spell: spells.transformation-personal-shapeshifting-into-anything
   difficulty: 3
+  shapeshift: true

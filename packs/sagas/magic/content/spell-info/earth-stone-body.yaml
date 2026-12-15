@@ -5,6 +5,7 @@ fields:
   spell: spells.earth-stone-body
   difficulty: 4
   armor: 20
+  mass: 8
 effects:
   - id: armor
     target: sagas-core:protection

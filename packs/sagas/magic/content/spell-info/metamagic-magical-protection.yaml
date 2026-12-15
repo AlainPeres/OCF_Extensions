@@ -4,3 +4,4 @@ fields:
   domain: domains.metamagic
   spell: spells.metamagic-magical-protection
   difficulty: 3
+  barrier: true

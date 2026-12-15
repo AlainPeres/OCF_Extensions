@@ -4,3 +4,4 @@ fields:
   domain: domains.fire
   spell: spells.fire-fire-blade
   difficulty: 1
+  weapon: weapons.magic-fire-blade

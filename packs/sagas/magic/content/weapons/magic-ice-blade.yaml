@@ -1,0 +1,12 @@
+id: weapons.magic-ice-blade
+type: weapon
+tags:
+  - spell
+fields:
+  kind: melee
+  skill: skills.sword
+  damageBonus: 12
+  dmax: 4
+  size: 2
+  ap: 1
+  techLevel: 0

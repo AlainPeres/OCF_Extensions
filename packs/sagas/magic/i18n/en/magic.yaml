@@ -1,5 +1,9 @@
 # The domains and spells of the magic supplement (magic.md, Open Game Content): generated
 # from it by scripts/extensions/sagas-core/magic-import.mjs.
+weapons.magic-fire-blade.name: Fire blade (spell)
+weapons.magic-ice-blade.name: Ice blade (spell)
+weapons.magic-blade-of-light.name: Blade of light (spell)
+weapons.magic-cold-blade.name: Cold blade (spell)
 spells.fire-create.name: 'Fire: Create'
 spell-info.fire-create.name: 'Fire: Create'
 spells.fire-move.name: 'Fire: Move'

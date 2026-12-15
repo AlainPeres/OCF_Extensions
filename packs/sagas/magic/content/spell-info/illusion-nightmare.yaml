@@ -7,3 +7,4 @@ fields:
   damage: intensity
   damageKind: psychical
   resistance: mental
+  creature: true
