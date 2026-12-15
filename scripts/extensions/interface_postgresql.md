@@ -102,3 +102,58 @@ All reading and writing of characters goes through the server in
 Replacing these reads and writes with a PostgreSQL module (the `pg` package, for instance) that
 reads and writes the same document as JSONB is enough: the file name becomes the `id`, and the
 sheets see no difference.
+
+## A remote server: computing on the client
+
+With the database on a server that delivers the sheets to clients, the computing should move to
+the browser. Today each click of a sheet (a skill step, a roll, a purchase) is a round trip to the
+server (`/api/compute`, `/api/act`): unnoticed locally, but on a remote server each action would
+pay the network's latency and the load of the other users (a random SagaS character already takes
+4 to 5 seconds of server time).
+
+Nothing needs rewriting for that:
+
+- **`@opencharacter/engine` is plain TypeScript**: its only dependency is `semver`, and it makes no
+  Node call (files, network); it runs in a browser.
+- **The packs already exist compiled**: `pnpm build:packs` writes each pack's `dist/release.json`
+  (about 900 KB for `sagas-core`, some 60 KB gzipped; far less for `sagas-psionics` and
+  `sagas-supers`).
+
+### What the client carries
+
+| What                                                                                                                | Does                           | Loaded                                |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------- |
+| The engine (`computeSheet`, `startAction`, `continueAction`, `applyChanges`)                                        | sheet, rolls, actions, changes | once, cached by the browser           |
+| `@opencharacter/text` and the packs' i18n                                                                           | the names and texts shown      | once                                  |
+| The character's packs (`release.json` of `sagas-core`, plus `sagas-psionics` or `sagas-supers`), with `loadRuleset` | the rules                      | when a sheet opens, cached by version |
+| The sheet's pages (Create, Play)                                                                                    | the interface                  | when a sheet opens                    |
+
+The ruleset is loaded once a session; afterwards everything is computed locally in milliseconds
+(sheet, costs, rolls, progression, random character). Only `loadPack`, which reads the packs from
+disk on the server, becomes a `fetch` of the `release.json` files in the browser.
+
+### What the server keeps
+
+- **Serving** the pages, the engine and the packs as versioned static files, which the browser
+  caches while the version doesn't change.
+- **Reading and writing the characters** in PostgreSQL (the document as JSONB, as above): list,
+  load, save.
+- **Checking on save.** A client can send anything: the server computes the sheet again with the
+  same engine and packs, and refuses or flags an invalid document or broken rules (a budget
+  overspent…). Only when saving, not at each click.
+- **For an online game**, if needed: rolling the rolls that matter on the server, or replaying them
+  from a seed it gives, so that they can't be forged. Around a table of trust, the client's rolls
+  are enough.
+
+### What it changes in the code
+
+- The pages call the engine directly instead of `/api/compute` and `/api/act`: `computeFor` and
+  `actFor` (`universal-lib.ts`) move to a module shared by the client and the server.
+- The pages' own data (`/api/data`, `sagas-lib.ts`) can stay on the server as a static file, or be
+  drawn from the pack in the browser.
+- A bundler (Vite, which the repository already uses for the editor) delivers the engine to the
+  browser.
+
+In short, a client needs only a recent browser: it downloads the engine and the packs once (a few
+hundred KB compressed), computes everything locally, and calls the server only to list, load and
+save characters.
