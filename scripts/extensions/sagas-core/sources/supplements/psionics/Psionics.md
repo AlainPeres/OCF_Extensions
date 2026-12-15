@@ -640,5 +640,5 @@ The following text is the property of Wizards of the Coast, Inc. and is Copyrigh
 14. Reformation: If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable.
 
 15. COPYRIGHT NOTICE Open Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc.
-    Rules of SagaS, 0.995 LLL (OGL) version. Copyright WAATS Editions / Magna Regula.
-    Psioniques, version 0.6 LLL (OGL). Copyright WAATS Editions / Magna Regula.
+    Rules of SagaS, 0.995 LLL (OGL) version. Copyright 2026, WAATS Editions / Magna Regula.
+    Psioniques, version 0.6 LLL (OGL). Copyright 2026, WAATS Editions / Magna Regula.
