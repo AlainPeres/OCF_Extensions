@@ -319,13 +319,13 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 
 Each game's folder in `scripts/extensions/` keeps what its pack is made from apart from the code:
 `sources/rules/` holds the rules' Markdown with their license or terms of use,
-`sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos, SagaS's psionics and super powers), with its
+`sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos, SagaS's psionics, super powers and magic), with its
 own license where it has one; the imports, the sheet's server and its pages stay beside `sources/`.
 
 | Path                                                           | What                                                                                         |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `packs/sagas/core/`                                            | The `sagas-core` pack (rules, 119 skills, 98 weapons, 14 armor, 15 species, 123 creatures)   |
-| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page, for SagaS, SagaS Psionics and SagaS Supers         |
+| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page, for SagaS, SagaS Psionics, Magic and Supers        |
 | `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                |
 | `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                  |
 | `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data (psionics and supers included), a random character   |
@@ -336,9 +336,12 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                     |
 | `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL), for `sagas-psionics`           |
 | `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL), for `sagas-supers`                |
+| `scripts/extensions/sagas-core/sources/supplements/magic/`     | The SagaS magic supplement in English (OGL), for `sagas-magic` (its tarot part left out)     |
 | `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                    |
 | `packs/sagas/psionics/`                                        | The `sagas-psionics` pack (9 disciplines, 23 powers, 99 effects), on `sagas-core`            |
 | `scripts/extensions/sagas-core/psionics-import.mjs`            | The psionics supplement into the pack: disciplines, powers, effects                          |
+| `packs/sagas/magic/`                                           | The `sagas-magic` pack (16 domains, 200 spells), on `sagas-core`                             |
+| `scripts/extensions/sagas-core/magic-import.mjs`               | The magic supplement into the pack: domains, spells, their casting data                      |
 | `packs/sagas/supers/`                                          | The `sagas-supers` pack (68 super powers), on `sagas-core`                                   |
 | `scripts/extensions/sagas-core/supers-import.mjs`              | The super powers supplement into the pack: powers, prices                                    |
 | `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)  |
@@ -412,6 +415,7 @@ They print their result and end; no server.
 | `sagas-core/bestiary-import.mjs --check`         | Each creature through the creature start, against the bestiary                                                                                        |
 | `sagas-core/psionics-import.mjs`                 | The psionics supplement into `sagas-psionics`: disciplines, powers, effects and their texts                                                           |
 | `sagas-core/supers-import.mjs`                   | The super powers supplement into `sagas-supers`: powers, prices and their texts                                                                       |
+| `sagas-core/magic-import.mjs`                    | The magic supplement into `sagas-magic`: domains, spells, their casting data and texts                                                                |
 | `lovecraft-jazz-age/srd-import.mjs`              | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
 | `lovecraft-jazz-age/bestiary-import.mjs`         | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures (after `srd-import.mjs`)                                           |
 | `lovecraft-jazz-age/bestiary-import.mjs --check` | Each creature through the creature start, against its entry                                                                                           |
@@ -719,7 +723,7 @@ long-term actions), the French translation. In a grapple, attacking with a weapo
 the Strength opposition that makes the opponent drop a weapon are rolled with the opposed check;
 over several targets, the extra dice of automatic fire are shared at the table.
 
-## The SagaS psionics and supers packs
+## The SagaS psionics, magic and supers packs
 
 Two add-on packs on `sagas-core`, one per setting: the psionics supplement
 (`packs/sagas/psionics`, `sagas-psionics`) and the super powers one (`packs/sagas/supers`,
@@ -851,7 +855,28 @@ above 16. Beauty, Ugliness, the acuities, deficiencies and a lost limb are descr
 - `hero-skill-to-zero`: a skill of a group an advantage opens, from below 0 to 0, for 1 hero's
   point.
 
-### Not yet modelled (psionics and supers)
+**Magic** (`packs/sagas/magic`, `sagas-magic`, from `magic.md` by `magic-import.mjs`; its tarot
+part is left out). The supplement's old vocabulary is today's: EMP and PER are Instinct, AST is
+Wit, CMN is Close Combat, psy the psychic damage; a target resists with Mental or Physical
+Resistance. A domain (`domains.*`: its characteristic and spells) is bought with
+`learn-magic-domain`: 10 points natural (learned by instinct), 5 otherwise (`magic.purchase`
+counts among the points spent; experience points after the creation); metamagic, usable by all,
+comes with the first domain. Each spell is a `sagas-core` skill (`spells.*`, tagged `spell`,
+acquired, from −15) written on the sheet with `learn-spell` (free: the domain paid for it), raised
+with the creation points, then with `improve-spell`: a non-natural mage needs a trainer (a master
+or a grimoire). `sagas-core`'s second hook is for it: a skill with `ownAdvancement` is left out of
+`improve-skill`. A spell's casting data (`spell-info.*`, type `spellInfo`) give its difficulty,
+whether it is a ritual, its damage (the degree's dice within the domain's DMAX, 4 for fire,
+water, earth and air, plus the intensity's effect bonus on the TU, or a fixed bonus; physical,
+psychic or both), its target's resistance, an armor while it lasts, a healing. `cast-spell` rolls
+under the spell's skill (−15 when not written) at minus its difficulty, +I prepared, +I touching,
+−I per +5 on the TU of range, duration, intensity or area (8 at the start; an area is a sphere
+whose diameter is the TU distance / 10): R ≥ I casts it (damage for the target, healing, on
+oneself when told, a spell that lasts its duration on the TU in rounds, with its armor); a failure
+costs max(1, −R) D6\* of psychic damage, half of it as stun. `end-spell` and `magic-rounds-pass`
+end the lasting spells.
+
+### Not yet modelled (psionics, magic and supers)
 
 The ranges and areas read on the TU are shown by the sheet, not computed by the pack; homunculi,
 simulacra and transformations; the packages, the special backgrounds, a random start with powers
@@ -861,7 +886,9 @@ object creation, conjuration, poison, the transformations, invisibility, intangi
 change, imitation, duplication, the damage zone, specific protection and the resistances (vacuum,
 air, sleep, aging) are described, not applied; the movement and detection powers are read on the
 TU, not applied. A body alteration on raises STR, END and SPD, so an experience raise priced while
-it is on is priced at the altered value.
+it is on is priced at the altered value. Magic: the spells are described, not applied, beyond
+their damage, healing and armor (transformations, illusions, conjurations, detections, the mind's
+spells, metamagic), and so are rituals' own times.
 
 ## The SagaS tools
 
@@ -877,8 +904,8 @@ is named as in Create (`sagas-core-<suffix>.yaml`, the suffix asked for), and a 
 why. In both pages, as in the other sheets, the YAML button shows the character as YAML beside
 the sheet, kept up to date, and hides it again.
 
-The universe is chosen in Create (Creation, Universe): SagaS, SagaS Psionics or SagaS Supers,
-which adds `sagas-psionics` or `sagas-supers` to the character's packs; leaving one, its copies
+The universe is chosen in Create (Creation, Universe): SagaS, SagaS Psionics, SagaS Magic or SagaS
+Supers, which adds `sagas-psionics`, `sagas-magic` or `sagas-supers` to the character's packs; leaving one, its copies
 and values are taken out (after asking). Its file is then named after the universe's pack (`sagas-psionics-<suffix>.yaml`). A
 psion's Create has a Psionic powers section: a discipline and one of its powers not held, learned
 with `learn-psi-power` (5 or 10 points, shown in the button), then raised as a skill; taking one
@@ -926,8 +953,18 @@ activation, a Defend row (`psi-defend`: the mode, the parrying power, the attack
 any character, Resist a psionic attack: a Mental or Physical Resistance roll whose degree, at
 least the attack's R, resists it (compared by the sheet, not the pack).
 
+A mage's Create has a Magic section: a domain bought (natural or not), a spell of a domain bought
+written on the sheet, the spells raised as skills; taking a domain out takes its spells with it.
+Play's Magic section lists the spells of the domains bought (those written first, the others at
+−15), cast with `cast-spell` and the options (prepared, touch, +5 range, duration, intensity or
+area, it lasts, healing on oneself), each with its +1 (`improve-spell`, greyed for a non-natural
+domain without the Trainer box); a domain is bought and a spell written with experience points;
+the lasting spells show their rounds left, ended by End or by Rounds pass (Health, Time).
+
 The random character follows the universe: a psion keeps three tenths of the points for 1 to 3
-powers (`learn-psi-power`) and raises them with what is left; a hero buys powers
+powers (`learn-psi-power`) and raises them with what is left; a mage keeps as much for 1 or 2
+domains (`learn-magic-domain`, natural or not) and 3 to 5 of their spells (`learn-spell`), raised
+with what is left; a hero buys powers
 (`buy-super-power`) until the hero's points run out. It takes a few seconds; the button waits.
 
 The server computes a character with its last pack, which loads those it depends on (a psion with
