@@ -728,7 +728,16 @@ of the TU line of the skill for some) and the variants it allows (multiple, area
   overall it ends `too-hard`. R is the degree with the modifiers, below 0 too (an automatic
   failure takes only a penalty): R > 0 works and rolls the damage for the target (doubled when
   precise), R = 0 does nothing, R < 0 deals −R D6\* of psychic injuries to the psion
-  (`take-damage`).
+  (`take-damage`). With `sustain`, an effect that works (R ≥ 1) is kept active while the psion
+  concentrates: a `psiEffect` copy with its degree, score and variant (`psi.active` counts them,
+  `psi.concentrating` those kept by concentration). With `timed`, it lasts its duration on the TU
+  at the score (+5 a shift) instead, in rounds of 3 s (the copy's `rounds`).
+- `end-psi-effect`: one active effect ends.
+- `psi-concentration`: a strong disturbance, a Mental Resistance roll, or `lost` (unconscious,
+  dead, confused): on a failure every effect kept by concentration ends.
+- `psi-rounds-pass`: rounds pass; the effects with a duration count it down, and end when it runs
+  out. A constraint flags active effects left
+  on an unconscious psion (`psi-effects-end`).
 
 **Supers.** A power (`super-powers.*`, type `power`) has its family, rank, base price, price per
 unit (`divisor`: units per price unit, 2 for Adherence's ½ per point of STR) and most units; a
@@ -756,6 +765,21 @@ experience points.
 - `hero-raise-skill`: one step of a skill with the hero's points, while creating.
 - Armor adds its units to the protection, Hit points 3 per unit to the Physical Hit Points; the
   other powers are described, not applied.
+- `switch-power`: a power that needs concentration (`concentration`, 15 of them: force field,
+  telekinesis, illusion…) on or off (its `active` state; `supers.concentrating` counts them).
+- `supers-concentration`: a strong disturbance, a Mental Resistance roll, or `lost`: on a failure
+  every power on goes off. A constraint flags powers left on an unconscious hero
+  (`concentration-ends`).
+- `regenerate`: physical or psychic regeneration, its units' points recovered in a round, injuries
+  first, then stun.
+- `hero-take-damage`: damage taken through the hero's protections (a power's `protects`), then
+  sagas-core's `take-damage` for the rest: a force field on stops ranged physical damage up to its
+  protection and goes off when more gets through (its 1 Physical Hit Point), not in close combat;
+  mental armor removes a mental attack's damage up to its units; absorption takes physical damage
+  up to its units per attack, every 10 a temporary power point (`supers.powerPoints`, at most its
+  units) for 15 minutes from the last.
+- `supers-rounds-pass`: rounds pass: regeneration recovers its points each round, and absorption's
+  power points run out after 300 rounds.
 
 The advantages and disadvantages (`traits.*`, type `trait`, 19 of them) are paid with the hero's
 points too (`supers.traits`): an advantage costs its price, a disadvantage gives it. Their price
@@ -773,11 +797,13 @@ above 16. Beauty, Ugliness, the acuities, deficiencies and a lost limb are descr
 
 ### Not yet modelled (psionics and supers)
 
-Concentration and the durations, ranges and areas read on the TU (the sheet can show them),
-homunculi, simulacra and transformations, the resolution of multiple targets; the packages, the special
-backgrounds, a random start with powers. In the sheet: the super powers other than the attacks in
-play (only Armor and Hit points act on the sheet besides), the active effects and the
-concentration they need.
+The ranges and areas read on the TU are shown by the sheet, not computed by the pack; homunculi,
+simulacra and transformations; the packages, the special backgrounds, a random start with powers
+in the packs themselves (the sheet draws one). Mental armor doesn't yet reduce the points of
+control, telepathy and mental search; what absorption's power points are used for is the
+referee's. The super powers other than the attacks and the protections (Armor, Hit points,
+regeneration, force field, absorption, mental armor) are described, not applied; a super power's
+own duration on the TU is not counted down.
 
 ## The SagaS tools
 
@@ -804,7 +830,10 @@ their effects for the variant chosen (individual, multiple, area; precise; a foc
 each activated with `use-psi-effect` and the roll options' modifier; the log gives R, the damage
 for the target or the backlash taken, and what the effect reaches on the TU at the skill's score
 (+5 a shift): its range, its area radius (the score − 5), its duration when it doesn't last while
-concentrating, and up to R targets for a multiple effect.
+concentrating, and up to R targets for a multiple effect. "Keep it active" sustains an effect that
+works, "Keep it for its duration" keeps it for its duration on the TU: the active effects are
+listed, each with its rounds left or "concentration" and its End button, with a concentration roll
+and End all for those kept by concentration.
 
 A hero's Create has a Super powers section: the hero's points (50 as a guide) and what is left;
 powers bought by family, each with its units, modifier, what it is for and an extra price, its
@@ -821,7 +850,12 @@ or Ranged Combat, Presence, Instinct) and `damage` (the degree's dice, at most i
 units' damage), its fields (`attack`, `damagePerUnit`, `dmax`, `defense`, `damageKind`) set by
 `supers-import.mjs` for energy projection, contact weapon, the mental attacks, control,
 transformation of the living, immobilization and blinding; the log says what the target resists
-with.
+with. A power that needs concentration has an On/Off switch; the powers on are listed with a
+concentration roll and All off. A regeneration power has its Regenerate button (a round). The
+protections are summed up under the powers (force field, absorption and its power points, mental
+armor, regeneration), and a hero's Take damage goes through them (`hero-take-damage`), with Close
+combat and Mental attack boxes. For a psion or a hero, Health has a Time row: Rounds pass
+(`psi-rounds-pass`, `supers-rounds-pass`).
 
 The random character follows the universe: a psion keeps three tenths of the points for 1 to 3
 powers (`learn-psi-power`) and raises them with what is left; a hero buys powers
