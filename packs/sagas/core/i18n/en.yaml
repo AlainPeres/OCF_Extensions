@@ -185,6 +185,7 @@ skills.skydiving.name: 'Skydiving'
 skills.diving.name: 'Diving'
 types.skill.fields.techLevel.name: Technology level
 types.skill.fields.generic.name: Generic (to specialize)
+types.skill.fields.acquired.name: Acquired apart
 
 types.weapon.name: Weapon
 types.armor.name: Armor
