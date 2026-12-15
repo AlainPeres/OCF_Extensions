@@ -178,3 +178,82 @@ actions.hero-take-damage.results.protected.name: Stopped by the protections
 actions.supers-rounds-pass.name: Rounds pass
 actions.supers-rounds-pass.params.rounds.name: Rounds (3 s)
 actions.supers-rounds-pass.results.passed.name: Passed
+fields.supers.willDamage.name: Will damaged by a control
+fields.supers.willLeft.name: Will left
+fields.supers.controlled.name: Controlled
+actions.hero-mind-reached.name: Mind reached
+actions.hero-mind-reached.params.kind.name: By
+actions.hero-mind-reached.params.kind.values.control.name: Control
+actions.hero-mind-reached.params.kind.values.telepathy.name: Telepathy
+actions.hero-mind-reached.params.kind.values.search.name: A mental search
+actions.hero-mind-reached.params.points.name: Points (control damage, telepathy points, search margin)
+actions.hero-mind-reached.results.controlled.name: Controlled
+actions.hero-mind-reached.results.will-damaged.name: Will damaged
+actions.hero-mind-reached.results.probed.name: Probed
+actions.hero-mind-reached.results.detected.name: Detected
+actions.hero-mind-reached.results.warded.name: Warded off by mental armor
+actions.break-control.name: Break free of a control
+actions.break-control.params.modifier.name: Modifier (the controller's Presence; +3 for a suicidal order)
+actions.break-control.params.released.name: The controller out of sight or range
+actions.break-control.results.free.name: Free
+actions.break-control.results.held.name: Still held
+types.power.fields.alters.name: Alters the body
+types.power.fields.alters.values.none.name: '—'
+types.power.fields.alters.values.growth.name: Growth
+types.power.fields.alters.values.shrinking.name: Shrinking
+types.power.fields.alters.values.density.name: Density
+types.power.fields.alters.values.elongation.name: Elongation
+types.power.fields.reach.name: Its units on the TU
+types.power.fields.reach.values.none.name: '—'
+types.power.fields.reach.values.speed.name: A speed
+types.power.fields.reach.values.distance.name: A distance
+types.power.fields.reach.values.duration.name: A duration
+types.power.fields.reach.values.line.name: A line
+types.power.fields.heals.name: Heals
+types.power.fields.resurrects.name: Resurrects
+types.power.fields.drains.name: Drains
+types.power.fields.limbs.name: Extra limbs
+types.power.state.rangeShift.name: Range (TU increments)
+types.power.state.durationShift.name: Duration (TU increments)
+types.power.state.areaShift.name: Area (TU increments)
+types.power.state.timed.name: A duration bought (no concentration)
+types.power.state.rounds.name: Rounds left
+types.power.state.strAdd.name: STR added
+types.power.state.endAdd.name: END added
+types.power.state.spdAdd.name: SPD added
+fields.supers.drainRounds.name: Rounds left of the draining
+fields.supers.extraAttacks.name: Extra attacks (extra limbs)
+fields.supers.drained.str.name: STR drained
+fields.supers.drained.agi.name: AGI drained
+fields.supers.drained.end.name: END drained
+fields.supers.drained.dex.name: DEX drained
+fields.supers.drained.wit.name: WIT drained
+fields.supers.drained.wil.name: WIL drained
+fields.supers.drained.pre.name: PRE drained
+fields.supers.drained.ins.name: INS drained
+actions.use-healing.name: Heal
+actions.use-healing.params.points.name: Healing points
+actions.use-healing.params.kind.name: Damage
+actions.use-healing.params.kind.values.physical.name: Physical
+actions.use-healing.params.kind.values.psychical.name: Psychical
+actions.use-healing.params.modifier.name: Modifier (the ill's virulence)
+actions.use-healing.params.self.name: On oneself
+actions.use-healing.results.healed.name: Healed
+actions.use-healing.results.failed.name: Failed
+actions.use-resurrection.name: Resurrect
+actions.use-resurrection.params.points.name: Resurrection points
+actions.use-resurrection.params.modifier.name: Modifier (-score/2 of the time since the death)
+actions.use-resurrection.results.revived.name: Revived
+actions.use-resurrection.results.failed.name: Failed
+actions.hero-drained.name: Drained
+actions.hero-drained.params.characteristic.name: Characteristic
+actions.hero-drained.params.characteristic.values.str.name: STR
+actions.hero-drained.params.characteristic.values.agi.name: AGI
+actions.hero-drained.params.characteristic.values.end.name: END
+actions.hero-drained.params.characteristic.values.dex.name: DEX
+actions.hero-drained.params.characteristic.values.wit.name: WIT
+actions.hero-drained.params.characteristic.values.wil.name: WIL
+actions.hero-drained.params.characteristic.values.pre.name: PRE
+actions.hero-drained.params.characteristic.values.ins.name: INS
+actions.hero-drained.params.points.name: Points
+actions.hero-drained.results.drained.name: Drained

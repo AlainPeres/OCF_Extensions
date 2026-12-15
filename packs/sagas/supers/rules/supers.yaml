@@ -38,6 +38,19 @@ contentTypes:
       regenerates: { type: enum, values: [none, physical, psychical], default: none }
       # A protection hero-take-damage applies: a force field (when on), absorption, mental armor.
       protects: { type: enum, values: [none, field, absorption, mental], default: none }
+      # A body alteration switched on (switch-power): growth (x2 height, x8 mass a unit: STR and
+      # the least END from the mass, SPD from the height), density (x2 mass a unit), elongation
+      # (1/2 m a unit: SPD from a height of the elongation), shrinking (/2 height, /8 mass).
+      alters: { type: enum, values: [none, growth, shrinking, density, elongation], default: none }
+      # What the units read on the TU, shown by the sheet: a speed (SPD), a distance, a duration,
+      # a line (a magnification, a sensitivity).
+      reach: { type: enum, values: [none, speed, distance, duration, line], default: none }
+      # Healing (use-healing), resurrection (use-resurrection), draining (drains a characteristic
+      # by contact), extra limbs (one more attack each).
+      heals: { type: boolean, default: false }
+      resurrects: { type: boolean, default: false }
+      drains: { type: boolean, default: false }
+      limbs: { type: boolean, default: false }
     state:
       # The intensity bought, the attributes' modifier (summed), and what the power is chosen for
       # (a sense, a characteristic, a kind of matter, a set price…).
@@ -53,11 +66,25 @@ contentTypes:
       # and the rounds (3 s) left of the 15 minutes its points last, counted from the last one.
       absorbed: { type: integer, default: 0, min: 0 }
       absorbedRounds: { type: integer, default: 0, min: 0 }
+      # The attributes chosen (Buying super powers): TU increments of range, duration and area,
+      # each its modifier (+ the increment, - the difference), added to the copy's other modifiers.
+      rangeShift: { type: integer, default: 0, min: -8, max: 32 }
+      durationShift: { type: integer, default: 0, min: -8, max: 32 }
+      areaShift: { type: integer, default: 0, min: -8, max: 32 }
+      # A duration bought (a longer duration frees a power from concentration): on, it lasts its
+      # duration on the TU (8 + durationShift), counted down in rounds.
+      timed: { type: boolean, default: false }
+      rounds: { type: integer, default: 0, min: 0 }
+      # A body alteration on: what it adds to STR, END and SPD (worked out when it is switched on).
+      strAdd: { type: integer, default: 0, min: 0 }
+      endAdd: { type: integer, default: 0, min: 0 }
+      spdAdd: { type: integer, default: 0, min: 0 }
     computed:
       cost:
         type: integer
         formula: >-
-          round((item.base + item.perUnit * self.units / item.divisor) * (10 + max(-8, self.modifier)) / 10)
+          round((item.base + item.perUnit * self.units / item.divisor)
+            * (10 + max(-8, self.modifier + self.rangeShift + self.durationShift + self.areaShift)) / 10)
             + self.price
     # An attack power is used as sagas-core's weapons are: the degree roll at its score, then the
     # damage roll (the degree's dice, at most its DMAX, plus its units' damage; Strength's bonus
@@ -76,7 +103,13 @@ contentTypes:
           melee: "item.attack == 'cco'"
           dmax: item.dmax
       - use: switch-power
-        available: item.concentration
+        available: "item.concentration || item.alters != 'none' || self.timed"
+      - use: use-healing
+        available: item.heals
+        params: { points: self.units }
+      - use: use-resurrection
+        available: item.resurrects
+        params: { points: self.units }
       - use: regenerate
         available: "item.regenerates != 'none'"
         params:
@@ -131,7 +164,9 @@ constraints:
   # A power kept on by concentration goes off on unconsciousness, death or confusion.
   - id: concentration-ends
     copies: { type: power }
-    check: '!self.active || !(state.unconscious || state.dead || state.confused || state.fainted)'
+    check: >-
+      !self.active || !item.concentration || self.timed
+        || !(state.unconscious || state.dead || state.confused || state.fainted)
     data: {}
   # A power takes no more units than it allows.
   - id: super-power-units
@@ -142,7 +177,8 @@ constraints:
 fields:
   # The powers on by concentration.
   supers.concentrating:
-    { type: integer, formula: "countCopies(copy.type == 'power' && copy.state.active)" }
+    type: integer
+    formula: "countCopies(copy.type == 'power' && copy.state.active && copy.fields.concentration && !copy.state.timed)"
   # The protections: a force field's on, the damage absorbed per attack, mental armor.
   supers.field:
     type: integer
@@ -164,6 +200,29 @@ fields:
   supers.regenPsychical:
     type: integer
     formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.regenerates == 'psychical')"
+  # Control (section Control): the Will damaged by a controller, a third of its control points
+  # after mental armor; at 0 Will left, the hero is controlled. It stays while the controller is in
+  # sight and within range, and goes when the hero breaks free (break-control).
+  supers.willDamage: { type: integer, input: true, default: 0, min: 0 }
+  # Draining (hero-drained): the points of each characteristic drained, for 15 minutes (the
+  # rounds left, from the last).
+  supers.drained.str: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.agi: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.end: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.dex: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.wit: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.wil: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.pre: { type: integer, input: true, default: 0, min: 0 }
+  supers.drained.ins: { type: integer, input: true, default: 0, min: 0 }
+  supers.drainRounds: { type: integer, input: true, default: 0, min: 0 }
+  # Extra limbs: one more attack each (combat with several weapons, without penalty).
+  supers.extraAttacks:
+    {
+      type: integer,
+      formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.limbs)",
+    }
+  supers.willLeft: { type: integer, formula: 'max(0, chars.wil - supers.willDamage)' }
+  supers.controlled: { type: boolean, formula: 'supers.willDamage > 0 && supers.willLeft == 0' }
   # The hero's points (50 as a guide: the referee sets them, with set-hero-points): spent on powers (supers.purchase) and on
   # characteristics and skills (supers.boost). After the creation, all is paid with experience.
   supers.points: { type: integer, input: true, default: 50, min: 0 }
@@ -181,6 +240,15 @@ fields:
 
 effects:
   - { target: sagas-core:points.budget, op: add, value: supers.covered }
+  # Draining takes its points off the characteristics while it lasts.
+  - { target: sagas-core:chars.str, op: add, value: -supers.drained.str }
+  - { target: sagas-core:chars.agi, op: add, value: -supers.drained.agi }
+  - { target: sagas-core:chars.end, op: add, value: -supers.drained.end }
+  - { target: sagas-core:chars.dex, op: add, value: -supers.drained.dex }
+  - { target: sagas-core:chars.wit, op: add, value: -supers.drained.wit }
+  - { target: sagas-core:chars.wil, op: add, value: -supers.drained.wil }
+  - { target: sagas-core:chars.pre, op: add, value: -supers.drained.pre }
+  - { target: sagas-core:chars.ins, op: add, value: -supers.drained.ins }
 
 actions:
   # A power at an intensity and a modifier: the hero's points while the character is being
@@ -511,13 +579,160 @@ actions:
     tags: [combat]
     results: [on, off]
     steps:
+      # Switched on: a body alteration works out what it adds (the TU's weight column for STR
+      # and the least END, a mass of 90 kg at 8; its speed column for SPD), and a power with a
+      # duration bought counts its duration on the TU in rounds.
+      - id: alter
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mass: >-
+                item.alters == 'growth' ? [1, 8, 64, 512, 4096, 32768, 262144][min(self.units, 6)]
+                  : item.alters == 'density' ? [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024][min(self.units, 10)]
+                  : 1
+              height: >-
+                item.alters == 'growth' ? [1, 2, 4, 8, 16, 32, 64][min(self.units, 6)]
+                  : item.alters == 'elongation' ? max(1.0, self.units * 0.5 / 1.8)
+                  : 1
+      - id: adds
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              str: 'flags.mass > 1 ? max(0, min(40, countList([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1000, 1500, 2500, 3750, 5000, 10000, 20000, 40000, 75000, 250000, 1000000, 4000000, 17500000, 70000000, 315000000, 1125000000, 4500000000], x < [1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1000, 1500, 2500, 3750, 5000, 10000, 20000, 40000, 75000, 250000, 1000000, 4000000, 17500000, 70000000, 315000000, 1125000000, 4500000000][min(40, chars.str)] * flags.mass)) - chars.str) : 0'
+              end: 'flags.mass > 1 ? max(0, min(40, countList([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1000, 1500, 2500, 3750, 5000, 10000, 20000, 40000, 75000, 250000, 1000000, 4000000, 17500000, 70000000, 315000000, 1125000000, 4500000000], x < 90 * flags.mass)) - chars.end) : 0'
+              spd: 'flags.height > 1 ? max(0, min(40, countList([0.2, 0.6, 1.2, 3, 6, 12, 14, 16, 18, 20, 22, 24, 26, 29, 32, 36, 40, 45, 50, 55, 60, 80, 100, 150, 200, 300, 500, 750, 1000, 2000, 4000, 8000, 15000, 50000, 200000, 800000, 3500000, 14000000, 180000000, 660000000, 900000000], x < [0.2, 0.6, 1.2, 3, 6, 12, 14, 16, 18, 20, 22, 24, 26, 29, 32, 36, 40, 45, 50, 55, 60, 80, 100, 150, 200, 300, 500, 750, 1000, 2000, 4000, 8000, 15000, 50000, 200000, 800000, 3500000, 14000000, 180000000, 660000000, 900000000][min(40, sec.spd)] * flags.height)) - sec.spd) : 0'
       - id: switch
         kind: changes
         changes:
           - { type: setState, entry: self, key: active, value: '!self.active' }
+          - { type: setState, entry: self, key: strAdd, value: 'self.active ? 0 : flags.str' }
+          - { type: setState, entry: self, key: endAdd, value: 'self.active ? 0 : flags.end' }
+          - { type: setState, entry: self, key: spdAdd, value: 'self.active ? 0 : flags.spd' }
+          - type: setState
+            entry: self
+            key: rounds
+            value: '!self.active && self.timed ? floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][min(40, max(0, 8 + self.durationShift))] + 2) / 3) : 0'
       - id: result
         kind: outcome
         result: "self.active ? 'off' : 'on'"
+        data:
+          str: 'self.active ? 0 : flags.str'
+          end: 'self.active ? 0 : flags.end'
+          spd: 'self.active ? 0 : flags.spd'
+          rounds: '!self.active && self.timed ? 1 : 0'
+
+  # Healing (a copy's units are its healing points): a roll under them, the virulence of the ill
+  # a penalty; its degree adds to the subject's Physical Resistance roll against a disease or a
+  # poison, and gives the subject that many D6* of physical damage recovered (psychical: once a
+  # month, physical once a day). On oneself, the damage is recovered at once.
+  - id: use-healing
+    tags: [health, check]
+    params:
+      points: { type: integer, min: 0 }
+      kind: { type: enum, values: [physical, psychical], default: physical }
+      modifier: { type: integer, default: 0 }
+      self: { type: boolean, default: false }
+    results: [healed, failed]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params: { score: params.points, modifier: params.modifier }
+      - id: dice
+        kind: roll
+        when: steps.roll.data.degree >= 1
+        parts:
+          - dice: '(steps.roll.data.degree)d6!'
+      - id: own
+        kind: action
+        when: params.self && steps.roll.data.degree >= 1
+        use: regenerate
+        params: { points: steps.dice.total, kind: params.kind }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 ? 'healed' : 'failed'"
+        data:
+          degree: steps.roll.data.degree
+          healed: 'steps.roll.data.degree >= 1 ? steps.dice.total : 0'
+          self: params.self
+
+  # Resurrection: one attempt per dead character, a roll under the resurrection points at
+  # -score/2 of the time since the death on the TU (the modifier).
+  - id: use-resurrection
+    tags: [check]
+    params:
+      points: { type: integer, min: 0 }
+      modifier: { type: integer, default: 0 }
+    results: [revived, failed]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params: { score: params.points, modifier: params.modifier }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 ? 'revived' : 'failed'"
+        data: { degree: steps.roll.data.degree }
+
+  # Drained by a hero's draining: points of a characteristic taken for 15 minutes (300 rounds,
+  # from the last), given back by supers-rounds-pass.
+  - id: hero-drained
+    tags: [health]
+    params:
+      characteristic: { type: enum, values: [str, agi, end, dex, wit, wil, pre, ins] }
+      points: { type: integer, min: 0 }
+    results: [drained]
+    steps:
+      - id: str
+        kind: changes
+        when: "params.characteristic == 'str'"
+        changes:
+          - { type: adjust, field: supers.drained.str, by: params.points }
+      - id: agi
+        kind: changes
+        when: "params.characteristic == 'agi'"
+        changes:
+          - { type: adjust, field: supers.drained.agi, by: params.points }
+      - id: end
+        kind: changes
+        when: "params.characteristic == 'end'"
+        changes:
+          - { type: adjust, field: supers.drained.end, by: params.points }
+      - id: dex
+        kind: changes
+        when: "params.characteristic == 'dex'"
+        changes:
+          - { type: adjust, field: supers.drained.dex, by: params.points }
+      - id: wit
+        kind: changes
+        when: "params.characteristic == 'wit'"
+        changes:
+          - { type: adjust, field: supers.drained.wit, by: params.points }
+      - id: wil
+        kind: changes
+        when: "params.characteristic == 'wil'"
+        changes:
+          - { type: adjust, field: supers.drained.wil, by: params.points }
+      - id: pre
+        kind: changes
+        when: "params.characteristic == 'pre'"
+        changes:
+          - { type: adjust, field: supers.drained.pre, by: params.points }
+      - id: ins
+        kind: changes
+        when: "params.characteristic == 'ins'"
+        changes:
+          - { type: adjust, field: supers.drained.ins, by: params.points }
+      - id: timer
+        kind: changes
+        changes:
+          - { type: set, field: supers.drainRounds, value: 300 }
+      - id: result
+        kind: outcome
+        result: "'drained'"
+        data: { characteristic: params.characteristic, points: params.points }
 
   # Concentration: on a strong disturbance (a wound, a grapple), a Mental Resistance roll (Will +
   # its learning level) keeps the powers on; failed, they all go off. Off at once with lost
@@ -543,7 +758,7 @@ actions:
         changes:
           - {
               type: setState,
-              copies: { type: power, where: self.active },
+              copies: { type: power, where: self.active && item.concentration && !self.timed },
               key: active,
               value: false,
             }
@@ -667,6 +882,53 @@ actions:
             copies: { type: power, where: self.absorbedRounds > 0 }
             key: absorbedRounds
             by: -min(self.absorbedRounds, params.rounds)
+          # A power on for a duration goes off when it runs out.
+          - type: setState
+            copies:
+              { type: power, where: self.active && self.timed && self.rounds <= params.rounds }
+            key: active
+            value: false
+          - type: adjustState
+            copies: { type: power, where: self.timed && self.rounds > 0 }
+            key: rounds
+            by: -min(self.rounds, params.rounds)
+          # Draining runs out after 15 minutes.
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.str
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.agi
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.end
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.dex
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.wit
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.wil
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.pre
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0 && supers.drainRounds <= params.rounds
+            field: supers.drained.ins
+            value: 0
+          - type: set
+            when: supers.drainRounds > 0
+            field: supers.drainRounds
+            value: max(0, supers.drainRounds - params.rounds)
       - id: result
         kind: outcome
         result: "'passed'"
@@ -676,6 +938,74 @@ actions:
             physical: supers.regenPhysical * params.rounds,
             psychical: supers.regenPsychical * params.rounds,
           }
+
+  # A mind reached by a power (Mental armor): control, telepathy or a mental search. Mental armor
+  # takes its units off the points: control's damage (a third of what is left damages the Will),
+  # telepathy's points (how deep the mind is probed), a mental search's margin (left above 0, the
+  # hero is detected).
+  - id: hero-mind-reached
+    tags: [health]
+    params:
+      kind: { type: enum, values: [control, telepathy, search] }
+      points: { type: integer, min: 0 }
+    results: [controlled, will-damaged, probed, detected, warded]
+    steps:
+      - id: armor
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rest: max(0, params.points - supers.mentalArmor)
+              will: "params.kind == 'control' ? max(0, params.points - supers.mentalArmor) / 3 : 0"
+      - id: will
+        kind: changes
+        when: flags.will > 0
+        changes:
+          - { type: adjust, field: supers.willDamage, by: flags.will }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.rest == 0 || (params.kind == 'control' && flags.will == 0) ? 'warded'
+            : params.kind == 'control' ? (supers.willDamage + flags.will >= chars.wil ? 'controlled' : 'will-damaged')
+            : params.kind == 'telepathy' ? 'probed' : 'detected'
+        data:
+          points: params.points
+          armor: min(params.points, supers.mentalArmor)
+          rest: flags.rest
+          will: flags.will
+          willLeft: max(0, chars.wil - supers.willDamage - flags.will)
+
+  # Breaking free of a control: a Mental Resistance roll against the controller's Presence (its
+  # modifier), once per time slice on the TU, or each round at +3 for a suicidal order or a loved
+  # one's life at stake. A success, or the controller out of sight before the control is complete,
+  # heals the Will.
+  - id: break-control
+    tags: [health, check]
+    available: supers.willDamage > 0
+    params:
+      modifier: { type: integer, default: 0 }
+      # The controller out of sight or out of range, before the Will is at 0 (once controlled, the
+      # control no longer depends on range).
+      released: { type: boolean, default: false }
+    results: [free, held]
+    steps:
+      - id: roll
+        kind: action
+        when: '!params.released'
+        use: degree-roll
+        params:
+          score: 'chars.wil + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.mental-resistance)'
+          modifier: params.modifier
+      - id: free
+        kind: changes
+        when: (params.released && !supers.controlled) || (!params.released && steps.roll.data.degree >= 1)
+        changes:
+          - { type: set, field: supers.willDamage, value: 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          (params.released && !supers.controlled) || (!params.released && steps.roll.data.degree >= 1)
+            ? 'free' : 'held'
 
   # Regeneration, each round alive: its points of damage recovered, injuries first, then stun.
   - id: regenerate

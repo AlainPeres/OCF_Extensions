@@ -4,3 +4,4 @@ fields:
   family: alteration
   rank: major
   perUnit: 5
+  alters: shrinking

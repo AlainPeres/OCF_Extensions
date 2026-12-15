@@ -4,3 +4,4 @@ fields:
   family: alteration
   rank: intermediate
   perUnit: 5
+  limbs: true

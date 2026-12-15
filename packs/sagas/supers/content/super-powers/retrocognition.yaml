@@ -5,4 +5,5 @@ fields:
   rank: major
   base: 20
   perUnit: 1
+  reach: duration
   concentration: true

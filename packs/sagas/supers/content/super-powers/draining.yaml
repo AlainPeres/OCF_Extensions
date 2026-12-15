@@ -5,3 +5,5 @@ fields:
   rank: major
   base: 10
   perUnit: 5
+  attack: cco
+  drains: true

@@ -4,3 +4,17 @@ fields:
   family: alteration
   rank: intermediate
   perUnit: 10
+  alters: density
+effects:
+  - id: str
+    target: sagas-core:chars.str
+    op: add
+    value: 'self.active ? self.strAdd : 0'
+  - id: end
+    target: sagas-core:chars.end
+    op: add
+    value: 'self.active ? self.endAdd : 0'
+  - id: spd
+    target: sagas-core:sec.spd
+    op: add
+    value: 'self.active ? self.spdAdd : 0'

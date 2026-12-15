@@ -5,4 +5,5 @@ fields:
   rank: intermediate
   base: 20
   perUnit: 1
+  reach: distance
   concentration: true

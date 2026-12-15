@@ -383,7 +383,40 @@ const ATTACKS = {
   'force-field': { protects: 'field' },
   absorption: { protects: 'absorption' },
   'mental-armor': { protects: 'mental' },
+  // Healing and resurrection roll under their units (use-healing, use-resurrection); draining is
+  // an attack by contact, its points drained on the target (hero-drained); extra limbs give one
+  // more attack each.
+  healing: { heals: true },
+  resurrection: { resurrects: true },
+  draining: { attack: 'cco', drains: true },
+  'extra-limb': { limbs: true },
+  // Body alterations, switched on (switch-power): what they add to STR, END and SPD.
+  growth: { alters: 'growth' },
+  shrinking: { alters: 'shrinking' },
+  'density-increase': { alters: 'density' },
+  elongation: { alters: 'elongation' },
+  // What the units read on the TU, shown by the sheet.
+  flight: { reach: 'speed' },
+  'super-swimming': { reach: 'speed' },
+  'super-jump': { reach: 'speed' },
+  drilling: { reach: 'speed' },
+  teleportation: { reach: 'distance' },
+  clairvoyance: { reach: 'distance' },
+  'mental-search': { reach: 'distance' },
+  'super-hearing': { reach: 'line' },
+  'super-touch': { reach: 'line' },
+  'super-smell': { reach: 'line' },
+  'microscopic-vision': { reach: 'line' },
+  'telescopic-vision': { reach: 'line' },
+  precognition: { reach: 'duration' },
+  retrocognition: { reach: 'duration' },
 };
+// The effects of a body alteration on: what switch-power worked out for STR, END and SPD.
+const ALTER_EFFECTS = [
+  { id: 'str', target: 'sagas-core:chars.str', op: 'add', value: 'self.active ? self.strAdd : 0' },
+  { id: 'end', target: 'sagas-core:chars.end', op: 'add', value: 'self.active ? self.endAdd : 0' },
+  { id: 'spd', target: 'sagas-core:sec.spd', op: 'add', value: 'self.active ? self.spdAdd : 0' },
+];
 
 rmSync(`${PACK}/content/super-powers`, { recursive: true, force: true });
 mkdirSync(`${PACK}/content/super-powers`, { recursive: true });
@@ -407,6 +440,7 @@ for (const [name, family, rank, base, perUnit, _unit, o = {}] of POWERS) {
   if (/needs\s+concentration|concentration\s+for/i.test(description)) fields.concentration = true;
   const item = { id: `super-powers.${id}`, type: 'power', fields };
   if (o.effects) item.effects = o.effects;
+  if (['growth', 'density', 'elongation'].includes(fields.alters)) item.effects = ALTER_EFFECTS;
   writeFileSync(`${PACK}/content/super-powers/${id}.yaml`, stringify(item, { lineWidth: 0 }));
   texts[`super-powers.${id}.name`] = name;
   texts[`super-powers.${id}.description`] = description;

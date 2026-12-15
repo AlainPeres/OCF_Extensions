@@ -5,3 +5,17 @@ fields:
   rank: major
   base: 10
   perUnit: 1
+  alters: elongation
+effects:
+  - id: str
+    target: sagas-core:chars.str
+    op: add
+    value: 'self.active ? self.strAdd : 0'
+  - id: end
+    target: sagas-core:chars.end
+    op: add
+    value: 'self.active ? self.endAdd : 0'
+  - id: spd
+    target: sagas-core:sec.spd
+    op: add
+    value: 'self.active ? self.spdAdd : 0'

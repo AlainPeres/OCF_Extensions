@@ -5,3 +5,4 @@ fields:
   rank: major
   base: 10
   perUnit: 1
+  heals: true
