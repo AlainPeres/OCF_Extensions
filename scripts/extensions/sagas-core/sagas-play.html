@@ -1092,7 +1092,7 @@
               <label title="A force field doesn't protect in close combat"
                 ><input type="checkbox" id="dmgMelee" /> Close combat</label
               >
-              <label title="Mental armor removes a mental attack's damage"
+              <label id="dmgMentalLabel" title="Mental armor removes a mental attack's damage"
                 ><input type="checkbox" id="dmgMental" /> Mental attack</label
               >
             </span>
@@ -1123,7 +1123,7 @@
             <button id="btnHealPsy">psychical injuries</button>
           </div>
           <div class="form">
-            <strong>Resist a psionic attack</strong>
+            <strong id="resistTitle">Resist a psionic attack</strong>
             <select
               id="resistKind"
               title="Mental Resistance against what affects the mind, Physical Resistance against what affects the body"
@@ -1133,6 +1133,13 @@
             </select>
             <label title="The attacker's degree of success (R)"
               >Attack R <input type="number" id="resistR" value="1" min="0" style="width: 4em"
+            /></label>
+            <label
+              id="resistIntensityLabel"
+              hidden
+              title="Against a spell's intensity (Magical Death): its score on the TU, rolled as a degree; 0 for none"
+              >Intensity
+              <input type="number" id="resistIntensity" value="0" min="0" style="width: 4em"
             /></label>
             <button id="resistGo" class="roll" title="A degree at least the attack's R resists it">
               🎲 Resist
@@ -1650,7 +1657,9 @@
         const items = Object.entries(D.items)
           // A protection: the armor folder's (a creature's natural protection isn't bought).
           .filter(([id, it]) =>
-            kind === 'weapon' ? it.fields.dmax && !it.fields.natural : id.startsWith(P('armor.')),
+            kind === 'weapon'
+              ? it.fields.dmax && !it.fields.natural && !id.startsWith(`${D.magic.pack}:`)
+              : id.startsWith(P('armor.')),
           )
           .filter(([, it]) => (it.fields.techLevel ?? 0) <= techLevel())
           .toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
@@ -1856,7 +1865,11 @@
             `<div class="line">Damage dealt: <span class="result">${o.data.damage}</span>${capped}</div>`,
           );
         }
-        if (o?.data && 'rest' in o.data && (o.data.field || o.data.mental || o.data.absorption))
+        if (
+          o?.data &&
+          'rest' in o.data &&
+          (o.data.field || o.data.mental || o.data.absorption || o.data.barrier || o.data.reflected)
+        )
           lines.push(`<div class="line muted">${protLine(o.data)}</div>`);
         if (o?.result === 'taken' || o?.result === 'shock-failed') {
           if (o.data.absorbed)
@@ -1875,7 +1888,9 @@
           died: () => '<span class="result failure">Dead.</span>',
           bled: (d) => `1 physical injury lost (${d.injuries} in all).`,
           resisted: (d) =>
-            `<span class="result success">Resisted</span> · final degree ${roman(d.degree)}`,
+            `<span class="result success">Resisted</span> · ${d.against ? `degree ${roman(d.degree)} against ${roman(d.against)}${d.intensityDegree ? ` (intensity: degree ${roman(d.intensityDegree)})` : ''}` : `final degree ${roman(d.degree)}`}`,
+          'not-resisted': (d) =>
+            `<span class="result failure">Not resisted</span> · degree ${roman(d.degree)} against ${roman(d.against)}${d.intensityDegree ? ` (intensity: degree ${roman(d.intensityDegree)})` : ''}`,
           affected: (d) =>
             `<span class="result failure">Affected</span> · final degree ${d.degree < 0 ? '−' : ''}${roman(Math.abs(d.degree))}`,
           rolled: (d) => `Initiative <b>${d.initiative}</b>, kept for the fight.`,
@@ -1945,7 +1960,9 @@
           drained: (d) => `${String(d.characteristic).toUpperCase()} −${d.points} for 15 minutes.`,
           held: () => '<span class="result failure">Still held</span>.',
           cast: (d) =>
-            `<span class="result success">Cast</span> · R = <b>${roman(d.degree)}</b>${d.damage ? ` · damage for the target: <b>${d.damage}</b>${d.psychicDamage ? ` physical, <b>${d.psychicDamage}</b> psychic` : ''} (intensity ${d.intensity} on the TU)` : ''}${d.healing ? ` · <b>${d.healing}</b> healed${d.healed ? ` (${d.healed} recovered here)` : ' for the subject'}` : ''}${d.kept ? ' · it lasts' : ''}.`,
+            `<span class="result success">Cast</span> · R = <b>${roman(d.degree)}</b>${d.damage ? ` · damage for the target: <b>${d.damage}</b>${d.psychicDamage ? ` physical, <b>${d.psychicDamage}</b> psychic` : ''} (intensity ${d.intensity} on the TU)` : ''}${d.healing ? ` · <b>${d.healing}</b> healed${d.healed ? ` (${d.healed} recovered here)` : ' for the subject'}` : ''}${d.kept ? ' · it lasts' : ''}${d.weapon ? ' · the blade is in hand (Gear)' : ''}${d.str || d.end ? ` · STR +${d.str}, END +${d.end}` : ''}${d.size === 'enlarge' ? ` · height ×${d.scale}` : d.size === 'shrink' ? ` · height ÷${d.scale}` : ''}${d.points ? ` · <b>${d.points}</b> points to spread (Magic, lasting spells)` : ''}${d.lowered ? ` · the target loses <b>${d.lowered}</b> points of secondary characteristics` : ''}${d.creature ? ` · a creature with the magician's characteristics <b>+${d.creature}</b>, no skills` : ''}.`,
+          spread: (d) => `${d.spent} of ${d.points} points spread.`,
+          shaped: (d) => `Shape set: ${d.cost} of ${d.points} points.`,
           miscast: (d) =>
             `<span class="result failure">Failed</span> · R = ${roman(d.degree)} · energy spent: <b>${d.spent}</b> psychic damage (half as stun).`,
           grappled: () => 'Grapple set.',
@@ -1989,8 +2006,10 @@
           gained: (d) => `+${d.points} XP`,
           improved: (d) =>
             d.cost ? `Now ${d.value ?? d.learning} · ${d.cost} XP spent` : 'Raised one step',
-          'not-enough-points': () =>
-            '<span class="result failure">Not enough experience points</span>',
+          'not-enough-points': (d) =>
+            d?.spell
+              ? `<span class="result failure">Not enough points</span>: ${d.cost ?? 'more'} asked, ${d.points} given by the spell.`
+              : '<span class="result failure">Not enough experience points</span>',
           learned: () => 'Learned',
           bought: (d) => `Bought · ${d.cost} XP spent`,
           raised: (d) => (d.cost ? `Now ${d.value} · ${d.cost} XP spent` : 'Raised'),
@@ -2120,7 +2139,10 @@
         renderPsionics();
         renderMagic();
         renderSupers();
-        $('supDmg').hidden = !isSup();
+        $('supDmg').hidden = !isSup() && !isMag();
+        $('dmgMentalLabel').hidden = !isSup();
+        $('resistIntensityLabel').hidden = !isMag();
+        $('resistTitle').textContent = isMag() ? 'Resist a spell' : 'Resist a psionic attack';
         $('timeRow').hidden = !isPsi() && !isSup() && !isMag();
         renderProgression();
 
@@ -2500,7 +2522,45 @@
             const i = D.magic.infos.find((x) => x.id === f.item);
             const line = document.createElement('div');
             line.className = 'muted';
-            line.textContent = `${i.name} · R ${roman(f.state?.degree ?? 0)} · ${f.state?.rounds ?? 0} round(s) left${i.fields.armor ? ` · armor +${i.fields.armor}` : ''} `;
+            const s = f.state ?? {};
+            const adds = [
+              ['STR', s.str],
+              ['AGI', s.agi],
+              ['END', s.end],
+              ['INS', s.ins],
+              ['SPD', s.spd],
+              ['CCO', s.cco],
+              ['RCO', s.rco],
+              ['INI', s.ini],
+              ['armor', s.armor],
+            ]
+              .filter(([, n]) => n)
+              .map(([k, n]) => `${k} +${n}`);
+            const shape = [
+              s.fly ? 'flies' : '',
+              s.water ? 'breathes underwater' : '',
+              s.swim ? 'swims very fast' : '',
+              s.jump ? 'jumps' : '',
+              s.melee ? `natural melee weapon +${s.melee} (4D)` : '',
+              s.ranged ? `natural ranged weapon +${s.ranged} (4D)` : '',
+            ].filter(Boolean);
+            line.textContent = [
+              i.name,
+              `R ${roman(s.degree ?? 0)}`,
+              `${s.rounds ?? 0} round(s) left`,
+              i.fields.armor ? `armor +${i.fields.armor}` : '',
+              i.fields.barrier ? `absorbs ${s.points ?? 0} more` : '',
+              i.fields.reflects ? 'a close combat attacker takes double damage' : '',
+              i.fields.weapon ? `${itemOf(i.fields.weapon)?.name ?? 'blade'} in hand` : '',
+              (i.fields.shapeshift || i.fields.secondary === 'increase') && s.points
+                ? `${s.points} points`
+                : '',
+              ...adds,
+              ...shape,
+            ]
+              .filter(Boolean)
+              .join(' · ')
+              .concat(' ');
             const end = Object.assign(document.createElement('button'), {
               className: 'roll',
               textContent: 'End',
@@ -2509,6 +2569,79 @@
               act(`${i.name}: ended`, { action: { id: `${MAG()}:end-spell`, entry: f.id } });
             line.append(end);
             box.append(line);
+            // Points to spread: secondary characteristics raised, a shape chosen.
+            const spread =
+              i.fields.secondary === 'increase'
+                ? [
+                    ['cco', 'CCO'],
+                    ['rco', 'RCO'],
+                    ['ini', 'INI'],
+                    ['spd', 'SPD'],
+                  ]
+                : i.fields.shapeshift
+                  ? [
+                      ['str', 'STR'],
+                      ['agi', 'AGI'],
+                      ['spd', 'SPD'],
+                      ['end', 'END'],
+                      ['ins', 'INS'],
+                      ['armor', 'Armor'],
+                      ['melee', 'Melee +'],
+                      ['ranged', 'Ranged + (2 a point)'],
+                    ]
+                  : null;
+            if (spread) {
+              const form = document.createElement('div');
+              form.className = 'form';
+              const inputs = {};
+              for (const [k, label] of spread) {
+                const lab = document.createElement('label');
+                inputs[k] = Object.assign(document.createElement('input'), {
+                  type: 'number',
+                  min: 0,
+                  value: s[k] ?? 0,
+                  style: 'width: 4em',
+                });
+                lab.append(`${label} `, inputs[k]);
+                form.append(lab, ' ');
+              }
+              const boxes = {};
+              if (i.fields.shapeshift)
+                for (const [k, label] of [
+                  ['fly', 'flight (10)'],
+                  ['water', 'water breathing (5)'],
+                  ['swim', 'fast swimming (2)'],
+                  ['jump', 'jump (5)'],
+                ]) {
+                  const lab = document.createElement('label');
+                  boxes[k] = Object.assign(document.createElement('input'), {
+                    type: 'checkbox',
+                    checked: !!s[k],
+                  });
+                  lab.append(boxes[k], ` ${label}`);
+                  form.append(lab, ' ');
+                }
+              const go = Object.assign(document.createElement('button'), {
+                className: 'roll',
+                textContent: i.fields.shapeshift ? 'Shape' : 'Spread',
+                title: `${s.points ?? 0} points`,
+              });
+              go.onclick = () => {
+                const params = Object.fromEntries(
+                  Object.entries(inputs).map(([k, el]) => [k, Math.max(0, Number(el.value) || 0)]),
+                );
+                for (const [k, el] of Object.entries(boxes)) params[k] = el.checked;
+                return act(`${i.name}: ${i.fields.shapeshift ? 'shape' : 'points spread'}`, {
+                  action: {
+                    id: `${MAG()}:${i.fields.shapeshift ? 'shape-change' : 'spread-secondary'}`,
+                    entry: f.id,
+                  },
+                  params,
+                });
+              };
+              form.append(go);
+              box.append(form);
+            }
           }
         }
         // The spells on the sheet, then those of the domains bought at −15.
@@ -2543,6 +2676,16 @@
               ? `heals R D6* ${f.heals === 'psychical' ? 'psychic' : 'physical'}`
               : '',
             f.armor ? `armor +${f.armor} while it lasts` : '',
+            f.weapon ? `${itemOf(f.weapon)?.name ?? 'a blade'} while it lasts` : '',
+            f.reflects ? 'a close combat attacker takes double damage' : '',
+            f.barrier ? "absorbs the intensity's points" : '',
+            f.secondary === 'increase' ? '5 + 5×R points on CCO, RCO, INI, SPD' : '',
+            f.secondary === 'decrease' ? "the target's secondary characteristics −(5 + 5×R)" : '',
+            f.mass > 1 ? `mass ×${f.mass}: STR and END adapted` : '',
+            f.size === 'enlarge' ? 'height ×2 and mass ×8 a degree' : '',
+            f.size === 'shrink' ? 'height ÷2 a degree' : '',
+            f.shapeshift ? '10 + 10×R modification points' : '',
+            f.creature ? "a creature: the magician's characteristics + 5 + 5×R" : '',
             f.resistance !== 'none' ? `resisted with ${RESISTED[f.resistance]}` : '',
             f.ritual ? 'ritual' : '',
           ]
@@ -2740,6 +2883,8 @@
           d.field ? `force field stopped ${d.field}${d.broken ? ' and broke (off)' : ''}` : '',
           d.mental ? `mental armor removed ${d.mental}` : '',
           d.absorption ? `absorption took ${d.absorption}` : '',
+          d.barrier ? `magical protection absorbed ${d.barrier}` : '',
+          d.reflected ? `the attacker takes ${d.reflected} (returning armor)` : '',
         ]
           .filter(Boolean)
           .join(' · ');
@@ -3361,14 +3506,37 @@
             if (params.melee) notes.push('close combat');
             if (params.mental) notes.push('mental attack');
           }
+          // A mage's magical protection, a returning armor against close combat.
+          if (isMag()) {
+            params.melee = $('dmgMelee').checked;
+            if (params.melee) notes.push('close combat');
+          }
           act(`Takes ${amount} ${kind} damage${notes.length ? ` (${notes.join(', ')})` : ''}`, {
-            action: { id: isSup() ? `${SUP()}:hero-take-damage` : P('take-damage') },
+            action: {
+              id: isSup()
+                ? `${SUP()}:hero-take-damage`
+                : isMag()
+                  ? `${MAG()}:mage-take-damage`
+                  : P('take-damage'),
+            },
             params,
           });
         };
         $('resistGo').onclick = async () => {
           if (!ch) return toast('Load a character first');
           const R = Math.max(0, Number($('resistR').value) || 0);
+          // Against a spell (the magic pack): its R, or its intensity on the TU (Magical Death).
+          if (isMag()) {
+            const intensity = Math.max(0, Number($('resistIntensity').value) || 0);
+            const kind = $('resistKind').value === 'physical-resistance' ? 'physical' : 'mental';
+            return act(
+              `${$('resistKind').selectedOptions[0].textContent} against a spell (R ${roman(R)}${intensity ? `, intensity ${intensity}` : ''})`,
+              {
+                action: { id: `${MAG()}:resist-spell` },
+                params: { kind, degree: R, intensity, modifier: rollOptions().modifier },
+              },
+            );
+          }
           const skill = $('resistKind').value;
           const name = $('resistKind').selectedOptions[0].textContent;
           const r = await rollSkill(

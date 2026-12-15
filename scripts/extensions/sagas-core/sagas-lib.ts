@@ -114,12 +114,20 @@ const magic = {
     resistance: 'none',
     armor: 0,
     heals: 'none',
+    reflects: false,
+    barrier: false,
+    secondary: 'none',
+    mass: 1,
+    size: 'none',
+    shapeshift: false,
+    creature: false,
   }).map((i) => ({
     ...i,
     fields: {
       ...i.fields,
       domain: `${MAG}:${i.fields.domain}`,
       spell: `${MAG}:${i.fields.spell}`,
+      ...(i.fields.weapon ? { weapon: `${MAG}:${i.fields.weapon}` } : {}),
     },
   })),
 };
@@ -236,6 +244,8 @@ const playData = {
     ),
     ...psiPowers.map((i) => [i.id, i] as const),
     ...magSpells.map((i) => [i.id, i] as const),
+    // A blade spell's weapon, in hand while it lasts (never bought).
+    ...magRead('weapons').map((i) => [i.id, i] as const),
   ]),
   techLevels,
 };
