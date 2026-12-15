@@ -638,6 +638,37 @@
             <tbody id="skills"></tbody>
           </table>
         </section>
+        <section>
+          <h2>
+            Social interactions
+            <small
+              >a quick action in opposition; interrogation and seduction are long-term
+              actions</small
+            >
+          </h2>
+          <div class="form">
+            <select id="socAim">
+              <option value="influence">Influence (resisted with Mental Resistance)</option>
+              <option value="deception">Deceive (resisted with Psychology)</option>
+            </select>
+            <select id="socSkill" title="The skill used (its total)"></select>
+            <label title="The target's total, given by the referee"
+              >Target's <span id="socResist">Mental Resistance</span>
+              <input type="number" id="socOpp" value="10" min="0" style="width: 4em"
+            /></label>
+            <select id="socPlay" title="The player's role-playing of the attempt">
+              <option value="poor">Poorly played (−I)</option>
+              <option value="normal" selected>Played appropriately</option>
+              <option value="remarkable">Remarkably played (+I)</option>
+            </select>
+            <label
+              title="A +I won by a marginal victory earlier in the scene, against the same target"
+              ><input type="checkbox" id="socEdge" /> use a +I (<span id="socEdgeN">0</span>)</label
+            >
+            <button id="socGo" class="roll">🎲 Roll</button>
+            <button id="socEnd" title="The +I won are lost">Scene ends</button>
+          </div>
+        </section>
         <section id="secPsi" hidden>
           <h2>
             Psionic powers
@@ -743,6 +774,13 @@
             >
             <label title="A healing spell cast on oneself"
               ><input type="checkbox" id="magSelf" /> Healing on oneself</label
+            >
+            <label title="Suppress Magic: the score of the spell to cancel"
+              >to cancel
+              <input type="number" id="magDispelScore" min="0" value="12" style="width: 4em"
+            /></label>
+            <label title="The spell to cancel is permanent: only Suppress Permanent Magic works"
+              ><input type="checkbox" id="magDispelPermanent" /> permanent</label
             >
           </div>
           <div class="row" style="margin-bottom: 8px">
@@ -1093,6 +1131,9 @@
               <label id="dmgMentalLabel" title="Mental armor removes a mental attack's damage"
                 ><input type="checkbox" id="dmgMental" /> Mental attack</label
               >
+              <label id="dmgEnergyLabel" title="An energy attack reaches an intangible hero"
+                ><input type="checkbox" id="dmgEnergy" /> Energy</label
+              >
             </span>
             <button class="bad" id="btnTake">Take damage</button>
           </div>
@@ -1139,9 +1180,16 @@
               >Intensity
               <input type="number" id="resistIntensity" value="0" min="0" style="width: 4em"
             /></label>
+            <label
+              id="resistDazeLabel"
+              hidden
+              title="Daze, or Dementia's fit: dazed for R rounds (−I to every roll) if not resisted"
+              ><input type="checkbox" id="resistDaze" /> Daze / dementia</label
+            >
             <button id="resistGo" class="roll" title="A degree at least the attack's R resists it">
               🎲 Resist
             </button>
+            <span class="muted" id="dazedInfo"></span>
           </div>
           <div class="form" id="timeRow" hidden>
             <strong>Time</strong>
@@ -1250,11 +1298,24 @@
             <label title="Negative; 0 for none"
               >Fails at <input type="number" id="longFail" value="0" max="0" style="width: 60px"
             /></label>
+            <select id="longKind" title="What the action is">
+              <option value="general">General</option>
+              <option value="interrogation">Interrogation (Interrogation, Intimidation)</option>
+              <option value="seduction">Seduction (Charm)</option>
+              <option value="chase">Chase (Speed, driving)</option>
+            </select>
             <button id="btnLongStart">Start</button>
           </div>
           <div class="form">
             <strong>Roll a step</strong>
             <select id="longSkill" title="The skill rolled (its total)"></select>
+            <label
+              id="longVehicleLabel"
+              hidden
+              title="A chase in a vehicle or on a mount: its speed; the weaker of it and the driving skill is rolled (4.6); 0 on foot"
+              >Vehicle speed
+              <input type="number" id="longVehicle" value="0" min="0" style="width: 60px"
+            /></label>
             <label title="The opposition's score, given by the referee; 0 for none"
               >Opposition <input type="number" id="longOpp" value="0" min="0" style="width: 60px"
             /></label>
@@ -1517,15 +1578,18 @@
           if (el.checked) situational[P(el.dataset.sit)] = true;
         return {
           difficulty: $('difficulty').value,
-          modifier: Number($('modifier').value) || 0,
+          modifier: (Number($('modifier').value) || 0) - (dazed() > 0 ? 1 : 0),
           situational,
         };
       }
+      // Dazed by a psionic effect (Daze, a fit of dementia): -I to every roll for its rounds.
+      const dazed = () => (isPsi() ? (V(`${PSI()}:psi.dazed`) ?? V('psi.dazed') ?? 0) : 0);
       function optionsLabel(extra = {}) {
         const o = rollOptions();
         const parts = [];
         if (o.difficulty !== 'normal') parts.push($('difficulty').selectedOptions[0].textContent);
         if (o.modifier) parts.push(`modifier ${o.modifier > 0 ? '+' : ''}${o.modifier}`);
+        if (dazed() > 0) parts.push(`dazed −I (${dazed()} round(s))`);
         for (const id of Object.keys({ ...o.situational, ...extra }))
           parts.push(D.situational.find((s) => P(s.id) === id)?.name ?? id);
         return parts.join(', ');
@@ -1886,14 +1950,33 @@
           died: () => '<span class="result failure">Dead.</span>',
           bled: (d) => `1 physical injury lost (${d.injuries} in all).`,
           resisted: (d) =>
-            `<span class="result success">Resisted</span> · ${d.against ? `degree ${roman(d.degree)} against ${roman(d.against)}${d.intensityDegree ? ` (intensity: degree ${roman(d.intensityDegree)})` : ''}` : `final degree ${roman(d.degree)}`}`,
+            d.opponentDegree !== undefined
+              ? `<span class="result failure">Resisted</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}: nothing happens; it can be tried again with a better situation.`
+              : `<span class="result success">Resisted</span> · ${d.against ? `degree ${roman(d.degree)} against ${roman(d.against)}${d.intensityDegree ? ` (intensity: degree ${roman(d.intensityDegree)})` : ''}` : `final degree ${roman(d.degree)}`}`,
           'not-resisted': (d) =>
             `<span class="result failure">Not resisted</span> · degree ${roman(d.degree)} against ${roman(d.against)}${d.intensityDegree ? ` (intensity: degree ${roman(d.intensityDegree)})` : ''}`,
           affected: (d) =>
             `<span class="result failure">Affected</span> · final degree ${d.degree < 0 ? '−' : ''}${roman(Math.abs(d.degree))}`,
           rolled: (d) => `Initiative <b>${d.initiative}</b>, kept for the fight.`,
           unhurt: () => 'Unhurt.',
-          started: () => `Started: ${V('long.target')} degrees to reach.`,
+          started: (d) =>
+            `Started${d?.kind && d.kind !== 'general' ? ` (${d.kind})` : ''}: ${V('long.target')} degrees to reach.`,
+          dazed: (d) =>
+            `<span class="result failure">Dazed</span> · ${d.rounds} round(s) at −I, with trouble remembering them.`,
+          suppressed: (d) =>
+            `<span class="result success">Suppressed</span> · degree ${roman(d.degree)}: the power loses ${d.points} intensity point(s); a lasting effect of a power is dispelled.`,
+          dispelled: (d) =>
+            `<span class="result success">Dispelled</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}: the spell ends.`,
+          held: (d) =>
+            `<span class="result failure">The spell holds</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}.`,
+          beyond: () =>
+            '<span class="result failure">A permanent spell</span>: only Suppress Permanent Magic cancels it.',
+          convinced: (d) =>
+            `<span class="result success">Convinced</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}: the referee says what comes of it.`,
+          marginal: (d) =>
+            `<span class="result success">Marginal victory</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}: a +I won, to use in this scene against this target.`,
+          caught: (d) =>
+            `<span class="result failure">Caught</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}: the target knows a lie was told.`,
           ongoing: (d) =>
             `Net degree ${d.net >= 0 ? '+' : '−'}${roman(Math.abs(d.net))} · total <b>${d.total}</b> of ${d.target}`,
           succeeded: (d) =>
@@ -2139,6 +2222,10 @@
         renderSupers();
         $('supDmg').hidden = !isSup() && !isMag();
         $('dmgMentalLabel').hidden = !isSup();
+        $('dmgEnergyLabel').hidden = !isSup();
+        $('resistDazeLabel').hidden = !isPsi();
+        $('dazedInfo').textContent =
+          dazed() > 0 ? `Dazed: ${dazed()} round(s), −I to every roll` : '';
         $('resistIntensityLabel').hidden = !isMag();
         $('resistTitle').textContent = isMag() ? 'Resist a spell' : 'Resist a psionic attack';
         $('timeRow').hidden = !isPsi() && !isSup() && !isMag();
@@ -2328,15 +2415,52 @@
             ? `ended at ${V('long.total')} after ${V('long.steps')} roll(s)`
             : 'none under way';
         $('btnLongStep').disabled = !V('long.active');
-        // The skills to roll a step with: those shown in the skills table, by name.
+        // The skills to roll a step with: by the action's kind (8.2, 8.4, 9), else those shown in
+        // the skills table, by name.
+        const kind = V('long.active') ? V('long.kind') : 'general';
         const ls = $('longSkill');
         const before = ls.value;
-        ls.innerHTML = skillRows()
-          .filter((r) => r.feat)
-          .toSorted((a, b) => a.name.localeCompare(b.name))
-          .map((r) => `<option value="${r.total}">${esc(r.name)} (${r.total})</option>`)
-          .join('');
+        const ids = {
+          interrogation: ['interrogation', 'intimidation'],
+          seduction: ['charm'],
+        }[kind];
+        const rows = skillRows()
+          .filter((r) =>
+            ids
+              ? ids.some((x) => r.id === P(`skills.${x}`))
+              : kind === 'chase'
+                ? /piloting|driving|riding|pilot-/.test(r.id)
+                : r.feat,
+          )
+          .toSorted((a, b) => a.name.localeCompare(b.name));
+        ls.innerHTML =
+          (kind === 'chase'
+            ? `<option value="foot">On foot: Speed (${V('sec.spd')})</option>`
+            : '') +
+          rows
+            .map((r) => `<option value="${r.total}">${esc(r.name)} (${r.total})</option>`)
+            .join('');
         if ([...ls.options].some((o) => o.value === before)) ls.value = before;
+        $('longVehicleLabel').hidden = kind !== 'chase';
+        // Social interactions: the skills of an influence or a deception (8.1, 8.3).
+        const aim = $('socAim').value;
+        const social = (
+          aim === 'influence'
+            ? ['intimidation', 'persuasion', 'charm', 'bluff', 'eloquence']
+            : ['persuasion', 'charm', 'bluff']
+        )
+          .map((x) => skillRows().find((r) => r.id === P(`skills.${x}`)))
+          .filter(Boolean);
+        const sBefore = $('socSkill').value;
+        $('socSkill').innerHTML = social
+          .map((r) => `<option value="${esc(r.id)}">${esc(r.name)} (${r.total})</option>`)
+          .join('');
+        if (social.some((r) => r.id === sBefore)) $('socSkill').value = sBefore;
+        $('socResist').textContent = aim === 'influence' ? 'Mental Resistance' : 'Psychology';
+        $('socEdgeN').textContent = V('social.edge') ?? 0;
+        $('socEdge').disabled = !V('social.edge');
+        if (!V('social.edge')) $('socEdge').checked = false;
+        $('socEnd').disabled = !V('social.edge');
       }
 
       // --- Skills ----------------------------------------------------------------------------------
@@ -2715,6 +2839,32 @@
           if (!feat) tr.className = 'muted';
           tr.innerHTML = `<td title="${esc(i.description)}">${esc(i.name)}</td><td class="num">${f.difficulty}</td><td class="num"><b>${total}</b></td><td>${esc(effect)}</td><td style="white-space: nowrap"></td>`;
           tr.children[4].append(rollButton(() => castSpell(i), 'Cast: 2d6* under the spell'));
+          const dispel = /metamagic-suppress-(permanent-)?magic$/.exec(f.spell);
+          if (dispel && feat) {
+            const b = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: '🎲 Dispel',
+              title: "An opposition against the spell to cancel (its score in 'to cancel')",
+            });
+            b.onclick = () => {
+              const opponentScore = Math.max(0, Number($('magDispelScore').value) || 0);
+              const targetPermanent = $('magDispelPermanent').checked;
+              act(
+                `${i.name} against a${targetPermanent ? ' permanent' : ''} spell at ${opponentScore}`,
+                {
+                  action: { id: `${MAG()}:dispel-spell` },
+                  params: {
+                    score: total,
+                    modifier: rollOptions().modifier - f.difficulty,
+                    opponentScore,
+                    permanent: !!dispel[1],
+                    targetPermanent,
+                  },
+                },
+              );
+            };
+            tr.children[4].append(' ', b);
+          }
           if (feat) {
             const nat = natural(magDomain(f.domain));
             const cost = skillCost(learning, trainer);
@@ -2893,13 +3043,15 @@
                 (st.modifier ?? 0) +
                   (st.rangeShift ?? 0) +
                   (st.durationShift ?? 0) +
-                  (st.areaShift ?? 0),
+                  (st.areaShift ?? 0) +
+                  (st.packageMod ?? 0),
               ))) /
             10,
         ) + (st.price ?? 0);
       // What a hero's protections stopped (hero-take-damage).
       const protLine = (d) =>
         [
+          d.ghost ? `passed through (intangible): ${d.ghost}` : '',
           d.field ? `force field stopped ${d.field}${d.broken ? ' and broke (off)' : ''}` : '',
           d.mental ? `mental armor removed ${d.mental}` : '',
           d.absorption ? `absorption took ${d.absorption}` : '',
@@ -2942,7 +3094,12 @@
               });
             tr.children[5].append(b);
           }
-          if (it.fields.concentration || it.fields.alters !== 'none' || st.timed) {
+          if (
+            it.fields.concentration ||
+            it.fields.toggles ||
+            it.fields.alters !== 'none' ||
+            st.timed
+          ) {
             const on = !!st.active;
             const b = Object.assign(document.createElement('button'), {
               className: 'roll',
@@ -2951,7 +3108,9 @@
                 ? 'A duration bought: on for its duration on the TU, no concentration'
                 : it.fields.concentration
                   ? 'Needs concentration: switch on or off'
-                  : 'Switch the body alteration on or off',
+                  : it.fields.toggles
+                    ? 'Switched on or off at will'
+                    : 'Switch the body alteration on or off',
             });
             b.onclick = () =>
               act(`${it.name}: ${on ? 'off' : 'on'}`, {
@@ -2975,6 +3134,17 @@
             tr.children[5].append(
               ' ',
               rollButton(() => superAttack(feat), "Attack: 2d6* under the power's score"),
+            );
+          if (it.fields.suppresses)
+            tr.children[5].append(
+              ' ',
+              rollButton(
+                () =>
+                  check(`${it.name} (INS + ${st.units ?? 0})`, {
+                    action: { id: `${SUP()}:use-suppression` },
+                  }),
+                "Suppression, by contact: INS with the power's units as a bonus",
+              ),
             );
           if (it.fields.heals) {
             tr.children[5].append(
@@ -3181,6 +3351,8 @@
         const u = st.units ?? 0;
         const f = it.fields;
         const out = [];
+        if (st.group)
+          out.push(`package ${st.group}${st.packageMod ? ` (${st.packageMod})` : ' (primary)'}`);
         if (f.reach === 'speed')
           out.push(`SPD ${u}: ${tuAt(UT_SPEED, u)}${u <= 32 ? ' m' : ''} a round`);
         if (f.reach === 'distance') out.push(`${tuAt(UT_DISTANCE, u)} (TU ${u})`);
@@ -3191,6 +3363,10 @@
         if (f.alters === 'density') out.push(`×${2 ** u} mass`);
         if (f.alters === 'elongation') out.push(`${u / 2} m; Close Combat at range`);
         if (f.limbs) out.push(`${u} more attack(s)`);
+        if (/telekinesis$/.test(it.id ?? '')) out.push(`STR ${u} at range, shared among targets`);
+        if (f.protects === 'intangible')
+          out.push('normal physical attacks pass through; cannot attack or handle objects');
+        if (f.suppresses) out.push(`a success takes ${u} intensity off the power to suppress`);
         if (f.drains) out.push(`drains ${u} ${st.specialty || 'points'} by contact, 15 min`);
         if (st.rangeShift || f.attack !== 'none')
           out.push(`range ${tuAt(UT_DISTANCE, 8 + (st.rangeShift ?? 0))}`);
@@ -3523,8 +3699,10 @@
           if (isSup()) {
             params.melee = $('dmgMelee').checked;
             params.mental = $('dmgMental').checked;
+            params.energy = $('dmgEnergy').checked;
             if (params.melee) notes.push('close combat');
             if (params.mental) notes.push('mental attack');
+            if (params.energy) notes.push('energy');
           }
           // A mage's magical protection, a returning armor against close combat.
           if (isMag()) {
@@ -3573,6 +3751,11 @@
                 ? `<div class="line"><span class="result success">Resisted</span>: degree ${roman(degree)} against R ${roman(R)}.</div>`
                 : `<div class="line"><span class="result failure">Not resisted</span>: degree ${roman(degree)} against R ${roman(R)}.</div>`,
             );
+          if (r?.outcome && !(degree >= R && degree >= 1) && isPsi() && $('resistDaze').checked)
+            await act(`Dazed for ${Math.max(1, R)} round(s)`, {
+              action: { id: `${PSI()}:psi-dazed` },
+              params: { rounds: Math.max(1, R) },
+            });
         };
         $('psiDefMode').onchange = () => ch && renderPsionics();
         $('magNewNatural').onchange = () => ch && renderMagic();
@@ -3642,9 +3825,11 @@
         $('btnRounds').onclick = async () => {
           if (!ch) return toast('Load a character first');
           const rounds = Math.max(1, Number($('roundsN').value) || 1);
-          const timed = (ch.features ?? []).some(
-            (f) => f.state?.rounds > 0 && D.psionics.effects.some((e) => e.id === f.item),
-          );
+          const timed =
+            dazed() > 0 ||
+            (ch.features ?? []).some(
+              (f) => f.state?.rounds > 0 && D.psionics.effects.some((e) => e.id === f.item),
+            );
           if (isMag())
             await act(`${rounds} round(s) pass`, {
               action: { id: `${MAG()}:magic-rounds-pass` },
@@ -3832,20 +4017,59 @@
         );
         // Long-term action.
         $('btnLongStart').onclick = needChar(() =>
-          act('Long-term action: start', {
+          act(`Long-term action: start (${$('longKind').selectedOptions[0].textContent})`, {
             action: { id: P('long-start') },
-            params: { target: num('longTarget', 1), failAt: Math.min(0, num('longFail')) },
+            params: {
+              target: num('longTarget', 1),
+              failAt: Math.min(0, num('longFail')),
+              kind: $('longKind').value,
+            },
           }),
         );
-        $('btnLongStep').onclick = needChar(() =>
-          act(`Long-term action: ${$('longSkill').selectedOptions[0]?.textContent ?? ''}`, {
+        $('btnLongStep').onclick = needChar(() => {
+          // A chase: on foot, the Speed; in a vehicle or on a mount, the weaker of its speed and
+          // the driving skill (two skills used at once, 4.6).
+          const pick = $('longSkill').value;
+          const vehicle = num('longVehicle', 0);
+          const score =
+            pick === 'foot'
+              ? (V('sec.spd') ?? 0)
+              : V('long.kind') === 'chase' && vehicle > 0
+                ? Math.min(vehicle, Number(pick) || 0)
+                : Number(pick) || 0;
+          const label = `${$('longSkill').selectedOptions[0]?.textContent ?? ''}${pick !== 'foot' && V('long.kind') === 'chase' && vehicle > 0 ? `, vehicle speed ${vehicle}: ${score}` : ''}`;
+          return act(`Long-term action: ${label}`, {
             action: { id: P('long-step') },
             params: {
-              score: num('longSkill', 0),
+              score,
               opposition: num('longOpp', 0),
               modifier: Number($('modifier').value) || 0,
             },
-          }),
+          });
+        });
+        $('socAim').onchange = () => ch && render();
+        $('socGo').onclick = needChar(() => {
+          const skill = $('socSkill').value;
+          const row = skillRows().find((r) => r.id === skill);
+          if (!row) return toast('No skill for this');
+          const o = rollOptions();
+          return act(
+            `${$('socAim').value === 'influence' ? 'Influence' : 'Deceive'}: ${row.name} (${row.total}) against ${num('socOpp', 0)}`,
+            {
+              action: { id: P('social-check') },
+              params: {
+                aim: $('socAim').value,
+                score: row.total,
+                opponentScore: num('socOpp', 0),
+                roleplay: $('socPlay').value,
+                edge: $('socEdge').checked,
+                modifier: o.modifier,
+              },
+            },
+          );
+        });
+        $('socEnd').onclick = needChar(() =>
+          act('The scene ends', { action: { id: P('social-scene-ends') } }),
         );
 
         // First aid as received: the outcome of the helper's roll, reported by the player.

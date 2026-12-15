@@ -150,6 +150,8 @@ const supRead = (folder: string, defaults: Record<string, unknown>) =>
     .toSorted((a, b) => a.name.localeCompare(b.name));
 const supers = {
   pack: SUP,
+  // A package's item (Packages): its copies group powers by name.
+  packageItem: `${SUP}:packages.package`,
   families: Object.fromEntries(
     ['movement', 'attack', 'protection', 'detection', 'alteration'].map((f) => [
       f,
@@ -171,6 +173,8 @@ const supers = {
     concentration: false,
     regenerates: 'none',
     protects: 'none',
+    toggles: false,
+    suppresses: false,
     alters: 'none',
     reach: 'none',
     heals: false,

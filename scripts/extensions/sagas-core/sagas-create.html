@@ -659,6 +659,11 @@
                   >
                     Extra
                   </th>
+                  <th
+                    title="The package the power belongs to: the most expensive at its price, the others at −5 (−8 beyond those usable at once)"
+                  >
+                    Package
+                  </th>
                   <th class="num">Cost</th>
                   <th></th>
                 </tr>
@@ -666,6 +671,35 @@
               <tbody id="supPowers"></tbody>
             </table>
           </div>
+          <h3 class="sub">Packages</h3>
+          <div class="filters">
+            <input id="pkgName" placeholder="Package name" style="width: 10em" />
+            <select id="pkgKind" title="Simple: the secondary powers at −5">
+              <option value="simple">Simple</option>
+              <option value="powers">Reconfigurable in powers</option>
+              <option value="points">Reconfigurable in points (+10)</option>
+              <option value="combination">Combination (+5 a power)</option>
+            </select>
+            <label
+              id="pkgNLabel"
+              title="Reconfigurable: the powers usable at once (the primary and n−1 at −5, the others at −8)"
+              >usable at once <input type="number" id="pkgN" value="1" min="1" style="width: 4em"
+            /></label>
+            <select id="pkgFreq" title="How often it is reconfigured">
+              <option value="round">Every round (+20)</option>
+              <option value="five-rounds">Every 5 rounds (+15)</option>
+              <option value="hour">Every hour (+10)</option>
+              <option value="day" selected>Every day or longer (+5)</option>
+            </select>
+            <select id="pkgCond" title="On what condition">
+              <option value="automatic-any">Automatic, any choice (0)</option>
+              <option value="roll-any">On a roll, any choice (−5)</option>
+              <option value="automatic-random">Automatic, random choice (−5)</option>
+              <option value="roll-random">On a roll, random choice (−10)</option>
+            </select>
+            <button id="pkgAdd" class="small">Add</button>
+          </div>
+          <div id="pkgList"></div>
           <h3 class="sub">Advantages and disadvantages</h3>
           <div class="filters">
             <select id="supTrait"></select>
@@ -1340,10 +1374,56 @@
                 (st.modifier ?? 0) +
                   (st.rangeShift ?? 0) +
                   (st.durationShift ?? 0) +
-                  (st.areaShift ?? 0),
+                  (st.areaShift ?? 0) +
+                  (st.packageMod ?? 0),
               ))) /
             10,
         ) + (st.price ?? 0);
+      // Packages (a package's copies, by name): the overall modifier, as the pack works it out.
+      const pkgCopies = () => ch.features.filter((f) => f.item === D.supers.packageItem);
+      const pkgMembers = (name) =>
+        ch.features.filter((f) => supPower(f.item) && f.state?.group === name);
+      const pkgOverall = (st) =>
+        st.kind === 'combination'
+          ? 5 * pkgMembers(st.name).length
+          : st.kind === 'powers' || st.kind === 'points'
+            ? { round: 20, 'five-rounds': 15, hour: 10, day: 5 }[st.frequency ?? 'day'] +
+              { 'automatic-any': 0, 'roll-any': -5, 'automatic-random': -5, 'roll-random': -10 }[
+                st.condition ?? 'automatic-any'
+              ] +
+              (st.kind === 'points' ? 10 : 0)
+            : 0;
+      const pkgCost = (st) =>
+        Math.round(
+          (pkgMembers(st.name).reduce((n, f) => n + supCost(supPower(f.item), f.state), 0) *
+            (10 + Math.max(-8, pkgOverall(st)))) /
+            10,
+        );
+      // Each member's package modifier: by price (without it), the primary at 0, the others at
+      // −5, beyond the n usable at once of a reconfigurable package at −8; a combination's at 0.
+      function rankPackages() {
+        const names = new Set(pkgCopies().map((p) => p.state?.name));
+        for (const f of ch.features.filter((x) => supPower(x.item)))
+          if (f.state?.group && !names.has(f.state.group)) delete f.state.group;
+        for (const p of pkgCopies()) {
+          const st = p.state ?? {};
+          const members = pkgMembers(st.name)
+            .map((f) => ({ f, price: supCost(supPower(f.item), { ...f.state, packageMod: 0 }) }))
+            .toSorted((a, b) => b.price - a.price);
+          members.forEach(({ f }, i) => {
+            const mod =
+              st.kind === 'combination' || i === 0
+                ? 0
+                : (st.kind === 'powers' || st.kind === 'points') && i >= (st.available ?? 1)
+                  ? -8
+                  : -5;
+            if (mod) f.state.packageMod = mod;
+            else delete f.state.packageMod;
+          });
+        }
+        for (const f of ch.features.filter((x) => supPower(x.item) && !x.state?.group))
+          if (f.state) delete f.state.packageMod;
+      }
       const traitPoints = (it, st) =>
         it.fields.limited
           ? 5 * (8 - (st.limit ?? 4))
@@ -1351,9 +1431,13 @@
             ? (st.price ?? 0)
             : it.fields.price;
       function repriceSupers() {
-        const total = ch.features
-          .filter((f) => supPower(f.item))
-          .reduce((n, f) => n + supCost(supPower(f.item), f.state ?? {}), 0);
+        rankPackages();
+        // The powers outside a package, then each package's total (its overall modifier).
+        const total =
+          ch.features
+            .filter((f) => supPower(f.item) && !f.state?.group)
+            .reduce((n, f) => n + supCost(supPower(f.item), f.state ?? {}), 0) +
+          pkgCopies().reduce((n, p) => n + pkgCost(p.state ?? {}), 0);
         if (total) ch.values[`${SUP()}:supers.purchase`] = total;
         else delete ch.values[`${SUP()}:supers.purchase`];
       }
@@ -1423,7 +1507,7 @@
           };
           const tr = document.createElement('tr');
           tr.className = 'taken';
-          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td>${esc(D.supers.families[it.fields.family] ?? '')}</td><td class="num"></td><td class="num"></td><td></td><td></td><td class="num"></td><td class="num"><b>${supCost(it, st)}</b></td><td></td>`;
+          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td>${esc(D.supers.families[it.fields.family] ?? '')}</td><td class="num"></td><td class="num"></td><td></td><td></td><td class="num"></td><td></td><td class="num"><b>${supCost(it, st)}</b>${st.packageMod ? ` <span class="muted">(${st.packageMod})</span>` : ''}</td><td></td>`;
           const c = tr.children;
           if (it.fields.perUnit)
             c[2].append(
@@ -1454,7 +1538,17 @@
           c[4].append(lbl);
           c[5].append(textInput(st.specialty ?? '', set('specialty'), 'A sense, a matter…'));
           c[6].append(numberInput(st.price ?? 0, set('price'), { min: 0 }));
-          c[8].append(
+          const pkg = document.createElement('select');
+          pkg.innerHTML =
+            '<option value="">—</option>' +
+            pkgCopies()
+              .map((p) => `<option>${esc(p.state?.name ?? '')}</option>`)
+              .join('');
+          pkg.value = st.group ?? '';
+          pkg.disabled = !pkgCopies().length;
+          pkg.onchange = () => set('group')(pkg.value);
+          c[7].append(pkg);
+          c[9].append(
             removeButton(() => {
               ch.features = ch.features.filter((f) => f !== feat);
               repriceSupers();
@@ -1462,6 +1556,34 @@
             }, 'Take the power out'),
           );
           body.append(tr);
+        }
+
+        // Packages: each with its powers, overall modifier and total; × takes it apart.
+        $('pkgNLabel').hidden = !['powers', 'points'].includes($('pkgKind').value);
+        $('pkgFreq').hidden = $('pkgCond').hidden = $('pkgNLabel').hidden;
+        const plist = $('pkgList');
+        plist.replaceChildren();
+        for (const p of pkgCopies()) {
+          const st = p.state ?? {};
+          const kind = {
+            simple: 'simple',
+            powers: `reconfigurable in powers, ${st.available ?? 1} at once`,
+            points: `reconfigurable in points, ${st.available ?? 1} at once`,
+            combination: 'combination',
+          }[st.kind ?? 'simple'];
+          const members = pkgMembers(st.name);
+          const line = document.createElement('div');
+          line.className = 'muted';
+          line.textContent = `${st.name}: ${kind} · ${members.length} power(s)${members.length ? ` (${members.map((f) => supPower(f.item).name).join(', ')})` : ''} · overall ${pkgOverall(st) > 0 ? '+' : ''}${pkgOverall(st)} · cost ${pkgCost(st)} `;
+          line.append(
+            removeButton(() => {
+              for (const f of members) delete f.state.group;
+              ch.features = ch.features.filter((f) => f !== p);
+              repriceSupers();
+              change();
+            }, 'Take the package apart (its powers at their own prices)'),
+          );
+          plist.append(line);
         }
 
         // Advantages, then disadvantages; one not repeatable only once.
@@ -2201,6 +2323,25 @@
             item: it.id,
             state: it.fields.perUnit ? { units: 1 } : {},
           });
+          repriceSupers();
+          change();
+        };
+        $('pkgKind').onchange = () => renderSupers();
+        $('pkgAdd').onclick = () => {
+          const name = $('pkgName').value.trim();
+          if (!name) return toast('Name the package');
+          if (pkgCopies().some((p) => p.state?.name === name))
+            return toast('A package has that name already');
+          const kind = $('pkgKind').value;
+          const state = { name, kind };
+          if (kind === 'powers' || kind === 'points')
+            Object.assign(state, {
+              available: Math.max(1, Number($('pkgN').value) || 1),
+              frequency: $('pkgFreq').value,
+              condition: $('pkgCond').value,
+            });
+          ch.features.push({ id: newFeatureId('package', ''), item: D.supers.packageItem, state });
+          $('pkgName').value = '';
           repriceSupers();
           change();
         };
