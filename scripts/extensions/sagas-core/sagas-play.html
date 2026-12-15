@@ -752,10 +752,8 @@
               ><input type="checkbox" id="magNewNatural" /> natural</label
             >
             <button id="magBuyDomain">Buy a domain</button>
-            <select
-              id="magNewSpell"
-              title="A spell of a domain bought, not on the sheet yet"
-            ></select>
+            <select id="magSpellDomain" title="The domain whose spells are listed"></select>
+            <select id="magNewSpell" title="A spell of that domain, not on the sheet yet"></select>
             <button id="magWriteSpell">Write it (−15)</button>
             <span class="muted" id="magDomainsInfo"></span>
           </div>
@@ -2502,12 +2500,34 @@
         $('magBuyDomain').textContent = `Buy a domain (${$('magNewNatural').checked ? 10 : 5} XP)`;
         $('magBuyDomain').disabled = !open.length;
         const known = new Set(domains.map((f) => f.item));
-        const writable = D.magic.spells.filter(
-          (s) => !held.has(s.id) && known.has(magInfoOf(s.id)?.fields.domain),
+        // A domain held, then its spells not on the sheet yet (by difficulty).
+        const domainWas = $('magSpellDomain').value;
+        fillSelect(
+          $('magSpellDomain'),
+          domains.map((f) => {
+            const d = magDomain(f.item);
+            return [d.id, `${d.name} (${d.fields.spells.filter((x) => !held.has(x)).length})`];
+          }),
         );
+        if (domains.some((f) => f.item === domainWas)) $('magSpellDomain').value = domainWas;
+        const writable = D.magic.spells
+          .filter(
+            (s) => !held.has(s.id) && magInfoOf(s.id)?.fields.domain === $('magSpellDomain').value,
+          )
+          .toSorted(
+            (a, b) =>
+              (magInfoOf(a.id)?.fields.difficulty ?? 0) -
+                (magInfoOf(b.id)?.fields.difficulty ?? 0) || a.name.localeCompare(b.name),
+          );
         fillSelect(
           $('magNewSpell'),
-          writable.map((s) => [s.id, `${s.name} (${magInfoOf(s.id)?.fields.difficulty ?? 0})`]),
+          writable.map((s) => {
+            const i = magInfoOf(s.id)?.fields ?? {};
+            return [
+              s.id,
+              `${s.name.replace(/^[^:]*: /, '')} (${i.difficulty ?? 0})${i.ritual ? ' · ritual' : ''}`,
+            ];
+          }),
         );
         $('magWriteSpell').disabled = !writable.length;
         // Lasting spells.
@@ -3556,6 +3576,7 @@
         };
         $('psiDefMode').onchange = () => ch && renderPsionics();
         $('magNewNatural').onchange = () => ch && renderMagic();
+        $('magSpellDomain').onchange = () => ch && renderMagic();
         $('trainer').addEventListener('change', () => ch && renderMagic());
         $('magBuyDomain').onclick = () => {
           if (!ch) return toast('Load a character first');

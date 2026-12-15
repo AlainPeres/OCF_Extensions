@@ -556,7 +556,8 @@
               ><input type="checkbox" id="magNatural" /> natural</label
             >
             <button id="magBuy" class="small">Buy</button>
-            <select id="magSpell" title="A spell of a domain bought, not written yet"></select>
+            <select id="magSpellDomain" title="The domain whose spells are listed"></select>
+            <select id="magSpell" title="A spell of that domain, not written yet"></select>
             <button id="magLearn" class="small">Write</button>
             <span class="muted" id="magInfo"></span>
           </div>
@@ -1227,18 +1228,35 @@
           }
           box.append(span);
         }
-        // The spells of the domains held, not written yet.
-        const domainIds = new Set(magDomainsHeld().map((f) => f.item));
-        const can = D.magic.spells.filter(
-          (s) => !held.has(s.id) && domainIds.has(magDomainOf(s.id)?.id),
-        );
+        // A domain held, then its spells not written yet (by difficulty).
+        const heldDomains = magDomainsHeld()
+          .map((f) => D.magic.domains.find((x) => x.id === f.item))
+          .filter(Boolean);
+        const pdSel = $('magSpellDomain');
+        const pdWas = pdSel.value;
+        pdSel.innerHTML = heldDomains.length
+          ? heldDomains
+              .map(
+                (d) =>
+                  `<option value="${esc(d.id)}">${esc(d.name)} (${d.fields.spells.filter((x) => !held.has(x)).length})</option>`,
+              )
+              .join('')
+          : '<option value="">— no domain</option>';
+        if (heldDomains.some((d) => d.id === pdWas)) pdSel.value = pdWas;
+        const can = D.magic.spells
+          .filter((s) => !held.has(s.id) && magDomainOf(s.id)?.id === pdSel.value)
+          .toSorted(
+            (a, b) =>
+              (magInfo(a.id)?.fields.difficulty ?? 0) - (magInfo(b.id)?.fields.difficulty ?? 0) ||
+              a.name.localeCompare(b.name),
+          );
         const sSel = $('magSpell');
         const sWas = sSel.value;
         sSel.innerHTML = can.length
           ? can
               .map((s) => {
                 const i = magInfo(s.id)?.fields ?? {};
-                return `<option value="${esc(s.id)}" title="${esc(magInfo(s.id)?.description ?? '')}">${esc(s.name)} (${i.difficulty ?? 0})${i.ritual ? ' · ritual' : ''}</option>`;
+                return `<option value="${esc(s.id)}" title="${esc(magInfo(s.id)?.description ?? '')}">${esc(s.name.replace(/^[^:]*: /, ''))} (${i.difficulty ?? 0})${i.ritual ? ' · ritual' : ''}</option>`;
               })
               .join('')
           : '<option value="">— none</option>';
@@ -2161,6 +2179,7 @@
             },
             `Bought: ${$('magDomain').selectedOptions[0]?.textContent ?? ''}`,
           );
+        $('magSpellDomain').onchange = () => renderMagic();
         $('magLearn').onclick = () =>
           magAct(
             'learn-spell',
