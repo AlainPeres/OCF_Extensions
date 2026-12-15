@@ -319,7 +319,7 @@ holds: `git log -1 upstream/main`, or `git merge-base HEAD upstream/main`.
 
 Each game's folder in `scripts/extensions/` keeps what its pack is made from apart from the code:
 `sources/rules/` holds the rules' Markdown with their license or terms of use,
-`sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos), with its
+`sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos, SagaS's psionics and super powers), with its
 own license where it has one; the imports, the sheet's server and its pages stay beside `sources/`.
 
 | Path                                                           | What                                                                                         |
@@ -334,6 +334,8 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                |
 | `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                              |
 | `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                     |
+| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL); not in a pack yet              |
+| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL); not in a pack yet                 |
 | `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                    |
 | `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)  |
 | `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                            |
@@ -342,6 +344,7 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/d100-heroic/d100-play.html`                | The D100 heroic sheet's Play mode                                                            |
 | `scripts/extensions/validate-pack.ts`                          | `pnpm validate`'s checks on one pack and its characters                                      |
 | `scripts/extensions/check-links.ts`                            | Before deleting a folder: where its links point, without following                           |
+| `scripts/extensions/interface_postgresql.md`                   | A study: storing the sheets' characters in PostgreSQL (not implemented)                      |
 | `packs/lovecraft/jazz-age/`                                    | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)    |
 | `scripts/extensions/lovecraft-jazz-age/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                     |
 | `scripts/extensions/lovecraft-jazz-age/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                |
@@ -687,7 +690,9 @@ standard copies named a skill's copy freely (`dodge`): the SagaS sheet renames i
 Grappling and two-weapon rolls (rolls the players make with the skills as they are), a mount's
 charge, weapon size modifiers, the number of bullets of a burst (1d6* + 1, rolled at the table),
 social interactions and chases (oppositions and long-term actions), structures, the French
-translation.
+translation. The psionics and super powers supplements (`sources/supplements/psionics/` and
+`supers/`, two separate settings) are translated and adapted to these rules, but no pack models
+them yet.
 
 ## The SagaS tools
 
