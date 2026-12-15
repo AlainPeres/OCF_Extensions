@@ -537,7 +537,26 @@ section 15 in `pack.yaml`, the bestiary's line included). Mechanics live in `rul
   (`projection-damage`), and Dodge and Initiative at least the martial arts learning level. The
   combat modifiers of section 12 are situations (range, concealment, invisible opponent, parry
   modifiers, shield, stun instead of injury, move-by attack, shotgun). Parry and dodge are skill
-  rolls; the degree is reported to the attacker.
+  rolls; the degree is reported to the attacker. Section 7.4 also has:
+  - **grappling**: `grapple-start` sets who holds whom after the grab's hit (`combat.grapple`,
+    a weapon blocked in `combat.weaponBlocked`); `grapple-hold` is the grappler's attack degree
+    (DA) each round on Strength, or a martial arts hold's equivalent Strength
+    (`combat.grappleDegree`); `grapple-escape` frees the one held with a Strength degree above
+    the DA (+I at once after the grab), which also frees a blocked weapon;
+  - **two weapons**: `two-weapon-attack` rolls each weapon's skill score, each limited by the
+    "with 2 weapons" skill (`twoWeapons.cco`, `twoWeapons.rco`; boxing and kung fu grant the
+    martial arts level), and keeps the better, with no secondary-hand penalty;
+  - **automatic fire**: `burst-fire` rolls each burst's bullets (1d6* + 1, at most the rate of
+    fire): the first burst's bullets are the most targets, and a single target takes +1d6* per
+    burst (extra dice within the DMAX). A burst cut short by an empty magazine (the shots left,
+    when counted) gives no extra die;
+  - **objects and structures**: `damage-structure` with the materials of table 16 (armor,
+    resilient armor, hit points for 1 m x 1 m x 10 cm, times the thickness) or another object
+    (its protection, as hit points too, at least 1): armor piercing above the resilience halves
+    the armor; injuries reaching the hit points destroy it, more than a fifth at once (a shock)
+    put it out of use. A full round halves the damage; with bare hands otherwise, the breaker
+    takes the damage, at most the object's maximum impact bonus (2 x armor + a fifth of its hit
+    points, as for a character: the book doesn't say how it is worked out).
 - **`dangers.yaml`**: falls (1d6* per 3 m), holding one's breath (2 x Endurance rounds, then
   Endurance rolls at -I more each period), suffocation (1d6* stun a round), flames (1d6* or
   2d6*) and explosions (base + relative degree x 1d6*, with armor piercing), each taken with
@@ -695,10 +714,10 @@ standard copies named a skill's copy freely (`dodge`): the SagaS sheet renames i
 
 ### Not yet modelled
 
-Grappling and two-weapon rolls (rolls the players make with the skills as they are), a mount's
-charge, weapon size modifiers, the number of bullets of a burst (1d6* + 1, rolled at the table),
-social interactions and chases (oppositions and long-term actions), structures, the French
-translation.
+A mount's charge, weapon size modifiers, social interactions and chases (oppositions and
+long-term actions), the French translation. In a grapple, attacking with a weapon at −DD and
+the Strength opposition that makes the opponent drop a weapon are rolled with the opposed check;
+over several targets, the extra dice of automatic fire are shared at the table.
 
 ## The SagaS psionics and supers packs
 
@@ -731,12 +750,22 @@ of the TU line of the skill for some) and the variants it allows (multiple, area
   (`take-damage`). With `sustain`, an effect that works (R ≥ 1) is kept active while the psion
   concentrates: a `psiEffect` copy with its degree, score and variant (`psi.active` counts them,
   `psi.concentrating` those kept by concentration). With `timed`, it lasts its duration on the TU
-  at the score (+5 a shift) instead, in rounds of 3 s (the copy's `rounds`).
+  at the score (+5 a shift) instead, in rounds of 3 s (the copy's `rounds`). With `nullField`
+  (or while the psion's own null field is active, `psi.inNullField`) the modifier takes −II.
+  A healing effect recovers physical damage, injuries first: Self-healing (R)D6\*, Total
+  self-healing everything (`healed`); Regeneration, kept active, recovers 1 a round (stun
+  first). Iron, Diamond and Flower body add their protection (score / 3, / 2, / 2; Flower body
+  also +4 resilient armor) while active.
+- `psi-defend`: a defense against a direct psionic attack of degree R (`attack`): a parry with
+  any psionic power held, or a Mental Barrier's Psi wall (+I), Rebound (0, sent back) or
+  Ricochet (−I, redirected). The defense's R at least the attack's (and ≥ 1) stops it
+  (`stopped`, `rebounded`, `redirected`), else `hit`; below −II it is `too-hard`, below 0 a
+  backlash.
 - `end-psi-effect`: one active effect ends.
 - `psi-concentration`: a strong disturbance, a Mental Resistance roll, or `lost` (unconscious,
   dead, confused): on a failure every effect kept by concentration ends.
 - `psi-rounds-pass`: rounds pass; the effects with a duration count it down, and end when it runs
-  out. A constraint flags active effects left
+  out; an active Regeneration recovers 1 a round. A constraint flags active effects left
   on an unconscious psion (`psi-effects-end`).
 
 **Supers.** A power (`super-powers.*`, type `power`) has its family, rank, base price, price per
@@ -892,7 +921,10 @@ when on, and the rounds left; a body alteration and a power with a duration boug
 switch; healing and resurrection have their roll (healing on oneself or for psychical damage, two
 boxes). A hero's Create has, per power, its range, duration and area increments and "lasts" (a
 duration bought), priced in its cost. For a psion or a hero, Health has a Time row: Rounds pass
-(`psi-rounds-pass`, `supers-rounds-pass`).
+(`psi-rounds-pass`, `supers-rounds-pass`). A psion's Play also has In a null field (−II) for the
+activation, a Defend row (`psi-defend`: the mode, the parrying power, the attack's R) and, for
+any character, Resist a psionic attack: a Mental or Physical Resistance roll whose degree, at
+least the attack's R, resists it (compared by the sheet, not the pack).
 
 The random character follows the universe: a psion keeps three tenths of the points for 1 to 3
 powers (`learn-psi-power`) and raises them with what is left; a hero buys powers
@@ -966,7 +998,10 @@ come from the engine.
     neighboring and simultaneous skills for skill rolls; Drop on each weapon and protection,
     and Acquire (a weapon or a protection of the universe's level), through the pack's actions;
   - combat: initiative (kept for the fight), Reflex Dodge, Dodge, martial arts (style, strike and
-    projection damage), the combat modifiers among the situations;
+    projection damage), a grapple (I hold / I'm held, attack degree, free myself), two weapons
+    (the better roll, then its damage), automatic fire (bursts, shots left, single target: the
+    bullets, then the attack and its extra dice), breaking an object (a material of table 16 or
+    another object's protection), the combat modifiers among the situations;
   - dangers: fall, holding one's breath and suffocation, flames, explosion; a long-term action
     (start, then a roll a step with a skill, against an opposition);
   - taking damage with armor piercing, bullets or impact, or ignoring armor; recovery: 10 minutes
