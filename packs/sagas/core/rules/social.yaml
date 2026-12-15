@@ -1,0 +1,83 @@
+# Social interactions (section 8). Influence (Intimidation, Persuasion, Charm, Bluff or
+# Eloquence; 8.1) and deception (Persuasion, Charm or Bluff; 8.3) are quick actions in opposition:
+# the target resists with Mental Resistance (influence) or Psychology (deception), its total
+# given by the referee. The player's role-playing gives -I or +I. A deception that fails tells the
+# target a lie was told. A marginal victory (a degree of success of I) wins a +I to use later in
+# the scene against the same target, declared before rolling. Interrogation (8.2), seduction
+# (8.4) and chases (9) are long-term actions (rules/long-term.yaml).
+fields:
+  # The +I won by marginal victories, not used yet (the current scene).
+  social.edge: { type: integer, input: true, default: 0, min: 0 }
+
+actions:
+  - id: social-check
+    tags: [check]
+    params:
+      aim: { type: enum, values: [influence, deception], default: influence }
+      # The character's skill total, and the target's resistance total.
+      score: { type: integer }
+      opponentScore: { type: integer, default: 0, min: 0 }
+      roleplay: { type: enum, values: [poor, normal, remarkable], default: normal }
+      # A +I won earlier in the scene, used now.
+      edge: { type: boolean, default: false }
+      modifier: { type: integer, default: 0 }
+    results: [convinced, marginal, resisted, caught]
+    steps:
+      - id: bonus
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              edge: 'params.edge && social.edge > 0 ? 1 : 0'
+              roleplay: "params.roleplay == 'poor' ? -1 : params.roleplay == 'remarkable' ? 1 : 0"
+      - id: mine
+        kind: action
+        use: degree-roll
+        params:
+          score: params.score
+          modifier: params.modifier + flags.roleplay + flags.edge
+      - id: theirs
+        kind: action
+        use: degree-roll
+        params:
+          score: params.opponentScore
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              won: steps.mine.data.degree >= 1 && steps.mine.data.degree > steps.theirs.data.degree
+              success: steps.mine.data.degree - steps.theirs.data.degree
+      - id: edge
+        kind: changes
+        changes:
+          - { type: adjust, when: flags.edge > 0, field: social.edge, by: -1 }
+          - type: adjust
+            when: "flags.won && flags.success == 1 && params.aim == 'influence'"
+            field: social.edge
+            by: 1
+      - id: result
+        kind: outcome
+        result: >-
+          flags.won ? (flags.success == 1 && params.aim == 'influence' ? 'marginal' : 'convinced')
+            : params.aim == 'deception' ? 'caught' : 'resisted'
+        data:
+          degree: steps.mine.data.degree
+          opponentDegree: steps.theirs.data.degree
+          degreeOfSuccess: flags.success
+          edge: flags.edge
+          roleplay: flags.roleplay
+
+  # The scene ends: the +I won are lost.
+  - id: social-scene-ends
+    tags: [check]
+    available: social.edge > 0
+    results: [ended]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: set, field: social.edge, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'ended'"

@@ -9,6 +9,15 @@ fields:
   long.failAt: { type: integer, input: true, default: 0, max: 0 }
   long.steps: { type: integer, input: true, default: 0, min: 0 }
   long.active: { type: boolean, formula: long.target > 0 }
+  # What it is: a general one, an interrogation (Interrogation, alternating with Intimidation,
+  # 8.2), a seduction (Charm, 8.4) or a chase (Speed or a vehicle's, with its driving skill, 9).
+  long.kind:
+    {
+      type: enum,
+      input: true,
+      default: general,
+      values: [general, interrogation, seduction, chase],
+    }
 
 actions:
   - id: long-start
@@ -16,6 +25,7 @@ actions:
     params:
       target: { type: integer, min: 1 }
       failAt: { type: integer, default: 0, max: 0 }
+      kind: { type: enum, values: [general, interrogation, seduction, chase], default: general }
     results: [started]
     steps:
       - id: start
@@ -26,9 +36,11 @@ actions:
           - { type: set, field: long.failAt, value: params.failAt }
           - { type: set, field: long.total, value: 0 }
           - { type: set, field: long.steps, value: 0 }
+          - { type: set, field: long.kind, value: params.kind }
       - id: result
         kind: outcome
         result: "'started'"
+        data: { kind: params.kind }
 
   # One step: the character's roll (under a skill or characteristic total) less the opposition's
   # (a score the referee gives; 0 for none), added to the total. Reaching the target succeeds,

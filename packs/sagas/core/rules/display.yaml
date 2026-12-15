@@ -117,7 +117,13 @@ display:
       members:
         type: field
         where: >-
-          item.id in [@long.total, @long.target, @long.failAt, @long.steps, @long.active]
+          item.id in [@long.kind, @long.total, @long.target, @long.failAt, @long.steps, @long.active]
+    - id: social
+      priority: 0
+      showWhen: 'social.edge > 0'
+      members:
+        type: field
+        where: item.id in [@social.edge]
     - id: progression
       priority: 0
       members:

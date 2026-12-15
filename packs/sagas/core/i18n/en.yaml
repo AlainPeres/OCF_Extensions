@@ -579,6 +579,12 @@ fields.long.target.name: Long-term action degrees to reach
 fields.long.failAt.name: Long-term action failure threshold
 fields.long.steps.name: Long-term action rolls made
 fields.long.active.name: Long-term action under way
+fields.long.kind.name: Long-term action kind
+fields.long.kind.values.general.name: General
+fields.long.kind.values.interrogation.name: Interrogation
+fields.long.kind.values.seduction.name: Seduction
+fields.long.kind.values.chase.name: Chase
+fields.social.edge.name: Social +I won (this scene)
 types.weapon.fields.shots.name: Shots
 types.weapon.fields.rof.name: Rate of fire
 types.weapon.fields.weight.name: Weight (kg)
@@ -684,6 +690,11 @@ actions.explosion.results.unhurt.name: Unhurt
 actions.long-start.name: Start a long-term action
 actions.long-start.params.target.name: Degrees to reach
 actions.long-start.params.failAt.name: Failure threshold (negative; 0 for none)
+actions.long-start.params.kind.name: Kind
+actions.long-start.params.kind.values.general.name: General
+actions.long-start.params.kind.values.interrogation.name: Interrogation (Interrogation, Intimidation)
+actions.long-start.params.kind.values.seduction.name: Seduction (Charm)
+actions.long-start.params.kind.values.chase.name: Chase (Speed and driving)
 actions.long-start.results.started.name: Started
 actions.long-step.name: Long-term action roll
 actions.long-step.params.score.name: Score (skill or characteristic total)
@@ -719,6 +730,7 @@ groups.health.label: Health
 groups.combat.label: Combat
 groups.martial-arts.label: Martial arts
 groups.long-term.label: Long-term action
+groups.social.label: Social interactions
 groups.progression.label: Progression
 groups.creation-points.label: Creation points
 
@@ -826,3 +838,21 @@ actions.acquire-item.results.acquired.name: 'Acquired'
 actions.drop-item.name: 'Drop'
 actions.drop-item.params.quantity.name: 'How many (0: all)'
 actions.drop-item.results.dropped.name: 'Dropped'
+actions.social-check.name: Influence or deceive
+actions.social-check.params.aim.name: Aim
+actions.social-check.params.aim.values.influence.name: Influence (resisted with Mental Resistance)
+actions.social-check.params.aim.values.deception.name: Deception (resisted with Psychology)
+actions.social-check.params.score.name: Skill total
+actions.social-check.params.opponentScore.name: The target's resistance total
+actions.social-check.params.roleplay.name: Role-playing
+actions.social-check.params.roleplay.values.poor.name: Poor (−I)
+actions.social-check.params.roleplay.values.normal.name: Appropriate
+actions.social-check.params.roleplay.values.remarkable.name: Remarkable (+I)
+actions.social-check.params.edge.name: Use a +I won in this scene
+actions.social-check.params.modifier.name: Degree modifier
+actions.social-check.results.convinced.name: Convinced
+actions.social-check.results.marginal.name: Marginal victory (+I won)
+actions.social-check.results.resisted.name: Resisted
+actions.social-check.results.caught.name: Caught lying
+actions.social-scene-ends.name: The scene ends (the +I won are lost)
+actions.social-scene-ends.results.ended.name: Ended
