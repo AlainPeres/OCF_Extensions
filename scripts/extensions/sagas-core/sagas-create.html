@@ -606,6 +606,11 @@
                   >
                     Modifier
                   </th>
+                  <th
+                    title="Attributes on the TU: + increments of range, duration and area (each its modifier: + the increment, − the difference), and a duration bought, which frees a power from concentration"
+                  >
+                    Range · Duration · Area
+                  </th>
                   <th>For</th>
                   <th
                     class="num"
@@ -1113,7 +1118,14 @@
       const supCost = (it, st) =>
         Math.round(
           ((it.fields.base + (it.fields.perUnit * (st.units ?? 0)) / it.fields.divisor) *
-            (10 + Math.max(-8, st.modifier ?? 0))) /
+            (10 +
+              Math.max(
+                -8,
+                (st.modifier ?? 0) +
+                  (st.rangeShift ?? 0) +
+                  (st.durationShift ?? 0) +
+                  (st.areaShift ?? 0),
+              ))) /
             10,
         ) + (st.price ?? 0);
       const traitPoints = (it, st) =>
@@ -1195,7 +1207,7 @@
           };
           const tr = document.createElement('tr');
           tr.className = 'taken';
-          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td>${esc(D.supers.families[it.fields.family] ?? '')}</td><td class="num"></td><td class="num"></td><td></td><td class="num"></td><td class="num"><b>${supCost(it, st)}</b></td><td></td>`;
+          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td>${esc(D.supers.families[it.fields.family] ?? '')}</td><td class="num"></td><td class="num"></td><td></td><td></td><td class="num"></td><td class="num"><b>${supCost(it, st)}</b></td><td></td>`;
           const c = tr.children;
           if (it.fields.perUnit)
             c[2].append(
@@ -1205,9 +1217,28 @@
               }),
             );
           c[3].append(numberInput(st.modifier ?? 0, set('modifier')));
-          c[4].append(textInput(st.specialty ?? '', set('specialty'), 'A sense, a matter…'));
-          c[5].append(numberInput(st.price ?? 0, set('price'), { min: 0 }));
-          c[7].append(
+          for (const [key, label] of [
+            ['rangeShift', 'Range: + TU increments (−: shorter)'],
+            ['durationShift', 'Duration: + TU increments (−: shorter)'],
+            ['areaShift', 'Area: + TU increments (−: smaller)'],
+          ]) {
+            const el = numberInput(st[key] ?? 0, set(key), { min: -8, max: 32, title: label });
+            el.style.width = '3.5em';
+            c[4].append(el, ' ');
+          }
+          const timed = Object.assign(document.createElement('input'), {
+            type: 'checkbox',
+            checked: !!st.timed,
+            title:
+              'A duration bought: on, it lasts 8 + the duration increments on the TU, with no concentration',
+          });
+          timed.onchange = () => set('timed')(timed.checked);
+          const lbl = document.createElement('label');
+          lbl.append(timed, ' lasts');
+          c[4].append(lbl);
+          c[5].append(textInput(st.specialty ?? '', set('specialty'), 'A sense, a matter…'));
+          c[6].append(numberInput(st.price ?? 0, set('price'), { min: 0 }));
+          c[8].append(
             removeButton(() => {
               ch.features = ch.features.filter((f) => f !== feat);
               repriceSupers();

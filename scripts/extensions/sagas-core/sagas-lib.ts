@@ -119,6 +119,13 @@ const supers = {
     damageKind: 'physical',
     concentration: false,
     regenerates: 'none',
+    protects: 'none',
+    alters: 'none',
+    reach: 'none',
+    heals: false,
+    resurrects: false,
+    drains: false,
+    limbs: false,
   }),
   traits: supRead('traits', {
     price: 0,

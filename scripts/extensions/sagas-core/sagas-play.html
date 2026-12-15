@@ -724,6 +724,48 @@
             <button id="supCharUp" class="roll">+1 (XP)</button>
           </div>
           <div id="supProt" class="muted" style="margin-top: 8px"></div>
+          <div class="row" style="margin-top: 8px">
+            <strong>Mind reached</strong>
+            <select id="mindKind" title="Mental armor takes its units off the points">
+              <option value="control">Control (its damage)</option>
+              <option value="telepathy">Telepathy (its points)</option>
+              <option value="search">Mental search (the margin)</option>
+            </select>
+            <label
+              >Points <input type="number" id="mindPoints" value="10" min="0" style="width: 4em"
+            /></label>
+            <button id="mindGo" class="bad">Reached</button>
+            <span id="supWill"></span>
+          </div>
+          <div class="row" style="margin-top: 8px">
+            <strong>Drained</strong>
+            <select id="drainChar">
+              <option value="str">STR</option>
+              <option value="agi">AGI</option>
+              <option value="end">END</option>
+              <option value="dex">DEX</option>
+              <option value="wit">WIT</option>
+              <option value="wil">WIL</option>
+              <option value="pre">PRE</option>
+              <option value="ins">INS</option>
+            </select>
+            <label
+              >Points <input type="number" id="drainPoints" value="1" min="0" style="width: 4em"
+            /></label>
+            <button
+              id="drainGo"
+              class="bad"
+              title="A draining by contact: for 15 minutes (300 rounds)"
+            >
+              Drained
+            </button>
+            <span id="supDrained" class="muted"></span>
+          </div>
+          <div class="row" id="healRow" style="margin-top: 8px" hidden>
+            <strong>Healing</strong>
+            <label><input type="checkbox" id="healSelf" /> on oneself</label>
+            <label><input type="checkbox" id="healPsy" /> psychical damage</label>
+          </div>
           <div id="supConc" style="margin-top: 8px"></div>
           <div id="supTraits" class="muted" style="margin-top: 8px"></div>
         </section>
@@ -1639,7 +1681,9 @@
           succeeded: (d) =>
             `<span class="result success">Succeeded</span> · total <b>${d.total}</b> after ${d.steps} roll(s)`,
           failed: (d) =>
-            `<span class="result failure">Failed</span> · total <b>${d.total}</b> after ${d.steps} roll(s)`,
+            d.steps === undefined
+              ? '<span class="result failure">Failed</span>.'
+              : `<span class="result failure">Failed</span> · total <b>${d.total}</b> after ${d.steps} roll(s)`,
         }[o?.result];
         if (health) lines.push(`<div class="line">${health(o.data ?? {})}</div>`);
         // A psionic effect (use-psi-effect): R, the damage for the target, the backlash.
@@ -1662,12 +1706,31 @@
           ended: () => 'Ended.',
           kept: () => '<span class="result success">Concentration kept</span>',
           lost: () => '<span class="result failure">Concentration lost</span>: all end.',
-          on: () => 'On (concentration).',
+          on: (d) =>
+            d.str || d.end || d.spd
+              ? `On: STR +${d.str}, END +${d.end}, SPD +${d.spd}.`
+              : d.rounds
+                ? 'On for its duration.'
+                : 'On.',
           off: () => 'Off.',
           regenerated: (d) => `${d.points} damage recovered, injuries first.`,
           passed: (d) =>
             `${d.rounds} round(s) pass${d.ended ? ` · ${d.ended} effect(s) ended` : ''}${d.physical || d.psychical ? ` · regenerated ${[d.physical ? `${d.physical} physical` : '', d.psychical ? `${d.psychical} psychical` : ''].filter(Boolean).join(', ')}` : ''}.`,
           protected: () => '<span class="result success">All stopped by the protections.</span>',
+          warded: (d) =>
+            `<span class="result success">Warded off</span>: mental armor took ${d.armor} of ${d.points}.`,
+          'will-damaged': (d) =>
+            `Mental armor took ${d.armor} · <b>${d.will}</b> Will damaged · ${d.willLeft} left.`,
+          controlled: (d) =>
+            `Mental armor took ${d.armor} · ${d.will} Will damaged · <span class="result failure">controlled</span>.`,
+          probed: (d) => `Mental armor took ${d.armor} · probed with <b>${d.rest}</b> point(s).`,
+          detected: (d) => `Mental armor took ${d.armor} · <b>detected</b> (margin ${d.rest}).`,
+          free: () => '<span class="result success">Free of the control</span>: the Will heals.',
+          healed: (d) =>
+            `<span class="result success">Healed</span>: degree ${roman(d.degree)} · <b>${d.healed}</b> damage recovered${d.self ? ' (oneself)' : ' for the subject'}; the degree adds to their Physical Resistance against a disease or a poison.`,
+          revived: () => '<span class="result success">Revived</span>.',
+          drained: (d) => `${String(d.characteristic).toUpperCase()} −${d.points} for 15 minutes.`,
+          held: () => '<span class="result failure">Still held</span>.',
         }[o?.result];
         if (held) lines.push(`<div class="line">${held(o.data ?? {})}</div>`);
         if (o?.result === 'works' && o.data?.score !== undefined)
@@ -2216,7 +2279,14 @@
       const supCost = (it, st) =>
         Math.round(
           ((it.fields.base + (it.fields.perUnit * (st.units ?? 0)) / it.fields.divisor) *
-            (10 + Math.max(-8, st.modifier ?? 0))) /
+            (10 +
+              Math.max(
+                -8,
+                (st.modifier ?? 0) +
+                  (st.rangeShift ?? 0) +
+                  (st.durationShift ?? 0) +
+                  (st.areaShift ?? 0),
+              ))) /
             10,
         ) + (st.price ?? 0);
       // What a hero's protections stopped (hero-take-damage).
@@ -2241,7 +2311,8 @@
           const it = supPower(feat.item);
           const st = feat.state ?? {};
           const tr = document.createElement('tr');
-          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td class="num">${it.fields.perUnit ? (st.units ?? 0) : ''}</td><td class="num">${st.modifier ?? 0}</td><td>${esc(st.specialty ?? '')}</td><td class="num">${supCost(it, st)}</td><td></td>`;
+          const notes = supNotes(it, st);
+          tr.innerHTML = `<td title="${esc(it.description)}">${esc(it.name)}</td><td class="num">${it.fields.perUnit ? (st.units ?? 0) : ''}</td><td class="num">${st.modifier ?? 0}</td><td>${esc(st.specialty ?? '')}${notes ? `<div class="muted">${esc(notes)}</div>` : ''}</td><td class="num">${supCost(it, st)}</td><td></td>`;
           // One more unit: the difference of price, in experience points.
           if (
             it.fields.priceGiven &&
@@ -2261,12 +2332,16 @@
               });
             tr.children[5].append(b);
           }
-          if (it.fields.concentration) {
+          if (it.fields.concentration || it.fields.alters !== 'none' || st.timed) {
             const on = !!st.active;
             const b = Object.assign(document.createElement('button'), {
               className: 'roll',
               textContent: on ? '● On' : '○ Off',
-              title: 'Needs concentration: switch on or off',
+              title: st.timed
+                ? 'A duration bought: on for its duration on the TU, no concentration'
+                : it.fields.concentration
+                  ? 'Needs concentration: switch on or off'
+                  : 'Switch the body alteration on or off',
             });
             b.onclick = () =>
               act(`${it.name}: ${on ? 'off' : 'on'}`, {
@@ -2291,6 +2366,32 @@
               ' ',
               rollButton(() => superAttack(feat), "Attack: 2d6* under the power's score"),
             );
+          if (it.fields.heals) {
+            tr.children[5].append(
+              ' ',
+              rollButton(
+                () =>
+                  check(`${it.name}${$('healSelf').checked ? ' (oneself)' : ''}`, {
+                    action: { id: `${SUP()}:use-healing`, entry: feat.id },
+                    params: {
+                      self: $('healSelf').checked,
+                      kind: $('healPsy').checked ? 'psychical' : 'physical',
+                    },
+                  }),
+                "Under the healing points, the ill's virulence a penalty (the roll options' modifier): the degree in D6* recovered",
+              ),
+            );
+            $('healRow').hidden = false;
+          }
+          if (it.fields.resurrects)
+            tr.children[5].append(
+              ' ',
+              rollButton(
+                () =>
+                  check(it.name, { action: { id: `${SUP()}:use-resurrection`, entry: feat.id } }),
+                "One attempt per dead character: under the resurrection points, at −score/2 of the time since the death on the TU (the roll options' modifier)",
+              ),
+            );
           body.append(tr);
         }
         const sv = (k) => V(`${SUP()}:supers.${k}`) ?? 0;
@@ -2304,9 +2405,45 @@
           sv('mentalArmor') ? `Mental armor ${sv('mentalArmor')}` : '',
           sv('regenPhysical') ? `Regenerates ${sv('regenPhysical')} physical a round` : '',
           sv('regenPsychical') ? `Regenerates ${sv('regenPsychical')} psychical a round` : '',
+          sv('extraAttacks') ? `${sv('extraAttacks')} extra attack(s) (extra limbs)` : '',
         ]
           .filter(Boolean)
           .join(' · ');
+        const drained = ['str', 'agi', 'end', 'dex', 'wit', 'wil', 'pre', 'ins']
+          .filter((c) => sv(`drained.${c}`))
+          .map((c) => `${c.toUpperCase()} −${sv(`drained.${c}`)}`);
+        $('supDrained').textContent = drained.length
+          ? `${drained.join(', ')} · ${sv('drainRounds')} round(s) left`
+          : '';
+        // Control: the Will damaged, and breaking free.
+        const will = $('supWill');
+        will.replaceChildren();
+        if (sv('willDamage') > 0) {
+          will.innerHTML = `Will left <b>${sv('willLeft')}</b>${sv('controlled') ? ' · <span class="result failure">controlled</span>' : ''} `;
+          will.append(
+            rollButton(
+              () =>
+                check('Break free (Mental Resistance)', {
+                  action: { id: `${SUP()}:break-control` },
+                }),
+              "Mental Resistance against the controller's Presence (the roll options' modifier): once per time slice, or each round at +3 for a suicidal order",
+            ),
+          );
+          if (!sv('controlled')) {
+            const out = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: 'Controller out of sight',
+              title:
+                'Before the control is complete, the Will heals when the controller is out of sight or range',
+            });
+            out.onclick = () =>
+              act('Controller out of sight', {
+                action: { id: `${SUP()}:break-control` },
+                params: { released: true },
+              });
+            will.append(' ', out);
+          }
+        }
         const conc = $('supConc');
         conc.replaceChildren();
         const on = powers.filter((f) => f.state?.active);
@@ -2385,6 +2522,75 @@
       // Close or Ranged Combat, Presence, Instinct), then, when it deals damage, its damage roll
       // (the degree's dice, at most its DMAX, plus its units' damage).
       const DEFENSE = { physical: 'Physical Resistance', mental: 'Mental Resistance' };
+      // The TU's speed column (m a round), by score.
+      const UT_SPEED = [
+        '0.2',
+        '0.6',
+        '1.2',
+        '3',
+        '6',
+        '12',
+        '14',
+        '16',
+        '18',
+        '20',
+        '22',
+        '24',
+        '26',
+        '29',
+        '32',
+        '36',
+        '40',
+        '45',
+        '50',
+        '55',
+        '60',
+        '80',
+        '100',
+        '150',
+        '200',
+        '300',
+        '500',
+        '750',
+        '1000',
+        '2000',
+        '4000',
+        '8000',
+        '15000',
+        '50 km',
+        '200 km',
+        '800 km',
+        '3500 km',
+        '14000 km',
+        '180000 km',
+        '660000 km',
+        '900000 km',
+      ];
+      // What a power's units and attributes read on the TU, and its state in play.
+      function supNotes(it, st) {
+        const u = st.units ?? 0;
+        const f = it.fields;
+        const out = [];
+        if (f.reach === 'speed')
+          out.push(`SPD ${u}: ${tuAt(UT_SPEED, u)}${u <= 32 ? ' m' : ''} a round`);
+        if (f.reach === 'distance') out.push(`${tuAt(UT_DISTANCE, u)} (TU ${u})`);
+        if (f.reach === 'duration') out.push(`${tuAt(UT_DURATION, u)} (TU ${u})`);
+        if (f.reach === 'line') out.push(`TU line ${u}: ×${tuAt(UT_DISTANCE, u)}`);
+        if (f.alters === 'growth') out.push(`×${2 ** u} height, ×${8 ** u} mass`);
+        if (f.alters === 'shrinking') out.push(`height /${2 ** u}, mass /${8 ** u}`);
+        if (f.alters === 'density') out.push(`×${2 ** u} mass`);
+        if (f.alters === 'elongation') out.push(`${u / 2} m; Close Combat at range`);
+        if (f.limbs) out.push(`${u} more attack(s)`);
+        if (f.drains) out.push(`drains ${u} ${st.specialty || 'points'} by contact, 15 min`);
+        if (st.rangeShift || f.attack !== 'none')
+          out.push(`range ${tuAt(UT_DISTANCE, 8 + (st.rangeShift ?? 0))}`);
+        if (st.areaShift) out.push(`area ${tuAt(UT_DISTANCE, 8 + st.areaShift)}/10 across`);
+        if (st.timed) out.push(`lasts ${tuAt(UT_DURATION, 8 + (st.durationShift ?? 0))}`);
+        if (st.active && (st.strAdd || st.endAdd || st.spdAdd))
+          out.push(`on: STR +${st.strAdd ?? 0}, END +${st.endAdd ?? 0}, SPD +${st.spdAdd ?? 0}`);
+        if (st.active && st.timed) out.push(`${st.rounds ?? 0} round(s) left`);
+        return out.join(' · ');
+      }
       async function superAttack(feat) {
         const it = supPower(feat.item);
         const f = it.fields;
@@ -2714,6 +2920,27 @@ Which suffix?`,
             action: { id: isSup() ? `${SUP()}:hero-take-damage` : P('take-damage') },
             params,
           });
+        };
+        $('drainGo').onclick = () => {
+          if (!ch) return toast('Load a character first');
+          const characteristic = $('drainChar').value;
+          const points = Math.max(0, Number($('drainPoints').value) || 0);
+          act(`Drained: ${characteristic.toUpperCase()} −${points}`, {
+            action: { id: `${SUP()}:hero-drained` },
+            params: { characteristic, points },
+          });
+        };
+        $('mindGo').onclick = () => {
+          if (!ch) return toast('Load a character first');
+          const kind = $('mindKind').value;
+          const points = Math.max(0, Number($('mindPoints').value) || 0);
+          act(
+            `${$('mindKind').selectedOptions[0].textContent.replace(/ \(.*/, '')}: ${points} point(s)`,
+            {
+              action: { id: `${SUP()}:hero-mind-reached` },
+              params: { kind, points },
+            },
+          );
         };
         $('btnRounds').onclick = async () => {
           if (!ch) return toast('Load a character first');
