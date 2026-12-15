@@ -334,9 +334,13 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                |
 | `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                              |
 | `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                     |
-| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL); not in a pack yet              |
-| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL); not in a pack yet                 |
+| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL), for `sagas-psionics`           |
+| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL), for `sagas-supers`                |
 | `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                    |
+| `packs/sagas/psionics/`                                        | The `sagas-psionics` pack (9 disciplines, 23 powers, 99 effects), on `sagas-core`            |
+| `scripts/extensions/sagas-core/psionics-import.mjs`            | The psionics supplement into the pack: disciplines, powers, effects                          |
+| `packs/sagas/supers/`                                          | The `sagas-supers` pack (68 super powers), on `sagas-core`                                   |
+| `scripts/extensions/sagas-core/supers-import.mjs`              | The super powers supplement into the pack: powers, prices                                    |
 | `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)  |
 | `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                            |
 | `scripts/extensions/d100-heroic/d100.ts` + `.html`             | D100 heroic sheet: Create and Play in one page                                               |
@@ -406,6 +410,8 @@ They print their result and end; no server.
 | `check-links.ts <folder> [--all]`                | Before deleting a folder: where its links point ([Deleting a folder that holds junctions](#deleting-a-folder-that-holds-junctions))                   |
 | `sagas-core/bestiary-import.mjs`                 | The SagaS bestiary into the pack: creatures, their attacks, species                                                                                   |
 | `sagas-core/bestiary-import.mjs --check`         | Each creature through the creature start, against the bestiary                                                                                        |
+| `sagas-core/psionics-import.mjs`                 | The psionics supplement into `sagas-psionics`: disciplines, powers, effects and their texts                                                           |
+| `sagas-core/supers-import.mjs`                   | The super powers supplement into `sagas-supers`: powers, prices and their texts                                                                       |
 | `lovecraft-jazz-age/srd-import.mjs`              | The Jazz Age SRD into the pack: skills, archetypes, weapons, armor                                                                                    |
 | `lovecraft-jazz-age/bestiary-import.mjs`         | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures (after `srd-import.mjs`)                                           |
 | `lovecraft-jazz-age/bestiary-import.mjs --check` | Each creature through the creature start, against its entry                                                                                           |
@@ -417,6 +423,8 @@ node --import tsx --conditions @opencharacter/source scripts/extensions/validate
 node --import tsx scripts/extensions/check-links.ts D:\Developpement\FichiersTypescript\OCF_Test
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/bestiary-import.mjs --check
+node scripts/extensions/sagas-core/psionics-import.mjs
+node scripts/extensions/sagas-core/supers-import.mjs
 node scripts/extensions/lovecraft-jazz-age/srd-import.mjs
 node scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs --check
@@ -690,9 +698,82 @@ standard copies named a skill's copy freely (`dodge`): the SagaS sheet renames i
 Grappling and two-weapon rolls (rolls the players make with the skills as they are), a mount's
 charge, weapon size modifiers, the number of bullets of a burst (1d6* + 1, rolled at the table),
 social interactions and chases (oppositions and long-term actions), structures, the French
-translation. The psionics and super powers supplements (`sources/supplements/psionics/` and
-`supers/`, two separate settings) are translated and adapted to these rules, but no pack models
+translation.
+
+## The SagaS psionics and supers packs
+
+Two add-on packs on `sagas-core`, one per setting: the psionics supplement
+(`packs/sagas/psionics`, `sagas-psionics`) and the super powers one (`packs/sagas/supers`,
+`sagas-supers`). They are separate universes: a character takes one or neither. Each is
+generated by its import script from the English text in `sources/supplements/`; its rules
+(`rules/psionics.yaml`, `rules/supers.yaml`) are written by hand. The SagaS sheet doesn't show
 them yet.
+
+`sagas-core` has one hook for them: a skill's `acquired` field. An acquired skill (a psionic
+power) is never a standard copy: a character has it only once bought.
+
+**Psionics.** A power is a `sagas-core` skill (`psi-powers.*`, tagged `psi`, acquired, from −15),
+so it is rolled, raised at creation and improved with experience as any skill. A discipline
+(`disciplines.*`) lists its powers and the disciplines it is connected to (itself included, both
+ways); a copy records a discipline known. An effect (`psi-effects.*`, type `psiEffect`) names its
+power, its modifier, the resistance it calls for, its damage (N or 2N D6\*, plus the effect bonus
+of the TU line of the skill for some) and the variants it allows (multiple, area, precise).
+
+- `learn-psi-power`: a discipline, then one of its powers not held, at 5 points (the first, or a
+  discipline connected to one known) or 10; creation points while creating (`psi.purchase`,
+  added to the points spent), experience points afterwards; then raised step by step.
+- `use-psi-effect`: an effect of a power held, at its modifier, −I for a multiple or area variant,
+  −I for a precise one from 0 (the reference: a +I effect's precise variant is at −I), −I per +5
+  shift, +I with a focus, plus any other modifier. Below −II
+  overall it ends `too-hard`. R is the degree with the modifiers, below 0 too (an automatic
+  failure takes only a penalty): R > 0 works and rolls the damage for the target (doubled when
+  precise), R = 0 does nothing, R < 0 deals −R D6\* of psychic injuries to the psion
+  (`take-damage`).
+
+**Supers.** A power (`super-powers.*`, type `power`) has its family, rank, base price, price per
+unit (`divisor`: units per price unit, 2 for Adherence's ½ per point of STR) and most units; a
+copy holds its intensity (`units`), its attributes' modifier, what it is chosen for, and an extra
+price: the power a damage zone releases (the zone is three powers, personal, barrier and ground
+area), a shape change's forms, a third of a duplicate's cost, or the whole price of Specific
+protection, the one power the supplement gives none ("variable"). Its price is
+`(base + perUnit × units / divisor) × (10 + modifier) / 10`, rounded, the modifier at −8 at
+least, plus the extra price.
+
+The hero's points (`supers.points`, 50) are a pool apart from the creation points: they buy
+powers (`supers.purchase`), and characteristics and skills (`supers.boost`), at the base rules'
+prices up to the human limits (20, 16 for SPD) and at 1 per +1 beyond (2 for a secondary
+characteristic): that is Increase a characteristic, so it isn't a power. What `sagas-core` counts
+as creation points spent for those raises (`supers.covered`, 48 for a +1 beyond 20) is given back
+to the creation points, which the hero's points never touch. After the creation, all is paid with
+experience points.
+
+- `buy-super-power`: a power at an intensity and a modifier.
+- `raise-super-power`: more units for a power held, at the difference of price.
+- `hero-raise-characteristic`, `hero-raise-secondary`: +1 with the hero's points (experience
+  points after the creation), below and beyond the limits.
+- `hero-raise-skill`: one step of a skill with the hero's points, while creating.
+- Armor adds its units to the protection, Hit points 3 per unit to the Physical Hit Points; the
+  other powers are described, not applied.
+
+The advantages and disadvantages (`traits.*`, type `trait`, 19 of them) are paid with the hero's
+points too (`supers.traits`): an advantage costs its price, a disadvantage gives it. Their price
+is fixed (Beauty 5, Scholar 10…), or chosen within a range for Allies and Enemies (0 to 100, set
+by the referee) and the code of conduct, irrational fear and obsession (5 to 20), or 5 × (8 −
+limit) for a limited secondary characteristic. Scholar, Gift of tongues, Scientific gift and
+Resourcefulness name a group of skills (knowledge, languages, sciences, techniques); wealth and
+poverty stay the core's social class. Two constraints check them: a limited secondary
+characteristic stays at its limit, a Normal has no power, no characteristic above 20 and no SPD
+above 16. Beauty, Ugliness, the acuities, deficiencies and a lost limb are described, not applied.
+
+- `take-trait`, `drop-trait`: take or drop an advantage or disadvantage, while creating.
+- `hero-skill-to-zero`: a skill of a group an advantage opens, from below 0 to 0, for 1 hero's
+  point.
+
+### Not yet modelled (psionics and supers)
+
+Concentration and the durations, ranges and areas read on the TU (the sheet can show them),
+homunculi, simulacra and transformations, the resolution of multiple targets; the packages, the special
+backgrounds, a random start with powers.
 
 ## The SagaS tools
 
