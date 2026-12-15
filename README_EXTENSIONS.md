@@ -746,7 +746,10 @@ price: the power a damage zone releases (the zone is three powers, personal, bar
 area), a shape change's forms, a third of a duplicate's cost, or the whole price of Specific
 protection, the one power the supplement gives none ("variable"). Its price is
 `(base + perUnit × units / divisor) × (10 + modifier) / 10`, rounded, the modifier at −8 at
-least, plus the extra price.
+least, plus the extra price. The modifier is the copy's own plus its attributes on the TU
+(`rangeShift`, `durationShift`, `areaShift`: + the increment, − the difference); a duration
+bought (`timed`) frees a power from concentration: switched on, it lasts its duration on the TU
+(8 + `durationShift`), counted down in rounds (`rounds`).
 
 The hero's points (`supers.points`, 50 as a guide: the referee chooses the value) are a pool apart from the creation points: they buy
 powers (`supers.purchase`), and characteristics and skills (`supers.boost`), at the base rules'
@@ -763,10 +766,23 @@ experience points.
 - `hero-raise-characteristic`, `hero-raise-secondary`: +1 with the hero's points (experience
   points after the creation), below and beyond the limits.
 - `hero-raise-skill`: one step of a skill with the hero's points, while creating.
-- Armor adds its units to the protection, Hit points 3 per unit to the Physical Hit Points; the
-  other powers are described, not applied.
+- Armor adds its units to the protection, Hit points 3 per unit to the Physical Hit Points, extra
+  limbs one more attack each (`supers.extraAttacks`).
 - `switch-power`: a power that needs concentration (`concentration`, 15 of them: force field,
-  telekinesis, illusion…) on or off (its `active` state; `supers.concentrating` counts them).
+  telekinesis, illusion…), a body alteration (`alters`) or a power with a duration bought, on or
+  off (its `active` state; `supers.concentrating` counts those held by concentration). Switched
+  on, a body alteration works out what it adds (`strAdd`, `endAdd`, `spdAdd`, its effects while
+  on): growth ×2 height and ×8 mass a unit, density ×2 mass, elongation ½ m (SPD from a height of
+  the elongation), read on the TU's weight column for STR (the hero's carried weight times the
+  mass) and the least END (90 kg at 8 times the mass), its speed column for SPD; shrinking changes
+  none of them.
+- `use-healing`: a roll under the healing points, the ill's virulence a penalty; its degree adds
+  to the subject's Physical Resistance against a disease or a poison and gives that many D6\* of
+  damage recovered, at once on oneself (`regenerate`).
+- `use-resurrection`: a roll under the resurrection points, at −score/2 of the time since the
+  death.
+- `hero-drained`: points of a characteristic drained by a draining (an attack by contact, at
+  Close Combat), taken off for 15 minutes (`supers.drained.*`, `supers.drainRounds`).
 - `supers-concentration`: a strong disturbance, a Mental Resistance roll, or `lost`: on a failure
   every power on goes off. A constraint flags powers left on an unconscious hero
   (`concentration-ends`).
@@ -778,8 +794,19 @@ experience points.
   mental armor removes a mental attack's damage up to its units; absorption takes physical damage
   up to its units per attack, every 10 a temporary power point (`supers.powerPoints`, at most its
   units) for 15 minutes from the last.
-- `supers-rounds-pass`: rounds pass: regeneration recovers its points each round, and absorption's
-  power points run out after 300 rounds.
+- `hero-mind-reached`: a mind reached by control, telepathy or a mental search: mental armor
+  takes its units off the points. A third of the control points left damages the Will
+  (`supers.willDamage`); at 0 Will left, the hero is controlled (`supers.controlled`). The
+  telepathy points left say how deep the mind is probed, a search margin left above 0 that the
+  hero is detected.
+- `break-control`: a Mental Resistance roll against the controller's Presence (its modifier) heals
+  the Will; before the control is complete, the controller out of sight or range heals it too.
+- `supers-rounds-pass`: rounds pass: regeneration recovers its points each round, absorption's
+  power points and a draining run out after 300 rounds, a power on for a duration goes off when
+  it runs out.
+- What units read on the TU (`reach`: a speed for flight, swimming, jump and drilling, a distance
+  for teleportation, clairvoyance and a mental search, a duration for precognition and
+  retrocognition, a line for the visions and super senses) is shown by the sheet.
 
 The advantages and disadvantages (`traits.*`, type `trait`, 19 of them) are paid with the hero's
 points too (`supers.traits`): an advantage costs its price, a disadvantage gives it. Their price
@@ -799,11 +826,13 @@ above 16. Beauty, Ugliness, the acuities, deficiencies and a lost limb are descr
 
 The ranges and areas read on the TU are shown by the sheet, not computed by the pack; homunculi,
 simulacra and transformations; the packages, the special backgrounds, a random start with powers
-in the packs themselves (the sheet draws one). Mental armor doesn't yet reduce the points of
-control, telepathy and mental search; what absorption's power points are used for is the
-referee's. The super powers other than the attacks and the protections (Armor, Hit points,
-regeneration, force field, absorption, mental armor) are described, not applied; a super power's
-own duration on the TU is not counted down.
+in the packs themselves (the sheet draws one). What absorption's power points are used for is the
+referee's, and so is what a probe of telepathy reveals. Telekinesis, illusion, suppression,
+object creation, conjuration, poison, the transformations, invisibility, intangibility, shape
+change, imitation, duplication, the damage zone, specific protection and the resistances (vacuum,
+air, sleep, aging) are described, not applied; the movement and detection powers are read on the
+TU, not applied. A body alteration on raises STR, END and SPD, so an experience raise priced while
+it is on is priced at the altered value.
 
 ## The SagaS tools
 
@@ -854,7 +883,15 @@ with. A power that needs concentration has an On/Off switch; the powers on are l
 concentration roll and All off. A regeneration power has its Regenerate button (a round). The
 protections are summed up under the powers (force field, absorption and its power points, mental
 armor, regeneration), and a hero's Take damage goes through them (`hero-take-damage`), with Close
-combat and Mental attack boxes. For a psion or a hero, Health has a Time row: Rounds pass
+combat and Mental attack boxes. Mind reached applies mental armor to a control, telepathy or a
+mental search (`hero-mind-reached`); the Will left shows with a Break free roll and, before the
+control is complete, Controller out of sight. Drained takes points of a characteristic off for 15
+minutes (`hero-drained`). Each power shows under "For" what it reads on the TU (a speed, a
+distance, a duration, a line), its range, area and bought duration, what a body alteration adds
+when on, and the rounds left; a body alteration and a power with a duration bought have an On/Off
+switch; healing and resurrection have their roll (healing on oneself or for psychical damage, two
+boxes). A hero's Create has, per power, its range, duration and area increments and "lasts" (a
+duration bought), priced in its cost. For a psion or a hero, Health has a Time row: Rounds pass
 (`psi-rounds-pass`, `supers-rounds-pass`).
 
 The random character follows the universe: a psion keeps three tenths of the points for 1 to 3
