@@ -1,0 +1,8 @@
+id: super-powers.night-vision
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  base: 5
+  perUnit: 5
+  maxUnits: 1

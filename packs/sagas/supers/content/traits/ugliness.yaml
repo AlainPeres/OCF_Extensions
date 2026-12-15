@@ -1,0 +1,5 @@
+id: traits.ugliness
+type: trait
+fields:
+  kind: disadvantage
+  price: 5

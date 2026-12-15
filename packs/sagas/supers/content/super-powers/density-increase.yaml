@@ -1,0 +1,6 @@
+id: super-powers.density-increase
+type: power
+fields:
+  family: alteration
+  rank: intermediate
+  perUnit: 10

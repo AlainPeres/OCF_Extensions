@@ -1,0 +1,8 @@
+id: traits.enemies
+type: trait
+fields:
+  kind: disadvantage
+  minPrice: 0
+  maxPrice: 100
+  variable: true
+  repeatable: true

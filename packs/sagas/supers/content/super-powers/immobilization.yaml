@@ -1,0 +1,7 @@
+id: super-powers.immobilization
+type: power
+fields:
+  family: attack
+  rank: intermediate
+  base: 10
+  perUnit: 1

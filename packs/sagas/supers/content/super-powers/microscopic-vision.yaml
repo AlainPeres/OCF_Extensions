@@ -1,0 +1,7 @@
+id: super-powers.microscopic-vision
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  base: 5
+  perUnit: 1

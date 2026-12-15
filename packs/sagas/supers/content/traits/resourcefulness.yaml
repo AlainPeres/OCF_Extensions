@@ -1,0 +1,14 @@
+id: traits.resourcefulness
+type: trait
+fields:
+  kind: advantage
+  price: 10
+  skills:
+    - skills.computer-science
+    - skills.security-systems
+    - skills.explosives
+    - skills.electricity
+    - skills.electronics
+    - skills.mechanical
+    - skills.handcrafts
+    - skills.other-techniques

@@ -1,0 +1,16 @@
+id: traits.scientific-gift
+type: trait
+fields:
+  kind: advantage
+  price: 5
+  skills:
+    - skills.physics
+    - skills.chemistry
+    - skills.astronomy
+    - skills.zoology
+    - skills.botany
+    - skills.biology
+    - skills.geology
+    - skills.medicine
+    - skills.psychiatry
+    - skills.other-sciences

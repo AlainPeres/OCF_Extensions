@@ -1,0 +1,6 @@
+id: super-powers.contact-weapon
+type: power
+fields:
+  family: attack
+  rank: minor
+  perUnit: 1

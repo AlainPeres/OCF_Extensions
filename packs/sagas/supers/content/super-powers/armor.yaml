@@ -1,0 +1,11 @@
+id: super-powers.armor
+type: power
+fields:
+  family: protection
+  rank: intermediate
+  perUnit: 2
+effects:
+  - id: armor
+    target: sagas-core:protection
+    op: add
+    value: self.units

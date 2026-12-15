@@ -1,0 +1,7 @@
+id: super-powers.transformation-of-the-living
+type: power
+fields:
+  family: attack
+  rank: major
+  base: 20
+  perUnit: 5

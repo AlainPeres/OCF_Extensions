@@ -1,0 +1,6 @@
+id: traits.acuity-other
+type: trait
+fields:
+  kind: advantage
+  price: 5
+  repeatable: true

@@ -1,0 +1,7 @@
+id: super-powers.illusion
+type: power
+fields:
+  family: attack
+  rank: major
+  base: 5
+  perUnit: 2

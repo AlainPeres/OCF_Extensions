@@ -1,0 +1,7 @@
+id: super-powers.force-field
+type: power
+fields:
+  family: protection
+  rank: intermediate
+  base: 10
+  perUnit: 2

@@ -1,0 +1,110 @@
+pack.name: SagaS Supers
+types.power.name: Super power
+types.power.fields.family.name: Family
+types.power.fields.family.values.movement.name: Movement
+types.power.fields.family.values.attack.name: Attack
+types.power.fields.family.values.protection.name: Protection
+types.power.fields.family.values.detection.name: Detection
+types.power.fields.family.values.alteration.name: Body alteration
+types.power.fields.rank.name: Rank
+types.power.fields.rank.values.none.name: '—'
+types.power.fields.rank.values.minor.name: Minor
+types.power.fields.rank.values.intermediate.name: Intermediate
+types.power.fields.rank.values.major.name: Major
+types.power.fields.base.name: Base price
+types.power.fields.perUnit.name: Price per unit
+types.power.fields.maxUnits.name: Most units
+types.power.fields.divisor.name: Units per price unit
+types.power.fields.priceGiven.name: Price given by the supplement
+types.power.state.units.name: Intensity (units)
+types.power.state.modifier.name: Attributes' modifier
+types.power.state.specialty.name: Chosen for
+types.power.state.price.name: Extra price
+types.power.computed.cost.name: Price
+fields.supers.points.name: Super powers points
+fields.supers.purchase.name: Hero's points spent on powers
+fields.supers.boost.name: Hero's points spent on characteristics and skills
+fields.supers.remaining.name: Hero's points left
+fields.supers.covered.name: Creation points the hero's points paid
+constraints.hero-points-within-budget: 'More hero points spent than the hero has.'
+actions.hero-raise-characteristic.name: 'Raise a characteristic (hero points)'
+actions.hero-raise-characteristic.params.characteristic.name: 'Characteristic'
+actions.hero-raise-characteristic.results.raised.name: 'Raised'
+actions.hero-raise-characteristic.results.not-enough-points.name: 'Not enough points'
+actions.hero-raise-secondary.name: 'Raise a secondary characteristic (hero points)'
+actions.hero-raise-secondary.params.secondary.name: 'Secondary characteristic'
+actions.hero-raise-secondary.results.raised.name: 'Raised'
+actions.hero-raise-secondary.results.not-enough-points.name: 'Not enough points'
+actions.hero-raise-skill.name: 'Raise a skill (hero points)'
+actions.hero-raise-skill.results.raised.name: 'Raised'
+actions.hero-raise-skill.results.not-enough-points.name: 'Not enough points'
+actions.hero-raise-skill.steps.skill.prompt: 'Skill'
+actions.buy-super-power.name: 'Buy a super power'
+actions.buy-super-power.params.units.name: 'Intensity (units)'
+actions.buy-super-power.params.modifier.name: "Attributes' modifier"
+actions.buy-super-power.params.specialty.name: 'Chosen for'
+actions.buy-super-power.params.price.name: 'Extra price'
+actions.buy-super-power.results.bought.name: 'Bought'
+actions.buy-super-power.results.not-enough-points.name: 'Not enough points'
+actions.buy-super-power.steps.power.prompt: 'Power'
+actions.raise-super-power.name: 'Raise a super power'
+actions.raise-super-power.params.units.name: 'More units'
+actions.raise-super-power.results.raised.name: 'Raised'
+actions.raise-super-power.results.not-enough-points.name: 'Not enough points'
+actions.raise-super-power.steps.power.prompt: 'Power'
+constraints.super-power-units: 'A power takes more units than it allows.'
+actions.hero-raise-characteristic.params.characteristic.values.str.name: 'Strength'
+actions.hero-raise-characteristic.params.characteristic.values.agi.name: 'Agility'
+actions.hero-raise-characteristic.params.characteristic.values.end.name: 'Endurance'
+actions.hero-raise-characteristic.params.characteristic.values.dex.name: 'Dexterity'
+actions.hero-raise-characteristic.params.characteristic.values.wit.name: 'Wit'
+actions.hero-raise-characteristic.params.characteristic.values.wil.name: 'Will'
+actions.hero-raise-characteristic.params.characteristic.values.pre.name: 'Presence'
+actions.hero-raise-characteristic.params.characteristic.values.ins.name: 'Instinct'
+actions.hero-raise-secondary.params.secondary.values.cco.name: 'Close Combat'
+actions.hero-raise-secondary.params.secondary.values.rco.name: 'Ranged Combat'
+actions.hero-raise-secondary.params.secondary.values.spd.name: 'Speed'
+actions.hero-raise-secondary.params.secondary.values.ini.name: 'Initiative'
+types.trait.name: Advantage or disadvantage
+types.trait.fields.kind.name: Kind
+types.trait.fields.kind.values.advantage.name: Advantage
+types.trait.fields.kind.values.disadvantage.name: Disadvantage
+types.trait.fields.price.name: Price
+types.trait.fields.variable.name: Price chosen
+types.trait.fields.minPrice.name: Lowest price
+types.trait.fields.maxPrice.name: Highest price
+types.trait.fields.limited.name: Limits a secondary characteristic
+types.trait.fields.normal.name: No super powers
+types.trait.fields.repeatable.name: Taken more than once
+types.trait.fields.skills.name: Skills brought to 0 for one point
+types.trait.state.price.name: Price
+types.trait.state.specialty.name: For
+types.trait.state.secondary.name: Secondary characteristic
+types.trait.state.secondary.values.cco.name: Close Combat
+types.trait.state.secondary.values.rco.name: Ranged Combat
+types.trait.state.secondary.values.spd.name: Speed
+types.trait.state.secondary.values.ini.name: Initiative
+types.trait.state.limit.name: Limit
+fields.supers.traits.name: Hero's points for advantages, less disadvantages
+constraints.trait-price-range: 'A chosen price outside its range.'
+constraints.limited-secondary: 'A limited secondary characteristic above its limit.'
+constraints.normal-hero: 'Normal: no super powers, characteristics at 20 at most, Speed at 16.'
+actions.take-trait.name: 'Take an advantage or a disadvantage'
+actions.take-trait.params.price.name: 'Price (when chosen)'
+actions.take-trait.params.secondary.name: 'Secondary characteristic (when limited)'
+actions.take-trait.params.secondary.values.cco.name: 'Close Combat'
+actions.take-trait.params.secondary.values.rco.name: 'Ranged Combat'
+actions.take-trait.params.secondary.values.spd.name: 'Speed'
+actions.take-trait.params.secondary.values.ini.name: 'Initiative'
+actions.take-trait.params.limit.name: 'Limit (when limited)'
+actions.take-trait.params.specialty.name: 'For (a sense, a limb…)'
+actions.take-trait.results.taken.name: 'Taken'
+actions.take-trait.results.not-enough-points.name: 'Not enough points'
+actions.take-trait.steps.trait.prompt: 'Advantage or disadvantage'
+actions.drop-trait.name: 'Give up an advantage or a disadvantage'
+actions.drop-trait.results.dropped.name: 'Given up'
+actions.drop-trait.steps.trait.prompt: 'Advantage or disadvantage'
+actions.hero-skill-to-zero.name: 'Bring a skill to 0 (advantage)'
+actions.hero-skill-to-zero.results.raised.name: 'Brought to 0'
+actions.hero-skill-to-zero.results.not-enough-points.name: 'Not enough points'
+actions.hero-skill-to-zero.steps.skill.prompt: 'Skill'

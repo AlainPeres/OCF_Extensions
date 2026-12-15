@@ -1,0 +1,6 @@
+id: super-powers.memory
+type: power
+fields:
+  family: detection
+  rank: minor
+  base: 5

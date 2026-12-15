@@ -1,0 +1,6 @@
+id: super-powers.shrinking
+type: power
+fields:
+  family: alteration
+  rank: major
+  perUnit: 5

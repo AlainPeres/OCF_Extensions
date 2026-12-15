@@ -1,0 +1,176 @@
+# The super powers of the supplement (Supers3.md, Open Game Content): generated from it by
+# scripts/extensions/sagas-core/supers-import.mjs.
+super-powers.armor.name: Armor
+super-powers.armor.description: 2 per +1 of armor. Permanent, personal, automatic, invisible. Armor without a weak point is at +10.
+super-powers.force-field.name: Force field
+super-powers.force-field.description: "10 + (2 per +1 of protection) for a sphere of the start area of effect (TU 8: 1.8 m) in diameter. A motionless, translucent zone of any shape with the sphere's surface can be created. The armor equals the protection, with 1 Physical Hit Point. The force field can be destroyed with no loss of time. It cannot be used for protection in close combat. Conscious activation, visible, needs concentration."
+super-powers.absorption.name: Absorption
+super-powers.absorption.description: 10 + 5 per point of physical damage absorbed per attack. Every 10 points of damage absorbed give 1 temporary power point (15 min), whose use is defined at creation. The number of power points so created is limited to the damage that can be absorbed per attack. Beyond it, nothing more can be absorbed. Automatic, invisible, personal.
+super-powers.physical-regeneration.name: Physical regeneration
+super-powers.physical-regeneration.description: 20 + 2 per point of physical damage recovered per round (injuries first) as long as one lives. Automatic, invisible, personal, permanent.
+super-powers.psychic-regeneration.name: Psychic regeneration
+super-powers.psychic-regeneration.description: 20 + 2 per point of psychical damage recovered per round (injuries first) as long as one lives. Automatic, invisible, personal, permanent.
+super-powers.hit-points.name: Hit points
+super-powers.hit-points.description: 1 per +3 maximum Physical Hit Points. Automatic, invisible, personal, permanent.
+super-powers.resurrection.name: Resurrection
+super-powers.resurrection.description: 20 + 1 per point. Brings a dead person back to life. A single attempt per character, at −score/2 matching the duration on the TU. Roll under the number of resurrection points. Conscious, visible, permanent, by contact.
+super-powers.healing.name: Healing
+super-powers.healing.description: 10 + 1 per healing point. Heals diseases, infections and poisons by a roll under the number of healing points against the virulence of the disease or poison. This roll adds to the subject's Physical Resistance roll. The recipient can also recover a number of D6* of physical damage equal to the healing's degree of success, with no limit on the number of dice. A healing for a given ill (disease, poison, damage) can be received only once a day. Psychical damage is recovered on the same principle, but once a month. Madness is cured. Conscious, visible, permanent, by contact.
+super-powers.resistance-to-vacuum.name: Resistance to vacuum
+super-powers.resistance-to-vacuum.description: 'Cost: 20. Survive at zero pressure without air. Permanent, automatic, personal, invisible.'
+super-powers.no-need-for-air.name: No need for air
+super-powers.no-need-for-air.description: 'Cost: 10. Do without breathing. Permanent, automatic, personal, invisible.'
+super-powers.no-need-for-sleep.name: No need for sleep
+super-powers.no-need-for-sleep.description: 'Cost: 10. Live without sleeping. Permanent, automatic, personal, invisible.'
+super-powers.no-aging.name: No aging
+super-powers.no-aging.description: 'Cost: 20. Live without aging. Permanent, automatic, personal, invisible.'
+super-powers.mental-armor.name: Mental armor
+super-powers.mental-armor.description: +1 per +1 of mental armor. Removes the physical and psychic damage of a mental attack and reduces the points of control, telepathy and mental search. Permanent, automatic, personal, invisible.
+super-powers.specific-protection.name: Specific protection
+super-powers.specific-protection.description: 'Protects against one kind of attack. Cost: variable.'
+super-powers.energy-projection.name: Energy projection
+super-powers.energy-projection.description: 10 + 3 per +2 of damage on a target, in direct fire at 18 m (TU 8, normal range) (4D max). One can choose to deal impact (50% bruises) or wounds. If impact is chosen, the damage is multiplied by 1.5, set at purchase. A specialty is possible under RCO. Range, area of effect and indirect fire modifiers are possible. Conscious activation, on others, instantaneous, visible.
+super-powers.contact-weapon.name: Contact weapon
+super-powers.contact-weapon.description: '1 per +1 of damage by contact (4D). One can choose to deal impact (50% bruises) or wounds. If bruises are chosen, the damage is multiplied by 1.5, set at purchase. A specialty is possible if the weapon is taken under CCO: it must then be a weapon the character can be deprived of. Conscious activation, on others, instantaneous, visible.'
+super-powers.physical-mental-attack.name: Physical mental attack
+super-powers.physical-mental-attack.description: 10 + 2 per +1 of physical damage on a living target detected by a sense at least as precise as sight. The degree can be shared among several people. Range 18 m (TU 8). Deals bruises only (4D). Presence is used for the attack and Physical Resistance for the defense. Conscious activation, on others, instantaneous, visible.
+super-powers.psychic-mental-attack.name: Psychic mental attack
+super-powers.psychic-mental-attack.description: 10 + 4 per +1 of psychic damage on a living target detected by a sense at least as precise as sight. The degree can be shared among several people. Range 18 m (TU 8). Deals psychical injuries. Presence is used for the attack and Mental Resistance for the defense. Conscious activation, on others, instantaneous, visible.
+super-powers.draining.name: Draining
+super-powers.draining.description: 10 + 5 per point of a characteristic chosen at the start, drained by contact. Lasts 15 min. Conscious activation, on others, instantaneous, invisible, by contact.
+super-powers.control.name: Control
+super-powers.control.description: "20 + 1 per +1 of control bonus, at a range of 18 m (TU 8). Presence is used for the attack and the target's Mental Resistance to defend: the damage is divided by 3 and damages the other's will. Will stays damaged as long as the controller stays in sight (and within range). At 0 the victim is controlled. From then on, control no longer depends on range. The victim can try a Mental Resistance roll against the controller's presence, once per time slice on the TU, to break free. If the order is suicidal or a loved one's life is at stake, the victim can try a Mental Resistance roll against presence each round, at +3, to break free. The order must be communicated to the victim and understood by them. Conscious activation, on others, instantaneous, invisible."
+super-powers.transformation-of-the-living.name: Transformation of the living
+super-powers.transformation-of-the-living.description: 20 + 5 per +1 transformation point. 1 transformation point = 1 point of power or of characteristic that can be added or subtracted, for a living being. By contact, a number of characteristic points can be altered (up or down) and powers added. It does not add up on one creature. INS is used for the attack and Physical Resistance for the defense. Lasts 15 min. Conscious activation, on others, instantaneous, visible, by contact.
+super-powers.immobilization.name: Immobilization
+super-powers.immobilization.description: 10 + 1 per +1 of STR on a target at 18 m (TU 8). A ranged attack must succeed. Specialty possible. Conscious activation, on others, instantaneous, visible.
+super-powers.transformation-of-inert-matter.name: Transformation of inert matter
+super-powers.transformation-of-inert-matter.description: "20 + 2 per +1 point of characteristic changed for an object by contact; a point of armor counts double. To change an object's chemical nature, the final armor must be that of the final object. Only 90 kg of solid matter (TU 8) or fluid matter within the start area of effect (TU 8: 1.8 m) can be affected. An object can also be shaped. Lasts 15 min. Conscious activation, on others, instantaneous, visible, by contact."
+super-powers.telekinesis.name: Telekinesis
+super-powers.telekinesis.description: 20 + 1 per +1 of strength at 18 m (TU 8); RCO must be used. TK counts as ranged combat and so cannot be used for defense in close combat. A specialty can be developed under ranged combat. The strength can be shared among several people. Conscious activation, on others, instantaneous, visible, needs concentration.
+super-powers.illusion.name: Illusion
+super-powers.illusion.description: "5 + 2 per illusion point. Each illusion point matches 5 power points of an illusory creature. STR, AGI, SPD and END are created; the other characteristics are at the illusionist's level. The creature can have other powers. It must be in sight of the illusionist, who controls it. It can only deal psychic bruises. While it exists, it takes its creation points from the illusionist, who gets them back when it is destroyed. An INS roll against the illusion points reveals it. An illusion making simple periodic movements can also be created. Area: the start area of effect (TU 8: a 1.8 m sphere). Range 18 m (TU 8). Duration: concentration for a creature, or 15 min. Conscious activation, on others, instantaneous, visible, needs concentration."
+super-powers.suppression.name: Suppression
+super-powers.suppression.description: 10 + 2 per +1 of suppression. Suppresses creation points and dispels lasting effects of powers. An INS roll must succeed, to which the suppression bonus is added, to subtract from the intensity points of the power to suppress. Conscious activation, on others, instantaneous, visible, needs concentration, by contact.
+super-powers.object-creation.name: Object creation
+super-powers.object-creation.description: 20 + 2 per +1 creation point of an object. 1 characteristic point per creation point, by contact. Works as for illusions; lasts as long as the creator doesn't want their points back. Conscious activation, instantaneous, visible, by contact.
+super-powers.conjuration.name: Conjuration
+super-powers.conjuration.description: 10 + 2 per conjuration die. Conjures a creature whose characteristics + skills + powers equal the points rolled on the conjuration dice. Conscious activation, instantaneous, visible.
+super-powers.poison.name: Poison
+super-powers.poison.description: '10 per virulence of the poison, 5 periods max. The time between periods is 15 min (+1 per TU level to shorten it, −1 to lengthen it). Kinds of injection: • inhaled: the victim is allowed a Physical Resistance roll against the attack; • touching the skin with a called shot (contact poison); • wounding (dealing at least one point of wound). To simulate a gas, area of effect and range are needed; useless against a gas mask. Conscious activation, instantaneous, invisible, by contact.'
+super-powers.blinding.name: Blinding
+super-powers.blinding.description: 10 + 5 per blinding level. Drains INS for one given sense at 18 m (TU 8) with a ranged attack. The blinding level is the "virulence" of a disease that works for one period (the blinding) and takes INS points for 10 min; it is resisted with Physical Resistance, like a disease. Conscious activation, instantaneous, visible.
+super-powers.damage-zone-personal.name: Damage zone (personal)
+super-powers.damage-zone-personal.description: "Three kinds of zone are possible, chosen at the start; entering each zone releases a power. Note: only the damage bonuses are dealt, since no dice are rolled. • Personal: as soon as one is touched, the power triggers against whoever touched, by contact. 20 + the power's price. Conscious activation, instantaneous, visible. • Barrier: 10 + the power's price, in a zone like the force field; the effect triggers as soon as one crosses the barrier. For 10 min. Instantaneous, visible. • Ground area: 20 + the power's price, in a zone whose diameter matches the TU, base 10. For 10 min. Instantaneous, visible."
+super-powers.damage-zone-barrier.name: Damage zone (barrier)
+super-powers.damage-zone-barrier.description: "Three kinds of zone are possible, chosen at the start; entering each zone releases a power. Note: only the damage bonuses are dealt, since no dice are rolled. • Personal: as soon as one is touched, the power triggers against whoever touched, by contact. 20 + the power's price. Conscious activation, instantaneous, visible. • Barrier: 10 + the power's price, in a zone like the force field; the effect triggers as soon as one crosses the barrier. For 10 min. Instantaneous, visible. • Ground area: 20 + the power's price, in a zone whose diameter matches the TU, base 10. For 10 min. Instantaneous, visible."
+super-powers.damage-zone-ground-area.name: Damage zone (ground area)
+super-powers.damage-zone-ground-area.description: "Three kinds of zone are possible, chosen at the start; entering each zone releases a power. Note: only the damage bonuses are dealt, since no dice are rolled. • Personal: as soon as one is touched, the power triggers against whoever touched, by contact. 20 + the power's price. Conscious activation, instantaneous, visible. • Barrier: 10 + the power's price, in a zone like the force field; the effect triggers as soon as one crosses the barrier. For 10 min. Instantaneous, visible. • Ground area: 20 + the power's price, in a zone whose diameter matches the TU, base 10. For 10 min. Instantaneous, visible."
+super-powers.growth.name: Growth
+super-powers.growth.description: 10 per ×2 height and ×8 mass. STR and minimum END are based on mass; SPD is proportional to height. Conscious activation, instantaneous, visible.
+super-powers.shrinking.name: Shrinking
+super-powers.shrinking.description: 5 per height/2 and mass/8. STR and END don't change; SPD isn't affected. Conscious activation, instantaneous, visible.
+super-powers.invisibility.name: Invisibility
+super-powers.invisibility.description: '15 points for one sense, and for one range of wavelengths in the case of sight: sight, hearing, touch, smell, taste, or for machines. Conscious activation, instantaneous, invisible.'
+super-powers.intangibility.name: Intangibility
+super-powers.intangibility.description: 30 points. Immune to normal physical attacks. Still vulnerable to energy attacks, and to mental and/or magical attacks. Cannot attack or handle objects. Conscious activation, instantaneous, visible.
+super-powers.elongation.name: Elongation
+super-powers.elongation.description: 10 + 1 per ½ m of elongation. SPD is based on a height equal to the elongation. Ranged attacks are possible with CCO. Can pass through holes 1/elongation in diameter. Conscious activation, instantaneous, visible.
+super-powers.extra-limb.name: Extra limb
+super-powers.extra-limb.description: 5 per limb. Each such limb can make one more attack, counted as combat with several weapons without penalty. Instantaneous, visible.
+super-powers.density-increase.name: Density increase
+super-powers.density-increase.description: 10 per ×2 mass. STR and minimum END based on mass. Conscious activation, instantaneous, invisible.
+super-powers.shape-change.name: Shape change
+super-powers.shape-change.description: +5 per form, + any extra cost of each form. Conscious activation, instantaneous, visible.
+super-powers.imitation.name: Imitation
+super-powers.imitation.description: 10 + 1 per 2 power points that can be copied, by touching on contact. Conscious activation, instantaneous, visible, by contact.
+super-powers.duplication.name: Duplication
+super-powers.duplication.description: 10 per replica + the cost of each replica/3. Conscious activation, instantaneous, visible.
+super-powers.flight.name: Flight
+super-powers.flight.description: 20 + 1 per SPD, starting from 0. Conscious activation, instantaneous, visible.
+super-powers.teleportation.name: Teleportation
+super-powers.teleportation.description: 20 + 1 per distance increment on the TU, starting from 0. The place one teleports to must be clearly identified. Instantaneous, visible.
+super-powers.adherence.name: Adherence
+super-powers.adherence.description: ½ of STR of adherence. Conscious activation, instantaneous, visible.
+super-powers.drilling.name: Drilling
+super-powers.drilling.description: 20 + 2 per armor drilled + 5 per +1 SPD, starting from 0. Instantaneous, visible.
+super-powers.super-swimming.name: Super swimming
+super-powers.super-swimming.description: 5 + 1 per SPD, starting from 0. Instantaneous, visible.
+super-powers.super-jump.name: Super jump
+super-powers.super-jump.description: 5 + 1 per SPD, starting from 0. Instantaneous, visible.
+super-powers.free-movement.name: Free movement
+super-powers.free-movement.description: Move without trouble (not even breathing) through one kind of "matter". 10 + 2 per armor of the "matter". Several kinds of matter can be chosen. One is protected from possible damage (fire, for instance) by the "armor". Earth, stone, metal, fire, water.
+super-powers.x-vision.name: X vision
+super-powers.x-vision.description: 5 + 5 per point of armor. Instantaneous, invisible, needs concentration.
+super-powers.microscopic-vision.name: Microscopic vision
+super-powers.microscopic-vision.description: 5 + 1 per TU line of magnification. Conscious activation, instantaneous, invisible, needs concentration.
+super-powers.telescopic-vision.name: Telescopic vision
+super-powers.telescopic-vision.description: 5 + 1 per TU line of magnification. Conscious activation, instantaneous, invisible, needs concentration.
+super-powers.night-vision.name: Night vision
+super-powers.night-vision.description: '5: see in darkness that is not total; 10: see in total darkness. By extension, the wavelength seen can be chosen. Automatic, instantaneous, invisible.'
+super-powers.super-hearing.name: Super hearing
+super-powers.super-hearing.description: 5 + 1 per TU line of range. Automatic, instantaneous, invisible.
+super-powers.super-touch.name: Super touch
+super-powers.super-touch.description: 5 + 1 per TU line of sensitivity. Automatic, instantaneous, invisible.
+super-powers.super-smell.name: Super smell
+super-powers.super-smell.description: 5 + 1 per TU line of sensitivity. Automatic, instantaneous, invisible.
+super-powers.radar-sense.name: Radar sense
+super-powers.radar-sense.description: 'Cost: 10. Automatic, instantaneous, invisible.'
+super-powers.omnivision.name: Omnivision
+super-powers.omnivision.description: 'Cost: 10. Automatic, instantaneous, invisible.'
+super-powers.precognition.name: Precognition
+super-powers.precognition.description: 20 + 1 per time increment on the TU. Gives an image of the future, subject to a roll under INS. Conscious activation, instantaneous, invisible, needs concentration.
+super-powers.retrocognition.name: Retrocognition
+super-powers.retrocognition.description: 20 + 1 per time increment on the TU. Gives an image of the past at the place one is, subject to a roll under INS. Conscious activation, instantaneous, invisible, needs concentration.
+super-powers.clairvoyance.name: Clairvoyance
+super-powers.clairvoyance.description: 20 + 1 per distance increment on the TU. Gives an image of a place within range. The place must be defined unambiguously, and the viewing conditions are those of the place. For +10 one also has hearing, and for +5 smell. Understanding subject to a roll under INS. Conscious activation, instantaneous, invisible, needs concentration.
+super-powers.telepathy.name: Telepathy
+super-powers.telepathy.description: 10 + 2 per telepathy point, played like control, to probe the mind. Instantaneous, visible, needs concentration.
+super-powers.mental-search.name: Mental search
+super-powers.mental-search.description: 10 + 1 per range increment on the TU. A presence roll against Mental Resistance to detect. Conscious activation, instantaneous, visible, needs concentration.
+super-powers.information-transfer.name: Information transfer
+super-powers.information-transfer.description: 'Cost: 10. Read and understand the memory of computers and recordings. Conscious activation, instantaneous, visible.'
+super-powers.translation.name: Translation
+super-powers.translation.description: '• 10: read, write, understand and speak any developed language; • 10: communicate with animals; • 10: communicate with plants. Conscious activation, instantaneous, invisible, needs concentration.'
+super-powers.memory.name: Memory
+super-powers.memory.description: 'Cost: 5. The character has a prodigious, photographic memory. Conscious activation, instantaneous, invisible, needs concentration.'
+super-powers.calculation.name: Calculation
+super-powers.calculation.description: 'Cost: 5. The character is a calculating prodigy. Conscious activation, instantaneous, invisible, needs concentration.'
+traits.allies.name: Allies
+traits.allies.description: 'Allies. The supplement gives no cost: the referee sets it.'
+traits.beauty.name: Beauty
+traits.beauty.description: 'Beauty: +1 Charm.'
+traits.acuity-sight-hearing.name: Acuity of sight or hearing
+traits.acuity-sight-hearing.description: 'Acuity of a sense (+1): sight or hearing.'
+traits.acuity-other.name: Acuity of another sense
+traits.acuity-other.description: 'Acuity of a sense (+1): a sense other than sight and hearing.'
+traits.ambidexterity.name: Ambidexterity
+traits.ambidexterity.description: Ambidexterity.
+traits.scholar.name: Scholar
+traits.scholar.description: The knowledge skills need only one point to be brought to 0, and can be brought there at once.
+traits.gift-of-tongues.name: Gift of tongues
+traits.gift-of-tongues.description: The languages need only one point to be brought to 0, and can be brought there at once.
+traits.scientific-gift.name: Scientific gift
+traits.scientific-gift.description: The sciences need only one point to be brought to 0, and can be brought there at once.
+traits.resourcefulness.name: Resourcefulness
+traits.resourcefulness.description: The technique skills need only one point to be brought to 0, and can be brought there at once.
+traits.enemies.name: Enemies
+traits.enemies.description: 'Enemies. The supplement gives no cost: the referee sets it.'
+traits.ugliness.name: Ugliness
+traits.ugliness.description: 'Ugliness: −1 Charm.'
+traits.deficiency-sight-hearing.name: Deficiency of sight or hearing
+traits.deficiency-sight-hearing.description: 'Deficiency of a sense: sight or hearing.'
+traits.deficiency-other.name: Deficiency of another sense
+traits.deficiency-other.description: 'Deficiency of a sense: a sense other than sight and hearing.'
+traits.limb-loss.name: Loss of or damage to a limb
+traits.limb-loss.description: Loss of or damage to a limb.
+traits.limited-secondary.name: Limited secondary characteristic
+traits.limited-secondary.description: 'A secondary characteristic limited to a value below 8: 5 × (8 − the limit) points.'
+traits.code-of-conduct.name: Code of conduct
+traits.code-of-conduct.description: Code of conduct, 5 to 20 points.
+traits.irrational-fear.name: Irrational fear
+traits.irrational-fear.description: Irrational fear, 5 to 20 points.
+traits.obsession.name: Obsession
+traits.obsession.description: Obsession, 5 to 20 points.
+traits.normal.name: Normal
+traits.normal.description: No super powers, and characteristics limited to 20 except SPD, limited to 16.

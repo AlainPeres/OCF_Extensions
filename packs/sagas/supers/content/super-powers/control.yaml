@@ -1,0 +1,7 @@
+id: super-powers.control
+type: power
+fields:
+  family: attack
+  rank: intermediate
+  base: 20
+  perUnit: 1

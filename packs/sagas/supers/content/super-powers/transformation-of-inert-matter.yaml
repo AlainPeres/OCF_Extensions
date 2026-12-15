@@ -1,0 +1,7 @@
+id: super-powers.transformation-of-inert-matter
+type: power
+fields:
+  family: attack
+  rank: major
+  base: 20
+  perUnit: 2

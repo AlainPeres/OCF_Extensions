@@ -1,0 +1,6 @@
+id: super-powers.invisibility
+type: power
+fields:
+  family: alteration
+  rank: major
+  perUnit: 15

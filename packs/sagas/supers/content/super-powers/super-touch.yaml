@@ -1,0 +1,7 @@
+id: super-powers.super-touch
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  base: 5
+  perUnit: 1

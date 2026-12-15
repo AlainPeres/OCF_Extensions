@@ -1,0 +1,7 @@
+id: super-powers.telepathy
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  base: 10
+  perUnit: 2

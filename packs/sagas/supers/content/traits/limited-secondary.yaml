@@ -1,0 +1,6 @@
+id: traits.limited-secondary
+type: trait
+fields:
+  kind: disadvantage
+  limited: true
+  repeatable: true

@@ -1,0 +1,13 @@
+id: traits.scholar
+type: trait
+fields:
+  kind: advantage
+  price: 10
+  skills:
+    - skills.general-culture
+    - skills.history
+    - skills.archeology
+    - skills.paleontology
+    - skills.law
+    - skills.occultism
+    - skills.other-knowledge

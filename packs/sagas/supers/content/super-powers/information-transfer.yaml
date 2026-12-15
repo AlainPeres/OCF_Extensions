@@ -1,0 +1,6 @@
+id: super-powers.information-transfer
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  base: 10

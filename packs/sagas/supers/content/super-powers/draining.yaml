@@ -1,0 +1,7 @@
+id: super-powers.draining
+type: power
+fields:
+  family: attack
+  rank: major
+  base: 10
+  perUnit: 5

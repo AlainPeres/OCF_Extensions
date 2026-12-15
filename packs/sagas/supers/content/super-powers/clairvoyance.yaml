@@ -1,0 +1,7 @@
+id: super-powers.clairvoyance
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  base: 20
+  perUnit: 1

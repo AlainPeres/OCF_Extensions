@@ -1,0 +1,6 @@
+id: super-powers.specific-protection
+type: power
+fields:
+  family: protection
+  rank: intermediate
+  priceGiven: false

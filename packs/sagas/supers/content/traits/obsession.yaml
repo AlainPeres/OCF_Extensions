@@ -1,0 +1,8 @@
+id: traits.obsession
+type: trait
+fields:
+  kind: disadvantage
+  minPrice: 5
+  maxPrice: 20
+  variable: true
+  repeatable: true

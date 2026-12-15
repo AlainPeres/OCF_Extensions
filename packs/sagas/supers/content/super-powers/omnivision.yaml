@@ -1,0 +1,5 @@
+id: super-powers.omnivision
+type: power
+fields:
+  family: detection
+  base: 10

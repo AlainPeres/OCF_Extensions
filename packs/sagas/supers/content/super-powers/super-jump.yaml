@@ -1,0 +1,7 @@
+id: super-powers.super-jump
+type: power
+fields:
+  family: movement
+  rank: intermediate
+  base: 5
+  perUnit: 1

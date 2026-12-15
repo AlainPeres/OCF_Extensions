@@ -1,0 +1,7 @@
+id: super-powers.absorption
+type: power
+fields:
+  family: protection
+  rank: intermediate
+  base: 10
+  perUnit: 5

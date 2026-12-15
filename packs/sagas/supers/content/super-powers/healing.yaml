@@ -1,0 +1,7 @@
+id: super-powers.healing
+type: power
+fields:
+  family: protection
+  rank: major
+  base: 10
+  perUnit: 1

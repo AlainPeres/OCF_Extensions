@@ -1,0 +1,6 @@
+id: traits.normal
+type: trait
+fields:
+  kind: disadvantage
+  price: 20
+  normal: true

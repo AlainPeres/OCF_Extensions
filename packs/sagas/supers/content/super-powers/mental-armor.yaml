@@ -1,0 +1,6 @@
+id: super-powers.mental-armor
+type: power
+fields:
+  family: protection
+  rank: minor
+  perUnit: 1

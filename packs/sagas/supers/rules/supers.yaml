@@ -1,0 +1,417 @@
+# The super powers supplement (Supers3, 1999, adapted to SagaS 0.995). A character is created
+# normally, with the creation points; then the hero's 50 points, a pool apart, are shared among
+# powers, characteristics, skills and advantages; disadvantages give hero points. A characteristic up to the
+# human limits (20, 16 for SPD) and a skill cost the base rules' prices; beyond the limits, a
+# characteristic costs 1 per +1, 2 for a secondary one. A power is bought at an intensity (its units) and
+# with its attributes' modifiers, summed: each point is +10% of the price, or -10% below 0, down to
+# -8 (a fifth of the price). Packages, the special backgrounds and the advantages aren't modelled.
+contentTypes:
+  # A power: its family and rank (minor, intermediate, major), its price (base + perUnit per unit
+  # of intensity), and the most units it takes (0: no limit). priceGiven is false where the
+  # supplement gives no price (specific protection: "variable"): the referee sets it.
+  power:
+    fields:
+      family:
+        {
+          type: enum,
+          values: [movement, attack, protection, detection, alteration],
+          required: true,
+        }
+      rank: { type: enum, values: [none, minor, intermediate, major], default: none }
+      base: { type: integer, default: 0, min: 0 }
+      perUnit: { type: integer, default: 0, min: 0 }
+      # The units per price unit: 2 where the price is ½ per unit (adherence).
+      divisor: { type: integer, default: 1, min: 1 }
+      maxUnits: { type: integer, default: 0, min: 0 }
+      priceGiven: { type: boolean, default: true }
+    state:
+      # The intensity bought, the attributes' modifier (summed), and what the power is chosen for
+      # (a sense, a characteristic, a kind of matter, a set price…).
+      units: { type: integer, default: 0, min: 0 }
+      modifier: { type: integer, default: 0 }
+      specialty: { type: string, default: '' }
+      # A price added to the table's, outside the modifier: the power a damage zone releases, a
+      # shape change's forms, a third of a duplicate's cost; the whole price where none is given.
+      price: { type: integer, default: 0, min: 0 }
+    computed:
+      cost:
+        type: integer
+        formula: >-
+          round((item.base + item.perUnit * self.units / item.divisor) * (10 + max(-8, self.modifier)) / 10)
+            + self.price
+
+  # An advantage or a disadvantage: its price (a variable one's is the copy's, from minPrice to
+  # maxPrice; a limited secondary characteristic's 5 × (8 − the limit)). An advantage costs hero
+  # points, a disadvantage gives them. An advantage with skills brings them to 0 for one point.
+  trait:
+    fields:
+      kind: { type: enum, values: [advantage, disadvantage], required: true }
+      price: { type: integer, default: 0, min: 0 }
+      variable: { type: boolean, default: false }
+      minPrice: { type: integer, default: 0, min: 0 }
+      maxPrice: { type: integer, default: 0, min: 0 }
+      limited: { type: boolean, default: false }
+      normal: { type: boolean, default: false }
+      repeatable: { type: boolean, default: false }
+      skills: { type: set, of: skill, default: [] }
+    state:
+      price: { type: integer, default: 0, min: 0 }
+      specialty: { type: string, default: '' }
+      secondary: { type: enum, values: [cco, rco, spd, ini], default: spd }
+      limit: { type: integer, default: 4, min: 0, max: 7 }
+
+constraints:
+  # A variable price stays in its range.
+  - id: trait-price-range
+    copies: { type: trait }
+    check: '!item.variable || (self.price >= item.minPrice && self.price <= item.maxPrice)'
+    data: {}
+  # A limited secondary characteristic stays at its limit.
+  - id: limited-secondary
+    copies: { type: trait }
+    check: >-
+      !item.limited || (self.secondary == 'cco' ? sec.cco : self.secondary == 'rco' ? sec.rco
+        : self.secondary == 'spd' ? sec.spd : sec.ini) <= self.limit
+    data: {}
+  # Normal: no super powers, characteristics at 20 at most, SPD at 16.
+  - id: normal-hero
+    copies: { type: trait }
+    check: >-
+      !item.normal || (countCopies(copy.type == 'power') == 0 && chars.str <= 20 && chars.agi <= 20
+        && chars.end <= 20 && chars.dex <= 20 && chars.wit <= 20 && chars.wil <= 20 && chars.pre <= 20
+        && chars.ins <= 20 && sec.spd <= 16)
+    data: {}
+  # A new hero spends no more than the hero's points.
+  - id: hero-points-within-budget
+    check: '!character.creating || supers.remaining >= 0'
+    data: {}
+  # A power takes no more units than it allows.
+  - id: super-power-units
+    copies: { type: power }
+    check: item.maxUnits == 0 || self.units <= item.maxUnits
+    data: {}
+
+fields:
+  # The hero's points (50; the referee may change them): spent on powers (supers.purchase) and on
+  # characteristics and skills (supers.boost). After the creation, all is paid with experience.
+  supers.points: { type: integer, input: true, default: 50, min: 0 }
+  supers.purchase: { type: integer, input: true, default: 0, min: 0 }
+  supers.boost: { type: integer, input: true, default: 0, min: 0 }
+  # Advantages less disadvantages.
+  supers.traits:
+    type: integer
+    formula: "sumCopies((copy.fields.kind == 'advantage' ? 1 : -1) * (copy.fields.limited ? 5 * (8 - copy.state.limit) : copy.fields.variable ? copy.state.price : copy.fields.price), copy.type == 'trait')"
+  supers.remaining:
+    { type: integer, formula: supers.points - supers.purchase - supers.boost - supers.traits }
+  # What sagas-core counts as creation points spent for the raises the hero's points paid (its
+  # price, 48 for a +1 beyond 20): given back to the creation points, which they don't touch.
+  supers.covered: { type: integer, input: true, default: 0, min: 0 }
+
+effects:
+  - { target: sagas-core:points.budget, op: add, value: supers.covered }
+
+actions:
+  # A power at an intensity and a modifier: the hero's points while the character is being
+  # created, experience points afterwards.
+  - id: buy-super-power
+    tags: [creation, advancement]
+    params:
+      units: { type: integer, default: 1, min: 0 }
+      modifier: { type: integer, default: 0, min: -100, max: 100 }
+      specialty: { type: string, default: '' }
+      price: { type: integer, default: 0, min: 0 }
+    results: [bought, not-enough-points]
+    steps:
+      - id: power
+        kind: choice
+        options:
+          content:
+            type: power
+            where: item.maxUnits == 0 || params.units <= item.maxUnits
+        recommend: options[0]
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cost: >-
+                round((steps.power.item.base + steps.power.item.perUnit * params.units / steps.power.item.divisor)
+                  * (10 + max(-8, params.modifier)) / 10) + params.price
+      - id: short
+        kind: outcome
+        when: '(character.creating ? supers.remaining : xp.current) < flags.cost'
+        result: "'not-enough-points'"
+        data: { cost: flags.cost }
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry:
+              item: steps.power.picked
+              state:
+                units: params.units
+                modifier: params.modifier
+                specialty: params.specialty
+                price: params.price
+          - { type: adjust, when: character.creating, field: supers.purchase, by: flags.cost }
+          - { type: adjust, when: '!character.creating', field: xp.current, by: -flags.cost }
+      - id: result
+        kind: outcome
+        result: "'bought'"
+        data: { cost: flags.cost }
+
+  # More intensity for a power held: the difference of price, at its modifier.
+  - id: raise-super-power
+    tags: [creation, advancement]
+    params:
+      units: { type: integer, default: 1, min: 1 }
+    results: [raised, not-enough-points]
+    steps:
+      - id: short
+        kind: outcome
+        when: >-
+          countCopies(copy.type == 'power' && copy.fields.priceGiven && copy.fields.perUnit > 0
+            && (copy.fields.maxUnits == 0 || copy.state.units + params.units <= copy.fields.maxUnits)
+            && round((copy.fields.base + copy.fields.perUnit * (copy.state.units + params.units) / copy.fields.divisor) * (10 + max(-8, copy.state.modifier)) / 10) - round((copy.fields.base + copy.fields.perUnit * copy.state.units / copy.fields.divisor) * (10 + max(-8, copy.state.modifier)) / 10)
+              <= (character.creating ? supers.remaining : xp.current)) == 0
+        result: "'not-enough-points'"
+      - id: power
+        kind: choice
+        options:
+          copies:
+            type: power
+            where: >-
+              item.priceGiven && item.perUnit > 0
+                && (item.maxUnits == 0 || self.units + params.units <= item.maxUnits)
+                && round((item.base + item.perUnit * (self.units + params.units) / item.divisor) * (10 + max(-8, self.modifier)) / 10) - round((item.base + item.perUnit * self.units / item.divisor) * (10 + max(-8, self.modifier)) / 10)
+                  <= (character.creating ? supers.remaining : xp.current)
+        recommend: options[0]
+        changes:
+          - type: setState
+            entry: picked
+            key: units
+            value: picked.self.units + params.units
+          - type: adjust
+            when: character.creating
+            field: supers.purchase
+            by: 'round((picked.item.base + picked.item.perUnit * (picked.self.units + params.units) / picked.item.divisor) * (10 + max(-8, picked.self.modifier)) / 10) - round((picked.item.base + picked.item.perUnit * picked.self.units / picked.item.divisor) * (10 + max(-8, picked.self.modifier)) / 10)'
+          - type: adjust
+            when: '!character.creating'
+            field: xp.current
+            by: '-(round((picked.item.base + picked.item.perUnit * (picked.self.units + params.units) / picked.item.divisor) * (10 + max(-8, picked.self.modifier)) / 10) - round((picked.item.base + picked.item.perUnit * picked.self.units / picked.item.divisor) * (10 + max(-8, picked.self.modifier)) / 10))'
+      - id: result
+        kind: outcome
+        result: "'raised'"
+
+  # +1 to a main characteristic with the hero's points (experience points after the creation): the
+  # base rules' price up to 20, 1 beyond.
+  - id: hero-raise-characteristic
+    tags: [creation, advancement]
+    params:
+      characteristic: { type: enum, values: [str, agi, end, dex, wit, wil, pre, ins] }
+    results: [raised, not-enough-points]
+    steps:
+      - id: value
+        kind: branch
+        cases:
+          - when: true
+            flags: { value: "fieldOf('chars.{characteristic}', params.characteristic)" }
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              charged: '(flags.value + 1 <= 5 ? 3 : flags.value + 1 <= 10 ? 6 : flags.value + 1 <= 15 ? 12 : flags.value + 1 <= 20 ? 24 : 48)'
+              cost: 'flags.value >= 20 ? 1 : (flags.value + 1 <= 5 ? 3 : flags.value + 1 <= 10 ? 6 : flags.value + 1 <= 15 ? 12 : flags.value + 1 <= 20 ? 24 : 48)'
+      - id: short
+        kind: outcome
+        when: '(character.creating ? supers.remaining : xp.current) < flags.cost'
+        result: "'not-enough-points'"
+        data: { cost: flags.cost }
+      - id: buy
+        kind: changes
+        changes:
+          - type: adjust
+            field: { formula: "fieldId('chars.{characteristic}', params.characteristic)" }
+            by: 1
+          - { type: adjust, when: character.creating, field: supers.boost, by: flags.cost }
+          - { type: adjust, when: character.creating, field: supers.covered, by: flags.charged }
+          - { type: adjust, when: '!character.creating', field: xp.current, by: -flags.cost }
+      - id: result
+        kind: outcome
+        result: "'raised'"
+        data: { value: flags.value + 1, cost: flags.cost }
+
+  # +1 to a secondary characteristic: three times a main one's price up to the limit (20, 16 for
+  # SPD), 2 beyond. The +1 goes to the bought bonus (creation.cco…), as sagas-core's.
+  - id: hero-raise-secondary
+    tags: [creation, advancement]
+    params:
+      secondary: { type: enum, values: [cco, rco, spd, ini] }
+    results: [raised, not-enough-points]
+    steps:
+      - id: value
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              value: "fieldOf('sec.{secondary}', params.secondary)"
+              limit: "params.secondary == 'spd' ? 16 : 20"
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              charged: '3 * (flags.value + 1 <= 5 ? 3 : flags.value + 1 <= 10 ? 6 : flags.value + 1 <= 15 ? 12 : flags.value + 1 <= 20 ? 24 : 48)'
+              cost: 'flags.value >= flags.limit ? 2 : 3 * (flags.value + 1 <= 5 ? 3 : flags.value + 1 <= 10 ? 6 : flags.value + 1 <= 15 ? 12 : flags.value + 1 <= 20 ? 24 : 48)'
+      - id: short
+        kind: outcome
+        when: '(character.creating ? supers.remaining : xp.current) < flags.cost'
+        result: "'not-enough-points'"
+        data: { cost: flags.cost }
+      - id: buy
+        kind: changes
+        changes:
+          - type: adjust
+            field: { formula: "fieldId('creation.{secondary}', params.secondary)" }
+            by: 1
+          - { type: adjust, when: character.creating, field: supers.boost, by: flags.cost }
+          - { type: adjust, when: character.creating, field: supers.covered, by: flags.charged }
+          - { type: adjust, when: '!character.creating', field: xp.current, by: -flags.cost }
+      - id: result
+        kind: outcome
+        result: "'raised'"
+        data: { value: flags.value + 1, cost: flags.cost }
+
+  # One step of a skill with the hero's points, at the base rules' price (the creation's): after
+  # the creation, sagas-core's improve-skill.
+  - id: hero-raise-skill
+    tags: [creation]
+    available: character.creating
+    results: [raised, not-enough-points]
+    steps:
+      - id: short
+        kind: outcome
+        when: >-
+          countCopies(copy.type == 'skill' && copy.fields.techLevel <= universe.techLevel
+            && [1, 2, 4, 8, 16][min(4, floor(max(copy.state.learning, 0) / 5))] <= supers.remaining) == 0
+        result: "'not-enough-points'"
+      - id: skill
+        kind: choice
+        options:
+          copies:
+            type: skill
+            where: >-
+              item.techLevel <= universe.techLevel
+                && [1, 2, 4, 8, 16][min(4, floor(max(self.learning, 0) / 5))] <= supers.remaining
+        prefer: -self.learning
+        changes:
+          - type: setState
+            entry: picked
+            key: learning
+            value: 'picked.self.learning < 0 ? picked.self.learning + 5 : picked.self.learning + 1'
+          - type: adjust
+            field: supers.boost
+            by: '[1, 2, 4, 8, 16][min(4, floor(max(picked.self.learning, 0) / 5))]'
+          - type: adjust
+            field: supers.covered
+            by: '[1, 2, 4, 8, 16][min(4, floor(max(picked.self.learning, 0) / 5))]'
+      - id: result
+        kind: outcome
+        result: "'raised'"
+
+  # An advantage (for hero points) or a disadvantage (giving them), while creating: its price for a
+  # variable one, the secondary characteristic and its limit for a limited one, and what it is
+  # for (a sense, a limb…).
+  - id: take-trait
+    tags: [creation]
+    available: character.creating
+    params:
+      price: { type: integer, default: 0, min: 0 }
+      secondary: { type: enum, values: [cco, rco, spd, ini], default: spd }
+      limit: { type: integer, default: 4, min: 0, max: 7 }
+      specialty: { type: string, default: '' }
+    results: [taken, not-enough-points]
+    steps:
+      - id: trait
+        kind: choice
+        options:
+          content:
+            type: trait
+            where: item.repeatable || countCopies(copy.item == item.id) == 0
+        recommend: options[0]
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              price: >-
+                steps.trait.item.limited ? 5 * (8 - params.limit)
+                  : steps.trait.item.variable ? params.price : steps.trait.item.price
+      - id: short
+        kind: outcome
+        when: "steps.trait.item.kind == 'advantage' && supers.remaining < flags.price"
+        result: "'not-enough-points'"
+        data: { price: flags.price }
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry:
+              item: steps.trait.picked
+              state:
+                price: params.price
+                secondary: params.secondary
+                limit: params.limit
+                specialty: params.specialty
+      - id: result
+        kind: outcome
+        result: "'taken'"
+        data: { price: flags.price }
+
+  # An advantage or a disadvantage given up while creating.
+  - id: drop-trait
+    tags: [creation]
+    available: character.creating
+    results: [dropped]
+    steps:
+      - id: trait
+        kind: choice
+        options: { copies: { type: trait } }
+        recommend: options[0]
+        changes:
+          - { type: removeItem, entry: picked }
+      - id: result
+        kind: outcome
+        result: "'dropped'"
+
+  # Scholar, gift of tongues, scientific gift, resourcefulness: a skill of the advantage brought to
+  # 0 at once, for one point (hero points while creating, experience points afterwards).
+  - id: hero-skill-to-zero
+    tags: [creation, advancement]
+    results: [raised, not-enough-points]
+    steps:
+      - id: short
+        kind: outcome
+        when: '(character.creating ? supers.remaining : xp.current) < 1'
+        result: "'not-enough-points'"
+      - id: skill
+        kind: choice
+        options:
+          copies:
+            type: skill
+            where: >-
+              self.learning < 0 && item.techLevel <= universe.techLevel
+                && countCopies(copy.type == 'trait' && item.id in copy.fields.skills) > 0
+        recommend: options[0]
+        changes:
+          - { type: adjust, when: character.creating, field: supers.boost, by: 1 }
+          - type: adjust
+            when: character.creating
+            field: supers.covered
+            by: -picked.self.learning / 5
+          - { type: adjust, when: '!character.creating', field: xp.current, by: -1 }
+          - { type: setState, entry: picked, key: learning, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'raised'"

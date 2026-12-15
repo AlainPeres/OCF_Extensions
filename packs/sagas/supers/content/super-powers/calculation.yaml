@@ -1,0 +1,6 @@
+id: super-powers.calculation
+type: power
+fields:
+  family: detection
+  rank: minor
+  base: 5

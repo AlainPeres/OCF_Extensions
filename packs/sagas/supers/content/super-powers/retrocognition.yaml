@@ -1,0 +1,7 @@
+id: super-powers.retrocognition
+type: power
+fields:
+  family: detection
+  rank: major
+  base: 20
+  perUnit: 1

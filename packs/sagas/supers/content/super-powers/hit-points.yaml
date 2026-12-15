@@ -1,0 +1,11 @@
+id: super-powers.hit-points
+type: power
+fields:
+  family: protection
+  rank: intermediate
+  perUnit: 1
+effects:
+  - id: hit-points
+    target: sagas-core:hp.physical.max
+    op: add
+    value: 3 * self.units

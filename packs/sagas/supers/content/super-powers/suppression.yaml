@@ -1,0 +1,7 @@
+id: super-powers.suppression
+type: power
+fields:
+  family: attack
+  rank: intermediate
+  base: 10
+  perUnit: 2

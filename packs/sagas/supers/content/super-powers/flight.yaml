@@ -1,0 +1,7 @@
+id: super-powers.flight
+type: power
+fields:
+  family: movement
+  rank: major
+  base: 20
+  perUnit: 1

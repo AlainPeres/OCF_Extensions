@@ -1,0 +1,5 @@
+id: traits.ambidexterity
+type: trait
+fields:
+  kind: advantage
+  price: 5

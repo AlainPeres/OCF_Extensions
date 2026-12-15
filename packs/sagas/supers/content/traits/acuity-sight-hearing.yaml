@@ -1,0 +1,6 @@
+id: traits.acuity-sight-hearing
+type: trait
+fields:
+  kind: advantage
+  price: 10
+  repeatable: true

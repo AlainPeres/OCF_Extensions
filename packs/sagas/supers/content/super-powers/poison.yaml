@@ -1,0 +1,7 @@
+id: super-powers.poison
+type: power
+fields:
+  family: attack
+  rank: intermediate
+  perUnit: 10
+  maxUnits: 5

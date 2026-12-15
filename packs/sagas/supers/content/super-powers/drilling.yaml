@@ -1,0 +1,7 @@
+id: super-powers.drilling
+type: power
+fields:
+  family: movement
+  rank: major
+  base: 20
+  perUnit: 5

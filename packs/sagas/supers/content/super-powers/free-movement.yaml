@@ -1,0 +1,7 @@
+id: super-powers.free-movement
+type: power
+fields:
+  family: movement
+  rank: intermediate
+  base: 10
+  perUnit: 2

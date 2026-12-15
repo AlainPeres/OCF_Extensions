@@ -1,0 +1,8 @@
+id: traits.allies
+type: trait
+fields:
+  kind: advantage
+  minPrice: 0
+  maxPrice: 100
+  variable: true
+  repeatable: true

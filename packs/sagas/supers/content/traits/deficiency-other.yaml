@@ -1,0 +1,6 @@
+id: traits.deficiency-other
+type: trait
+fields:
+  kind: disadvantage
+  price: 5
+  repeatable: true

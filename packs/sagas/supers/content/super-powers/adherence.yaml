@@ -1,0 +1,7 @@
+id: super-powers.adherence
+type: power
+fields:
+  family: movement
+  rank: intermediate
+  perUnit: 1
+  divisor: 2

@@ -1,0 +1,7 @@
+id: super-powers.translation
+type: power
+fields:
+  family: detection
+  rank: intermediate
+  perUnit: 10
+  maxUnits: 3

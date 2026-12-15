@@ -1,0 +1,6 @@
+id: traits.deficiency-sight-hearing
+type: trait
+fields:
+  kind: disadvantage
+  price: 10
+  repeatable: true

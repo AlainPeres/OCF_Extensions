@@ -1,0 +1,6 @@
+id: super-powers.damage-zone-ground-area
+type: power
+fields:
+  family: attack
+  rank: intermediate
+  base: 20

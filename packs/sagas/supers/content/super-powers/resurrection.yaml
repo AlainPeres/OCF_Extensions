@@ -1,0 +1,7 @@
+id: super-powers.resurrection
+type: power
+fields:
+  family: protection
+  rank: major
+  base: 20
+  perUnit: 1

@@ -1,0 +1,7 @@
+id: super-powers.elongation
+type: power
+fields:
+  family: alteration
+  rank: major
+  base: 10
+  perUnit: 1

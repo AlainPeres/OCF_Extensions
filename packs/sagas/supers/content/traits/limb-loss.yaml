@@ -1,0 +1,6 @@
+id: traits.limb-loss
+type: trait
+fields:
+  kind: disadvantage
+  price: 10
+  repeatable: true

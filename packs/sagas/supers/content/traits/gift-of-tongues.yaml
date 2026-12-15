@@ -1,0 +1,7 @@
+id: traits.gift-of-tongues
+type: trait
+fields:
+  kind: advantage
+  price: 5
+  skills:
+    - skills.foreign-languages
