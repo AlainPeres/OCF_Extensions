@@ -103,7 +103,7 @@ display:
       members:
         type: field
         where: >-
-          item.id in [@combat.initiative, @bonus.spd, @shield.contact, @shield.missile, @martial.style]
+          item.id in [@combat.initiative, @bonus.spd, @shield.contact, @shield.missile, @martial.style, @combat.grapple, @combat.grappleDegree, @combat.weaponBlocked, @twoWeapons.cco, @twoWeapons.rco]
     - id: martial-arts
       priority: 0
       showWhen: "martial.style != 'none'"

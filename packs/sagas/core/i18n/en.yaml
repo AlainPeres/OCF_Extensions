@@ -593,6 +593,64 @@ actions.projection-damage.name: Projection damage (to the one thrown)
 actions.projection-damage.params.meters.name: Meters thrown
 actions.projection-damage.params.reduction.name: Degree of the victim's Acrobatics or Martial Arts roll
 actions.projection-damage.results.dealt.name: Damage dealt
+fields.combat.grapple.name: Grapple
+fields.combat.grapple.values.none.name: None
+fields.combat.grapple.values.grappling.name: Holding an opponent
+fields.combat.grapple.values.grappled.name: Held
+fields.combat.grappleDegree.name: Grapple attack degree (DA)
+fields.combat.weaponBlocked.name: Weapon blocked by the grapple
+fields.twoWeapons.cco.name: Close combat with 2 weapons (limit of each weapon)
+fields.twoWeapons.rco.name: Ranged combat with 2 weapons (limit of each weapon)
+actions.grapple-start.name: Grapple (after a hit)
+actions.grapple-start.params.role.name: Role
+actions.grapple-start.params.role.values.grappling.name: Holding the opponent
+actions.grapple-start.params.role.values.grappled.name: Held
+actions.grapple-start.params.role.values.none.name: Ended
+actions.grapple-start.params.blockWeapon.name: Weapon blocked
+actions.grapple-start.results.grappled.name: Set
+actions.grapple-hold.name: Grapple attack degree (Strength)
+actions.grapple-hold.params.hold.name: With a martial arts hold (equivalent Strength)
+actions.grapple-escape.name: Free oneself (Strength above the DA)
+actions.grapple-escape.params.attackDegree.name: The grappler's attack degree (DA)
+actions.grapple-escape.params.first.name: At once after the grab (+I)
+actions.grapple-escape.params.hold.name: With a martial arts hold (equivalent Strength)
+actions.grapple-escape.results.freed.name: Freed
+actions.grapple-escape.results.held.name: Still held
+actions.two-weapon-attack.name: Attack with two weapons (the better roll)
+actions.two-weapon-attack.params.first.name: First weapon's skill score
+actions.two-weapon-attack.params.second.name: Second weapon's skill score
+actions.two-weapon-attack.params.ranged.name: Ranged weapons
+actions.two-weapon-attack.params.modifier.name: Modifier
+actions.burst-fire.name: Automatic fire (bursts of 1d6* + 1 bullets)
+actions.burst-fire.params.bursts.name: Bursts (at most the rate of fire)
+actions.burst-fire.params.shots.name: Shots left in the magazine (0 unknown)
+actions.burst-fire.results.fired.name: Fired
+actions.burst-fire.results.empty.name: Magazine emptied
+actions.damage-structure.name: Damage an object or a structure
+actions.damage-structure.params.material.name: Material
+actions.damage-structure.params.material.values.softwood.name: Softwood
+actions.damage-structure.params.material.values.hardwood.name: Hardwood
+actions.damage-structure.params.material.values.earth.name: Earth
+actions.damage-structure.params.material.values.brick.name: Brick
+actions.damage-structure.params.material.values.ice.name: Ice
+actions.damage-structure.params.material.values.concrete.name: Concrete
+actions.damage-structure.params.material.values.rock.name: Rock
+actions.damage-structure.params.material.values.soft-metal.name: Soft metal
+actions.damage-structure.params.material.values.hard-metal.name: Hard metal
+actions.damage-structure.params.material.values.very-hard-metal.name: Very hard metal
+actions.damage-structure.params.material.values.super-metal.name: Super metal
+actions.damage-structure.params.material.values.object.name: Another object (its protection)
+actions.damage-structure.params.thickness.name: Thickness (in 10 cm)
+actions.damage-structure.params.protection.name: The object's protection
+actions.damage-structure.params.amount.name: Damage
+actions.damage-structure.params.armorPiercing.name: Armor piercing
+actions.damage-structure.params.previous.name: Injuries it already took
+actions.damage-structure.params.fullRound.name: A full round spent (damage halved, no harm)
+actions.damage-structure.params.bareHands.name: With bare hands or the body
+actions.damage-structure.results.destroyed.name: Reduced to fragments
+actions.damage-structure.results.disabled.name: Out of use (shock)
+actions.damage-structure.results.damaged.name: Damaged
+actions.damage-structure.results.unharmed.name: Unharmed
 actions.damage.params.charge.name: Charge (+2 x Speed bonus, up to the Maximum Impact Bonus)
 actions.damage.params.extraDice.name: Extra dice (bursts, or bullets beyond the first)
 actions.skill-check.params.help1.name: First helper's skill total (adds half)

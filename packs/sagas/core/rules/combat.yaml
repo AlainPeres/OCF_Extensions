@@ -52,6 +52,25 @@ fields:
   martial.twoWeapons:
     { type: boolean, formula: "martial.style in ['boxing', 'kung-fu-two-weapons']" }
 
+  # Grappling (7.4): who holds whom; the grappler's last attack degree (DA), which the one held
+  # must beat to free themself; a grapple that keeps the opponent from using a weapon.
+  combat.grapple: { type: enum, input: true, default: none, values: [none, grappling, grappled] }
+  combat.grappleDegree: { type: integer, input: true, default: 0, min: 0 }
+  combat.weaponBlocked: { type: boolean, input: true, default: false }
+  # Two weapons (7.4): the score of the "with 2 weapons" skills, which limits each weapon's; a
+  # boxing or kung fu style grants the martial arts level (an untaken skill is at its base, -10).
+  twoWeapons.cco:
+    type: integer
+    formula: >-
+      sec.cco + max(countCopies(copy.item == @skills.close-combat-with-2-weapons) > 0 ?
+      sumCopies(copy.state.learning, copy.item == @skills.close-combat-with-2-weapons) : -10,
+      martial.twoWeapons ? martial.learning : -10)
+  twoWeapons.rco:
+    type: integer
+    formula: >-
+      sec.rco + (countCopies(copy.item == @skills.combat-2-ranged-weapons) > 0 ?
+      sumCopies(copy.state.learning, copy.item == @skills.combat-2-ranged-weapons) : -10)
+
 actions:
   # Initiative (7.1): 1d6* + Initiative, the highest first, kept for the fight; +10 after a
   # round passed doing nothing.
@@ -142,3 +161,237 @@ actions:
         data:
           damage: 'flags.dice > 0 ? steps.roll.total : 0'
           dice: flags.dice
+
+  # Grappling (7.4). The grab is an attack declared as such (bare hands, or a hold); on a hit
+  # the opponent is grappled (no damage), the weapon blocked if wanted.
+  - id: grapple-start
+    tags: [combat]
+    params:
+      role: { type: enum, values: [grappling, grappled, none] }
+      blockWeapon: { type: boolean, default: false }
+    results: [grappled]
+    steps:
+      - id: set
+        kind: changes
+        to: self
+        changes:
+          - { type: set, field: combat.grapple, value: params.role }
+          - { type: set, field: combat.grappleDegree, value: 0 }
+          - {
+              type: set,
+              field: combat.weaponBlocked,
+              value: "params.role == 'grappled' && params.blockWeapon",
+            }
+      - { id: result, kind: outcome, result: "'grappled'" }
+
+  # Each round the grappler generates an attack degree (DA) on Strength, or on a hold's
+  # equivalent Strength (7.5).
+  - id: grapple-hold
+    tags: [check, combat]
+    params:
+      hold: { type: boolean, default: false }
+    results: { bands: degree }
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          score: 'params.hold ? martial.strength.hold : chars.str'
+      - id: keep
+        kind: changes
+        to: self
+        changes:
+          - { type: set, field: combat.grapple, value: "'grappling'" }
+          - { type: set, field: combat.grappleDegree, value: 'max(0, steps.roll.data.degree)' }
+      - id: result
+        kind: outcome
+        result: steps.roll.result
+        data:
+          degree: steps.roll.data.degree
+
+  # The one held frees themself with a Strength degree (DD) above the grappler's DA (no combat
+  # action); at once after the grab it is a Strength opposition with +I. A grappled weapon is
+  # dropped the same way (the weapon is freed with the hold).
+  - id: grapple-escape
+    tags: [check, combat]
+    params:
+      attackDegree: { type: integer, default: 0, min: 0 }
+      first: { type: boolean, default: false }
+      hold: { type: boolean, default: false }
+    results: [freed, held]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          score: 'params.hold ? martial.strength.hold : chars.str'
+          modifier: 'params.first ? 1 : 0'
+      - id: free
+        kind: changes
+        to: self
+        when: steps.roll.data.degree >= 1 && steps.roll.data.degree > params.attackDegree
+        changes:
+          - { type: set, field: combat.grapple, value: "'none'" }
+          - { type: set, field: combat.weaponBlocked, value: false }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 && steps.roll.data.degree > params.attackDegree ? 'freed' : 'held'"
+        data:
+          degree: steps.roll.data.degree
+          attackDegree: params.attackDegree
+
+  # Two weapons (7.4): a roll for each weapon, each limited by the "with 2 weapons" skill, the
+  # better kept; no secondary-hand penalty. The scores are the weapons' skill scores.
+  - id: two-weapon-attack
+    tags: [check, combat]
+    params:
+      first: { type: integer }
+      second: { type: integer }
+      ranged: { type: boolean, default: false }
+      modifier: { type: integer, default: 0 }
+    results: { bands: degree }
+    steps:
+      - id: limit
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cap: 'params.ranged ? twoWeapons.rco : twoWeapons.cco'
+      - id: one
+        kind: action
+        use: degree-roll
+        params:
+          score: min(params.first, flags.cap)
+          modifier: params.modifier
+      - id: two
+        kind: action
+        use: degree-roll
+        params:
+          score: min(params.second, flags.cap)
+          modifier: params.modifier
+      - id: result
+        kind: outcome
+        result: 'steps.one.data.degree >= steps.two.data.degree ? steps.one.result : steps.two.result'
+        data:
+          degree: max(steps.one.data.degree, steps.two.data.degree)
+          firstDegree: steps.one.data.degree
+          secondDegree: steps.two.data.degree
+          weapon: 'steps.one.data.degree >= steps.two.data.degree ? 1 : 2'
+
+  # Automatic fire (7.4): up to the rate of fire in bursts, each of 1d6* + 1 bullets. The first
+  # burst's bullets are the most targets; a target takes one bullet's damage + 1d6* per burst
+  # fired at it (extra dice, within the DMAX). Bullets beyond the magazine (shots left, 0 for
+  # unknown) empty it: the burst cut short gives no extra die.
+  - id: burst-fire
+    tags: [combat]
+    params:
+      bursts: { type: integer, default: 1, min: 1 }
+      shots: { type: integer, default: 0, min: 0 }
+    results: [fired, empty]
+    steps:
+      - id: first
+        kind: roll
+        parts: [{ dice: 1d6! }, { value: 1 }]
+      - id: rest
+        kind: roll
+        when: params.bursts > 1
+        parts: [{ dice: '(params.bursts - 1)d6!' }, { value: params.bursts - 1 }]
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              wanted: 'steps.first.total + (params.bursts > 1 ? steps.rest.total : 0)'
+      - id: cut
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              short: params.shots > 0 && flags.wanted > params.shots
+      - id: result
+        kind: outcome
+        result: "flags.short ? 'empty' : 'fired'"
+        data:
+          bullets: 'flags.short ? params.shots : flags.wanted'
+          maxTargets: 'params.shots > 0 ? min(steps.first.total, params.shots) : steps.first.total'
+          extraDice: 'flags.short ? params.bursts - 1 : params.bursts'
+
+  # Destroying an object or a structure (7.4, table 16). A structure's material gives its armor,
+  # resilient armor and hit points for 1 m x 1 m x 0.1 m (times the thickness in 10 cm); any
+  # other object has its protection and at least 1 hit point, or its protection as hit points.
+  # Injuries reaching the hit points reduce it to fragments; more than a fifth at once (a shock)
+  # puts it out of use. A full round spent halves the damage and spares the breaker; with bare
+  # hands otherwise, the breaker takes the damage dealt, limited to the object's maximum impact
+  # bonus (2 x armor + a fifth of its hit points, as a character's).
+  - id: damage-structure
+    tags: [combat]
+    params:
+      material:
+        {
+          type: enum,
+          values:
+            [
+              softwood,
+              hardwood,
+              earth,
+              brick,
+              ice,
+              concrete,
+              rock,
+              soft-metal,
+              hard-metal,
+              very-hard-metal,
+              super-metal,
+              object,
+            ],
+          default: object,
+        }
+      thickness: { type: integer, default: 1, min: 1 }
+      protection: { type: integer, default: 0, min: 0 }
+      amount: { type: integer, min: 0 }
+      armorPiercing: { type: integer, default: 0, min: 0 }
+      previous: { type: integer, default: 0, min: 0 }
+      fullRound: { type: boolean, default: false }
+      bareHands: { type: boolean, default: false }
+    results: [destroyed, disabled, damaged, unharmed]
+    steps:
+      - id: material
+        kind: branch
+        cases:
+          - when: "params.material == 'object'"
+            flags:
+              armor: params.protection
+              resilient: 0
+              hp: max(1, params.protection)
+          - when: true
+            flags:
+              armor: "params.material == 'softwood' ? 3 : params.material == 'hardwood' ? 6 : params.material == 'earth' ? 3 : params.material == 'brick' ? 6 : params.material == 'ice' ? 9 : params.material == 'concrete' ? 15 : params.material == 'rock' ? 20 : params.material == 'soft-metal' ? 12 : params.material == 'hard-metal' ? 15 : params.material == 'very-hard-metal' ? 20 : params.material == 'super-metal' ? 50 : 0"
+              resilient: "params.material == 'softwood' ? 0 : params.material == 'hardwood' ? 0 : params.material == 'earth' ? 0 : params.material == 'brick' ? 0 : params.material == 'ice' ? 0 : params.material == 'concrete' ? 0 : params.material == 'rock' ? 0 : params.material == 'soft-metal' ? 0 : params.material == 'hard-metal' ? 1 : params.material == 'very-hard-metal' ? 2 : params.material == 'super-metal' ? 3 : 0"
+              hp: "(params.material == 'softwood' ? 30 : params.material == 'hardwood' ? 60 : params.material == 'earth' ? 60 : params.material == 'brick' ? 30 : params.material == 'ice' ? 10 : params.material == 'concrete' ? 60 : params.material == 'rock' ? 80 : params.material == 'soft-metal' ? 120 : params.material == 'hard-metal' ? 120 : params.material == 'very-hard-metal' ? 120 : params.material == 'super-metal' ? 200 : 0) * params.thickness"
+      - id: absorb
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              net: 'max(0, params.amount - floor(flags.armor / [1, 2, 4, 8, 16][min(4, max(0, params.armorPiercing - flags.resilient))]))'
+      - id: halve
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dealt: 'params.fullRound ? floor(flags.net / 2) : flags.net'
+              backlash: 'params.bareHands && !params.fullRound ? min(flags.net, 2 * flags.armor + floor(flags.hp / 5)) : 0'
+      - id: hurt
+        kind: action
+        when: flags.backlash > 0
+        use: take-damage
+        params: { kind: "'physical'", amount: flags.backlash, ignoreArmor: true }
+      - id: result
+        kind: outcome
+        result: "params.previous + flags.dealt >= flags.hp ? 'destroyed' : flags.dealt * 5 > flags.hp ? 'disabled' : flags.dealt > 0 ? 'damaged' : 'unharmed'"
+        data:
+          damage: flags.dealt
+          total: params.previous + flags.dealt
+          hitPoints: flags.hp
+          armor: flags.armor
+          backlash: flags.backlash
