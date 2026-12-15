@@ -136,6 +136,16 @@ types.power.fields.protects.values.none.name: Nothing
 types.power.fields.protects.values.field.name: A force field (on)
 types.power.fields.protects.values.absorption.name: Absorption
 types.power.fields.protects.values.mental.name: Mental armor
+types.power.fields.protects.values.intangible.name: Intangibility (on)
+types.power.fields.toggles.name: Switched on at will
+types.power.fields.suppresses.name: Suppresses
+fields.supers.intangible.name: Intangible
+fields.supers.invisible.name: Invisible
+actions.hero-take-damage.params.energy.name: An energy attack
+actions.use-suppression.name: Suppression
+actions.use-suppression.params.modifier.name: Modifier
+actions.use-suppression.results.suppressed.name: Suppressed
+actions.use-suppression.results.failed.name: Failed
 types.power.state.active.name: On
 types.power.state.absorbed.name: Damage absorbed
 types.power.state.absorbedRounds.name: Rounds left of its power points
@@ -257,3 +267,27 @@ actions.hero-drained.params.characteristic.values.pre.name: PRE
 actions.hero-drained.params.characteristic.values.ins.name: INS
 actions.hero-drained.params.points.name: Points
 actions.hero-drained.results.drained.name: Drained
+types.package.name: Package
+types.package.state.name.name: Name
+types.package.state.kind.name: Kind
+types.package.state.kind.values.simple.name: Simple (secondary powers at −5)
+types.package.state.kind.values.powers.name: Reconfigurable in powers
+types.package.state.kind.values.points.name: Reconfigurable in points (+10)
+types.package.state.kind.values.combination.name: Combination (+5 a power)
+types.package.state.available.name: Powers usable at once
+types.package.state.frequency.name: Reconfigured
+types.package.state.frequency.values.round.name: Every round (+20)
+types.package.state.frequency.values.five-rounds.name: Every 5 rounds (+15)
+types.package.state.frequency.values.hour.name: Every hour (+10)
+types.package.state.frequency.values.day.name: Every day or longer (+5)
+types.package.state.condition.name: Condition
+types.package.state.condition.values.automatic-any.name: Automatic, any choice (0)
+types.package.state.condition.values.roll-any.name: On a roll, any choice (−5)
+types.package.state.condition.values.automatic-random.name: Automatic, random choice (−5)
+types.package.state.condition.values.roll-random.name: On a roll, random choice (−10)
+types.package.computed.members.name: Powers
+types.package.computed.overall.name: Overall modifier
+types.package.computed.cost.name: Cost
+types.power.state.group.name: Package
+types.power.state.packageMod.name: Package modifier
+packages.package.name: Package

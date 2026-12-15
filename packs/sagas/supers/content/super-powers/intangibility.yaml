@@ -4,3 +4,5 @@ fields:
   family: alteration
   rank: major
   base: 30
+  protects: intangible
+  toggles: true

@@ -383,6 +383,13 @@ const ATTACKS = {
   'force-field': { protects: 'field' },
   absorption: { protects: 'absorption' },
   'mental-armor': { protects: 'mental' },
+  // Intangibility (normal physical attacks pass through) and invisibility, switched on and off
+  // at will; suppression rolls INS with its units (use-suppression); telekinesis is used with
+  // Ranged Combat, its units a strength at range.
+  intangibility: { protects: 'intangible', toggles: true },
+  invisibility: { toggles: true },
+  suppression: { suppresses: true },
+  telekinesis: { attack: 'rco' },
   // Healing and resurrection roll under their units (use-healing, use-resurrection); draining is
   // an attack by contact, its points drained on the target (hero-drained); extra limbs give one
   // more attack each.
