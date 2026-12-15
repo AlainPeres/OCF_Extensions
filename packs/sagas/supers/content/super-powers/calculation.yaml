@@ -4,3 +4,4 @@ fields:
   family: detection
   rank: minor
   base: 5
+  concentration: true

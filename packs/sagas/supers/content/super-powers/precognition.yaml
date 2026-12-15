@@ -5,3 +5,4 @@ fields:
   rank: major
   base: 20
   perUnit: 1
+  concentration: true

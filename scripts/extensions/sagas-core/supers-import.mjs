@@ -375,6 +375,14 @@ const ATTACKS = {
   'transformation-of-the-living': { attack: 'ins', defense: 'physical' },
   immobilization: { attack: 'rco' },
   blinding: { attack: 'rco', defense: 'physical' },
+  // Damage recovered each round, injuries first (regenerate).
+  'physical-regeneration': { regenerates: 'physical' },
+  'psychic-regeneration': { regenerates: 'psychical' },
+  // The protections hero-take-damage applies: a force field on stops ranged physical damage up
+  // to its protection, absorption takes physical damage per attack, mental armor a mental attack's.
+  'force-field': { protects: 'field' },
+  absorption: { protects: 'absorption' },
+  'mental-armor': { protects: 'mental' },
 };
 
 rmSync(`${PACK}/content/super-powers`, { recursive: true, force: true });
@@ -394,11 +402,14 @@ for (const [name, family, rank, base, perUnit, _unit, o = {}] of POWERS) {
   if (o.divisor) fields.divisor = o.divisor;
   if (o.none) fields.priceGiven = false;
   Object.assign(fields, ATTACKS[id] ?? {});
+  const description = describe(o.heading ?? name);
+  // "Needs concentration": active while the hero concentrates.
+  if (/needs\s+concentration|concentration\s+for/i.test(description)) fields.concentration = true;
   const item = { id: `super-powers.${id}`, type: 'power', fields };
   if (o.effects) item.effects = o.effects;
   writeFileSync(`${PACK}/content/super-powers/${id}.yaml`, stringify(item, { lineWidth: 0 }));
   texts[`super-powers.${id}.name`] = name;
-  texts[`super-powers.${id}.description`] = describe(o.heading ?? name);
+  texts[`super-powers.${id}.description`] = description;
 }
 for (const [id, name, kind, price, o, description] of TRAITS) {
   const fields = { kind };

@@ -32,6 +32,12 @@ contentTypes:
       dmax: { type: integer, default: 0, min: 0 }
       defense: { type: enum, values: [none, physical, mental], default: none }
       damageKind: { type: enum, values: [physical, psychical], default: physical }
+      # A power that needs concentration (only a Reflex Dodge beside it): on while the hero
+      # concentrates. A regeneration's damage recovered each round.
+      concentration: { type: boolean, default: false }
+      regenerates: { type: enum, values: [none, physical, psychical], default: none }
+      # A protection hero-take-damage applies: a force field (when on), absorption, mental armor.
+      protects: { type: enum, values: [none, field, absorption, mental], default: none }
     state:
       # The intensity bought, the attributes' modifier (summed), and what the power is chosen for
       # (a sense, a characteristic, a kind of matter, a set price…).
@@ -41,6 +47,12 @@ contentTypes:
       # A price added to the table's, outside the modifier: the power a damage zone releases, a
       # shape change's forms, a third of a duplicate's cost; the whole price where none is given.
       price: { type: integer, default: 0, min: 0 }
+      # On, for a power that needs concentration.
+      active: { type: boolean, default: false }
+      # Absorption: the damage absorbed (every 10 a temporary power point, at most the units),
+      # and the rounds (3 s) left of the 15 minutes its points last, counted from the last one.
+      absorbed: { type: integer, default: 0, min: 0 }
+      absorbedRounds: { type: integer, default: 0, min: 0 }
     computed:
       cost:
         type: integer
@@ -63,6 +75,13 @@ contentTypes:
           weaponBonus: item.damagePerUnit * self.units
           melee: "item.attack == 'cco'"
           dmax: item.dmax
+      - use: switch-power
+        available: item.concentration
+      - use: regenerate
+        available: "item.regenerates != 'none'"
+        params:
+          points: self.units
+          kind: item.regenerates
 
   # An advantage or a disadvantage: its price (a variable one's is the copy's, from minPrice to
   # maxPrice; a limited secondary characteristic's 5 × (8 − the limit)). An advantage costs hero
@@ -109,6 +128,11 @@ constraints:
   - id: hero-points-within-budget
     check: '!character.creating || supers.remaining >= 0'
     data: {}
+  # A power kept on by concentration goes off on unconsciousness, death or confusion.
+  - id: concentration-ends
+    copies: { type: power }
+    check: '!self.active || !(state.unconscious || state.dead || state.confused || state.fainted)'
+    data: {}
   # A power takes no more units than it allows.
   - id: super-power-units
     copies: { type: power }
@@ -116,6 +140,30 @@ constraints:
     data: {}
 
 fields:
+  # The powers on by concentration.
+  supers.concentrating:
+    { type: integer, formula: "countCopies(copy.type == 'power' && copy.state.active)" }
+  # The protections: a force field's on, the damage absorbed per attack, mental armor.
+  supers.field:
+    type: integer
+    formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.protects == 'field' && copy.state.active)"
+  supers.absorbs:
+    type: integer
+    formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.protects == 'absorption')"
+  supers.mentalArmor:
+    type: integer
+    formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.protects == 'mental')"
+  # Absorption's temporary power points: 1 every 10 damage absorbed, at most its units.
+  supers.powerPoints:
+    type: integer
+    formula: "sumCopies(min(copy.state.units, copy.state.absorbed / 10), copy.type == 'power' && copy.fields.protects == 'absorption')"
+  # The damage regenerated each round.
+  supers.regenPhysical:
+    type: integer
+    formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.regenerates == 'physical')"
+  supers.regenPsychical:
+    type: integer
+    formula: "sumCopies(copy.state.units, copy.type == 'power' && copy.fields.regenerates == 'psychical')"
   # The hero's points (50 as a guide: the referee sets them, with set-hero-points): spent on powers (supers.purchase) and on
   # characteristics and skills (supers.boost). After the creation, all is paid with experience.
   supers.points: { type: integer, input: true, default: 50, min: 0 }
@@ -457,3 +505,206 @@ actions:
       - id: result
         kind: outcome
         result: "'raised'"
+
+  # A power that needs concentration, on or off.
+  - id: switch-power
+    tags: [combat]
+    results: [on, off]
+    steps:
+      - id: switch
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: active, value: '!self.active' }
+      - id: result
+        kind: outcome
+        result: "self.active ? 'off' : 'on'"
+
+  # Concentration: on a strong disturbance (a wound, a grapple), a Mental Resistance roll (Will +
+  # its learning level) keeps the powers on; failed, they all go off. Off at once with lost
+  # (unconsciousness, death, confusion).
+  - id: supers-concentration
+    tags: [check]
+    available: supers.concentrating > 0
+    params:
+      modifier: { type: integer, default: 0 }
+      lost: { type: boolean, default: false }
+    results: [kept, lost]
+    steps:
+      - id: roll
+        kind: action
+        when: '!params.lost'
+        use: degree-roll
+        params:
+          score: 'chars.wil + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.mental-resistance)'
+          modifier: params.modifier
+      - id: off
+        kind: changes
+        when: params.lost || steps.roll.data.degree < 1
+        changes:
+          - {
+              type: setState,
+              copies: { type: power, where: self.active },
+              key: active,
+              value: false,
+            }
+      - id: result
+        kind: outcome
+        result: "params.lost || steps.roll.data.degree < 1 ? 'lost' : 'kept'"
+
+  # Damage taken by a hero (sagas-core's take-damage, after the protections): a force field on
+  # stops ranged physical damage up to its protection and breaks (goes off) when more gets through
+  # (it has 1 Physical Hit Point; not in close combat); mental armor removes a mental attack's
+  # damage up to its units; absorption takes physical damage up to its units per attack, every 10
+  # a temporary power point for 15 minutes. The rest is taken with the hero's own armor.
+  - id: hero-take-damage
+    tags: [health]
+    params:
+      kind: { type: enum, values: [physical, psychical] }
+      amount: { type: integer, min: 0 }
+      stun: { type: boolean, default: false }
+      armorPiercing: { type: integer, default: 0, min: 0 }
+      ignoreArmor: { type: boolean, default: false }
+      bullets: { type: boolean, default: false }
+      # A close combat attack (the force field doesn't protect), a mental attack (mental armor).
+      melee: { type: boolean, default: false }
+      mental: { type: boolean, default: false }
+    results: [taken, shock-failed, protected]
+    steps:
+      - id: field
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              field: "params.kind == 'physical' && !params.melee && !params.mental ? min(params.amount, supers.field) : 0"
+              broken: "params.kind == 'physical' && !params.melee && !params.mental && supers.field > 0 && params.amount > supers.field"
+      - id: mental
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mental: 'params.mental ? min(params.amount - flags.field, supers.mentalArmor) : 0'
+              absorbed: "params.kind == 'physical' && !params.mental ? min(params.amount - flags.field, supers.absorbs) : 0"
+      - id: rest
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rest: params.amount - flags.field - flags.mental - flags.absorbed
+      - id: protections
+        kind: changes
+        changes:
+          - type: setState
+            when: flags.broken
+            copies: { type: power, where: item.protects == 'field' && self.active }
+            key: active
+            value: false
+          - type: adjustState
+            when: flags.absorbed > 0
+            copies: { type: power, where: item.protects == 'absorption' }
+            limit: 1
+            key: absorbed
+            by: flags.absorbed
+          - type: setState
+            when: flags.absorbed > 0
+            copies: { type: power, where: item.protects == 'absorption' }
+            limit: 1
+            key: absorbedRounds
+            value: 300
+      - id: take
+        kind: action
+        when: flags.rest > 0
+        use: take-damage
+        params:
+          kind: params.kind
+          amount: flags.rest
+          stun: params.stun
+          armorPiercing: params.armorPiercing
+          ignoreArmor: params.ignoreArmor
+          bullets: params.bullets
+      - id: result
+        kind: outcome
+        result: "flags.rest > 0 ? steps.take.result : 'protected'"
+        data:
+          field: flags.field
+          broken: flags.broken
+          mental: flags.mental
+          absorption: flags.absorbed
+          rest: flags.rest
+          # sagas-core's take-damage: the damage after the hero's own armor, what it absorbed.
+          amount: 'flags.rest > 0 ? steps.take.data.amount : 0'
+          absorbed: 'flags.rest > 0 ? steps.take.data.absorbed : 0'
+
+  # Time passes (rounds of 3 s): regeneration recovers its points each round, and absorption's
+  # temporary power points run out 15 minutes after the last damage absorbed.
+  - id: supers-rounds-pass
+    tags: [health]
+    params:
+      rounds: { type: integer, default: 1, min: 1 }
+    results: [passed]
+    steps:
+      - id: physical
+        kind: action
+        when: supers.regenPhysical > 0
+        use: regenerate
+        params: { points: supers.regenPhysical * params.rounds, kind: "'physical'" }
+      - id: psychical
+        kind: action
+        when: supers.regenPsychical > 0
+        use: regenerate
+        params: { points: supers.regenPsychical * params.rounds, kind: "'psychical'" }
+      - id: absorption
+        kind: changes
+        changes:
+          - type: setState
+            copies:
+              {
+                type: power,
+                where: self.absorbedRounds > 0 && self.absorbedRounds <= params.rounds,
+              }
+            key: absorbed
+            value: 0
+          - type: adjustState
+            copies: { type: power, where: self.absorbedRounds > 0 }
+            key: absorbedRounds
+            by: -min(self.absorbedRounds, params.rounds)
+      - id: result
+        kind: outcome
+        result: "'passed'"
+        data:
+          {
+            rounds: params.rounds,
+            physical: supers.regenPhysical * params.rounds,
+            psychical: supers.regenPsychical * params.rounds,
+          }
+
+  # Regeneration, each round alive: its points of damage recovered, injuries first, then stun.
+  - id: regenerate
+    tags: [health]
+    params:
+      points: { type: integer, min: 0 }
+      kind: { type: enum, values: [physical, psychical] }
+    results: [regenerated]
+    steps:
+      - id: heal
+        kind: changes
+        changes:
+          - type: adjust
+            when: "params.kind == 'physical'"
+            field: injury.physical
+            by: -min(injury.physical, params.points)
+          - type: adjust
+            when: "params.kind == 'physical'"
+            field: stun.physical
+            by: -min(stun.physical, max(0, params.points - injury.physical))
+          - type: adjust
+            when: "params.kind == 'psychical'"
+            field: injury.psychical
+            by: -min(injury.psychical, params.points)
+          - type: adjust
+            when: "params.kind == 'psychical'"
+            field: stun.psychical
+            by: -min(stun.psychical, max(0, params.points - injury.psychical))
+      - id: result
+        kind: outcome
+        result: "'regenerated'"
+        data: { points: params.points }

@@ -126,3 +126,55 @@ actions.hero-skill-to-zero.name: 'Bring a skill to 0 (advantage)'
 actions.hero-skill-to-zero.results.raised.name: 'Brought to 0'
 actions.hero-skill-to-zero.results.not-enough-points.name: 'Not enough points'
 actions.hero-skill-to-zero.steps.skill.prompt: 'Skill'
+types.power.fields.concentration.name: Needs concentration
+types.power.fields.regenerates.name: Regenerates
+types.power.fields.regenerates.values.none.name: Nothing
+types.power.fields.regenerates.values.physical.name: Physical damage
+types.power.fields.regenerates.values.psychical.name: Psychical damage
+types.power.fields.protects.name: Protects with
+types.power.fields.protects.values.none.name: Nothing
+types.power.fields.protects.values.field.name: A force field (on)
+types.power.fields.protects.values.absorption.name: Absorption
+types.power.fields.protects.values.mental.name: Mental armor
+types.power.state.active.name: On
+types.power.state.absorbed.name: Damage absorbed
+types.power.state.absorbedRounds.name: Rounds left of its power points
+constraints.concentration-ends: A power kept on by concentration goes off on unconsciousness, death or confusion.
+fields.supers.concentrating.name: Powers on by concentration
+fields.supers.field.name: Force field protection
+fields.supers.absorbs.name: Damage absorbed per attack
+fields.supers.mentalArmor.name: Mental armor
+fields.supers.powerPoints.name: Temporary power points (absorption)
+fields.supers.regenPhysical.name: Physical damage regenerated a round
+fields.supers.regenPsychical.name: Psychical damage regenerated a round
+actions.switch-power.name: Switch on or off
+actions.switch-power.results.on.name: 'On'
+actions.switch-power.results.off.name: 'Off'
+actions.supers-concentration.name: Concentration
+actions.supers-concentration.params.modifier.name: Modifier
+actions.supers-concentration.params.lost.name: Lost (unconscious, dead, confused)
+actions.supers-concentration.results.kept.name: Kept
+actions.supers-concentration.results.lost.name: Lost
+actions.regenerate.name: Regenerate (a round)
+actions.regenerate.params.points.name: Points
+actions.regenerate.params.kind.name: Damage
+actions.regenerate.params.kind.values.physical.name: Physical
+actions.regenerate.params.kind.values.psychical.name: Psychical
+actions.regenerate.results.regenerated.name: Regenerated
+actions.hero-take-damage.name: Take damage
+actions.hero-take-damage.params.kind.name: Damage
+actions.hero-take-damage.params.kind.values.physical.name: Physical
+actions.hero-take-damage.params.kind.values.psychical.name: Psychical
+actions.hero-take-damage.params.amount.name: Amount
+actions.hero-take-damage.params.stun.name: As stun
+actions.hero-take-damage.params.armorPiercing.name: Armor piercing
+actions.hero-take-damage.params.ignoreArmor.name: Ignores armor
+actions.hero-take-damage.params.bullets.name: Bullets or impact
+actions.hero-take-damage.params.melee.name: Close combat
+actions.hero-take-damage.params.mental.name: A mental attack
+actions.hero-take-damage.results.taken.name: Taken
+actions.hero-take-damage.results.shock-failed.name: Shock failed
+actions.hero-take-damage.results.protected.name: Stopped by the protections
+actions.supers-rounds-pass.name: Rounds pass
+actions.supers-rounds-pass.params.rounds.name: Rounds (3 s)
+actions.supers-rounds-pass.results.passed.name: Passed

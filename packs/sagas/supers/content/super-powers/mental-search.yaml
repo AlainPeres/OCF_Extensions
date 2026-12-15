@@ -5,3 +5,4 @@ fields:
   rank: intermediate
   base: 10
   perUnit: 1
+  concentration: true

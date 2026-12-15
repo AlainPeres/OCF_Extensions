@@ -4,3 +4,4 @@ fields:
   family: protection
   rank: minor
   perUnit: 1
+  protects: mental
