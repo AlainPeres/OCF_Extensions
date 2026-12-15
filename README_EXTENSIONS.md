@@ -876,6 +876,32 @@ oneself when told, a spell that lasts its duration on the TU in rounds, with its
 costs max(1, −R) D6\* of psychic damage, half of it as stun. `end-spell` and `magic-rounds-pass`
 end the lasting spells.
 
+What the spells do on the sheet while they last:
+
+- **Blades** (fire, ice, light, cold): the blade is a weapon of the pack (`weapons.magic-*`, the
+  Sword skill, +12, DMAX 4; the ice blade with armor piercing 1), put in hand when the spell is
+  kept and taken away when it ends. The supplement gives no figure for the light and cold blades:
+  +12 like the others.
+- **Fire and cold armor** (`reflects`): a close combat attacker takes double the damage it dealt.
+  **Magical protection** (`barrier`): a barrier of the intensity's points (8 at the start), used
+  up by the damage; the spell ends when it is empty. Both go through `mage-take-damage`, then
+  `sagas-core`'s `take-damage`.
+- **Stone and metal body** (`mass` ×8 and ×10): STR and END adapted to the mass, read on the TU as
+  for the supers' alterations, with their armor. **Enlarge**: height ×2 and mass ×8 a degree (up
+  to VI), STR and END adapted; **shrink**: height ÷2 a degree, reported only. The supplement gives
+  no figure for either: this scale is the supers' growth.
+- **Secondary characteristics raised**: 5 + 5 × R points spread on CCO, RCO, INI and SPD
+  (`spread-secondary`, 1 a +1); **lowered**: the points a target loses are reported.
+- **Shapeshifting into anything**: 10 + 10 × R modification points (`shape-change`): STR, AGI,
+  SPD, END and INS (the old FOR, MAN, DEP, SAN and END, PER) 1 a +1, armor 1 a point, flight 10,
+  water breathing 5, fast swimming 2, jump 5, a natural melee weapon 1 a +1 (4D), a ranged one 2 a
+  +1. The supplement gives no price for the characteristics: 1 a +1.
+- **Materialization and nightmare** (`creature`): the creature's characteristics, the magician's
+  - 5 + 5 × R, with no skills, are reported.
+- **Resisting a spell** (`resist-spell`): Mental or Physical Resistance; the degree must reach
+  the spell's R (and I), and against an intensity (Magical Death) the degree of a roll under the
+  intensity's score.
+
 ### Not yet modelled (psionics, magic and supers)
 
 The ranges and areas read on the TU are shown by the sheet, not computed by the pack; homunculi,
@@ -886,9 +912,10 @@ object creation, conjuration, poison, the transformations, invisibility, intangi
 change, imitation, duplication, the damage zone, specific protection and the resistances (vacuum,
 air, sleep, aging) are described, not applied; the movement and detection powers are read on the
 TU, not applied. A body alteration on raises STR, END and SPD, so an experience raise priced while
-it is on is priced at the altered value. Magic: the spells are described, not applied, beyond
-their damage, healing and armor (transformations, illusions, conjurations, detections, the mind's
-spells, metamagic), and so are rituals' own times.
+it is on is priced at the altered value; so does a lasting spell. Magic: the spells are described,
+not applied, beyond those above (shapeshifting into an animal or an object, polymorphing another,
+illusions, conjurations and elementals, detections, the mind's spells, dispelling and returning a
+spell), and so are rituals' own times; a materialized creature is not a sheet of its own.
 
 ## The SagaS tools
 
@@ -959,7 +986,11 @@ Play's Magic section lists the spells of the domains bought (those written first
 −15), cast with `cast-spell` and the options (prepared, touch, +5 range, duration, intensity or
 area, it lasts, healing on oneself), each with its +1 (`improve-spell`, greyed for a non-natural
 domain without the Trainer box); a domain is bought and a spell written with experience points;
-the lasting spells show their rounds left, ended by End or by Rounds pass (Health, Time).
+the lasting spells show their rounds left, ended by End or by Rounds pass (Health, Time), with
+what they add, a barrier's points left, and the points to spread of a secondary characteristics
+spell or a shape (Spread, Shape). A blade appears in Gear and attacks like a sword. For a mage,
+Health's Take damage has Close combat (a returning armor) and goes through the magical protection,
+and the Resist row becomes Resist a spell, with the intensity to reach.
 
 The random character follows the universe: a psion keeps three tenths of the points for 1 to 3
 powers (`learn-psi-power`) and raises them with what is left; a mage keeps as much for 1 or 2
