@@ -3,3 +3,9 @@ type: psiEffect
 fields:
   power: psi-powers.unity-of-body
   modifier: -1
+  armor: 2
+effects:
+  - id: armor
+    target: sagas-core:protection
+    op: add
+    value: floor(self.score / 2)

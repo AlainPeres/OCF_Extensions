@@ -69,3 +69,37 @@ actions.psi-concentration.results.lost.name: Lost
 actions.psi-rounds-pass.name: Rounds pass
 actions.psi-rounds-pass.params.rounds.name: Rounds (3 s)
 actions.psi-rounds-pass.results.passed.name: Passed
+types.psiEffect.fields.heals.name: Heals the psion
+types.psiEffect.fields.heals.values.none.name: '—'
+types.psiEffect.fields.heals.values.round.name: A point a round while active
+types.psiEffect.fields.heals.values.dice.name: N D6* at once
+types.psiEffect.fields.heals.values.all.name: All the physical damage
+types.psiEffect.fields.armor.name: Armor while active (the score divided by)
+types.psiEffect.fields.proof.name: Not subject to armor piercing
+types.psiEffect.fields.wall.name: Opposes a psionic attack
+types.psiEffect.fields.wall.values.none.name: '—'
+types.psiEffect.fields.wall.values.wall.name: Psi wall
+types.psiEffect.fields.wall.values.rebound.name: Rebound
+types.psiEffect.fields.wall.values.ricochet.name: Ricochet
+types.psiEffect.fields.nullField.name: A null field while active
+types.psiEffect.fields.nullField.values.none.name: '—'
+types.psiEffect.fields.nullField.values.all.name: The psion too
+types.psiEffect.fields.nullField.values.others.name: Sparing the psion
+fields.psi.inNullField.name: In one's own null field (-II)
+fields.psi.regenerates.name: Regeneration kept active
+actions.use-psi-effect.params.nullField.name: In a null field (-II)
+actions.psi-defend.name: Psionic defense
+actions.psi-defend.params.mode.name: With
+actions.psi-defend.params.mode.values.parry.name: A parry (a psionic power)
+actions.psi-defend.params.mode.values.wall.name: Psi wall (+I)
+actions.psi-defend.params.mode.values.rebound.name: Rebound (0)
+actions.psi-defend.params.mode.values.ricochet.name: Ricochet (-I)
+actions.psi-defend.params.attack.name: The attack's R
+actions.psi-defend.params.modifier.name: Modifier
+actions.psi-defend.params.nullField.name: In a null field (-II)
+actions.psi-defend.steps.power.prompt: Defend with which power?
+actions.psi-defend.results.stopped.name: Stopped
+actions.psi-defend.results.rebounded.name: Sent back
+actions.psi-defend.results.redirected.name: Redirected
+actions.psi-defend.results.hit.name: Not stopped
+actions.psi-defend.results.too-hard.name: Too hard

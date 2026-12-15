@@ -31,6 +31,16 @@ contentTypes:
       multiple: { type: boolean, default: false }
       area: { type: boolean, default: false }
       precise: { type: boolean, default: false }
+      # What it does on the sheet (psionics-import.mjs): heals the psion (a point a round while
+      # active, stun first: round; N D6* at once: dice; all: all), adds the skill's score / armor
+      # to the protection while active (proof: armor piercing doesn't count), opposes a direct
+      # psionic attack (a Mental Barrier effect: psi-defend), or gives -II to any psionic
+      # activity while active (a null field: the psion's own too, all, or not, others).
+      heals: { type: enum, values: [none, round, dice, all], default: none }
+      armor: { type: integer, default: 0, min: 0 }
+      proof: { type: boolean, default: false }
+      wall: { type: enum, values: [none, wall, rebound, ricochet], default: none }
+      nullField: { type: enum, values: [none, all, others], default: none }
     # A copy is a lasting effect (section 2.3): its degree R, the score it was activated at (its
     # range and duration on the TU), the variant used, and the rounds (3 s) left of its duration
     # on the TU; 0 for an effect kept active while the psion concentrates instead.
@@ -53,6 +63,18 @@ constraints:
 fields:
   # The lasting effects (copies of their effects): all, and those kept by concentration.
   psi.active: { type: integer, formula: "countCopies(copy.type == 'psiEffect')" }
+  # A null field of the psion's own that affects them (-II to any psionic activity).
+  psi.inNullField:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'psiEffect' && copy.fields.nullField == 'all') > 0",
+    }
+  # Healing a point a round while kept active (Regeneration).
+  psi.regenerates:
+    {
+      type: integer,
+      formula: "countCopies(copy.type == 'psiEffect' && copy.fields.heals == 'round')",
+    }
   psi.concentrating:
     { type: integer, formula: "countCopies(copy.type == 'psiEffect' && copy.state.rounds == 0)" }
   # The creation points spent buying powers (5 or 10 each); after the creation, a power is paid
@@ -160,6 +182,8 @@ actions:
       focus: { type: boolean, default: false }
       shifts: { type: integer, default: 0, min: 0, max: 3 }
       modifier: { type: integer, default: 0, min: -4, max: 4 }
+      # In a null field (-II), besides one of the psion's own that affects them.
+      nullField: { type: boolean, default: false }
       # A lasting effect that works (section 2.3): kept active while the psion concentrates
       # (sustain), or for its duration on the TU at the score (+5 a shift), counted in rounds.
       sustain: { type: boolean, default: false }
@@ -196,7 +220,7 @@ actions:
               modifier: >-
                 (params.precise ? min(steps.effect.item.modifier, 0) - 1 : steps.effect.item.modifier)
                   - (params.variant == 'individual' ? 0 : 1) - params.shifts + (params.focus ? 1 : 0)
-                  + params.modifier
+                  + params.modifier - (params.nullField || psi.inNullField ? 2 : 0)
       - id: tooHard
         kind: outcome
         when: flags.modifier < -2
@@ -234,6 +258,32 @@ actions:
                 ? (flags.score <= 0 ? -10 : flags.score >= 40 ? 90 + 5 * (flags.score - 40)
                   : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][flags.score])
                 : 0
+      # Self-healing: N D6* of physical damage recovered, injuries first; total self-healing: all.
+      - id: heal
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.heals == 'dice'"
+        parts:
+          - dice: '(steps.roll.bandValue)d6!'
+      - id: healed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              healed: >-
+                steps.roll.bandValue < 1 ? 0
+                  : steps.effect.item.heals == 'all' ? injury.physical + stun.physical
+                  : steps.effect.item.heals == 'dice' ? min(injury.physical + stun.physical, steps.heal.total)
+                  : 0
+      - id: recover
+        kind: changes
+        when: flags.healed > 0
+        changes:
+          - type: adjust
+            field: sagas-core:injury.physical
+            by: -min(injury.physical, flags.healed)
+          - type: adjust
+            field: sagas-core:stun.physical
+            by: -min(stun.physical, max(0, flags.healed - injury.physical))
       - id: keep
         kind: changes
         when: (params.sustain || params.timed) && steps.roll.bandValue >= 1
@@ -259,6 +309,8 @@ actions:
           modifier: flags.modifier
           damage: 'has(steps.damage) ? max(0, steps.damage.total) * (params.precise ? 2 : 1) : 0'
           backlash: 'has(steps.backlash) ? steps.backlash.total : 0'
+          healed: flags.healed
+          nullField: params.nullField || psi.inNullField
 
   # An active effect ends: the psion stops concentrating on it.
   - id: end-psi-effect
@@ -305,7 +357,7 @@ actions:
   # end; those kept by concentration go on.
   - id: psi-rounds-pass
     tags: [psi]
-    available: psi.active > psi.concentrating
+    available: psi.active > 0
     params:
       rounds: { type: integer, default: 1, min: 1 }
     results: [passed]
@@ -316,9 +368,24 @@ actions:
           - when: true
             flags:
               ended: "countCopies(copy.type == 'psiEffect' && copy.state.rounds > 0 && copy.state.rounds <= params.rounds)"
+      # Regeneration kept active: a point a round, stun first, then injuries.
+      - id: regen
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              regen: 'psi.regenerates > 0 ? min(stun.physical + injury.physical, params.rounds) : 0'
       - id: pass
         kind: changes
         changes:
+          - {
+              type: adjust,
+              field: sagas-core:stun.physical,
+              by: '-min(stun.physical, flags.regen)',
+            }
+          - type: adjust
+            field: sagas-core:injury.physical
+            by: -min(injury.physical, max(0, flags.regen - stun.physical))
           - type: removeItem
             copies: { type: psiEffect, where: self.rounds > 0 && self.rounds <= params.rounds }
           - type: adjustState
@@ -328,4 +395,75 @@ actions:
       - id: result
         kind: outcome
         result: "'passed'"
-        data: { rounds: params.rounds, ended: flags.ended }
+        data: { rounds: params.rounds, ended: flags.ended, regenerated: flags.regen }
+
+  # Defending against a direct psionic attack (section 2.8), as a defensive action: a parry with
+  # any psionic power held, or a Mental Barrier effect (Psi wall +I, Rebound 0: sent back,
+  # Ricochet -I: redirected within range). The roll is the activation roll at the power's score;
+  # its R at least the attack's R stops the attack.
+  - id: psi-defend
+    tags: [check, psi]
+    available: '!character.creating'
+    params:
+      mode: { type: enum, values: [parry, wall, rebound, ricochet], default: parry }
+      # The attack's R (its degree of success).
+      attack: { type: integer, default: 1, min: 0 }
+      modifier: { type: integer, default: 0, min: -4, max: 4 }
+      nullField: { type: boolean, default: false }
+    results: [stopped, rebounded, redirected, hit, too-hard]
+    steps:
+      - id: power
+        kind: choice
+        options:
+          copies:
+            type: sagas-core:skill
+            where: "'psi' in item.tags && (params.mode == 'parry' || item.id == @psi-powers.mental-barrier)"
+        recommend: options[0]
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: >-
+                (steps.power.item.characteristic == @chars.pre ? chars.pre : steps.power.item.characteristic == @chars.wil ? chars.wil
+                  : steps.power.item.characteristic == @chars.end ? chars.end : steps.power.item.characteristic == @chars.wit ? chars.wit
+                  : chars.ins) + steps.power.self.learning
+              modifier: >-
+                (params.mode == 'wall' ? 1 : params.mode == 'ricochet' ? -1 : 0) + params.modifier
+                  - (params.nullField || psi.inNullField ? 2 : 0)
+      - id: tooHard
+        kind: outcome
+        when: flags.modifier < -2
+        result: "'too-hard'"
+        data: { modifier: flags.modifier, score: flags.score }
+      - id: roll
+        kind: roll
+        tags: [psi]
+        better: low
+        bands: psi
+        parts:
+          - dice: 2d6!
+      - id: backlash
+        kind: roll
+        when: steps.roll.bandValue < 0
+        parts:
+          - dice: '(-steps.roll.bandValue)d6!'
+      - id: hurt
+        kind: action
+        when: steps.roll.bandValue < 0
+        use: take-damage
+        params:
+          kind: "'psychical'"
+          amount: steps.backlash.total
+      - id: result
+        kind: outcome
+        result: >-
+          steps.roll.bandValue >= 1 && steps.roll.bandValue >= params.attack
+            ? (params.mode == 'rebound' ? 'rebounded' : params.mode == 'ricochet' ? 'redirected' : 'stopped')
+            : 'hit'
+        data:
+          degree: steps.roll.bandValue
+          attack: params.attack
+          score: flags.score
+          modifier: flags.modifier
+          backlash: 'has(steps.backlash) ? steps.backlash.total : 0'

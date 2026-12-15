@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.null-field
   modifier: 0
+  nullField: others

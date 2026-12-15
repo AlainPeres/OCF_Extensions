@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.purity-of-body
   modifier: -1
+  heals: dice

@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.mental-barrier
   modifier: 0
+  wall: rebound

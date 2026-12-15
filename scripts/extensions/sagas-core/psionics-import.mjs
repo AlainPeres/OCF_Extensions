@@ -56,6 +56,39 @@ const POWERS = {
 // degree of success: 1 or 2), b (the effect bonus on the TU line of the skill is added), k
 // (psychical damage), s (stun, or 'either'), m (a multiple variant at a further -I), a (an area
 // variant at -I), p (a precise variant at -I).
+// What some effects do on the sheet. heals: the psion recovers physical damage, a point a round
+// while it is kept active (round: stun first), N D6* at once (dice), or all of it (all). armor:
+// while active, the skill's score / armor added to the protection (and no armor piercing: proof).
+// wall: a Mental Barrier effect used to oppose a direct psionic attack (psi-defend). nullField:
+// while active, -II to any psionic activity, the psion's own (all) or not (others).
+const PLAY = {
+  regeneration: { fields: { heals: 'round' } },
+  'self-healing': { fields: { heals: 'dice' } },
+  'total-self-healing': { fields: { heals: 'all' } },
+  'iron-body': { fields: { armor: 3 }, effects: armorEffects(3) },
+  'diamond-body': { fields: { armor: 2 }, effects: armorEffects(2) },
+  'flower-body': { fields: { armor: 2, proof: true }, effects: armorEffects(2, true) },
+  'psi-wall': { fields: { wall: 'wall' } },
+  rebound: { fields: { wall: 'rebound' } },
+  ricochet: { fields: { wall: 'ricochet' } },
+  'null-field': { fields: { nullField: 'all' } },
+  'null-field-sparing': { fields: { nullField: 'others' } },
+};
+function armorEffects(divisor, proof = false) {
+  const effects = [
+    {
+      id: 'armor',
+      target: 'sagas-core:protection',
+      op: 'add',
+      value: `floor(self.score / ${divisor})`,
+    },
+  ];
+  // Not subject to armor piercing: a resilience above any piercing (4 halvings at most).
+  if (proof)
+    effects.push({ id: 'proof', target: 'sagas-core:armor.resilient', op: 'add', value: 4 });
+  return effects;
+}
+
 const EFFECTS = {
   'Clouding the Mind': [['daze', 'Daze', 0, { r: 'mental', m: 1, a: 1 }]],
   Influence: [
@@ -307,10 +340,12 @@ for (const d of DISCIPLINES) {
       if (o.m) fields.multiple = true;
       if (o.a) fields.area = true;
       if (o.p) fields.precise = true;
+      Object.assign(fields, PLAY[eid]?.fields ?? {});
       write(`${PACK}/content/psi-effects/${eid}.yaml`, {
         id: `psi-effects.${eid}`,
         type: 'psiEffect',
         fields,
+        ...(PLAY[eid]?.effects ? { effects: PLAY[eid].effects } : {}),
       });
       const display = name.charAt(0).toUpperCase() + name.slice(1);
       texts[`psi-effects.${eid}.name`] =
