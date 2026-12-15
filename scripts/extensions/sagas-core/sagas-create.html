@@ -471,6 +471,7 @@
               <select id="universe">
                 <option value="core">SagaS</option>
                 <option value="psionics">SagaS Psionics</option>
+                <option value="magic">SagaS Magic</option>
                 <option value="supers">SagaS Supers</option>
               </select></label
             >
@@ -536,6 +537,45 @@
                 </tr>
               </thead>
               <tbody id="skills"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="secMagic" hidden>
+          <h2>
+            Magic
+            <small
+              >a domain costs 10 points natural (learned by instinct), 5 otherwise (raised only with
+              a trainer after the creation); its spells start at −15, then are raised as skills;
+              metamagic comes with the first domain</small
+            >
+          </h2>
+          <div class="filters">
+            <select id="magDomain" title="A domain not bought"></select>
+            <label title="Natural: 10 points, spells learned by instinct"
+              ><input type="checkbox" id="magNatural" /> natural</label
+            >
+            <button id="magBuy" class="small">Buy</button>
+            <select id="magSpell" title="A spell of a domain bought, not written yet"></select>
+            <button id="magLearn" class="small">Write</button>
+            <span class="muted" id="magInfo"></span>
+          </div>
+          <div id="magDomains" class="muted" style="margin: 4px 0"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Spell</th>
+                  <th class="num" title="Difficulty, subtracted when casting">Diff.</th>
+                  <th>Char.</th>
+                  <th class="num">Initial</th>
+                  <th class="num">Learning</th>
+                  <th class="num">Total</th>
+                  <th>Grade</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="magSpells"></tbody>
             </table>
           </div>
         </section>
@@ -942,6 +982,7 @@
         }
         renderSkills();
         renderPsionics();
+        renderMagic();
         renderSupers();
         renderGear();
       }
@@ -982,11 +1023,19 @@
       }
       // The universes are separate: one add-on pack at most, the other's copies and values taken
       // out (after asking).
-      const universeOf = () => (isPsi() ? 'psionics' : isSup() ? 'supers' : 'core');
+      const universeOf = () =>
+        isPsi() ? 'psionics' : isMag() ? 'magic' : isSup() ? 'supers' : 'core';
       function setUniverse(u) {
         const now = universeOf();
         if (u === now) return;
-        const leaving = now === 'psionics' ? PSI() : now === 'supers' ? SUP() : undefined;
+        const leaving =
+          now === 'psionics'
+            ? PSI()
+            : now === 'magic'
+              ? MAG()
+              : now === 'supers'
+                ? SUP()
+                : undefined;
         if (leaving) {
           const held = ch.features.some((f) => f.item.startsWith(`${leaving}:`));
           if (
@@ -994,7 +1043,9 @@
             !confirm(
               now === 'psionics'
                 ? 'The psionic powers are taken out. Go on?'
-                : 'The super powers and the advantages and disadvantages are taken out. Go on?',
+                : now === 'magic'
+                  ? 'The magic domains and spells are taken out. Go on?'
+                  : 'The super powers and the advantages and disadvantages are taken out. Go on?',
             )
           ) {
             $('universe').value = now;
@@ -1008,6 +1059,7 @@
           heroUndo.length = 0;
         }
         if (u === 'psionics') ch.packs.push({ id: PSI(), version: '0.1.0' });
+        if (u === 'magic') ch.packs.push({ id: MAG(), version: '0.1.0' });
         if (u === 'supers') ch.packs.push({ id: SUP(), version: '0.1.0' });
         change();
       }
@@ -1101,6 +1153,152 @@
         for (const f of ch.features) f.state ??= { learning: 0 };
         change();
         toast(`Learned: ${name}`);
+      }
+
+      // --- Magic (packs/sagas/magic) ------------------------------------------------------------
+      // A mage's character names the pack after sagas-core; a copy of each domain bought (natural
+      // or not), its spells written on the sheet as skills learned apart, raised from -15.
+      const MAG = () => D.magic.pack;
+      const isMag = () => ch.packs.some((p) => p.id === MAG());
+      const magSpell = (id) => D.magic.spells.find((s) => s.id === id);
+      const magInfo = (spellId) => D.magic.infos.find((i) => i.fields.spell === spellId);
+      const magDomainOf = (spellId) =>
+        D.magic.domains.find((d) => d.fields.spells.includes(spellId));
+      const magDomainsHeld = () =>
+        ch.features.filter((f) => D.magic.domains.some((d) => d.id === f.item));
+      const magSpellsHeld = () => ch.features.filter((f) => magSpell(f.item));
+      // What the domains bought cost (10 natural, 5 otherwise); metamagic is free.
+      function repriceMagic() {
+        const total = magDomainsHeld()
+          .filter((f) => !D.magic.domains.find((d) => d.id === f.item)?.fields.free)
+          .reduce((s, f) => s + (f.state?.natural ? 10 : 5), 0);
+        if (total) ch.values[`${MAG()}:magic.purchase`] = total;
+        else delete ch.values[`${MAG()}:magic.purchase`];
+      }
+      function renderMagic() {
+        const on = isMag();
+        $('secMagic').hidden = !on;
+        if (!on) return;
+        const held = new Set(ch.features.map((f) => f.item));
+        const open = D.magic.domains.filter((d) => !d.fields.free && !held.has(d.id));
+        const dSel = $('magDomain');
+        const dWas = dSel.value;
+        dSel.innerHTML = open.length
+          ? open
+              .map(
+                (d) =>
+                  `<option value="${esc(d.id)}" title="${esc(d.description)}">${esc(d.name)} (${esc(charName(d.fields.characteristic))})</option>`,
+              )
+              .join('')
+          : '<option value="">— all bought</option>';
+        if (open.some((d) => d.id === dWas)) dSel.value = dWas;
+        $('magBuy').disabled = !open.length;
+        $('magBuy').textContent = `Buy (${$('magNatural').checked ? 10 : 5} pts)`;
+        // The domains bought: a click on × takes one out, with its spells.
+        const box = $('magDomains');
+        box.replaceChildren();
+        for (const f of magDomainsHeld()) {
+          const d = D.magic.domains.find((x) => x.id === f.item);
+          const span = document.createElement('span');
+          span.className = 'badge';
+          span.style.marginRight = '6px';
+          span.textContent = `${d.name}${d.fields.free ? ' (all)' : f.state?.natural ? ' · natural' : ''}`;
+          if (!d.fields.free) {
+            const rm = Object.assign(document.createElement('button'), {
+              className: 'small',
+              textContent: '×',
+              title: 'Take the domain out, with its spells (its price is given back)',
+            });
+            rm.onclick = () => {
+              ch.features = ch.features.filter((x) => x !== f && !d.fields.spells.includes(x.item));
+              // Metamagic goes with the last domain.
+              if (
+                !magDomainsHeld().some(
+                  (x) => !D.magic.domains.find((y) => y.id === x.item)?.fields.free,
+                )
+              )
+                ch.features = ch.features.filter(
+                  (x) => !D.magic.domains.some((y) => y.id === x.item),
+                );
+              repriceMagic();
+              change();
+            };
+            span.append(' ', rm);
+          }
+          box.append(span);
+        }
+        // The spells of the domains held, not written yet.
+        const domainIds = new Set(magDomainsHeld().map((f) => f.item));
+        const can = D.magic.spells.filter(
+          (s) => !held.has(s.id) && domainIds.has(magDomainOf(s.id)?.id),
+        );
+        const sSel = $('magSpell');
+        const sWas = sSel.value;
+        sSel.innerHTML = can.length
+          ? can
+              .map((s) => {
+                const i = magInfo(s.id)?.fields ?? {};
+                return `<option value="${esc(s.id)}" title="${esc(magInfo(s.id)?.description ?? '')}">${esc(s.name)} (${i.difficulty ?? 0})${i.ritual ? ' · ritual' : ''}</option>`;
+              })
+              .join('')
+          : '<option value="">— none</option>';
+        if (can.some((s) => s.id === sWas)) sSel.value = sWas;
+        $('magLearn').disabled = !can.length;
+        const body = $('magSpells');
+        body.replaceChildren();
+        for (const feat of magSpellsHeld()) {
+          const s = magSpell(feat.item);
+          const info = magInfo(s.id);
+          feat.state ??= { learning: -15 };
+          const base = s.fields.base ?? -15;
+          const tr = document.createElement('tr');
+          tr.className = 'taken';
+          tr.innerHTML = `<td title="${esc(info?.description ?? '')}">${esc(s.name)}${info?.fields.ritual ? ' <span class="muted">(ritual)</span>' : ''}</td><td class="num">${info?.fields.difficulty ?? 0}</td><td>${esc(charName(s.fields.characteristic))}</td><td class="num">${base}</td><td class="num"></td><td class="num" data-total="${esc(feat.id)}"></td><td data-grade="${esc(feat.id)}"></td><td></td>`;
+          tr.children[4].append(
+            stepper(
+              feat.state.learning ?? base,
+              base,
+              (v) => {
+                feat.state.learning = v;
+                change();
+              },
+              nextLearning,
+              prevLearning,
+            ),
+          );
+          const rm = Object.assign(document.createElement('button'), {
+            className: 'small',
+            textContent: '×',
+            title: 'Take the spell off the sheet',
+          });
+          rm.onclick = () => {
+            ch.features = ch.features.filter((f) => f !== feat);
+            change();
+          };
+          tr.children[7].append(rm);
+          body.append(tr);
+        }
+        $('magInfo').textContent = `${magSpellsHeld().length} spell(s), ${
+          ch.values[`${MAG()}:magic.purchase`] ?? 0
+        } points for the domains`;
+      }
+      async function magAct(action, input, done) {
+        const was = ch.creating;
+        // Paid with the creation points: the character is told it is being created.
+        const out = await api('/api/act', {
+          character: { ...ch, creating: true },
+          input: { action: { id: `${MAG()}:${action}` }, ...input },
+        });
+        if (out.result.status !== 'finished')
+          return toast(`Not done: ${JSON.stringify(out.result.errors ?? out.result.status)}`);
+        if (out.result.outcome?.result === 'not-enough-points')
+          return toast(`Not enough points (${out.result.outcome.data?.cost} needed)`);
+        ch = out.character;
+        if (was === undefined) delete ch.creating;
+        else ch.creating = was;
+        for (const f of ch.features) f.state ??= magSpell(f.item) ? { learning: -15 } : {};
+        change();
+        toast(done);
       }
 
       // --- Supers (packs/sagas/supers) ----------------------------------------------------------
@@ -1781,6 +1979,7 @@
           ['Secondary cost', V('points.secondary')],
           ['Skills cost', V('points.skills')],
           ...(isPsi() ? [['Psionic powers learned', V(`${PSI()}:psi.purchase`) ?? 0]] : []),
+          ...(isMag() ? [['Magic domains bought', V(`${MAG()}:magic.purchase`) ?? 0]] : []),
           ...(isSup() ? [["Hero's points left", V(`${SUP()}:supers.remaining`)]] : []),
         ];
         $('summary').innerHTML = rows
@@ -1952,6 +2151,22 @@
         $('universe').onchange = (e) => setUniverse(e.target.value);
         $('psiDiscipline').onchange = () => renderPsiChoices();
         $('psiLearn').onclick = () => learnPsiPower();
+        $('magNatural').onchange = () => renderMagic();
+        $('magBuy').onclick = () =>
+          magAct(
+            'learn-magic-domain',
+            {
+              params: { natural: $('magNatural').checked },
+              answers: [{ option: $('magDomain').value }],
+            },
+            `Bought: ${$('magDomain').selectedOptions[0]?.textContent ?? ''}`,
+          );
+        $('magLearn').onclick = () =>
+          magAct(
+            'learn-spell',
+            { answers: [{ option: $('magSpell').value }] },
+            `Written: ${magSpell($('magSpell').value)?.name ?? ''}`,
+          );
         $('supPoints').onchange = (e) => {
           const v = Math.max(0, Number(e.target.value) || 0);
           if (v === 50) delete ch.values[`${SUP()}:supers.points`];

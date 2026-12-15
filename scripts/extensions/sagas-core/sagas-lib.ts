@@ -81,6 +81,49 @@ const psionics = {
   })),
 };
 
+// The magic universe (packs/sagas/magic): its domains, its spells (skills learned apart) and
+// their casting data, the pack's defaults filled in.
+const MAG = 'sagas-magic';
+const magDir = join(packDir, '..', 'magic');
+const magNames = packMessages(MAG) as Record<string, string>;
+const magRead = (folder: string, defaults: Record<string, unknown> = {}) =>
+  readdirSync(join(magDir, 'content', folder))
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => parse(readFileSync(join(magDir, 'content', folder, f), 'utf8')))
+    .map((c) => ({
+      id: `${MAG}:${c.id}`,
+      name: magNames[`${c.id}.name`] ?? c.id,
+      description: magNames[`${c.id}.description`] ?? '',
+      fields: { ...defaults, ...c.fields },
+    }))
+    .toSorted((a, b) => a.name.localeCompare(b.name));
+const magSpells = magRead('spells');
+const magic = {
+  pack: MAG,
+  domains: magRead('domains', { free: false }).map((d) => ({
+    ...d,
+    fields: { ...d.fields, spells: (d.fields.spells as string[]).map((x) => `${MAG}:${x}`) },
+  })),
+  spells: magSpells,
+  infos: magRead('spell-info', {
+    ritual: false,
+    damage: 'none',
+    bonus: 0,
+    dmax: 0,
+    damageKind: 'physical',
+    resistance: 'none',
+    armor: 0,
+    heals: 'none',
+  }).map((i) => ({
+    ...i,
+    fields: {
+      ...i.fields,
+      domain: `${MAG}:${i.fields.domain}`,
+      spell: `${MAG}:${i.fields.spell}`,
+    },
+  })),
+};
+
 // The supers universe (packs/sagas/supers): its powers and its advantages and disadvantages, the
 // pack's defaults filled in where a file doesn't write them.
 const SUP = 'sagas-supers';
@@ -143,6 +186,7 @@ const supers = {
 const createData = {
   pack: PACK,
   psionics,
+  magic,
   supers,
   chars: CHARS.map((c) => ({ key: `chars.${c}`, name: nameOf(`fields.chars.${c}`) })),
   secondary: SECONDARY.map((c) => ({ key: c, name: nameOf(`fields.sec.${c}`) })),
@@ -170,6 +214,7 @@ const createData = {
 const playData = {
   pack: PACK,
   psionics,
+  magic,
   supers,
   chars: CHARS.map((c) => ({ key: `chars.${c}`, name: nameOf(`fields.chars.${c}`) })),
   secondary: SECONDARY.map((c) => ({ key: `sec.${c}`, name: nameOf(`fields.sec.${c}`) })),
@@ -190,6 +235,7 @@ const playData = {
       (i) => [key(i.id), i] as const,
     ),
     ...psiPowers.map((i) => [i.id, i] as const),
+    ...magSpells.map((i) => [i.id, i] as const),
   ]),
   techLevels,
 };
@@ -329,6 +375,51 @@ function randomPsion(points: number, id: string, tl: number): Any {
   return ch;
 }
 
+/** A mage: three tenths of the points kept for 1 to 2 domains (natural or not) and spells of
+ * them, written on the sheet and raised with those points. */
+function randomMage(points: number, id: string, tl: number): Any {
+  const reserve = Math.round(points * 0.3);
+  let ch: Any = randomCharacter(points - reserve, id, tl);
+  ch.values[key('creation.points')] = points;
+  ch.packs.push({ id: MAG, version: '0.1.0' });
+  const bought = magic.domains.filter((d) => !d.fields.free);
+  const wanted = 1 + Math.floor(Math.random() * 2);
+  for (let n = 0, tries = 0; n < wanted && tries < 20; tries++) {
+    const d = pick(bought);
+    if (ch.features.some((f: Any) => f.item === d.id)) continue;
+    const out: Any = act(ch, MAG, 'learn-magic-domain', {
+      params: { natural: Math.random() < 0.5 },
+      answers: [{ option: d.id }],
+    });
+    if (out.result.outcome?.result !== 'learned') continue;
+    ch = out.character;
+    n++;
+    // Three to five of its spells (rituals aside) on the sheet.
+    const spells = (d.fields.spells as string[]).filter(
+      (s) => !magic.infos.find((i) => i.fields.spell === s)?.fields.ritual,
+    );
+    for (let k = 3 + Math.floor(Math.random() * 3); k > 0 && spells.length; k--) {
+      const s = spells.splice(Math.floor(Math.random() * spells.length), 1)[0]!;
+      const learned: Any = act(ch, MAG, 'learn-spell', { answers: [{ option: s }] });
+      if (learned.result.outcome?.result === 'learned') ch = learned.character;
+    }
+  }
+  delete ch.creating;
+  // The points left raise the spells, steps of 5 below 0, then 1 by 1.
+  const spells = ch.features.filter((f: Any) => magSpells.some((p) => p.id === f.item));
+  for (const f of spells) f.state ??= { learning: -15 };
+  for (let fails = 0; spells.length && fails < 40;) {
+    const f = pick(spells) as Any;
+    const before = f.state.learning;
+    f.state.learning = before < 0 ? before + 5 : before + 1;
+    if ((valueOf(ch, key('points.remaining')) ?? 0) < 0) {
+      f.state.learning = before;
+      fails++;
+    }
+  }
+  return ch;
+}
+
 /** A hero: a SagaS character, then powers bought with the hero's points until they run out. */
 function randomHero(points: number, id: string, tl: number): Any {
   let ch: Any = randomCharacter(points, id, tl);
@@ -356,7 +447,13 @@ export const sheetRoutes = (path: string, query: URLSearchParams) => {
     const tl = Math.min(8, Math.max(0, Number(query.get('tl') ?? 2) || 0));
     const universe = query.get('universe');
     const make =
-      universe === 'psionics' ? randomPsion : universe === 'supers' ? randomHero : randomCharacter;
+      universe === 'psionics'
+        ? randomPsion
+        : universe === 'supers'
+          ? randomHero
+          : universe === 'magic'
+            ? randomMage
+            : randomCharacter;
     return make(points, query.get('id') || `sagas-${Date.now().toString(36)}`, tl);
   }
   return undefined;

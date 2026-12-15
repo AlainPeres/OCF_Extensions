@@ -706,6 +706,73 @@
             <tbody id="psiEffects"></tbody>
           </table>
         </section>
+        <section id="secMag" hidden>
+          <h2>
+            Magic
+            <small
+              >a spell: 2d6* under its skill at minus its difficulty; R ≥ I casts it, a failure
+              costs max(1, −R) D6* of psychic damage, half as stun</small
+            >
+          </h2>
+          <div class="row" style="margin-bottom: 8px">
+            <label title="A round of preparation: +I"
+              ><input type="checkbox" id="magPrepared" /> Prepared (+I)</label
+            >
+            <label title="Touching the target (a ranged spell): +I"
+              ><input type="checkbox" id="magTouch" /> Touch (+I)</label
+            >
+            <label title="Each +5 on the TU (8 at the start): −I"
+              >+5 range
+              <input type="number" id="magRange" min="0" max="6" value="0" style="width: 3.5em"
+            /></label>
+            <label
+              >duration
+              <input type="number" id="magDuration" min="0" max="6" value="0" style="width: 3.5em"
+            /></label>
+            <label title="The intensity is the score on the TU and gives the effect bonus"
+              >intensity
+              <input type="number" id="magIntensity" min="0" max="6" value="0" style="width: 3.5em"
+            /></label>
+            <label title="A sphere whose diameter is the TU distance / 10"
+              >area
+              <input type="number" id="magArea" min="0" max="6" value="0" style="width: 3.5em"
+            /></label>
+            <label
+              title="When cast, the spell lasts its duration on the TU, counted in rounds (its armor too)"
+              ><input type="checkbox" id="magKeep" /> It lasts</label
+            >
+            <label title="A healing spell cast on oneself"
+              ><input type="checkbox" id="magSelf" /> Healing on oneself</label
+            >
+          </div>
+          <div class="row" style="margin-bottom: 8px">
+            <select id="magNewDomain" title="A domain to buy with experience points"></select>
+            <label
+              title="Natural: 10 XP, learned by instinct; otherwise 5 XP, raised with a trainer"
+              ><input type="checkbox" id="magNewNatural" /> natural</label
+            >
+            <button id="magBuyDomain">Buy a domain</button>
+            <select
+              id="magNewSpell"
+              title="A spell of a domain bought, not on the sheet yet"
+            ></select>
+            <button id="magWriteSpell">Write it (−15)</button>
+            <span class="muted" id="magDomainsInfo"></span>
+          </div>
+          <div id="magActive" style="margin-bottom: 8px"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Spell</th>
+                <th class="num" title="Difficulty">Diff.</th>
+                <th class="num">Total</th>
+                <th>Effect</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="magSpells"></tbody>
+          </table>
+        </section>
         <section id="secSup" hidden>
           <h2>
             Super powers
@@ -1877,6 +1944,10 @@
           revived: () => '<span class="result success">Revived</span>.',
           drained: (d) => `${String(d.characteristic).toUpperCase()} −${d.points} for 15 minutes.`,
           held: () => '<span class="result failure">Still held</span>.',
+          cast: (d) =>
+            `<span class="result success">Cast</span> · R = <b>${roman(d.degree)}</b>${d.damage ? ` · damage for the target: <b>${d.damage}</b>${d.psychicDamage ? ` physical, <b>${d.psychicDamage}</b> psychic` : ''} (intensity ${d.intensity} on the TU)` : ''}${d.healing ? ` · <b>${d.healing}</b> healed${d.healed ? ` (${d.healed} recovered here)` : ' for the subject'}` : ''}${d.kept ? ' · it lasts' : ''}.`,
+          miscast: (d) =>
+            `<span class="result failure">Failed</span> · R = ${roman(d.degree)} · energy spent: <b>${d.spent}</b> psychic damage (half as stun).`,
           grappled: () => 'Grapple set.',
           freed: (d) =>
             `<span class="result success">Freed</span>: degree ${roman(d.degree)} against DA ${roman(d.attackDegree)}.`,
@@ -2047,9 +2118,10 @@
 
         renderSkills();
         renderPsionics();
+        renderMagic();
         renderSupers();
         $('supDmg').hidden = !isSup();
-        $('timeRow').hidden = !isPsi() && !isSup();
+        $('timeRow').hidden = !isPsi() && !isSup() && !isMag();
         renderProgression();
 
         // Protections carried: worn ones count (the pack adds them up).
@@ -2275,6 +2347,8 @@
             .filter(
               ([id, it]) =>
                 it.fields.characteristic &&
+                // A spell is raised and cast in the Magic section.
+                !it.fields.ownAdvancement &&
                 (!it.fields.acquired || (ch.features ?? []).some((f) => f.item === id)),
             )
             .flatMap(([id, it]) => {
@@ -2376,6 +2450,166 @@
           line.append(end);
           box.append(line);
         }
+      }
+      // --- Magic (packs/sagas/magic): the spells of the domains bought ------------------------------
+      const MAG = () => D.magic.pack;
+      const isMag = () => (ch?.packs ?? []).some((p) => p.id === MAG());
+      const magInfoOf = (spellId) => D.magic.infos.find((i) => i.fields.spell === spellId);
+      const magDomain = (id) => D.magic.domains.find((d) => d.id === id);
+      function renderMagic() {
+        $('secMag').hidden = !isMag();
+        if (!isMag()) return;
+        const feats = ch.features ?? [];
+        const held = new Set(feats.map((f) => f.item));
+        const domains = feats.filter((f) => magDomain(f.item));
+        const natural = (d) =>
+          domains.some((f) => f.item === d.id && f.state?.natural) ||
+          (d.fields.free && domains.some((f) => f.state?.natural));
+        $('magDomainsInfo').textContent = domains.length
+          ? `Domains: ${domains
+              .map(
+                (f) => `${magDomain(f.item).name}${natural(magDomain(f.item)) ? ' (natural)' : ''}`,
+              )
+              .join(', ')} · a spell not natural is raised only with a trainer`
+          : 'No domain bought.';
+        const open = D.magic.domains.filter((d) => !d.fields.free && !held.has(d.id));
+        fillSelect(
+          $('magNewDomain'),
+          open.map((d) => [d.id, d.name]),
+        );
+        $('magBuyDomain').textContent = `Buy a domain (${$('magNewNatural').checked ? 10 : 5} XP)`;
+        $('magBuyDomain').disabled = !open.length;
+        const known = new Set(domains.map((f) => f.item));
+        const writable = D.magic.spells.filter(
+          (s) => !held.has(s.id) && known.has(magInfoOf(s.id)?.fields.domain),
+        );
+        fillSelect(
+          $('magNewSpell'),
+          writable.map((s) => [s.id, `${s.name} (${magInfoOf(s.id)?.fields.difficulty ?? 0})`]),
+        );
+        $('magWriteSpell').disabled = !writable.length;
+        // Lasting spells.
+        const box = $('magActive');
+        box.replaceChildren();
+        const active = feats.filter((f) => D.magic.infos.some((i) => i.id === f.item));
+        if (active.length) {
+          const head = document.createElement('div');
+          head.innerHTML = `<b>Lasting</b>: ${active.length} spell(s)`;
+          box.append(head);
+          for (const f of active) {
+            const i = D.magic.infos.find((x) => x.id === f.item);
+            const line = document.createElement('div');
+            line.className = 'muted';
+            line.textContent = `${i.name} · R ${roman(f.state?.degree ?? 0)} · ${f.state?.rounds ?? 0} round(s) left${i.fields.armor ? ` · armor +${i.fields.armor}` : ''} `;
+            const end = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: 'End',
+            });
+            end.onclick = () =>
+              act(`${i.name}: ended`, { action: { id: `${MAG()}:end-spell`, entry: f.id } });
+            line.append(end);
+            box.append(line);
+          }
+        }
+        // The spells on the sheet, then those of the domains bought at −15.
+        const body = $('magSpells');
+        body.replaceChildren();
+        const rows = D.magic.infos
+          .filter(
+            (i) =>
+              known.has(i.fields.domain) ||
+              (magDomain(i.fields.domain)?.fields.free && domains.length),
+          )
+          .map((i) => ({ i, feat: feats.find((f) => f.item === i.fields.spell) }))
+          .toSorted(
+            (a, b) => (b.feat ? 1 : 0) - (a.feat ? 1 : 0) || a.i.name.localeCompare(b.i.name),
+          );
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="5" class="muted">No domain bought.</td></tr>';
+          return;
+        }
+        const trainer = $('trainer').checked;
+        for (const { i, feat } of rows) {
+          const f = i.fields;
+          const learning = feat?.state?.learning ?? -15;
+          const ch0 =
+            V(String(itemOf(f.spell)?.fields.characteristic ?? '').replace(/^.*:/, '')) ?? 0;
+          const total = feat ? (sheet.copies[feat.id]?.total ?? ch0 + learning) : ch0 - 15;
+          const effect = [
+            f.damage !== 'none'
+              ? `R D6*${f.dmax ? ` (DMAX ${f.dmax})` : ''} + ${f.damage === 'fixed' ? f.bonus : 'intensity bonus'}${f.damageKind === 'both' ? ', physical and psychic' : f.damageKind === 'psychical' ? ' psychic' : ''}`
+              : '',
+            f.heals !== 'none'
+              ? `heals R D6* ${f.heals === 'psychical' ? 'psychic' : 'physical'}`
+              : '',
+            f.armor ? `armor +${f.armor} while it lasts` : '',
+            f.resistance !== 'none' ? `resisted with ${RESISTED[f.resistance]}` : '',
+            f.ritual ? 'ritual' : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          const tr = document.createElement('tr');
+          if (!feat) tr.className = 'muted';
+          tr.innerHTML = `<td title="${esc(i.description)}">${esc(i.name)}</td><td class="num">${f.difficulty}</td><td class="num"><b>${total}</b></td><td>${esc(effect)}</td><td style="white-space: nowrap"></td>`;
+          tr.children[4].append(rollButton(() => castSpell(i), 'Cast: 2d6* under the spell'));
+          if (feat) {
+            const nat = natural(magDomain(f.domain));
+            const cost = skillCost(learning, trainer);
+            const up = Object.assign(document.createElement('button'), {
+              className: 'roll',
+              textContent: `+1 (${cost} XP)`,
+              title: nat
+                ? 'Improve the spell'
+                : 'Not natural: only with a trainer (the Trainer box)',
+            });
+            up.disabled = (!nat && !trainer) || cost > xp();
+            up.onclick = () =>
+              act(
+                `${i.name}: ${learning} → ${nextLearning(learning)} (${cost} XP${trainer ? ', trainer' : ''})`,
+                {
+                  action: { id: `${MAG()}:improve-spell` },
+                  params: { trainer },
+                  answers: [{ option: feat.id }],
+                },
+              );
+            tr.children[4].append(' ', up);
+          }
+          body.append(tr);
+        }
+      }
+      function castSpell(i) {
+        const o = rollOptions();
+        const n = (id) => Math.min(6, Math.max(0, Number($(id).value) || 0));
+        const params = {
+          prepared: $('magPrepared').checked,
+          touch: $('magTouch').checked,
+          range: n('magRange'),
+          duration: n('magDuration'),
+          intensity: n('magIntensity'),
+          area: n('magArea'),
+          modifier: Math.min(6, Math.max(-6, o.modifier)),
+          keep: $('magKeep').checked,
+          self: $('magSelf').checked,
+        };
+        const extra = [
+          params.prepared ? 'prepared' : '',
+          params.touch ? 'touch' : '',
+          params.range ? `range +${5 * params.range}` : '',
+          params.duration ? `duration +${5 * params.duration}` : '',
+          params.intensity ? `intensity +${5 * params.intensity}` : '',
+          params.area ? `area +${5 * params.area}` : '',
+          o.modifier ? `modifier ${o.modifier > 0 ? '+' : ''}${o.modifier}` : '',
+        ].filter(Boolean);
+        return act(
+          `Cast: ${i.name}`,
+          {
+            action: { id: `${MAG()}:cast-spell` },
+            params,
+            situational: o.situational,
+            answers: [{ option: i.id }],
+          },
+          { options: extra.join(', '), magic: params },
+        );
       }
       function renderPsionics() {
         $('secPsi').hidden = !isPsi();
@@ -2889,10 +3123,10 @@
             ? '<span class="badge warn">hurt</span>'
             : '<span class="badge ok">unharmed</span>';
         $(id).innerHTML = `
-    <h3><span>${label}</span>${badge}</h3>
-    <div><b>${max - inj - stun}</b> / ${max} hit points left</div>
-    <div class="bar"><div class="inj" style="width:${pct(inj)}%"></div><div class="stn" style="width:${pct(stun)}%"></div></div>
-    <div class="legend"><span><span class="sw" style="background:var(--bad)"></span>injuries ${inj}</span><span><span class="sw" style="background:var(--stun)"></span>stun ${stun}</span><span>shock threshold ${shock ?? ''}</span></div>`;
+          <h3><span>${label}</span>${badge}</h3>
+          <div><b>${max - inj - stun}</b> / ${max} hit points left</div>
+          <div class="bar"><div class="inj" style="width:${pct(inj)}%"></div><div class="stn" style="width:${pct(stun)}%"></div></div>
+          <div class="legend"><span><span class="sw" style="background:var(--bad)"></span>injuries ${inj}</span><span><span class="sw" style="background:var(--stun)"></span>stun ${stun}</span><span>shock threshold ${shock ?? ''}</span></div>`;
       }
 
       // --- Actions ---------------------------------------------------------------------------------
@@ -2947,7 +3181,7 @@
               const prefix = `${ch.packs.at(-1)?.id ?? D.pack}-`;
               const suffix = prompt(
                 `File name: ${prefix}<suffix>.yaml
-Which suffix?`,
+      Which suffix?`,
                 slug(sheet?.values?.['identity.name']),
               );
               if (suffix === null) return;
@@ -3153,6 +3387,27 @@ Which suffix?`,
             );
         };
         $('psiDefMode').onchange = () => ch && renderPsionics();
+        $('magNewNatural').onchange = () => ch && renderMagic();
+        $('trainer').addEventListener('change', () => ch && renderMagic());
+        $('magBuyDomain').onclick = () => {
+          if (!ch) return toast('Load a character first');
+          const natural = $('magNewNatural').checked;
+          return act(
+            `Domain bought: ${$('magNewDomain').selectedOptions[0]?.textContent ?? ''}${natural ? ' (natural)' : ''}`,
+            {
+              action: { id: `${MAG()}:learn-magic-domain` },
+              params: { natural },
+              answers: [{ option: $('magNewDomain').value }],
+            },
+          );
+        };
+        $('magWriteSpell').onclick = () => {
+          if (!ch) return toast('Load a character first');
+          return act(`Spell written: ${$('magNewSpell').selectedOptions[0]?.textContent ?? ''}`, {
+            action: { id: `${MAG()}:learn-spell` },
+            answers: [{ option: $('magNewSpell').value }],
+          });
+        };
         $('psiDefGo').onclick = () => {
           if (!ch) return toast('Load a character first');
           const mode = $('psiDefMode').value;
@@ -3201,7 +3456,12 @@ Which suffix?`,
           const timed = (ch.features ?? []).some(
             (f) => f.state?.rounds > 0 && D.psionics.effects.some((e) => e.id === f.item),
           );
-          if (isPsi() && timed)
+          if (isMag())
+            await act(`${rounds} round(s) pass`, {
+              action: { id: `${MAG()}:magic-rounds-pass` },
+              params: { rounds },
+            });
+          else if (isPsi() && timed)
             await act(`${rounds} round(s) pass`, {
               action: { id: `${PSI()}:psi-rounds-pass` },
               params: { rounds },
