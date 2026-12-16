@@ -656,6 +656,79 @@
             >
             <button id="btnSleep" class="primary">Sleep (a full night)</button>
           </div>
+          <h3>Other threats</h3>
+          <div class="row">
+            <button
+              id="btnBraveTerror"
+              title="Going into the area of a Terror-Inducing attack: 1 SAN (none if adapted to violence)"
+            >
+              Brave a terror (1 SAN)
+            </button>
+            <button id="btnGoToGround">Go to ground</button>
+          </div>
+          <div class="row">
+            <select id="poison" style="max-width: 220px"></select>
+            <label class="inline"
+              >or Lethality <input type="number" id="poisonLethality" value="0" min="0"
+            /></label>
+            <label class="inline"
+              ><input type="checkbox" id="hospitalized" /> hospitalized (+20%)</label
+            >
+            <label class="inline"
+              ><input type="checkbox" id="antidote" /> antidote after the onset</label
+            >
+            <button id="btnPoisoned">Poisoned</button>
+          </div>
+          <div class="row">
+            <select id="disease" style="max-width: 220px"></select>
+            <label class="inline"
+              ><input type="checkbox" id="diseasePersistent" /> persistent</label
+            >
+            <button id="btnCatchDisease">Catch it</button>
+            <span id="diseases"></span>
+          </div>
+          <div class="row">
+            <label class="inline"
+              >fall of <input type="number" id="fallYards" value="3" min="1" /> yards</label
+            >
+            <label class="inline"><input type="checkbox" id="fallWild" /> uncontrolled</label>
+            <button id="btnFall">Fall</button>
+            <label class="inline"
+              >impact at <input type="number" id="impactMph" value="25" min="1" /> mph</label
+            >
+            <label class="inline"><input type="checkbox" id="impactWall" /> into a wall</label>
+            <button id="btnImpact">Impact</button>
+          </div>
+          <div class="row">
+            <select id="fireIntensity">
+              <option value="minor">minor fire (1)</option>
+              <option value="moderate" selected>moderate fire (1D6)</option>
+              <option value="large">large fire (2D6)</option>
+              <option value="major">major fire (Lethality 10%)</option>
+            </select>
+            <button id="btnFire">A turn in the fire</button>
+            <button id="btnBurning">A turn burning</button>
+            <button id="btnExtinguish">Put out</button>
+            <button id="btnSuffocation" title="Once the breath held (CON × 5 turns) runs out">
+              A turn suffocating
+            </button>
+          </div>
+          <div class="row">
+            <button
+              id="btnCold"
+              title="Every five minutes, once the time the character lasts runs out"
+            >
+              Five minutes in the cold
+            </button>
+            <label class="inline"
+              >warmth for <input type="number" id="warmMinutes" value="5" min="1" /> min</label
+            >
+            <button id="btnWarm">Warm up</button>
+            <button id="btnHunger">A week without food</button>
+            <button id="btnFed">Fed again</button>
+            <button id="btnThirst">A day without water</button>
+            <button id="btnWater">A day with water</button>
+          </div>
         </section>
       </div>
       <div>
@@ -994,6 +1067,8 @@
             ['condition.paralyzed', 'Paralyzed'],
             ['condition.coma', 'In a coma'],
             ['condition.blighted', 'Blighted place'],
+            ['threat.ill', 'Ill (no HP back)'],
+            ['threat.gasMask', 'Gas mask (−20% Alertness, Search)'],
           ]
             .filter(([k]) => String(f[k]?.value) === 'true')
             .map(([, l]) => `<span class="badge bad">${esc(l)}</span>`)
@@ -1003,6 +1078,9 @@
             : '') +
           (f['condition.held'] && raw0(v, 'condition.held', 'none') !== 'none'
             ? `<span class="badge bad">${esc(f['condition.held'].value)}</span>`
+            : '') +
+          (raw0(v, 'threat.burning', 'none') !== 'none'
+            ? `<span class="badge bad">On fire</span>`
             : '') +
           (Number(raw0(v, 'condition.dazedTurns', 0)) > 0
             ? `<span class="badge bad">−20% for ${raw0(v, 'condition.dazedTurns', 0)} turn(s)</span>`
@@ -1372,8 +1450,58 @@
       };
       // A field's saved value (its default when not saved).
       const raw0 = (v, k, d) => v.character.values?.[`${v.pack}:${k}`] ?? d;
+      // Poisons and diseases: the lists, the diseases caught (an interval, cured).
+      function renderThreats(v, has) {
+        const fill = (sel, type) => {
+          if ($(sel).options.length) return;
+          $(sel).innerHTML = Object.entries(DATA.items)
+            .filter(([, it]) => it.type === type)
+            .toSorted(([, a], [, b]) => a.name.localeCompare(b.name))
+            .map(([id, it]) => {
+              const x = it.fields;
+              const what =
+                type === 'poison'
+                  ? `Lethality ${x.lethality}%, ${up(x.speed ?? '')} ${x.speedUnit ?? ''}`
+                  : `${up(x.damage)}${x.penalty ? `, CON −${x.penalty}%` : ''}, every ${up(x.speed ?? '')} ${x.speedUnit ?? 'days'}`;
+              return `<option value="${esc(id)}">${esc(it.name)} (${esc(what)})</option>`;
+            })
+            .join('');
+        };
+        fill('poison', 'poison');
+        fill('disease', 'disease');
+        $('diseases').innerHTML = copiesOf(v, 'disease')
+          .map((c) =>
+            stateOf(c, 'dormant')
+              ? `<span class="badge">${esc(c.label)} (dormant)</span> <button data-resurgence="${esc(c.id)}" title="Badly hurt (more than half the HP), or another poison or disease">Resurgence?</button> <button data-cured="${esc(c.id)}">Cured</button>`
+              : `<span class="badge bad">${esc(c.label)}${stateOf(c, 'persistent') ? ' (persistent)' : ''}</span> <button data-interval="${esc(c.id)}">An interval</button> <button data-cured="${esc(c.id)}">Cured</button>`,
+          )
+          .join(' ');
+        $('diseases')
+          .querySelectorAll('[data-interval]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run(
+                  'disease-interval',
+                  { hospitalized: $('hospitalized').checked, treated: $('antidote').checked },
+                  b.dataset.interval,
+                )),
+          );
+        $('diseases')
+          .querySelectorAll('[data-resurgence]')
+          .forEach((b) => (b.onclick = () => run('resurgence', {}, b.dataset.resurgence)));
+        $('diseases')
+          .querySelectorAll('[data-cured]')
+          .forEach((b) => (b.onclick = () => run('drop-disease', {}, b.dataset.cured)));
+        $('btnBurning').disabled = !has.has('extinguish');
+        $('btnExtinguish').disabled = !has.has('extinguish');
+        $('btnWarm').disabled = !has.has('warm-up');
+        $('btnFed').disabled = !has.has('fed');
+        $('btnWater').disabled = !has.has('water-day');
+      }
       function renderConditions(v) {
         const has = new Set(v.actions.filter((a) => !a.entry).map((a) => local(a.id)));
+        renderThreats(v, has);
         $('blighted').checked = raw0(v, 'condition.blighted', false) === true;
         $('btnConditionTurn').disabled = !has.has('condition-turn');
         $('btnEscape').disabled = !has.has('escape');
@@ -1489,7 +1617,9 @@
                 const x = item(c.item).fields;
                 const what =
                   type === 'armor'
-                    ? `Armor ${x.armor}${c.equipped ? ' (worn)' : ''}`
+                    ? x.gasMask
+                      ? `stops a gas; −20% Alertness and Search${c.equipped ? ' (worn)' : ''}`
+                      : `Armor ${x.armor}${c.equipped ? ' (worn)' : ''}`
                     : type === 'tome'
                       ? tomeEffects(c, x)
                       : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN${x.sanOnce ? (stateOf(c, 'used') ? ' (paid)' : ' (once)') : ''}${x.initiatesExempt ? ', none for an initiate' : ''}${x.nightly ? '; a SAN test each night near it' : ''}`;
@@ -1498,8 +1628,10 @@
                     ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}${x.glimpseSan ? `<label class="inline"><input type="checkbox" data-glimpse="${esc(c.id)}"> a glimpse, unsigned</label>` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>${x.curse === 'devouring-things' && stateOf(c, 'studied') ? ` <button data-g="curse-check" data-e="${esc(c.id)}" title="After the character lost control (Breaking Point, temporary insanity, an episode)">Lost control: devouring things?</button>` : ''}`
                     : type === 'artifact'
                       ? `${x.initiatesExempt ? `<label class="inline"><input type="checkbox" data-initiate="${esc(c.id)}"> initiate</label>` : ''}<button data-g="use-artifact" data-e="${esc(c.id)}">Use</button>${x.nightly ? ` <button data-g="artifact-night" data-e="${esc(c.id)}" title="The dreams' losses: the SAN test's two below the Sanity section's">A night near it</button>` : ''}`
-                      : '';
-                return `<tr><td>${esc(c.label)}${type !== 'armor' ? descDetails(c.item, 'text') : ''}</td><td class="muted">${esc(what)}</td><td>${buttons} <button data-g="drop-item" data-e="${esc(c.id)}">Drop</button></td></tr>`;
+                      : type === 'armor'
+                        ? `<button data-g="wear-item" data-e="${esc(c.id)}">${c.equipped ? 'Take off' : 'Put on'}</button>`
+                        : '';
+                return `<tr><td>${esc(c.label)}${type !== 'armor' || x.gasMask ? descDetails(c.item, 'text') : ''}</td><td class="muted">${esc(what)}</td><td>${buttons} <button data-g="drop-item" data-e="${esc(c.id)}">Drop</button></td></tr>`;
               })
               .join('')
           : '<tr><td class="muted">No armor, tome or artifact.</td></tr>';
@@ -1733,6 +1865,35 @@
       $('btnClearConditions').onclick = () => run('clear-conditions');
       $('blighted').onchange = () => run('set-blight', { on: $('blighted').checked });
       $('btnBlightWeek').onclick = () => run('blight-week');
+      $('btnBraveTerror').onclick = () => run('brave-terror', { brave: true });
+      $('btnGoToGround').onclick = () => run('brave-terror', { brave: false });
+      $('btnPoisoned').onclick = () =>
+        run('poisoned', {
+          ...(num('poisonLethality') > 0 ? {} : { poison: $('poison').value }),
+          lethality: num('poisonLethality'),
+          hospitalized: $('hospitalized').checked,
+          antidote: $('antidote').checked,
+        });
+      $('btnCatchDisease').onclick = () =>
+        $('disease').value &&
+        run('catch-disease', { persistent: $('diseasePersistent').checked }, undefined, [
+          { option: $('disease').value },
+        ]);
+      $('btnFall').onclick = () =>
+        run('fall', { yards: Math.max(1, num('fallYards')), uncontrolled: $('fallWild').checked });
+      $('btnImpact').onclick = () =>
+        run('impact', { mph: Math.max(1, num('impactMph')), wall: $('impactWall').checked });
+      $('btnFire').onclick = () => run('fire-turn', { intensity: $('fireIntensity').value });
+      $('btnBurning').onclick = () =>
+        run('fire-turn', { intensity: $('fireIntensity').value, inFire: false });
+      $('btnExtinguish').onclick = () => run('extinguish');
+      $('btnSuffocation').onclick = () => run('suffocation-turn');
+      $('btnCold').onclick = () => run('cold-interval');
+      $('btnWarm').onclick = () => run('warm-up', { minutes: Math.max(1, num('warmMinutes')) });
+      $('btnHunger').onclick = () => run('starvation-week');
+      $('btnFed').onclick = () => run('fed');
+      $('btnThirst').onclick = () => run('thirst-day');
+      $('btnWater').onclick = () => run('water-day');
       $('cLight').onchange = () =>
         state &&
         call('/api/set', {
