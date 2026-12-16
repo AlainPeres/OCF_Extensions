@@ -722,6 +722,18 @@
             /></label>
             <button id="psiDefGo" class="roll">🎲 Defend</button>
           </div>
+          <div class="row" id="psiHypnosisRow" style="margin-bottom: 8px" hidden>
+            <strong>Hypnosis</strong>
+            <span class="muted">a new request to a hypnotized target:</span>
+            <label title="Requests already made: −I each"
+              >request n° <input type="number" id="hypReq" value="1" min="1" style="width: 4em"
+            /></label>
+            <label
+              title="The target's Mental Resistance when they perceive the behavior harms them; 0: no opposition"
+              >opposed by <input type="number" id="hypOpp" value="0" min="0" style="width: 4em"
+            /></label>
+            <button id="hypGo" class="roll">🎲 Request</button>
+          </div>
           <div id="psiActive" style="margin-bottom: 8px"></div>
           <table>
             <thead>
@@ -1192,13 +1204,20 @@
             <label
               id="resistDazeLabel"
               hidden
-              title="Daze, or Dementia's fit: dazed for R rounds (−I to every roll) if not resisted"
-              ><input type="checkbox" id="resistDaze" /> Daze / dementia</label
+              title="What a failure brings: dazed for R rounds (Daze, Dementia's fit: −I to every roll), or the mind held while the psion concentrates (Suggestion, Domination)"
+              >if not resisted
+              <select id="resistEffect">
+                <option value="">—</option>
+                <option value="daze">dazed (Daze, Dementia)</option>
+                <option value="suggestion">a suggestion</option>
+                <option value="domination">a domination</option>
+              </select></label
             >
             <button id="resistGo" class="roll" title="A degree at least the attack's R resists it">
               🎲 Resist
             </button>
             <span class="muted" id="dazedInfo"></span>
+            <span id="mindHeldInfo"></span>
           </div>
           <div class="form" id="timeRow" hidden>
             <strong>Time</strong>
@@ -1593,6 +1612,40 @@
       }
       // Dazed by a psionic effect (Daze, a fit of dementia): -I to every roll for its rounds.
       const dazed = () => (isPsi() ? (V(`${PSI()}:psi.dazed`) ?? V('psi.dazed') ?? 0) : 0);
+      // A mind held by a suggestion or a domination (the psionics pack), with its way out.
+      function renderMindHeld() {
+        const box = $('mindHeldInfo');
+        box.replaceChildren();
+        const held = isPsi() ? (V(`${PSI()}:psi.mindHeld`) ?? V('psi.mindHeld') ?? 'none') : 'none';
+        if (held === 'none') return;
+        const R = V(`${PSI()}:psi.mindHeldR`) ?? V('psi.mindHeldR') ?? 1;
+        box.append(
+          Object.assign(document.createElement('b'), {
+            textContent:
+              held === 'domination'
+                ? `Dominated (R ${roman(R)}): follows orders`
+                : `Under a suggestion (R ${roman(R)}): obeys an order with no direct harm`,
+          }),
+          ' ',
+        );
+        if (held === 'domination')
+          box.append(
+            rollButton(
+              () =>
+                check('Break free of a domination (a suicidal order, +I)', {
+                  action: { id: `${PSI()}:psi-break-free` },
+                }),
+              "A suicidal order: Mental Resistance at +I; a degree at least the psion's R frees",
+            ),
+            ' ',
+          );
+        const b = Object.assign(document.createElement('button'), {
+          textContent: 'Released',
+          title: 'The psion stops concentrating, or the effect is broken',
+        });
+        b.onclick = () => act('Mind released', { action: { id: `${PSI()}:psi-mind-released` } });
+        box.append(b);
+      }
       function optionsLabel(extra = {}) {
         const o = rollOptions();
         const parts = [];
@@ -1980,14 +2033,23 @@
           unhurt: () => 'Unhurt.',
           started: (d) =>
             `Started${d?.kind && d.kind !== 'general' ? ` (${d.kind})` : ''}: ${V('long.target')} degrees to reach.`,
+          'mind-held': (d) =>
+            `<span class="result failure">${d.kind === 'domination' ? 'Dominated' : 'Under a suggestion'}</span> · R ${roman(d.degree)}, while the psion concentrates.`,
+          freed: (d) =>
+            `<span class="result success">Freed</span> · degree ${roman(d.degree)} against ${roman(d.against)}.`,
+          'still-held': (d) =>
+            `<span class="result failure">Still dominated</span> · degree ${roman(d.degree)} against ${roman(d.against)}.`,
+          released: () => 'The mind is free again.',
+          holds: (d) =>
+            `<span class="result success">The behavior holds</span> · degree ${roman(d.degree)}${d.opponentDegree ? ` against ${roman(d.opponentDegree)}` : ''} (request n°${d.requests}).`,
+          lapsed: (d) =>
+            `<span class="result failure">No longer changed</span> · degree ${roman(d.degree)}${d.opponentDegree ? ` against ${roman(d.opponentDegree)}` : ''} (request n°${d.requests}).`,
           dazed: (d) =>
             `<span class="result failure">Dazed</span> · ${d.rounds} round(s) at −I, with trouble remembering them.`,
           suppressed: (d) =>
             `<span class="result success">Suppressed</span> · degree ${roman(d.degree)}: the power loses ${d.points} intensity point(s); a lasting effect of a power is dispelled.`,
           dispelled: (d) =>
             `<span class="result success">Dispelled</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}: the spell ends.`,
-          held: (d) =>
-            `<span class="result failure">The spell holds</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}.`,
           beyond: () =>
             '<span class="result failure">A permanent spell</span>: only Suppress Permanent Magic cancels it.',
           convinced: (d) =>
@@ -2058,7 +2120,10 @@
             `<span class="result success">Healed</span>: degree ${roman(d.degree)} · <b>${d.healed}</b> damage recovered${d.self ? ' (oneself)' : ' for the subject'}; the degree adds to their Physical Resistance against a disease or a poison.`,
           revived: () => '<span class="result success">Revived</span>.',
           drained: (d) => `${String(d.characteristic).toUpperCase()} −${d.points} for 15 minutes.`,
-          held: () => '<span class="result failure">Still held</span>.',
+          held: (d) =>
+            d?.opponentDegree !== undefined
+              ? `<span class="result failure">The spell holds</span> · degree ${roman(d.degree)} against ${roman(d.opponentDegree)}.`
+              : '<span class="result failure">Still held</span>.',
           cast: (d) =>
             `<span class="result success">Cast</span> · R = <b>${roman(d.degree)}</b>${d.damage ? ` · damage for the target: <b>${d.damage}</b>${d.psychicDamage ? ` physical, <b>${d.psychicDamage}</b> psychic` : ''} (intensity ${d.intensity} on the TU)` : ''}${d.healing ? ` · <b>${d.healing}</b> healed${d.healed ? ` (${d.healed} recovered here)` : ' for the subject'}` : ''}${d.kept ? ' · it lasts' : ''}${d.weapon ? ' · the blade is in hand (Gear)' : ''}${d.str || d.end ? ` · STR +${d.str}, END +${d.end}` : ''}${d.size === 'enlarge' ? ` · height ×${d.scale}` : d.size === 'shrink' ? ` · height ÷${d.scale}` : ''}${d.points ? ` · <b>${d.points}</b> points to spread (Magic, lasting spells)` : ''}${d.lowered ? ` · the target loses <b>${d.lowered}</b> points of secondary characteristics` : ''}${d.creature ? ` · a creature with the magician's characteristics <b>+${d.creature}</b>, no skills` : ''}.`,
           spread: (d) => `${d.spent} of ${d.points} points spread.`,
@@ -2245,6 +2310,10 @@
         $('resistDazeLabel').hidden = !isPsi();
         $('dazedInfo').textContent =
           dazed() > 0 ? `Dazed: ${dazed()} round(s), −I to every roll` : '';
+        renderMindHeld();
+        $('psiHypnosisRow').hidden = !(ch?.features ?? []).some((f) =>
+          f.item.endsWith('psi-powers.influence'),
+        );
         $('resistIntensityLabel').hidden = !isMag();
         $('resistTitle').textContent = isMag() ? 'Resist a spell' : 'Resist a psionic attack';
         $('timeRow').hidden = !isPsi() && !isSup() && !isMag();
@@ -3770,10 +3839,16 @@
                 ? `<div class="line"><span class="result success">Resisted</span>: degree ${roman(degree)} against R ${roman(R)}.</div>`
                 : `<div class="line"><span class="result failure">Not resisted</span>: degree ${roman(degree)} against R ${roman(R)}.</div>`,
             );
-          if (r?.outcome && !(degree >= R && degree >= 1) && isPsi() && $('resistDaze').checked)
+          const effect = isPsi() ? $('resistEffect').value : '';
+          if (r?.outcome && !(degree >= R && degree >= 1) && effect === 'daze')
             await act(`Dazed for ${Math.max(1, R)} round(s)`, {
               action: { id: `${PSI()}:psi-dazed` },
               params: { rounds: Math.max(1, R) },
+            });
+          if (r?.outcome && !(degree >= R && degree >= 1) && effect && effect !== 'daze')
+            await act(`Mind held: ${effect} (R ${roman(Math.max(1, R))})`, {
+              action: { id: `${PSI()}:psi-mind-held` },
+              params: { kind: effect, degree: Math.max(1, R) },
             });
         };
         $('psiDefMode').onchange = () => ch && renderPsionics();
@@ -3798,6 +3873,21 @@
             action: { id: `${MAG()}:learn-spell` },
             answers: [{ option: $('magNewSpell').value }],
           });
+        };
+        $('hypGo').onclick = () => {
+          if (!ch) return toast('Load a character first');
+          const power = (ch.features ?? []).find((f) => f.item.endsWith('psi-powers.influence'));
+          if (!power) return toast('The Influence power is needed');
+          const score = sheet.copies[power.id]?.total ?? 0;
+          const requests = Math.max(1, Number($('hypReq').value) || 1);
+          const opponentScore = Math.max(0, Number($('hypOpp').value) || 0);
+          check(
+            `Hypnosis: request n°${requests}${opponentScore ? `, opposed at ${opponentScore}` : ''}`,
+            {
+              action: { id: `${PSI()}:hypnosis-request` },
+              params: { score, requests, opponentScore },
+            },
+          );
         };
         $('psiDefGo').onclick = () => {
           if (!ch) return toast('Load a character first');
