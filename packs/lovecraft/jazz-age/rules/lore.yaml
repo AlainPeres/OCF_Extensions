@@ -4,12 +4,19 @@
 #
 # A tome is carried. Once studied in full (its time: days, weeks, months), it costs its SAN loss
 # without a test, and the scholar gains as many percentiles in Unnatural as the SAN lost. Its
-# rituals can then be learned (learn-ritual), each on its own; its other benefits (a skill raised)
-# are its description's, the Game Moderator's to grant.
+# rituals can then be learned (learn-ritual), each on its own. Its other benefits, as its entry
+# gives them (bestiary-import.mjs): skills raised (the copy picked: the relevant Occult, Science,
+# the Dreamlands' Regional Lore…), a SAN test after the study that, failed, gives a disorder or an
+# obsessive motivation (one replacing another, the player's to write), a ritual learned whether
+# the scholar wants it or not (its study's SAN lost too), and a curse that follows the scholar
+# (`curse-check`). Some apply only to the other version (the Dreamlands text). A glimpse into the
+# Book of Azathoth, unsigned, costs 1D4 SAN (as much Unnatural) and gives none of them.
 #
 # An artifact is carried. Using it needs no learning and no Ritual Activation Test: its
 # Willpower cost, then its SAN loss (without a test, or a SAN test where the entry gives two).
-# The rituals it allows are listed; what it does is its description.
+# The rituals it allows are listed; what it does is its description. Some SAN losses are paid
+# once (the implantation), some spare initiates (the Esoteric Order's priests); a night near some
+# costs a SAN test (`artifact-night`, its losses the dreams', the Game Moderator's).
 #
 # A cult is text: its description, for the Game Moderator (a character may hold one, a cult
 # they belong to or know of).
@@ -23,8 +30,27 @@ contentTypes:
       studySan: { type: dice, required: true }
       studySanOther: { type: dice }
       rituals: { type: list, of: ritual, default: [] }
+      # Skills raised (in step: the skills, their percentiles; a copy of each picked).
+      bonusSkills: { type: list, of: skill, default: [] }
+      bonusAmounts: { type: list, of: integer, default: [] }
+      # After the study, a SAN test: failed, a disorder (aftermathDisorder) or a new motivation.
+      aftermath: { type: enum, values: [none, disorder, motivation], default: none }
+      aftermathDisorder: { type: id, of: disorder }
+      # The bonuses and the aftermath only for the other version (the Dreamlands text).
+      otherOnly: { type: boolean, default: false }
+      # A ritual learned with the study, whether the scholar wants it or not.
+      grantsRitual: { type: id, of: ritual }
+      # A glimpse without signing (the Book of Azathoth): its SAN loss, nothing else.
+      glimpseSan: { type: dice }
+      # What follows the scholar: things that devour (a D100 of 50 or less each time they lose
+      # control: one manifests), or a shadow that takes form at the next Breaking Point.
+      curse: { type: enum, values: [none, devouring-things, shadow], default: none }
+    state:
+      studied: { type: boolean, default: false }
     actions:
       - use: study-tome
+      - use: curse-check
+        available: "item.curse == 'devouring-things' && self.studied"
       - use: drop-item
   artifact:
     carried: true
@@ -36,8 +62,17 @@ contentTypes:
       sanSuccess: { type: dice }
       sanFailure: { type: dice }
       rituals: { type: list, of: ritual, default: [] }
+      # Its SAN loss paid once (the implantation); none for an initiate (the Esoteric Order's
+      # priests); a night near it calls for a SAN test.
+      sanOnce: { type: boolean, default: false }
+      initiatesExempt: { type: boolean, default: false }
+      nightly: { type: boolean, default: false }
+    state:
+      used: { type: boolean, default: false }
     actions:
       - use: use-artifact
+      - use: artifact-night
+        available: item.nightly
       - use: drop-item
   cult:
     fields:
@@ -46,24 +81,42 @@ contentTypes:
 
 actions:
   # On a tome's copy: its study finished. The SAN lost (the Breaking Point as ever) is gained in
-  # Unnatural.
+  # Unnatural; then its benefits: the skills raised (a copy of each picked), the ritual it forces
+  # on the scholar (its study's SAN lost too), the SAN test after it (a disorder or a motivation).
   - id: study-tome
     tags: [ritual]
     params:
       # Another version (the entry's second SAN loss).
       other: { type: boolean, default: false }
-    results: [studied]
+      # A glimpse without signing (glimpseSan): nothing else.
+      glimpse: { type: boolean, default: false }
+    results: [studied, disorder, obsessed]
     steps:
       - id: roll
         kind: roll
         parts:
-          - dice: '(params.other && has(item.studySanOther)) ? item.studySanOther : item.studySan'
+          - dice: >-
+              (params.glimpse && has(item.glimpseSan)) ? item.glimpseSan
+                : (params.other && has(item.studySanOther)) ? item.studySanOther : item.studySan
+      - id: ritualRoll
+        kind: roll
+        when: >-
+          !params.glimpse && has(item.grantsRitual)
+            && countCopies(copy.item == item.grantsRitual) == 0
+        parts: [{ dice: "itemField(item.grantsRitual, 'studySan', 0)" }]
       - id: gain
         kind: branch
         cases:
           - when: true
             flags:
               loss: 'min(san.current, steps.roll.total)'
+              ritualLoss: >-
+                has(steps.ritualRoll) ? min(san.current - min(san.current, steps.roll.total), steps.ritualRoll.total) : 0
+              benefits: '!params.glimpse && (!item.otherOnly || params.other)'
+              skill1: "countList(item.bonusSkills, true) > 0 ? item.bonusSkills[0] : ''"
+              skill2: "countList(item.bonusSkills, true) > 1 ? item.bonusSkills[1] : ''"
+              amount1: 'countList(item.bonusAmounts, true) > 0 ? item.bonusAmounts[0] : 0'
+              amount2: 'countList(item.bonusAmounts, true) > 1 ? item.bonusAmounts[1] : 0'
       - id: unnatural
         kind: changes
         changes:
@@ -71,23 +124,90 @@ actions:
             entry: lovecraft-jazz-age-skills-unnatural
             key: rating
             value: 'min(99, unnatural.rating + flags.loss)'
+          - { type: setState, entry: self, key: studied, value: '!params.glimpse' }
+          - type: addItem
+            when: has(steps.ritualRoll)
+            entry: { item: item.grantsRitual }
       - id: san
         kind: action
         use: lose-sanity
         params:
-          amount: flags.loss
+          amount: flags.loss + flags.ritualLoss
+      # The skills raised: the copy picked (a typed skill's specialty, the Dreamlands' Regional
+      # Lore), as the sheet stands after the loss.
+      - id: bonus1
+        kind: choice
+        when: "flags.benefits && flags.skill1 != '' && countCopies(copy.item == flags.skill1) > 0"
+        sheet: proposed
+        options: { copies: { type: skill, where: 'item.id == flags.skill1' } }
+        recommend: options[0]
+        changes:
+          - type: setState
+            entry: picked
+            key: rating
+            value: 'min(99, picked.self.rating + flags.amount1)'
+      - id: bonus2
+        kind: choice
+        when: "flags.benefits && flags.skill2 != '' && countCopies(copy.item == flags.skill2) > 0"
+        sheet: proposed
+        options: { copies: { type: skill, where: 'item.id == flags.skill2' } }
+        recommend: options[0]
+        changes:
+          - type: setState
+            entry: picked
+            key: rating
+            value: 'min(99, picked.self.rating + flags.amount2)'
+      # The SAN test after the study, at the SAN it left.
+      - id: after
+        kind: action
+        when: "flags.benefits && item.aftermath != 'none'"
+        use: percentile-test
+        params:
+          chance: 'max(0, san.current - flags.loss - flags.ritualLoss)'
+          kind: "'resist'"
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failed: "has(steps.after) && steps.after.result != 'success' && steps.after.result != 'critical'"
+      - id: disorder
+        kind: changes
+        when: >-
+          flags.failed && item.aftermath == 'disorder' && has(item.aftermathDisorder)
+            && countCopies(copy.item == item.aftermathDisorder && !copy.state.cured) == 0
+        sheet: proposed
+        changes:
+          - { type: addItem, entry: { item: item.aftermathDisorder } }
       - id: result
         kind: outcome
-        result: "'studied'"
+        result: >-
+          flags.failed ? (item.aftermath == 'disorder' ? 'disorder' : 'obsessed') : 'studied'
         data:
           loss: flags.loss
+          ritualLoss: flags.ritualLoss
 
-  # On an artifact's copy: use it. No Ritual Activation Test.
+  # On a studied tome's copy that draws devouring things: the character lost control (Breaking
+  # Point, temporary insanity, an episode); on a D100 of 50 or less, one manifests to seize them.
+  - id: curse-check
+    tags: [ritual, sanity]
+    results: [manifests, spared]
+    steps:
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d100 }]
+      - id: result
+        kind: outcome
+        result: "steps.roll.total <= 50 ? 'manifests' : 'spared'"
+
+  # On an artifact's copy: use it. No Ritual Activation Test. No SAN loss for an initiate where
+  # the artifact spares them, nor after the first use where it is paid once.
   - id: use-artifact
     tags: [ritual]
     params:
       # The Willpower spent; 0: the artifact's dice.
       wp: { type: integer, default: 0, min: 0 }
+      initiate: { type: boolean, default: false }
     results: [used]
     steps:
       - id: wpRoll
@@ -104,20 +224,27 @@ actions:
         kind: changes
         changes:
           - { type: adjust, field: wp.spent, by: flags.wp }
+          - { type: setState, entry: self, key: used, value: true }
+      - id: exempt
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              free: '(item.initiatesExempt && params.initiate) || (item.sanOnce && self.used)'
       - id: test
         kind: action
-        when: has(item.sanFailure)
+        when: '!flags.free && has(item.sanFailure)'
         use: sanity-test
         params:
           success: 'has(item.sanSuccess) ? item.sanSuccess : 0'
           failure: item.sanFailure
       - id: lossRoll
         kind: roll
-        when: '!has(item.sanFailure) && has(item.sanLoss)'
+        when: '!flags.free && !has(item.sanFailure) && has(item.sanLoss)'
         parts: [{ dice: item.sanLoss }]
       - id: loss
         kind: action
-        when: '!has(item.sanFailure) && has(item.sanLoss)'
+        when: '!flags.free && !has(item.sanFailure) && has(item.sanLoss)'
         use: lose-sanity
         params:
           amount: steps.lossRoll.total
@@ -126,3 +253,22 @@ actions:
         result: "'used'"
         data:
           wp: flags.wp
+
+  # On an artifact's copy that troubles sleep (the Cthulhu idol): a night near it, a SAN test
+  # whose losses are the dreams' (the Game Moderator's).
+  - id: artifact-night
+    tags: [ritual, sanity]
+    params:
+      success: { type: dice, default: 0 }
+      failure: { type: dice, default: 1d4 }
+    results: [kept, lost, disorder, insane]
+    steps:
+      - id: test
+        kind: action
+        use: sanity-test
+        params:
+          success: params.success
+          failure: params.failure
+      - id: result
+        kind: outcome
+        result: steps.test.result

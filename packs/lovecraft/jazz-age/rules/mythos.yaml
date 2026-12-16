@@ -8,14 +8,19 @@ actions:
   # took; at 3 or less, no test; each swap costs 0/1D6 SAN. Erase Memories: no test after a
   # critical Ritual Activation Test. Dominate Will: a win with a critical unmasks the caster, a win
   # costs 1D6 WP; a loss is 1D10 minutes of control, 1D10 hours if the caster's roll was a critical
-  # or the target's a fumble. Losing to a Deep One's or a dream's call is the same test (its SAN
-  # loss, 1/1D8 helplessness for a Deep One's, is the Game Moderator's).
+  # or the target's a fumble. The Great Race's projection apparatus is the same test against the
+  # Yithian's POW (resisted, a headache). Losing to a Deep One's or a dream's call is the same test
+  # (its SAN loss, 1/1D8 helplessness for a Deep One's, is the Game Moderator's).
   - id: resist-mind-control
     tags: [mythos]
     available: '!character.creating'
     params:
       source:
-        { type: enum, values: [domination, body-swap, erase-memories, call], default: domination }
+        {
+          type: enum,
+          values: [domination, body-swap, erase-memories, projection, call],
+          default: domination,
+        }
       casterPow: { type: integer, default: 10, min: 0 }
       # Body Swap: the SAN lost to the earlier swaps by this caster.
       previousLoss: { type: integer, default: 0, min: 0 }
@@ -243,3 +248,19 @@ actions:
       - id: result
         kind: outcome
         result: "params.sacrifice || steps.test.result == 'won' ? 'bound' : 'free'"
+
+  # A consciousness carried off in a Mi-Go brain cylinder: 1D4/1D8 SAN.
+  - id: brain-cylinder
+    tags: [mythos, sanity]
+    available: '!character.creating'
+    results: [kept, lost, disorder, insane]
+    steps:
+      - id: test
+        kind: action
+        use: sanity-test
+        params:
+          success: 1d4
+          failure: 1d8
+      - id: result
+        kind: outcome
+        result: steps.test.result

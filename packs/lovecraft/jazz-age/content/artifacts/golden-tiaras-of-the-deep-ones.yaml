@@ -3,6 +3,7 @@ type: artifact
 fields:
   activationWp: 1d6
   sanLoss: 1d10
+  initiatesExempt: true
   rituals:
     - rituals.aklo-sabaoth
     - rituals.summon-entities

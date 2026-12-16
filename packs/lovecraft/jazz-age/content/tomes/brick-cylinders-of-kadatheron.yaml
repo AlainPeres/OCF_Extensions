@@ -2,6 +2,11 @@ id: tomes.brick-cylinders-of-kadatheron
 type: tome
 fields:
   studySan: 1d4
+  bonusSkills:
+    - skills.regional-lore
+  bonusAmounts:
+    - 15
+  aftermath: motivation
   rituals:
     - rituals.aklo-sabaoth
     - rituals.accelerated-healing

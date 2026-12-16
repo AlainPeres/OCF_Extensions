@@ -2,6 +2,13 @@ id: tomes.scientific-notes-of-dr-herbert-west
 type: tome
 fields:
   studySan: 1d6
+  bonusSkills:
+    - skills.science
+    - skills.medicine
+  bonusAmounts:
+    - 10
+    - 10
+  aftermath: motivation
   rituals:
     - rituals.elixir-of-life
     - rituals.powder-of-ibn-ghazi

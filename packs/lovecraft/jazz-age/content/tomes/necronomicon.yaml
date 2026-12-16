@@ -3,6 +3,11 @@ type: tome
 fields:
   studySan: 1d6
   studySanOther: 1d10
+  bonusSkills:
+    - skills.occult
+  bonusAmounts:
+    - 10
+  curse: devouring-things
   rituals:
     - rituals.aklo-sabaoth
     - rituals.elder-sign

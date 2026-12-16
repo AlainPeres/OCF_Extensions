@@ -2,5 +2,7 @@ id: tomes.king-in-yellow-play
 type: tome
 fields:
   studySan: 1d20
+  aftermath: disorder
+  aftermathDisorder: disorders.obsession
   rituals:
     - rituals.summon-entities

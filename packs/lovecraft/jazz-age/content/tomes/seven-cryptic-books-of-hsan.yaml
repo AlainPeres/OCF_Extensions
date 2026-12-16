@@ -3,6 +3,11 @@ type: tome
 fields:
   studySan: 1d4
   studySanOther: 1d8
+  bonusSkills:
+    - skills.regional-lore
+  bonusAmounts:
+    - 10
+  otherOnly: true
   rituals:
     - rituals.elder-sign
     - rituals.dho-hna-formula

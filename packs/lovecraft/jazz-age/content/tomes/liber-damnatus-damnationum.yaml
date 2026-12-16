@@ -2,6 +2,11 @@ id: tomes.liber-damnatus-damnationum
 type: tome
 fields:
   studySan: 1d6
+  bonusSkills:
+    - skills.occult
+  bonusAmounts:
+    - 10
+  curse: shadow
   rituals:
     - rituals.aklo-sabaoth
     - rituals.forge-ancestral-bond

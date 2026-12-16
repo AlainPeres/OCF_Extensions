@@ -2,6 +2,12 @@ id: tomes.daemonolatreiae-libri-iii
 type: tome
 fields:
   studySan: 1d6
+  bonusSkills:
+    - skills.occult
+  bonusAmounts:
+    - 5
+  aftermath: disorder
+  aftermathDisorder: disorders.punish-the-persecutor
   rituals:
     - rituals.elder-sign
     - rituals.accelerated-healing

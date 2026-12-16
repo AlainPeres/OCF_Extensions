@@ -2,6 +2,7 @@ id: tomes.nameless-book
 type: tome
 fields:
   studySan: 1d6
+  grantsRitual: rituals.see-through-the-ages
   rituals:
     - rituals.dho-hna-formula
     - rituals.body-swap

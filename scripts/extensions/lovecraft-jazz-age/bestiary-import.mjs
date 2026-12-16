@@ -484,6 +484,67 @@ write(
     return { id: r.id, type: 'ritual', fields };
   }),
 );
+// What a tome does beyond its SAN loss and Unnatural, as its entry says ("Other Benefits", the
+// SAN test after the study, an automatic ritual, what pursues the scholar): rules/lore.yaml plays
+// it. "A skill for Dreamlands knowledge" is Regional Lore (the Dreamlands specialty, picked);
+// "Dreamlands manipulation" is Dreaming. The Pnakotic Manuscripts' and the Books of Hsan's
+// Dreamlands version is their other one.
+const TOME_EFFECTS = {
+  'tomes.azathoth-and-other-horrors': {
+    aftermath: 'disorder',
+    aftermathDisorder: 'disorders.azathoths-nightmares',
+  },
+  'tomes.book-of-azathoth': {
+    bonus: [['creature-skills.dreaming', 10]],
+    aftermath: 'motivation',
+    glimpseSan: '1d4',
+  },
+  'tomes.book-of-dzyan': { aftermath: 'motivation' },
+  'tomes.brick-cylinders-of-kadatheron': {
+    bonus: [['skills.regional-lore', 15]],
+    aftermath: 'motivation',
+  },
+  'tomes.daemonolatreiae-libri-iii': {
+    bonus: [['skills.occult', 5]],
+    aftermath: 'disorder',
+    aftermathDisorder: 'disorders.punish-the-persecutor',
+  },
+  'tomes.ilarnek-papyri': { bonus: [['skills.regional-lore', 10]], aftermath: 'motivation' },
+  'tomes.king-in-yellow-play': { aftermath: 'disorder', aftermathDisorder: 'disorders.obsession' },
+  'tomes.liber-damnatus-damnationum': { bonus: [['skills.occult', 10]], curse: 'shadow' },
+  'tomes.nameless-book': { grantsRitual: 'rituals.see-through-the-ages' },
+  'tomes.necronomicon': { bonus: [['skills.occult', 10]], curse: 'devouring-things' },
+  'tomes.pnakotic-manuscripts': {
+    bonus: [['skills.regional-lore', 10]],
+    aftermath: 'disorder',
+    aftermathDisorder: 'disorders.blurred-reality',
+    otherOnly: true,
+  },
+  'tomes.scientific-notes-of-dr-herbert-west': {
+    bonus: [
+      ['skills.science', 10],
+      ['skills.medicine', 10],
+    ],
+    aftermath: 'motivation',
+  },
+  'tomes.seven-cryptic-books-of-hsan': { bonus: [['skills.regional-lore', 10]], otherOnly: true },
+};
+const tomeEffects = (id) => {
+  const { bonus = [], ...rest } = TOME_EFFECTS[id] ?? {};
+  return {
+    ...(bonus.length
+      ? { bonusSkills: bonus.map((b) => b[0]), bonusAmounts: bonus.map((b) => b[1]) }
+      : {}),
+    ...rest,
+  };
+};
+// What an artifact's use does beyond its costs: the implant's SAN paid once, the tiaras sparing
+// the Esoteric Order's priests, the idol's nightly SAN tests.
+const ARTIFACT_EFFECTS = {
+  'artifacts.mi-go-communication-implant': { sanOnce: true },
+  'artifacts.golden-tiaras-of-the-deep-ones': { initiatesExempt: true },
+  'artifacts.cthulhu-idol': { nightly: true },
+};
 for (const [folder, list, type, fields] of [
   [
     'tomes',
@@ -492,18 +553,21 @@ for (const [folder, list, type, fields] of [
     (x) => ({
       studySan: x.studySan,
       ...(x.studySanOther ? { studySanOther: x.studySanOther } : {}),
+      ...tomeEffects(x.id),
     }),
   ],
   [
     'artifacts',
     artifacts,
     'artifact',
-    (x) =>
-      Object.fromEntries(
+    (x) => ({
+      ...Object.fromEntries(
         ['activationWp', 'sanLoss', 'sanSuccess', 'sanFailure']
           .filter((k) => x[k])
           .map((k) => [k, x[k]]),
       ),
+      ...ARTIFACT_EFFECTS[x.id],
+    }),
   ],
   ['cults', cults, 'cult', () => ({})],
 ])

@@ -1,0 +1,5 @@
+id: disorders.azathoths-nightmares
+type: disorder
+fields:
+  trigger: loss
+  effect: gm

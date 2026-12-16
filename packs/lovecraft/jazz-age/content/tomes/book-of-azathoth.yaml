@@ -2,6 +2,12 @@ id: tomes.book-of-azathoth
 type: tome
 fields:
   studySan: 1d10
+  bonusSkills:
+    - creature-skills.dreaming
+  bonusAmounts:
+    - 10
+  aftermath: motivation
+  glimpseSan: 1d4
   rituals:
     - rituals.aklo-sabaoth
     - rituals.dho-hna-formula

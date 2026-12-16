@@ -3,6 +3,7 @@ type: tome
 fields:
   studySan: 1d10
   studySanOther: 1d6
+  aftermath: motivation
   rituals:
     - rituals.aklo-sabaoth
     - rituals.elder-sign

@@ -1,0 +1,5 @@
+id: disorders.punish-the-persecutor
+type: disorder
+fields:
+  trigger: reminder
+  effect: gm

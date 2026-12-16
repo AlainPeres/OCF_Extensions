@@ -2,6 +2,11 @@ id: tomes.ilarnek-papyri
 type: tome
 fields:
   studySan: 1d6
+  bonusSkills:
+    - skills.regional-lore
+  bonusAmounts:
+    - 10
+  aftermath: motivation
   rituals:
     - rituals.aklo-sabaoth
     - rituals.dho-hna-formula

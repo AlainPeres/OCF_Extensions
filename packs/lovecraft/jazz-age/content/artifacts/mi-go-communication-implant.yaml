@@ -4,3 +4,4 @@ fields:
   activationWp: 1d4
   sanSuccess: '1'
   sanFailure: 1d6
+  sanOnce: true
