@@ -4,3 +4,4 @@ fields:
   studySan: 1d6
   activationWp: 1d10
   activationSan: 1d8
+  effect: reanimate

@@ -4,3 +4,4 @@ fields:
   studySan: 1d8
   elaborate: true
   activationSan: 1d4
+  effect: vision

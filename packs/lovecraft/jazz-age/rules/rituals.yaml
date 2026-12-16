@@ -41,6 +41,16 @@ contentTypes:
             harm,
             unnatural,
             summon,
+            contact,
+            vision,
+            reanimate,
+            resurrect,
+            ancestral,
+            rift,
+            reveal,
+            prolong,
+            foresight,
+            koth,
           ]
         default: none
     actions:
@@ -97,18 +107,39 @@ actions:
       onFailure: { type: enum, values: [abandon, force], default: abandon }
       # The SAN loss if it doesn't work, by the effect's size.
       failureLoss: { type: dice, default: 1 }
+      # The Dho-Hna Formula: how far (a place near, far on Earth, another world: 1D4, 1D6, 1D10
+      # WP), and a journey there (twice the WP, 1D10 SAN; a gaze costs 1D4, 1D6 for another world).
+      reach: { type: enum, values: [near, far, worlds], default: near }
+      journey: { type: boolean, default: false }
+      # The Sign of Koth against every kind of Mythos creature (2D6 WP, 1D6 SAN), not one.
+      allKinds: { type: boolean, default: false }
+      # Essential Saltes reversed (the raised reduced to their salts): 1D4 SAN.
+      reverse: { type: boolean, default: false }
+      # Prolong Life: the sacrifice (an animal, its HP; a human, the years left to live, 1D10 SAN),
+      # one of the caster's family or Individual Bonds (the SAN loss doubled).
+      sacrifice: { type: enum, values: [animal, human], default: animal }
+      victim: { type: integer, default: 10, min: 0 }
+      bondVictim: { type: boolean, default: false }
     results: [critical, activated, forced, failed, fumbled]
     steps:
       - id: wpRoll
         kind: roll
-        when: params.wp == 0 && has(item.activationWp)
-        parts: [{ dice: item.activationWp }]
+        when: params.wp == 0 && (has(item.activationWp) || item.effect == 'vision')
+        parts:
+          - dice: >-
+              item.effect == 'vision'
+                ? (params.reach == 'worlds' ? 1d10 : params.reach == 'far' ? 1d6 : 1d4)
+                : item.effect == 'koth' && params.allKinds ? 2d6 : item.activationWp
       - id: cost
         kind: branch
         cases:
           - when: true
             flags:
-              wp: 'params.wp > 0 ? params.wp : has(item.activationWp) ? steps.wpRoll.total : 0'
+              wp: >-
+                params.wp > 0 ? params.wp
+                  : has(steps.wpRoll)
+                    ? steps.wpRoll.total * (item.effect == 'vision' && params.journey ? 2 : 1)
+                  : 0
               target: san.current
       - id: sacrifice
         kind: changes
@@ -144,13 +175,27 @@ actions:
         kind: roll
         parts:
           - dice: >-
-              (flags.rolled || flags.forced) ? (has(item.activationSan) ? item.activationSan : 0)
-                : params.failureLoss
+              !(flags.rolled || flags.forced) ? params.failureLoss
+                : item.effect == 'vision'
+                  ? (params.journey ? 1d10 : params.reach == 'worlds' ? 1d6 : 1d4)
+                : item.effect == 'koth' && params.allKinds ? 1d6
+                : item.effect == 'resurrect' && params.reverse ? 1d4
+                : item.effect == 'prolong' && params.sacrifice == 'human' ? 1d10
+                : has(item.activationSan) ? item.activationSan : 0
+      # Prolong Life: a Bond or kin sacrificed doubles the SAN loss.
+      - id: sanTotal
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              san: >-
+                steps.sanRoll.total * (item.effect == 'prolong' && params.bondVictim
+                  && (flags.rolled || flags.forced) ? 2 : 1)
       - id: san
         kind: action
         use: lose-sanity
         params:
-          amount: steps.sanRoll.total
+          amount: flags.san
       # Its effect on the caster: Music of the Spheres adds the SAN lost to Unnatural (after what
       # the loss itself added); a fumbled Inflict Harm costs the caster as many HP as the WP
       # sacrificed; a fumbled Annihilation strikes the caster (Lethality 10%).
@@ -173,6 +218,17 @@ actions:
         kind: action
         when: "item.effect == 'annihilation' && steps.activation.band == 'critical'"
         use: annihilation-strike
+      # Aklo Sabaoth, invoked: the caster is marked for good (the being contacted reaches them
+      # whenever it wishes). See Through the Ages fumbled: something saw the caster; nightmares
+      # (the next sleep needs a SAN test).
+      - id: marks
+        kind: changes
+        when: >-
+          ((item.effect == 'contact') && (flags.rolled || flags.forced))
+            || (item.effect == 'foresight' && steps.activation.band == 'critical')
+        changes:
+          - { type: set, field: mythos.marked, value: true, when: "item.effect == 'contact'" }
+          - { type: set, field: fatigue.sleepless, value: true, when: "item.effect == 'foresight'" }
       - id: result
         kind: outcome
         result: >-
@@ -182,4 +238,20 @@ actions:
             : steps.activation.band == 'critical' ? 'fumbled' : 'failed'
         data:
           wp: flags.wp
-          sanity: steps.sanRoll.total
+          sanity: flags.san
+          # Prolong Life worked: the life gained (an animal: a month per 10 HP; a human: a year per
+          # 10 years left), doubled on a critical; fumbled, as much lost to sudden aging.
+          monthsGained: >-
+            item.effect != 'prolong' || !(flags.rolled || flags.forced) ? 0
+              : (params.sacrifice == 'human' ? floor(params.victim / 10) * 12 : floor(params.victim / 10))
+                * (steps.activation.band == 'fumble' ? 2 : 1)
+          monthsLost: >-
+            item.effect == 'prolong' && steps.activation.band == 'critical'
+              ? (params.sacrifice == 'human' ? floor(params.victim / 10) * 12 : floor(params.victim / 10))
+              : 0
+          # The Powder of Ibn-Ghazi shows the invisible for 10 turns, the Voorish Sign for 1.
+          visibleTurns: >-
+            item.effect == 'reveal' && (flags.rolled || flags.forced)
+              ? (item.id == @rituals.powder-of-ibn-ghazi ? 10 : 1) : 0
+          # See Through the Ages, a critical: the caster picks the moment seen.
+          controlled: "item.effect == 'foresight' && steps.activation.band == 'fumble'"

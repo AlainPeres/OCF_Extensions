@@ -5,3 +5,4 @@ fields:
   elaborate: true
   activationWp: 1d10
   activationSan: 1d6
+  effect: prolong

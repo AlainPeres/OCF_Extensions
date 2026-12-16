@@ -463,6 +463,17 @@ const RITUAL_EFFECTS = {
   'rituals.inflict-harm': 'harm',
   'rituals.music-of-the-spheres': 'unnatural',
   'rituals.summon-entities': 'summon',
+  'rituals.aklo-sabaoth': 'contact',
+  'rituals.dho-hna-formula': 'vision',
+  'rituals.elixir-of-life': 'reanimate',
+  'rituals.essential-saltes': 'resurrect',
+  'rituals.forge-ancestral-bond': 'ancestral',
+  'rituals.open-dimensional-rift': 'rift',
+  'rituals.powder-of-ibn-ghazi': 'reveal',
+  'rituals.voorish-sign': 'reveal',
+  'rituals.prolong-life': 'prolong',
+  'rituals.see-through-the-ages': 'foresight',
+  'rituals.sign-of-koth': 'koth',
 };
 write(
   'rituals',

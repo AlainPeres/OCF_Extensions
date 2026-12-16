@@ -4,3 +4,4 @@ fields:
   studySan: 1d8
   activationWp: 1d8
   activationSan: 1d10
+  effect: contact

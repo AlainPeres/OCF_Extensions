@@ -2,7 +2,91 @@
 # on them and a summoned entity's binding. The caster's side is perform-ritual (rituals.yaml): its
 # cost, its Ritual Activation Test and what it does to the caster. A ritual's copy says what it
 # does (its `effect`); these actions play the target's part.
+fields:
+  # Marked by Aklo Sabaoth: the being contacted can reach the character's mind whenever it wishes.
+  mythos.marked: { type: boolean, input: true, default: false }
+  # Unmoored in time by the Open Dimensional Rift: an entity of the interstitial dimensions
+  # shadows the character (for as long as the Game Moderator says).
+  mythos.haunted: { type: boolean, input: true, default: false }
+
 actions:
+  # The Open Dimensional Rift used often: past and future blur. A Luck roll; failed, an entity of
+  # the interstitial dimensions sticks to the character.
+  - id: rift-dissociation
+    tags: [mythos]
+    available: '!character.creating && !mythos.haunted'
+    results: [spared, haunted]
+    steps:
+      - id: luck
+        kind: action
+        use: luck-roll
+      - id: haunt
+        kind: changes
+        when: "steps.luck.result != 'critical' && steps.luck.result != 'success'"
+        changes:
+          - { type: set, field: mythos.haunted, value: true }
+      - id: result
+        kind: outcome
+        result: "mythos.haunted || (steps.luck.result != 'critical' && steps.luck.result != 'success') ? 'haunted' : 'spared'"
+
+  # The entity gone (the Game Moderator's time), or the mark of Aklo Sabaoth lifted (theirs too).
+  - id: mythos-clear
+    tags: [mythos]
+    params:
+      what: { type: enum, values: [haunted, marked], default: haunted }
+    results: [cleared]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: set, field: mythos.haunted, value: false, when: "params.what == 'haunted'" }
+          - { type: set, field: mythos.marked, value: false, when: "params.what == 'marked'" }
+      - id: result
+        kind: outcome
+        result: "'cleared'"
+
+  # Brought back by the Elixir of Life: 1D8/1D20 SAN (the reanimated is prone to aggression,
+  # vengeance or deceit; what they remember is the Game Moderator's, by the corpse's freshness).
+  - id: reanimated
+    tags: [mythos, sanity]
+    results: [kept, lost, disorder, insane]
+    steps:
+      - id: test
+        kind: action
+        use: sanity-test
+        params:
+          success: 1d8
+          failure: 1d20
+      - id: result
+        kind: outcome
+        result: steps.test.result
+
+  # Forge Ancestral Bond, on the descendant come of age: an Individual Bond with the ancestor, at
+  # half the ancestor's CHA.
+  - id: ancestral-bond
+    tags: [mythos, bond]
+    available: '!character.creating'
+    params:
+      name: { type: string }
+      ancestorCha: { type: integer, default: 10, min: 0 }
+    results: [bound]
+    steps:
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry:
+              item: '@bonds.bond'
+              state:
+                name: params.name
+                community: false
+                score: floor(params.ancestorCha / 2)
+      - id: result
+        kind: outcome
+        result: "'bound'"
+        data:
+          score: floor(params.ancestorCha / 2)
+
   # Resisting a mind taken over (Dominate Will, Body Swap, Erase Memories): an opposed test of
   # POW × 5 against the caster's. Body Swap: the POW opposed is POW less the SAN the earlier swaps
   # took; at 3 or less, no test; each swap costs 0/1D6 SAN. Erase Memories: no test after a

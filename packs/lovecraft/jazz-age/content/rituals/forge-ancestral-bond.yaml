@@ -4,3 +4,4 @@ fields:
   studySan: 1d6
   activationWp: 1d4
   activationSan: 1d4
+  effect: ancestral
