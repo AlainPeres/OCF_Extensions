@@ -1,0 +1,128 @@
+# Pursuit (3.6): a series of opposed tests, the character's skill (Athletics on foot, Drive, Pilot,
+# Heavy Machinery, Swim, Ride) against the other side's. One side wins each test: both succeed, a
+# critical beats a success, else the higher roll; one succeeds, it wins; both fail, the lower roll
+# wins. A critical success counts two wins, a fumble two failures. Wins cancel out: the chase ends
+# when one side is as many wins ahead as the chase needs (1, 2 for a prolonged chase, 3 for a wide-open
+# one): the quarry escapes, or the pursuer runs it down. Coordinated pursuers, or a side much faster
+# or more manoeuvrable: +20% (+40% if overwhelming). Seeking an edge (Alertness, Navigate, Stealth,
+# Survival…): won, no win but +20% to the next chase roll (+40% on a critical). Attacking instead of
+# chasing (on foot, or at the wheel): the other side wins that exchange.
+fields:
+  # The chase: the character's side, the wins needed, the character's net wins (the other side's
+  # below 0), the edge for the next roll.
+  pursuit.role: { type: enum, values: [none, pursuer, quarry], input: true, default: none }
+  pursuit.needed: { type: integer, input: true, default: 1, min: 1, max: 3 }
+  pursuit.score: { type: integer, input: true, default: 0, min: -9, max: 9 }
+  pursuit.edge: { type: integer, input: true, default: 0, min: 0, max: 40 }
+  state.pursuit: { type: boolean, formula: "pursuit.role != 'none'" }
+
+actions:
+  - id: start-pursuit
+    tags: [pursuit]
+    params:
+      role: { type: enum, values: [pursuer, quarry], default: quarry }
+      needed: { type: integer, default: 1, min: 1, max: 3 }
+    results: [started]
+    steps:
+      - id: start
+        kind: changes
+        changes:
+          - { type: set, field: pursuit.role, value: params.role }
+          - { type: set, field: pursuit.needed, value: params.needed }
+          - { type: set, field: pursuit.score, value: 0 }
+          - { type: set, field: pursuit.edge, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'started'"
+
+  # One exchange of the chase: the character's chance (the chase skill, or the skill that seeks an
+  # edge) and advantage, the other side's.
+  - id: pursuit-test
+    tags: [pursuit]
+    available: state.pursuit
+    params:
+      score: { type: integer, min: 0 }
+      opponentScore: { type: integer, min: 0 }
+      advantage: { type: enum, values: [none, advantage, overwhelming], default: none }
+      opponentAdvantage: { type: enum, values: [none, advantage, overwhelming], default: none }
+      # chase: to catch up or get away; edge: seeking an edge; attack: an attack instead (the
+      # other side wins the exchange).
+      mode: { type: enum, values: [chase, edge, attack], default: chase }
+    results: [escaped, caught-up, caught, lost-them, gaining, losing, edge]
+    steps:
+      - id: test
+        kind: action
+        when: "params.mode != 'attack'"
+        use: opposed-test
+        params:
+          score: >-
+            params.score + pursuit.edge
+              + [0, 20, 40][indexOf(['none', 'advantage', 'overwhelming'], params.advantage)]
+          opponentScore: >-
+            params.opponentScore
+              + [0, 20, 40][indexOf(['none', 'advantage', 'overwhelming'], params.opponentAdvantage)]
+      - id: exchange
+        kind: branch
+        cases:
+          - when: "params.mode == 'attack'"
+            flags: { won: false, wins: 1 }
+          - when: true
+            flags:
+              won: >-
+                steps.test.result == 'won'
+                  || (steps.test.result == 'neither' && steps.test.data.lowerWins == 'mine')
+              # A critical success counts two wins, a fumble two failures.
+              wins: >-
+                (steps.test.result == 'won' || (steps.test.result == 'neither' && steps.test.data.lowerWins == 'mine'))
+                  ? (steps.test.data.mine == 'critical' || steps.test.data.theirs == 'fumble' ? 2 : 1)
+                  : (steps.test.data.theirs == 'critical' || steps.test.data.mine == 'fumble' ? 2 : 1)
+      - id: tally
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              edge: "params.mode == 'edge' && flags.won"
+              edgeBonus: "params.mode == 'edge' && flags.won ? (steps.test.data.mine == 'critical' ? 40 : 20) : 0"
+              score: >-
+                params.mode == 'edge' && flags.won ? pursuit.score
+                  : pursuit.score + (flags.won ? flags.wins : -flags.wins)
+      - id: update
+        kind: changes
+        changes:
+          - { type: set, field: pursuit.score, value: flags.score }
+          - type: set
+            field: pursuit.edge
+            value: flags.edgeBonus
+          - type: set
+            field: pursuit.role
+            value: "flags.score >= pursuit.needed || flags.score <= -pursuit.needed ? 'none' : pursuit.role"
+      - id: result
+        kind: outcome
+        result: >-
+          flags.edge ? 'edge'
+            : flags.score >= pursuit.needed ? (pursuit.role == 'quarry' ? 'escaped' : 'caught-up')
+            : flags.score <= -pursuit.needed ? (pursuit.role == 'quarry' ? 'caught' : 'lost-them')
+            : flags.won ? 'gaining' : 'losing'
+        data:
+          wins: 'flags.edge ? 0 : flags.won ? flags.wins : -flags.wins'
+          score: flags.score
+          needed: pursuit.needed
+          edge: flags.edgeBonus
+          mine: "params.mode == 'attack' ? '' : steps.test.data.mine"
+          theirs: "params.mode == 'attack' ? '' : steps.test.data.theirs"
+
+  # The chase given up, or over by other means.
+  - id: end-pursuit
+    tags: [pursuit]
+    available: state.pursuit
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: set, field: pursuit.role, value: "'none'" }
+          - { type: set, field: pursuit.score, value: 0 }
+          - { type: set, field: pursuit.edge, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'ended'"

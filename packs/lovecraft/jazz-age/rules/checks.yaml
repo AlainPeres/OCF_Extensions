@@ -170,6 +170,7 @@ actions:
   # getting help or making an impression fails in a megalomania's; a long-term action −20% in an
   # obsession's; every test costs 1D4 WP in a melancholia's. Intoxicated, −20%, but resisting an
   # episode: +20% under a sedative, +10% with drink or other drugs (nothing with an addiction).
+  # Exhausted (no stimulant working) −20%, sick from a sedative −20% (fatigue.yaml).
   - id: percentile-test
     listed: false
     params:
@@ -197,6 +198,7 @@ actions:
                       : params.kind == 'concentration' && disorder.concentrationEpisode ? 5 : 1))
                   + [40, 20, 0, -20, -40][indexOf(['very-easy', 'easy', 'normal', 'hard', 'very-hard'], params.difficulty)]
                   + (state.breakdown ? -20 : 0)
+                  - fatigue.penalty
                   + (params.kind == 'long-term' && disorder.longTermEpisode ? -20 : 0)
                   + (params.kind == 'resist'
                     ? (disorder.addicted ? 0 : san.intoxicated == 'sedative' ? 20 : san.intoxicated == 'alcohol' ? 10 : 0)

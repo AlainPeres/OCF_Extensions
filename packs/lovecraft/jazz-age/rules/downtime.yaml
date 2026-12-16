@@ -1,0 +1,453 @@
+# Downtime (8.0): between adventures, one personal pursuit per vignette (8.2). SAN gained in
+# downtime never goes above Recovery SAN (POW × 5, at most the Maximum), and SAN already above it
+# stays. Most pursuits let another Bond lapse (−1, a Bond picked).
+# - Fulfil responsibilities to an Individual Bond: a SAN test; success the Bond +1D6 (up to CHA), a
+#   critical also +1 SAN; failure +1; a fumble the Bond −1D4 and 1 SAN.
+# - Replenish Resources: the check boxes erased.
+# - Gain the community's favour (a Community Bond): a SAN test; success, a D100 above the Bond × 5
+#   raises it by 1 (2 on a critical); a fumble the Bond −1D3 and 1 SAN.
+# - Back to nature: a Bond −1; a SAN test, success +1D4 SAN (4 on a critical), failure +1, a fumble
+#   −1D4.
+# - A new Individual Bond: a CHA × 5 test; success, a Bond at half CHA (rounded up); another Bond
+#   suffers (an Individual one −1D4, a Community one −1). A new Community Bond: the same, at half the
+#   Resources rating.
+# - Therapy: the therapist's Psychoanalyze (halved if the account sounds delusional); truthful, a
+#   success +1D6 SAN (6 on a critical), else +1D4 (4); a fumble −1 SAN. Talking it out: two rolls,
+#   both must succeed: +1D3 (3 on a critical) truthful, else +1D2 (2). A therapist's critical (or two
+#   for talking it out) cures a disorder: marked cured, a Bond with the listener (half CHA, or +1D4
+#   if they have one) and another Bond strained. Either way a Bond lapses. A cured disorder may come
+#   back when the next one is gained (disorders.yaml).
+# - Improve a skill or a stat: a Bond −1; its test (stat × 5); a failure improves it, a skill +3D6%
+#   (99 at most), a stat +1 (18 at most). A skill at 0% with no base needs a trainer (20% or more);
+#   Unnatural can't be trained.
+# - Personal motivation: a Bond −1; a SAN test, success +1 SAN (1D4 on a critical), a fumble −1.
+actions:
+  # A Bond lapses (−1), or suffers (an Individual Bond −1D4, a Community Bond −1 with `strain`).
+  - id: neglect-bond
+    listed: false
+    params:
+      strain: { type: boolean, default: false }
+    results: [neglected, none]
+    steps:
+      - id: roll
+        kind: roll
+        when: params.strain
+        parts: [{ dice: 1d4 }]
+      # The Bonds as the action left them so far (another loss already taken).
+      - id: bond
+        kind: choice
+        sheet: proposed
+        when: "countCopies(copy.type == 'bond' && copy.state.score > 0) > 0"
+        options:
+          copies: { type: bond, where: self.score > 0 }
+        prefer: self.score
+        changes:
+          - type: setState
+            entry: picked
+            key: score
+            value: >-
+              max(0, picked.self.score - (params.strain && !picked.self.community ? steps.roll.total : 1))
+      - id: result
+        kind: outcome
+        result: "has(steps.bond) ? 'neglected' : 'none'"
+
+  # SAN gained in downtime, up to Recovery SAN; or lost.
+  - id: downtime-sanity
+    listed: false
+    params:
+      change: { type: integer }
+    results: [changed]
+    steps:
+      - id: gain
+        kind: changes
+        when: params.change > 0
+        changes:
+          - type: set
+            field: san.current
+            value: 'max(san.current, min(san.recovery, san.current + params.change))'
+      - id: loss
+        kind: action
+        when: params.change < 0
+        use: lose-sanity
+        params:
+          amount: -params.change
+          trauma: "'helplessness'"
+      - id: result
+        kind: outcome
+        result: "'changed'"
+
+  - id: fulfil-responsibilities
+    tags: [downtime]
+    results: { bands: test }
+    steps:
+      - id: bond
+        kind: choice
+        options:
+          copies: { type: bond, where: '!self.community' }
+        prefer: self.score
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: san.current
+      - id: roll
+        kind: roll
+        parts: [{ dice: "steps.test.result == 'fumble' ? 1d4 : 1d6" }]
+      - id: score
+        kind: branch
+        cases:
+          - {
+              when: true,
+              flags: { score: 'maxCopies(copy.state.score, copy.id == steps.bond.picked)' },
+            }
+      - id: bondChange
+        kind: changes
+        changes:
+          - type: setState
+            entry: { formula: steps.bond.picked }
+            key: score
+            value: >-
+              steps.test.result == 'fumble' ? max(0, flags.score - steps.roll.total)
+                : min(stats.cha, flags.score + (steps.test.result == 'failure' ? 1 : steps.roll.total))
+      - id: san
+        kind: action
+        when: "steps.test.result == 'critical' || steps.test.result == 'fumble'"
+        use: downtime-sanity
+        params:
+          change: "steps.test.result == 'critical' ? 1 : -1"
+      - id: result
+        kind: outcome
+        result: steps.test.result
+
+  - id: replenish-resources
+    tags: [downtime]
+    results: [replenished]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: set, field: resources.used, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'replenished'"
+
+  - id: gain-favour
+    tags: [downtime]
+    results: [raised, noticed, unnoticed, blunder]
+    steps:
+      - id: bond
+        kind: choice
+        options:
+          copies: { type: bond, where: self.community }
+        prefer: self.score
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: san.current
+      - id: status
+        kind: roll
+        parts: [{ dice: 1d100 }]
+      - id: loss
+        kind: roll
+        parts: [{ dice: 1d3 }]
+      - id: what
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: 'maxCopies(copy.state.score, copy.id == steps.bond.picked)'
+              noticed: "steps.test.result == 'critical' || steps.test.result == 'success'"
+              raise: >-
+                (steps.test.result == 'critical' || steps.test.result == 'success')
+                  && steps.status.total > flags.score * 5
+                  ? (steps.test.result == 'critical' ? 2 : 1) : 0
+      - id: bondChange
+        kind: changes
+        when: "flags.raise > 0 || steps.test.result == 'fumble'"
+        changes:
+          - type: setState
+            entry: { formula: steps.bond.picked }
+            key: score
+            value: >-
+              steps.test.result == 'fumble' ? max(0, flags.score - steps.loss.total)
+                : min(20, flags.score + flags.raise)
+      - id: san
+        kind: action
+        when: "steps.test.result == 'fumble'"
+        use: downtime-sanity
+        params:
+          change: -1
+      - id: result
+        kind: outcome
+        result: >-
+          steps.test.result == 'fumble' ? 'blunder'
+            : flags.raise > 0 ? 'raised' : flags.noticed ? 'noticed' : 'unnoticed'
+        data:
+          raise: flags.raise
+
+  - id: back-to-nature
+    tags: [downtime]
+    results: { bands: test }
+    steps:
+      - id: lapse
+        kind: action
+        use: neglect-bond
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: san.current
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: san
+        kind: action
+        use: downtime-sanity
+        params:
+          change: >-
+            steps.test.result == 'critical' ? 4 : steps.test.result == 'success' ? steps.roll.total
+              : steps.test.result == 'failure' ? 1 : -steps.roll.total
+      - id: result
+        kind: outcome
+        result: steps.test.result
+
+  # A new Bond: a CHA × 5 test; success, the Bond, and another one suffers.
+  - id: new-bond
+    tags: [downtime]
+    params:
+      name: { type: string }
+      community: { type: boolean, default: false }
+    results: [formed, not-formed]
+    steps:
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: stats.cha * 5
+          kind: "'social'"
+      - id: formed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              formed: "steps.test.result == 'critical' || steps.test.result == 'success'"
+      - id: strain
+        kind: action
+        when: flags.formed
+        use: neglect-bond
+        params:
+          strain: true
+      - id: add
+        kind: changes
+        when: flags.formed
+        changes:
+          - type: addItem
+            entry:
+              item: '@bonds.bond'
+              state:
+                name: params.name
+                community: params.community
+                score: 'params.community ? ceil(resources.rating / 2) : ceil(stats.cha / 2)'
+      - id: result
+        kind: outcome
+        result: "flags.formed ? 'formed' : 'not-formed'"
+
+  # Therapy, or talking it out, with someone's Psychoanalyze.
+  - id: therapy
+    tags: [downtime]
+    params:
+      chance: { type: integer, min: 1 }
+      talking: { type: boolean, default: false }
+      truthful: { type: boolean, default: false }
+      # The account of the unnatural taken for delusions: the skill halved.
+      delusions: { type: boolean, default: false }
+      # The listener, for the Bond a cure brings.
+      listener: { type: string, default: '' }
+    results: [healed, cured, no-help, worse]
+    steps:
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              target: 'max(1, min(99, params.delusions ? floor(params.chance / 2) : params.chance))'
+      - id: first
+        kind: roll
+        bands: test
+        parts: [{ dice: 1d100 }]
+      - id: second
+        kind: roll
+        when: params.talking
+        bands: test
+        parts: [{ dice: 1d100 }]
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ok: >-
+                (steps.first.band == 'critical' || steps.first.band == 'success')
+                  && (!params.talking || steps.second.band == 'critical' || steps.second.band == 'success')
+              crit: >-
+                params.talking ? steps.first.band == 'critical' && steps.second.band == 'critical'
+                  : steps.first.band == 'critical'
+              fumble: "!params.talking && steps.first.band == 'fumble'"
+              cure: >-
+                (params.talking ? steps.first.band == 'critical' && steps.second.band == 'critical'
+                  : steps.first.band == 'critical')
+                  && countCopies(copy.type == 'disorder' && !copy.state.cured) > 0
+      - id: gainRoll
+        kind: roll
+        when: flags.ok
+        parts:
+          - dice: 'params.talking ? (params.truthful ? 1d3 : 1d2) : (params.truthful ? 1d6 : 1d4)'
+      - id: san
+        kind: action
+        when: flags.ok || flags.fumble
+        use: downtime-sanity
+        params:
+          change: >-
+            flags.fumble ? -1
+              : (params.talking ? (steps.second.band == 'critical' ? (params.truthful ? 3 : 2) : steps.gainRoll.total)
+                : (flags.crit ? (params.truthful ? 6 : 4) : steps.gainRoll.total))
+      - id: disorder
+        kind: choice
+        when: flags.cure
+        options:
+          copies: { type: disorder, where: '!self.cured' }
+        changes:
+          - { type: setState, entry: picked, key: cured, value: true }
+          - { type: setState, entry: picked, key: episode, value: false }
+      - id: bondRoll
+        kind: roll
+        when: flags.cure
+        parts: [{ dice: 1d4 }]
+      - id: listener
+        kind: changes
+        when: flags.cure
+        changes:
+          - type: setState
+            copies:
+              type: bond
+              where: "params.listener != '' && self.name == params.listener && !self.community"
+            key: score
+            value: 'min(stats.cha, self.score + steps.bondRoll.total)'
+          - type: addItem
+            when: "params.listener == '' || countCopies(copy.type == 'bond' && copy.state.name == params.listener) == 0"
+            entry:
+              item: '@bonds.bond'
+              state:
+                name: "params.listener != '' ? params.listener : 'Therapist'"
+                score: 'ceil(stats.cha / 2)'
+      - id: strain
+        kind: action
+        when: flags.cure
+        use: neglect-bond
+        params:
+          strain: true
+      - id: lapse
+        kind: action
+        use: neglect-bond
+      - id: result
+        kind: outcome
+        result: "flags.cure ? 'cured' : flags.ok ? 'healed' : flags.fumble ? 'worse' : 'no-help'"
+
+  # Training: a skill (on its copy) or a stat.
+  - id: train-skill
+    tags: [downtime]
+    params:
+      # Taught by someone with 20% or more (needed for a skill at 0% with no base).
+      trainer: { type: boolean, default: false }
+    results: [improved, not-improved, no-trainer]
+    steps:
+      - id: can
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              can: 'self.rating > 0 || item.base > 0 || params.trainer'
+      - id: lapse
+        kind: action
+        when: flags.can
+        use: neglect-bond
+      - id: test
+        kind: action
+        when: flags.can
+        use: percentile-test
+        params:
+          chance: self.rating
+      - id: roll
+        kind: roll
+        when: flags.can
+        parts: [{ dice: 3d6 }]
+      - id: improve
+        kind: changes
+        when: "flags.can && steps.test.result != 'critical' && steps.test.result != 'success'"
+        changes:
+          - {
+              type: setState,
+              entry: self,
+              key: rating,
+              value: 'min(99, self.rating + steps.roll.total)',
+            }
+      - id: result
+        kind: outcome
+        result: >-
+          !flags.can ? 'no-trainer'
+            : steps.test.result != 'critical' && steps.test.result != 'success' ? 'improved' : 'not-improved'
+        data:
+          gain: "flags.can && steps.test.result != 'critical' && steps.test.result != 'success' ? min(99 - self.rating, steps.roll.total) : 0"
+  - id: train-stat
+    tags: [downtime]
+    params:
+      stat: { type: id, of: field, where: "'stat' in item.tags" }
+    results: [improved, not-improved]
+    steps:
+      - id: lapse
+        kind: action
+        use: neglect-bond
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: params.stat.value * 5
+      - id: improve
+        kind: changes
+        when: "steps.test.result != 'critical' && steps.test.result != 'success'"
+        changes:
+          - {
+              type: set,
+              field: { formula: params.stat.id },
+              value: 'min(18, params.stat.value + 1)',
+            }
+      - id: result
+        kind: outcome
+        result: "steps.test.result != 'critical' && steps.test.result != 'success' ? 'improved' : 'not-improved'"
+
+  - id: personal-motivation
+    tags: [downtime]
+    results: { bands: test }
+    steps:
+      - id: lapse
+        kind: action
+        use: neglect-bond
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: san.current
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: san
+        kind: action
+        when: "steps.test.result != 'failure'"
+        use: downtime-sanity
+        params:
+          change: >-
+            steps.test.result == 'critical' ? steps.roll.total
+              : steps.test.result == 'success' ? 1 : -1
+      - id: result
+        kind: outcome
+        result: steps.test.result

@@ -1,0 +1,137 @@
+# Exhaustion and sleep (3.7). Exhausted (a night without sleep, no rest after losing SAN or Hit
+# Points: the Game Moderator's call): −20% to every test and 1D6 WP; another 1D6 WP after another
+# night without sleep, a few hours of hard work or a few minutes of running or fighting. A full
+# night's sleep (once a day) cures it and gives back 1D6 WP.
+# Stimulants offset the exhaustion's penalty for 1D6 hours (nicotine, caffeine) or 2D6 (Benzedrine,
+# cocaine); meanwhile the character can't sleep; every dose after the first costs 1D6 WP.
+# Sleeplessness (3.7.2): the first sleep after temporary insanity or a new disorder needs a SAN test
+# (+20% with alcohol or a sedative); failed, the character wakes in terror, no Willpower back for 24
+# hours, and after a sedative is sick the next day (−20% to every test until a full night's rest).
+fields:
+  fatigue.exhausted: { type: boolean, input: true, default: false }
+  # A stimulant working: no exhaustion penalty, no sleep.
+  fatigue.stimulated: { type: boolean, input: true, default: false }
+  # The doses taken since the last sleep.
+  fatigue.doses: { type: integer, input: true, default: 0, min: 0 }
+  # The next sleep needs a SAN test.
+  fatigue.sleepless: { type: boolean, input: true, default: false }
+  # Sick from a sedative that did not bring sleep: −20% until a full night's rest.
+  fatigue.sick: { type: boolean, input: true, default: false }
+  # The penalty the tests take (checks.yaml).
+  fatigue.penalty:
+    type: integer
+    formula: '(fatigue.exhausted && !fatigue.stimulated ? 20 : 0) + (fatigue.sick ? 20 : 0)'
+
+actions:
+  # Exhausted, or more so: 1D6 WP.
+  - id: exhaustion
+    tags: [health]
+    results: [exhausted, more-exhausted]
+    steps:
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d6 }]
+      - id: tire
+        kind: changes
+        changes:
+          - { type: set, field: fatigue.exhausted, value: true }
+          - { type: adjust, field: wp.spent, by: 'min(wp.current, steps.roll.total)' }
+      - id: result
+        kind: outcome
+        result: "fatigue.exhausted ? 'more-exhausted' : 'exhausted'"
+        data:
+          willpower: 'min(wp.current, steps.roll.total)'
+
+  # A stimulant: its hours; every dose after the first costs 1D6 WP.
+  - id: take-stimulant
+    tags: [health]
+    params:
+      kind: { type: enum, values: [common, hard], default: common }
+    results: [stimulated]
+    steps:
+      - id: hours
+        kind: roll
+        parts: [{ dice: "params.kind == 'hard' ? 2d6 : 1d6" }]
+      - id: cost
+        kind: roll
+        when: fatigue.doses > 0
+        parts: [{ dice: 1d6 }]
+      - id: take
+        kind: changes
+        changes:
+          - { type: set, field: fatigue.stimulated, value: true }
+          - { type: adjust, field: fatigue.doses, by: 1 }
+          - type: adjust
+            field: wp.spent
+            by: 'has(steps.cost) ? min(wp.current, steps.cost.total) : 0'
+      - id: result
+        kind: outcome
+        result: "'stimulated'"
+        data:
+          hours: steps.hours.total
+          willpower: 'has(steps.cost) ? min(wp.current, steps.cost.total) : 0'
+  - id: stimulant-wears-off
+    tags: [health]
+    available: fatigue.stimulated
+    results: [worn-off]
+    steps:
+      - id: off
+        kind: changes
+        changes:
+          - { type: set, field: fatigue.stimulated, value: false }
+      - id: result
+        kind: outcome
+        result: "'worn-off'"
+
+  # A night's sleep (not under a stimulant). After temporary insanity or a new disorder, a SAN test
+  # first (+20% sedated); failed, no rest: no Willpower back, still exhausted, sick after a sedative.
+  # Rested: 1D6 WP (none while an addiction goes unfed), exhaustion, sickness and the stimulants'
+  # doses gone, sober again.
+  - id: sleep
+    tags: [health]
+    available: '!fatigue.stimulated'
+    params:
+      sedated: { type: boolean, default: false }
+    results: [rested, night-terror]
+    steps:
+      - id: test
+        kind: action
+        when: fatigue.sleepless
+        use: percentile-test
+        params:
+          chance: 'san.current + (params.sedated ? 20 : 0)'
+      - id: slept
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rested: "!fatigue.sleepless || steps.test.result == 'critical' || steps.test.result == 'success'"
+      - id: wpRoll
+        kind: roll
+        when: flags.rested && !disorder.unfed
+        parts: [{ dice: 1d6 }]
+      - id: rest
+        kind: changes
+        when: flags.rested
+        changes:
+          - {
+              type: adjust,
+              field: wp.spent,
+              by: 'has(steps.wpRoll) ? -min(wp.spent, steps.wpRoll.total) : 0',
+            }
+          - { type: set, field: fatigue.exhausted, value: false }
+          - { type: set, field: fatigue.sick, value: false }
+          - { type: set, field: fatigue.doses, value: 0 }
+          - { type: set, field: fatigue.sleepless, value: false }
+          - { type: set, field: san.intoxicated, value: "'none'" }
+      - id: terror
+        kind: changes
+        when: '!flags.rested'
+        changes:
+          - { type: set, field: fatigue.sleepless, value: false }
+          - { type: set, field: fatigue.sick, value: 'fatigue.sick || params.sedated' }
+      - id: result
+        kind: outcome
+        result: "flags.rested ? 'rested' : 'night-terror'"
+        data:
+          willpower: 'has(steps.wpRoll) ? min(wp.spent, steps.wpRoll.total) : 0'

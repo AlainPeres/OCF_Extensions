@@ -34,17 +34,19 @@ contentTypes:
       episode: { type: boolean, default: false }
       # An addiction: the days gone without feeding it.
       unfedDays: { type: integer, default: 0, min: 0 }
+      # Cured by therapy (downtime.yaml): no episodes; it may come back with the next disorder.
+      cured: { type: boolean, default: false }
     actions:
       - use: face-trigger
-        available: "item.trigger == 'presence'"
+        available: "item.trigger == 'presence' && !self.cured"
       - use: trigger-episode
-        available: '!self.episode'
+        available: '!self.episode && !self.cured'
       - use: end-episode
         available: self.episode
       - use: feed-addiction
-        available: "item.effect == 'addiction'"
+        available: "item.effect == 'addiction' && !self.cured"
       - use: addiction-day
-        available: "item.effect == 'addiction'"
+        available: "item.effect == 'addiction' && !self.cured"
       - use: drop-disorder
 
 fields:
@@ -61,7 +63,7 @@ fields:
   # The episodes' effects on the tests.
   disorder.social:
     type: boolean
-    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'social') > 0"
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'social' && !copy.state.cured) > 0"
   disorder.socialEpisode:
     type: boolean
     formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'social' && copy.state.episode) > 0"
@@ -79,10 +81,10 @@ fields:
     formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'wp-per-test' && copy.state.episode) > 0"
   disorder.addicted:
     type: boolean
-    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'addiction') > 0"
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'addiction' && !copy.state.cured) > 0"
   disorder.unfed:
     type: boolean
-    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'addiction' && copy.state.unfedDays > 0) > 0"
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'addiction' && !copy.state.cured && copy.state.unfedDays > 0) > 0"
   state.temporaryInsanity: { type: boolean, formula: "san.insanity != 'none'" }
   state.episode:
     type: boolean
@@ -126,7 +128,7 @@ actions:
                 params.trauma == 'unnatural' && (flags.insane || flags.breaking)
                   && countCopies(copy.item == @skills.unnatural) > 0
               episodes: >-
-                params.sanLeft > 0 ? countCopies(copy.type == 'disorder' && !copy.state.episode
+                params.sanLeft > 0 ? countCopies(copy.type == 'disorder' && !copy.state.episode && !copy.state.cured
                   && ((copy.fields.trigger == 'loss' && params.loss >= 2)
                     || (copy.fields.trigger == 'insanity' && (flags.insane || flags.breaking)))) : 0
       - id: lossEpisodes
@@ -134,7 +136,7 @@ actions:
         when: params.loss >= 2 && params.sanLeft > 0
         changes:
           - type: setState
-            copies: { type: disorder, where: "item.trigger == 'loss'" }
+            copies: { type: disorder, where: "item.trigger == 'loss' && !self.cured" }
             key: episode
             value: true
       - id: insanityEpisodes
@@ -142,7 +144,7 @@ actions:
         when: flags.insane || flags.breaking
         changes:
           - type: setState
-            copies: { type: disorder, where: "item.trigger == 'insanity'" }
+            copies: { type: disorder, where: "item.trigger == 'insanity' && !self.cured" }
             key: episode
             value: true
       - id: insanity
@@ -150,6 +152,8 @@ actions:
         when: flags.insane
         changes:
           - { type: set, field: san.insanity, value: flags.stance }
+          # The first sleep after it needs a SAN test (fatigue.yaml).
+          - { type: set, field: fatigue.sleepless, value: true }
           - { type: set, field: san.fleeTurns, value: "flags.stance == 'flee' ? stats.con : 0" }
       - id: unnatural
         kind: changes
@@ -179,6 +183,21 @@ actions:
       - id: disorder
         kind: choice
         options: { content: { type: disorder } }
+      # A cured disorder comes back if a SAN test fails.
+      - id: relapse
+        kind: action
+        when: "countCopies(copy.type == 'disorder' && copy.state.cured) > 0"
+        use: percentile-test
+        params:
+          chance: san.current
+      - id: back
+        kind: changes
+        when: "has(steps.relapse) && steps.relapse.result != 'critical' && steps.relapse.result != 'success'"
+        changes:
+          - type: setState
+            copies: { type: disorder, where: self.cured }
+            key: cured
+            value: false
       - id: add
         kind: changes
         changes:
@@ -187,9 +206,12 @@ actions:
           - type: set
             field: san.disorders
             value: "max(san.disorders, countCopies(copy.type == 'disorder') + 1)"
+          - { type: set, field: fatigue.sleepless, value: true }
       - id: result
         kind: outcome
         result: "'gained'"
+        data:
+          relapse: "has(steps.relapse) && steps.relapse.result != 'critical' && steps.relapse.result != 'success'"
 
   # On a phobia's or a philia's copy: in the trigger's presence, a SAN test (an attempt to resist:
   # a sedative helps). Failed, an acute episode: a phobia's is the flee or submit stance of

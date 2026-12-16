@@ -48,7 +48,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@state.unconscious, @state.dead, @state.breakdown, @state.collapse, @state.insane, @state.disorderDue, @state.temporaryInsanity, @state.episode, @state.intoxicated, @disorder.social, @disorder.socialEpisode, @disorder.concentrationEpisode, @disorder.helpEpisode, @disorder.longTermEpisode, @disorder.wpPerTest, @disorder.unfed]',
+          where: 'item.id in [@state.unconscious, @state.dead, @state.breakdown, @state.collapse, @state.insane, @state.disorderDue, @state.temporaryInsanity, @state.episode, @state.intoxicated, @state.pursuit, @fatigue.exhausted, @fatigue.stimulated, @fatigue.doses, @fatigue.sleepless, @fatigue.sick, @fatigue.penalty, @pursuit.role, @pursuit.needed, @pursuit.score, @pursuit.edge, @disorder.social, @disorder.socialEpisode, @disorder.concentrationEpisode, @disorder.helpEpisode, @disorder.longTermEpisode, @disorder.wpPerTest, @disorder.unfed]',
         }
     - id: notes
       kind: fields
@@ -79,6 +79,16 @@ display:
       priority: 23
       showWhen: '!character.creating'
       members: { type: action, where: "'sanity' in item.tags" }
+    - id: act-pursuit
+      kind: actions
+      priority: 28
+      showWhen: '!character.creating'
+      members: { type: action, where: "'pursuit' in item.tags" }
+    - id: act-downtime
+      kind: actions
+      priority: 29
+      showWhen: '!character.creating'
+      members: { type: action, where: "'downtime' in item.tags" }
     - id: act-rituals
       kind: actions
       priority: 27

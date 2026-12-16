@@ -27,6 +27,9 @@ contentTypes:
           score: self.rating
       - use: name-specialty
         available: item.typed
+      # Downtime (8.2.8): Unnatural can't be trained.
+      - use: train-skill
+        available: '!character.creating && item.id != @skills.unnatural && !creature.present'
 
 standardCopies:
   - { type: skill, where: '!item.creature' }
