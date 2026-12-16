@@ -1463,22 +1463,25 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   `luck-roll` (50%), `resources-test` (at hand, with what is stowed, or all of it, × 5),
   `opposed-test` (3.5: each side under its own chance; both succeed, a critical beats a success,
   else the higher roll wins; both fail, `neither`, the lower roll given for the Game Moderator's
-  choice). Each test takes a `kind` (ordinary, concentration, social, getting help, long-term,
+  choice; given its `skill`, a failed roll checks it for experience). Each test takes a `kind` (ordinary, concentration, social, getting help, long-term,
   resisting an episode) for the disorders' episodes and the drugs (`disorders.yaml`); a CHA test
   is a social one.
 - **`archetypes.yaml`**: the `archetype` type: its skills and ratings, those to choose from, its
   starting Resources and number of Bonds; bare hands and feet, its standard copy.
 - **`resources.yaml`** and **`bonds.yaml`**: Resources (at hand, stowed, in storage, check
   boxes) and Bonds, each a copy with its name, its kind (individual: at most CHA; community: at
-  most 20) and its score (`name-bond`, `adjust-bond`).
+  most 20) and its score (`name-bond`, `adjust-bond`). Bonus picks traded for Community Bonds at
+  creation (2.9): `bonds.boosts` and `bonds.boost`, `bonds.lows` (create-character's
+  `bondTrade`); a Community Bond named afterwards takes them in turn (raised, 20 at most, or set
+  to 1), its `trade` state keeping which.
 - **`combat.yaml`**: weapons (skill, damage dice or Lethality, the damage bonus, armor piercing) and
   armor; `attack` (the weapon's skill), `damage` (dice and bonus, or a Lethality roll whose failure
   deals the two dice's sum; doubled by a critical), `take-damage` (the best armor worn, less armor
   piercing). The combat options (4.2.2) are the attack's params: aimed, a sight, point-blank, an
   explosive's Kill Radius, a target still, surprise (+20% each, at most +40%); range, visibility,
   the target's movement and the attacker's condition (−20% or −40% each); a called shot past cover
-  or armor (−20% or −40%, `ignoresBodyArmor`) and the optional shots: double (−20%,
-  `secondRoll`), stun (−20%, `stuns`), flesh wound (−40%, `halfDamage`: `damage` with `half`,
+  or armor (−20% or −40%, `ignoresBodyArmor`) and the optional shots: double (−20%, a second
+  attack roll at the same chance, its result `second`), stun (−20%, `stuns`), flesh wound (−40%, `halfDamage`: `damage` with `half`,
   rounded up) and head shot (−40%). A success by surprise or a head shot is a critical hit. The
   outcome gives the modifier in all. `damage`'s lethal outcome gives the dice's sum too, and both
   outcomes the Lethality. `take-damage` takes the target's protection (4.9): exposed, behind cover
@@ -1491,7 +1494,12 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   natural attack (`natural`) attacks at its own chance, the copy's (`chance`), not its skill's; one
   without damage dice or Lethality (a grab, a wind blast) has no damage action, its effect is the
   creature's description. `inflict-damage` deals damage without a weapon on the sheet (an improvised
-  one, or the GM's dice or Lethality).
+  one, or the GM's dice or Lethality). Selective fire (4.6.2): a weapon with `selectiveFire` (the
+  Thompson) attacks with a `fire` mode (single shot, short or long burst, short or long spray;
+  the outcome's `rounds` and `killRadius`); its damage with `single` is its `singleDamage` (the
+  Thompson's .45, the large caliber pistol's 1D10+2, our reading of "ordinary damage"), else its
+  Lethality. `concentrated-fire` (the optional rule): the attackers' count, their hits and a
+  critical among them → a terror zone, a terror zone and a random target hit, or nothing.
 - **`health.yaml`**: `healing-received` (first aid or treatment, 1D4, as the healer's test
   went), `recuperate` (CON×5, 1 HP a day), Willpower spent and regained (none while an
   addiction goes unfed, `craving`).
@@ -1511,7 +1519,7 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 - **`disorders.yaml`** (7.5 to 7.7): temporary insanity, 5 SAN or more in one roll
   (`san.insanity`: flee, struggle or submit; left to the rules, flee from the unnatural, struggle
   against violence, submit to helplessness; fleeing lasts CON turns, `san.fleeTurns`, then the
-  character falls exhausted); going insane or gaining a disorder from the unnatural gives
+  character falls exhausted, `insanity-turn` setting `fatigue.exhausted`); going insane or gaining a disorder from the unnatural gives
   Unnatural +5 (from 0) or +1, Maximum SAN and SAN following (7.6.4; after a tome's study, on top
   of what the study gave). `insanity-turn` (a turn passes), `end-insanity` (safe, restrained,
   snapped out), `talk-down` (someone's Psychoanalyze: ends the insanity or the acute episodes),
@@ -1529,12 +1537,16 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   a schizoid character's social tests are halved, at one-fifth in an episode. The other
   disorders' episodes are the Game Moderator's. `set-intoxication`: a sedative (+20% to resist an
   episode), drink or other drugs (+10%), an addiction fed; −20% to every other test; an addiction
-  cancels the bonus (any addiction, not only to that drug).
+  cancels the bonus (any addiction, not only to that drug). A disorder to choose while on
+  stimulants, a sedative or drink is likely an addiction to them (`disorder.addictionLikely`, a
+  badge: the Game Moderator's call).
 - **`creation.yaml`**: `create-character`, guided and random, in the book's order: the
   upbringing, the stats (72 points or 4D6 drop the lowest, placed at will), the Harsh bonuses,
   SAN and the Breaking Point, the archetype (its skills, those chosen from its list, its
   Resources, its Bonds at CHA), the adversity picks (1 or 2, +20 to First Aid, Military
-  Training, Regional Lore or Survival), Resources traded for bonus picks, the ten bonus picks
+  Training, Regional Lore or Survival), Resources traded for bonus picks, Community Bonds traded
+  for them (`bondTrade`: +5, +7 or +9 to one, +5 to two, or one or two at 1 for extra picks), the
+  ten bonus picks
   (+20, 80% at most, never Unnatural), then the mental damage of a harsh upbringing (2.11):
   Harsh, with CHA or POW under 7, 1D4 off two Bonds (kept as the Bond's `scar` when it is
   named); Very Harsh, a POW × 4 test (failed: a starting disorder, counted in `san.disorders`
@@ -1634,7 +1646,8 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
     Ancestral Bond), on the descendant come of age: an Individual Bond with the ancestor at half
     its CHA; `rift-dissociation` (the Open Dimensional Rift used often): a Luck roll, failed, an
     entity of the rift shadows the character (`mythos.haunted`); `mythos-clear` lifts it, or the
-    mark of Aklo Sabaoth (`mythos.marked`), when the Game Moderator says.
+    mark of Aklo Sabaoth (`mythos.marked`), the Hound of Death (`mythos.hunted`) or the formed
+    shadow (`mythos.shadowFormed`), when the Game Moderator says.
 - **`rituals.yaml`**: the `ritual` type, a ritual learned a copy. `learn-ritual` (after the time
   of study): a SAN test that must fail to learn it, then the study's SAN loss (a success costs
   nothing and teaches nothing); an Elaborate ritual (months or years of study) adds 1% to
@@ -1679,11 +1692,14 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
     Yellow's obsession) or an obsessive motivation (the result says it; the player writes it).
   - **Other version only:** the Pnakotic Manuscripts' and the Books of Hsan's benefits apply to
     their Dreamlands version.
-  - **The Nameless Book** teaches See Through The Ages, its study's SAN lost too.
+  - **The Nameless Book** teaches See Through The Ages, its study's SAN lost too; studied, every
+    loss of 2 SAN or more activates the ritual by itself (`lose-sanity` runs `nameless-vision`:
+    1D4 WP, then 1D4 SAN, which calls no other vision).
   - **A glimpse into the Book of Azathoth, unsigned:** 1D4 SAN (as much Unnatural), nothing else.
   - **What follows the scholar:** the copy remembers the study (`studied`). The Necronomicon's
     devouring things are `curse-check` (a D100 of 50 or less: one manifests) each time the
-    character loses control; the Liber Damnatus' shadow is text.
+    character loses control; the Liber Damnatus' shadow follows the reader (`mythos.shadowed`) and
+    takes solid form at their next Breaking Point (`mythos.shadowFormed`, until destroyed).
 
   An artifact is carried; `use-artifact` needs no learning and no activation test: its Willpower
   dice (or as many as the Game Moderator sets), then its SAN loss, without a test or as a SAN test
@@ -1691,7 +1707,12 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   - the communication implant's SAN loss is paid once, at the implantation;
   - the Deep Ones' tiaras cost an initiate (`initiate`) no SAN;
   - `artifact-night` is the Cthulhu idol's night near it, a SAN test whose losses are the
-    dreams'.
+    dreams';
+  - the Jade Soul-Amulet, activated, summons a Hound of Death that hunts its owner
+    (`mythos.hunted`, until it is slain).
+
+  The Shining Trapezohedron's and the Silver Key's gates are the rituals they allow (the Dho-Hna
+  Formula); the Haunter of the Dark's manifestation is the Game Moderator's.
 
   On the subject's side (`mythos.yaml`): `brain-cylinder` (1D4/1D8 SAN), and the Great Race's
   apparatus, a source of `resist-mind-control`. A cult is its text.
@@ -1775,25 +1796,19 @@ learned the Elder Sign.
 
 ### Not yet modelled
 
-The double shot's effect (the outcome flags it), selective fire's modes (a
-weapon has one Lethality), suppression (named by the SRD, not described), combat during a chase
-(its attacks are the combat actions), the concentrated fire's terror (optional; the Game
-Moderator's),
-exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the episodes the Game
-Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
-sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
-trade-ins at creation, the experience check after an opposed test from the header (it takes no
-skill: check it by hand), the time a Mythos account's study takes (the Game Moderator's), the
-tomes' and artifacts' effects but those above (the knowledge they give,
-the Nameless Book's ritual activating by itself, the Liber Damnatus' shadow, the Jade Amulet's
-Hound, the Trapezohedron's and the Silver Key's gates: their text), what the rituals' visions, contacts,
-journeys and the raised dead bring (the Game Moderator's: Aklo Sabaoth's truths, the Dho-Hna
-Formula's or the rift's destinations and the POW they may take, the Essential Saltes' raised, the
-Voorish Sign's other uses), Prolong Life's years on the age (the age is text), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
-form, Inflict Harm's later turns or days (each one a new `ritual-harm`), the pinned target's +20%
-(the attack's "target still"), and the creatures' abilities that are only story (flight,
-telepathy, shape shifting, invisibility, camouflage, a Moon Beast's leap, a Leng Spider's eggs,
-The Colour's growth and aging, the Hound's curse: their text).
+What the SRD leaves to the Game Moderator or to the players' story: suppression (named, not
+described), combat during a chase (its attacks are the combat actions), the episodes the Game
+Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, the downtime
+vignette's "what changed", the time a Mythos account's study takes, the knowledge the tomes give,
+what the rituals' visions, contacts, journeys and raised dead bring (Aklo Sabaoth's truths, the
+Dho-Hna Formula's or the rift's destinations and the POW they may take, the Essential Saltes'
+raised, the Voorish Sign's other uses, the Haunter of the Dark), Banish's toll (the Game Moderator
+sets the WP), and the creatures' abilities that are only story (flight, telepathy, shape
+shifting, invisibility, camouflage, a Moon Beast's leap, a Leng Spider's eggs, The Colour's
+growth and aging, the Hound's curse: their text). Prolong Life's years don't change the age (it
+is text; the outcome gives them). Inflict Harm's later turns or days are each a new
+`ritual-harm`, the pinned target's +20% is the attack's "target still". A drug's frequent use is
+not counted: the addiction badge shows while the character is under it.
 
 ## The Jazz Age sheet
 
@@ -1832,8 +1847,10 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     badges for temporary insanity, an episode, intoxication and the disorders to choose;
   - combat: each weapon with its skill or chance, its damage or Lethality and armor piercing,
     Attack (with the combat options below the table: the bonuses as boxes, range, visibility, the
-    target's movement, the attacker's condition and the shot as lists), Damage (a critical hit
-    doubles it, a flesh wound halves it), Drop; damage taken (armor piercing, ignoring armor,
+    target's movement, the attacker's condition and the shot as lists; a selective-fire weapon's
+    mode on its row, its single shot's damage), Damage (a critical hit doubles it, a flesh wound
+    halves it), Drop; concentrated fire's terror (the optional rule: attackers, hits, a
+    critical); damage taken (armor piercing, ignoring armor,
     lethal; the protection: exposed, behind cover with its Armor, huge with a Lethality, fragile,
     transcendent), a structure or a vehicle damaged, and damage dealt without a weapon on the
     sheet; the log leaves out the flags that are off; healing, recuperating, Willpower spent
@@ -1869,9 +1886,11 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     Harmed by a ritual (WP, link, critical, treated, no longer resisting), Healed by a ritual,
     Bind a summoned entity (its POW, or 1 POW sacrificed), Carried off in a brain cylinder,
     Reanimated by the Elixir of Life, Unmoored in time, the rift's entity gone, Aklo Sabaoth's
-    mark lifted, a Bond with the ancestor (its name and CHA); a ritual's own options on its row
-    (Dho-Hna's distance and journey, Koth's every kind, Saltes reversed, Prolong Life's sacrifice,
-    its HP or years, kin or a Bond); the marks as badges; the Great Race's apparatus among the sources of a mind taken over;
+    mark lifted, the Hound of Death slain, the shadow destroyed, a Bond with the ancestor (its name and CHA); a ritual's own options on its row
+    (Dho-Hna's distance and journey, the Elder Sign in the air, Koth's every kind, Saltes reversed, Prolong Life's sacrifice,
+    its HP or years, kin or a Bond); the marks as badges (marked, shadowed by the rift, hunted, a
+    shadow following or formed, an addiction likely); an opposed test from the header on a skill
+    checks it when failed; the Great Race's apparatus among the sources of a mind taken over;
   - armor, tomes (their immersion, the Immersion test until it is taken, Study, the other version, a glimpse unsigned; the pick of the skill raised;
     what the study gives and what follows; "Lost control: devouring things?" once the
     Necronomicon is studied) and artifacts (Use, as an initiate; A night near it, the Sanity
