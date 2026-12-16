@@ -80,6 +80,13 @@ fields:
       type: boolean,
       formula: "countCopies(copy.type == 'creature' && 'flicker' in copy.fields.traits) > 0",
     }
+  # A Ghoul's feast on corpses (1D4 HP a day); a frenzy (two melee attacks a turn, a Moon
+  # Beast's at −20% each); unnatural swiftness (always a very fast target; it dodges firearms).
+  creature.feast:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'feast' in copy.fields.traits) > 0",
+    }
   # Its sensitivity to light (none, mild, normal, strong: 0 to 3) and how lit the place is: a
   # strong one (candlelight hurts) −20% in dim light, −40% lit; a normal one −20% lit, −40% in
   # bright light; a mild one −20% lit or bright. Every test of the creature takes the penalty.
@@ -154,7 +161,8 @@ contentTypes:
             ],
           default: normal,
         }
-      # Its traits, among unnatural-organism, puncture-resistant, physical-resistant, unnatural-matter, unnatural-armor, transcendent, electricity-vulnerable, sunlight-vulnerable, regeneration, flicker.
+      # Its traits, among unnatural-organism, puncture-resistant, physical-resistant, unnatural-matter, unnatural-armor, transcendent, electricity-vulnerable, sunlight-vulnerable, regeneration, flicker,
+      # feast, frenzy, swift.
       traits: { type: list, of: string, unique: true, default: [] }
       lightSensitivity: { type: enum, values: [none, mild, normal, strong], default: none }
     effectsWhen: '!item.godlike'
@@ -307,3 +315,20 @@ actions:
           stats.pow <= steps.dice.total || wp.current <= steps.dice.total ? 'driven-off' : 'endured'
         data:
           lost: steps.dice.total
+  - id: feast-on-corpses
+    tags: [health]
+    available: 'creature.feast && hp.damage > 0'
+    results: [healed]
+    steps:
+      - id: dice
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: heal
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: '-min(hp.damage, steps.dice.total)' }
+      - id: result
+        kind: outcome
+        result: "'healed'"
+        data:
+          healed: 'min(hp.damage, steps.dice.total)'

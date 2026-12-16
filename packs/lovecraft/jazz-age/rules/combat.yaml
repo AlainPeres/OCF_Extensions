@@ -105,6 +105,8 @@ actions:
         type: enum
         values: [standard, partly-covered, mostly-covered, double, stun, flesh-wound, head]
         default: standard
+      # A creature's frenzy (a Moon Beast's): two melee attacks a turn, −20% each.
+      frenzy: { type: boolean, default: false }
     results: { bands: test }
     steps:
       - id: modifier
@@ -121,6 +123,7 @@ actions:
                   + [0, 20, 40][indexOf(['normal', 'quick', 'very-fast'], params.movement)]
                   + [0, 20, 40][indexOf(['fine', 'irritant', 'corrosive'], params.condition)]
                   + [0, 20, 40, 20, 20, 40, 40][indexOf(['standard', 'partly-covered', 'mostly-covered', 'double', 'stun', 'flesh-wound', 'head'], params.shot)]
+                  + (params.frenzy ? 20 : 0)
       - id: roll
         kind: action
         use: percentile-test
@@ -239,6 +242,9 @@ actions:
       source: { type: enum, values: [ordinary, piercing, electric, other], default: ordinary }
       lethalRoll: { type: integer, default: 0, min: 0, max: 100 }
       attackRoll: { type: integer, default: 0, min: 0, max: 100 }
+      # A stun attack (4.2.2): the target is stunned (conditions.yaml), as by any hit that takes
+      # half its current HP or more.
+      stun: { type: boolean, default: false }
     results: [taken, flickered]
     steps:
       - id: flicker
@@ -261,7 +267,7 @@ actions:
           - when: true
             flags:
               armor: >-
-                max(0, (params.ignoreArmor ? 0 : armor.worn) + (params.status == 'cover' ? params.cover : 0)
+                max(0, (params.ignoreArmor || params.source == 'electric' ? 0 : armor.worn) + (params.status == 'cover' ? params.cover : 0)
                   - (creature.unnaturalArmor ? 0 : params.armorPiercing))
               raw: "params.status == 'huge' && params.lethality > 0 ? params.lethality : params.amount"
               flickered: "has(steps.flicker) && (steps.flicker.result == 'success' || steps.flicker.result == 'critical')"
@@ -315,23 +321,33 @@ actions:
               ordinaryHit: >-
                 creature.unnaturalMatter && !flags.electric ? min(1, max(0, flags.base - flags.armor))
                   : max(0, flags.base - flags.armor)
+      - id: dealt
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dealt: >-
+                flags.flickered || params.status == 'transcendent' || creature.transcendent ? 0
+                  : creature.present
+                    ? (params.lethality > 0
+                      ? (flags.lethalHit < 0 ? hp.current : min(hp.current, flags.lethalHit))
+                      : min(hp.current, flags.ordinaryHit))
+                  : params.status == 'fragile' ? (params.amount > 0 || params.lethal ? hp.current : 0)
+                  : params.lethal && params.status == 'exposed' ? hp.current
+                  : min(hp.current, max(0, flags.raw - flags.armor))
       - id: take
         kind: changes
         changes:
-          - type: adjust
-            field: hp.damage
-            by: >-
-              flags.flickered || params.status == 'transcendent' || creature.transcendent ? 0
-                : creature.present
-                  ? (params.lethality > 0
-                    ? (flags.lethalHit < 0 ? hp.current : min(hp.current, flags.lethalHit))
-                    : min(hp.current, flags.ordinaryHit))
-                : params.status == 'fragile' ? (params.amount > 0 || params.lethal ? hp.current : 0)
-                : params.lethal && params.status == 'exposed' ? hp.current
-                : min(hp.current, max(0, flags.raw - flags.armor))
+          - { type: adjust, field: hp.damage, by: flags.dealt }
+          - type: set
+            field: condition.stunned
+            value: true
+            when: 'flags.dealt > 0 && (params.stun || flags.dealt * 2 >= hp.current) && flags.dealt < hp.current'
       - id: result
         kind: outcome
         result: "flags.flickered ? 'flickered' : 'taken'"
         data:
           status: params.status
           armor: flags.armor
+          damage: flags.dealt
+          stunned: 'flags.dealt > 0 && (params.stun || flags.dealt * 2 >= hp.current) && flags.dealt < hp.current'

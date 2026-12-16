@@ -30,3 +30,5 @@ fields:
   attackChances:
     - 60
   vsLethal: highly-resilient
+  traits:
+    - swift

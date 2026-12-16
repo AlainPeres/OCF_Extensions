@@ -40,4 +40,5 @@ fields:
   vsLethal: resilient-armor
   traits:
     - physical-resistant
+    - feast
   lightSensitivity: normal

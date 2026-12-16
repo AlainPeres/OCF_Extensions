@@ -39,3 +39,5 @@ fields:
   attackChances:
     - 40
   vsLethal: susceptible
+  traits:
+    - swift

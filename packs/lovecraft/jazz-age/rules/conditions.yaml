@@ -1,0 +1,278 @@
+# Conditions in combat (4.1, 4.2.2) and what creatures inflict (Open Cthulhu Mythos, Open Game
+# Content): prone, pinned (+20% to melee attacks against the target; no defense; an escape each
+# turn, nothing else), held (pinned, and a Ghoul worrying its victim, 1D4 HP each turn, or a
+# Shoggoth engulfing it, 1D4 HP and 1D6 SAN each turn), stunned (no action; a CON × 5 test each
+# turn to recover; a stun attack, or a hit taking half the current HP, stuns), paralyzed (a Mi-Go
+# lightning gun: a CON × 5 test each turn to move again, then −20% to everything for 1D20 turns),
+# a Leng Spider's venom (stunned at once, a CON × 5 test after 1D6 turns: failed, a coma, the Game
+# Moderator's), and The Colour Out Of Space's blight (no natural healing, 1D4 WP at most from a
+# night's sleep, 1D4 SAN a week).
+fields:
+  condition.prone: { type: boolean, input: true, default: false }
+  condition.pinned: { type: boolean, input: true, default: false }
+  condition.held: { type: enum, values: [none, worry, engulf], input: true, default: none }
+  condition.stunned: { type: boolean, input: true, default: false }
+  condition.paralyzed: { type: boolean, input: true, default: false }
+  condition.dazedTurns: { type: integer, input: true, default: 0, min: 0 }
+  condition.venomTurns: { type: integer, input: true, default: 0, min: 0 }
+  condition.coma: { type: boolean, input: true, default: false }
+  condition.blighted: { type: boolean, input: true, default: false }
+  # −20% to every test while the paralysis wears off.
+  condition.penalty: { type: integer, formula: 'condition.dazedTurns > 0 ? 20 : 0' }
+  condition.any:
+    type: boolean
+    formula: >-
+      condition.prone || condition.pinned || condition.held != 'none' || condition.stunned
+        || condition.paralyzed || condition.dazedTurns > 0 || condition.venomTurns > 0
+
+actions:
+  # A creature's attack hit the character: what it does beyond its damage (take-damage). A
+  # knockdown, a pin, a hold can be dodged (`dodged`: unaffected).
+  - id: creature-hit
+    tags: [combat]
+    available: '!character.creating'
+    params:
+      effect:
+        type: enum
+        values: [knockdown, pin, worry, engulf, venom, paralysis, corrosive]
+        default: knockdown
+      dodged: { type: boolean, default: false }
+    results: [unaffected, knocked-down, pinned, held, stunned, paralyzed, harmed]
+    steps:
+      - id: which
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              avoided: "params.dodged && params.effect in ['knockdown', 'pin', 'worry', 'engulf']"
+      - id: onset
+        kind: roll
+        when: "params.effect == 'venom'"
+        parts: [{ dice: 1d6 }]
+      - id: corrosion
+        kind: roll
+        when: "params.effect == 'corrosive'"
+        parts: [{ dice: 1d6 }]
+      - id: apply
+        kind: changes
+        when: '!flags.avoided'
+        changes:
+          - { type: set, field: condition.prone, value: true, when: "params.effect == 'knockdown'" }
+          - type: set
+            field: condition.pinned
+            value: true
+            when: "params.effect in ['pin', 'worry', 'engulf']"
+          - type: set
+            field: condition.held
+            value: params.effect
+            when: "params.effect in ['worry', 'engulf']"
+          - type: set
+            field: condition.stunned
+            value: true
+            when: "params.effect == 'venom'"
+          - type: set
+            field: condition.venomTurns
+            value: steps.onset.total
+            when: "params.effect == 'venom'"
+          - type: set
+            field: condition.paralyzed
+            value: true
+            when: "params.effect == 'paralysis'"
+          # The Colour's corrosive touch: 1D6 HP and WP, through any armor.
+          - type: adjust
+            field: hp.damage
+            by: 'min(hp.current, steps.corrosion.total)'
+            when: "params.effect == 'corrosive'"
+          - type: adjust
+            field: wp.spent
+            by: 'min(wp.current, steps.corrosion.total)'
+            when: "params.effect == 'corrosive'"
+      - id: result
+        kind: outcome
+        result: >-
+          flags.avoided ? 'unaffected'
+            : params.effect == 'knockdown' ? 'knocked-down'
+            : params.effect == 'pin' ? 'pinned'
+            : params.effect in ['worry', 'engulf'] ? 'held'
+            : params.effect == 'venom' ? 'stunned'
+            : params.effect == 'paralysis' ? 'paralyzed' : 'harmed'
+        data:
+          onset: 'has(steps.onset) ? steps.onset.total : 0'
+          damage: 'has(steps.corrosion) ? steps.corrosion.total : 0'
+
+  # The character's turn under their conditions: a hold's toll (a Ghoul's worrying, 1D4 HP; a
+  # Shoggoth's engulfing, 1D4 HP and 1D6 SAN), a CON × 5 test against a stun, another against a
+  # paralysis (then −20% for 1D20 turns), the paralysis wearing off, the venom's onset (its CON × 5
+  # test: failed, a coma).
+  - id: condition-turn
+    tags: [combat]
+    available: '!character.creating && condition.any'
+    results: [turn]
+    steps:
+      - id: holdRoll
+        kind: roll
+        when: "condition.held != 'none'"
+        parts: [{ dice: 1d4 }]
+      - id: engulfRoll
+        kind: roll
+        when: "condition.held == 'engulf'"
+        parts: [{ dice: 1d6 }]
+      - id: stun
+        kind: action
+        when: condition.stunned && condition.venomTurns != 1
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: paralysis
+        kind: action
+        when: condition.paralyzed
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: venom
+        kind: action
+        when: condition.venomTurns == 1
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              unstunned: "has(steps.stun) && (steps.stun.result == 'success' || steps.stun.result == 'critical')"
+              moves: "has(steps.paralysis) && (steps.paralysis.result == 'success' || steps.paralysis.result == 'critical')"
+              coma: "has(steps.venom) && steps.venom.result != 'success' && steps.venom.result != 'critical'"
+      - id: dazeRoll
+        kind: roll
+        when: flags.moves
+        parts: [{ dice: 1d20 }]
+      - id: apply
+        kind: changes
+        changes:
+          - type: adjust
+            field: hp.damage
+            by: 'min(hp.current, steps.holdRoll.total)'
+            when: has(steps.holdRoll)
+          - { type: set, field: condition.stunned, value: false, when: flags.unstunned }
+          - { type: set, field: condition.paralyzed, value: false, when: flags.moves }
+          - type: set
+            field: condition.dazedTurns
+            value: 'flags.moves ? steps.dazeRoll.total : max(0, condition.dazedTurns - 1)'
+          - type: set
+            field: condition.venomTurns
+            value: max(0, condition.venomTurns - 1)
+          - { type: set, field: condition.coma, value: true, when: flags.coma }
+          - {
+              type: set,
+              field: condition.stunned,
+              value: false,
+              when: 'has(steps.venom) && !flags.coma',
+            }
+      - id: san
+        kind: action
+        when: has(steps.engulfRoll)
+        use: lose-sanity
+        params:
+          amount: steps.engulfRoll.total
+      - id: result
+        kind: outcome
+        result: "'turn'"
+        data:
+          held: 'has(steps.holdRoll) ? steps.holdRoll.total : 0'
+          sanity: 'has(steps.engulfRoll) ? steps.engulfRoll.total : 0'
+          unstunned: flags.unstunned
+          moves: flags.moves
+          coma: flags.coma
+
+  # Escape a pin or a hold (4.1.6): STR × 5 or Unarmed Combat, the better, opposed by the holder's
+  # attack (its chance).
+  - id: escape
+    tags: [combat]
+    available: '!character.creating && condition.pinned'
+    params:
+      against: { type: integer, default: 50, min: 0, max: 99 }
+    results: [escaped, held]
+    steps:
+      - id: test
+        kind: action
+        use: opposed-test
+        params:
+          score: 'max(stats.str * 5, maxCopies(copy.state.rating, copy.item == @skills.unarmed-combat))'
+          opponentScore: params.against
+      - id: free
+        kind: changes
+        when: "steps.test.result == 'won'"
+        changes:
+          - { type: set, field: condition.pinned, value: false }
+          - { type: set, field: condition.held, value: "'none'" }
+      - id: result
+        kind: outcome
+        result: "steps.test.result == 'won' ? 'escaped' : 'held'"
+
+  # Stand up from prone (an action), or every condition over (the fight ended; the coma is the
+  # Game Moderator's, and ends here too).
+  - id: stand-up
+    tags: [combat]
+    available: '!character.creating && condition.prone && !condition.pinned'
+    results: [standing]
+    steps:
+      - id: up
+        kind: changes
+        changes:
+          - { type: set, field: condition.prone, value: false }
+      - id: result
+        kind: outcome
+        result: "'standing'"
+  - id: clear-conditions
+    tags: [combat]
+    available: '!character.creating && (condition.any || condition.coma)'
+    results: [cleared]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: set, field: condition.prone, value: false }
+          - { type: set, field: condition.pinned, value: false }
+          - { type: set, field: condition.held, value: "'none'" }
+          - { type: set, field: condition.stunned, value: false }
+          - { type: set, field: condition.paralyzed, value: false }
+          - { type: set, field: condition.dazedTurns, value: 0 }
+          - { type: set, field: condition.venomTurns, value: 0 }
+          - { type: set, field: condition.coma, value: false }
+      - id: result
+        kind: outcome
+        result: "'cleared'"
+
+  # The Colour Out Of Space's blight: living where it drains life (on or off), and each week
+  # there, 1D4 SAN.
+  - id: set-blight
+    tags: [health]
+    available: '!character.creating'
+    params:
+      on: { type: boolean, default: true }
+    results: [set]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: condition.blighted, value: params.on }
+      - id: result
+        kind: outcome
+        result: "'set'"
+  - id: blight-week
+    tags: [health, sanity]
+    available: '!character.creating && condition.blighted'
+    results: [kept, lost, disorder, insane]
+    steps:
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: san
+        kind: action
+        use: lose-sanity
+        params:
+          amount: steps.roll.total
+      - id: result
+        kind: outcome
+        result: steps.san.result

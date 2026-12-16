@@ -34,4 +34,6 @@ fields:
     - 60
     - 40
   vsLethal: resilient
+  traits:
+    - swift
   lightSensitivity: normal

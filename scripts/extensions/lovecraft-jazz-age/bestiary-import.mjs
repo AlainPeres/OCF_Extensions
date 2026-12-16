@@ -631,6 +631,9 @@ const TRAITS = [
   [/^VULNERABILITY TO SUNLIGHT:/m, 'sunlight-vulnerable'],
   [/^REGENERATION:/m, 'regeneration'],
   [/^FLICKER:/m, 'flicker'],
+  [/^FEAST ON CORPSES:/m, 'feast'],
+  [/^FRENZY:/m, 'frenzy'],
+  [/UNNATURAL (?:SWIFTNESS|SPEED):/m, 'swift'],
 ];
 function damageTraits(text) {
   const vs = /vs Lethal Damage:\s*([^\n]*)/.exec(text)?.[1] ?? '';

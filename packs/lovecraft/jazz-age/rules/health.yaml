@@ -36,14 +36,14 @@ actions:
           chance: stats.con * 5
       - id: heal
         kind: changes
-        when: "steps.test.result == 'critical' || steps.test.result == 'success'"
+        when: "!condition.blighted && (steps.test.result == 'critical' || steps.test.result == 'success')"
         changes:
           - type: adjust
             field: hp.damage
             by: "-min(hp.damage, steps.test.result == 'critical' ? 2 : 1)"
       - id: result
         kind: outcome
-        result: "steps.test.result == 'critical' || steps.test.result == 'success' ? 'recovered' : 'rested'"
+        result: "!condition.blighted && (steps.test.result == 'critical' || steps.test.result == 'success') ? 'recovered' : 'rested'"
 
   # Willpower spent (resisting persuasion or a disorder, exhaustion, fuelling the unnatural), or
   # regained with rest.

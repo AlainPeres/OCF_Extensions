@@ -109,7 +109,8 @@ actions:
       - id: wpRoll
         kind: roll
         when: flags.rested && !disorder.unfed
-        parts: [{ dice: 1d6 }]
+        # The Colour's blight (conditions.yaml): 1D4 at most.
+        parts: [{ dice: 'condition.blighted ? 1d4 : 1d6' }]
       - id: rest
         kind: changes
         when: flags.rested

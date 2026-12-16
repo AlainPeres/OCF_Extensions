@@ -32,3 +32,5 @@ fields:
     - rituals.aklo-sabaoth
     - rituals.dominate-will
   vsLethal: firearm-resilient
+  traits:
+    - frenzy
