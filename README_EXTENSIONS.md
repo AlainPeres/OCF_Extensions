@@ -1446,7 +1446,7 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 
 - **`stats.yaml`**: six stats (3 to 18, tested at ×5; a creature's up to hundreds, 0 for a stat it
   lacks), the upbringing's harshness, Hit Points ((STR + CON) / 2 rounded up; unconscious at 2, dead
-  at 0), Willpower Points (POW; a breakdown at 1 or 2, −20% to every test; no control at 0), Sanity
+  at 0, or at 0 STR or CON for a character), Willpower Points (POW; a breakdown at 1 or 2, −20% to every test; no control at 0), Sanity
   (POW × 5, or × 4 after a harsh upbringing), the Breaking Point (SAN − POW), Maximum SAN (99 −
   Unnatural) and Recovery SAN, the damage bonus.
 - **`skills.yaml`**: the `skill` type, a rating from its base; every skill is a standard copy, a
@@ -1573,6 +1573,30 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
     very fast target that dodges firearms, for the attacker's movement option) are read too.
   - **Light:** `creature.light` (darkness to bright light) gives the light-sensitive (mild, normal,
     strong) a penalty on every test (`creature.lightPenalty`, −20% or −40%).
+- **`threats.yaml`**: fear in combat (4.8) and the other threats (4.11), none stopped by armor.
+  - **Fear:** `brave-terror`: going into a Terror-Inducing attack's area costs 1 SAN (none adapted
+    to violence), or the character goes to ground.
+  - **Poisons** (the `poison` type, the SRD's 7): `poisoned`, its Lethality (or one given), then a
+    CON × 5 test (+20% hospitalized): half the dice's sum, 1 HP on a critical, double on a fumble;
+    an antidote after the onset halves the Lethality and the damage.
+  - **Diseases** (the `disease` type, the SRD's 5): `catch-disease` puts its copy on the sheet;
+    `disease-interval` on the copy (its Speed), a CON × 5 test with its penalty: half its damage
+    and recovered, or its damage and another interval, double on a fumble; treated, halved. While
+    ill (`threat.ill`), `recuperate` gives no HP. `drop-disease`: cured. Caught as persistent, a
+    disease recovered lies dormant (the HP it took back); `resurgence`, after the character is
+    badly hurt or meets another poison or disease, a CON × 5 test, failed: it is back.
+  - **Gas mask** (`armor.gas-mask`, 4.10.6): worn (`wear-item` puts an armor on or takes it off),
+    it stops a gas (phosgene, mustard gas: `protected`) and costs −20% to Alertness and Search.
+  - **Falls and impacts:** `fall` (1 to 3 yards 1D6, 2D6 uncontrolled; farther, Lethality 1% a
+    yard), `impact` (Lethality 10% each 25 mph, doubled into a wall); survived, a CON × 5 test or
+    stunned. `lethal-harm` is their Lethality roll.
+  - **Suffocation, fire:** `suffocation-turn` (CON × 5: 1 HP, else 1D6); `fire-turn` (minor 1,
+    moderate 1D6, large 2D6, major a Lethality 10% roll; then a DEX × 5 test or on fire,
+    `threat.burning`, half the fire's damage each turn), `extinguish`.
+  - **Cold:** `cold-interval` (every five minutes: CON × 5 or 1 CON; at CON 1, 1D8 HP), `warm-up`
+    (1 CON a minute back).
+  - **Hunger and thirst:** `starvation-week` (CON × 2 or Survival: failed, 1D2, 1D4, 2D4… CON),
+    `fed`; `thirst-day` (failed, 1D4 STR and 1D4 CON), `water-day` (1D2 of each back).
 - **`conditions.yaml`**: conditions in combat (4.1, 4.2.2) and what creatures inflict.
   - **The conditions:** prone, pinned, held (a Ghoul worrying, a Shoggoth engulfing), stunned,
     paralyzed, −20% for a few turns after a paralysis (`condition.penalty`, on every test), a
@@ -1681,9 +1705,10 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 
 From `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`, which reads the SRD's Markdown: the 44
 skills of the base ratings table with each one's description, the 11 Jazz Age archetypes, the
-example weapons (20) and armor (3); and the Bond item. The 14 sample disorders (`disorders/`: what
+example weapons (20) and armor (3, and the military gas mask); and the Bond item. The 14 sample disorders (`disorders/`: what
 triggers the episode, its effect) are written by hand, their text from the SRD
-(`i18n/en/disorders.yaml`). Run it again after changing the SRD:
+(`i18n/en/disorders.yaml`). So are the SRD's 7 poisons (`poisons/`) and 5 diseases
+(`diseases/`), their text in `i18n/en/threats.yaml`. Run it again after changing the SRD:
 
 ```sh
 node scripts/extensions/lovecraft-jazz-age/srd-import.mjs
@@ -1725,7 +1750,8 @@ learned the Elder Sign.
 
 The double shot's effect (the outcome flags it), selective fire's modes (a
 weapon has one Lethality), suppression (named by the SRD, not described), combat during a chase
-(its attacks are the combat actions), fear in combat, the other threats (poison, falls, fire…),
+(its attacks are the combat actions), the concentrated fire's terror (optional; the Game
+Moderator's),
 exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the episodes the Game
 Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
 sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
@@ -1798,7 +1824,11 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     (puncturing, electricity, not a weapon), a critical hit and the Lethality and attack rolls (0:
     rolled); the attack's frenzy; Conditions: Hit by a creature (the effect, dodged), A turn under
     the conditions, Escape (the holder's chance), Stand up, Conditions over; the conditions as
-    badges; under Exhaustion and sleep, the blighted place and A week in the blight;
+    badges; under Exhaustion and sleep, the blighted place and A week in the blight; Other
+    threats: Brave a terror or Go to ground, Poisoned (a poison or a Lethality, hospitalized, an
+    antidote), Catch a disease (persistent or not; each one caught with An interval, or
+    Resurgence? when dormant, and Cured); an armor's Put on or Take off; Fall, Impact, a turn
+    in the fire or burning, Put out, a turn suffocating, the cold and warmth, hunger and thirst;
   - the rituals known, their costs, their effect and text, Perform (Willpower or POW sacrificed, abandon or
     force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
     sheet first); the Mythos powers on the character: Resist a mind taken over (the source, the
