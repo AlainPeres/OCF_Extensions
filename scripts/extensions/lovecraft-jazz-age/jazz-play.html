@@ -718,6 +718,7 @@
               <option value="domination">Dominate Will</option>
               <option value="body-swap">Body Swap</option>
               <option value="erase-memories">Erase Memories</option>
+              <option value="projection">the Great Race's apparatus</option>
               <option value="call">a call (a Deep One, a dream)</option>
             </select>
             <label class="inline"
@@ -766,6 +767,7 @@
             /></label>
             <label class="inline"><input type="checkbox" id="mSacrifice" /> sacrifice 1 POW</label>
             <button id="btnBind">Bind a summoned entity</button>
+            <button id="btnCylinder">Carried off in a brain cylinder</button>
           </div>
         </section>
         <section>
@@ -1376,6 +1378,33 @@
       }
 
       // Weapons aside: armor, tomes (Study), artifacts (Use), with their descriptions.
+      // A tome's study and what follows it: the skills it raises, the SAN test after it, the
+      // ritual it forces, what pursues the scholar.
+      const tomeEffects = (c, x) => {
+        const name = (id) => (id ? item(id.includes(':') ? id : `${PACK}:${id}`).name : '');
+        const raised = (x.bonusSkills ?? []).map(
+          (s, i) => `+${x.bonusAmounts?.[i] ?? 0}% ${name(s)}`,
+        );
+        const after =
+          x.aftermath === 'disorder'
+            ? `a SAN test, failed: ${name(x.aftermathDisorder)}`
+            : x.aftermath === 'motivation'
+              ? 'a SAN test, failed: an obsessive motivation'
+              : '';
+        const benefits = [...raised, after].filter(Boolean).join(', ');
+        return [
+          `study ${up(x.studySan)}${x.studySanOther ? ` / ${up(x.studySanOther)}` : ''} SAN, as much Unnatural`,
+          benefits ? (x.otherOnly ? `the other version: ${benefits}` : benefits) : '',
+          x.grantsRitual ? `learns ${name(x.grantsRitual)} (its SAN too)` : '',
+          x.glimpseSan ? `a glimpse, unsigned: ${up(x.glimpseSan)} SAN` : '',
+          x.curse === 'devouring-things' ? 'devouring things follow' : '',
+          x.curse === 'shadow' ? 'a shadow follows (it takes form at the next Breaking Point)' : '',
+          stateOf(c, 'studied') ? 'studied' : '',
+        ]
+          .filter(Boolean)
+          .join('; ');
+      };
+
       function renderGear(v) {
         const gear = v.copies.filter(
           (c) => ['armor', 'tome', 'artifact'].includes(local(c.typeId)) && c.where === 'inventory',
@@ -1389,13 +1418,13 @@
                   type === 'armor'
                     ? `Armor ${x.armor}${c.equipped ? ' (worn)' : ''}`
                     : type === 'tome'
-                      ? `study ${up(x.studySan)}${x.studySanOther ? ` / ${up(x.studySanOther)}` : ''} SAN, as much Unnatural`
-                      : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN`;
+                      ? tomeEffects(c, x)
+                      : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN${x.sanOnce ? (stateOf(c, 'used') ? ' (paid)' : ' (once)') : ''}${x.initiatesExempt ? ', none for an initiate' : ''}${x.nightly ? '; a SAN test each night near it' : ''}`;
                 const buttons =
                   type === 'tome'
-                    ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>`
+                    ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}${x.glimpseSan ? `<label class="inline"><input type="checkbox" data-glimpse="${esc(c.id)}"> a glimpse, unsigned</label>` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>${x.curse === 'devouring-things' && stateOf(c, 'studied') ? ` <button data-g="curse-check" data-e="${esc(c.id)}" title="After the character lost control (Breaking Point, temporary insanity, an episode)">Lost control: devouring things?</button>` : ''}`
                     : type === 'artifact'
-                      ? `<button data-g="use-artifact" data-e="${esc(c.id)}">Use</button>`
+                      ? `${x.initiatesExempt ? `<label class="inline"><input type="checkbox" data-initiate="${esc(c.id)}"> initiate</label>` : ''}<button data-g="use-artifact" data-e="${esc(c.id)}">Use</button>${x.nightly ? ` <button data-g="artifact-night" data-e="${esc(c.id)}" title="The dreams' losses: the SAN test's two below the Sanity section's">A night near it</button>` : ''}`
                       : '';
                 return `<tr><td>${esc(c.label)}${type !== 'armor' ? descDetails(c.item, 'text') : ''}</td><td class="muted">${esc(what)}</td><td>${buttons} <button data-g="drop-item" data-e="${esc(c.id)}">Drop</button></td></tr>`;
               })
@@ -1410,8 +1439,22 @@
                 run(
                   b.dataset.g,
                   b.dataset.g === 'study-tome'
-                    ? { other: !!document.querySelector(`[data-other="${b.dataset.e}"]`)?.checked }
-                    : {},
+                    ? {
+                        other: !!document.querySelector(`[data-other="${b.dataset.e}"]`)?.checked,
+                        glimpse: !!document.querySelector(`[data-glimpse="${b.dataset.e}"]`)
+                          ?.checked,
+                      }
+                    : b.dataset.g === 'use-artifact'
+                      ? {
+                          initiate: !!document.querySelector(`[data-initiate="${b.dataset.e}"]`)
+                            ?.checked,
+                        }
+                      : b.dataset.g === 'artifact-night'
+                        ? {
+                            success: $('sSuccess').value || '0',
+                            failure: $('sFailure').value || '1d4',
+                          }
+                        : {},
                   b.dataset.e,
                 )),
           );
@@ -1635,6 +1678,7 @@
           broken: $('mBroken').checked,
         });
       $('btnRitualHeal').onclick = () => run('ritual-healing', { wp: Math.max(1, num('mHealWp')) });
+      $('btnCylinder').onclick = () => run('brain-cylinder');
       $('btnBind').onclick = () =>
         run('bind-entity', { entityPow: num('mEntityPow'), sacrifice: $('mSacrifice').checked });
       $('btnObject').onclick = () =>
