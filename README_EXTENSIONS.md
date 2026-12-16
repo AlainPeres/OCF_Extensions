@@ -1583,7 +1583,7 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   - `ritual-harm`: 2 HP per WP through a direct link, 1 through an indirect one, doubled after a
     critical; CON × 5 (+20% treated) halves it, a critical breaks the link.
   - `ritual-healing`: HP up to the WP, a year of age each; `bind-entity`: an opposed POW × 5 test or
-    1 POW sacrificed.
+    1 POW sacrificed; `brain-cylinder`: a consciousness carried off, 1D4/1D8 SAN.
 - **`rituals.yaml`**: the `ritual` type, a ritual learned a copy. `learn-ritual` (after the time
   of study): a SAN test that must fail to learn it, then the study's SAN loss (a success costs
   nothing and teaches nothing); an Elaborate ritual (months or years of study) adds 1% to
@@ -1600,11 +1600,33 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 - **`lore.yaml`**: the `tome`, `artifact` and `cult` types. A tome is carried; `study-tome`, on its
   copy once its study is finished, costs its SAN loss without a test (or the other version's, where
   the entry gives two: the Necronomicon in English or not) and adds as many percentiles to
-  Unnatural; its rituals are listed, each then learned with `learn-ritual`; its other benefits are
-  its description's. An artifact is carried; `use-artifact` needs no learning and no activation
-  test: its Willpower dice (or as many as the Game Moderator sets), then its SAN loss, without a
-  test or as a SAN test where the entry gives two (the Mi-Go brain cylinder's 0/1D4). A cult is its
-  text.
+  Unnatural; its rituals are listed, each then learned with `learn-ritual`. Its other benefits,
+  as `bestiary-import.mjs` reads them from its entry:
+  - **Skills raised:** Occult (+5 or +10), Science and Medicine (+10 each, Dr West's notes),
+    Regional Lore for the Dreamlands (+10, +15 for the Brick Cylinders), Dreaming (+10, the Book of
+    Azathoth). The copy raised is picked (a typed skill's specialty).
+  - **The SAN test after the study:** failed, a disorder (Azathoth's Nightmares, Punish the
+    Persecutor, Blurred Reality: 3 disorders of their own, `content/disorders/`; the King in
+    Yellow's obsession) or an obsessive motivation (the result says it; the player writes it).
+  - **Other version only:** the Pnakotic Manuscripts' and the Books of Hsan's benefits apply to
+    their Dreamlands version.
+  - **The Nameless Book** teaches See Through The Ages, its study's SAN lost too.
+  - **A glimpse into the Book of Azathoth, unsigned:** 1D4 SAN (as much Unnatural), nothing else.
+  - **What follows the scholar:** the copy remembers the study (`studied`). The Necronomicon's
+    devouring things are `curse-check` (a D100 of 50 or less: one manifests) each time the
+    character loses control; the Liber Damnatus' shadow is text.
+
+  An artifact is carried; `use-artifact` needs no learning and no activation test: its Willpower
+  dice (or as many as the Game Moderator sets), then its SAN loss, without a test or as a SAN test
+  where the entry gives two (the Mi-Go brain cylinder's 0/1D4). Some differ:
+  - the communication implant's SAN loss is paid once, at the implantation;
+  - the Deep Ones' tiaras cost an initiate (`initiate`) no SAN;
+  - `artifact-night` is the Cthulhu idol's night near it, a SAN test whose losses are the
+    dreams'.
+
+  On the subject's side (`mythos.yaml`): `brain-cylinder` (1D4/1D8 SAN), and the Great Race's
+  apparatus, a source of `resist-mind-control`. A cult is its text.
+
 - **`pursuit.yaml`** (3.6): a chase, `start-pursuit` (the character's side, pursuer or quarry, and
   the wins needed, 1 to 3), `pursuit-test` (an opposed test of the two sides' chances, each with
   its advantage, +20% or +40%; one side always wins, both failing the lower roll; a critical
@@ -1664,7 +1686,8 @@ its Yog-Sothothery and quotations (the Cthulhu worshippers' chant, which holds a
 reserves, is "[…]" where they quote it). What a sheet can't hold stays text: the Great Race's
 knowledge skills at 80%, the Mi-Go's lightning gun, the Night-gaunt's clasp, the Polyp's wind blast. It also reads what the sheet
 plays: each ritual's `effect`, each creature's resistance to Lethal damage, traits and sensitivity
-to light (`rules/creatures.yaml`).
+to light (`rules/creatures.yaml`), each tome's benefits and each artifact's peculiarities
+(`rules/lore.yaml`).
 Run it after `srd-import.mjs`, then `--check` builds each creature with the engine and compares its
 sheet with its entry (all 30 match); format the pack after it (the import writes plain YAML):
 
@@ -1689,7 +1712,9 @@ exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the epi
 Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
 sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
 trade-ins at creation, skill improvement checks from failures (2.10.4), Mythos research (but its
-end, `study-tome`), the tomes' and artifacts' effects, the rituals with no `effect` (Aklo Sabaoth,
+end, `study-tome`), the tomes' and artifacts' effects but those above (the knowledge they give,
+the Nameless Book's ritual activating by itself, the Liber Damnatus' shadow, the Jade Amulet's
+Hound, the Trapezohedron's and the Silver Key's gates: their text), the rituals with no `effect` (Aklo Sabaoth,
 the Elixir of Life…), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
 form, Inflict Harm's later turns or days (each one a new `ritual-harm`), and the creatures'
 abilities but Lethal resistance, the traits above, regeneration, sunlight, the Elder Sign and
@@ -1757,8 +1782,12 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     sheet first); the Mythos powers on the character: Resist a mind taken over (the source, the
     caster's POW, the SAN lost to earlier swaps, a critical activation), Struck by Annihilation,
     Harmed by a ritual (WP, link, critical, treated, no longer resisting), Healed by a ritual,
-    Bind a summoned entity (its POW, or 1 POW sacrificed);
-  - armor, tomes (Study, the other version) and artifacts (Use), their text; Acquire a weapon,
+    Bind a summoned entity (its POW, or 1 POW sacrificed), Carried off in a brain cylinder; the
+    Great Race's apparatus among the sources of a mind taken over;
+  - armor, tomes (Study, the other version, a glimpse unsigned; the pick of the skill raised;
+    what the study gives and what follows; "Lost control: devouring things?" once the
+    Necronomicon is studied) and artifacts (Use, as an initiate; A night near it, the Sanity
+    section's losses), their text; Acquire a weapon,
     an armor, a tome or an artifact; other equipment as free text (`identity.equipment`, a box
     under it, saved as typed); the log of the rolls and what they changed.
 
