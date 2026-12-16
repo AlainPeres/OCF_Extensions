@@ -777,6 +777,13 @@ of the TU line of the skill for some) and the variants it allows (multiple, area
   Ricochet (−I, redirected). The defense's R at least the attack's (and ≥ 1) stops it
   (`stopped`, `rebounded`, `redirected`), else `hit`; below −II it is `too-hard`, below 0 a
   backlash.
+- `psi-mind-held`: a suggestion or a domination not resisted holds the mind (`psi.mindHeld`, with
+  the psion's R in `psi.mindHeldR`) while the psion concentrates; `psi-mind-released` frees it
+  when the psion stops. `psi-break-free`: a dominated character given an order perceived as
+  suicidal rolls Mental Resistance at +I, a degree at least the psion's R freeing them.
+- `hypnosis-request`: a new request to a hypnotized target, a roll under the Influence power at
+  −I per request already made, opposed by the target's Mental Resistance when they perceive the
+  behavior harms them; a failure and the behavior is no longer changed.
 - `psi-dazed`: dazed by a Daze or a fit of dementia not resisted: −I for N rounds (`psi.dazed`,
   the effect's R; the longer of two holds), counted down by `psi-rounds-pass`.
 - `end-psi-effect`: one active effect ends.
@@ -946,8 +953,7 @@ TU, not applied. A body alteration on raises STR, END and SPD, so an experience 
 it is on is priced at the altered value; so does a lasting spell. Magic: the spells are described,
 not applied, beyond those above (shapeshifting into an animal or an object, polymorphing another,
 illusions, conjurations and elementals, detections, the mind's spells), and so are rituals' own
-times; psionics: Influence (suggestion, hypnosis, domination) and the visions are described, not
-applied, nor are the kinds of psion (awakened, dormant, wild) and the effects' preparation times; a materialized creature is not a sheet of its own.
+times; psionics: hypnosis's memories and behaviors, and the visions, are described, not applied, nor are the kinds of psion (awakened, dormant, wild) and the effects' preparation times; a materialized creature is not a sheet of its own.
 
 ## The SagaS tools
 
@@ -1012,9 +1018,11 @@ duration bought), priced in its cost. For a psion or a hero, Health has a Time r
 (`psi-rounds-pass`, `supers-rounds-pass`). A psion's Play also has In a null field (−II) for the
 activation, a Defend row (`psi-defend`: the mode, the parrying power, the attack's R) and, for
 any character, Resist a psionic attack: a Mental or Physical Resistance roll whose degree, at
-least the attack's R, resists it (compared by the sheet, not the pack); with Daze / dementia
-ticked, a failure dazes the character for R rounds (`psi-dazed`), shown beside it, and −I is then
-added to every roll.
+least the attack's R, resists it (compared by the sheet, not the pack); "if not resisted" says
+what a failure brings: dazed for R rounds (`psi-dazed`, −I then added to every roll), or the mind
+held by a suggestion or a domination (`psi-mind-held`), shown beside it with Break free (a
+domination) and Released. A psion with Influence has a Hypnosis row: a new request, its number
+and the target's opposition (`hypnosis-request`).
 
 A mage's Create has a Magic section: a domain bought (natural or not), a spell of a domain bought
 written on the sheet, the spells raised as skills; taking a domain out takes its spells with it.
