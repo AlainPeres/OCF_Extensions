@@ -415,6 +415,9 @@
             <label class="inline" title="An unaware target: any success is a critical hit"
               ><input type="checkbox" id="aSurprise" /> surprise</label
             >
+            <label class="inline" title="A creature's frenzy: two melee attacks a turn, −20% each"
+              ><input type="checkbox" id="aFrenzy" /> frenzy</label
+            >
           </div>
           <div class="row">
             <select id="aRange" title="Range">
@@ -485,6 +488,9 @@
               <option value="other">not a weapon (explosion, fire…)</option>
             </select>
             <label class="inline"><input type="checkbox" id="dCritical" /> critical hit</label>
+            <label class="inline" title="Stunned too; any hit taking half the current HP stuns"
+              ><input type="checkbox" id="dStun" /> stun attack</label
+            >
             <label class="inline"
               >Lethality roll <input type="number" id="dLRoll" value="0" min="0" max="100"
             /></label>
@@ -507,6 +513,35 @@
             <button id="btnRegenerate">Regenerate</button>
             <button id="btnSunlight">A minute in sunlight</button>
             <button id="btnElderSign">A turn inside an Elder Sign</button>
+            <button id="btnFeast">Feast on corpses (a day)</button>
+          </div>
+          <h3>Conditions</h3>
+          <div class="row">
+            <select id="hitEffect" title="What a creature's hit does beyond its damage">
+              <option value="knockdown">knocked down</option>
+              <option value="pin">pinned</option>
+              <option value="worry">worried (a Ghoul: 1D4 HP a turn)</option>
+              <option value="engulf">engulfed (a Shoggoth: 1D4 HP, 1D6 SAN a turn)</option>
+              <option value="venom">venom (a Leng Spider)</option>
+              <option value="paralysis">paralysis (a Mi-Go lightning gun)</option>
+              <option value="corrosive">corrosive touch (The Colour: 1D6 HP and WP)</option>
+            </select>
+            <label class="inline"><input type="checkbox" id="hitDodged" /> dodged</label>
+            <button id="btnCreatureHit">Hit by a creature</button>
+          </div>
+          <div class="row">
+            <button
+              id="btnConditionTurn"
+              title="A hold's toll, the CON × 5 tests, the venom's onset"
+            >
+              A turn under the conditions
+            </button>
+            <label class="inline"
+              >holder's chance <input type="number" id="escAgainst" value="50" min="0" max="99"
+            /></label>
+            <button id="btnEscape">Escape</button>
+            <button id="btnStandUp">Stand up</button>
+            <button id="btnClearConditions">Conditions over</button>
           </div>
           <h3>Damage a structure or a vehicle</h3>
           <div class="row">
@@ -610,6 +645,12 @@
               Take a stimulant
             </button>
             <button id="btnWearsOff">Wears off</button>
+            <label
+              class="inline"
+              title="Where The Colour drains life: no natural healing, 1D4 WP at most from sleep"
+              ><input type="checkbox" id="blighted" /> blighted place</label
+            >
+            <button id="btnBlightWeek">A week in the blight (1D4 SAN)</button>
             <label class="inline"
               ><input type="checkbox" id="sleepSedated" /> alcohol or a sedative (+20%)</label
             >
@@ -947,12 +988,27 @@
             ['fatigue.exhausted', 'Exhausted (−20%)'],
             ['fatigue.sick', 'Sick from a sedative (−20%)'],
             ['fatigue.sleepless', 'Sleep needs a SAN test'],
+            ['condition.prone', 'Prone'],
+            ['condition.pinned', 'Pinned (no defense; escape)'],
+            ['condition.stunned', 'Stunned (no action)'],
+            ['condition.paralyzed', 'Paralyzed'],
+            ['condition.coma', 'In a coma'],
+            ['condition.blighted', 'Blighted place'],
           ]
             .filter(([k]) => String(f[k]?.value) === 'true')
             .map(([, l]) => `<span class="badge bad">${esc(l)}</span>`)
             .join('') +
           (Number(f['san.disordersToName']?.value) > 0
             ? `<span class="badge bad">${esc(f['san.disordersToName'].value)} disorder(s) to choose</span>`
+            : '') +
+          (f['condition.held'] && raw0(v, 'condition.held', 'none') !== 'none'
+            ? `<span class="badge bad">${esc(f['condition.held'].value)}</span>`
+            : '') +
+          (Number(raw0(v, 'condition.dazedTurns', 0)) > 0
+            ? `<span class="badge bad">−20% for ${raw0(v, 'condition.dazedTurns', 0)} turn(s)</span>`
+            : '') +
+          (Number(raw0(v, 'condition.venomTurns', 0)) > 0
+            ? `<span class="badge bad">Venom in ${raw0(v, 'condition.venomTurns', 0)} turn(s)</span>`
             : '') +
           // Adapted to violence or helplessness: SAN tests against that trauma always succeed.
           [
@@ -1020,6 +1076,7 @@
         renderWeapons(v);
         renderRituals(v);
         renderCreature(v, copiesOf(v, 'creature')[0]);
+        renderConditions(v);
         renderGear(v);
         renderPause(v);
         if (v.outcome) {
@@ -1274,6 +1331,7 @@
           explosive: box('aExplosive'),
           targetStill: box('aStill'),
           surprise: box('aSurprise'),
+          frenzy: box('aFrenzy'),
           range: $('aRange').value,
           visibility: $('aVisibility').value,
           movement: $('aMovement').value,
@@ -1308,7 +1366,21 @@
         'sunlight-vulnerable': 'sunlight harms',
         regeneration: 'regenerates',
         flicker: 'flickers',
+        feast: 'feasts on corpses',
+        frenzy: 'frenzy (two attacks)',
+        swift: 'swift (a very fast target; dodges firearms)',
       };
+      // A field's saved value (its default when not saved).
+      const raw0 = (v, k, d) => v.character.values?.[`${v.pack}:${k}`] ?? d;
+      function renderConditions(v) {
+        const has = new Set(v.actions.filter((a) => !a.entry).map((a) => local(a.id)));
+        $('blighted').checked = raw0(v, 'condition.blighted', false) === true;
+        $('btnConditionTurn').disabled = !has.has('condition-turn');
+        $('btnEscape').disabled = !has.has('escape');
+        $('btnStandUp').disabled = !has.has('stand-up');
+        $('btnClearConditions').disabled = !has.has('clear-conditions');
+        $('btnBlightWeek').disabled = !has.has('blight-week');
+      }
       function renderCreature(v, creature) {
         $('creatureRow').classList.toggle('hidden', !creature);
         if (!creature) return;
@@ -1328,6 +1400,7 @@
         $('btnRegenerate').disabled = !has.has('regenerate');
         $('btnSunlight').classList.toggle('hidden', !x.traits?.includes('sunlight-vulnerable'));
         $('btnRegenerate').classList.toggle('hidden', !x.traits?.includes('regeneration'));
+        $('btnFeast').classList.toggle('hidden', !x.traits?.includes('feast'));
       }
 
       function renderRituals(v) {
@@ -1649,7 +1722,17 @@
           critical: $('dCritical').checked,
           lethalRoll: num('dLRoll'),
           attackRoll: num('dARoll'),
+          stun: $('dStun').checked,
         });
+      $('btnFeast').onclick = () => run('feast-on-corpses');
+      $('btnCreatureHit').onclick = () =>
+        run('creature-hit', { effect: $('hitEffect').value, dodged: $('hitDodged').checked });
+      $('btnConditionTurn').onclick = () => run('condition-turn');
+      $('btnEscape').onclick = () => run('escape', { against: num('escAgainst') });
+      $('btnStandUp').onclick = () => run('stand-up');
+      $('btnClearConditions').onclick = () => run('clear-conditions');
+      $('blighted').onchange = () => run('set-blight', { on: $('blighted').checked });
+      $('btnBlightWeek').onclick = () => run('blight-week');
       $('cLight').onchange = () =>
         state &&
         call('/api/set', {
