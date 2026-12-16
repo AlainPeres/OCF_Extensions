@@ -322,56 +322,56 @@ Each game's folder in `scripts/extensions/` keeps what its pack is made from apa
 `sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos, SagaS's psionics, super powers and magic), with its
 own license where it has one; the imports, the sheet's server and its pages stay beside `sources/`.
 
-| Path                                                           | What                                                                                                  |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `packs/sagas/core/`                                            | The `sagas-core` pack (rules, 119 skills, 187 weapons, 14 armor, 15 species, 123 creatures)           |
-| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page, for SagaS, SagaS Psionics, Magic and Supers                 |
-| `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                         |
-| `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                           |
-| `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data (psionics and supers included), a random character            |
-| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools                  |
-| `scripts/extensions/display-lib.ts`                            | What a pack's display hints hide, for the SagaS and universal tools                                   |
-| `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                         |
-| `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                                       |
-| `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                              |
-| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL), for `sagas-psionics`                    |
-| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL), for `sagas-supers`                         |
-| `scripts/extensions/sagas-core/sources/supplements/magic/`     | The SagaS magic supplement in English (OGL), for `sagas-magic` (its tarot part left out)              |
-| `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                             |
-| `packs/sagas/psionics/`                                        | The `sagas-psionics` pack (9 disciplines, 23 powers, 99 effects), on `sagas-core`                     |
-| `scripts/extensions/sagas-core/psionics-import.mjs`            | The psionics supplement into the pack: disciplines, powers, effects                                   |
-| `packs/sagas/magic/`                                           | The `sagas-magic` pack (16 domains, 200 spells, 4 magic blades), on `sagas-core`                      |
-| `scripts/extensions/sagas-core/magic-import.mjs`               | The magic supplement into the pack: domains, spells, their casting data                               |
-| `packs/sagas/supers/`                                          | The `sagas-supers` pack (68 super powers, 19 advantages and disadvantages, packages), on `sagas-core` |
-| `scripts/extensions/sagas-core/supers-import.mjs`              | The super powers supplement into the pack: powers, prices                                             |
-| `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)           |
-| `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                                     |
-| `scripts/extensions/d100-heroic/d100.ts` + `.html`             | D100 heroic sheet: Create and Play in one page                                                        |
-| `scripts/extensions/d100-heroic/d100-create.html`              | The D100 heroic sheet's Create mode                                                                   |
-| `scripts/extensions/d100-heroic/d100-play.html`                | The D100 heroic sheet's Play mode                                                                     |
-| `scripts/extensions/validate-pack.ts`                          | `pnpm validate`'s checks on one pack and its characters                                               |
-| `scripts/extensions/check-links.ts`                            | Before deleting a folder: where its links point, without following                                    |
-| `scripts/extensions/interface_postgresql.md`                   | A study: storing the sheets' characters in PostgreSQL (not implemented)                               |
-| `packs/lovecraft/jazz-age/`                                    | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)             |
-| `scripts/extensions/lovecraft-jazz-age/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                              |
-| `scripts/extensions/lovecraft-jazz-age/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                         |
-| `scripts/extensions/lovecraft-jazz-age/jazz.ts` + `.html`      | Jazz Age sheet: Create and Play in one page                                                           |
-| `scripts/extensions/lovecraft-jazz-age/jazz-create.html`       | The Jazz Age sheet's Create mode                                                                      |
-| `scripts/extensions/lovecraft-jazz-age/jazz-play.html`         | The Jazz Age sheet's Play mode                                                                        |
-| `scripts/extensions/lovecraft-jazz-age/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                                |
-| `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                             |
-| `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals, tomes, artifacts, cults, creatures                    |
-| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)                |
-| `scripts/extensions/ogl-1e/sources/rules/`                     | The first edition fantasy SRD the pack models (Markdown), and its OGL                                 |
-| `scripts/extensions/ogl-1e/ogl-1e.ts` + `.html`                | First edition fantasy sheet: Create and Play in one page                                              |
-| `scripts/extensions/ogl-1e/ogl-1e-create.html`                 | The first edition fantasy sheet's Create mode                                                         |
-| `scripts/extensions/ogl-1e/ogl-1e-play.html`                   | The first edition fantasy sheet's Play mode                                                           |
-| `scripts/extensions/ogl-1e/ogl-1e-lib.ts`                      | The first edition fantasy pages' own routes: the pack's data, an item's description                   |
-| `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                       |
-| `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                  |
-| `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                 |
-| `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save          |
-| `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                        |
+| Path                                                           | What                                                                                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `packs/sagas/core/`                                            | The `sagas-core` pack (rules, 119 skills, 187 weapons, 14 armor, 15 species, 123 creatures)            |
+| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page, for SagaS, SagaS Psionics, Magic and Supers                  |
+| `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                          |
+| `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                            |
+| `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data (psionics and supers included), a random character             |
+| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools                   |
+| `scripts/extensions/display-lib.ts`                            | What a pack's display hints hide, for the SagaS and universal tools                                    |
+| `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                          |
+| `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                                        |
+| `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                               |
+| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL), for `sagas-psionics`                     |
+| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL), for `sagas-supers`                          |
+| `scripts/extensions/sagas-core/sources/supplements/magic/`     | The SagaS magic supplement in English (OGL), for `sagas-magic` (its tarot part left out)               |
+| `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                              |
+| `packs/sagas/psionics/`                                        | The `sagas-psionics` pack (9 disciplines, 23 powers, 99 effects), on `sagas-core`                      |
+| `scripts/extensions/sagas-core/psionics-import.mjs`            | The psionics supplement into the pack: disciplines, powers, effects                                    |
+| `packs/sagas/magic/`                                           | The `sagas-magic` pack (16 domains, 200 spells, 4 magic blades), on `sagas-core`                       |
+| `scripts/extensions/sagas-core/magic-import.mjs`               | The magic supplement into the pack: domains, spells, their casting data                                |
+| `packs/sagas/supers/`                                          | The `sagas-supers` pack (68 super powers, 19 advantages and disadvantages, packages), on `sagas-core`  |
+| `scripts/extensions/sagas-core/supers-import.mjs`              | The super powers supplement into the pack: powers, prices                                              |
+| `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)            |
+| `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                                      |
+| `scripts/extensions/d100-heroic/d100.ts` + `.html`             | D100 heroic sheet: Create and Play in one page                                                         |
+| `scripts/extensions/d100-heroic/d100-create.html`              | The D100 heroic sheet's Create mode                                                                    |
+| `scripts/extensions/d100-heroic/d100-play.html`                | The D100 heroic sheet's Play mode                                                                      |
+| `scripts/extensions/validate-pack.ts`                          | `pnpm validate`'s checks on one pack and its characters                                                |
+| `scripts/extensions/check-links.ts`                            | Before deleting a folder: where its links point, without following                                     |
+| `scripts/extensions/interface_postgresql.md`                   | A study: storing the sheets' characters in PostgreSQL (not implemented)                                |
+| `packs/lovecraft/jazz-age/`                                    | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)              |
+| `scripts/extensions/lovecraft-jazz-age/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                               |
+| `scripts/extensions/lovecraft-jazz-age/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                          |
+| `scripts/extensions/lovecraft-jazz-age/jazz.ts` + `.html`      | Jazz Age sheet: Create and Play in one page                                                            |
+| `scripts/extensions/lovecraft-jazz-age/jazz-create.html`       | The Jazz Age sheet's Create mode                                                                       |
+| `scripts/extensions/lovecraft-jazz-age/jazz-play.html`         | The Jazz Age sheet's Play mode                                                                         |
+| `scripts/extensions/lovecraft-jazz-age/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                                 |
+| `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                              |
+| `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals (and their effects), tomes, artifacts, cults, creatures |
+| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)                 |
+| `scripts/extensions/ogl-1e/sources/rules/`                     | The first edition fantasy SRD the pack models (Markdown), and its OGL                                  |
+| `scripts/extensions/ogl-1e/ogl-1e.ts` + `.html`                | First edition fantasy sheet: Create and Play in one page                                               |
+| `scripts/extensions/ogl-1e/ogl-1e-create.html`                 | The first edition fantasy sheet's Create mode                                                          |
+| `scripts/extensions/ogl-1e/ogl-1e-play.html`                   | The first edition fantasy sheet's Play mode                                                            |
+| `scripts/extensions/ogl-1e/ogl-1e-lib.ts`                      | The first edition fantasy pages' own routes: the pack's data, an item's description                    |
+| `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
+| `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
+| `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
+| `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save           |
+| `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                         |
 
 Our files stay apart from OCF's: scripts in `scripts/extensions/`, characters in
 `examples/characters/extensions/`. `pnpm validate` reads `examples/characters/` with its
@@ -1553,7 +1553,37 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   entry (a Resurrected Corpse's STR 8–16, Athletics 30–60%) is its middle; the Colour Out Of Space
   has a Medium one's 30 HP. `witness-creature`, on a character's sheet: an entity picked, the SAN
   test with its two losses (1/1D8 for a Deep One); its other costs (an Unnatural Insight, a loss by
-  size or by dream) are its description's.
+  size or by dream) are its description's. Each creature also carries how Lethal damage affects it
+  (`vsLethal`), its traits and its sensitivity to light, which `bestiary-import.mjs` reads from
+  its entry. `take-damage` applies them (with the attack's Lethality, its source, a critical hit and
+  the rolls some need, rolled when not given):
+  - **Against Lethal damage:** as a human; susceptible (killed); resilient (the damage, no kill);
+    resilient with Armor (the damage less Armor, 1 at least); highly resilient (the Lethality less
+    Armor); resilient to weapons (the Lethality, killed by other means); resilient to firearms
+    (the damage less Armor); massive (1 HP below Lethality 25%); the roll's lesser digit; 1 HP
+    below Lethality 50% (the Star Spawn); unharmed on an odd attack roll (the Mi-Go);
+    non-corporeal (nothing below 15% or on an odd roll, else the Lethality); immune.
+  - **Traits:** an unnatural organism (no double damage from a critical), puncturing weapons and
+    firearms halved, physical damage halved, unnatural matter (1 HP at most but from electricity),
+    unnatural armor (no armor piercing), transcendent (unharmed), electricity doubled, and Flicker
+    (a test of the creature's skill first: a success, unaffected; the result `flickered`).
+  - **Abilities:** `regenerate` (1D4 HP), `sunlight-minute` (2D10), `elder-sign-turn` (1D4 POW, the
+    Willpower with it; driven off at 0).
+  - **Light:** `creature.light` (darkness to bright light) gives the light-sensitive (mild, normal,
+    strong) a penalty on every test (`creature.lightPenalty`, −20% or −40%).
+- **`mythos.yaml`**: the Mythos's powers on a character, the target's part of the rituals:
+  - `resist-mind-control`: Dominate Will, Body Swap, Erase Memories or a call; an opposed POW × 5
+    test. Body Swap opposes POW less the SAN the earlier swaps took (no test at 3 or less) and
+    costs 0/1D6 SAN; Erase Memories gives no test after a critical activation. Dominate Will:
+    unmasked on a critical, resisted for 1D6 WP, or taken over 1D10 minutes (hours after the
+    caster's critical or the target's fumble).
+  - `annihilation-strike`: Lethality 10% (20% after a critical) through any armor. Not slain, the
+    POW × 5 test sets the damage from the roll's dice (half and 1D4 WP, the sum, 1 HP, twice the
+    sum; doubled after a critical); 1/1D10 SAN.
+  - `ritual-harm`: 2 HP per WP through a direct link, 1 through an indirect one, doubled after a
+    critical; CON × 5 (+20% treated) halves it, a critical breaks the link.
+  - `ritual-healing`: HP up to the WP, a year of age each; `bind-entity`: an opposed POW × 5 test or
+    1 POW sacrificed.
 - **`rituals.yaml`**: the `ritual` type, a ritual learned a copy. `learn-ritual` (after the time
   of study): a SAN test that must fail to learn it, then the study's SAN loss (a success costs
   nothing and teaches nothing); an Elaborate ritual (months or years of study) adds 1% to
@@ -1562,7 +1592,11 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   each), the Ritual Activation Test (a roll above SAN activates it, matching digits above it a
   critical success, matching digits under it a fumble), on a failure abandon (half the points
   back) or force it (1 POW), then the SAN loss (the ritual's, or the one the Game Moderator sets
-  for a failure), with the Breaking Point.
+  for a failure), with the Breaking Point. Each ritual names its `effect` (healing, annihilation,
+  banish, body swap, domination, ward, erase memories, harm, unnatural, summon, or none: the Game
+  Moderator's). On the caster, `perform-ritual` plays its part: Music of the Spheres adds the SAN
+  lost to Unnatural; a fumbled Inflict Harm costs as many HP as the WP invested; a fumbled
+  Annihilation strikes the caster. The target's part is `mythos.yaml`'s.
 - **`lore.yaml`**: the `tome`, `artifact` and `cult` types. A tome is carried; `study-tome`, on its
   copy once its study is finished, costs its SAN loss without a test (or the other version's, where
   the entry gives two: the Necronomicon in English or not) and adds as many percentiles to
@@ -1628,7 +1662,9 @@ its whole entry: its status from the quick reference tables, its text, its size,
 Lethal damage affects it, its attacks and skills as written, its special abilities, its SAN loss,
 its Yog-Sothothery and quotations (the Cthulhu worshippers' chant, which holds a name the Mythos
 reserves, is "[…]" where they quote it). What a sheet can't hold stays text: the Great Race's
-knowledge skills at 80%, the Mi-Go's lightning gun, the Night-gaunt's clasp, the Polyp's wind blast.
+knowledge skills at 80%, the Mi-Go's lightning gun, the Night-gaunt's clasp, the Polyp's wind blast. It also reads what the sheet
+plays: each ritual's `effect`, each creature's resistance to Lethal damage, traits and sensitivity
+to light (`rules/creatures.yaml`).
 Run it after `srd-import.mjs`, then `--check` builds each creature with the engine and compares its
 sheet with its entry (all 30 match); format the pack after it (the import writes plain YAML):
 
@@ -1652,8 +1688,12 @@ weapon has one Lethality), suppression (named by the SRD, not described), combat
 exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the episodes the Game
 Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
 sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
-trade-ins at creation, skill improvement checks from failures (2.10.4), Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
-creatures' special abilities (their text).
+trade-ins at creation, skill improvement checks from failures (2.10.4), Mythos research (but its
+end, `study-tome`), the tomes' and artifacts' effects, the rituals with no `effect` (Aklo Sabaoth,
+the Elixir of Life…), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
+form, Inflict Harm's later turns or days (each one a new `ritual-harm`), and the creatures'
+abilities but Lethal resistance, the traits above, regeneration, sunlight, the Elder Sign and
+light (venom, grapples, engulfing, flight, the Mi-Go's lightning gun: their text).
 
 ## The Jazz Age sheet
 
@@ -1708,9 +1748,16 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     (with a trainer) or a stat, Therapy (the listener's Psychoanalyze and name, talking it out,
     the truth, taken for delusions); the Bond that lapses is asked for; badges for exhaustion, a
     stimulant, a sedative's sickness and a sleep that needs a SAN test;
-  - the rituals known, their costs and text, Perform (Willpower or POW sacrificed, abandon or
+  - a creature: its resistance to Lethal damage and traits, the light (its penalty), Regenerate,
+    A minute in sunlight, A turn inside an Elder Sign; damage taken also takes its source
+    (puncturing, electricity, not a weapon), a critical hit and the Lethality and attack rolls (0:
+    rolled);
+  - the rituals known, their costs, their effect and text, Perform (Willpower or POW sacrificed, abandon or
     force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
-    sheet first);
+    sheet first); the Mythos powers on the character: Resist a mind taken over (the source, the
+    caster's POW, the SAN lost to earlier swaps, a critical activation), Struck by Annihilation,
+    Harmed by a ritual (WP, link, critical, treated, no longer resisting), Healed by a ritual,
+    Bind a summoned entity (its POW, or 1 POW sacrificed);
   - armor, tomes (Study, the other version) and artifacts (Use), their text; Acquire a weapon,
     an armor, a tome or an artifact; other equipment as free text (`identity.equipment`, a box
     under it, saved as typed); the log of the rolls and what they changed.
