@@ -252,6 +252,12 @@
           <option value="very-hard">very hard (−40%)</option>
         </select></label
       >
+      <label
+        class="inline"
+        title="An opposed test (3.5): the opponent's chance; 0 for a plain test. A click on a stat or a skill then rolls both sides"
+        >opposed by
+        <input id="opposedBy" type="number" min="0" max="99" value="0" style="width: 4em" />%</label
+      >
     </header>
     <div id="messages"></div>
     <main id="main" class="hidden">
@@ -295,7 +301,19 @@
                 <option value="helplessness">Helplessness</option>
               </select></label
             >
+            <label
+              class="inline"
+              title="Projecting onto a Bond (7.9.2): 1D4 Willpower spent; with at least 1 WP left, the loss is reduced by as much and a Bond (picked next) loses as much"
+              ><input type="checkbox" id="sProject" /> project onto</label
+            >
+            <select id="sBond" title="The Bond that takes the loss, or helps to repress"></select>
             <button id="btnSanTest" class="primary">SAN test</button>
+            <button
+              id="btnRepress"
+              title="Using a Bond to repress temporary insanity or a disorder's episode (7.9.3): 1D4 Willpower, a Bond (picked next) loses as much, then a SAN test"
+            >
+              Repress insanity
+            </button>
           </div>
           <div class="row" id="witnessRow">
             <select id="witness" style="max-width: 260px"></select>
@@ -473,6 +491,16 @@
           ...(answers ? { answers } : {}),
         });
       const diff = () => $('difficulty').value;
+      // An opposed test when the header's "opposed by" holds the opponent's chance.
+      const opposedBy = () => Math.max(0, Math.min(99, num('opposedBy')));
+      const test = (action, params, entry, chance) =>
+        opposedBy() > 0
+          ? run('opposed-test', {
+              score: chance,
+              opponentScore: opposedBy(),
+              difficulty: diff(),
+            })
+          : run(action, params, entry);
       const num = (id) => Math.trunc(Number($(id).value) || 0);
 
       const fieldsOf = (v) => {
@@ -574,7 +602,12 @@
           .forEach(
             (d) =>
               (d.onclick = () =>
-                run('stat-test', { stat: P(`stats.${d.dataset.stat}`), difficulty: diff() })),
+                test(
+                  'stat-test',
+                  { stat: P(`stats.${d.dataset.stat}`), difficulty: diff() },
+                  undefined,
+                  Number(val(`stats.${d.dataset.stat}`)) * 5,
+                )),
           );
         const stat = (label, value, cls = '') =>
           `<div><small>${esc(label)}</small><b class="${cls}">${esc(value)}</b></div>`;
@@ -631,18 +664,34 @@
         $('skills').innerHTML = skills
           .map(
             ({ c, r, sp }) =>
-              `<div data-skill="${esc(c.id)}"><span>${esc(c.label)}${sp ? ` <span class="muted">(${esc(sp)})</span>` : ''}</span><b>${esc(r)}%</b></div>`,
+              `<div data-skill="${esc(c.id)}" data-rating="${esc(r)}"><span>${esc(c.label)}${sp ? ` <span class="muted">(${esc(sp)})</span>` : ''}</span><b>${esc(r)}%</b></div>`,
           )
           .join('');
         $('skills')
           .querySelectorAll('[data-skill]')
           .forEach(
-            (d) => (d.onclick = () => run('skill-test', { difficulty: diff() }, d.dataset.skill)),
+            (d) =>
+              (d.onclick = () =>
+                test(
+                  'skill-test',
+                  { difficulty: diff() },
+                  d.dataset.skill,
+                  Number(d.dataset.rating) || 0,
+                )),
           );
       }
 
       function renderBonds(v) {
         const bonds = copiesOf(v, 'bond');
+        const was = $('sBond').value;
+        $('sBond').innerHTML = bonds
+          .filter((c) => Number(stateOf(c, 'score') ?? 0) > 0)
+          .map(
+            (c, i) =>
+              `<option value="${esc(c.id)}">${esc(stateOf(c, 'name') || `Bond ${i + 1}`)} (${esc(stateOf(c, 'score') ?? 0)})</option>`,
+          )
+          .join('');
+        if ([...$('sBond').options].some((o) => o.value === was)) $('sBond').value = was;
         $('secBonds').classList.toggle('hidden', !bonds.length);
         $('bonds').innerHTML = bonds
           .map(
@@ -880,11 +929,24 @@
       $('btnResources').onclick = () =>
         run('resources-test', { where: $('resWhere').value, difficulty: diff() });
       $('btnSanTest').onclick = () =>
-        run('sanity-test', {
-          success: $('sSuccess').value || '0',
-          failure: $('sFailure').value || '1',
-          trauma: $('sTrauma').value,
-        });
+        run(
+          'sanity-test',
+          {
+            success: $('sSuccess').value || '0',
+            failure: $('sFailure').value || '1',
+            trauma: $('sTrauma').value,
+            project: $('sProject').checked,
+          },
+          undefined,
+          $('sProject').checked && $('sBond').value ? [{ option: $('sBond').value }] : undefined,
+        );
+      $('btnRepress').onclick = () =>
+        run(
+          'repress-insanity',
+          {},
+          undefined,
+          $('sBond').value ? [{ option: $('sBond').value }] : undefined,
+        );
       $('btnWitness').onclick = () =>
         $('witness').value &&
         run('witness-creature', {}, undefined, [{ option: $('witness').value }]);
