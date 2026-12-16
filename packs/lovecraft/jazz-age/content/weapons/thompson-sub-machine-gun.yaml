@@ -4,3 +4,5 @@ fields:
   skill: skills.firearms
   lethality: 15
   armorPiercing: 5
+  selectiveFire: true
+  singleDamage: 1d10+2

@@ -10,11 +10,21 @@ contentTypes:
       score: { type: integer, default: 0, min: 0 }
       # What a Harsh upbringing took from it (2.11), kept when it is named during creation.
       scar: { type: integer, default: 0, min: 0 }
+      # The bonus picks traded for it at creation (2.9): raised, or set to 1 (an extra pick).
+      trade: { type: enum, values: [none, boost, low], default: none }
     computed:
       broken: { type: boolean, formula: 'self.score <= 0' }
     actions:
       - use: name-bond
       - use: adjust-bond
+
+# Bonus picks traded for Community Bonds at creation (2.9): +5 to one Bond for one pick, +2 for
+# each further pick on it (20 at most); or a Bond set to 1 for an extra pick. The trade is chosen
+# with the picks (create-character); the Community Bonds named afterwards take it, in turn.
+fields:
+  bonds.boosts: { type: integer, input: true, default: 0, min: 0 }
+  bonds.boost: { type: integer, input: true, default: 0, min: 0 }
+  bonds.lows: { type: integer, input: true, default: 0, min: 0 }
 
 constraints:
   # An Individual Bond never above CHA, a Community Bond never above 20.
@@ -33,6 +43,16 @@ actions:
       community: { type: boolean, default: false }
     results: [named]
     steps:
+      # A Community Bond named at creation takes a trade still due (one set to 1 first).
+      - id: trade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              trade: >-
+                !character.creating || !params.community ? 'none'
+                  : self.trade != 'none' ? self.trade
+                  : bonds.lows > 0 ? 'low' : bonds.boosts > 0 ? 'boost' : 'none'
       - id: name
         kind: changes
         changes:
@@ -45,8 +65,26 @@ actions:
             # Less what the upbringing took (2.11): its own loss, and a Community Bond the
             # adaptation to violence's (an Individual one has it through CHA).
             value: >-
-              max(0, (params.community ? floor(resources.rating / 2) - adapted.violenceLoss
-                : stats.cha) - self.scar)
+              flags.trade == 'low' ? 1
+                : flags.trade == 'boost'
+                  ? min(20, max(0, floor(resources.rating / 2) - adapted.violenceLoss - self.scar) + bonds.boost)
+                : max(0, (params.community ? floor(resources.rating / 2) - adapted.violenceLoss
+                  : stats.cha) - self.scar)
+          - {
+              type: setState,
+              entry: self,
+              key: trade,
+              value: flags.trade,
+              when: character.creating,
+            }
+          - type: adjust
+            when: "self.trade == 'none' && flags.trade == 'low'"
+            field: bonds.lows
+            by: -1
+          - type: adjust
+            when: "self.trade == 'none' && flags.trade == 'boost'"
+            field: bonds.boosts
+            by: -1
       - id: result
         kind: outcome
         result: "'named'"

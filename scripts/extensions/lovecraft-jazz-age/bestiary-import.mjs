@@ -523,7 +523,7 @@ const TOME_EFFECTS = {
   'tomes.ilarnek-papyri': { bonus: [['skills.regional-lore', 10]], aftermath: 'motivation' },
   'tomes.king-in-yellow-play': { aftermath: 'disorder', aftermathDisorder: 'disorders.obsession' },
   'tomes.liber-damnatus-damnationum': { bonus: [['skills.occult', 10]], curse: 'shadow' },
-  'tomes.nameless-book': { grantsRitual: 'rituals.see-through-the-ages' },
+  'tomes.nameless-book': { grantsRitual: 'rituals.see-through-the-ages', curse: 'vision' },
   'tomes.necronomicon': { bonus: [['skills.occult', 10]], curse: 'devouring-things' },
   'tomes.pnakotic-manuscripts': {
     bonus: [['skills.regional-lore', 10]],
@@ -555,6 +555,7 @@ const ARTIFACT_EFFECTS = {
   'artifacts.mi-go-communication-implant': { sanOnce: true },
   'artifacts.golden-tiaras-of-the-deep-ones': { initiatesExempt: true },
   'artifacts.cthulhu-idol': { nightly: true },
+  'artifacts.jade-soul-amulet': { summonsHunter: true },
 };
 for (const [folder, list, type, fields] of [
   [

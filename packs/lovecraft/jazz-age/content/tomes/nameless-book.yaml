@@ -3,6 +3,7 @@ type: tome
 fields:
   studySan: 1d6
   grantsRitual: rituals.see-through-the-ages
+  curse: vision
   rituals:
     - rituals.dho-hna-formula
     - rituals.body-swap

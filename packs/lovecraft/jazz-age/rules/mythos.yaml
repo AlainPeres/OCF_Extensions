@@ -8,6 +8,16 @@ fields:
   # Unmoored in time by the Open Dimensional Rift: an entity of the interstitial dimensions
   # shadows the character (for as long as the Game Moderator says).
   mythos.haunted: { type: boolean, input: true, default: false }
+  # Hunted by a Hound of Death (the Jade Soul-Amulet activated).
+  mythos.hunted: { type: boolean, input: true, default: false }
+  # The Liber Damnatus' shadow: invisible, growing with each SAN loss, until the reader's next
+  # Breaking Point gives it solid form (a duplicate of darkness with a will of its own).
+  mythos.shadowFormed: { type: boolean, input: true, default: false }
+  mythos.shadowed:
+    type: boolean
+    formula: >-
+      !mythos.shadowFormed
+        && countCopies(copy.type == 'tome' && copy.fields.curse == 'shadow' && copy.state.studied) > 0
 
 actions:
   # The Open Dimensional Rift used often: past and future blur. A Luck roll; failed, an entity of
@@ -29,11 +39,12 @@ actions:
         kind: outcome
         result: "mythos.haunted || (steps.luck.result != 'critical' && steps.luck.result != 'success') ? 'haunted' : 'spared'"
 
-  # The entity gone (the Game Moderator's time), or the mark of Aklo Sabaoth lifted (theirs too).
+  # The entity gone (the Game Moderator's time), the mark of Aklo Sabaoth lifted, the Hound slain
+  # or the shadow destroyed (theirs too).
   - id: mythos-clear
     tags: [mythos]
     params:
-      what: { type: enum, values: [haunted, marked], default: haunted }
+      what: { type: enum, values: [haunted, marked, hunted, shadow], default: haunted }
     results: [cleared]
     steps:
       - id: clear
@@ -41,6 +52,8 @@ actions:
         changes:
           - { type: set, field: mythos.haunted, value: false, when: "params.what == 'haunted'" }
           - { type: set, field: mythos.marked, value: false, when: "params.what == 'marked'" }
+          - { type: set, field: mythos.hunted, value: false, when: "params.what == 'hunted'" }
+          - { type: set, field: mythos.shadowFormed, value: false, when: "params.what == 'shadow'" }
       - id: result
         kind: outcome
         result: "'cleared'"

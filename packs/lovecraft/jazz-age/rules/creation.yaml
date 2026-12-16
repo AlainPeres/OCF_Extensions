@@ -188,12 +188,46 @@ actions:
             flags: { picks: 7 }
             changes: [{ type: adjust, field: resources.rating, by: 9 }]
         recommend: "'trade-none'"
+      # Bonus picks traded for Community Bonds (2.9): +5 to one (one pick), +7 or +9 (two, three
+      # picks), +5 to two (two picks); or one or two Bonds at 1 (an extra pick each). The Community
+      # Bonds named afterwards take them.
+      - id: bondTrade
+        kind: choice
+        options:
+          - { id: bonds-none, flags: { bondPicks: 0 } }
+          - id: bonds-5
+            flags: { bondPicks: 1 }
+            changes:
+              - { type: set, field: bonds.boosts, value: 1 }
+              - { type: set, field: bonds.boost, value: 5 }
+          - id: bonds-7
+            flags: { bondPicks: 2 }
+            changes:
+              - { type: set, field: bonds.boosts, value: 1 }
+              - { type: set, field: bonds.boost, value: 7 }
+          - id: bonds-9
+            flags: { bondPicks: 3 }
+            changes:
+              - { type: set, field: bonds.boosts, value: 1 }
+              - { type: set, field: bonds.boost, value: 9 }
+          - id: bonds-5-5
+            flags: { bondPicks: 2 }
+            changes:
+              - { type: set, field: bonds.boosts, value: 2 }
+              - { type: set, field: bonds.boost, value: 5 }
+          - id: bonds-low-1
+            flags: { bondPicks: -1 }
+            changes: [{ type: set, field: bonds.lows, value: 1 }]
+          - id: bonds-low-2
+            flags: { bondPicks: -2 }
+            changes: [{ type: set, field: bonds.lows, value: 2 }]
+        recommend: "'bonds-none'"
       # Step 6: the bonus picks, +20 each to any skill but Unnatural, 80% at most.
       - id: bonus
         kind: choice
         sheet: proposed
         random: params.random
-        repeat: { min: flags.picks, max: flags.picks }
+        repeat: { min: flags.picks - flags.bondPicks, max: flags.picks - flags.bondPicks }
         options:
           copies:
             type: skill

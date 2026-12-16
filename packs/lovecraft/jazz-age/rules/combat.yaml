@@ -25,6 +25,9 @@ contentTypes:
       # Adds the damage bonus (hand-to-hand and thrown weapons, the "*" of the tables).
       damageBonus: { type: boolean, default: false }
       armorPiercing: { type: integer, default: 0, min: 0 }
+      # Selective fire (4.6.2): single shots (this damage) or bursts and sprays (the Lethality).
+      selectiveFire: { type: boolean, default: false }
+      singleDamage: { type: dice }
       # A creature's natural attack (claws, bite…): its chance is the copy's, the entry's.
       natural: { type: boolean, default: false }
     state:
@@ -42,6 +45,7 @@ contentTypes:
           dice: 'has(item.damage) ? item.damage : 1d4'
           lethality: 'has(item.lethality) ? item.lethality : 0'
           bonus: item.damageBonus
+          singleDice: 'has(item.singleDamage) ? item.singleDamage : 1d4'
   armor:
     actions:
       - use: drop-item
@@ -110,6 +114,13 @@ actions:
         default: standard
       # A creature's frenzy (a Moon Beast's): two melee attacks a turn, −20% each.
       frenzy: { type: boolean, default: false }
+      # Selective fire (4.6.2): a single shot, or a burst or spray (its ammunition and Kill Radius).
+      fire:
+        {
+          type: enum,
+          values: [single, short-burst, long-burst, short-spray, long-spray],
+          default: single,
+        }
     results: { bands: test }
     steps:
       - id: modifier
@@ -129,6 +140,16 @@ actions:
                   + (params.frenzy ? 20 : 0)
       - id: roll
         kind: action
+        use: percentile-test
+        params:
+          chance: >-
+            (params.chance >= 0 ? params.chance : maxCopies(copy.state.rating, copy.item == params.skill))
+              + flags.bonus - flags.penalty
+          difficulty: params.difficulty
+      # A double shot: a second attack roll at the same chance, on the same target.
+      - id: second
+        kind: action
+        when: "params.shot == 'double'"
         use: percentile-test
         params:
           chance: >-
@@ -158,7 +179,12 @@ actions:
           ignoresBodyArmor: "params.shot == 'partly-covered' || params.shot == 'mostly-covered'"
           halfDamage: "params.shot == 'flesh-wound'"
           stuns: "params.shot == 'stun'"
-          secondRoll: "params.shot == 'double'"
+          # The double shot's second roll: critical, success, failure or fumble ('' without one).
+          second: "params.shot == 'double' ? steps.second.result : ''"
+          # Selective fire: the rounds a pull uses and the Kill Radius in yards (a burst or spray
+          # uses the weapon's Lethality; a single shot its single damage).
+          rounds: "[1, 3, 5, 10, 20][indexOf(['single', 'short-burst', 'long-burst', 'short-spray', 'long-spray'], params.fire)]"
+          killRadius: "[0, 0, 1, 2, 3][indexOf(['single', 'short-burst', 'long-burst', 'short-spray', 'long-spray'], params.fire)]"
 
   # The damage of a hit: dice (+ damage bonus) or a Lethality roll; doubled by a critical hit.
   - id: damage
@@ -170,36 +196,63 @@ actions:
       critical: { type: boolean, default: false }
       # A flesh wound (a called shot): half damage, rounded up.
       half: { type: boolean, default: false }
+      # Selective fire set to single shots: this damage, no Lethality.
+      single: { type: boolean, default: false }
+      singleDice: { type: dice, default: 1d4 }
     results: [damage, lethal]
     steps:
+      - id: mode
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lethality: 'params.single ? 0 : params.lethality'
       - id: lethal
         kind: roll
-        when: params.lethality > 0
+        when: flags.lethality > 0
         parts: [{ dice: 1d100 }]
       - id: dice
         kind: roll
-        when: params.lethality == 0
-        parts: [{ dice: params.dice }]
+        when: flags.lethality == 0
+        parts: [{ dice: 'params.single ? params.singleDice : params.dice' }]
       - id: killed
         kind: outcome
-        when: 'params.lethality > 0 && steps.lethal.total <= params.lethality * (params.critical ? 2 : 1)'
+        when: 'flags.lethality > 0 && steps.lethal.total <= flags.lethality * (params.critical ? 2 : 1)'
         result: "'lethal'"
         # The dice's sum too: what a lethal hit deals to a target behind cover.
         data:
           damage: >-
             (floor(steps.lethal.total / 10) % 10 + steps.lethal.total % 10 + (steps.lethal.total == 100 ? 10 : 0))
               * (params.critical ? 2 : 1)
-          lethality: 'params.lethality * (params.critical ? 2 : 1)'
+          lethality: 'flags.lethality * (params.critical ? 2 : 1)'
       - id: result
         kind: outcome
         result: "'damage'"
         data:
           damage: >-
-            ceil((params.lethality > 0
+            ceil((flags.lethality > 0
               ? floor(steps.lethal.total / 10) % 10 + steps.lethal.total % 10 + (steps.lethal.total == 100 ? 10 : 0)
               : max(0, steps.dice.total + (params.bonus ? damage.bonus : 0)))
             * (params.critical ? 2 : 1) / (params.half ? 2 : 1))
-          lethality: 'params.lethality * (params.critical ? 2 : 1)'
+          lethality: 'flags.lethality * (params.critical ? 2 : 1)'
+
+  # Terror through concentrated fire (optional, 4.8): several combatants fire at one spot (their
+  # maximum damages 30 HP or more, or two Lethal attacks). A majority of hits makes a 1-yard zone
+  # terror-inducing (no damage); a critical among them also hits a random target in it; fewer
+  # hits, nothing. The Game Moderator gives the rolls' count.
+  - id: concentrated-fire
+    tags: [combat]
+    params:
+      attackers: { type: integer, default: 3, min: 2 }
+      hits: { type: integer, default: 0, min: 0 }
+      critical: { type: boolean, default: false }
+    results: [terror-and-hit, terror, nothing]
+    steps:
+      - id: result
+        kind: outcome
+        result: >-
+          params.hits * 2 > params.attackers ? (params.critical ? 'terror-and-hit' : 'terror')
+            : 'nothing'
 
   # A structure or a vehicle (4.7): a huge target with its own Hit Points and Armor. A Lethality
   # rating deals itself as flat damage, ordinary damage its amount, less the Armor (less the armor

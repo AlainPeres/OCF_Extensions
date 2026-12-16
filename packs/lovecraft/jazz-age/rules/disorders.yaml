@@ -56,6 +56,13 @@ fields:
   # Under a sedative, drink or other drugs, or an addiction fed.
   san.intoxicated:
     { type: enum, values: [none, sedative, alcohol, fed], input: true, default: none }
+  # A disorder to choose while on stimulants, a sedative or drink: the Game Moderator has good
+  # reason to make it an addiction to them (3.3, 7.7).
+  disorder.addictionLikely:
+    type: boolean
+    formula: >-
+      san.disordersToName > 0
+        && (fatigue.stimulated || san.intoxicated == 'sedative' || san.intoxicated == 'alcohol')
   # The disorders gained (the Breaking Point counts them) not yet chosen as copies.
   san.disordersToName:
     type: integer
@@ -353,6 +360,8 @@ actions:
         changes:
           - { type: set, field: san.fleeTurns, value: 'max(0, san.fleeTurns - 1)' }
           - { type: set, field: san.insanity, value: "san.fleeTurns <= 1 ? 'none' : 'flee'" }
+          # CON turns fled: the character falls to the ground exhausted (7.6.1).
+          - { type: set, field: fatigue.exhausted, value: true, when: san.fleeTurns <= 1 }
       - id: result
         kind: outcome
         result: >-

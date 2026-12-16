@@ -120,6 +120,8 @@ actions:
       sacrifice: { type: enum, values: [animal, human], default: animal }
       victim: { type: integer, default: 10, min: 0 }
       bondVictim: { type: boolean, default: false }
+      # The Elder Sign drawn in the air (a turn): it reveals the invisible for 1D4 turns.
+      inAir: { type: boolean, default: false }
     results: [critical, activated, forced, failed, fumbled]
     steps:
       - id: wpRoll
@@ -218,6 +220,10 @@ actions:
         kind: action
         when: "item.effect == 'annihilation' && steps.activation.band == 'critical'"
         use: annihilation-strike
+      - id: revealTurns
+        kind: roll
+        when: "item.effect == 'ward' && params.inAir && (flags.rolled || flags.forced)"
+        parts: [{ dice: 1d4 }]
       # Aklo Sabaoth, invoked: the caster is marked for good (the being contacted reaches them
       # whenever it wishes). See Through the Ages fumbled: something saw the caster; nightmares
       # (the next sleep needs a SAN test).
@@ -251,7 +257,8 @@ actions:
               : 0
           # The Powder of Ibn-Ghazi shows the invisible for 10 turns, the Voorish Sign for 1.
           visibleTurns: >-
-            item.effect == 'reveal' && (flags.rolled || flags.forced)
-              ? (item.id == @rituals.powder-of-ibn-ghazi ? 10 : 1) : 0
+            has(steps.revealTurns) ? steps.revealTurns.total
+              : item.effect == 'reveal' && (flags.rolled || flags.forced)
+                ? (item.id == @rituals.powder-of-ibn-ghazi ? 10 : 1) : 0
           # See Through the Ages, a critical: the caster picks the moment seen.
           controlled: "item.effect == 'foresight' && steps.activation.band == 'fumble'"

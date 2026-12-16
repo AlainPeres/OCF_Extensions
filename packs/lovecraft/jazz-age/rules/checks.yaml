@@ -97,6 +97,8 @@ actions:
           values: [ordinary, concentration, social, help, long-term, resist],
           default: ordinary,
         }
+      # The skill used, if any: failed, it gets its experience check (2.10.4).
+      skill: { type: id, of: skill, optional: true }
     results: [won, lost, neither]
     steps:
       - id: mine
@@ -106,6 +108,16 @@ actions:
           chance: params.score
           difficulty: params.difficulty
           kind: params.kind
+      - id: experience
+        kind: changes
+        when: >-
+          has(params.skill) && !creature.present && params.skill != @skills.unnatural
+            && (steps.mine.result == 'failure' || steps.mine.result == 'fumble')
+        changes:
+          - type: setState
+            copies: { type: skill, where: 'item.id == params.skill && self.rating >= 1' }
+            key: checked
+            value: true
       - id: target
         kind: branch
         cases:

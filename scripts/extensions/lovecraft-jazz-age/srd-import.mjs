@@ -186,7 +186,15 @@ const WEAPONS = [
     'Thompson sub-machine gun',
     'firearms',
     null,
-    { lethality: 15, radius: '1–3 yards by mode', ap: 5, range: '40 yards (80 mounted)' },
+    // Selective fire (4.6.2): semi-automatic, ordinary damage (its .45, the large caliber
+    // pistol's); bursts and sprays, its Lethality.
+    {
+      lethality: 15,
+      radius: '1–3 yards by mode',
+      ap: 5,
+      range: '40 yards (80 mounted)',
+      selective: '1d10+2',
+    },
   ],
   [
     'WW1 machinegun (mounted)',
@@ -203,6 +211,10 @@ const weapons = WEAPONS.map(([name, skill, damage, o]) => {
   if (o.lethality) fields.lethality = o.lethality;
   if (o.bonus) fields.damageBonus = true;
   if (o.ap) fields.armorPiercing = o.ap;
+  if (o.selective) {
+    fields.selectiveFire = true;
+    fields.singleDamage = o.selective;
+  }
   if (!skills.has([...skills.values()].find((s) => s.id === fields.skill)?.name))
     report.push(`weapon ${name}: no skill ${skill}`);
   const id = `weapons.${slug(name)}`;

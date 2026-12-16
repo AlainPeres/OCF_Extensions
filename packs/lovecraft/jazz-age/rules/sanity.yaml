@@ -265,6 +265,8 @@ actions:
       amount: { type: integer, default: 1, min: 0 }
       trauma: { type: enum, values: [unnatural, violence, helplessness], default: unnatural }
       stance: { type: enum, values: [auto, flee, struggle, submit], default: auto }
+      # The Nameless Book's vision's own loss (it doesn't call another).
+      vision: { type: boolean, default: false }
     results: [kept, lost, disorder, insane]
     steps:
       - id: loss
@@ -288,6 +290,14 @@ actions:
               field: san.breaking,
               value: 'max(0, san.current - flags.loss - stats.pow)',
             }
+      # The Liber Damnatus' shadow (lore.yaml) takes solid form at the reader's next Breaking Point.
+      - id: shadow
+        kind: changes
+        when: >-
+          flags.loss > 0 && san.current - flags.loss <= san.breaking && !mythos.shadowFormed
+            && countCopies(copy.type == 'tome' && copy.fields.curse == 'shadow' && copy.state.studied) > 0
+        changes:
+          - { type: set, field: mythos.shadowFormed, value: true }
       - id: after
         kind: action
         use: sanity-aftermath
@@ -297,6 +307,15 @@ actions:
           breaking: flags.loss > 0 && san.current - flags.loss <= san.breaking
           trauma: params.trauma
           stance: params.stance
+      # The Nameless Book studied: a loss of 2 or more activates See Through the Ages by itself
+      # (its 1D4 WP and 1D4 SAN; a vision of the place, or of a thing or person present).
+      - id: vision
+        kind: action
+        sheet: proposed
+        when: >-
+          !params.vision && flags.loss >= 2 && san.current - flags.loss > 0
+            && countCopies(copy.type == 'tome' && copy.fields.curse == 'vision' && copy.state.studied) > 0
+        use: nameless-vision
       - id: result
         kind: outcome
         result: >-
@@ -308,3 +327,34 @@ actions:
           temporaryInsanity: steps.after.data.insanity
           episodes: steps.after.data.episodes
           unnatural: steps.after.data.unnatural
+          vision: has(steps.vision)
+
+  # The Nameless Book's vision (See Through the Ages activating by itself): 1D4 WP, then 1D4 SAN
+  # (the Breaking Point as ever; this loss calls no other vision).
+  - id: nameless-vision
+    tags: [sanity, ritual]
+    listed: false
+    results: [vision]
+    steps:
+      - id: wp
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: spend
+        kind: changes
+        changes:
+          - { type: adjust, field: wp.spent, by: 'min(wp.current, steps.wp.total)' }
+      - id: san
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: lose
+        kind: action
+        use: lose-sanity
+        params:
+          amount: steps.san.total
+          vision: true
+      - id: result
+        kind: outcome
+        result: "'vision'"
+        data:
+          wp: steps.wp.total
+          san: steps.san.total

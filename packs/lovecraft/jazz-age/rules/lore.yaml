@@ -52,8 +52,9 @@ contentTypes:
       # A glimpse without signing (the Book of Azathoth): its SAN loss, nothing else.
       glimpseSan: { type: dice }
       # What follows the scholar: things that devour (a D100 of 50 or less each time they lose
-      # control: one manifests), or a shadow that takes form at the next Breaking Point.
-      curse: { type: enum, values: [none, devouring-things, shadow], default: none }
+      # control: one manifests), a shadow that takes form at the next Breaking Point, or visions
+      # (the Nameless Book: a loss of 2 SAN or more activates See Through the Ages by itself).
+      curse: { type: enum, values: [none, devouring-things, shadow, vision], default: none }
     state:
       studied: { type: boolean, default: false }
       # The Immersion test's outcome (9.1.3): not tried, immersed, obsessed (half the time), the
@@ -81,6 +82,9 @@ contentTypes:
       sanOnce: { type: boolean, default: false }
       initiatesExempt: { type: boolean, default: false }
       nightly: { type: boolean, default: false }
+      # Activated, it summons a hunter that tracks the owner down (the Jade Soul-Amulet's Hound of
+      # Death; slain by it, the owner becomes one).
+      summonsHunter: { type: boolean, default: false }
     state:
       used: { type: boolean, default: false }
     actions:
@@ -379,6 +383,11 @@ actions:
         use: lose-sanity
         params:
           amount: steps.lossRoll.total
+      - id: hunter
+        kind: changes
+        when: item.summonsHunter
+        changes:
+          - { type: set, field: mythos.hunted, value: true }
       - id: result
         kind: outcome
         result: "'used'"
