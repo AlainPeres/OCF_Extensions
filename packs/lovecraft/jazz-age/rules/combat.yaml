@@ -4,6 +4,13 @@
 # 1D100 roll is under it; otherwise its two dice add up as damage (a critical doubles the rating and
 # that damage). Armor reduces damage by its rating, less the weapon's armor piercing; the best
 # armor worn counts. At 2 HP or fewer the character falls unconscious, at 0 dies.
+# Combat options (4.1 to 4.2): the combat modifiers' table (bonuses up to +40% in all, penalties
+# without limit), the called shots (partly or mostly covered; the optional double shot, stun,
+# flesh wound and head shot) and a surprise attack (+20%, any success a critical hit). The
+# target's protection (4.9): behind cover (its Armor added; a Lethality hit only deals its dice),
+# huge (a Lethality rating as flat damage), fragile (any damage drops it to 0 HP), transcendent
+# (no damage). Explosions (4.7): a structure or a vehicle is a huge target with its own HP and
+# Armor (damage-object).
 fields:
   armor.worn: { type: integer, formula: '0' }
 
@@ -81,17 +88,60 @@ actions:
       chance: { type: integer, default: -1 }
       difficulty:
         { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
+      # The combat modifiers (4.2.2): +20% each, at most +40% in all.
+      aim: { type: boolean, default: false }
+      sight: { type: boolean, default: false }
+      pointBlank: { type: boolean, default: false }
+      explosive: { type: boolean, default: false }
+      targetStill: { type: boolean, default: false }
+      surprise: { type: boolean, default: false }
+      # -20% or -40% each.
+      range: { type: enum, values: [base, beyond, far], default: base }
+      visibility: { type: enum, values: [clear, poor, none], default: clear }
+      movement: { type: enum, values: [normal, quick, very-fast], default: normal }
+      condition: { type: enum, values: [fine, irritant, corrosive], default: fine }
+      # A called shot (4.1.3: past cover or armor) and the optional ones (4.2.2).
+      shot:
+        type: enum
+        values: [standard, partly-covered, mostly-covered, double, stun, flesh-wound, head]
+        default: standard
     results: { bands: test }
     steps:
+      - id: modifier
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              bonus: >-
+                min(40, 20 * ((params.aim ? 1 : 0) + (params.sight ? 1 : 0) + (params.pointBlank ? 1 : 0)
+                  + (params.explosive ? 1 : 0) + (params.targetStill ? 1 : 0) + (params.surprise ? 1 : 0)))
+              penalty: >-
+                [0, 20, 40][indexOf(['base', 'beyond', 'far'], params.range)]
+                  + [0, 20, 40][indexOf(['clear', 'poor', 'none'], params.visibility)]
+                  + [0, 20, 40][indexOf(['normal', 'quick', 'very-fast'], params.movement)]
+                  + [0, 20, 40][indexOf(['fine', 'irritant', 'corrosive'], params.condition)]
+                  + [0, 20, 40, 20, 20, 40, 40][indexOf(['standard', 'partly-covered', 'mostly-covered', 'double', 'stun', 'flesh-wound', 'head'], params.shot)]
       - id: roll
         kind: action
         use: percentile-test
         params:
-          chance: 'params.chance >= 0 ? params.chance : maxCopies(copy.state.rating, copy.item == params.skill)'
+          chance: >-
+            (params.chance >= 0 ? params.chance : maxCopies(copy.state.rating, copy.item == params.skill))
+              + flags.bonus - flags.penalty
           difficulty: params.difficulty
       - id: result
         kind: outcome
-        result: steps.roll.result
+        # A surprise attack or a head shot: any success is a critical hit.
+        result: >-
+          steps.roll.result == 'success' && (params.surprise || params.shot == 'head') ? 'critical'
+            : steps.roll.result
+        data:
+          modifier: flags.bonus - flags.penalty
+          shot: params.shot
+          ignoresBodyArmor: "params.shot == 'partly-covered' || params.shot == 'mostly-covered'"
+          halfDamage: "params.shot == 'flesh-wound'"
+          stuns: "params.shot == 'stun'"
+          secondRoll: "params.shot == 'double'"
 
   # The damage of a hit: dice (+ damage bonus) or a Lethality roll; doubled by a critical hit.
   - id: damage
@@ -101,6 +151,8 @@ actions:
       lethality: { type: integer, default: 0, min: 0 }
       bonus: { type: boolean, default: false }
       critical: { type: boolean, default: false }
+      # A flesh wound (a called shot): half damage, rounded up.
+      half: { type: boolean, default: false }
     results: [damage, lethal]
     steps:
       - id: lethal
@@ -115,15 +167,50 @@ actions:
         kind: outcome
         when: 'params.lethality > 0 && steps.lethal.total <= params.lethality * (params.critical ? 2 : 1)'
         result: "'lethal'"
+        # The dice's sum too: what a lethal hit deals to a target behind cover.
+        data:
+          damage: >-
+            (floor(steps.lethal.total / 10) % 10 + steps.lethal.total % 10 + (steps.lethal.total == 100 ? 10 : 0))
+              * (params.critical ? 2 : 1)
+          lethality: 'params.lethality * (params.critical ? 2 : 1)'
       - id: result
         kind: outcome
         result: "'damage'"
         data:
           damage: >-
-            (params.lethality > 0
+            ceil((params.lethality > 0
               ? floor(steps.lethal.total / 10) % 10 + steps.lethal.total % 10 + (steps.lethal.total == 100 ? 10 : 0)
               : max(0, steps.dice.total + (params.bonus ? damage.bonus : 0)))
-            * (params.critical ? 2 : 1)
+            * (params.critical ? 2 : 1) / (params.half ? 2 : 1))
+          lethality: 'params.lethality * (params.critical ? 2 : 1)'
+
+  # A structure or a vehicle (4.7): a huge target with its own Hit Points and Armor. A Lethality
+  # rating deals itself as flat damage, ordinary damage its amount, less the Armor (less the armor
+  # piercing).
+  - id: damage-object
+    tags: [combat]
+    params:
+      hp: { type: integer, min: 1 }
+      armor: { type: integer, default: 0, min: 0 }
+      amount: { type: integer, default: 0, min: 0 }
+      lethality: { type: integer, default: 0, min: 0 }
+      armorPiercing: { type: integer, default: 0, min: 0 }
+    results: [destroyed, damaged, unharmed]
+    steps:
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              damage: >-
+                max(0, (params.lethality > 0 ? params.lethality : params.amount)
+                  - max(0, params.armor - params.armorPiercing))
+      - id: result
+        kind: outcome
+        result: "flags.damage >= params.hp ? 'destroyed' : flags.damage > 0 ? 'damaged' : 'unharmed'"
+        data:
+          damage: flags.damage
+          left: max(0, params.hp - flags.damage)
 
   # Damage taken: less the armor worn (its rating less the armor piercing), unless it ignores
   # armor; a lethal hit drops the character to 0 HP.
@@ -134,16 +221,35 @@ actions:
       armorPiercing: { type: integer, default: 0, min: 0 }
       ignoreArmor: { type: boolean, default: false }
       lethal: { type: boolean, default: false }
+      # The target's protection (4.9) and a cover's Armor; a Lethality rating (a huge target).
+      status:
+        { type: enum, values: [exposed, cover, huge, fragile, transcendent], default: exposed }
+      cover: { type: integer, default: 0, min: 0 }
+      lethality: { type: integer, default: 0, min: 0 }
     results: [taken]
     steps:
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              armor: >-
+                max(0, (params.ignoreArmor ? 0 : armor.worn) + (params.status == 'cover' ? params.cover : 0)
+                  - params.armorPiercing)
+              raw: "params.status == 'huge' && params.lethality > 0 ? params.lethality : params.amount"
       - id: take
         kind: changes
         changes:
           - type: adjust
             field: hp.damage
             by: >-
-              params.lethal ? hp.current
-                : max(0, params.amount - (params.ignoreArmor ? 0 : max(0, armor.worn - params.armorPiercing)))
+              params.status == 'transcendent' ? 0
+                : params.status == 'fragile' ? (params.amount > 0 || params.lethal ? hp.current : 0)
+                : params.lethal && params.status == 'exposed' ? hp.current
+                : min(hp.current, max(0, flags.raw - flags.armor))
       - id: result
         kind: outcome
         result: "'taken'"
+        data:
+          status: params.status
+          armor: flags.armor
