@@ -2,7 +2,16 @@
 # scripts/extensions/lovecraft-jazz-age/sources/supplements/open-cthulhu-mythos/, Open Game
 # Content).
 #
-# A tome is carried. Once studied in full (its time: days, weeks, months), it costs its SAN loss
+# Researching the Mythos (9.1): an account (a tome, or a journal the Game Moderator describes)
+# first needs an Immersion test (immersion-test): Unnatural × 10, less 0 to 40 by the Unnatural it
+# may give (a tome's: its study's highest SAN loss). Unnatural at 0, the researcher is unconvinced
+# and learns nothing; failed, the account is gibberish to them for good; a critical, they are
+# obsessed with it and study it in half the time. Finding it and reading it (Foreign Language,
+# Occult, History…) are the Game Moderator's skill tests; the time is theirs too. Once studied,
+# the Game Moderator may reward the research with skill points (research-gain: 1D4 to 1D10 to a
+# knowledge skill, up to +15 in Unnatural for a rare account).
+#
+# A tome is carried. Once immersed in it and studied in full (its time: days, weeks, months), it costs its SAN loss
 # without a test, and the scholar gains as many percentiles in Unnatural as the SAN lost. Its
 # rituals can then be learned (learn-ritual), each on its own. Its other benefits, as its entry
 # gives them (bestiary-import.mjs): skills raised (the copy picked: the relevant Occult, Science,
@@ -47,7 +56,12 @@ contentTypes:
       curse: { type: enum, values: [none, devouring-things, shadow], default: none }
     state:
       studied: { type: boolean, default: false }
+      # The Immersion test's outcome (9.1.3): not tried, immersed, obsessed (half the time), the
+      # account gibberish to the reader for good.
+      immersion: { type: enum, values: [untried, immersed, obsessed, gibberish], default: untried }
     actions:
+      - use: immersion-test
+        available: "!self.studied && self.immersion == 'untried'"
       - use: study-tome
       - use: curse-check
         available: "item.curse == 'devouring-things' && self.studied"
@@ -80,6 +94,118 @@ contentTypes:
       rituals: { type: list, of: ritual, default: [] }
 
 actions:
+  # The Immersion test (9.1.3), on a tome's copy: the Unnatural it may give is its study's highest
+  # SAN loss (the other version's, if read). Unnatural at 0: unconvinced, nothing changes (tried
+  # again once they have some). Failed, the tome is gibberish to the reader for good.
+  - id: immersion-test
+    tags: [ritual]
+    params:
+      other: { type: boolean, default: false }
+    results: [unconvinced, immersed, obsessed, gibberish]
+    steps:
+      - id: roll
+        kind: action
+        use: immersion-roll
+        params:
+          gain: >-
+            params.other && has(item.studySanOther) ? maxOf(item.studySanOther) : maxOf(item.studySan)
+      - id: mark
+        kind: changes
+        when: "steps.roll.result != 'unconvinced'"
+        changes:
+          - { type: setState, entry: self, key: immersion, value: steps.roll.result }
+      - id: result
+        kind: outcome
+        result: steps.roll.result
+        data:
+          modifier: steps.roll.data.modifier
+
+  # The same for another account (a journal, letters…), its potential Unnatural gain given.
+  - id: account-immersion
+    tags: [ritual]
+    params:
+      gain: { type: integer, default: 1, min: 0 }
+    results: [unconvinced, immersed, obsessed, gibberish]
+    steps:
+      - id: roll
+        kind: action
+        use: immersion-roll
+        params:
+          gain: params.gain
+      - id: result
+        kind: outcome
+        result: steps.roll.result
+        data:
+          modifier: steps.roll.data.modifier
+
+  # Unnatural × 10, less 0 (+1 to +3), 10 (+4 to +6), 20 (+7 to +12), 30 (+13 to +16) or 40 (+17
+  # or more): a critical, obsessed (half the time); a success, immersed; else gibberish.
+  - id: immersion-roll
+    tags: [ritual]
+    listed: false
+    params:
+      gain: { type: integer, default: 1, min: 0 }
+    results: [unconvinced, immersed, obsessed, gibberish]
+    steps:
+      - id: none
+        kind: outcome
+        when: unnatural.rating <= 0
+        result: "'unconvinced'"
+        data:
+          modifier: 0
+      - id: modifier
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              modifier: >-
+                params.gain <= 3 ? 0 : params.gain <= 6 ? 10 : params.gain <= 12 ? 20
+                  : params.gain <= 16 ? 30 : 40
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: unnatural.rating * 10 - flags.modifier
+          kind: "'long-term'"
+      - id: result
+        kind: outcome
+        result: >-
+          steps.test.result == 'critical' ? 'obsessed'
+            : steps.test.result == 'success' ? 'immersed' : 'gibberish'
+        data:
+          modifier: -flags.modifier
+
+  # The research's reward (9.1.6), the Game Moderator's: a skill's copy picked gains points (1D4 to
+  # 1D10 for a knowledge skill; Unnatural up to +15), 99% at most. Maximum SAN follows Unnatural.
+  - id: research-gain
+    tags: [ritual]
+    params:
+      skill: { type: id, of: skill }
+      dice: { type: dice, default: 1d4 }
+    results: [improved, no-skill]
+    steps:
+      - id: has
+        kind: outcome
+        when: countCopies(copy.item == params.skill) == 0
+        result: "'no-skill'"
+      - id: roll
+        kind: roll
+        parts: [{ dice: params.dice }]
+      - id: which
+        kind: choice
+        options: { copies: { type: skill, where: 'item.id == params.skill' } }
+        recommend: options[0]
+        changes:
+          - type: setState
+            entry: picked
+            key: rating
+            value: 'min(99, picked.self.rating + steps.roll.total)'
+      - id: result
+        kind: outcome
+        result: "'improved'"
+        data:
+          gain: steps.roll.total
+
   # On a tome's copy: its study finished. The SAN lost (the Breaking Point as ever) is gained in
   # Unnatural; then its benefits: the skills raised (a copy of each picked), the ritual it forces
   # on the scholar (its study's SAN lost too), the SAN test after it (a disorder or a motivation).
@@ -90,8 +216,13 @@ actions:
       other: { type: boolean, default: false }
       # A glimpse without signing (glimpseSan): nothing else.
       glimpse: { type: boolean, default: false }
-    results: [studied, disorder, obsessed]
+    results: [studied, disorder, obsessed, not-immersed]
     steps:
+      # Studied in full only by a reader immersed in it (9.1.3); a glimpse needs none.
+      - id: immersed
+        kind: outcome
+        when: "!params.glimpse && self.immersion != 'immersed' && self.immersion != 'obsessed'"
+        result: "'not-immersed'"
       - id: roll
         kind: roll
         parts:
