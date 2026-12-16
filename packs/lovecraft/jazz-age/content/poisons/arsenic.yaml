@@ -1,0 +1,7 @@
+id: poisons.arsenic
+type: poison
+fields:
+  lethality: 10
+  speed: 1d6
+  speedUnit: hours
+  antidote: false

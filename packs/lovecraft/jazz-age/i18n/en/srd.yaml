@@ -288,3 +288,6 @@ weapons.pipe-bomb.description: Kill radius 2 yards.
 armor.heavy-robes-or-leather-jacket.name: Heavy robes or leather jacket
 armor.trench-coat.name: Trench coat
 armor.steel-lined-vest.name: Steel-lined vest
+armor.gas-mask.name: Military gas mask
+armor.gas-mask.description: An effective, if bulky, defense against gas. Anyone wearing such a mask
+  suffers a −20% penalty to Alertness and Search tests.

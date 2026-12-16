@@ -1,0 +1,7 @@
+id: diseases.bacterial-meningitis
+type: disease
+fields:
+  damage: 1d4
+  speed: 1d6
+  penalty: 40
+  cure: false

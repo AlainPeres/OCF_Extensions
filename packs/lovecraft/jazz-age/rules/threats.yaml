@@ -1,0 +1,638 @@
+# Fear in combat (4.8) and the other threats (4.11): poisons and diseases, falls, impacts,
+# suffocation, fire, cold, starvation and thirst. Armor protects against none of them. A
+# Lethality roll that fails deals its two dice's sum (00: 10), as a weapon's.
+#
+# Poisons and diseases are content (their ratings from the SRD's tables). A poison strikes once:
+# its Lethality, then a CON × 5 test (+20% hospitalized): a success halves the damage, a critical
+# leaves 1 HP lost, a fumble doubles it; an antidote after the onset halves the Lethality and the
+# damage. A disease is a copy on the character until recovered: each interval (its Speed) a
+# CON × 5 test with its penalty (+20% hospitalized): a success, half its damage and recovered; a
+# failure, its damage and another interval; a fumble, double. While ill, no Hit Points come back.
+contentTypes:
+  poison:
+    fields:
+      lethality: { type: integer, required: true, min: 0 }
+      speed: { type: dice }
+      # The time unit of its speed.
+      speedUnit: { type: enum, values: [turns, minutes, hours], default: hours }
+      antidote: { type: boolean, default: false }
+      # A gas (phosgene, mustard gas): a gas mask worn stops it.
+      gas: { type: boolean, default: false }
+  disease:
+    fields:
+      damage: { type: dice, required: true }
+      speed: { type: dice }
+      speedUnit: { type: enum, values: [hours, days], default: days }
+      # The CON test's penalty (a serious disease's).
+      penalty: { type: integer, default: 0, min: 0 }
+      cure: { type: boolean, default: false }
+    # A persistent disease (4.11.1): recovered, it lies dormant (the HP it took back) until a
+    # resurgence: after the character is badly hurt (more than half their HP lost) or meets
+    # another poison or disease, a CON × 5 test; failed, it is back.
+    state:
+      persistent: { type: boolean, default: false }
+      dormant: { type: boolean, default: false }
+      # The HP it took, back when it subsides.
+      lost: { type: integer, default: 0, min: 0 }
+    actions:
+      - use: disease-interval
+        available: '!self.dormant'
+      - use: resurgence
+        available: self.dormant
+      - use: drop-disease
+
+fields:
+  # Ill (a disease on the sheet): no Hit Points come back.
+  threat.ill:
+    { type: boolean, formula: "countCopies(copy.type == 'disease' && !copy.state.dormant) > 0" }
+  # A gas mask worn (combat.yaml): it stops a gas; −20% to Alertness and Search.
+  threat.gasMask:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'armor' && copy.equipped && copy.fields.gasMask) > 0",
+    }
+  # On fire: the intensity of the fire caught (none: not burning).
+  threat.burning: { type: enum, values: [none, moderate, large, major], input: true, default: none }
+  # The CON lost to cold (warmth gives it back) and the STR and CON lost to thirst and hunger
+  # (water gives thirst's back).
+  threat.coldCon: { type: integer, input: true, default: 0, min: 0 }
+  threat.thirstStr: { type: integer, input: true, default: 0, min: 0 }
+  threat.thirstCon: { type: integer, input: true, default: 0, min: 0 }
+  threat.hungerWeeks: { type: integer, input: true, default: 0, min: 0 }
+
+actions:
+  # Braving a Terror-Inducing attack (4.8): going into its area costs 1 SAN (none for a character
+  # adapted to violence); without it, the character goes to ground.
+  - id: brave-terror
+    tags: [combat, sanity]
+    available: '!character.creating'
+    params:
+      brave: { type: boolean, default: true }
+    results: [braved, goes-to-ground]
+    steps:
+      - id: san
+        kind: action
+        when: params.brave && !adapted.violence
+        use: lose-sanity
+        params:
+          amount: 1
+          trauma: "'violence'"
+      - id: result
+        kind: outcome
+        result: "params.brave ? 'braved' : 'goes-to-ground'"
+
+  # A Lethality roll from a threat, through any armor: slain at or under it, else the dice's sum,
+  # halved or not; then, if `stun`, a CON × 5 test or stunned (a fall, an impact).
+  - id: lethal-harm
+    listed: false
+    tags: [health]
+    params:
+      lethality: { type: integer, min: 0 }
+      half: { type: boolean, default: false }
+      stun: { type: boolean, default: false }
+    results: [slain, harmed]
+    steps:
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d100 }]
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              slain: steps.roll.total <= params.lethality
+              damage: >-
+                steps.roll.total <= params.lethality ? hp.current
+                  : min(hp.current, ceil((floor(steps.roll.total / 10) % 10 + steps.roll.total % 10
+                    + (steps.roll.total == 100 ? 10 : 0)) / (params.half ? 2 : 1)))
+      - id: con
+        kind: action
+        when: params.stun && flags.damage < hp.current
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: flags.damage }
+          - type: set
+            field: condition.stunned
+            value: true
+            when: "has(steps.con) && steps.con.result != 'success' && steps.con.result != 'critical'"
+      - id: result
+        kind: outcome
+        result: "flags.slain ? 'slain' : 'harmed'"
+        data:
+          roll: steps.roll.total
+          damage: flags.damage
+          stunned: "has(steps.con) && steps.con.result != 'success' && steps.con.result != 'critical'"
+
+  # A poison takes effect (picked, or a Lethality given).
+  - id: poisoned
+    tags: [health]
+    available: '!character.creating'
+    params:
+      poison: { type: id, of: poison, optional: true }
+      # A Lethality rating instead of the poison's (0: the poison's).
+      lethality: { type: integer, default: 0, min: 0 }
+      hospitalized: { type: boolean, default: false }
+      # An antidote given after the onset: Lethality and damage halved.
+      antidote: { type: boolean, default: false }
+    results: [protected, slain, halved, slight, harmed, doubled]
+    steps:
+      - id: rating
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lethality: >-
+                ceil((params.lethality > 0 ? params.lethality : has(params.poison) ? itemField(params.poison, 'lethality', 0) : 0)
+                  / (params.antidote ? 2 : 1))
+      # A gas against a gas mask worn: nothing.
+      - id: masked
+        kind: outcome
+        when: "threat.gasMask && has(params.poison) && itemField(params.poison, 'gas', false)"
+        result: "'protected'"
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d100 }]
+      - id: con
+        kind: action
+        when: steps.roll.total > flags.lethality
+        use: percentile-test
+        params:
+          chance: 'stats.con * 5 + (params.hospitalized ? 20 : 0)'
+          kind: "'resist'"
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              sum: >-
+                floor(steps.roll.total / 10) % 10 + steps.roll.total % 10 + (steps.roll.total == 100 ? 10 : 0)
+              slain: steps.roll.total <= flags.lethality
+      - id: dealt
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              damage: >-
+                flags.slain ? hp.current
+                  : min(hp.current, steps.con.result == 'critical' ? 1
+                    : ceil(flags.sum / (params.antidote ? 2 : 1)
+                      / (steps.con.result == 'success' ? 2 : 1)
+                      * (steps.con.result == 'fumble' ? 2 : 1)))
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: flags.damage }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.slain ? 'slain'
+            : steps.con.result == 'critical' ? 'slight'
+            : steps.con.result == 'success' ? 'halved'
+            : steps.con.result == 'fumble' ? 'doubled' : 'harmed'
+        data:
+          lethality: flags.lethality
+          roll: steps.roll.total
+          damage: flags.damage
+
+  # A disease caught: its copy on the sheet, until recovered.
+  - id: catch-disease
+    tags: [health]
+    available: '!character.creating'
+    params:
+      # Persistent (the Game Moderator's ruling): recovered, it lies dormant.
+      persistent: { type: boolean, default: false }
+    results: [ill]
+    steps:
+      - id: disease
+        kind: choice
+        options: { content: { type: disease } }
+        recommend: options[0]
+        changes:
+          - { type: addItem, entry: { item: picked.id, state: { persistent: params.persistent } } }
+      - id: result
+        kind: outcome
+        result: "'ill'"
+
+  # On a disease's copy: an interval passes (its Speed). The treatment's drug (`treated`) halves
+  # its damage.
+  - id: disease-interval
+    tags: [health]
+    params:
+      hospitalized: { type: boolean, default: false }
+      treated: { type: boolean, default: false }
+    results: [recovered, dormant, worse, much-worse]
+    steps:
+      - id: con
+        kind: action
+        use: percentile-test
+        params:
+          chance: 'stats.con * 5 - item.penalty + (params.hospitalized ? 20 : 0)'
+          kind: "'resist'"
+      - id: dice
+        kind: roll
+        parts: [{ dice: item.damage }]
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              passed: "steps.con.result == 'success' || steps.con.result == 'critical'"
+              damage: >-
+                min(hp.current, ceil(steps.dice.total / (params.treated ? 2 : 1)
+                  / ((steps.con.result == 'success' || steps.con.result == 'critical') ? 2 : 1)
+                  * (steps.con.result == 'fumble' ? 2 : 1)))
+      - id: harm
+        kind: changes
+        changes:
+          # A persistent one subsides: dormant, the HP it took back.
+          - type: adjust
+            field: hp.damage
+            by: 'flags.passed && self.persistent ? -min(hp.damage, self.lost) : flags.damage'
+          - { type: removeItem, entry: self, when: flags.passed && !self.persistent }
+          - type: setState
+            entry: self
+            key: lost
+            value: 'self.lost + flags.damage'
+            when: '!flags.passed'
+          - type: setState
+            entry: self
+            key: dormant
+            value: true
+            when: flags.passed && self.persistent
+          - {
+              type: setState,
+              entry: self,
+              key: lost,
+              value: 0,
+              when: flags.passed && self.persistent,
+            }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.passed ? (self.persistent ? 'dormant' : 'recovered')
+            : steps.con.result == 'fumble' ? 'much-worse' : 'worse'
+        data:
+          damage: flags.damage
+  # On a dormant persistent disease's copy: the character badly hurt, or another poison or disease;
+  # a CON × 5 test, failed, it is back.
+  - id: resurgence
+    tags: [health]
+    results: [resisted, back]
+    steps:
+      - id: con
+        kind: action
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+          kind: "'resist'"
+      - id: back
+        kind: changes
+        when: "steps.con.result != 'success' && steps.con.result != 'critical'"
+        changes:
+          - { type: setState, entry: self, key: dormant, value: false }
+      - id: result
+        kind: outcome
+        result: "steps.con.result != 'success' && steps.con.result != 'critical' ? 'back' : 'resisted'"
+
+  # On a disease's copy: cured (an antidote before it took effect, a cure) or gone.
+  - id: drop-disease
+    tags: [health]
+    results: [gone]
+    steps:
+      - id: drop
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+      - id: result
+        kind: outcome
+        result: "'gone'"
+
+  # A fall (4.11.2): 1 to 3 yards, 1D6 (2D6 uncontrolled); farther, Lethality 1% a yard; survived,
+  # a CON × 5 test or stunned.
+  - id: fall
+    tags: [health]
+    available: '!character.creating'
+    params:
+      yards: { type: integer, default: 3, min: 1 }
+      uncontrolled: { type: boolean, default: false }
+    results: [slain, harmed]
+    steps:
+      - id: dice
+        kind: roll
+        when: params.yards <= 3
+        parts: [{ dice: 'params.uncontrolled ? 2d6 : 1d6' }]
+      - id: short
+        kind: changes
+        when: params.yards <= 3
+        changes:
+          - { type: adjust, field: hp.damage, by: 'min(hp.current, steps.dice.total)' }
+      - id: con
+        kind: action
+        when: params.yards <= 3 && steps.dice.total < hp.current
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: stun
+        kind: changes
+        when: "has(steps.con) && steps.con.result != 'success' && steps.con.result != 'critical'"
+        changes:
+          - { type: set, field: condition.stunned, value: true }
+      - id: long
+        kind: action
+        when: params.yards > 3
+        use: lethal-harm
+        params:
+          lethality: min(99, params.yards)
+          stun: true
+      - id: result
+        kind: outcome
+        result: "has(steps.long) ? steps.long.result : (steps.dice.total >= hp.current ? 'slain' : 'harmed')"
+        data:
+          damage: 'has(steps.long) ? steps.long.data.damage : min(hp.current, steps.dice.total)'
+
+  # An impact (4.11.7): Lethality 10% each 25 mph (doubled against a wall, nowhere to tumble);
+  # survived, a CON × 5 test or stunned.
+  - id: impact
+    tags: [health]
+    available: '!character.creating'
+    params:
+      mph: { type: integer, default: 25, min: 1 }
+      wall: { type: boolean, default: false }
+    results: [slain, harmed]
+    steps:
+      - id: hit
+        kind: action
+        use: lethal-harm
+        params:
+          lethality: 'min(99, floor(params.mph / 25) * 10 * (params.wall ? 2 : 1))'
+          stun: true
+      - id: result
+        kind: outcome
+        result: steps.hit.result
+        data:
+          lethality: 'min(99, floor(params.mph / 25) * 10 * (params.wall ? 2 : 1))'
+          damage: steps.hit.data.damage
+
+  # A turn of suffocation (4.11.3), once the breath held (CON × 5 turns) runs out: a CON × 5 test,
+  # 1 HP on a success, 1D6 on a failure.
+  - id: suffocation-turn
+    tags: [health]
+    available: '!character.creating'
+    results: [harmed]
+    steps:
+      - id: con
+        kind: action
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: dice
+        kind: roll
+        parts: [{ dice: 1d6 }]
+      - id: harm
+        kind: changes
+        changes:
+          - type: adjust
+            field: hp.damage
+            by: >-
+              min(hp.current, steps.con.result == 'success' || steps.con.result == 'critical' ? 1 : steps.dice.total)
+      - id: result
+        kind: outcome
+        result: "'harmed'"
+
+  # A turn of fire (4.11.4): in it, its damage (minor 1, moderate 1D6, large 2D6, major a
+  # Lethality 10% roll); burning, half the damage of the fire caught. After damage from a moderate
+  # fire or worse, a DEX × 5 test or the character catches fire.
+  - id: fire-turn
+    tags: [health]
+    available: '!character.creating'
+    params:
+      intensity: { type: enum, values: [minor, moderate, large, major], default: moderate }
+      # In the fire this turn (else only burning).
+      inFire: { type: boolean, default: true }
+    results: [harmed, caught-fire]
+    steps:
+      - id: dice
+        kind: roll
+        when: "params.inFire && (params.intensity == 'moderate' || params.intensity == 'large')"
+        parts: [{ dice: "params.intensity == 'large' ? 2d6 : 1d6" }]
+      - id: burnDice
+        kind: roll
+        when: "threat.burning == 'moderate' || threat.burning == 'large' || threat.burning == 'major'"
+        parts: [{ dice: "threat.burning == 'moderate' ? 1d6 : 2d6" }]
+      - id: major
+        kind: action
+        when: "params.inFire && params.intensity == 'major'"
+        use: lethal-harm
+        params:
+          lethality: 10
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              fire: >-
+                !params.inFire ? 0 : params.intensity == 'minor' ? 1 : has(steps.dice) ? steps.dice.total : 0
+              burn: 'has(steps.burnDice) ? ceil(steps.burnDice.total / 2) : 0'
+              risk: "params.inFire && params.intensity != 'minor' && threat.burning == 'none'"
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: 'min(hp.current, flags.fire + flags.burn)' }
+      - id: dex
+        kind: action
+        when: flags.risk
+        use: percentile-test
+        params:
+          chance: stats.dex * 5
+      - id: catch
+        kind: changes
+        when: "has(steps.dex) && steps.dex.result != 'success' && steps.dex.result != 'critical'"
+        sheet: proposed
+        changes:
+          - { type: set, field: threat.burning, value: params.intensity }
+      - id: result
+        kind: outcome
+        result: >-
+          has(steps.dex) && steps.dex.result != 'success' && steps.dex.result != 'critical'
+            ? 'caught-fire' : 'harmed'
+        data:
+          damage: 'flags.fire + flags.burn + (has(steps.major) ? steps.major.data.damage : 0)'
+  - id: extinguish
+    tags: [health]
+    available: "!character.creating && threat.burning != 'none'"
+    results: [extinguished]
+    steps:
+      - id: out
+        kind: changes
+        changes:
+          - { type: set, field: threat.burning, value: "'none'" }
+      - id: result
+        kind: outcome
+        result: "'extinguished'"
+
+  # Cold (4.11.5), once the time the character can last runs out (CON minutes unprepared, CON × 5
+  # partly prepared, CON hours well equipped): every five minutes, a CON × 5 test, a failure 1 CON;
+  # at CON 1, no moving and 1D8 HP every five minutes. Warmth gives back 1 CON a minute.
+  - id: cold-interval
+    tags: [health]
+    available: '!character.creating'
+    results: [endured, weakened, freezing]
+    steps:
+      - id: con
+        kind: action
+        when: stats.con > 1
+        use: percentile-test
+        params:
+          chance: stats.con * 5
+      - id: dice
+        kind: roll
+        when: stats.con <= 1
+        parts: [{ dice: 1d8 }]
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lost: "has(steps.con) && steps.con.result != 'success' && steps.con.result != 'critical'"
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: stats.con, by: -1, when: flags.lost }
+          - { type: adjust, field: threat.coldCon, by: 1, when: flags.lost }
+          - type: adjust
+            field: hp.damage
+            by: 'min(hp.current, steps.dice.total)'
+            when: has(steps.dice)
+      - id: result
+        kind: outcome
+        result: "has(steps.dice) ? 'freezing' : flags.lost ? 'weakened' : 'endured'"
+  - id: warm-up
+    tags: [health]
+    available: '!character.creating && threat.coldCon > 0'
+    params:
+      minutes: { type: integer, default: 1, min: 1 }
+    results: [warmed]
+    steps:
+      - id: back
+        kind: changes
+        changes:
+          - { type: adjust, field: stats.con, by: 'min(threat.coldCon, params.minutes)' }
+          - { type: adjust, field: threat.coldCon, by: '-min(threat.coldCon, params.minutes)' }
+      - id: result
+        kind: outcome
+        result: "'warmed'"
+
+  # Starvation and thirst (4.11.6): a test against CON × 2 or Survival, the better. A week without
+  # food past the first: failed, CON lost (1D2 the first week, 1D4 the second, then 2D4, 3D4…). A
+  # day without water past the first: failed, 1D4 STR and 1D4 CON. Water back, 1D2 STR and 1D2 CON
+  # a day return. At 0 STR or CON, dead.
+  - id: starvation-week
+    tags: [health]
+    available: '!character.creating'
+    results: [endured, weakened]
+    steps:
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: 'max(stats.con * 2, maxCopies(copy.state.rating, copy.item == @skills.survival))'
+      - id: dice
+        kind: roll
+        parts:
+          - dice: >-
+              threat.hungerWeeks == 0 ? 1d2 : threat.hungerWeeks == 1 ? 1d4
+                : dieOf(1d4, threat.hungerWeeks)
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lost: "steps.test.result != 'success' && steps.test.result != 'critical'"
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: threat.hungerWeeks, by: 1 }
+          - type: adjust
+            field: stats.con
+            by: '-min(stats.con, steps.dice.total)'
+            when: flags.lost
+      - id: result
+        kind: outcome
+        result: "flags.lost ? 'weakened' : 'endured'"
+        data:
+          lost: 'flags.lost ? min(stats.con, steps.dice.total) : 0'
+  - id: fed
+    tags: [health]
+    available: '!character.creating && threat.hungerWeeks > 0'
+    results: [fed]
+    steps:
+      - id: reset
+        kind: changes
+        changes:
+          - { type: set, field: threat.hungerWeeks, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'fed'"
+  - id: thirst-day
+    tags: [health]
+    available: '!character.creating'
+    results: [endured, weakened]
+    steps:
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: 'max(stats.con * 2, maxCopies(copy.state.rating, copy.item == @skills.survival))'
+      - id: str
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: con
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lost: "steps.test.result != 'success' && steps.test.result != 'critical'"
+              str: 'min(stats.str, steps.str.total)'
+              con: 'min(stats.con, steps.con.total)'
+      - id: harm
+        kind: changes
+        when: flags.lost
+        changes:
+          - { type: adjust, field: stats.str, by: -flags.str }
+          - { type: adjust, field: stats.con, by: -flags.con }
+          - { type: adjust, field: threat.thirstStr, by: flags.str }
+          - { type: adjust, field: threat.thirstCon, by: flags.con }
+      - id: result
+        kind: outcome
+        result: "flags.lost ? 'weakened' : 'endured'"
+        data:
+          str: 'flags.lost ? flags.str : 0'
+          con: 'flags.lost ? flags.con : 0'
+  - id: water-day
+    tags: [health]
+    available: '!character.creating && (threat.thirstStr > 0 || threat.thirstCon > 0)'
+    results: [recovering]
+    steps:
+      - id: str
+        kind: roll
+        parts: [{ dice: 1d2 }]
+      - id: con
+        kind: roll
+        parts: [{ dice: 1d2 }]
+      - id: back
+        kind: changes
+        changes:
+          - { type: adjust, field: stats.str, by: 'min(threat.thirstStr, steps.str.total)' }
+          - { type: adjust, field: stats.con, by: 'min(threat.thirstCon, steps.con.total)' }
+          - { type: adjust, field: threat.thirstStr, by: '-min(threat.thirstStr, steps.str.total)' }
+          - { type: adjust, field: threat.thirstCon, by: '-min(threat.thirstCon, steps.con.total)' }
+      - id: result
+        kind: outcome
+        result: "'recovering'"

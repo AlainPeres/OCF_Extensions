@@ -3,6 +3,19 @@
 # aside), picked from its kind's list.
 # drop-item, on each carried item, gets rid of it (all of it, or some of a stack).
 actions:
+  # On an armor's copy: put it on, or take it off (a gas mask before a search).
+  - id: wear-item
+    tags: [gear]
+    results: [worn, off]
+    steps:
+      - id: toggle
+        kind: changes
+        changes:
+          - { type: equip, entry: self, equipped: '!self.equipped' }
+      - id: result
+        kind: outcome
+        result: "self.equipped ? 'off' : 'worn'"
+
   - id: acquire-item
     tags: [gear]
     params:

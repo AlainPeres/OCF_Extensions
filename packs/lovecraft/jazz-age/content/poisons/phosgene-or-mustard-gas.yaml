@@ -1,0 +1,8 @@
+id: poisons.phosgene-or-mustard-gas
+type: poison
+fields:
+  lethality: 15
+  speed: 2d6
+  speedUnit: hours
+  antidote: false
+  gas: true

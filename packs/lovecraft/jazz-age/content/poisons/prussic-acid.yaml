@@ -1,0 +1,7 @@
+id: poisons.prussic-acid
+type: poison
+fields:
+  lethality: 20
+  speed: 1d6
+  speedUnit: turns
+  antidote: false

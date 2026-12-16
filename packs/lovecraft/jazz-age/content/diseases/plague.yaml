@@ -1,0 +1,7 @@
+id: diseases.plague
+type: disease
+fields:
+  damage: 1d6
+  speed: 1d6
+  penalty: 0
+  cure: false

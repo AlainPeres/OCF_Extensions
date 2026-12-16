@@ -1,0 +1,7 @@
+id: diseases.gangrene
+type: disease
+fields:
+  damage: 1d4
+  speed: 1d6
+  penalty: 20
+  cure: true

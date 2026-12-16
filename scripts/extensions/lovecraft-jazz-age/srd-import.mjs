@@ -224,6 +224,11 @@ const armor = ARMOR.map(([name, rating]) => {
   texts[`${id}.name`] = name;
   return { id, type: 'armor', fields: { armor: rating } };
 });
+// The military gas mask (4.10.6): no Armor, but it stops a gas; −20% to Alertness and Search.
+texts['armor.gas-mask.name'] = 'Military gas mask';
+texts['armor.gas-mask.description'] =
+  'An effective, if bulky, defense against gas. Anyone wearing such a mask suffers a −20% penalty to Alertness and Search tests.';
+armor.push({ id: 'armor.gas-mask', type: 'armor', fields: { armor: 0, gasMask: true } });
 
 // --- Writing ------------------------------------------------------------------------------------
 const write = (folder, items) => {

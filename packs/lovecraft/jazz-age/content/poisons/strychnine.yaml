@@ -1,0 +1,7 @@
+id: poisons.strychnine
+type: poison
+fields:
+  lethality: 10
+  speed: 10+1d10
+  speedUnit: minutes
+  antidote: false

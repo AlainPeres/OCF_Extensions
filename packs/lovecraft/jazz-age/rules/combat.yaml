@@ -45,10 +45,13 @@ contentTypes:
   armor:
     actions:
       - use: drop-item
+      - use: wear-item
     carried: true
     equippable: true
     fields:
       armor: { type: integer, required: true, min: 0 }
+      # A gas mask (4.10.6): worn, it stops a gas (threats.yaml), −20% to Alertness and Search.
+      gasMask: { type: boolean, default: false }
     effectsWhen: self.equipped
     effects:
       - { id: armor, target: armor.worn, op: atLeast, value: item.armor }

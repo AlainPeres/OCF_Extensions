@@ -1,0 +1,7 @@
+id: poisons.dangerous-drug
+type: poison
+fields:
+  lethality: 5
+  speed: 1d6
+  speedUnit: hours
+  antidote: true

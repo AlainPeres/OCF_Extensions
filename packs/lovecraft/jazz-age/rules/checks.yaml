@@ -35,7 +35,10 @@ actions:
         kind: action
         use: percentile-test
         params:
-          chance: params.score
+          # A gas mask worn: −20% to Alertness and Search (threats.yaml).
+          chance: >-
+            params.score - (threat.gasMask && has(item.id)
+              && (item.id == @skills.alertness || item.id == @skills.search) ? 20 : 0)
           difficulty: params.difficulty
           kind: params.kind
       - id: result

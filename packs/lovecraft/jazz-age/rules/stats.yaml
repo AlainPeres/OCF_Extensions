@@ -51,7 +51,12 @@ fields:
 
   # States.
   state.unconscious: { type: boolean, formula: 'hp.current <= 2' }
-  state.dead: { type: boolean, formula: 'hp.current <= 0' }
+  # Dead at 0 HP, or at 0 STR or CON (starvation, thirst; a creature's 0 is a stat it lacks).
+  state.dead:
+    {
+      type: boolean,
+      formula: 'hp.current <= 0 || (!creature.present && (stats.str <= 0 || stats.con <= 0))',
+    }
   state.breakdown: { type: boolean, formula: 'wp.current <= 2' }
   state.collapse: { type: boolean, formula: 'wp.current <= 0' }
   state.insane: { type: boolean, formula: 'san.current <= 0' }

@@ -1,0 +1,5 @@
+id: armor.gas-mask
+type: armor
+fields:
+  armor: 0
+  gasMask: true

@@ -1,0 +1,7 @@
+id: diseases.smallpox
+type: disease
+fields:
+  damage: 1d6
+  speed: 2d6
+  penalty: 40
+  cure: false

@@ -26,6 +26,8 @@ const TYPES = [
   'skill',
   'archetype',
   'disorder',
+  'poison',
+  'disease',
 ];
 
 /** The pack's items of the types the pages show, by qualified ID: type, name, fields. */
