@@ -1,0 +1,5 @@
+id: disorders.philia
+type: disorder
+fields:
+  trigger: presence
+  effect: gm

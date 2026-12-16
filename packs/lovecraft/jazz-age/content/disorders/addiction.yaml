@@ -1,0 +1,5 @@
+id: disorders.addiction
+type: disorder
+fields:
+  trigger: loss
+  effect: addiction

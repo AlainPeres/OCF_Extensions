@@ -1,0 +1,5 @@
+id: disorders.obsession
+type: disorder
+fields:
+  trigger: loss
+  effect: long-term

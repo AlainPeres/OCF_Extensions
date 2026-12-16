@@ -1,0 +1,5 @@
+id: disorders.schizoid
+type: disorder
+fields:
+  trigger: loss
+  effect: social

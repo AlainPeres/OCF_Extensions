@@ -1,0 +1,5 @@
+id: disorders.paranoia
+type: disorder
+fields:
+  trigger: loss
+  effect: gm

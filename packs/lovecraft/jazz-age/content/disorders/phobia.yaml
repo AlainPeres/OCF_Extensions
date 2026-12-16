@@ -1,0 +1,5 @@
+id: disorders.phobia
+type: disorder
+fields:
+  trigger: presence
+  effect: flee-or-submit

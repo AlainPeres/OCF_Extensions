@@ -1,0 +1,5 @@
+id: disorders.psychogenic-fugue
+type: disorder
+fields:
+  trigger: insanity
+  effect: gm

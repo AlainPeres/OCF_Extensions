@@ -64,12 +64,17 @@ actions:
     tags: [health]
     params:
       amount: { type: integer, default: 1, min: 1 }
-    results: [regained]
+    results: [regained, craving]
     steps:
       - id: regain
         kind: changes
         changes:
-          - { type: adjust, field: wp.spent, by: '-min(params.amount, wp.spent)' }
+          # An addiction unfed for a day or more: no Willpower comes back (7.7.2).
+          - {
+              type: adjust,
+              field: wp.spent,
+              by: 'disorder.unfed ? 0 : -min(params.amount, wp.spent)',
+            }
       - id: result
         kind: outcome
-        result: "'regained'"
+        result: "disorder.unfed ? 'craving' : 'regained'"

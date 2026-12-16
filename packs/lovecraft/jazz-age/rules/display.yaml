@@ -32,7 +32,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@san.current, @san.breaking, @san.max, @san.recovery, @san.disorders, @unnatural.rating, @adapted.violence, @adapted.violenceBoxes, @adapted.helplessness, @adapted.helplessnessBoxes]',
+          where: 'item.id in [@san.current, @san.breaking, @san.max, @san.recovery, @san.disorders, @san.disordersToName, @san.insanity, @san.fleeTurns, @san.intoxicated, @unnatural.rating, @adapted.violence, @adapted.violenceBoxes, @adapted.helplessness, @adapted.helplessnessBoxes]',
         }
     - id: resources
       kind: fields
@@ -48,7 +48,7 @@ display:
       members:
         {
           type: field,
-          where: 'item.id in [@state.unconscious, @state.dead, @state.breakdown, @state.collapse, @state.insane, @state.disorderDue]',
+          where: 'item.id in [@state.unconscious, @state.dead, @state.breakdown, @state.collapse, @state.insane, @state.disorderDue, @state.temporaryInsanity, @state.episode, @state.intoxicated, @disorder.social, @disorder.socialEpisode, @disorder.concentrationEpisode, @disorder.helpEpisode, @disorder.longTermEpisode, @disorder.wpPerTest, @disorder.unfed]',
         }
     - id: notes
       kind: fields
@@ -97,3 +97,5 @@ display:
   # An in-between value: the CHA the adaptation to violence took, for a Community Bond named later.
   fields:
     adapted.violenceLoss: { hidden: true }
+    # For the tests only: whether an addiction cancels a drug's bonus.
+    disorder.addicted: { hidden: true }

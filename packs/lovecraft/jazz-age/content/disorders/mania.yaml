@@ -1,0 +1,5 @@
+id: disorders.mania
+type: disorder
+fields:
+  trigger: loss
+  effect: concentration

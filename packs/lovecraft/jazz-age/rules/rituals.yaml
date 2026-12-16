@@ -48,9 +48,11 @@ actions:
           - when: true
             flags:
               learned: "steps.test.result != 'kept'"
+      # Unnatural as the SAN test left it (temporary insanity may have raised it).
       - id: add
         kind: changes
         when: flags.learned
+        sheet: proposed
         changes:
           - { type: addItem, entry: { item: steps.ritual.picked } }
           - type: setState

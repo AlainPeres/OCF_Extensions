@@ -1,0 +1,5 @@
+id: disorders.conversion
+type: disorder
+fields:
+  trigger: loss
+  effect: gm

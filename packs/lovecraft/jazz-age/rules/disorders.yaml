@@ -1,0 +1,405 @@
+# Insanity and disorders (7.5 to 7.7).
+# Temporary insanity (7.6): 5 SAN or more lost in one roll. For a short time the character is out
+# of control, in one of three stances: flee (for CON turns, then falls exhausted, or until it feels
+# safe), struggle (until killed, unconscious or restrained) or submit (catatonic until it snaps out
+# of it). The stance is the player's and the Game Moderator's; left to the rules, it is the common
+# one of the trauma: flee from the unnatural, struggle against violence, submit to helplessness.
+# Someone may talk the character down (a Psychoanalyze test), or the character repress it with a
+# Bond (sanity.yaml). Going temporarily insane or gaining a disorder from the unnatural gives
+# Unnatural +5 (from 0) or +1, which lowers Maximum SAN, and current SAN with it (7.6.4).
+# Disorders (7.7): each a copy of one of the sample disorders, named for the case (which phobia,
+# which addiction). What triggers its acute episode: a loss of 2 SAN or more in one roll, temporary
+# insanity or the Breaking Point, reminders of past traumas (the Game Moderator's), or the
+# trigger's presence (a SAN test; failed, an episode). During an episode its effect applies to the
+# tests (checks.yaml): concentration at one-fifth (mania), getting help or making an impression
+# fails (megalomania), long-term actions −20% (obsession), every test costs 1D4 WP (melancholia);
+# a schizoid character's social tests are halved at all times, at one-fifth during an episode.
+# The other disorders' episodes are the Game Moderator's to play out. An addiction fed gives −20%
+# for a few hours; each 24 hours without feeding it cost 1D6 WP, and no Willpower comes back.
+# Sedatives give +20% to resist an episode, drink or other drugs +10%, both −20% to everything
+# else; an addiction cancels the bonus (7.7.1).
+contentTypes:
+  disorder:
+    fields:
+      # What triggers an acute episode.
+      trigger: { type: enum, values: [loss, insanity, reminder, presence], default: loss }
+      # What an episode does, for the rules; gm: the Game Moderator's.
+      effect:
+        type: enum
+        values: [gm, addiction, concentration, help, wp-per-test, long-term, flee-or-submit, social]
+        default: gm
+    state:
+      # The case: which phobia, which addiction, what the obsession fixes on.
+      name: { type: string, default: '' }
+      episode: { type: boolean, default: false }
+      # An addiction: the days gone without feeding it.
+      unfedDays: { type: integer, default: 0, min: 0 }
+    actions:
+      - use: face-trigger
+        available: "item.trigger == 'presence'"
+      - use: trigger-episode
+        available: '!self.episode'
+      - use: end-episode
+        available: self.episode
+      - use: feed-addiction
+        available: "item.effect == 'addiction'"
+      - use: addiction-day
+        available: "item.effect == 'addiction'"
+      - use: drop-disorder
+
+fields:
+  # Temporary insanity: its stance, and the turns left to flee.
+  san.insanity: { type: enum, values: [none, flee, struggle, submit], input: true, default: none }
+  san.fleeTurns: { type: integer, input: true, default: 0, min: 0 }
+  # Under a sedative, drink or other drugs, or an addiction fed.
+  san.intoxicated:
+    { type: enum, values: [none, sedative, alcohol, fed], input: true, default: none }
+  # The disorders gained (the Breaking Point counts them) not yet chosen as copies.
+  san.disordersToName:
+    type: integer
+    formula: "max(0, san.disorders - countCopies(copy.type == 'disorder'))"
+  # The episodes' effects on the tests.
+  disorder.social:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'social') > 0"
+  disorder.socialEpisode:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'social' && copy.state.episode) > 0"
+  disorder.concentrationEpisode:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'concentration' && copy.state.episode) > 0"
+  disorder.helpEpisode:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'help' && copy.state.episode) > 0"
+  disorder.longTermEpisode:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'long-term' && copy.state.episode) > 0"
+  disorder.wpPerTest:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'wp-per-test' && copy.state.episode) > 0"
+  disorder.addicted:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'addiction') > 0"
+  disorder.unfed:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.fields.effect == 'addiction' && copy.state.unfedDays > 0) > 0"
+  state.temporaryInsanity: { type: boolean, formula: "san.insanity != 'none'" }
+  state.episode:
+    type: boolean
+    formula: "countCopies(copy.type == 'disorder' && copy.state.episode) > 0"
+  state.intoxicated: { type: boolean, formula: "san.intoxicated != 'none'" }
+
+actions:
+  # What a SAN loss sets off (from sanity-test and lose-sanity): the episodes it triggers, temporary
+  # insanity, the understanding of the unnatural.
+  - id: sanity-aftermath
+    listed: false
+    params:
+      loss: { type: integer, min: 0 }
+      sanLeft: { type: integer, min: 0 }
+      breaking: { type: boolean, default: false }
+      trauma: { type: enum, values: [unnatural, violence, helplessness], default: unnatural }
+      stance: { type: enum, values: [auto, flee, struggle, submit], default: auto }
+    results: [done]
+    steps:
+      # The character as the loss left it: Unnatural raised by what came before (a tome studied).
+      - id: what
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              insane: params.loss >= 5 && params.sanLeft > 0
+              breaking: params.breaking && params.sanLeft > 0
+              stance: >-
+                params.stance != 'auto' ? params.stance
+                  : params.trauma == 'violence' ? 'struggle'
+                  : params.trauma == 'helplessness' ? 'submit' : 'flee'
+              rating: 'unnatural.rating == 0 ? 5 : min(99, unnatural.rating + 1)'
+              gain: 'unnatural.rating == 0 ? 5 : min(99, unnatural.rating + 1) - unnatural.rating'
+      - id: insight
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              insight: >-
+                params.trauma == 'unnatural' && (flags.insane || flags.breaking)
+                  && countCopies(copy.item == @skills.unnatural) > 0
+              episodes: >-
+                params.sanLeft > 0 ? countCopies(copy.type == 'disorder' && !copy.state.episode
+                  && ((copy.fields.trigger == 'loss' && params.loss >= 2)
+                    || (copy.fields.trigger == 'insanity' && (flags.insane || flags.breaking)))) : 0
+      - id: lossEpisodes
+        kind: changes
+        when: params.loss >= 2 && params.sanLeft > 0
+        changes:
+          - type: setState
+            copies: { type: disorder, where: "item.trigger == 'loss'" }
+            key: episode
+            value: true
+      - id: insanityEpisodes
+        kind: changes
+        when: flags.insane || flags.breaking
+        changes:
+          - type: setState
+            copies: { type: disorder, where: "item.trigger == 'insanity'" }
+            key: episode
+            value: true
+      - id: insanity
+        kind: changes
+        when: flags.insane
+        changes:
+          - { type: set, field: san.insanity, value: flags.stance }
+          - { type: set, field: san.fleeTurns, value: "flags.stance == 'flee' ? stats.con : 0" }
+      - id: unnatural
+        kind: changes
+        when: flags.insight
+        changes:
+          - type: setState
+            entry: lovecraft-jazz-age-skills-unnatural
+            key: rating
+            value: flags.rating
+          - { type: set, field: san.current, value: 'min(params.sanLeft, 99 - flags.rating)' }
+      - id: result
+        kind: outcome
+        result: "'done'"
+        data:
+          insanity: "flags.insane ? flags.stance : 'none'"
+          episodes: flags.episodes
+          unnatural: 'flags.insight ? flags.gain : 0'
+
+  # A disorder gained (the Breaking Point, or the Game Moderator's): one of the sample disorders,
+  # named for the case. It is counted among the disorders if the Breaking Point did not.
+  - id: gain-disorder
+    tags: [sanity]
+    params:
+      name: { type: string, default: '' }
+    results: [gained]
+    steps:
+      - id: disorder
+        kind: choice
+        options: { content: { type: disorder } }
+      - id: add
+        kind: changes
+        changes:
+          - type: addItem
+            entry: { item: steps.disorder.picked, state: { name: params.name } }
+          - type: set
+            field: san.disorders
+            value: "max(san.disorders, countCopies(copy.type == 'disorder') + 1)"
+      - id: result
+        kind: outcome
+        result: "'gained'"
+
+  # On a phobia's or a philia's copy: in the trigger's presence, a SAN test (an attempt to resist:
+  # a sedative helps). Failed, an acute episode: a phobia's is the flee or submit stance of
+  # temporary insanity; a philia's, the Game Moderator's.
+  - id: face-trigger
+    tags: [sanity]
+    params:
+      stance: { type: enum, values: [flee, submit], default: flee }
+    results: [resisted, episode]
+    steps:
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: san.current
+          kind: "'resist'"
+      - id: failed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failed: "steps.test.result != 'critical' && steps.test.result != 'success'"
+      - id: episode
+        kind: changes
+        when: flags.failed
+        changes:
+          - { type: setState, entry: self, key: episode, value: true }
+      - id: stance
+        kind: changes
+        when: "flags.failed && item.effect == 'flee-or-submit'"
+        changes:
+          - { type: set, field: san.insanity, value: params.stance }
+          - { type: set, field: san.fleeTurns, value: "params.stance == 'flee' ? stats.con : 0" }
+      - id: result
+        kind: outcome
+        result: "flags.failed ? 'episode' : 'resisted'"
+        data:
+          stance: "flags.failed && item.effect == 'flee-or-submit' ? params.stance : 'none'"
+
+  # On a disorder's copy: an acute episode begins (reminders of a trauma, the Game Moderator's
+  # call), or ends (the crisis over, talked down).
+  - id: trigger-episode
+    tags: [sanity]
+    results: [episode]
+    steps:
+      - id: start
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: episode, value: true }
+      - id: result
+        kind: outcome
+        result: "'episode'"
+  - id: end-episode
+    tags: [sanity]
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: episode, value: false }
+      - id: result
+        kind: outcome
+        result: "'ended'"
+
+  # On an addiction's copy: fed, the craving's episode ends and the character is intoxicated
+  # (−20% for a few hours); 24 hours without feeding it cost 1D6 WP (and stop Willpower coming
+  # back). At 2 WP or fewer, the character does irrational, self-destructive things to feed it.
+  - id: feed-addiction
+    tags: [sanity]
+    results: [fed]
+    steps:
+      - id: feed
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: episode, value: false }
+          - { type: setState, entry: self, key: unfedDays, value: 0 }
+          - type: set
+            field: san.intoxicated
+            value: "san.intoxicated == 'none' ? 'fed' : san.intoxicated"
+      - id: result
+        kind: outcome
+        result: "'fed'"
+  - id: addiction-day
+    tags: [sanity]
+    results: [craving, desperate]
+    steps:
+      - id: roll
+        kind: roll
+        parts: [{ dice: 1d6 }]
+      - id: spend
+        kind: changes
+        changes:
+          - { type: adjust, field: wp.spent, by: 'min(wp.current, steps.roll.total)' }
+          - { type: setState, entry: self, key: unfedDays, value: self.unfedDays + 1 }
+      - id: result
+        kind: outcome
+        result: "wp.current - steps.roll.total <= 2 ? 'desperate' : 'craving'"
+        data:
+          willpower: 'min(wp.current, steps.roll.total)'
+
+  # On a disorder's copy: gone (the Game Moderator's ruling, a mistake).
+  - id: drop-disorder
+    tags: [sanity]
+    results: [dropped]
+    steps:
+      - id: drop
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+      - id: result
+        kind: outcome
+        result: "'dropped'"
+
+  # A sedative, drink or other drugs taken, or sobered up.
+  - id: set-intoxication
+    tags: [sanity]
+    params:
+      state: { type: enum, values: [none, sedative, alcohol, fed], default: none }
+    results: [set]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: san.intoxicated, value: params.state }
+      - id: result
+        kind: outcome
+        result: "'set'"
+
+  # Temporary insanity, a turn passed: fleeing, one turn less; the last, the character falls
+  # exhausted.
+  - id: insanity-turn
+    tags: [sanity]
+    available: "san.insanity != 'none'"
+    results: [fleeing, exhausted, lasting]
+    steps:
+      - id: turn
+        kind: changes
+        when: "san.insanity == 'flee'"
+        changes:
+          - { type: set, field: san.fleeTurns, value: 'max(0, san.fleeTurns - 1)' }
+          - { type: set, field: san.insanity, value: "san.fleeTurns <= 1 ? 'none' : 'flee'" }
+      - id: result
+        kind: outcome
+        result: >-
+          san.insanity != 'flee' ? 'lasting' : san.fleeTurns <= 1 ? 'exhausted' : 'fleeing'
+        data:
+          turnsLeft: "san.insanity == 'flee' ? max(0, san.fleeTurns - 1) : 0"
+
+  # Temporary insanity over: safe at last, restrained, knocked out, snapped out of it.
+  - id: end-insanity
+    tags: [sanity]
+    available: "san.insanity != 'none'"
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: set, field: san.insanity, value: "'none'" }
+          - { type: set, field: san.fleeTurns, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'ended'"
+
+  # Someone talks the character down, if the circumstances are calm: their Psychoanalyze test.
+  # A success ends the temporary insanity, or the acute episodes (a few minutes).
+  - id: talk-down
+    tags: [sanity]
+    available: state.temporaryInsanity || state.episode
+    params:
+      chance: { type: integer, min: 1 }
+      what: { type: enum, values: [insanity, episode], default: insanity }
+    results: { bands: test }
+    steps:
+      - id: target
+        kind: branch
+        cases:
+          - { when: true, flags: { target: 'max(1, min(99, params.chance))' } }
+      - id: roll
+        kind: roll
+        bands: test
+        parts: [{ dice: 1d100 }]
+      - id: calmed
+        kind: changes
+        when: "(steps.roll.band == 'critical' || steps.roll.band == 'success') && params.what == 'insanity'"
+        changes:
+          - { type: set, field: san.insanity, value: "'none'" }
+          - { type: set, field: san.fleeTurns, value: 0 }
+      - id: episodes
+        kind: changes
+        when: "(steps.roll.band == 'critical' || steps.roll.band == 'success') && params.what == 'episode'"
+        changes:
+          - type: setState
+            copies: { type: disorder, where: self.episode }
+            key: episode
+            value: false
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+
+  # Insane Insight (optional rule): after temporary insanity from the unnatural, an INT × 5 test;
+  # a failure, the Game Moderator gives a salient detail of the horror.
+  - id: insane-insight
+    tags: [sanity]
+    results: [insight, none]
+    steps:
+      - id: test
+        kind: action
+        use: percentile-test
+        params:
+          chance: stats.int * 5
+      - id: result
+        kind: outcome
+        result: "steps.test.result == 'critical' || steps.test.result == 'success' ? 'none' : 'insight'"

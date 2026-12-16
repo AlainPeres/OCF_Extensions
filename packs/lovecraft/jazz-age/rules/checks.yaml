@@ -22,6 +22,13 @@ actions:
       score: { type: integer, min: 0 }
       difficulty:
         { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
+      # What the test is for, for the disorders' episodes and drugs (disorders.yaml).
+      kind:
+        {
+          type: enum,
+          values: [ordinary, concentration, social, help, long-term, resist],
+          default: ordinary,
+        }
     results: { bands: test }
     steps:
       - id: roll
@@ -30,17 +37,25 @@ actions:
         params:
           chance: params.score
           difficulty: params.difficulty
+          kind: params.kind
       - id: result
         kind: outcome
         result: steps.roll.result
 
-  # A stat test: the stat × 5.
+  # A stat test: the stat × 5. A CHA test is a social one.
   - id: stat-test
     tags: [check]
     params:
       stat: { type: id, of: field, where: "'stat' in item.tags" }
       difficulty:
         { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
+      # What the test is for, for the disorders' episodes and drugs (disorders.yaml).
+      kind:
+        {
+          type: enum,
+          values: [ordinary, concentration, social, help, long-term, resist],
+          default: ordinary,
+        }
     results: { bands: test }
     steps:
       - id: roll
@@ -49,6 +64,7 @@ actions:
         params:
           chance: params.stat.value * 5
           difficulty: params.difficulty
+          kind: "params.kind == 'ordinary' && params.stat.id == @stats.cha ? 'social' : params.kind"
       - id: result
         kind: outcome
         result: steps.roll.result
@@ -63,6 +79,13 @@ actions:
       opponentScore: { type: integer, min: 0 }
       difficulty:
         { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
+      # What the test is for, for the disorders' episodes and drugs (disorders.yaml).
+      kind:
+        {
+          type: enum,
+          values: [ordinary, concentration, social, help, long-term, resist],
+          default: ordinary,
+        }
     results: [won, lost, neither]
     steps:
       - id: mine
@@ -71,6 +94,7 @@ actions:
         params:
           chance: params.score
           difficulty: params.difficulty
+          kind: params.kind
       - id: target
         kind: branch
         cases:
@@ -141,13 +165,24 @@ actions:
         result: steps.roll.result
 
   # The roll itself: the chance with its modifier and a breakdown's −20%, between 1 and 99; at
-  # 0 WP, every test fails.
+  # 0 WP, every test fails. The disorders' episodes (disorders.yaml): a social test halved for a
+  # schizoid character, at one-fifth in an episode; concentration at one-fifth in a mania's;
+  # getting help or making an impression fails in a megalomania's; a long-term action −20% in an
+  # obsession's; every test costs 1D4 WP in a melancholia's. Intoxicated, −20%, but resisting an
+  # episode: +20% under a sedative, +10% with drink or other drugs (nothing with an addiction).
   - id: percentile-test
     listed: false
     params:
       chance: { type: integer }
       difficulty:
         { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
+      # What the test is for, for the disorders' episodes and drugs (disorders.yaml).
+      kind:
+        {
+          type: enum,
+          values: [ordinary, concentration, social, help, long-term, resist],
+          default: ordinary,
+        }
     results: { bands: test }
     steps:
       - id: target
@@ -156,16 +191,33 @@ actions:
           - when: true
             flags:
               target: >-
-                state.collapse ? 0 : max(1, min(99, params.chance
+                state.collapse || (params.kind == 'help' && disorder.helpEpisode) ? 0
+                  : max(1, min(99, floor(params.chance
+                    / (params.kind == 'social' ? (disorder.socialEpisode ? 5 : disorder.social ? 2 : 1)
+                      : params.kind == 'concentration' && disorder.concentrationEpisode ? 5 : 1))
                   + [40, 20, 0, -20, -40][indexOf(['very-easy', 'easy', 'normal', 'hard', 'very-hard'], params.difficulty)]
-                  + (state.breakdown ? -20 : 0)))
+                  + (state.breakdown ? -20 : 0)
+                  + (params.kind == 'long-term' && disorder.longTermEpisode ? -20 : 0)
+                  + (params.kind == 'resist'
+                    ? (disorder.addicted ? 0 : san.intoxicated == 'sedative' ? 20 : san.intoxicated == 'alcohol' ? 10 : 0)
+                    : state.intoxicated ? -20 : 0)))
       - id: roll
         kind: roll
         bands: test
         parts: [{ dice: 1d100 }]
+      - id: wpRoll
+        kind: roll
+        when: disorder.wpPerTest
+        parts: [{ dice: 1d4 }]
+      - id: wpCost
+        kind: changes
+        when: disorder.wpPerTest
+        changes:
+          - { type: adjust, field: wp.spent, by: 'min(wp.current, steps.wpRoll.total)' }
       - id: result
         kind: outcome
         result: steps.roll.band
         data:
           target: flags.target
           roll: steps.roll.total
+          wpCost: 'disorder.wpPerTest ? min(wp.current, steps.wpRoll.total) : 0'

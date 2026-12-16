@@ -1,0 +1,45 @@
+# The SRD's sample disorders (7.7.2), from scripts/extensions/lovecraft-jazz-age/sources/rules/.
+disorders.addiction.name: 'Addiction'
+disorders.addiction.description: |-
+  Your Protagonist relies on a harmful habit or substance to get by. However much harm the addiction causes, your Protagonist needs the relief it offers. Losing 2+ SAN in any single roll triggers an acute episode, an overwhelming need. Feeding it usually imparts a −20% penalty to stats and skills for a few hours due to intoxication or distraction. And even in the best of times, going 24 hours without feeding the addiction costs 1D6 WP and prevents your Protagonist from recovering any WP. Every further 24 hours costs 1D6 WP. At 2 or fewer WP, your Protagonist does irrational, selfdestructive things to feed the addiction.
+disorders.amnesia.name: 'Amnesia'
+disorders.amnesia.description: |-
+  This is a common disorder from encounters with the unnatural. Losing 2+ SAN in any single roll triggers an acute episode, which erases all memory of the episode until your Protagonist finds a way to bring it back.
+disorders.conversion.name: 'Hysterical Blindness, Deafness or Paralysis'
+disorders.conversion.description: |-
+  Collectively called conversion disorder, this can manifest either as non‐physical blindness, deafness, or paralysis (pick one). Losing 2+ SAN in any single roll triggers an acute episode, which leaves your Protagonist blind, deaf, or paralyzed with numbness and tremors until the source of stress goes away.
+disorders.mania.name: 'Mania'
+disorders.mania.description: |-
+  Your Protagonist displays a euphoric and perhaps irritable mood that is consistently present. This may include frenzied activity for no obvious reason, uncharacteristic garrulousness, a random stream‐of‐consciousness flow of ideas, or difficulty sleeping. An acute episode is triggered whenever your Protagonist loses 2+ SAN in a single roll. During an acute episode all tasks which require concentration or fine control are at **one‐fifth chance.**
+disorders.megalomania.name: 'Megalomania'
+disorders.megalomania.description: |-
+  What does it mean to look upon the face of a dead god and live? Some see themselves as messiahs, or as exempt from ordinary morality. Losing 2+ SAN in any single roll triggers an acute episode, in which every hint of doubt about your Protagonist’s superiority fills him or her with indignation. That causes every use of a stat or skill to get help or make a good impression to fail.
+disorders.melancholia.name: 'Melancholia'
+disorders.melancholia.description: |-
+  Acute melancholia means total despair and a crushing inability to get anything done. It sometimes takes the shape of overwhelming guilt. An acute episode is triggered by reminders of past traumas your Protagonist suffered or inflicted, which can come in the most surprising forms and moments. During an acute episode, every skill or stat test costs 1D4 WP.
+disorders.multiplex-personalities.name: 'Multiplex Personalities'
+disorders.multiplex-personalities.description: |-
+  Most of the time, your Protagonist seems fine. Suffering temporary insanity or reaching the Breaking Point triggers an acute episode, in which your Protagonist takes on an alternate identity with its own personality and memories. Over time, more identities may surface. The Game Moderator decides when and whether you keep control of your Protagonist’s behavior.
+disorders.obsession.name: 'Obsession'
+disorders.obsession.description: |-
+  Your Protagonist becomes fixated on some person, place, event, act, or idea. Losing 2+ SAN in any single roll triggers an acute episode, which lasts days. In that time, any long-term action or skill use—anything taking more than a few hours— is at −20% because your Protagonist’s mind is so often wrapped around its obsession.
+disorders.paranoia.name: 'Paranoia'
+disorders.paranoia.description: |-
+  A delusional state of _Dementia Praecox_ (disrupted cognitive function) commonly presenting as extreme suspicion, in which a fear of invisible enemies pervades one’s world-view. Losing 2+ SAN in any single roll triggers an acute episode. Unless your Protagonist finds a way to stifle his or her delusions, he or she can’t trust or rely on anyone. Every event, every disagreement or source of suspicion is a clue to a conspiracy against the Protagonist.
+disorders.phobia.name: 'Phobia'
+disorders.phobia.description: |-
+  A common affliction arising from traumatic experiences is the development of an irrational fear of something related (directly or by association) with the incident. These are called phobias and can be quite debilitating. Whenever a Protagonist is in the presence of a trigger for his or her phobia, he or she must make a **SAN** test (even if the trigger is not terrifying in any way to others). Failure means an acute episode has been triggered, during which there’s little choice but to suffer the Flee or Submit response to temporary insanity (see page 69). A nearby box provides some examples of phobias; searching online will reveal a huge array of other (sometimes quite weird) phobias.
+
+  Some phobias: Acrophobia (heights); Agorophobia (open places); Ailurophobia (cats); Apiphobia (bees); Arachnophobia (spiders); Astrophobia (thunder, lightning and storms); Bacteriophobia (bacteria); Bactrachophobia (frogs and toads); Bathophobia (the deep sea); Belonephobia (pins and needles); Botanophobia (plants); Catoptrophobia (mirrors); Claustrophobia (confined spaces); Demophobia (crowds); Dendrophobia (trees); Doraphobia (fur); Entophobia (insects); Hematophobia (blood); Hylephobia (forests); Iatrophobia (doctors); Monophobia (being alone); Necrophobia (dead things); Ophiophobia (snakes); Pyrophobia (fire); Scotophobia (darkness); Taphephobia (being buried alive); Technophobia (technology); Thalassophobia (the sea); Trichophobia (hair); Triskadekaphobia (the number 13); Xenophobia (foreigners); Zoophobia (Animals).
+disorders.philia.name: 'Philia'
+disorders.philia.description: |-
+  A less common response to experiencing something shocking is the development of an irrational fetish or allure for something odd that is associated with the situation (perhaps which somehow related to the Protagonist’s survival). These are called philias and work in a similar way to phobias in that whenever the afflicted Protagonist is in the presence of his or her irrational fetish a **SAN** roll is required to maintain any degree of self‐control. If failed, an acute episode results during which the Game Moderator will dictate your Protagonist’s actions until he or she regains control. The list of phobias shown nearby can be converted into philias by simply inverting them: for example, where scotophobia is a fear of darkness, scotophilia is an obsessive and irrational predisposition to shroud oneself in darkness.
+disorders.psychogenic-fugue.name: 'Psychogenic Fugue'
+disorders.psychogenic-fugue.description: |-
+  Your Protagonist may shut down into catatonia or wander off in an unconnected daze. It often manifests in the face of emotional or personal complications. Suffering temporary insanity or reaching the Breaking Point triggers an acute episode during which your Protagonist may disappear for days at a time, returning with no memory of his or her recent past.
+disorders.schizoid.name: 'Schizoid'
+disorders.schizoid.description: |-
+  Your Protagonist’s personality changes towards an uncharacteristic emotionlessness. He or she will be perceived as cold or aloof by most people. This can have a devastating effect on interpersonal relationships. In game terms, all personal interaction skill tests or **CHA** tests are halved at any time. Whenever your Protagonist loses 2+ SAN on any single roll, he or she suffers an acute episode during which the emotionlessness amplifies to the point where CHA tests must be made at **one‐fifth** chance. Such episodes usually last a few days.
+disorders.shellshock.name: 'Shellshock'
+disorders.shellshock.description: |-
+  A common diagnosis for individuals who have encountered extraordinarily traumatic condition in the trenches of the Great War (being shelled), although it may equally well arise from other exposures to exceptionally stressful situations where a terribly traumatic encounter leaves its scars upon someone. If afflicted by “shellshock” your Protagonist is frequently haunted by glimpses of traumatic events he or she witnessed in the past – these create anxiety and make it hard to achieve restful sleep. An acute episode is triggered by reminders of past traumas your Protagonist suffered or inflicted. In an acute episode, the Game Moderator chooses one effect: your Protagonist either reacts violently to threats only the Protagonist perceives, or suffers an acute depressive episode. (See **MELANCHOLIA** nearby for details.)

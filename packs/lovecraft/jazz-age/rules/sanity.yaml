@@ -9,6 +9,8 @@
 # adapting to the unnatural.
 # Projecting onto a Bond (7.9.2): 1D4 Willpower spent; with at least 1 WP left, the SAN loss is
 # reduced by as much (to 0 at least) and a Bond picked loses as much.
+# What the loss sets off (disorders.yaml): the acute episodes it triggers, temporary insanity (5 or
+# more in one roll, in the stance given or the trauma's), the understanding of the unnatural.
 actions:
   - id: sanity-test
     tags: [sanity]
@@ -20,6 +22,8 @@ actions:
       trauma: { type: enum, values: [unnatural, violence, helplessness], default: unnatural }
       # Projecting the loss onto a Bond (7.9.2).
       project: { type: boolean, default: false }
+      # Temporary insanity's stance; auto: the trauma's common one.
+      stance: { type: enum, values: [auto, flee, struggle, submit], default: auto }
     results: [kept, lost, disorder, insane]
     steps:
       - id: test
@@ -150,6 +154,15 @@ actions:
         changes:
           - { type: set, field: adapted.helplessness, value: true }
           - { type: set, field: stats.pow, value: 'max(0, stats.pow - steps.adaptRoll.total)' }
+      - id: after
+        kind: action
+        use: sanity-aftermath
+        params:
+          loss: flags.loss
+          sanLeft: san.current - flags.loss
+          breaking: flags.loss > 0 && san.current - flags.loss <= san.breaking
+          trauma: params.trauma
+          stance: params.stance
       - id: result
         kind: outcome
         result: >-
@@ -158,7 +171,9 @@ actions:
             : flags.loss > 0 ? 'lost' : 'kept'
         data:
           loss: flags.loss
-          temporaryInsanity: flags.loss >= 5
+          temporaryInsanity: steps.after.data.insanity
+          episodes: steps.after.data.episodes
+          unnatural: steps.after.data.unnatural
           adapted: has(steps.adaptRoll)
           projected: flags.projected
           willpower: flags.wpSpent
@@ -169,6 +184,9 @@ actions:
   # follows: a success represses it, a failure lets it happen. Without 1 WP left, nothing helps.
   - id: repress-insanity
     tags: [sanity]
+    params:
+      # What is repressed: temporary insanity, or the acute episodes.
+      what: { type: enum, values: [insanity, episode], default: insanity }
     results: [repressed, not-repressed, no-willpower]
     steps:
       - id: wpRoll
@@ -202,6 +220,18 @@ actions:
         use: percentile-test
         params:
           chance: san.current
+          kind: "'resist'"
+      - id: repressed
+        kind: changes
+        when: "flags.can && (steps.test.result == 'critical' || steps.test.result == 'success')"
+        changes:
+          - { type: set, field: san.insanity, value: "'none'", when: "params.what == 'insanity'" }
+          - { type: set, field: san.fleeTurns, value: 0, when: "params.what == 'insanity'" }
+          - type: setState
+            copies: { type: disorder, where: self.episode }
+            key: episode
+            value: false
+            when: "params.what == 'episode'"
       - id: result
         kind: outcome
         result: >-
@@ -233,6 +263,8 @@ actions:
     tags: [sanity]
     params:
       amount: { type: integer, default: 1, min: 0 }
+      trauma: { type: enum, values: [unnatural, violence, helplessness], default: unnatural }
+      stance: { type: enum, values: [auto, flee, struggle, submit], default: auto }
     results: [kept, lost, disorder, insane]
     steps:
       - id: loss
@@ -256,6 +288,15 @@ actions:
               field: san.breaking,
               value: 'max(0, san.current - flags.loss - stats.pow)',
             }
+      - id: after
+        kind: action
+        use: sanity-aftermath
+        params:
+          loss: flags.loss
+          sanLeft: san.current - flags.loss
+          breaking: flags.loss > 0 && san.current - flags.loss <= san.breaking
+          trauma: params.trauma
+          stance: params.stance
       - id: result
         kind: outcome
         result: >-
@@ -264,3 +305,6 @@ actions:
             : flags.loss > 0 ? 'lost' : 'kept'
         data:
           loss: flags.loss
+          temporaryInsanity: steps.after.data.insanity
+          episodes: steps.after.data.episodes
+          unnatural: steps.after.data.unnatural

@@ -1,0 +1,5 @@
+id: disorders.multiplex-personalities
+type: disorder
+fields:
+  trigger: insanity
+  effect: gm

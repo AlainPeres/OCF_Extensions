@@ -1,0 +1,5 @@
+id: disorders.melancholia
+type: disorder
+fields:
+  trigger: reminder
+  effect: wp-per-test

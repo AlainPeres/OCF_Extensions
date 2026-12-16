@@ -1,0 +1,5 @@
+id: disorders.shellshock
+type: disorder
+fields:
+  trigger: reminder
+  effect: gm
