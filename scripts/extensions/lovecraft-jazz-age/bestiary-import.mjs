@@ -451,6 +451,19 @@ const write = (folder, items) => {
 };
 for (const s of Object.values(SKILLS).concat(Object.values(SPECIAL).map((x) => x[0])))
   if (!existsSync(`${PACK}/content/skills/${s}.yaml`)) report.push(`no pack skill ${s}`);
+// What a ritual's effect does that the rules resolve (rules/rituals.yaml); the others are their text.
+const RITUAL_EFFECTS = {
+  'rituals.accelerated-healing': 'healing',
+  'rituals.annihilation': 'annihilation',
+  'rituals.banish-entity': 'banish',
+  'rituals.body-swap': 'body-swap',
+  'rituals.dominate-will': 'domination',
+  'rituals.elder-sign': 'ward',
+  'rituals.erase-memories': 'erase-memories',
+  'rituals.inflict-harm': 'harm',
+  'rituals.music-of-the-spheres': 'unnatural',
+  'rituals.summon-entities': 'summon',
+};
 write(
   'rituals',
   rituals.map((r) => {
@@ -466,6 +479,8 @@ write(
     if (r.elaborate) fields.elaborate = true;
     if (r.activationWp) fields.activationWp = r.activationWp;
     if (r.activationSan) fields.activationSan = r.activationSan;
+    const effect = RITUAL_EFFECTS[r.id] ?? (r.variantOf ? 'summon' : undefined);
+    if (effect) fields.effect = effect;
     return { id: r.id, type: 'ritual', fields };
   }),
 );
@@ -524,6 +539,51 @@ write(
     return { id: a.id, type: 'weapon', fields };
   }),
 );
+// How a creature takes damage, from its entry: its "vs Lethal Damage" category and the special
+// abilities that change the damage it takes or its tests (rules/creatures.yaml).
+const VS_LETHAL = [
+  [/^PARTIALLY IMMUNE.*50%/s, 'star-spawn'],
+  [/^PARTIALLY IMMUNE/, 'lesser-digit'],
+  [/^PARTIALLY RESILIENT/, 'weapon-resilient'],
+  [/^PARTIALLY NON/, 'non-corporeal'],
+  [/^RESILIENT TO FIREARMS/, 'firearm-resilient'],
+  [/^HIGHLY RESILIENT|^LARGE/, 'highly-resilient'],
+  [/^RESILIENT.*(less|subtracting)[^.]*armor/s, 'resilient-armor'],
+  [/^RESILIENT/, 'resilient'],
+  [/^MASSIVE/, 'massive'],
+  [/^UNEARTHLY/, 'odd-even'],
+  [/^SUSCEPTIBLE/, 'susceptible'],
+  [/^IMMUNE/, 'immune'],
+];
+const TRAITS = [
+  [/^UNNATURAL ORGANISM:/m, 'unnatural-organism'],
+  [/^FORMLESS:[^\n]*critical/m, 'unnatural-organism'],
+  [/^RESILIENT TO PUNCTURE AND BULLETS:/m, 'puncture-resistant'],
+  [/^RESISTANT TO PHYSICAL DAMAGE:/m, 'physical-resistant'],
+  [/^UNNATURAL MATTER:/m, 'unnatural-matter'],
+  [/^UNNATURAL ARMOR:/m, 'unnatural-armor'],
+  [/^TRANSCENDENCE:/m, 'transcendent'],
+  [/^VULNERABILITY TO ELECTRICITY:/m, 'electricity-vulnerable'],
+  [/^VULNERABILITY TO SUNLIGHT:/m, 'sunlight-vulnerable'],
+  [/^REGENERATION:/m, 'regeneration'],
+  [/^FLICKER:/m, 'flicker'],
+];
+function damageTraits(text) {
+  const vs = /vs Lethal Damage:\s*([^\n]*)/.exec(text)?.[1] ?? '';
+  const vsLethal = VS_LETHAL.find(([re]) => re.test(vs))?.[1] ?? 'normal';
+  const traits = [...new Set(TRAITS.filter(([re]) => re.test(text)).map(([, t]) => t))];
+  const light = /^(?:SENSITIVITY TO LIGHT|SENSITIVE TO LIGHT|LIGHT SENSITIVITY):([^\n]*)/m.exec(
+    text,
+  )?.[1];
+  const lightSensitivity = !light
+    ? 'none'
+    : /candlelight/.test(light)
+      ? 'strong'
+      : /[–-]40%/.test(light)
+        ? 'normal'
+        : 'mild';
+  return { vsLethal, traits, lightSensitivity };
+}
 write(
   'creatures',
   creatures.map((c) => {
@@ -553,6 +613,12 @@ write(
         attackChances: c.attacks.map((a) => a.chance),
       });
     if (c.rituals.length) fields.rituals = c.rituals;
+    if (!c.godlike) {
+      const d = damageTraits(c.description);
+      if (d.vsLethal !== 'normal') fields.vsLethal = d.vsLethal;
+      if (d.traits.length) fields.traits = d.traits;
+      if (d.lightSensitivity !== 'none') fields.lightSensitivity = d.lightSensitivity;
+    }
     return { id: c.id, type: 'creature', fields };
   }),
 );

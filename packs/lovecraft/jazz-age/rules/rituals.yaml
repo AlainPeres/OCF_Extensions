@@ -24,6 +24,25 @@ contentTypes:
       # The activation's Willpower and SAN costs (none: the Game Moderator's, as the text says).
       activationWp: { type: dice }
       activationSan: { type: dice }
+      # What it does that the sheet can play (the ritual's effect actions; none: the Game
+      # Moderator's).
+      effect:
+        type: enum
+        values:
+          [
+            none,
+            healing,
+            annihilation,
+            banish,
+            body-swap,
+            domination,
+            ward,
+            erase-memories,
+            harm,
+            unnatural,
+            summon,
+          ]
+        default: none
     actions:
       - use: perform-ritual
 
@@ -132,6 +151,28 @@ actions:
         use: lose-sanity
         params:
           amount: steps.sanRoll.total
+      # Its effect on the caster: Music of the Spheres adds the SAN lost to Unnatural (after what
+      # the loss itself added); a fumbled Inflict Harm costs the caster as many HP as the WP
+      # sacrificed; a fumbled Annihilation strikes the caster (Lethality 10%).
+      - id: insight
+        kind: changes
+        when: "item.effect == 'unnatural' && (flags.rolled || flags.forced) && steps.sanRoll.total > 0"
+        sheet: proposed
+        changes:
+          - type: setState
+            entry: lovecraft-jazz-age-skills-unnatural
+            key: rating
+            value: 'min(99, unnatural.rating + steps.sanRoll.total)'
+      - id: backlash
+        kind: changes
+        when: "item.effect == 'harm' && steps.activation.band == 'critical'"
+        sheet: proposed
+        changes:
+          - { type: adjust, field: hp.damage, by: 'min(hp.current, flags.wp)' }
+      - id: recoil
+        kind: action
+        when: "item.effect == 'annihilation' && steps.activation.band == 'critical'"
+        use: annihilation-strike
       - id: result
         kind: outcome
         result: >-

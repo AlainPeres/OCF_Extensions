@@ -4,3 +4,4 @@ fields:
   studySan: 1d6
   activationWp: '30'
   activationSan: 1d10
+  effect: summon

@@ -32,3 +32,4 @@ fields:
     - natural-attacks.claws-l30
   attackChances:
     - 60
+  vsLethal: massive

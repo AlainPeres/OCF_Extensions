@@ -33,3 +33,5 @@ fields:
   attackChances:
     - 60
     - 40
+  vsLethal: resilient
+  lightSensitivity: normal

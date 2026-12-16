@@ -33,3 +33,7 @@ fields:
     - 50
     - 50
     - 50
+  vsLethal: lesser-digit
+  traits:
+    - unnatural-organism
+    - unnatural-matter

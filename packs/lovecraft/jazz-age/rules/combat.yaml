@@ -213,7 +213,13 @@ actions:
           left: max(0, params.hp - flags.damage)
 
   # Damage taken: less the armor worn (its rating less the armor piercing), unless it ignores
-  # armor; a lethal hit drops the character to 0 HP.
+  # armor; a lethal hit drops the character to 0 HP. The amount is the damage dealt: a Lethality
+  # roll's two dice's sum, killing or not (`lethal`), with the attack's Lethality rating.
+  # A creature (creatures.yaml) takes it as its entry says: its resistance to Lethal damage
+  # (`creature.vsLethal`) and its traits: no double damage from a critical (an unnatural organism),
+  # physical damage halved (resistant), puncturing weapons and firearms halved, unnatural matter
+  # (1 HP at most but from electricity), unnatural armor (no armor piercing), electricity doubled,
+  # transcendent (no physical damage), Flicker (a test of the skill: success, unaffected).
   - id: take-damage
     tags: [combat, health]
     params:
@@ -221,13 +227,34 @@ actions:
       armorPiercing: { type: integer, default: 0, min: 0 }
       ignoreArmor: { type: boolean, default: false }
       lethal: { type: boolean, default: false }
-      # The target's protection (4.9) and a cover's Armor; a Lethality rating (a huge target).
+      # The target's protection (4.9) and a cover's Armor; the attack's Lethality rating.
       status:
         { type: enum, values: [exposed, cover, huge, fragile, transcendent], default: exposed }
       cover: { type: integer, default: 0, min: 0 }
       lethality: { type: integer, default: 0, min: 0 }
-    results: [taken]
+      # For a creature: a critical hit doubled the amount; what dealt it (a puncturing weapon or a
+      # firearm, electricity, not a weapon: an explosion, a fire); the Lethality roll and the
+      # attack roll some creatures need (0: rolled here).
+      critical: { type: boolean, default: false }
+      source: { type: enum, values: [ordinary, piercing, electric, other], default: ordinary }
+      lethalRoll: { type: integer, default: 0, min: 0, max: 100 }
+      attackRoll: { type: integer, default: 0, min: 0, max: 100 }
+    results: [taken, flickered]
     steps:
+      - id: flicker
+        kind: action
+        when: creature.flicker
+        use: percentile-test
+        params:
+          chance: 'maxCopies(copy.state.rating, copy.item == @creature-skills.flicker)'
+      - id: lroll
+        kind: roll
+        when: creature.present && params.lethality > 0 && params.lethalRoll == 0
+        parts: [{ dice: 1d100 }]
+      - id: aroll
+        kind: roll
+        when: "creature.vsLethal == 'odd-even' && params.lethality > 0 && params.attackRoll == 0"
+        parts: [{ dice: 1d100 }]
       - id: amount
         kind: branch
         cases:
@@ -235,21 +262,76 @@ actions:
             flags:
               armor: >-
                 max(0, (params.ignoreArmor ? 0 : armor.worn) + (params.status == 'cover' ? params.cover : 0)
-                  - params.armorPiercing)
+                  - (creature.unnaturalArmor ? 0 : params.armorPiercing))
               raw: "params.status == 'huge' && params.lethality > 0 ? params.lethality : params.amount"
+              flickered: "has(steps.flicker) && (steps.flicker.result == 'success' || steps.flicker.result == 'critical')"
+              lroll: 'params.lethalRoll > 0 ? params.lethalRoll : has(steps.lroll) ? steps.lroll.total : 0'
+              aroll: 'params.attackRoll > 0 ? params.attackRoll : has(steps.aroll) ? steps.aroll.total : 0'
+      - id: creature
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # The Lethality roll's lesser digit, a 0 as 10.
+              digit: >-
+                min(floor(flags.lroll / 10) % 10 == 0 ? 10 : floor(flags.lroll / 10) % 10,
+                  flags.lroll % 10 == 0 ? 10 : flags.lroll % 10)
+              electric: "params.source == 'electric' && creature.electricityVulnerable"
+              # Ordinary damage: a critical's doubling undone, halved, doubled, then the armor.
+              base: >-
+                ceil(params.amount
+                  / ((params.critical && (creature.organism || creature.physicalResistant)) ? 2 : 1)
+                  / ((!params.critical && creature.physicalResistant) ? 2 : 1)
+                  / ((params.source == 'piercing' && creature.punctureResistant) ? 2 : 1))
+                  * (params.source == 'electric' && creature.electricityVulnerable ? 2 : 1)
+      - id: lethalDamage
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # A Lethal attack on a creature: -1 kills it, else the damage.
+              lethalHit: >-
+                flags.electric || creature.vsLethal == 'normal'
+                  ? (params.lethal ? -1 : max(0, flags.base - flags.armor))
+                : creature.vsLethal == 'susceptible' ? -1
+                : creature.vsLethal == 'immune' ? 0
+                : creature.vsLethal == 'resilient' ? (params.lethal ? params.amount : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'resilient-armor' ? (params.lethal ? max(1, params.amount - flags.armor) : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'highly-resilient' ? (params.lethal ? max(1, params.lethality - flags.armor) : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'weapon-resilient'
+                  ? (params.lethal ? (params.source == 'other' ? -1 : params.lethality) : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'firearm-resilient'
+                  ? (params.lethal ? (params.source == 'piercing' ? max(0, params.amount - flags.armor) : -1) : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'massive' ? (params.lethality < 25 ? 1 : max(1, params.amount - flags.armor))
+                : creature.vsLethal == 'lesser-digit' ? flags.digit
+                : creature.vsLethal == 'star-spawn'
+                  ? (params.lethality < 50 ? 1 : params.lethal ? -1 : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'odd-even'
+                  ? (flags.aroll % 2 == 1 ? 0 : params.lethal ? -1 : max(0, params.amount - flags.armor))
+                : creature.vsLethal == 'non-corporeal'
+                  ? (params.lethality < 15 || flags.lroll % 2 == 1 ? 0 : params.lethality)
+                : (params.lethal ? -1 : max(0, params.amount - flags.armor))
+              # Ordinary damage on a creature: unnatural matter lets 1 HP through at most.
+              ordinaryHit: >-
+                creature.unnaturalMatter && !flags.electric ? min(1, max(0, flags.base - flags.armor))
+                  : max(0, flags.base - flags.armor)
       - id: take
         kind: changes
         changes:
           - type: adjust
             field: hp.damage
             by: >-
-              params.status == 'transcendent' ? 0
+              flags.flickered || params.status == 'transcendent' || creature.transcendent ? 0
+                : creature.present
+                  ? (params.lethality > 0
+                    ? (flags.lethalHit < 0 ? hp.current : min(hp.current, flags.lethalHit))
+                    : min(hp.current, flags.ordinaryHit))
                 : params.status == 'fragile' ? (params.amount > 0 || params.lethal ? hp.current : 0)
                 : params.lethal && params.status == 'exposed' ? hp.current
                 : min(hp.current, max(0, flags.raw - flags.armor))
       - id: result
         kind: outcome
-        result: "'taken'"
+        result: "flags.flickered ? 'flickered' : 'taken'"
         data:
           status: params.status
           armor: flags.armor

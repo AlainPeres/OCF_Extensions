@@ -30,3 +30,7 @@ fields:
     - rituals.erase-memories
     - rituals.open-dimensional-rift
     - rituals.voorish-sign
+  vsLethal: weapon-resilient
+  traits:
+    - unnatural-organism
+    - unnatural-matter

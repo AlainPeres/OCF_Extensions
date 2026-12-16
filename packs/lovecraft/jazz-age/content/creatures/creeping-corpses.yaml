@@ -42,3 +42,6 @@ fields:
     - rituals.inflict-harm
     - rituals.open-dimensional-rift
     - rituals.summon-night-gaunt
+  vsLethal: lesser-digit
+  traits:
+    - unnatural-organism

@@ -4,3 +4,4 @@ fields:
   studySan: 1d6
   activationWp: 1d8
   activationSan: 1d6
+  effect: body-swap

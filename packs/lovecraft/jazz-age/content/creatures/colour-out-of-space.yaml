@@ -26,3 +26,6 @@ fields:
     - natural-attacks.corrosive-touch-1d6
   attackChances:
     - 40
+  vsLethal: immune
+  traits:
+    - transcendent

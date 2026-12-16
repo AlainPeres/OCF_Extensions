@@ -29,3 +29,6 @@ fields:
     - natural-attacks.slam-or-bite-1d4-2
   attackChances:
     - 45
+  vsLethal: resilient-armor
+  traits:
+    - puncture-resistant

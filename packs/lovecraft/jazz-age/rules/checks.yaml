@@ -198,7 +198,7 @@ actions:
                       : params.kind == 'concentration' && disorder.concentrationEpisode ? 5 : 1))
                   + [40, 20, 0, -20, -40][indexOf(['very-easy', 'easy', 'normal', 'hard', 'very-hard'], params.difficulty)]
                   + (state.breakdown ? -20 : 0)
-                  - fatigue.penalty
+                  - fatigue.penalty - creature.lightPenalty
                   + (params.kind == 'long-term' && disorder.longTermEpisode ? -20 : 0)
                   + (params.kind == 'resist'
                     ? (disorder.addicted ? 0 : san.intoxicated == 'sedative' ? 20 : san.intoxicated == 'alcohol' ? 10 : 0)

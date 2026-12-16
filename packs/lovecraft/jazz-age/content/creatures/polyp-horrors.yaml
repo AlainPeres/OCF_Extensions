@@ -31,3 +31,7 @@ fields:
   attackChances:
     - 60
     - 99
+  vsLethal: non-corporeal
+  traits:
+    - unnatural-matter
+    - electricity-vulnerable

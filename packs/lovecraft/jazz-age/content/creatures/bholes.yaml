@@ -28,3 +28,4 @@ fields:
   attackChances:
     - 30
     - 30
+  vsLethal: highly-resilient

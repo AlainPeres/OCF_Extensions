@@ -1,0 +1,245 @@
+# The Mythos's powers on a character (Open Cthulhu Mythos, Open Game Content): the rituals cast
+# on them and a summoned entity's binding. The caster's side is perform-ritual (rituals.yaml): its
+# cost, its Ritual Activation Test and what it does to the caster. A ritual's copy says what it
+# does (its `effect`); these actions play the target's part.
+actions:
+  # Resisting a mind taken over (Dominate Will, Body Swap, Erase Memories): an opposed test of
+  # POW × 5 against the caster's. Body Swap: the POW opposed is POW less the SAN the earlier swaps
+  # took; at 3 or less, no test; each swap costs 0/1D6 SAN. Erase Memories: no test after a
+  # critical Ritual Activation Test. Dominate Will: a win with a critical unmasks the caster, a win
+  # costs 1D6 WP; a loss is 1D10 minutes of control, 1D10 hours if the caster's roll was a critical
+  # or the target's a fumble. Losing to a Deep One's or a dream's call is the same test (its SAN
+  # loss, 1/1D8 helplessness for a Deep One's, is the Game Moderator's).
+  - id: resist-mind-control
+    tags: [mythos]
+    available: '!character.creating'
+    params:
+      source:
+        { type: enum, values: [domination, body-swap, erase-memories, call], default: domination }
+      casterPow: { type: integer, default: 10, min: 0 }
+      # Body Swap: the SAN lost to the earlier swaps by this caster.
+      previousLoss: { type: integer, default: 0, min: 0 }
+      # The caster's Ritual Activation Test was a critical success.
+      casterCritical: { type: boolean, default: false }
+    results: [unmasked, resisted, controlled]
+    steps:
+      - id: pow
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              pow: "params.source == 'body-swap' ? stats.pow - params.previousLoss : stats.pow"
+              free: >-
+                (params.source == 'body-swap' && stats.pow - params.previousLoss <= 3)
+                  || (params.source == 'erase-memories' && params.casterCritical)
+      - id: test
+        kind: action
+        when: '!flags.free'
+        use: opposed-test
+        params:
+          score: 'max(0, flags.pow) * 5'
+          opponentScore: params.casterPow * 5
+          kind: "'resist'"
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              won: "!flags.free && steps.test.result == 'won'"
+              unmasked: "!flags.free && steps.test.result == 'won' && steps.test.data.mine == 'critical'"
+              long: >-
+                params.casterCritical
+                  || (has(steps.test) && (steps.test.data.theirs == 'critical' || steps.test.data.mine == 'fumble'))
+      - id: wpRoll
+        kind: roll
+        when: "params.source == 'domination' && flags.won && !flags.unmasked"
+        parts: [{ dice: 1d6 }]
+      - id: duration
+        kind: roll
+        when: "params.source == 'domination' && !flags.won"
+        parts: [{ dice: 1d10 }]
+      - id: wp
+        kind: changes
+        when: has(steps.wpRoll)
+        changes:
+          - { type: adjust, field: wp.spent, by: 'min(wp.current, steps.wpRoll.total)' }
+      - id: san
+        kind: action
+        when: "params.source == 'body-swap' && !flags.won"
+        use: sanity-test
+        params:
+          success: 0
+          failure: 1d6
+          trauma: "'helplessness'"
+      - id: result
+        kind: outcome
+        result: "flags.unmasked ? 'unmasked' : flags.won ? 'resisted' : 'controlled'"
+        data:
+          minutes: 'has(steps.duration) && !flags.long ? steps.duration.total : 0'
+          hours: 'has(steps.duration) && flags.long ? steps.duration.total : 0'
+          wp: 'has(steps.wpRoll) ? steps.wpRoll.total : 0'
+          pow: flags.pow
+
+  # Struck by Annihilation: a Lethality 10% roll (20% after a critical Ritual Activation Test),
+  # through any armor. Not slain, the target's POW × 5 test sets the damage from the roll's two
+  # dice added as D10s: a failure their sum, a success half of it and 1D4 WP, a critical 1 HP, a
+  # fumble twice the sum; all doubled after a critical activation. Being the target costs 1/1D10 SAN.
+  - id: annihilation-strike
+    tags: [mythos, combat]
+    available: '!character.creating'
+    params:
+      critical: { type: boolean, default: false }
+    results: [slain, harmed]
+    steps:
+      - id: lethality
+        kind: roll
+        parts: [{ dice: 1d100 }]
+      - id: dice
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rating: 'params.critical ? 20 : 10'
+              slain: 'steps.lethality.total <= (params.critical ? 20 : 10)'
+              sum: >-
+                (floor(steps.lethality.total / 10) % 10 == 0 ? 10 : floor(steps.lethality.total / 10) % 10)
+                  + (steps.lethality.total % 10 == 0 ? 10 : steps.lethality.total % 10)
+      - id: pow
+        kind: action
+        when: '!flags.slain'
+        use: percentile-test
+        params:
+          chance: stats.pow * 5
+          kind: "'resist'"
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              damage: >-
+                flags.slain ? hp.current
+                  : min(hp.current, (params.critical ? 2 : 1)
+                    * (steps.pow.result == 'critical' ? 1
+                      : steps.pow.result == 'success' ? floor(flags.sum / 2)
+                      : steps.pow.result == 'fumble' ? 2 * flags.sum : flags.sum))
+      - id: wpRoll
+        kind: roll
+        when: "has(steps.pow) && steps.pow.result == 'success'"
+        parts: [{ dice: 1d4 }]
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: flags.damage }
+          - type: adjust
+            field: wp.spent
+            by: 'has(steps.wpRoll) ? min(wp.current, steps.wpRoll.total) : 0'
+      - id: san
+        kind: action
+        use: sanity-test
+        params:
+          success: 1
+          failure: 1d10
+      - id: result
+        kind: outcome
+        result: "flags.slain ? 'slain' : 'harmed'"
+        data:
+          roll: steps.lethality.total
+          damage: flags.damage
+          wp: 'has(steps.wpRoll) ? steps.wpRoll.total : 0'
+
+  # Inflict Harm on the target: 2 HP per WP sacrificed through a direct link, 1 HP through an
+  # indirect one, doubled after a critical Ritual Activation Test (the first strike only). A CON × 5
+  # test (+20% with skilled medical treatment) halves it (1 HP at least); a critical breaks the
+  # link. Fumbled, or at 2 HP or fewer, the target can't resist anymore.
+  - id: ritual-harm
+    tags: [mythos]
+    available: '!character.creating'
+    params:
+      wp: { type: integer, min: 1 }
+      link: { type: enum, values: [direct, indirect], default: direct }
+      critical: { type: boolean, default: false }
+      treated: { type: boolean, default: false }
+      # A fumbled resistance earlier: the target can't resist anymore.
+      broken: { type: boolean, default: false }
+    results: [link-broken, halved, harmed]
+    steps:
+      - id: base
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              amount: "params.wp * (params.link == 'direct' ? 2 : 1) * (params.critical ? 2 : 1)"
+              resists: '!params.broken && hp.current > 2'
+      - id: con
+        kind: action
+        when: flags.resists
+        use: percentile-test
+        params:
+          chance: 'stats.con * 5 + (params.treated ? 20 : 0)'
+          kind: "'resist'"
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              halved: "has(steps.con) && (steps.con.result == 'success' || steps.con.result == 'critical')"
+              damage: >-
+                min(hp.current, has(steps.con) && (steps.con.result == 'success' || steps.con.result == 'critical')
+                  ? max(1, floor(flags.amount / 2)) : flags.amount)
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: flags.damage }
+      - id: result
+        kind: outcome
+        result: >-
+          has(steps.con) && steps.con.result == 'critical' ? 'link-broken'
+            : flags.halved ? 'halved' : 'harmed'
+        data:
+          damage: flags.damage
+          cannotResist: "!flags.resists || (has(steps.con) && steps.con.result == 'fumble')"
+
+  # Accelerated Healing on the target: as many HP as the caster sacrificed WP (no more than the
+  # damage), a year of age for each.
+  - id: ritual-healing
+    tags: [mythos, health]
+    available: '!character.creating && hp.damage > 0'
+    params:
+      wp: { type: integer, min: 1 }
+    results: [healed]
+    steps:
+      - id: heal
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: '-min(hp.damage, params.wp)' }
+      - id: result
+        kind: outcome
+        result: "'healed'"
+        data:
+          healed: 'min(hp.damage, params.wp)'
+
+  # Binding a summoned entity: an opposed test of POW × 5 against its own, or a point of POW
+  # sacrificed for good, no test (never an avatar of the Crawling Chaos).
+  - id: bind-entity
+    tags: [mythos, ritual]
+    available: '!character.creating'
+    params:
+      entityPow: { type: integer, default: 10, min: 0 }
+      sacrifice: { type: boolean, default: false }
+    results: [bound, free]
+    steps:
+      - id: test
+        kind: action
+        when: '!params.sacrifice'
+        use: opposed-test
+        params:
+          score: stats.pow * 5
+          opponentScore: params.entityPow * 5
+      - id: pow
+        kind: changes
+        when: params.sacrifice
+        changes:
+          - { type: adjust, field: stats.pow, by: -1 }
+      - id: result
+        kind: outcome
+        result: "params.sacrifice || steps.test.result == 'won' ? 'bound' : 'free'"

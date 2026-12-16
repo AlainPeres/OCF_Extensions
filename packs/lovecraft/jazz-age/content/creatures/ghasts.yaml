@@ -29,3 +29,5 @@ fields:
     - natural-attacks.claws-2d8
   attackChances:
     - 50
+  vsLethal: resilient-armor
+  lightSensitivity: strong

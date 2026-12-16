@@ -29,3 +29,4 @@ fields:
     - natural-attacks.bite-2d6-ap3
   attackChances:
     - 60
+  vsLethal: highly-resilient

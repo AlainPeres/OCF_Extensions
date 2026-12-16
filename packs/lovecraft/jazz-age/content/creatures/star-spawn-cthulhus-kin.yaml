@@ -36,3 +36,7 @@ fields:
   attackChances:
     - 75
     - 65
+  vsLethal: star-spawn
+  traits:
+    - unnatural-organism
+    - regeneration

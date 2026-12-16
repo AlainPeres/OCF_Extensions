@@ -28,3 +28,5 @@ fields:
     - natural-attacks.claw-2d6
   attackChances:
     - 40
+  traits:
+    - unnatural-organism

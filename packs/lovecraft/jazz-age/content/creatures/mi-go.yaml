@@ -34,3 +34,8 @@ fields:
   attackChances:
     - 50
     - 50
+  vsLethal: odd-even
+  traits:
+    - unnatural-organism
+    - puncture-resistant
+  lightSensitivity: mild

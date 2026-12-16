@@ -37,3 +37,7 @@ fields:
   attackChances:
     - 60
     - 40
+  vsLethal: resilient-armor
+  traits:
+    - physical-resistant
+  lightSensitivity: normal

@@ -31,3 +31,8 @@ fields:
     - natural-attacks.raking-claws-l15-ap3
   attackChances:
     - 50
+  vsLethal: resilient
+  traits:
+    - unnatural-organism
+    - sunlight-vulnerable
+    - flicker

@@ -5,3 +5,4 @@ fields:
   elaborate: true
   activationWp: 1d8
   activationSan: 1d10
+  effect: annihilation

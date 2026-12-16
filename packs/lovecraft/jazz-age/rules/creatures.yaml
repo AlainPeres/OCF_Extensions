@@ -9,6 +9,94 @@
 # Moderator's to apply.
 fields:
   creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
+  # How Lethal damage affects it (take-damage, combat.yaml), and its traits.
+  creature.vsLethal:
+    type: enum
+    values:
+      [
+        normal,
+        susceptible,
+        resilient,
+        resilient-armor,
+        highly-resilient,
+        weapon-resilient,
+        firearm-resilient,
+        massive,
+        lesser-digit,
+        star-spawn,
+        odd-even,
+        non-corporeal,
+        immune,
+      ]
+    formula: >-
+      ['normal', 'susceptible', 'resilient', 'resilient-armor', 'highly-resilient', 'weapon-resilient', 'firearm-resilient', 'massive', 'lesser-digit', 'star-spawn', 'odd-even', 'non-corporeal', 'immune'][max(0, maxCopies(indexOf(['normal', 'susceptible', 'resilient', 'resilient-armor', 'highly-resilient', 'weapon-resilient', 'firearm-resilient', 'massive', 'lesser-digit', 'star-spawn', 'odd-even', 'non-corporeal', 'immune'], copy.fields.vsLethal), copy.type == 'creature'))]
+  creature.organism:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'unnatural-organism' in copy.fields.traits) > 0",
+    }
+  creature.punctureResistant:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'puncture-resistant' in copy.fields.traits) > 0",
+    }
+  creature.physicalResistant:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'physical-resistant' in copy.fields.traits) > 0",
+    }
+  creature.unnaturalMatter:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'unnatural-matter' in copy.fields.traits) > 0",
+    }
+  creature.unnaturalArmor:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'unnatural-armor' in copy.fields.traits) > 0",
+    }
+  creature.transcendent:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'transcendent' in copy.fields.traits) > 0",
+    }
+  creature.electricityVulnerable:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'electricity-vulnerable' in copy.fields.traits) > 0",
+    }
+  creature.sunlightVulnerable:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'sunlight-vulnerable' in copy.fields.traits) > 0",
+    }
+  creature.regeneration:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'regeneration' in copy.fields.traits) > 0",
+    }
+  creature.flicker:
+    {
+      type: boolean,
+      formula: "countCopies(copy.type == 'creature' && 'flicker' in copy.fields.traits) > 0",
+    }
+  # Its sensitivity to light (none, mild, normal, strong: 0 to 3) and how lit the place is: a
+  # strong one (candlelight hurts) −20% in dim light, −40% lit; a normal one −20% lit, −40% in
+  # bright light; a mild one −20% lit or bright. Every test of the creature takes the penalty.
+  creature.lightSensitivity:
+    type: integer
+    formula: "maxCopies(indexOf(['none', 'mild', 'normal', 'strong'], copy.fields.lightSensitivity), copy.type == 'creature')"
+  creature.light: { type: enum, values: [dark, dim, lit, bright], default: dark, input: true }
+  creature.lightPenalty:
+    type: integer
+    formula: >-
+      creature.lightSensitivity == 3
+        ? (creature.light == 'dim' ? 20 : creature.light == 'dark' ? 0 : 40)
+      : creature.lightSensitivity == 2
+        ? (creature.light == 'lit' ? 20 : creature.light == 'bright' ? 40 : 0)
+      : creature.lightSensitivity == 1
+        ? (creature.light == 'lit' || creature.light == 'bright' ? 20 : 0)
+      : 0
 
 contentTypes:
   creature:
@@ -43,6 +131,32 @@ contentTypes:
       attackChances: { type: list, of: integer, default: [] }
       # The rituals it knows (a variant of a ritual: its own; "Summon Entities (Shoggoth)").
       rituals: { type: list, of: ritual, default: [] }
+      # How Lethal damage affects it, its traits, its sensitivity to light (bestiary-import.mjs
+      # reads them from its entry; take-damage in combat.yaml applies them).
+      vsLethal:
+        {
+          type: enum,
+          values:
+            [
+              normal,
+              susceptible,
+              resilient,
+              resilient-armor,
+              highly-resilient,
+              weapon-resilient,
+              firearm-resilient,
+              massive,
+              lesser-digit,
+              star-spawn,
+              odd-even,
+              non-corporeal,
+              immune,
+            ],
+          default: normal,
+        }
+      # Its traits, among unnatural-organism, puncture-resistant, physical-resistant, unnatural-matter, unnatural-armor, transcendent, electricity-vulnerable, sunlight-vulnerable, regeneration, flicker.
+      traits: { type: list, of: string, unique: true, default: [] }
+      lightSensitivity: { type: enum, values: [none, mild, normal, strong], default: none }
     effectsWhen: '!item.godlike'
     effects:
       - { id: hp, target: hp.max, op: set, value: item.hp }
@@ -136,3 +250,60 @@ actions:
         result: steps.test.result
         data:
           loss: steps.test.data.loss
+
+  # A creature's own abilities, for the Game Moderator: regenerating 1D4 HP a turn; a minute in
+  # sunlight (2D10 damage); a turn inside an Elder Sign's area (1D4 POW and as many WP lost: the
+  # Willpower maximum follows POW, so the POW lost takes the WP with it; at 0 POW or WP, it flees,
+  # is banished or dissolves).
+  - id: regenerate
+    tags: [combat, health]
+    available: 'creature.regeneration && hp.damage > 0'
+    results: [healed]
+    steps:
+      - id: dice
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: heal
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: '-min(hp.damage, steps.dice.total)' }
+      - id: result
+        kind: outcome
+        result: "'healed'"
+        data:
+          healed: 'min(hp.damage, steps.dice.total)'
+  - id: sunlight-minute
+    tags: [combat, health]
+    available: creature.sunlightVulnerable
+    results: [harmed]
+    steps:
+      - id: dice
+        kind: roll
+        parts: [{ dice: 2d10 }]
+      - id: harm
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.damage, by: 'min(hp.current, steps.dice.total)' }
+      - id: result
+        kind: outcome
+        result: "'harmed'"
+        data:
+          damage: 'min(hp.current, steps.dice.total)'
+  - id: elder-sign-turn
+    tags: [combat, mythos]
+    available: creature.present
+    results: [endured, driven-off]
+    steps:
+      - id: dice
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: toll
+        kind: changes
+        changes:
+          - { type: adjust, field: stats.pow, by: '-min(stats.pow, steps.dice.total)' }
+      - id: result
+        kind: outcome
+        result: >-
+          stats.pow <= steps.dice.total || wp.current <= steps.dice.total ? 'driven-off' : 'endured'
+        data:
+          lost: steps.dice.total

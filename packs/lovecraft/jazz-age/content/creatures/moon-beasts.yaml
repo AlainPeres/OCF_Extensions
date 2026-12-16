@@ -31,3 +31,4 @@ fields:
   rituals:
     - rituals.aklo-sabaoth
     - rituals.dominate-will
+  vsLethal: firearm-resilient

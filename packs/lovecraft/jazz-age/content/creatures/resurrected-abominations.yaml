@@ -29,3 +29,7 @@ fields:
     - natural-attacks.slash-bite-1d6-2
   attackChances:
     - 30
+  vsLethal: resilient
+  traits:
+    - unnatural-organism
+    - puncture-resistant

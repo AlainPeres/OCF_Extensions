@@ -36,3 +36,6 @@ fields:
     - rituals.dho-hna-formula
     - rituals.elder-sign
     - rituals.summon-shoggoth
+  vsLethal: highly-resilient
+  traits:
+    - unnatural-organism
