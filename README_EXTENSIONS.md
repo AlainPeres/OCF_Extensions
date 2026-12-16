@@ -1571,6 +1571,35 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   test: its Willpower dice (or as many as the Game Moderator sets), then its SAN loss, without a
   test or as a SAN test where the entry gives two (the Mi-Go brain cylinder's 0/1D4). A cult is its
   text.
+- **`pursuit.yaml`** (3.6): a chase, `start-pursuit` (the character's side, pursuer or quarry, and
+  the wins needed, 1 to 3), `pursuit-test` (an opposed test of the two sides' chances, each with
+  its advantage, +20% or +40%; one side always wins, both failing the lower roll; a critical
+  counts two wins, a fumble two failures; wins cancel out, `pursuit.score`; at the wins needed,
+  escaped, caught up, caught or lost them; seeking an edge, won, +20% to the next roll, +40% on a
+  critical; an attack instead, the other side wins the exchange), `end-pursuit`.
+- **`fatigue.yaml`** (3.7): `exhaustion` (exhausted, −20% to every test, and 1D6 WP; again, 1D6
+  more), `take-stimulant` (the penalty offset for 1D6 or 2D6 hours, no sleep meanwhile, each
+  dose after the first 1D6 WP), `stimulant-wears-off`, `sleep` (a full night: 1D6 WP, none while
+  an addiction goes unfed, exhaustion, sickness and doses gone; after temporary insanity or a new
+  disorder, a SAN test first, +20% sedated, failed the character wakes in terror: no Willpower,
+  still exhausted, sick after a sedative, −20% until a full night's rest).
+- **`downtime.yaml`** (8.2): the personal pursuits, SAN gained up to Recovery SAN, most letting a
+  Bond lapse (−1, picked; `neglect-bond`): `fulfil-responsibilities` (an Individual Bond: a SAN
+  test, the Bond +1D6 up to CHA, +1 on a failure, a critical +1 SAN, a fumble the Bond −1D4 and 1
+  SAN), `replenish-resources` (the check boxes erased), `gain-favour` (a Community Bond: a SAN
+  test, then a D100 above the Bond × 5 raises it by 1, 2 on a critical; a fumble −1D3 and 1 SAN),
+  `back-to-nature` (a SAN test: +1D4, 4 on a critical, +1 on a failure, −1D4 on a fumble),
+  `new-bond` (CHA × 5: an Individual Bond at half CHA or a Community Bond at half the Resources
+  rating, another Bond strained, −1D4 or −1), `therapy` (the listener's Psychoanalyze, halved if
+  the account sounds delusional; truthful +1D6 SAN, 6 on a critical, else 1D4, 4; a fumble −1;
+  talking it out, two rolls that must both succeed, +1D3 or 1D2; a critical, two talking it out,
+  cures a disorder picked, marked `cured`, with a Bond with the listener, half CHA or +1D4, and
+  another Bond strained; a cured disorder has no episodes and comes back if the SAN test fails
+  when the next disorder is gained), `train-skill` on a skill's copy (a failed test +3D6%, 99 at
+  most; a skill at 0% with no base needs a trainer; never Unnatural) and `train-stat` (a failed
+  test × 5, +1, 18 at most), `personal-motivation` (a SAN test: +1, 1D4 on a critical, −1 on a
+  fumble). Exhaustion and a sedative's sickness weigh on every test (`fatigue.penalty`,
+  `checks.yaml`); temporary insanity and a new disorder make the next sleep need a SAN test.
 - **`display.yaml`**, **`identity.yaml`**, **`tags.yaml`**: the sheet's field and action groups,
   the free text (name, age, home, motivations, disorders, equipment), the tags.
 
@@ -1617,12 +1646,13 @@ learned the Elder Sign.
 
 ### Not yet modelled
 
-Pursuits, exhaustion and sleeplessness, the stun's and the double shot's effects (the outcome
-flags them), selective fire's modes (a weapon has one Lethality), suppression (named by the SRD,
-not described), fear in combat, the other threats (poison, falls, fire…), exhaustion after
-fleeing (the outcome says it), the episodes the Game Moderator plays out (amnesia, paranoia,
-fugue…), permanent insanity's forms, sedatives' addiction, Community Bond trade-ins at creation, downtime,
-Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
+The stun's and the double shot's effects (the outcome flags them), selective fire's modes (a
+weapon has one Lethality), suppression (named by the SRD, not described), combat during a chase
+(its attacks are the combat actions), fear in combat, the other threats (poison, falls, fire…),
+exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the episodes the Game
+Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
+sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
+trade-ins at creation, skill improvement checks from failures (2.10.4), Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
 creatures' special abilities (their text).
 
 ## The Jazz Age sheet
@@ -1667,8 +1697,17 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     lethal; the protection: exposed, behind cover with its Armor, huge with a Lethality, fragile,
     transcendent), a structure or a vehicle damaged, and damage dealt without a weapon on the
     sheet; the log leaves out the flags that are off; healing, recuperating, Willpower spent
-    and regained;
+    and regained; exhaustion, a stimulant (common or hard) and its wearing off, a full night's
+    sleep (sedated or not);
+  - pursuit: the side and the wins needed, Start, the chase's state (ahead, behind, the edge),
+    the skill to roll (Athletics first), both sides' advantages and the other side's chance, the
+    exchange (chase, seek an edge, attack instead), Chase roll, End;
   - the skills above 0%, best first (a click: a test); the Bonds, ±1;
+  - downtime: the Bond it is about (Fulfil responsibilities, Gain favour), Back to nature,
+    Personal motivation, Replenish Resources, a New Bond (named, community or not), Train a skill
+    (with a trainer) or a stat, Therapy (the listener's Psychoanalyze and name, talking it out,
+    the truth, taken for delusions); the Bond that lapses is asked for; badges for exhaustion, a
+    stimulant, a sedative's sickness and a sleep that needs a SAN test;
   - the rituals known, their costs and text, Perform (Willpower or POW sacrificed, abandon or
     force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
     sheet first);
