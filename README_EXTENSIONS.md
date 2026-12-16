@@ -1568,9 +1568,27 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
     unnatural armor (no armor piercing), transcendent (unharmed), electricity doubled, and Flicker
     (a test of the creature's skill first: a success, unaffected; the result `flickered`).
   - **Abilities:** `regenerate` (1D4 HP), `sunlight-minute` (2D10), `elder-sign-turn` (1D4 POW, the
-    Willpower with it; driven off at 0).
+    Willpower with it; driven off at 0), `feast-on-corpses` (a Ghoul's 1D4 HP a day). The traits
+    `feast`, `frenzy` (`attack` takes `frenzy`, −20%: a Moon Beast's two attacks) and `swift` (a
+    very fast target that dodges firearms, for the attacker's movement option) are read too.
   - **Light:** `creature.light` (darkness to bright light) gives the light-sensitive (mild, normal,
     strong) a penalty on every test (`creature.lightPenalty`, −20% or −40%).
+- **`conditions.yaml`**: conditions in combat (4.1, 4.2.2) and what creatures inflict.
+  - **The conditions:** prone, pinned, held (a Ghoul worrying, a Shoggoth engulfing), stunned,
+    paralyzed, −20% for a few turns after a paralysis (`condition.penalty`, on every test), a
+    venom's turns to its onset, a coma, a blighted place.
+  - **`creature-hit`:** a creature's hit beyond its damage: knocked down, pinned, worried, engulfed
+    (dodged: unaffected), a Leng Spider's venom (stunned, onset in 1D6 turns), a Mi-Go lightning
+    gun's paralysis, The Colour's corrosive touch (1D6 HP and WP).
+  - **`condition-turn`:** a hold's toll (1D4 HP; engulfed, 1D6 SAN too), a CON × 5 test against a
+    stun, another against a paralysis (then −20% for 1D20 turns), and the venom's onset (a CON × 5
+    test, failed: a coma).
+  - **Getting free:** `escape` (4.1.6: STR × 5 or Unarmed Combat, the better, opposed by the
+    holder's chance), `stand-up`, `clear-conditions` (the fight over).
+  - **Stun:** `take-damage` stuns after a stun attack (`stun`) or a hit taking half the current HP
+    (4.2.2); electricity goes through the armor worn.
+  - **The Colour's blight** (`set-blight`, `blight-week`: 1D4 SAN): no HP from `recuperate`, 1D4 WP
+    at most from a night's sleep.
 - **`mythos.yaml`**: the Mythos's powers on a character, the target's part of the rituals:
   - `resist-mind-control`: Dominate Will, Body Swap, Erase Memories or a call; an opposed POW × 5
     test. Body Swap opposes POW less the SAN the earlier swaps took (no test at 3 or less) and
@@ -1705,7 +1723,7 @@ learned the Elder Sign.
 
 ### Not yet modelled
 
-The stun's and the double shot's effects (the outcome flags them), selective fire's modes (a
+The double shot's effect (the outcome flags it), selective fire's modes (a
 weapon has one Lethality), suppression (named by the SRD, not described), combat during a chase
 (its attacks are the combat actions), fear in combat, the other threats (poison, falls, fire…),
 exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the episodes the Game
@@ -1716,9 +1734,10 @@ end, `study-tome`), the tomes' and artifacts' effects but those above (the knowl
 the Nameless Book's ritual activating by itself, the Liber Damnatus' shadow, the Jade Amulet's
 Hound, the Trapezohedron's and the Silver Key's gates: their text), the rituals with no `effect` (Aklo Sabaoth,
 the Elixir of Life…), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
-form, Inflict Harm's later turns or days (each one a new `ritual-harm`), and the creatures'
-abilities but Lethal resistance, the traits above, regeneration, sunlight, the Elder Sign and
-light (venom, grapples, engulfing, flight, the Mi-Go's lightning gun: their text).
+form, Inflict Harm's later turns or days (each one a new `ritual-harm`), the pinned target's +20%
+(the attack's "target still"), and the creatures' abilities that are only story (flight,
+telepathy, shape shifting, invisibility, camouflage, a Moon Beast's leap, a Leng Spider's eggs,
+The Colour's growth and aging, the Hound's curse: their text).
 
 ## The Jazz Age sheet
 
@@ -1774,9 +1793,12 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     the truth, taken for delusions); the Bond that lapses is asked for; badges for exhaustion, a
     stimulant, a sedative's sickness and a sleep that needs a SAN test;
   - a creature: its resistance to Lethal damage and traits, the light (its penalty), Regenerate,
-    A minute in sunlight, A turn inside an Elder Sign; damage taken also takes its source
+    A minute in sunlight, A turn inside an Elder Sign, Feast on corpses; damage taken also takes
+    a stun attack and its source
     (puncturing, electricity, not a weapon), a critical hit and the Lethality and attack rolls (0:
-    rolled);
+    rolled); the attack's frenzy; Conditions: Hit by a creature (the effect, dodged), A turn under
+    the conditions, Escape (the holder's chance), Stand up, Conditions over; the conditions as
+    badges; under Exhaustion and sleep, the blighted place and A week in the blight;
   - the rituals known, their costs, their effect and text, Perform (Willpower or POW sacrificed, abandon or
     force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
     sheet first); the Mythos powers on the character: Resist a mind taken over (the source, the
