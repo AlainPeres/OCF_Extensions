@@ -63,6 +63,10 @@ constraints:
 fields:
   # Dazed (Daze, a fit of dementia): -I for these rounds, and trouble remembering them.
   psi.dazed: { type: integer, input: true, default: 0, min: 0 }
+  # The mind held by an Influence effect not resisted: a suggestion (an order with no direct
+  # harm to the target) or a domination, both while the psion concentrates; the psion's R.
+  psi.mindHeld: { type: enum, values: [none, suggestion, domination], input: true, default: none }
+  psi.mindHeldR: { type: integer, input: true, default: 0, min: 0 }
   # The lasting effects (copies of their effects): all, and those kept by concentration.
   psi.active: { type: integer, formula: "countCopies(copy.type == 'psiEffect')" }
   # A null field of the psion's own that affects them (-II to any psionic activity).
@@ -416,6 +420,103 @@ actions:
         kind: outcome
         result: "'dazed'"
         data: { rounds: 'max(psi.dazed, params.rounds)' }
+
+  # Held by a suggestion or a domination not resisted (Influence), with the psion's R.
+  - id: psi-mind-held
+    tags: [psi, health]
+    params:
+      kind: { type: enum, values: [suggestion, domination], default: suggestion }
+      degree: { type: integer, default: 1, min: 1 }
+    results: [mind-held]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: psi.mindHeld, value: params.kind }
+          - { type: set, field: psi.mindHeldR, value: params.degree }
+      - id: result
+        kind: outcome
+        result: "'mind-held'"
+        data: { kind: params.kind, degree: params.degree }
+
+  # A dominated character given an order perceived as suicidal rolls Mental Resistance again at
+  # +I: a degree at least the psion's R (and I) frees them.
+  - id: psi-break-free
+    tags: [psi, check]
+    available: "psi.mindHeld == 'domination'"
+    params:
+      modifier: { type: integer, default: 0 }
+    results: [freed, still-held]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          {
+            score: 'chars.wil + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.mental-resistance)',
+            modifier: params.modifier + 1,
+          }
+      - id: free
+        kind: changes
+        changes:
+          - type: set
+            when: steps.roll.data.degree >= max(1, psi.mindHeldR)
+            field: psi.mindHeld
+            value: "'none'"
+          - type: set
+            when: steps.roll.data.degree >= max(1, psi.mindHeldR)
+            field: psi.mindHeldR
+            value: 0
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= max(1, psi.mindHeldR) ? 'freed' : 'still-held'"
+        data: { degree: steps.roll.data.degree, against: 'max(1, psi.mindHeldR)' }
+
+  # The psion stops concentrating (or the effect is broken): the mind is free again.
+  - id: psi-mind-released
+    tags: [psi, health]
+    available: "psi.mindHeld != 'none'"
+    results: [released]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: psi.mindHeld, value: "'none'" }
+          - { type: set, field: psi.mindHeldR, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'released'"
+
+  # Hypnosis's changed behavior, at a new request: a roll under the Hypnosis skill (the Influence
+  # power's total) at -I per request already made, opposed by the target's Mental Resistance when
+  # they perceive the behavior harms them; a failure and the behavior is no longer changed.
+  - id: hypnosis-request
+    tags: [psi, check]
+    params:
+      score: { type: integer }
+      requests: { type: integer, default: 1, min: 1 }
+      opponentScore: { type: integer, default: 0, min: 0 }
+      modifier: { type: integer, default: 0 }
+    results: [holds, lapsed]
+    steps:
+      - id: mine
+        kind: action
+        use: degree-roll
+        params: { score: params.score, modifier: params.modifier - params.requests }
+      - id: theirs
+        kind: action
+        when: params.opponentScore > 0
+        use: degree-roll
+        params: { score: params.opponentScore }
+      - id: result
+        kind: outcome
+        result: >-
+          steps.mine.data.degree >= 1 && (!has(steps.theirs) || steps.mine.data.degree > steps.theirs.data.degree)
+            ? 'holds' : 'lapsed'
+        data:
+          degree: steps.mine.data.degree
+          opponentDegree: 'has(steps.theirs) ? steps.theirs.data.degree : 0'
+          requests: params.requests
 
   # Defending against a direct psionic attack (section 2.8), as a defensive action: a parry with
   # any psionic power held, or a Mental Barrier effect (Psi wall +I, Rebound 0: sent back,

@@ -107,3 +107,27 @@ fields.psi.dazed.name: Dazed (rounds at -I)
 actions.psi-dazed.name: Dazed
 actions.psi-dazed.params.rounds.name: Rounds (the effect's R)
 actions.psi-dazed.results.dazed.name: Dazed
+fields.psi.mindHeld.name: Mind held
+fields.psi.mindHeld.values.none.name: Free
+fields.psi.mindHeld.values.suggestion.name: Under a suggestion
+fields.psi.mindHeld.values.domination.name: Dominated
+fields.psi.mindHeldR.name: The psion's R
+actions.psi-mind-held.name: Mind held
+actions.psi-mind-held.params.kind.name: By
+actions.psi-mind-held.params.kind.values.suggestion.name: A suggestion
+actions.psi-mind-held.params.kind.values.domination.name: A domination
+actions.psi-mind-held.params.degree.name: The psion's R
+actions.psi-mind-held.results.mind-held.name: Held
+actions.psi-break-free.name: Break free (a suicidal order, +I)
+actions.psi-break-free.params.modifier.name: Modifier
+actions.psi-break-free.results.freed.name: Freed
+actions.psi-break-free.results.still-held.name: Still dominated
+actions.psi-mind-released.name: Released
+actions.psi-mind-released.results.released.name: Released
+actions.hypnosis-request.name: A new request (Hypnosis)
+actions.hypnosis-request.params.score.name: The Influence power's total
+actions.hypnosis-request.params.requests.name: Requests made (-I each)
+actions.hypnosis-request.params.opponentScore.name: "The target's Mental Resistance (if it harms them; 0: none)"
+actions.hypnosis-request.params.modifier.name: Modifier
+actions.hypnosis-request.results.holds.name: The behavior holds
+actions.hypnosis-request.results.lapsed.name: No longer changed
