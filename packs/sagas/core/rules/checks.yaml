@@ -115,6 +115,19 @@ situational:
     type: boolean
     default: false
     rolls: [check]
+  # A weapon sized for a bigger wielder (section 7.4's table): x2 human +I, x4 +II, x8 +III.
+  - id: weaponSize2
+    type: boolean
+    default: false
+    rolls: [check]
+  - id: weaponSize4
+    type: boolean
+    default: false
+    rolls: [check]
+  - id: weaponSize8
+    type: boolean
+    default: false
+    rolls: [check]
   - id: parryLargerWeapon
     type: boolean
     default: false
@@ -168,7 +181,7 @@ actions:
           - when: true
             flags:
               score: params.score
-              modifier: "params.modifier + [4, 2, 1, 0, -1, -2, -3, -4, -8][indexOf(['obvious', 'very-easy', 'easy', 'normal', 'difficult', 'very-difficult', 'extremely-difficult', 'almost-impossible', 'theoretically-impossible'], params.difficulty)] + (situational.attackInBack ? 1 : 0) + (situational.surprise ? 1 : 0) + (situational.calledShot ? -1 : 0) + (situational.secondaryHand ? -1 : 0) + (situational.prone ? -1 : 0) + (situational.opponentBehind ? -1 : 0) + (situational.helpless ? 4 : 0) + (situational.strengthBelowMinimum ? -1 : 0) + (situational.aim ? 1 : 0) + (situational.singleTargetBurst ? 1 : 0) + (situational.pointBlank ? 1 : 0) + (situational.charging ? -1 : 0) + (situational.invisibleMelee ? -1 : 0) + (situational.invisibleRanged ? -2 : 0) + (situational.defendInvisible ? -1 : 0) + (situational.rangeShort ? 1 : 0) + (situational.rangeLong ? -1 : 0) + (situational.rangeExtreme ? -2 : 0) + (situational.concealed ? -1 : 0) + (situational.concealedMostly ? -2 : 0) + (situational.shotgun ? 1 : 0) + (situational.moveBy ? -1 : 0) + (situational.stunBlunt ? -1 : 0) + (situational.stunEdged ? -2 : 0) + (situational.parryBareHands ? -1 : 0) + (situational.parryLargerWeapon ? -1 : 0) + (situational.parryFastMissile ? -1 : 0) + (situational.parryStrongCreature ? -2 : 0) + (situational.shieldContact ? shield.contact : 0) + (situational.shieldMissile ? shield.missile : 0)"
+              modifier: "params.modifier + [4, 2, 1, 0, -1, -2, -3, -4, -8][indexOf(['obvious', 'very-easy', 'easy', 'normal', 'difficult', 'very-difficult', 'extremely-difficult', 'almost-impossible', 'theoretically-impossible'], params.difficulty)] + (situational.attackInBack ? 1 : 0) + (situational.surprise ? 1 : 0) + (situational.calledShot ? -1 : 0) + (situational.secondaryHand ? -1 : 0) + (situational.prone ? -1 : 0) + (situational.opponentBehind ? -1 : 0) + (situational.helpless ? 4 : 0) + (situational.strengthBelowMinimum ? -1 : 0) + (situational.aim ? 1 : 0) + (situational.singleTargetBurst ? 1 : 0) + (situational.pointBlank ? 1 : 0) + (situational.charging ? -1 : 0) + (situational.invisibleMelee ? -1 : 0) + (situational.invisibleRanged ? -2 : 0) + (situational.defendInvisible ? -1 : 0) + (situational.rangeShort ? 1 : 0) + (situational.rangeLong ? -1 : 0) + (situational.rangeExtreme ? -2 : 0) + (situational.concealed ? -1 : 0) + (situational.concealedMostly ? -2 : 0) + (situational.shotgun ? 1 : 0) + (situational.moveBy ? -1 : 0) + (situational.stunBlunt ? -1 : 0) + (situational.stunEdged ? -2 : 0) + (situational.parryBareHands ? -1 : 0) + (situational.parryLargerWeapon ? -1 : 0) + (situational.weaponSize2 ? 1 : 0) + (situational.weaponSize4 ? 2 : 0) + (situational.weaponSize8 ? 3 : 0) + (situational.parryFastMissile ? -1 : 0) + (situational.parryStrongCreature ? -2 : 0) + (situational.shieldContact ? shield.contact : 0) + (situational.shieldMissile ? shield.missile : 0)"
       - id: check
         kind: roll
         tags: [check]
@@ -314,7 +327,9 @@ actions:
   # the weapon's maximum effect dice (DMAX; 0 for no limit). Extra dice, within the DMAX too: one
   # per burst fired at the target (automatic weapons) or per bullet beyond the first
   # (semi-automatic, 3 at most). A charge (7.2) adds twice the Speed bonus to the Strength bonus,
-  # the two together limited to the Maximum Impact Bonus.
+  # the two together limited to the Maximum Impact Bonus; on a mount (mountSpeed above 0), twice
+  # the bonus of the mount's speed on the TU instead. A creature charging with its body (a mount
+  # too) takes half the damage it deals (bodyCharge).
   - id: damage
     tags: [damage]
     params:
@@ -324,6 +339,8 @@ actions:
       dmax: { type: integer, default: 0, min: 0 }
       extraDice: { type: integer, default: 0, min: 0 }
       charge: { type: boolean, default: false }
+      mountSpeed: { type: integer, default: 0, min: 0 }
+      bodyCharge: { type: boolean, default: false }
     results: [dealt]
     steps:
       - id: count
@@ -332,7 +349,13 @@ actions:
           - when: true
             flags:
               dice: 'params.dmax > 0 ? min(params.degree + params.extraDice, params.dmax) : params.degree + params.extraDice'
-              strength: 'params.melee ? (params.charge ? min(impact.max, bonus.str + 2 * bonus.spd) : bonus.str) : 0'
+              speed: 'params.mountSpeed > 0 ? (min(params.mountSpeed, 40) <= 4 ? 2 * min(params.mountSpeed, 40) - 10 : min(params.mountSpeed, 40) <= 20 ? floor(min(params.mountSpeed, 40) / 2) - 2 : min(params.mountSpeed, 40) == 21 ? 9 : min(params.mountSpeed, 40) <= 28 ? 12 + 3 * (min(params.mountSpeed, 40) - 22) : 35 + 5 * (min(params.mountSpeed, 40) - 29)) : bonus.spd'
+      - id: strength
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              strength: 'params.melee ? (params.charge ? min(impact.max, bonus.str + 2 * flags.speed) : bonus.str) : 0'
       - id: roll
         kind: roll
         tags: [damage]
@@ -346,6 +369,8 @@ actions:
         data:
           damage: steps.roll.total
           dice: flags.dice
+          mounted: 'params.charge && params.mountSpeed > 0'
+          backlash: 'params.charge && params.bodyCharge ? floor(steps.roll.total / 2) : 0'
 
   # Physical or psychical damage, as injury or as stun. Physical damage is first reduced by the
   # armor's protection (its bullet protection against bullets or impact, when higher), halved for

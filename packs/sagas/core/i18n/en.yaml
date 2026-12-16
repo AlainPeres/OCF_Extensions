@@ -659,6 +659,8 @@ actions.damage-structure.results.disabled.name: Out of use (shock)
 actions.damage-structure.results.damaged.name: Damaged
 actions.damage-structure.results.unharmed.name: Unharmed
 actions.damage.params.charge.name: Charge (+2 x Speed bonus, up to the Maximum Impact Bonus)
+actions.damage.params.mountSpeed.name: "The mount's speed (a mounted charge; 0 on foot)"
+actions.damage.params.bodyCharge.name: Charging with the body (takes half the damage dealt)
 actions.damage.params.extraDice.name: Extra dice (bursts, or bullets beyond the first)
 actions.skill-check.params.help1.name: First helper's skill total (adds half)
 actions.skill-check.params.help2.name: Second helper's skill total (adds a quarter)
@@ -717,6 +719,9 @@ situational.stunBlunt.name: 'Stun instead of injury, blunt weapon [-1]'
 situational.stunEdged.name: 'Stun instead of injury, other weapon [-2]'
 situational.parryBareHands.name: 'Parry a weapon bare-handed [-1]'
 situational.parryLargerWeapon.name: 'Parry a larger weapon [-1]'
+situational.weaponSize2.name: 'Weapon of a size x2 human [+1]'
+situational.weaponSize4.name: 'Weapon of a size x4 human [+2]'
+situational.weaponSize8.name: 'Weapon of a size x8 human [+3]'
 situational.parryFastMissile.name: 'Parry a fast missile [-1]'
 situational.parryStrongCreature.name: 'Parry a much stronger opponent (Strength +10) [-2]'
 situational.shieldContact.name: 'Parry with the shield, contact attack [+shield]'
