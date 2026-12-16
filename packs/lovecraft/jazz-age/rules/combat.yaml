@@ -135,6 +135,17 @@ actions:
             (params.chance >= 0 ? params.chance : maxCopies(copy.state.rating, copy.item == params.skill))
               + flags.bonus - flags.penalty
           difficulty: params.difficulty
+      # Experience (2.10.4): the attack's skill, failed, gets a check (skills.yaml).
+      - id: experience
+        kind: changes
+        when: >-
+          !creature.present && params.skill != @skills.unnatural
+            && (steps.roll.result == 'failure' || steps.roll.result == 'fumble')
+        changes:
+          - type: setState
+            copies: { type: skill, where: 'item.id == params.skill && self.rating >= 1' }
+            key: checked
+            value: true
       - id: result
         kind: outcome
         # A surprise attack or a head shot: any success is a critical hit.

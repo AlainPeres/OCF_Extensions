@@ -18,6 +18,8 @@ contentTypes:
     state:
       rating: { type: integer, default: item.base, min: 0, max: 99 }
       specialty: { type: string, default: '' }
+      # Marked by a failed use (2.10.4): it improves at the end of the session.
+      checked: { type: boolean, default: false }
     computed:
       total: { type: integer, formula: self.rating }
     actions:
@@ -27,6 +29,11 @@ contentTypes:
           score: self.rating
       - use: name-specialty
         available: item.typed
+      # A check put or erased by hand: a failure without a roll, a test the app didn't run.
+      - use: mark-skill
+        available: '!creature.present && item.id != @skills.unnatural && (self.checked || self.rating >= 1)'
+      - use: improve-checked
+        available: self.checked
       # Downtime (8.2.8): Unnatural can't be trained.
       - use: train-skill
         available: '!character.creating && item.id != @skills.unnatural && !creature.present'
@@ -56,6 +63,46 @@ actions:
       - id: result
         kind: outcome
         result: "'named'"
+
+  # Experience (2.10.4): a skill at 1% or more (Unnatural aside) used and failed gets a check;
+  # at the end of the session each checked skill gains 1D4 points and loses its check
+  # (improve-checked). The checks are put by skill-test and attack (checks.yaml, combat.yaml); this one puts or erases one by
+  # hand, for a task failed without a roll because it needs more skill.
+  - id: mark-skill
+    tags: [skill]
+    results: [checked, unchecked]
+    steps:
+      - id: mark
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: checked, value: '!self.checked' }
+      - id: result
+        kind: outcome
+        result: "self.checked ? 'unchecked' : 'checked'"
+
+  # The end of a game session (2.10.4): a checked skill gains 1D4 points (99% at most) and loses its
+  # check. One run per checked copy, each with its own die: the app runs it on each.
+  - id: improve-checked
+    tags: [skill]
+    results: [improved]
+    steps:
+      - id: gain
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: improve
+        kind: changes
+        changes:
+          - type: setState
+            entry: self
+            key: rating
+            value: 'min(99, self.rating + steps.gain.total)'
+          - { type: setState, entry: self, key: checked, value: false }
+      - id: result
+        kind: outcome
+        result: "'improved'"
+        data:
+          gain: steps.gain.total
+          rating: 'min(99, self.rating + steps.gain.total)'
 
   # Another specialty of a typed skill (a second language…): a new copy at the base rating.
   - id: learn-specialty

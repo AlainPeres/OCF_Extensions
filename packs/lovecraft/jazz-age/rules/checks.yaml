@@ -41,6 +41,14 @@ actions:
               && (item.id == @skills.alertness || item.id == @skills.search) ? 20 : 0)
           difficulty: params.difficulty
           kind: params.kind
+      # Experience (2.10.4): a skill used and failed gets a check (skills.yaml).
+      - id: experience
+        kind: changes
+        when: >-
+          has(item.id) && !creature.present && item.id != @skills.unnatural && self.rating >= 1
+            && (steps.roll.result == 'failure' || steps.roll.result == 'fumble')
+        changes:
+          - { type: setState, entry: self, key: checked, value: true }
       - id: result
         kind: outcome
         result: steps.roll.result
