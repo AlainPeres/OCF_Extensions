@@ -1630,6 +1630,11 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
     critical; CON × 5 (+20% treated) halves it, a critical breaks the link.
   - `ritual-healing`: HP up to the WP, a year of age each; `bind-entity`: an opposed POW × 5 test or
     1 POW sacrificed; `brain-cylinder`: a consciousness carried off, 1D4/1D8 SAN.
+  - `reanimated`: brought back by the Elixir of Life, 1D8/1D20 SAN; `ancestral-bond` (Forge
+    Ancestral Bond), on the descendant come of age: an Individual Bond with the ancestor at half
+    its CHA; `rift-dissociation` (the Open Dimensional Rift used often): a Luck roll, failed, an
+    entity of the rift shadows the character (`mythos.haunted`); `mythos-clear` lifts it, or the
+    mark of Aklo Sabaoth (`mythos.marked`), when the Game Moderator says.
 - **`rituals.yaml`**: the `ritual` type, a ritual learned a copy. `learn-ritual` (after the time
   of study): a SAN test that must fail to learn it, then the study's SAN loss (a success costs
   nothing and teaches nothing); an Elaborate ritual (months or years of study) adds 1% to
@@ -1639,10 +1644,19 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   critical success, matching digits under it a fumble), on a failure abandon (half the points
   back) or force it (1 POW), then the SAN loss (the ritual's, or the one the Game Moderator sets
   for a failure), with the Breaking Point. Each ritual names its `effect` (healing, annihilation,
-  banish, body swap, domination, ward, erase memories, harm, unnatural, summon, or none: the Game
-  Moderator's). On the caster, `perform-ritual` plays its part: Music of the Spheres adds the SAN
-  lost to Unnatural; a fumbled Inflict Harm costs as many HP as the WP invested; a fumbled
-  Annihilation strikes the caster. The target's part is `mythos.yaml`'s.
+  banish, body swap, domination, ward, erase memories, harm, unnatural, summon, contact, vision,
+  reanimate, resurrect, ancestral, rift, reveal, prolong, foresight, koth). On the caster,
+  `perform-ritual` plays its part: Music of the Spheres adds the SAN lost to Unnatural; a fumbled
+  Inflict Harm costs as many HP as the WP invested; a fumbled Annihilation strikes the caster;
+  Aklo Sabaoth invoked marks the caster for good; See Through the Ages fumbled brings nightmares
+  (the next sleep needs a SAN test), a critical lets the caster pick the moment (in the
+  outcome). Its costs follow the options: the Dho-Hna Formula by distance (1D4, 1D6 or 1D10 WP;
+  a journey twice the WP and 1D10 SAN, a gaze 1D4, 1D6 at another world), the Sign of Koth
+  against every kind (2D6 WP, 1D6 SAN), Essential Saltes reversed (1D4 SAN), Prolong Life with a
+  human (1D10 SAN), the SAN doubled for kin or an Individual Bond. Prolong Life's outcome gives
+  the life gained (an animal, a month per 10 HP; a human, a year per 10 years left; doubled on a
+  critical) or lost to a fumble; the Powder of Ibn-Ghazi's and the Voorish Sign's, the turns the
+  invisible is seen (10, 1). The target's part is `mythos.yaml`'s.
 - **`lore.yaml`**: the `tome`, `artifact` and `cult` types. Researching the Mythos (9.1): before
   its study, a tome needs an Immersion test (`immersion-test` on its copy; `account-immersion`
   for another account, its potential Unnatural gain given): Unnatural × 10, less 0, 10, 20, 30 or
@@ -1772,8 +1786,10 @@ trade-ins at creation, the experience check after an opposed test from the heade
 skill: check it by hand), the time a Mythos account's study takes (the Game Moderator's), the
 tomes' and artifacts' effects but those above (the knowledge they give,
 the Nameless Book's ritual activating by itself, the Liber Damnatus' shadow, the Jade Amulet's
-Hound, the Trapezohedron's and the Silver Key's gates: their text), the rituals with no `effect` (Aklo Sabaoth,
-the Elixir of Life…), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
+Hound, the Trapezohedron's and the Silver Key's gates: their text), what the rituals' visions, contacts,
+journeys and the raised dead bring (the Game Moderator's: Aklo Sabaoth's truths, the Dho-Hna
+Formula's or the rift's destinations and the POW they may take, the Essential Saltes' raised, the
+Voorish Sign's other uses), Prolong Life's years on the age (the age is text), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
 form, Inflict Harm's later turns or days (each one a new `ritual-harm`), the pinned target's +20%
 (the attack's "target still"), and the creatures' abilities that are only story (flight,
 telepathy, shape shifting, invisibility, camouflage, a Moon Beast's leap, a Leng Spider's eggs,
@@ -1851,8 +1867,11 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     give) and the Research reward (a skill's copy, its points); the Mythos powers on the character: Resist a mind taken over (the source, the
     caster's POW, the SAN lost to earlier swaps, a critical activation), Struck by Annihilation,
     Harmed by a ritual (WP, link, critical, treated, no longer resisting), Healed by a ritual,
-    Bind a summoned entity (its POW, or 1 POW sacrificed), Carried off in a brain cylinder; the
-    Great Race's apparatus among the sources of a mind taken over;
+    Bind a summoned entity (its POW, or 1 POW sacrificed), Carried off in a brain cylinder,
+    Reanimated by the Elixir of Life, Unmoored in time, the rift's entity gone, Aklo Sabaoth's
+    mark lifted, a Bond with the ancestor (its name and CHA); a ritual's own options on its row
+    (Dho-Hna's distance and journey, Koth's every kind, Saltes reversed, Prolong Life's sacrifice,
+    its HP or years, kin or a Bond); the marks as badges; the Great Race's apparatus among the sources of a mind taken over;
   - armor, tomes (their immersion, the Immersion test until it is taken, Study, the other version, a glimpse unsigned; the pick of the skill raised;
     what the study gives and what follows; "Lost control: devouring things?" once the
     Necronomicon is studied) and artifacts (Use, as an initiate; A night near it, the Sanity
