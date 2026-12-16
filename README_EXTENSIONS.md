@@ -1468,7 +1468,19 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 - **`combat.yaml`**: weapons (skill, damage dice or Lethality, the damage bonus, armor piercing) and
   armor; `attack` (the weapon's skill), `damage` (dice and bonus, or a Lethality roll whose failure
   deals the two dice's sum; doubled by a critical), `take-damage` (the best armor worn, less armor
-  piercing). Bare hands and feet are a standard copy of every archetype, so of every character (a
+  piercing). The combat options (4.2.2) are the attack's params: aimed, a sight, point-blank, an
+  explosive's Kill Radius, a target still, surprise (+20% each, at most +40%); range, visibility,
+  the target's movement and the attacker's condition (−20% or −40% each); a called shot past cover
+  or armor (−20% or −40%, `ignoresBodyArmor`) and the optional shots: double (−20%,
+  `secondRoll`), stun (−20%, `stuns`), flesh wound (−40%, `halfDamage`: `damage` with `half`,
+  rounded up) and head shot (−40%). A success by surprise or a head shot is a critical hit. The
+  outcome gives the modifier in all. `damage`'s lethal outcome gives the dice's sum too, and both
+  outcomes the Lethality. `take-damage` takes the target's protection (4.9): exposed, behind cover
+  (the cover's Armor added to the armor worn; a lethal hit deals its dice's sum instead of killing),
+  huge (a Lethality rating deals itself as damage), fragile (any damage, or a lethal hit, drops it to 0) or transcendent (unharmed). `damage-object` damages a structure or a vehicle (4.7): its Hit
+  Points and Armor, a Lethality rating or damage, armor piercing → destroyed, damaged or unharmed,
+  the damage and the Hit Points left. Explosions are an attack with `explosive` (one roll per target
+  in the Kill Radius) and a Lethality damage. Bare hands and feet are a standard copy of every archetype, so of every character (a
   creature, without one, has only its own attacks), with their attack and damage. A creature's
   natural attack (`natural`) attacks at its own chance, the copy's (`chance`), not its skill's; one
   without damage dice or Lethality (a grab, a wind blast) has no damage action, its effect is the
@@ -1575,8 +1587,9 @@ learned the Elder Sign.
 
 ### Not yet modelled
 
-Pursuits, exhaustion and sleeplessness, called shots and the other combat options,
-explosions, fear in combat, the other threats (poison, falls, fire…), the effects of disorders and
+Pursuits, exhaustion and sleeplessness, the stun's and the double shot's effects (the outcome
+flags them), selective fire's modes (a weapon has one Lethality), suppression (named by the SRD,
+not described), fear in combat, the other threats (poison, falls, fire…), the effects of disorders and
 of temporary insanity (the SAN test only says it happened), Community Bond trade-ins at creation, downtime,
 Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
 creatures' special abilities (their text).
@@ -1610,8 +1623,12 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
   - Sanity: a SAN test (its two losses; "project onto" a Bond picked beside it), Repress insanity
     (the same Bond), Witness a creature, SAN lost without a test or regained;
   - combat: each weapon with its skill or chance, its damage or Lethality and armor piercing,
-    Attack, Damage (a critical hit doubles it), Drop; damage taken (armor piercing, ignoring armor,
-    lethal) and damage dealt without a weapon on the sheet; healing, recuperating, Willpower spent
+    Attack (with the combat options below the table: the bonuses as boxes, range, visibility, the
+    target's movement, the attacker's condition and the shot as lists), Damage (a critical hit
+    doubles it, a flesh wound halves it), Drop; damage taken (armor piercing, ignoring armor,
+    lethal; the protection: exposed, behind cover with its Armor, huge with a Lethality, fragile,
+    transcendent), a structure or a vehicle damaged, and damage dealt without a weapon on the
+    sheet; the log leaves out the flags that are off; healing, recuperating, Willpower spent
     and regained;
   - the skills above 0%, best first (a click: a test); the Bonds, ±1;
   - the rituals known, their costs and text, Perform (Willpower or POW sacrificed, abandon or
