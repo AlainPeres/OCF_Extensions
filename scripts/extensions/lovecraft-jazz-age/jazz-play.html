@@ -496,6 +496,44 @@
             <label class="inline"><input type="checkbox" id="iBonus" /> damage bonus</label>
             <button id="btnInflict">Inflict damage</button>
           </div>
+          <h3>Pursuit</h3>
+          <div class="row">
+            <select id="pRole">
+              <option value="quarry">the character flees</option>
+              <option value="pursuer">the character pursues</option>
+            </select>
+            <label class="inline"
+              >wins needed <input type="number" id="pNeeded" value="1" min="1" max="3"
+            /></label>
+            <button id="btnStartPursuit">Start the chase</button>
+            <span id="pursuitState" class="muted"></span>
+          </div>
+          <div class="row">
+            <select
+              id="pSkill"
+              title="The chase skill (Athletics, Drive, Ride…) or the one that seeks an edge"
+            ></select>
+            <select id="pAdv">
+              <option value="none">no advantage</option>
+              <option value="advantage">faster, coordinated (+20%)</option>
+              <option value="overwhelming">overwhelming (+40%)</option>
+            </select>
+            <label class="inline"
+              >against <input type="number" id="pOpp" value="50" min="0" max="99" />%</label
+            >
+            <select id="pOppAdv">
+              <option value="none">no advantage</option>
+              <option value="advantage">them +20%</option>
+              <option value="overwhelming">them +40%</option>
+            </select>
+            <select id="pMode">
+              <option value="chase">catch up or get away</option>
+              <option value="edge">seek an edge</option>
+              <option value="attack">attack instead (they win it)</option>
+            </select>
+            <button id="btnPursuit" class="primary">Chase roll</button>
+            <button id="btnEndPursuit">End</button>
+          </div>
         </section>
         <section>
           <h2>Health and Willpower</h2>
@@ -517,6 +555,30 @@
             <button id="btnSpendWp">Spend Willpower</button>
             <button id="btnRegainWp">Regain Willpower</button>
           </div>
+          <h3>Exhaustion and sleep</h3>
+          <div class="row">
+            <button
+              id="btnExhaustion"
+              title="A night without sleep, no rest after losing SAN or HP, hard work, running or fighting: exhausted (−20%), 1D6 WP"
+            >
+              Exhaustion
+            </button>
+            <select id="stimKind">
+              <option value="common">nicotine, caffeine (1D6 h)</option>
+              <option value="hard">Benzedrine, cocaine (2D6 h)</option>
+            </select>
+            <button
+              id="btnStimulant"
+              title="Offsets exhaustion; no sleep; each dose after the first: 1D6 WP"
+            >
+              Take a stimulant
+            </button>
+            <button id="btnWearsOff">Wears off</button>
+            <label class="inline"
+              ><input type="checkbox" id="sleepSedated" /> alcohol or a sedative (+20%)</label
+            >
+            <button id="btnSleep" class="primary">Sleep (a full night)</button>
+          </div>
         </section>
       </div>
       <div>
@@ -530,6 +592,65 @@
         <section id="secBonds">
           <h2>Bonds</h2>
           <table id="bonds"></table>
+        </section>
+        <section id="secDowntime">
+          <h2>Downtime</h2>
+          <p class="muted" style="margin: 0 0 6px">
+            One personal pursuit per vignette. Most let another Bond lapse (−1): it is asked for.
+            SAN gained stops at Recovery SAN.
+          </p>
+          <div class="row">
+            <select id="dtBond" title="The Bond the pursuit is about"></select>
+            <button id="btnFulfil" title="An Individual Bond: a SAN test">
+              Fulfil responsibilities
+            </button>
+            <button
+              id="btnFavour"
+              title="A Community Bond: a SAN test, then D100 above the Bond × 5"
+            >
+              Gain favour
+            </button>
+          </div>
+          <div class="row">
+            <button id="btnNature">Back to nature</button>
+            <button id="btnMotivation">Personal motivation</button>
+            <button id="btnReplenish">Replenish Resources</button>
+          </div>
+          <div class="row">
+            <input id="dtNewName" placeholder="who, or which community" size="20" />
+            <label class="inline"><input type="checkbox" id="dtNewCommunity" /> community</label>
+            <button id="btnNewBond" title="CHA × 5; another Bond suffers">New Bond</button>
+          </div>
+          <div class="row">
+            <select id="dtSkill" style="max-width: 200px"></select>
+            <label class="inline"><input type="checkbox" id="dtTrainer" /> trainer (20%+)</label>
+            <button id="btnTrainSkill" title="A failed test improves it: +3D6%">
+              Train the skill
+            </button>
+            <select id="dtStat">
+              <option value="str">STR</option>
+              <option value="con">CON</option>
+              <option value="dex">DEX</option>
+              <option value="int">INT</option>
+              <option value="pow">POW</option>
+              <option value="cha">CHA</option>
+            </select>
+            <button id="btnTrainStat" title="A failed test × 5 improves it: +1 (18 at most)">
+              Train the stat
+            </button>
+          </div>
+          <div class="row">
+            <label class="inline"
+              >Psychoanalyze <input type="number" id="thChance" value="50" min="1" max="99"
+            /></label>
+            <input id="thListener" placeholder="the listener" size="14" />
+            <label class="inline"><input type="checkbox" id="thTalking" /> talking it out</label>
+            <label class="inline"><input type="checkbox" id="thTruthful" /> the truth</label>
+            <label class="inline"
+              ><input type="checkbox" id="thDelusions" /> taken for delusions (½)</label
+            >
+            <button id="btnTherapy">Therapy</button>
+          </div>
         </section>
         <section>
           <h2>Rituals</h2>
@@ -728,6 +849,9 @@
             ['state.temporaryInsanity', `Temporarily insane: ${val('san.insanity')}`],
             ['state.episode', 'Acute episode'],
             ['state.intoxicated', `Intoxicated (−20%): ${val('san.intoxicated')}`],
+            ['fatigue.exhausted', 'Exhausted (−20%)'],
+            ['fatigue.sick', 'Sick from a sedative (−20%)'],
+            ['fatigue.sleepless', 'Sleep needs a SAN test'],
           ]
             .filter(([k]) => String(f[k]?.value) === 'true')
             .map(([, l]) => `<span class="badge bad">${esc(l)}</span>`)
@@ -739,6 +863,7 @@
           [
             ['adapted.violence', 'Adapted to violence'],
             ['adapted.helplessness', 'Adapted to helplessness'],
+            ['fatigue.stimulated', 'Under a stimulant (no sleep)'],
           ]
             .filter(([k]) => String(f[k]?.value) === 'true')
             .map(([, l]) => `<span class="badge">${l}</span>`)
@@ -796,6 +921,7 @@
         renderSkills(v);
         renderBonds(v);
         renderDisorders(v, f);
+        renderPursuitAndDowntime(v, f, creature);
         renderWeapons(v);
         renderRituals(v);
         renderGear(v);
@@ -894,6 +1020,60 @@
           .join('');
         if (was) $('gainDisorder').value = was;
       }
+      // The chase (its state, the skills to roll), exhaustion's buttons, downtime's lists.
+      function renderPursuitAndDowntime(v, f, creature) {
+        const role = f['pursuit.role']?.value ?? 'none';
+        const inChase = role !== 'none';
+        const score = Number(f['pursuit.score']?.value ?? 0);
+        const edge = Number(f['pursuit.edge']?.value ?? 0);
+        $('pursuitState').textContent = inChase
+          ? `${role}: ${score > 0 ? `${score} ahead` : score < 0 ? `${-score} behind` : 'even'} (${f['pursuit.needed']?.value} needed)${edge ? `, edge +${edge}%` : ''}`
+          : 'no chase';
+        $('btnPursuit').disabled = !inChase;
+        $('btnEndPursuit').disabled = !inChase;
+        const skills = copiesOf(v, 'skill')
+          .map((c) => ({ c, r: rating(c) }))
+          .filter((x) => x.r > 0)
+          .toSorted((a, b) => a.c.label.localeCompare(b.c.label));
+        const fill = (id, list, pick) => {
+          const was = $(id).value;
+          $(id).innerHTML = list;
+          if (was && [...$(id).options].some((o) => o.value === was)) $(id).value = was;
+          else if (pick) $(id).value = pick;
+        };
+        const athletics = skills.find((x) => x.c.item.endsWith('skills.athletics'));
+        fill(
+          'pSkill',
+          skills
+            .map(
+              ({ c, r }) =>
+                `<option value="${esc(c.id)}" data-r="${esc(r)}">${esc(c.label)} ${esc(r)}%</option>`,
+            )
+            .join(''),
+          athletics?.c.id ?? '',
+        );
+        fill(
+          'dtSkill',
+          copiesOf(v, 'skill')
+            .filter((c) => actionsOf(v, c.id).includes('train-skill'))
+            .toSorted((a, b) => a.label.localeCompare(b.label))
+            .map((c) => `<option value="${esc(c.id)}">${esc(c.label)} ${esc(rating(c))}%</option>`)
+            .join(''),
+        );
+        fill(
+          'dtBond',
+          copiesOf(v, 'bond')
+            .map(
+              (c, i) =>
+                `<option value="${esc(c.id)}">${esc(stateOf(c, 'name') || `Bond ${i + 1}`)}${stateOf(c, 'community') ? ' (community)' : ''} ${esc(stateOf(c, 'score') ?? 0)}</option>`,
+            )
+            .join(''),
+        );
+        $('secDowntime').classList.toggle('hidden', !!creature);
+        $('btnWearsOff').disabled = String(f['fatigue.stimulated']?.value) !== 'true';
+        $('btnSleep').disabled = String(f['fatigue.stimulated']?.value) === 'true';
+      }
+
       const TRIGGERS = {
         loss: '2+ SAN in one roll',
         insanity: 'temporary insanity, Breaking Point',
@@ -1213,6 +1393,49 @@
           stance: $('sStance').value,
         });
       $('btnInsanityTurn').onclick = () => run('insanity-turn');
+      $('btnExhaustion').onclick = () => run('exhaustion');
+      $('btnStimulant').onclick = () => run('take-stimulant', { kind: $('stimKind').value });
+      $('btnWearsOff').onclick = () => run('stimulant-wears-off');
+      $('btnSleep').onclick = () => run('sleep', { sedated: $('sleepSedated').checked });
+      $('btnStartPursuit').onclick = () =>
+        run('start-pursuit', {
+          role: $('pRole').value,
+          needed: Math.max(1, Math.min(3, num('pNeeded'))),
+        });
+      $('btnPursuit').onclick = () =>
+        run('pursuit-test', {
+          score: Number($('pSkill').selectedOptions[0]?.dataset.r) || 0,
+          opponentScore: Math.max(0, Math.min(99, num('pOpp'))),
+          advantage: $('pAdv').value,
+          opponentAdvantage: $('pOppAdv').value,
+          mode: $('pMode').value,
+        });
+      $('btnEndPursuit').onclick = () => run('end-pursuit');
+      const dtBond = () => ($('dtBond').value ? [{ option: $('dtBond').value }] : undefined);
+      $('btnFulfil').onclick = () => run('fulfil-responsibilities', {}, undefined, dtBond());
+      $('btnFavour').onclick = () => run('gain-favour', {}, undefined, dtBond());
+      $('btnNature').onclick = () => run('back-to-nature');
+      $('btnMotivation').onclick = () => run('personal-motivation');
+      $('btnReplenish').onclick = () => run('replenish-resources');
+      $('btnNewBond').onclick = () =>
+        $('dtNewName').value.trim() &&
+        run('new-bond', {
+          name: $('dtNewName').value.trim(),
+          community: $('dtNewCommunity').checked,
+        });
+      $('btnTrainSkill').onclick = () =>
+        $('dtSkill').value &&
+        run('train-skill', { trainer: $('dtTrainer').checked }, $('dtSkill').value);
+      $('btnTrainStat').onclick = () =>
+        run('train-stat', { stat: P(`stats.${$('dtStat').value}`) });
+      $('btnTherapy').onclick = () =>
+        run('therapy', {
+          chance: Math.max(1, Math.min(99, num('thChance'))),
+          talking: $('thTalking').checked,
+          truthful: $('thTruthful').checked,
+          delusions: $('thDelusions').checked,
+          listener: $('thListener').value.trim(),
+        });
       $('btnInsanityEnd').onclick = () => run('end-insanity');
       $('btnTalkDown').onclick = () =>
         run('talk-down', {
