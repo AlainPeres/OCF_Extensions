@@ -459,6 +459,18 @@
               <option value="head">head shot (−40%)</option>
             </select>
           </div>
+          <div
+            class="row"
+            title="Optional rule: several combatants fire at one spot (30 HP of maximum damage, or two Lethal attacks)"
+          >
+            Concentrated fire:
+            <label class="inline"
+              >attackers <input type="number" id="cfAttackers" value="3" min="2"
+            /></label>
+            <label class="inline">hits <input type="number" id="cfHits" value="2" min="0" /></label>
+            <label class="inline"><input type="checkbox" id="cfCritical" /> a critical</label>
+            <button id="btnConcentrated">Terror?</button>
+          </div>
           <h3>Damage taken</h3>
           <div class="row">
             <input type="number" id="dAmount" value="1" min="0" />
@@ -919,6 +931,8 @@
             </button>
             <button id="btnClearHaunted">The rift's entity is gone</button>
             <button id="btnClearMarked">Aklo Sabaoth's mark lifted</button>
+            <button id="btnClearHunted">The Hound of Death slain</button>
+            <button id="btnClearShadow">The shadow destroyed</button>
           </div>
           <div class="row">
             <input id="ancName" placeholder="the ancestor" size="16" />
@@ -1019,6 +1033,10 @@
               opponentScore: opposedBy(),
               difficulty: diff(),
               kind: $('testKind').value,
+              // A skill's test: failed, the skill gets its experience check.
+              ...(action === 'skill-test' && entry
+                ? { skill: state.copies.find((c) => c.id === entry)?.item }
+                : {}),
             })
           : run(action, { ...params, kind: $('testKind').value }, entry);
       const num = (id) => Math.trunc(Number($(id).value) || 0);
@@ -1115,6 +1133,10 @@
             ['threat.gasMask', 'Gas mask (−20% Alertness, Search)'],
             ['mythos.marked', 'Marked by Aklo Sabaoth'],
             ['mythos.haunted', 'Shadowed by an entity of the rift'],
+            ['mythos.hunted', 'Hunted by a Hound of Death'],
+            ['mythos.shadowed', 'Followed by a shadow (it takes form at the next Breaking Point)'],
+            ['mythos.shadowFormed', 'The shadow has taken form'],
+            ['disorder.addictionLikely', 'The new disorder: likely an addiction to the drug'],
           ]
             .filter(([k]) => String(f[k]?.value) === 'true')
             .map(([, l]) => `<span class="badge bad">${esc(l)}</span>`)
@@ -1445,12 +1467,16 @@
                   : x.damage
                     ? up(x.damage) + (x.damageBonus ? ' + bonus' : '')
                     : '—',
+                x.selectiveFire ? `single shot ${up(x.singleDamage)}` : '',
                 x.armorPiercing ? `AP ${x.armorPiercing}` : '',
               ]
                 .filter(Boolean)
                 .join(', ');
               const acts = actionsOf(v, c.id);
-              return `<tr><td>${esc(c.label)}</td><td>${chance}</td><td>${esc(dmg)}</td><td>
+              const fire = x.selectiveFire
+                ? `<select data-fire="${esc(c.id)}" title="Selective fire: a burst or spray uses the Lethality"><option value="single">single shot</option><option value="short-burst">short burst (3)</option><option value="long-burst" selected>long burst (5, 1 yd)</option><option value="short-spray">short spray (10, 2 yd)</option><option value="long-spray">long spray (20, 3 yd)</option></select> `
+                : '';
+              return `<tr><td>${esc(c.label)}</td><td>${chance}</td><td>${esc(dmg)}</td><td>${fire}
                 <button data-w="attack" data-e="${esc(c.id)}">Attack</button>
                 ${acts.includes('damage') ? `<button data-w="damage" data-e="${esc(c.id)}">Damage</button>` : ''}
                 ${acts.includes('drop-item') ? `<button data-w="drop-item" data-e="${esc(c.id)}">Drop</button>` : ''}</td></tr>`;
@@ -1464,9 +1490,20 @@
                 run(
                   b.dataset.w,
                   b.dataset.w === 'attack'
-                    ? attackOptions()
+                    ? {
+                        ...attackOptions(),
+                        ...(document.querySelector(`[data-fire="${b.dataset.e}"]`)
+                          ? { fire: document.querySelector(`[data-fire="${b.dataset.e}"]`).value }
+                          : {}),
+                      }
                     : b.dataset.w === 'damage'
-                      ? { critical: $('aCritical').checked, half: $('aHalf').checked }
+                      ? {
+                          critical: $('aCritical').checked,
+                          half: $('aHalf').checked,
+                          single:
+                            document.querySelector(`[data-fire="${b.dataset.e}"]`)?.value ===
+                            'single',
+                        }
                       : {},
                   b.dataset.e,
                 )),
@@ -1502,7 +1539,7 @@
         banish: 'the GM sets the WP (about 2 × its POW)',
         'body-swap': 'the target: Resist (Body Swap)',
         domination: 'the target: Resist (Dominate Will)',
-        ward: 'a creature: a turn inside an Elder Sign',
+        ward: 'a creature: a turn inside an Elder Sign; in the air, the invisible seen 1D4 turns',
         'erase-memories': 'the target: Resist (Erase Memories)',
         harm: 'the target: Harmed by a ritual; a fumble harms the caster',
         unnatural: 'the SAN lost added to Unnatural',
@@ -1522,13 +1559,15 @@
       const ritualOptions = (id, effect) =>
         effect === 'vision'
           ? `<select data-ro="reach" data-for="${esc(id)}"><option value="near">a place near</option><option value="far">far on Earth</option><option value="worlds">another world</option></select> <label class="inline"><input type="checkbox" data-ro="journey" data-for="${esc(id)}"> a journey</label> `
-          : effect === 'koth'
-            ? `<label class="inline"><input type="checkbox" data-ro="allKinds" data-for="${esc(id)}"> every kind</label> `
-            : effect === 'resurrect'
-              ? `<label class="inline"><input type="checkbox" data-ro="reverse" data-for="${esc(id)}"> reversed</label> `
-              : effect === 'prolong'
-                ? `<select data-ro="sacrifice" data-for="${esc(id)}"><option value="animal">an animal (its HP)</option><option value="human">a human (years left)</option></select> <input type="number" data-ro="victim" data-for="${esc(id)}" value="10" min="0" style="width: 4em" title="The animal's HP, or the human's years left"> <label class="inline"><input type="checkbox" data-ro="bondVictim" data-for="${esc(id)}"> kin or a Bond</label> `
-                : '';
+          : effect === 'ward'
+            ? `<label class="inline" title="A turn; reveals the invisible for 1D4 turns"><input type="checkbox" data-ro="inAir" data-for="${esc(id)}"> in the air</label> `
+            : effect === 'koth'
+              ? `<label class="inline"><input type="checkbox" data-ro="allKinds" data-for="${esc(id)}"> every kind</label> `
+              : effect === 'resurrect'
+                ? `<label class="inline"><input type="checkbox" data-ro="reverse" data-for="${esc(id)}"> reversed</label> `
+                : effect === 'prolong'
+                  ? `<select data-ro="sacrifice" data-for="${esc(id)}"><option value="animal">an animal (its HP)</option><option value="human">a human (years left)</option></select> <input type="number" data-ro="victim" data-for="${esc(id)}" value="10" min="0" style="width: 4em" title="The animal's HP, or the human's years left"> <label class="inline"><input type="checkbox" data-ro="bondVictim" data-for="${esc(id)}"> kin or a Bond</label> `
+                  : '';
       const ritualParams = (id) => {
         const out = {};
         document.querySelectorAll(`[data-for="${id}"]`).forEach((e) => {
@@ -1655,6 +1694,8 @@
         $('btnRift').disabled = !top.has('rift-dissociation');
         $('btnClearHaunted').disabled = raw0(v, 'mythos.haunted', false) !== true;
         $('btnClearMarked').disabled = raw0(v, 'mythos.marked', false) !== true;
+        $('btnClearHunted').disabled = raw0(v, 'mythos.hunted', false) !== true;
+        $('btnClearShadow').disabled = raw0(v, 'mythos.shadowFormed', false) !== true;
         $('btnAncestral').disabled = !top.has('ancestral-bond');
         $('rituals')
           .querySelectorAll('[data-perform]')
@@ -1714,6 +1755,9 @@
           x.glimpseSan ? `a glimpse, unsigned: ${up(x.glimpseSan)} SAN` : '',
           x.curse === 'devouring-things' ? 'devouring things follow' : '',
           x.curse === 'shadow' ? 'a shadow follows (it takes form at the next Breaking Point)' : '',
+          x.curse === 'vision'
+            ? 'a loss of 2 SAN or more: See Through the Ages by itself (1D4 WP, 1D4 SAN)'
+            : '',
           stateOf(c, 'studied')
             ? 'studied'
             : ({
@@ -1742,7 +1786,7 @@
                       : `Armor ${x.armor}${c.equipped ? ' (worn)' : ''}`
                     : type === 'tome'
                       ? tomeEffects(c, x)
-                      : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN${x.sanOnce ? (stateOf(c, 'used') ? ' (paid)' : ' (once)') : ''}${x.initiatesExempt ? ', none for an initiate' : ''}${x.nightly ? '; a SAN test each night near it' : ''}`;
+                      : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN${x.sanOnce ? (stateOf(c, 'used') ? ' (paid)' : ' (once)') : ''}${x.initiatesExempt ? ', none for an initiate' : ''}${x.nightly ? '; a SAN test each night near it' : ''}${x.summonsHunter ? '; activated, a Hound of Death hunts the owner' : ''}`;
                 const buttons =
                   type === 'tome'
                     ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}${x.glimpseSan ? `<label class="inline"><input type="checkbox" data-glimpse="${esc(c.id)}"> a glimpse, unsigned</label>` : ''}${actionsOf(v, c.id).includes('immersion-test') ? `<button data-g="immersion-test" data-e="${esc(c.id)}" title="Unnatural × 10, less 0 to 40 by the Unnatural it may give">Immersion test</button> ` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>${x.curse === 'devouring-things' && stateOf(c, 'studied') ? ` <button data-g="curse-check" data-e="${esc(c.id)}" title="After the character lost control (Breaking Point, temporary insanity, an episode)">Lost control: devouring things?</button>` : ''}`
@@ -2052,6 +2096,14 @@
         });
       $('btnRitualHeal').onclick = () => run('ritual-healing', { wp: Math.max(1, num('mHealWp')) });
       $('btnCylinder').onclick = () => run('brain-cylinder');
+      $('btnConcentrated').onclick = () =>
+        run('concentrated-fire', {
+          attackers: num('cfAttackers'),
+          hits: num('cfHits'),
+          critical: $('cfCritical').checked,
+        });
+      $('btnClearHunted').onclick = () => run('mythos-clear', { what: 'hunted' });
+      $('btnClearShadow').onclick = () => run('mythos-clear', { what: 'shadow' });
       $('btnReanimated').onclick = () => run('reanimated');
       $('btnRift').onclick = () => run('rift-dissociation');
       $('btnClearHaunted').onclick = () => run('mythos-clear', { what: 'haunted' });
