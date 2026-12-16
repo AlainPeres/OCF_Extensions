@@ -258,6 +258,17 @@
         >opposed by
         <input id="opposedBy" type="number" min="0" max="99" value="0" style="width: 4em" />%</label
       >
+      <select
+        id="testKind"
+        title="What the test is for, for the disorders' episodes and drugs (a CHA test is a social one)"
+      >
+        <option value="ordinary">ordinary test</option>
+        <option value="concentration">concentration, fine control</option>
+        <option value="social">personal interaction</option>
+        <option value="help">getting help, an impression</option>
+        <option value="long-term">long-term action</option>
+        <option value="resist">resisting an episode</option>
+      </select>
     </header>
     <div id="messages"></div>
     <main id="main" class="hidden">
@@ -307,7 +318,17 @@
               ><input type="checkbox" id="sProject" /> project onto</label
             >
             <select id="sBond" title="The Bond that takes the loss, or helps to repress"></select>
+            <select id="sStance" title="Temporary insanity (5 SAN or more in one roll): its stance">
+              <option value="auto">insanity: the trauma's usual</option>
+              <option value="flee">flee</option>
+              <option value="struggle">struggle</option>
+              <option value="submit">submit</option>
+            </select>
             <button id="btnSanTest" class="primary">SAN test</button>
+            <select id="sRepressWhat" title="What the Bond helps to repress">
+              <option value="insanity">temporary insanity</option>
+              <option value="episode">an acute episode</option>
+            </select>
             <button
               id="btnRepress"
               title="Using a Bond to repress temporary insanity or a disorder's episode (7.9.3): 1D4 Willpower, a Bond (picked next) loses as much, then a SAN test"
@@ -324,6 +345,56 @@
             <input type="number" id="sAmount" value="1" min="0" />
             <button id="btnLoseSan">Lose SAN (no test)</button>
             <button id="btnRegainSan">Regain SAN</button>
+          </div>
+          <h3>Temporary insanity</h3>
+          <div class="row">
+            <span id="insanityState" class="muted"></span>
+            <button id="btnInsanityTurn" title="A turn passes: fleeing, one turn less">
+              Turn passes
+            </button>
+            <button id="btnInsanityEnd" title="Safe at last, restrained, knocked out, snapped out">
+              Over
+            </button>
+            <label class="inline" title="Someone talks the character down: their Psychoanalyze"
+              >Psychoanalyze <input type="number" id="talkChance" value="40" min="1" max="99"
+            /></label>
+            <select id="talkWhat">
+              <option value="insanity">from temporary insanity</option>
+              <option value="episode">from the acute episodes</option>
+            </select>
+            <button id="btnTalkDown">Talk down</button>
+            <button
+              id="btnInsight"
+              title="Insane insight (optional): an INT × 5 test; failed, the Game Moderator gives a detail of the horror"
+            >
+              Insane insight
+            </button>
+          </div>
+          <h3>Disorders</h3>
+          <table id="disorders"></table>
+          <div class="row">
+            <select id="gainDisorder" style="max-width: 240px"></select>
+            <input id="disorderName" placeholder="which (Pyrophobia, morphine…)" size="22" />
+            <button id="btnGainDisorder">Gain the disorder</button>
+            <label class="inline"
+              >Phobia
+              <select id="faceStance">
+                <option value="flee">flee</option>
+                <option value="submit">submit</option>
+              </select></label
+            >
+          </div>
+          <div class="row">
+            <select
+              id="intoxication"
+              title="Sedatives: +20% to resist an episode; drink or drugs: +10%; −20% to everything else"
+            >
+              <option value="none">sober</option>
+              <option value="sedative">a sedative</option>
+              <option value="alcohol">drink or other drugs</option>
+              <option value="fed">an addiction fed</option>
+            </select>
+            <button id="btnIntoxication">Set</button>
           </div>
         </section>
         <section>
@@ -573,8 +644,9 @@
               score: chance,
               opponentScore: opposedBy(),
               difficulty: diff(),
+              kind: $('testKind').value,
             })
-          : run(action, params, entry);
+          : run(action, { ...params, kind: $('testKind').value }, entry);
       const num = (id) => Math.trunc(Number($(id).value) || 0);
 
       const fieldsOf = (v) => {
@@ -653,10 +725,16 @@
             ['state.disorderDue', 'Breaking Point reached'],
             ['state.collapse', 'Out of control (0 WP)'],
             ['state.breakdown', 'Emotional breakdown (−20%)'],
+            ['state.temporaryInsanity', `Temporarily insane: ${val('san.insanity')}`],
+            ['state.episode', 'Acute episode'],
+            ['state.intoxicated', `Intoxicated (−20%): ${val('san.intoxicated')}`],
           ]
             .filter(([k]) => String(f[k]?.value) === 'true')
-            .map(([, l]) => `<span class="badge bad">${l}</span>`)
+            .map(([, l]) => `<span class="badge bad">${esc(l)}</span>`)
             .join('') +
+          (Number(f['san.disordersToName']?.value) > 0
+            ? `<span class="badge bad">${esc(f['san.disordersToName'].value)} disorder(s) to choose</span>`
+            : '') +
           // Adapted to violence or helplessness: SAN tests against that trauma always succeed.
           [
             ['adapted.violence', 'Adapted to violence'],
@@ -717,6 +795,7 @@
         $('resourcesRow').classList.toggle('hidden', !!creature);
         renderSkills(v);
         renderBonds(v);
+        renderDisorders(v, f);
         renderWeapons(v);
         renderRituals(v);
         renderGear(v);
@@ -754,6 +833,83 @@
                 )),
           );
       }
+
+      // The disorders: the case, what triggers an episode and what it does, the episode on or off,
+      // the copy's actions; temporary insanity's stance; the disorders to gain.
+      function renderDisorders(v, f) {
+        const ins = f['san.insanity']?.value ?? 'none';
+        const turns = Number(f['san.fleeTurns']?.value ?? 0);
+        const insane = String(f['state.temporaryInsanity']?.value) === 'true';
+        $('insanityState').textContent = insane
+          ? `${ins}${turns > 0 ? ` (${turns} turns left)` : ''}`
+          : 'none';
+        $('btnInsanityTurn').disabled = !insane;
+        $('btnInsanityEnd').disabled = !insane;
+        $('btnTalkDown').disabled = !insane && String(f['state.episode']?.value) !== 'true';
+        $('intoxication').value = f['san.intoxicated']?.value ?? 'none';
+        const labels = {
+          'face-trigger': 'Face the trigger',
+          'trigger-episode': 'Episode',
+          'end-episode': 'Episode over',
+          'feed-addiction': 'Feed it',
+          'addiction-day': '24 h without',
+          'drop-disorder': 'Remove',
+        };
+        const disorders = copiesOf(v, 'disorder');
+        $('disorders').innerHTML = disorders.length
+          ? '<tr><th>Disorder</th><th>Episode triggered by</th><th>In an episode</th><th></th></tr>' +
+            disorders
+              .map((c) => {
+                const x = item(c.item).fields;
+                const ep = stateOf(c, 'episode');
+                const unfed = stateOf(c, 'unfedDays') ?? 0;
+                const acts = actionsOf(v, c.id);
+                return `<tr><td>${esc(c.label)}${ep ? ' <span class="badge bad">episode</span>' : ''}${unfed ? ` <span class="muted">${esc(unfed)} day(s) unfed</span>` : ''}${descDetails(c.item)}</td><td>${esc(TRIGGERS[x.trigger] ?? x.trigger)}</td><td>${esc(EFFECTS[x.effect] ?? x.effect)}</td><td>${acts
+                  .filter((a) => labels[a])
+                  .map(
+                    (a) =>
+                      `<button data-dis="${esc(a)}" data-e="${esc(c.id)}">${labels[a]}</button>`,
+                  )
+                  .join(' ')}</td></tr>`;
+              })
+              .join('')
+          : '';
+        bindDescriptions($('disorders'));
+        $('disorders')
+          .querySelectorAll('[data-dis]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run(
+                  b.dataset.dis,
+                  b.dataset.dis === 'face-trigger' ? { stance: $('faceStance').value } : {},
+                  b.dataset.e,
+                )),
+          );
+        const was = $('gainDisorder').value;
+        $('gainDisorder').innerHTML = Object.entries(DATA.items)
+          .filter(([, it]) => it.type === 'disorder')
+          .toSorted(([, x], [, y]) => x.name.localeCompare(y.name))
+          .map(([id, it]) => `<option value="${esc(id)}">${esc(it.name)}</option>`)
+          .join('');
+        if (was) $('gainDisorder').value = was;
+      }
+      const TRIGGERS = {
+        loss: '2+ SAN in one roll',
+        insanity: 'temporary insanity, Breaking Point',
+        reminder: 'reminders of a trauma',
+        presence: "the trigger's presence (SAN test)",
+      };
+      const EFFECTS = {
+        gm: "the Game Moderator's",
+        addiction: 'an overwhelming need',
+        concentration: 'concentration at one-fifth',
+        help: 'getting help fails',
+        'wp-per-test': 'every test costs 1D4 WP',
+        'long-term': 'long-term actions −20%',
+        'flee-or-submit': 'flee or submit',
+        social: 'social tests ½ (episode: ⅕)',
+      };
 
       function renderBonds(v) {
         const bonds = copiesOf(v, 'bond');
@@ -1035,6 +1191,7 @@
             failure: $('sFailure').value || '1',
             trauma: $('sTrauma').value,
             project: $('sProject').checked,
+            stance: $('sStance').value,
           },
           undefined,
           $('sProject').checked && $('sBond').value ? [{ option: $('sBond').value }] : undefined,
@@ -1042,14 +1199,34 @@
       $('btnRepress').onclick = () =>
         run(
           'repress-insanity',
-          {},
+          { what: $('sRepressWhat').value },
           undefined,
           $('sBond').value ? [{ option: $('sBond').value }] : undefined,
         );
       $('btnWitness').onclick = () =>
         $('witness').value &&
         run('witness-creature', {}, undefined, [{ option: $('witness').value }]);
-      $('btnLoseSan').onclick = () => run('lose-sanity', { amount: num('sAmount') });
+      $('btnLoseSan').onclick = () =>
+        run('lose-sanity', {
+          amount: num('sAmount'),
+          trauma: $('sTrauma').value,
+          stance: $('sStance').value,
+        });
+      $('btnInsanityTurn').onclick = () => run('insanity-turn');
+      $('btnInsanityEnd').onclick = () => run('end-insanity');
+      $('btnTalkDown').onclick = () =>
+        run('talk-down', {
+          chance: Math.max(1, Math.min(99, num('talkChance'))),
+          what: $('talkWhat').value,
+        });
+      $('btnInsight').onclick = () => run('insane-insight');
+      $('btnGainDisorder').onclick = () =>
+        $('gainDisorder').value &&
+        run('gain-disorder', { name: $('disorderName').value.trim() }, undefined, [
+          { option: $('gainDisorder').value },
+        ]);
+      $('btnIntoxication').onclick = () =>
+        run('set-intoxication', { state: $('intoxication').value });
       $('btnRegainSan').onclick = () =>
         run('regain-sanity', { amount: Math.max(1, num('sAmount')) });
       $('btnTakeDamage').onclick = () =>

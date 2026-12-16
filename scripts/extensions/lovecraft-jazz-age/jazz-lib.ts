@@ -1,6 +1,7 @@
 // What only the Jazz Age sheet's pages need from the server, as routes of the universal tools'
 // server (universal-lib.ts): the pack's items the pages list, with their names and fields
-// (/api/data: creatures, rituals, tomes, artifacts, weapons, armor, skills, archetypes, cults),
+// (/api/data: creatures, rituals, tomes, artifacts, weapons, armor, skills, archetypes, cults,
+// disorders),
 // and one item's description (/api/item). Everything else (computing the sheet, running actions,
 // files) is the universal server's session calls.
 
@@ -24,6 +25,7 @@ const TYPES = [
   'armor',
   'skill',
   'archetype',
+  'disorder',
 ];
 
 /** The pack's items of the types the pages show, by qualified ID: type, name, fields. */
