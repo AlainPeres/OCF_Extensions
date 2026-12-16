@@ -1453,7 +1453,11 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   typed one (Science, Foreign Language…) with a specialty (`name-specialty`), another specialty
   another copy (`learn-specialty`). No skill above 80% at creation (a creature's aside). A
   creature's own skill (Dreaming, Fly, Flicker, Pursue) is no standard copy: only the creatures that
-  have it hold it.
+  have it hold it. Experience (2.10.4): a skill at 1% or more (Unnatural aside, a creature's too)
+  used and failed gets a check (its `checked` state): `skill-test` puts it on a failure or a
+  fumble, `attack` on the attack's skill; `mark-skill` puts or erases one by hand (a task failed
+  without a roll because it needs more skill). At the end of the session `improve-checked`, run on
+  each checked copy, adds its own 1D4 (99% at most) and erases the check.
 - **`checks.yaml`**: the test on 1D100 (critical on 01 or matching digits, fumble on 100 or
   matching digits, as the bands' names say; ±20% or ±40%; 1% to 99%), `skill-test`, `stat-test`,
   `luck-roll` (50%), `resources-test` (at hand, with what is stowed, or all of it, × 5),
@@ -1755,7 +1759,8 @@ Moderator's),
 exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the episodes the Game
 Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
 sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
-trade-ins at creation, skill improvement checks from failures (2.10.4), Mythos research (but its
+trade-ins at creation, the experience check after an opposed test from the header (it takes no
+skill: check it by hand), Mythos research (but its
 end, `study-tome`), the tomes' and artifacts' effects but those above (the knowledge they give,
 the Nameless Book's ritual activating by itself, the Liber Damnatus' shadow, the Jade Amulet's
 Hound, the Trapezohedron's and the Silver Key's gates: their text), the rituals with no `effect` (Aklo Sabaoth,
@@ -1812,7 +1817,9 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
   - pursuit: the side and the wins needed, Start, the chase's state (ahead, behind, the edge),
     the skill to roll (Athletics first), both sides' advantages and the other side's chance, the
     exchange (chase, seek an edge, attack instead), Chase roll, End;
-  - the skills above 0%, best first (a click: a test); the Bonds, ±1;
+  - the skills above 0%, best first (a click: a test), each with its check box (✔ after a failed
+    test or attack; a click puts or erases it), and End of the session (+1D4 to each checked
+    skill, one die each); the Bonds, ±1;
   - downtime: the Bond it is about (Fulfil responsibilities, Gain favour), Back to nature,
     Personal motivation, Replenish Resources, a New Bond (named, community or not), Train a skill
     (with a trainer) or a stat, Therapy (the listener's Psychoanalyze and name, talking it out,
