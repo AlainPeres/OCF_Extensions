@@ -1643,8 +1643,17 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   Moderator's). On the caster, `perform-ritual` plays its part: Music of the Spheres adds the SAN
   lost to Unnatural; a fumbled Inflict Harm costs as many HP as the WP invested; a fumbled
   Annihilation strikes the caster. The target's part is `mythos.yaml`'s.
-- **`lore.yaml`**: the `tome`, `artifact` and `cult` types. A tome is carried; `study-tome`, on its
-  copy once its study is finished, costs its SAN loss without a test (or the other version's, where
+- **`lore.yaml`**: the `tome`, `artifact` and `cult` types. Researching the Mythos (9.1): before
+  its study, a tome needs an Immersion test (`immersion-test` on its copy; `account-immersion`
+  for another account, its potential Unnatural gain given): Unnatural × 10, less 0, 10, 20, 30 or
+  40 by the Unnatural it may give (a tome's: its study's highest SAN loss, the other version's if
+  read). Unnatural at 0, the researcher is unconvinced and nothing changes; failed, the account is
+  gibberish to them for good; a critical, obsessed (half the time); its outcome is the copy's
+  `immersion` state. `research-gain` is the Game Moderator's reward: a skill's copy gains points
+  (1D4 to 1D10 to a knowledge skill, up to +15 in Unnatural; Maximum SAN follows). Finding and
+  reading an account (Foreign Language, Occult, History…) are skill tests, its time the Game
+  Moderator's. A tome is carried; `study-tome`, on its copy once its study is finished (by a
+  reader immersed in it; a glimpse needs no immersion), costs its SAN loss without a test (or the other version's, where
   the entry gives two: the Necronomicon in English or not) and adds as many percentiles to
   Unnatural; its rituals are listed, each then learned with `learn-ritual`. Its other benefits,
   as `bestiary-import.mjs` reads them from its entry:
@@ -1760,8 +1769,8 @@ exhaustion after fleeing (the outcome says it; `exhaustion` applies it), the epi
 Moderator plays out (amnesia, paranoia, fugue…), permanent insanity's forms, stimulants' and
 sedatives' addiction, the downtime vignette's "what changed" (the players' story), Community Bond
 trade-ins at creation, the experience check after an opposed test from the header (it takes no
-skill: check it by hand), Mythos research (but its
-end, `study-tome`), the tomes' and artifacts' effects but those above (the knowledge they give,
+skill: check it by hand), the time a Mythos account's study takes (the Game Moderator's), the
+tomes' and artifacts' effects but those above (the knowledge they give,
 the Nameless Book's ritual activating by itself, the Liber Damnatus' shadow, the Jade Amulet's
 Hound, the Trapezohedron's and the Silver Key's gates: their text), the rituals with no `effect` (Aklo Sabaoth,
 the Elixir of Life…), Banish's toll (the Game Moderator sets the WP), the Elder Sign's revealing
@@ -1838,12 +1847,13 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     in the fire or burning, Put out, a turn suffocating, the cold and warmth, hunger and thirst;
   - the rituals known, their costs, their effect and text, Perform (Willpower or POW sacrificed, abandon or
     force a failed activation, the SAN loss of a failure), and Learn a ritual (a tome's on the
-    sheet first); the Mythos powers on the character: Resist a mind taken over (the source, the
+    sheet first); researching the Mythos: another account's Immersion test (the Unnatural it may
+    give) and the Research reward (a skill's copy, its points); the Mythos powers on the character: Resist a mind taken over (the source, the
     caster's POW, the SAN lost to earlier swaps, a critical activation), Struck by Annihilation,
     Harmed by a ritual (WP, link, critical, treated, no longer resisting), Healed by a ritual,
     Bind a summoned entity (its POW, or 1 POW sacrificed), Carried off in a brain cylinder; the
     Great Race's apparatus among the sources of a mind taken over;
-  - armor, tomes (Study, the other version, a glimpse unsigned; the pick of the skill raised;
+  - armor, tomes (their immersion, the Immersion test until it is taken, Study, the other version, a glimpse unsigned; the pick of the skill raised;
     what the study gives and what follows; "Lost control: devouring things?" once the
     Necronomicon is studied) and artifacts (Use, as an initiate; A night near it, the Sanity
     section's losses), their text; Acquire a weapon,
