@@ -53,6 +53,55 @@ actions:
         kind: outcome
         result: steps.roll.result
 
+  # An opposed test (3.5): each side rolls under its own chance. Both succeed: a critical beats a
+  # success, otherwise the higher roll wins; one succeeds: it wins; both fail: nobody succeeds,
+  # or the lower roll wins (the Game Moderator's choice).
+  - id: opposed-test
+    tags: [check]
+    params:
+      score: { type: integer, min: 0 }
+      opponentScore: { type: integer, min: 0 }
+      difficulty:
+        { type: enum, values: [very-easy, easy, normal, hard, very-hard], default: normal }
+    results: [won, lost, neither]
+    steps:
+      - id: mine
+        kind: action
+        use: percentile-test
+        params:
+          chance: params.score
+          difficulty: params.difficulty
+      - id: target
+        kind: branch
+        cases:
+          - { when: true, flags: { target: 'max(1, min(99, params.opponentScore))' } }
+      - id: theirs
+        kind: roll
+        bands: test
+        parts: [{ dice: 1d100 }]
+      - id: sides
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mine: "steps.mine.result == 'critical' || steps.mine.result == 'success'"
+              theirs: "steps.theirs.band == 'critical' || steps.theirs.band == 'success'"
+              myCrit: "steps.mine.result == 'critical'"
+              theirCrit: "steps.theirs.band == 'critical'"
+      - id: result
+        kind: outcome
+        result: >-
+          flags.mine && flags.theirs
+            ? (flags.myCrit != flags.theirCrit ? (flags.myCrit ? 'won' : 'lost')
+              : steps.mine.data.roll > steps.theirs.total ? 'won' : 'lost')
+            : flags.mine ? 'won' : flags.theirs ? 'lost' : 'neither'
+        data:
+          mine: steps.mine.result
+          theirs: steps.theirs.band
+          myRoll: steps.mine.data.roll
+          theirRoll: steps.theirs.total
+          lowerWins: "!flags.mine && !flags.theirs ? (steps.mine.data.roll < steps.theirs.total ? 'mine' : 'theirs') : ''"
+
   # A Luck roll (3.3): 50%, the same for everyone.
   - id: luck-roll
     tags: [check]
@@ -119,3 +168,4 @@ actions:
         result: steps.roll.band
         data:
           target: flags.target
+          roll: steps.roll.total

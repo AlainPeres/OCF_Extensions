@@ -7,6 +7,8 @@
 # (5 or more in one roll) or the Breaking Point, which erase them; the third box adapts the
 # character: violence costs 1D6 CHA and as much from every Bond, helplessness 1D6 POW. There is no
 # adapting to the unnatural.
+# Projecting onto a Bond (7.9.2): 1D4 Willpower spent; with at least 1 WP left, the SAN loss is
+# reduced by as much (to 0 at least) and a Bond picked loses as much.
 actions:
   - id: sanity-test
     tags: [sanity]
@@ -16,6 +18,8 @@ actions:
       failure: { type: dice, default: 1d4 }
       # The kind of trauma: only violence and helplessness can be adapted to.
       trauma: { type: enum, values: [unnatural, violence, helplessness], default: unnatural }
+      # Projecting the loss onto a Bond (7.9.2).
+      project: { type: boolean, default: false }
     results: [kept, lost, disorder, insane]
     steps:
       - id: test
@@ -47,6 +51,40 @@ actions:
                 min(san.current, steps.test.result == 'critical' ? minOf(params.success)
                   : steps.test.result == 'fumble' && !flags.adaptedTo ? maxOf(params.failure)
                   : steps.lossRoll.total)
+      - id: wpRoll
+        kind: roll
+        when: params.project && flags.loss > 0
+        parts: [{ dice: 1d4 }]
+      - id: projected
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              wpSpent: 'has(steps.wpRoll) ? min(wp.current, steps.wpRoll.total) : 0'
+              projects: "has(steps.wpRoll) && wp.current - steps.wpRoll.total >= 1 && countCopies(copy.type == 'bond' && copy.state.score > 0) > 0"
+              projected: "has(steps.wpRoll) && wp.current - steps.wpRoll.total >= 1 && countCopies(copy.type == 'bond' && copy.state.score > 0) > 0 ? min(flags.loss, steps.wpRoll.total) : 0"
+      - id: spendWp
+        kind: changes
+        when: flags.wpSpent > 0
+        changes:
+          - { type: adjust, field: wp.spent, by: flags.wpSpent }
+      - id: bond
+        kind: choice
+        when: flags.projects
+        options:
+          copies: { type: bond, where: self.score > 0 }
+        prefer: self.score
+        changes:
+          - type: setState
+            entry: picked
+            key: score
+            value: 'max(0, picked.self.score - steps.wpRoll.total)'
+      - id: net
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              loss: flags.loss - flags.projected
       - id: lose
         kind: changes
         sheet: proposed
@@ -122,6 +160,58 @@ actions:
           loss: flags.loss
           temporaryInsanity: flags.loss >= 5
           adapted: has(steps.adaptRoll)
+          projected: flags.projected
+          willpower: flags.wpSpent
+          bondLoss: 'flags.projects ? steps.wpRoll.total : 0'
+
+  # Using a Bond to repress insanity (7.9.3): temporary insanity or a disorder's acute episode.
+  # 1D4 Willpower spent; with at least 1 WP left, a Bond picked loses as much and a SAN test
+  # follows: a success represses it, a failure lets it happen. Without 1 WP left, nothing helps.
+  - id: repress-insanity
+    tags: [sanity]
+    results: [repressed, not-repressed, no-willpower]
+    steps:
+      - id: wpRoll
+        kind: roll
+        parts: [{ dice: 1d4 }]
+      - id: can
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              spent: min(wp.current, steps.wpRoll.total)
+              can: "wp.current - steps.wpRoll.total >= 1 && countCopies(copy.type == 'bond' && copy.state.score > 0) > 0"
+      - id: bond
+        kind: choice
+        when: flags.can
+        options:
+          copies: { type: bond, where: self.score > 0 }
+        prefer: self.score
+        changes:
+          - type: setState
+            entry: picked
+            key: score
+            value: 'max(0, picked.self.score - steps.wpRoll.total)'
+      - id: spend
+        kind: changes
+        changes:
+          - { type: adjust, field: wp.spent, by: flags.spent }
+      - id: test
+        kind: action
+        when: flags.can
+        use: percentile-test
+        params:
+          chance: san.current
+      - id: result
+        kind: outcome
+        result: >-
+          !flags.can ? 'no-willpower'
+            : steps.test.result == 'critical' || steps.test.result == 'success' ? 'repressed'
+            : 'not-repressed'
+        data:
+          willpower: flags.spent
+          bondLoss: 'flags.can ? steps.wpRoll.total : 0'
+          test: "has(steps.test) ? steps.test.result : ''"
 
   # SAN regained (mundane help, defeating an unnatural threat…): never above the Maximum.
   - id: regain-sanity
