@@ -1459,7 +1459,9 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   `luck-roll` (50%), `resources-test` (at hand, with what is stowed, or all of it, × 5),
   `opposed-test` (3.5: each side under its own chance; both succeed, a critical beats a success,
   else the higher roll wins; both fail, `neither`, the lower roll given for the Game Moderator's
-  choice).
+  choice). Each test takes a `kind` (ordinary, concentration, social, getting help, long-term,
+  resisting an episode) for the disorders' episodes and the drugs (`disorders.yaml`); a CHA test
+  is a social one.
 - **`archetypes.yaml`**: the `archetype` type: its skills and ratings, those to choose from, its
   starting Resources and number of Bonds; bare hands and feet, its standard copy.
 - **`resources.yaml`** and **`bonds.yaml`**: Resources (at hand, stowed, in storage, check
@@ -1487,7 +1489,8 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   creature's description. `inflict-damage` deals damage without a weapon on the sheet (an improvised
   one, or the GM's dice or Lethality).
 - **`health.yaml`**: `healing-received` (first aid or treatment, 1D4, as the healer's test
-  went), `recuperate` (CON×5, 1 HP a day), Willpower spent and regained.
+  went), `recuperate` (CON×5, 1 HP a day), Willpower spent and regained (none while an
+  addiction goes unfed, `craving`).
 - **`sanity.yaml`**: `sanity-test` (the loss on a success and on a failure; a critical loses the
   least, a fumble the most; the Breaking Point gives a disorder and resets; the kind of trauma,
   unnatural, violence or helplessness: adapted to it, the test always succeeds; each loss from
@@ -1497,7 +1500,32 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   Willpower spent and, with at least 1 WP left, the loss reduced by as much and a Bond picked
   losing as much), `repress-insanity` (7.9.3: 1D4 Willpower, a Bond picked losing as much, then a
   SAN test that represses temporary insanity or an episode), `regain-sanity`,
-  `lose-sanity` (a loss without a test: a ritual's cost, an Unnatural Insight).
+  `lose-sanity` (a loss without a test: a ritual's cost, an Unnatural Insight). Both run
+  `sanity-aftermath` (`disorders.yaml`) on the loss, with the trauma and temporary insanity's
+  stance (`stance`, or the trauma's usual one); `repress-insanity` takes what it represses
+  (`what`: temporary insanity or the acute episodes) and, repressed, ends it.
+- **`disorders.yaml`** (7.5 to 7.7): temporary insanity, 5 SAN or more in one roll
+  (`san.insanity`: flee, struggle or submit; left to the rules, flee from the unnatural, struggle
+  against violence, submit to helplessness; fleeing lasts CON turns, `san.fleeTurns`, then the
+  character falls exhausted); going insane or gaining a disorder from the unnatural gives
+  Unnatural +5 (from 0) or +1, Maximum SAN and SAN following (7.6.4; after a tome's study, on top
+  of what the study gave). `insanity-turn` (a turn passes), `end-insanity` (safe, restrained,
+  snapped out), `talk-down` (someone's Psychoanalyze: ends the insanity or the acute episodes),
+  `insane-insight` (the optional rule: an INT × 5 test, a failure an insight). The `disorder`
+  type: each disorder a copy, named for the case (which phobia, which addiction), with what
+  triggers its acute episode (2 SAN or more in one roll, temporary insanity or the Breaking Point,
+  reminders, the trigger's presence) and what the episode does. `gain-disorder` (one of the 14
+  sample disorders; `san.disordersToName`, the disorders the Breaking Point gave not yet chosen);
+  the loss sets the episodes off; on the copy, `face-trigger` (a phobia's or philia's: a SAN test
+  to resist, failed an episode, a phobia's in the flee or submit stance), `trigger-episode`,
+  `end-episode`, `feed-addiction` (the craving over, −20% for a few hours), `addiction-day` (24
+  hours unfed: 1D6 WP, `desperate` at 2 WP or fewer), `drop-disorder`. In an episode the tests
+  (`checks.yaml`) apply its effect: mania, concentration at one-fifth; megalomania, getting help or
+  making an impression fails; obsession, long-term actions −20%; melancholia, 1D4 WP each test;
+  a schizoid character's social tests are halved, at one-fifth in an episode. The other
+  disorders' episodes are the Game Moderator's. `set-intoxication`: a sedative (+20% to resist an
+  episode), drink or other drugs (+10%), an addiction fed; −20% to every other test; an addiction
+  cancels the bonus (any addiction, not only to that drug).
 - **`creation.yaml`**: `create-character`, guided and random, in the book's order: the
   upbringing, the stats (72 points or 4D6 drop the lowest, placed at will), the Harsh bonuses,
   SAN and the Breaking Point, the archetype (its skills, those chosen from its list, its
@@ -1550,7 +1578,9 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
 
 From `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`, which reads the SRD's Markdown: the 44
 skills of the base ratings table with each one's description, the 11 Jazz Age archetypes, the
-example weapons (20) and armor (3); and the Bond item. Run it again after changing the SRD:
+example weapons (20) and armor (3); and the Bond item. The 14 sample disorders (`disorders/`: what
+triggers the episode, its effect) are written by hand, their text from the SRD
+(`i18n/en/disorders.yaml`). Run it again after changing the SRD:
 
 ```sh
 node scripts/extensions/lovecraft-jazz-age/srd-import.mjs
@@ -1589,8 +1619,9 @@ learned the Elder Sign.
 
 Pursuits, exhaustion and sleeplessness, the stun's and the double shot's effects (the outcome
 flags them), selective fire's modes (a weapon has one Lethality), suppression (named by the SRD,
-not described), fear in combat, the other threats (poison, falls, fire…), the effects of disorders and
-of temporary insanity (the SAN test only says it happened), Community Bond trade-ins at creation, downtime,
+not described), fear in combat, the other threats (poison, falls, fire…), exhaustion after
+fleeing (the outcome says it), the episodes the Game Moderator plays out (amnesia, paranoia,
+fugue…), permanent insanity's forms, sedatives' addiction, Community Bond trade-ins at creation, downtime,
 Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
 creatures' special abilities (their text).
 
@@ -1620,8 +1651,15 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
     the header's "opposed by" above 0, an opposed test against that chance, skills too);
     Hit Points, Willpower, SAN, Breaking Point, Maximum and Recovery SAN, Unnatural, disorders,
     the damage bonus, armor, Resources; a Luck roll and a Resources test;
-  - Sanity: a SAN test (its two losses; "project onto" a Bond picked beside it), Repress insanity
-    (the same Bond), Witness a creature, SAN lost without a test or regained;
+  - Sanity: a SAN test (its two losses; "project onto" a Bond picked beside it; temporary
+    insanity's stance), Repress insanity (the same Bond; temporary insanity or an episode),
+    Witness a creature, SAN lost without a test (the trauma and stance too) or regained;
+    temporary insanity (its stance and turns left, Turn passes, Over, Talk down with the
+    helper's Psychoanalyze, Insane insight); the disorders (each with what triggers its episode,
+    what the episode does, the episode as a badge, its text, its actions: Face the trigger,
+    Episode, Episode over, Feed it, 24 h without, Remove), Gain a disorder (named for the case),
+    the intoxication; the header's test kind (concentration, social…) for the episodes' effects;
+    badges for temporary insanity, an episode, intoxication and the disorders to choose;
   - combat: each weapon with its skill or chance, its damage or Lethality and armor piercing,
     Attack (with the combat options below the table: the bonuses as boxes, range, visibility, the
     target's movement, the attacker's condition and the shot as lists), Damage (a critical hit
