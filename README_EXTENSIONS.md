@@ -1456,7 +1456,10 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   have it hold it.
 - **`checks.yaml`**: the test on 1D100 (critical on 01 or matching digits, fumble on 100 or
   matching digits, as the bands' names say; ±20% or ±40%; 1% to 99%), `skill-test`, `stat-test`,
-  `luck-roll` (50%), `resources-test` (at hand, with what is stowed, or all of it, × 5).
+  `luck-roll` (50%), `resources-test` (at hand, with what is stowed, or all of it, × 5),
+  `opposed-test` (3.5: each side under its own chance; both succeed, a critical beats a success,
+  else the higher roll wins; both fail, `neither`, the lower roll given for the Game Moderator's
+  choice).
 - **`archetypes.yaml`**: the `archetype` type: its skills and ratings, those to choose from, its
   starting Resources and number of Bonds; bare hands and feet, its standard copy.
 - **`resources.yaml`** and **`bonds.yaml`**: Resources (at hand, stowed, in storage, check
@@ -1478,7 +1481,10 @@ Identity statement are in `pack.yaml` and `LICENSE` too.
   unnatural, violence or helplessness: adapted to it, the test always succeeds; each loss from
   violence or helplessness marks a box, temporary insanity (5 or more in one roll) or the
   Breaking Point erases them, the third adapts the character, 1D6 CHA and every Bond for
-  violence, 1D6 POW for helplessness, 7.9.1), `regain-sanity`,
+  violence, 1D6 POW for helplessness, 7.9.1; projecting onto a Bond, 7.9.2, `project`: 1D4
+  Willpower spent and, with at least 1 WP left, the loss reduced by as much and a Bond picked
+  losing as much), `repress-insanity` (7.9.3: 1D4 Willpower, a Bond picked losing as much, then a
+  SAN test that represses temporary insanity or an episode), `regain-sanity`,
   `lose-sanity` (a loss without a test: a ritual's cost, an Unnatural Insight).
 - **`creation.yaml`**: `create-character`, guided and random, in the book's order: the
   upbringing, the stats (72 points or 4D6 drop the lowest, placed at will), the Harsh bonuses,
@@ -1569,9 +1575,9 @@ learned the Elder Sign.
 
 ### Not yet modelled
 
-Opposed tests and pursuits, exhaustion and sleeplessness, called shots and the other combat options,
+Pursuits, exhaustion and sleeplessness, called shots and the other combat options,
 explosions, fear in combat, the other threats (poison, falls, fire…), the effects of disorders and
-of temporary insanity (the SAN test only says it happened), projecting SAN loss onto a Bond, Community Bond trade-ins at creation, downtime,
+of temporary insanity (the SAN test only says it happened), Community Bond trade-ins at creation, downtime,
 Mythos research (but its end, `study-tome`), the rituals', tomes' and artifacts' effects and the
 creatures' special abilities (their text).
 
@@ -1597,10 +1603,12 @@ It lists the characters of `examples/characters/` that use `lovecraft-jazz-age` 
 - **Play** (`jazz-play.html`):
   - the character (archetype, upbringing, home, disorders; a creature: its status, size, the SAN
     loss to witness it, its description on demand); states as badges (unconscious, Breaking Point
-    reached, breakdown…); the stats (a click: a test at × 5, at the difficulty of the header);
+    reached, breakdown…); the stats (a click: a test at × 5, at the difficulty of the header; with
+    the header's "opposed by" above 0, an opposed test against that chance, skills too);
     Hit Points, Willpower, SAN, Breaking Point, Maximum and Recovery SAN, Unnatural, disorders,
     the damage bonus, armor, Resources; a Luck roll and a Resources test;
-  - Sanity: a SAN test (its two losses), Witness a creature, SAN lost without a test or regained;
+  - Sanity: a SAN test (its two losses; "project onto" a Bond picked beside it), Repress insanity
+    (the same Bond), Witness a creature, SAN lost without a test or regained;
   - combat: each weapon with its skill or chance, its damage or Lethality and armor piercing,
     Attack, Damage (a critical hit doubles it), Drop; damage taken (armor piercing, ignoring armor,
     lethal) and damage dealt without a weapon on the sheet; healing, recuperating, Willpower spent
