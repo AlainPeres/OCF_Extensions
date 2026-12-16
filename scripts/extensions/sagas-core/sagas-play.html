@@ -908,6 +908,15 @@
               title="Melee: +2 × Speed bonus to the Strength bonus, up to the Maximum Impact Bonus; −I to your defenses this round (Charging, in the situations)"
               ><input type="checkbox" id="charge" /> Charge</label
             >
+            <label
+              title="A mounted charge: twice the bonus of the mount's speed on the TU instead of yours (0 on foot); the weapon skill is limited by Riding (a skill used at the same time, in the options)"
+              >mount's speed
+              <input type="number" id="mountSpeed" value="0" min="0" style="width: 52px"
+            /></label>
+            <label
+              title="A creature (a mount too) charging with its body: it takes half the damage it deals"
+              ><input type="checkbox" id="bodyCharge" /> with the body</label
+            >
           </div>
           <table>
             <thead>
@@ -1686,14 +1695,20 @@
         const w = itemOf(gear.item);
         const extraDice = dice ?? Math.max(0, Number($('extraDice').value) || 0);
         const charge = $('charge').checked && w.fields.kind === 'melee';
-        const notes = [extraDice ? `+${extraDice} dice` : '', charge ? 'charge' : '']
+        const mountSpeed = charge ? Math.max(0, Number($('mountSpeed').value) || 0) : 0;
+        const bodyCharge = charge && $('bodyCharge').checked;
+        const notes = [
+          extraDice ? `+${extraDice} dice` : '',
+          charge ? (mountSpeed ? `mounted charge, speed ${mountSpeed}` : 'charge') : '',
+          bodyCharge ? 'with the body' : '',
+        ]
           .filter(Boolean)
           .join(', ');
         return act(
           `${w.name}: damage, degree ${roman(degree)}${notes ? ` (${notes})` : ''}`,
           {
             action: { id: P('damage'), entry: gear.id },
-            params: { degree, extraDice, charge },
+            params: { degree, extraDice, charge, mountSpeed, bodyCharge },
           },
           { degree: degree + extraDice, dmax: w.fields.dmax },
         );
@@ -1926,6 +1941,10 @@
           lines.push(
             `<div class="line">Damage dealt: <span class="result">${o.data.damage}</span>${capped}</div>`,
           );
+          if (o.data.backlash)
+            lines.push(
+              `<div class="line">Charging with the body: the attacker takes <b>${o.data.backlash}</b> (half).</div>`,
+            );
         }
         if (
           o?.data &&
