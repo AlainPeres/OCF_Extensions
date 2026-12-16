@@ -233,6 +233,15 @@
       .skills div:hover {
         color: var(--accent);
       }
+      .skills .check {
+        display: inline-block;
+        width: 1.2em;
+        color: var(--muted);
+      }
+      .skills .check.on {
+        color: var(--accent);
+        font-weight: bold;
+      }
     </style>
   </head>
   <body>
@@ -735,9 +744,13 @@
         <section>
           <h2>Skills</h2>
           <p class="muted" style="margin: 0 0 6px">
-            Click a skill to test it at the difficulty above.
+            Click a skill to test it at the difficulty above. A failed test or attack checks the
+            skill (✔); click the box to check or uncheck it by hand (a task failed without a roll).
           </p>
           <div class="skills" id="skills"></div>
+          <div class="row" style="margin-top: 6px">
+            <button id="btnEndSession">End of the session: +1D4 to each checked skill</button>
+          </div>
         </section>
         <section id="secBonds">
           <h2>Bonds</h2>
@@ -1168,15 +1181,34 @@
       // Every skill above 0% (a creature: the ones it has), best first; a click tests it.
       function renderSkills(v) {
         const skills = copiesOf(v, 'skill')
-          .map((c) => ({ c, r: rating(c), sp: stateOf(c, 'specialty') }))
+          .map((c) => ({
+            c,
+            r: rating(c),
+            sp: stateOf(c, 'specialty'),
+            on: stateOf(c, 'checked') === true,
+            mark: actionsOf(v, c.id).includes('mark-skill'),
+          }))
           .filter((x) => x.r > 0)
           .toSorted((a, b) => b.r - a.r || a.c.label.localeCompare(b.c.label));
         $('skills').innerHTML = skills
           .map(
-            ({ c, r, sp }) =>
-              `<div data-skill="${esc(c.id)}" data-rating="${esc(r)}"><span>${esc(c.label)}${sp ? ` <span class="muted">(${esc(sp)})</span>` : ''}</span><b>${esc(r)}%</b></div>`,
+            ({ c, r, sp, on, mark }) =>
+              `<div data-skill="${esc(c.id)}" data-rating="${esc(r)}"><span>${mark || on ? `<span class="check${on ? ' on' : ''}" data-mark="${esc(c.id)}" title="${on ? 'Checked: improves at the end of the session' : 'Check it'}">${on ? '✔' : '☐'}</span>` : '<span class="check"></span>'}${esc(c.label)}${sp ? ` <span class="muted">(${esc(sp)})</span>` : ''}</span><b>${esc(r)}%</b></div>`,
           )
           .join('');
+        $('skills')
+          .querySelectorAll('[data-mark]')
+          .forEach(
+            (m) =>
+              (m.onclick = (e) => {
+                e.stopPropagation();
+                run('mark-skill', {}, m.dataset.mark);
+              }),
+          );
+        const checked = skills.filter((x) => x.on).length;
+        $('btnEndSession').disabled = !checked;
+        $('btnEndSession').textContent =
+          `End of the session: +1D4 to each checked skill (${checked})`;
         $('skills')
           .querySelectorAll('[data-skill]')
           .forEach(
@@ -1894,6 +1926,13 @@
       $('btnFed').onclick = () => run('fed');
       $('btnThirst').onclick = () => run('thirst-day');
       $('btnWater').onclick = () => run('water-day');
+      // The end of the session (2.10.4): each checked skill, in turn, gains its own 1D4.
+      $('btnEndSession').onclick = async () => {
+        const ids = (state.copies ?? [])
+          .filter((c) => local(c.typeId) === 'skill' && stateOf(c, 'checked') === true)
+          .map((c) => c.id);
+        for (const id of ids) await run('improve-checked', {}, id);
+      };
       $('cLight').onchange = () =>
         state &&
         call('/api/set', {
