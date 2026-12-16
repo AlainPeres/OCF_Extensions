@@ -837,6 +837,22 @@
             <select id="learnRitual" style="max-width: 240px"></select>
             <button id="btnLearn">Learn the ritual (study finished)</button>
           </div>
+          <p class="muted" style="margin: 6px 0 4px">
+            Researching the Mythos: a tome's Immersion test is on its row (Tomes and artifacts);
+            another account's here, by the Unnatural it may give. The reward is the Game Moderator's
+            (1D4 to 1D10 to a knowledge skill, up to +15 in Unnatural).
+          </p>
+          <div class="row">
+            <label class="inline"
+              >Unnatural it may give <input type="number" id="accGain" value="3" min="0"
+            /></label>
+            <button id="btnAccount">Immersion test (another account)</button>
+          </div>
+          <div class="row">
+            <select id="rgSkill" style="max-width: 220px"></select>
+            <label class="inline">points <input id="rgDice" value="1d4" size="5" /></label>
+            <button id="btnResearchGain">Research reward</button>
+          </div>
         </section>
         <section>
           <h2>Mythos powers on the character</h2>
@@ -1316,6 +1332,16 @@
           athletics?.c.id ?? '',
         );
         fill(
+          'rgSkill',
+          copiesOf(v, 'skill')
+            .toSorted((a, b) => a.label.localeCompare(b.label))
+            .map(
+              (c) =>
+                `<option value="${esc(c.id)}" data-item="${esc(c.item)}">${esc(c.label)}${stateOf(c, 'specialty') ? ` (${esc(stateOf(c, 'specialty'))})` : ''} ${esc(rating(c))}%</option>`,
+            )
+            .join(''),
+        );
+        fill(
           'dtSkill',
           copiesOf(v, 'skill')
             .filter((c) => actionsOf(v, c.id).includes('train-skill'))
@@ -1632,7 +1658,13 @@
           x.glimpseSan ? `a glimpse, unsigned: ${up(x.glimpseSan)} SAN` : '',
           x.curse === 'devouring-things' ? 'devouring things follow' : '',
           x.curse === 'shadow' ? 'a shadow follows (it takes form at the next Breaking Point)' : '',
-          stateOf(c, 'studied') ? 'studied' : '',
+          stateOf(c, 'studied')
+            ? 'studied'
+            : ({
+                immersed: 'immersed',
+                obsessed: 'obsessed: half the time',
+                gibberish: 'gibberish to the reader, for good',
+              }[stateOf(c, 'immersion')] ?? 'Immersion test first'),
         ]
           .filter(Boolean)
           .join('; ');
@@ -1657,7 +1689,7 @@
                       : `${x.activationWp ? up(x.activationWp) : 'no'} WP, ${x.sanFailure ? `${up(x.sanSuccess)}/${up(x.sanFailure)}` : up(x.sanLoss ?? 'no')} SAN${x.sanOnce ? (stateOf(c, 'used') ? ' (paid)' : ' (once)') : ''}${x.initiatesExempt ? ', none for an initiate' : ''}${x.nightly ? '; a SAN test each night near it' : ''}`;
                 const buttons =
                   type === 'tome'
-                    ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}${x.glimpseSan ? `<label class="inline"><input type="checkbox" data-glimpse="${esc(c.id)}"> a glimpse, unsigned</label>` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>${x.curse === 'devouring-things' && stateOf(c, 'studied') ? ` <button data-g="curse-check" data-e="${esc(c.id)}" title="After the character lost control (Breaking Point, temporary insanity, an episode)">Lost control: devouring things?</button>` : ''}`
+                    ? `${x.studySanOther ? `<label class="inline"><input type="checkbox" data-other="${esc(c.id)}"> other version</label>` : ''}${x.glimpseSan ? `<label class="inline"><input type="checkbox" data-glimpse="${esc(c.id)}"> a glimpse, unsigned</label>` : ''}${actionsOf(v, c.id).includes('immersion-test') ? `<button data-g="immersion-test" data-e="${esc(c.id)}" title="Unnatural × 10, less 0 to 40 by the Unnatural it may give">Immersion test</button> ` : ''}<button data-g="study-tome" data-e="${esc(c.id)}">Study (finished)</button>${x.curse === 'devouring-things' && stateOf(c, 'studied') ? ` <button data-g="curse-check" data-e="${esc(c.id)}" title="After the character lost control (Breaking Point, temporary insanity, an episode)">Lost control: devouring things?</button>` : ''}`
                     : type === 'artifact'
                       ? `${x.initiatesExempt ? `<label class="inline"><input type="checkbox" data-initiate="${esc(c.id)}"> initiate</label>` : ''}<button data-g="use-artifact" data-e="${esc(c.id)}">Use</button>${x.nightly ? ` <button data-g="artifact-night" data-e="${esc(c.id)}" title="The dreams' losses: the SAN test's two below the Sanity section's">A night near it</button>` : ''}`
                       : type === 'armor'
@@ -1675,23 +1707,25 @@
               (b.onclick = () =>
                 run(
                   b.dataset.g,
-                  b.dataset.g === 'study-tome'
-                    ? {
-                        other: !!document.querySelector(`[data-other="${b.dataset.e}"]`)?.checked,
-                        glimpse: !!document.querySelector(`[data-glimpse="${b.dataset.e}"]`)
-                          ?.checked,
-                      }
-                    : b.dataset.g === 'use-artifact'
+                  b.dataset.g === 'immersion-test'
+                    ? { other: !!document.querySelector(`[data-other="${b.dataset.e}"]`)?.checked }
+                    : b.dataset.g === 'study-tome'
                       ? {
-                          initiate: !!document.querySelector(`[data-initiate="${b.dataset.e}"]`)
+                          other: !!document.querySelector(`[data-other="${b.dataset.e}"]`)?.checked,
+                          glimpse: !!document.querySelector(`[data-glimpse="${b.dataset.e}"]`)
                             ?.checked,
                         }
-                      : b.dataset.g === 'artifact-night'
+                      : b.dataset.g === 'use-artifact'
                         ? {
-                            success: $('sSuccess').value || '0',
-                            failure: $('sFailure').value || '1d4',
+                            initiate: !!document.querySelector(`[data-initiate="${b.dataset.e}"]`)
+                              ?.checked,
                           }
-                        : {},
+                        : b.dataset.g === 'artifact-night'
+                          ? {
+                              success: $('sSuccess').value || '0',
+                              failure: $('sFailure').value || '1d4',
+                            }
+                          : {},
                   b.dataset.e,
                 )),
           );
@@ -1986,6 +2020,17 @@
         run('spend-willpower', { amount: Math.max(1, num('wAmount')) });
       $('btnRegainWp').onclick = () =>
         run('regain-willpower', { amount: Math.max(1, num('wAmount')) });
+      $('btnAccount').onclick = () => run('account-immersion', { gain: num('accGain') });
+      $('btnResearchGain').onclick = () => {
+        const o = $('rgSkill').selectedOptions[0];
+        if (o)
+          run(
+            'research-gain',
+            { skill: o.dataset.item, dice: $('rgDice').value || '1d4' },
+            undefined,
+            [{ option: o.value }],
+          );
+      };
       $('btnLearn').onclick = () =>
         $('learnRitual').value &&
         run('learn-ritual', {}, undefined, [{ option: $('learnRitual').value }]);
