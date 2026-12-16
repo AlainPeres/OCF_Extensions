@@ -331,6 +331,50 @@
           <table id="weapons"></table>
           <div class="row">
             <label class="inline"><input type="checkbox" id="aCritical" /> critical hit</label>
+            <label class="inline" title="A flesh wound (a called shot): half damage, rounded up"
+              ><input type="checkbox" id="aHalf" /> half damage</label
+            >
+          </div>
+          <div class="row" title="The combat modifiers (4.2.2): +20% each, at most +40% in all">
+            <label class="inline"><input type="checkbox" id="aAim" /> aimed</label>
+            <label class="inline"><input type="checkbox" id="aSight" /> sight</label>
+            <label class="inline"><input type="checkbox" id="aPointBlank" /> point-blank</label>
+            <label class="inline"><input type="checkbox" id="aExplosive" /> explosive</label>
+            <label class="inline"><input type="checkbox" id="aStill" /> target still</label>
+            <label class="inline" title="An unaware target: any success is a critical hit"
+              ><input type="checkbox" id="aSurprise" /> surprise</label
+            >
+          </div>
+          <div class="row">
+            <select id="aRange" title="Range">
+              <option value="base">base range</option>
+              <option value="beyond">up to 2× (−20%)</option>
+              <option value="far">up to 5× (−40%)</option>
+            </select>
+            <select id="aVisibility" title="Visibility">
+              <option value="clear">clear</option>
+              <option value="poor">smoke, darkness (−20%)</option>
+              <option value="none">little to none (−40%)</option>
+            </select>
+            <select id="aMovement" title="The target moving">
+              <option value="normal">target moving normally</option>
+              <option value="quick">prone or running (−20%)</option>
+              <option value="very-fast">very fast (−40%)</option>
+            </select>
+            <select id="aCondition" title="The attacker's condition">
+              <option value="fine">attacker fine</option>
+              <option value="irritant">irritant, exhausted (−20%)</option>
+              <option value="corrosive">corrosive gas, stunned (−40%)</option>
+            </select>
+            <select id="aShot" title="A called shot, or an optional shot">
+              <option value="standard">standard shot</option>
+              <option value="partly-covered">called: partly covered (−20%)</option>
+              <option value="mostly-covered">called: mostly covered (−40%)</option>
+              <option value="double">double shot (−20%)</option>
+              <option value="stun">stun (−20%)</option>
+              <option value="flesh-wound">flesh wound (−40%)</option>
+              <option value="head">head shot (−40%)</option>
+            </select>
           </div>
           <h3>Damage taken</h3>
           <div class="row">
@@ -340,7 +384,37 @@
             /></label>
             <label class="inline"><input type="checkbox" id="dIgnore" /> ignores armor</label>
             <label class="inline"><input type="checkbox" id="dLethal" /> lethal</label>
+          </div>
+          <div class="row">
+            <select id="dStatus" title="The target's protection (4.9)">
+              <option value="exposed">exposed</option>
+              <option value="cover">behind cover</option>
+              <option value="huge">huge</option>
+              <option value="fragile">fragile</option>
+              <option value="transcendent">transcendent</option>
+            </select>
+            <label class="inline"
+              >cover Armor <input type="number" id="dCover" value="0" min="0"
+            /></label>
+            <label class="inline" title="A huge target takes the Lethality rating as damage"
+              >Lethality <input type="number" id="dLethality" value="0" min="0"
+            /></label>
             <button id="btnTakeDamage">Take damage</button>
+          </div>
+          <h3>Damage a structure or a vehicle</h3>
+          <div class="row">
+            <label class="inline">HP <input type="number" id="oHp" value="20" min="1" /></label>
+            <label class="inline"
+              >Armor <input type="number" id="oArmor" value="0" min="0"
+            /></label>
+            <label class="inline"
+              >damage <input type="number" id="oAmount" value="0" min="0"
+            /></label>
+            <label class="inline"
+              >or Lethality <input type="number" id="oLethality" value="0" min="0"
+            /></label>
+            <label class="inline">AP <input type="number" id="oAp" value="0" min="0" /></label>
+            <button id="btnObject">Damage it</button>
           </div>
           <h3>Damage dealt without a weapon on the sheet</h3>
           <div class="row">
@@ -748,13 +822,32 @@
                 run(
                   b.dataset.w,
                   b.dataset.w === 'attack'
-                    ? { difficulty: diff() }
+                    ? attackOptions()
                     : b.dataset.w === 'damage'
-                      ? { critical: $('aCritical').checked }
+                      ? { critical: $('aCritical').checked, half: $('aHalf').checked }
                       : {},
                   b.dataset.e,
                 )),
           );
+      }
+
+      // The attack's difficulty and combat options (4.2.2).
+      function attackOptions() {
+        const box = (id) => $(id).checked;
+        return {
+          difficulty: diff(),
+          aim: box('aAim'),
+          sight: box('aSight'),
+          pointBlank: box('aPointBlank'),
+          explosive: box('aExplosive'),
+          targetStill: box('aStill'),
+          surprise: box('aSurprise'),
+          range: $('aRange').value,
+          visibility: $('aVisibility').value,
+          movement: $('aMovement').value,
+          condition: $('aCondition').value,
+          shot: $('aShot').value,
+        };
       }
 
       // The rituals known: their costs, Perform (with the settings below), their description.
@@ -917,7 +1010,13 @@
                   o,
                 ) => `<div class="entry"><b>${esc(o.action)}</b> → <b>${esc(o.result || 'done')}</b>
                 ${o.rolls.map((r) => `<div class="muted">${esc(r.label)}: ${esc(r.roll)} = <b>${esc(r.total)}</b>${r.band ? ' (' + esc(r.band) + ')' : ''}</div>`).join('')}
-                ${o.data.length ? `<div>${o.data.map((d) => `${esc(d.key)} ${esc(d.value)}`).join(' · ')}</div>` : ''}
+                ${(() => {
+                  // A flag left off (false) says nothing: only the ones on show.
+                  const data = o.data.filter((d) => d.value !== false && d.value !== 'false');
+                  return data.length
+                    ? `<div>${data.map((d) => `${esc(d.key)} ${esc(d.value)}`).join(' · ')}</div>`
+                    : '';
+                })()}
                 ${o.changed.length ? `<div class="muted">${o.changed.map((c) => `${esc(c.label)}: ${esc(c.from)} → ${esc(c.to)}`).join('; ')}</div>` : ''}</div>`,
               )
               .join('')
@@ -959,6 +1058,17 @@
           armorPiercing: num('dAp'),
           ignoreArmor: $('dIgnore').checked,
           lethal: $('dLethal').checked,
+          status: $('dStatus').value,
+          cover: num('dCover'),
+          lethality: num('dLethality'),
+        });
+      $('btnObject').onclick = () =>
+        run('damage-object', {
+          hp: Math.max(1, num('oHp')),
+          armor: num('oArmor'),
+          amount: num('oAmount'),
+          lethality: num('oLethality'),
+          armorPiercing: num('oAp'),
         });
       $('btnInflict').onclick = () =>
         run('inflict-damage', {
