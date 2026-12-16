@@ -535,7 +535,10 @@ section 15 in `pack.yaml`, the bestiary's line included). Mechanics live in `rul
   isn't standard always does.
 - **`combat.yaml`**: the fight (7): `roll-initiative` (1d6* + Initiative, kept in
   `combat.initiative`, +10 after a round passed), `reflex-dodge`, shield parry bonuses, the
-  Speed bonus of a charge, and the martial arts (7.5): a style (`martial.style`) giving each domain
+  Speed bonus of a charge (on a mount, `damage`'s `mountSpeed`: twice the bonus of the mount's
+  speed on the TU; `bodyCharge`: a creature or a mount charging with its body takes half the
+  damage dealt; the weapon size modifiers, x2, x4 and x8 human, +I to +III, are situational
+  choices), and the martial arts (7.5): a style (`martial.style`) giving each domain
   (strikes, projections, holds) its learning level and equivalent Strength, a strike's damage
   (`martial-strike-damage`: DMAX 2 or 3, the equivalent Strength's bonus), a projection's
   (`projection-damage`), and Dodge and Initiative at least the martial arts learning level. The
@@ -725,7 +728,7 @@ standard copies named a skill's copy freely (`dodge`): the SagaS sheet renames i
 
 ### Not yet modelled
 
-A mount's charge, weapon size modifiers, the French translation; what an influence or a
+The French translation; what an influence or a
 seduction brings about is the referee's, and so is a vehicle's shock in a chase (a function out
 of order). In a grapple, attacking with a weapon at −DD and
 the Strength opposition that makes the opponent drop a weapon are rolled with the opposed check;
@@ -1097,7 +1100,8 @@ come from the engine.
     roll beside its value among the bonuses and thresholds. Skills are grouped by
     characteristic and filtered (all, points spent, total > 0), with one row per specialty;
   - weapons with attack, damage and parry, DMAX, AP and range (a creature's attack at its own
-    score, without parry); extra dice (bursts, bullets) and charge for the damage; help,
+    score, without parry); extra dice (bursts, bullets), charge, the mount's speed and a charge with the body for the
+    damage; help,
     neighboring and simultaneous skills for skill rolls; Drop on each weapon and protection,
     and Acquire (a weapon or a protection of the universe's level), through the pack's actions;
   - combat: initiative (kept for the fight), Reflex Dodge, Dodge, martial arts (style, strike and
