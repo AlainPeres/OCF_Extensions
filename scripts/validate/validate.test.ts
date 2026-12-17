@@ -22,6 +22,7 @@ describe('pnpm validate', () => {
       'awn-core',
       'cwn-srd',
       'draw-steel-heroes',
+      'draw-steel-monsters',
       'fate-core',
       'fitd-crew',
       'fitd-scoundrel',
@@ -35,6 +36,22 @@ describe('pnpm validate', () => {
     ]);
     expect(characters.length).toBeGreaterThanOrEqual(5);
     // A first run parses every pack file: seconds, more on a busy machine.
+  }, 90_000);
+
+  it('puts every field of the repository packs in a display group, or hides it', () => {
+    const { reporter } = validateRepo(repoRoot);
+    const ungrouped = reporter.warnings
+      .filter((w) => w.message.includes('in no display group'))
+      .map((w) => `${w.file}: ${w.message}`);
+    expect(ungrouped).toEqual([]);
+  }, 90_000);
+
+  it('lists every content type a character holds in a content display group', () => {
+    const { reporter } = validateRepo(repoRoot);
+    const unlisted = reporter.warnings
+      .filter((w) => w.message.includes('in no content display group'))
+      .map((w) => `${w.file}: ${w.message}`);
+    expect(unlisted).toEqual([]);
   }, 90_000);
 
   describe('on a broken pack', () => {

@@ -53,8 +53,8 @@ no rules text by design, but may still have a credit and notices: the FitD packs
 SRD (CC-BY), and the MÖRK BORG pack carries what its third-party license requires. Show them the
 same way.
 
-A pack used with the rights holder's permission has a `LicenseRef-` license: Draw Steel Heroes
-under the DRAW STEEL Creator License (`LicenseRef-draw-steel-creator-license`), and the Sine
+A pack used with the rights holder's permission has a `LicenseRef-` license: Draw Steel Heroes and
+Draw Steel Monsters under the DRAW STEEL Creator License (`LicenseRef-draw-steel-creator-license`), and the Sine
 Nomine packs (Stars Without Number, Godbound, Ashes Without Number) under the author's permission
 for their free editions (`LicenseRef-sine-nomine-free-edition`). Each carries a credit line and a
 `permission` notice; show both the same way.
@@ -231,7 +231,7 @@ A character file pins the **exact versions** of the packs it uses, in load order
 
 ```yaml
 packs:
-  - { id: 5e-srd-5.1, version: 0.4.0 }
+  - { id: 5e-srd-5.1, version: 0.4.1 }
   - { id: my-table-homebrew, version: 2.3.0 }
 ```
 

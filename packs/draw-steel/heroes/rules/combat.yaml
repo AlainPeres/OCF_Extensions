@@ -1,14 +1,16 @@
 # The combat round. Each action has a tagged `changes` step that content adds to: a class's
 # per-turn flags reset on `turn.start`, the Talent's strain on `turn.end`, and so on.
+# `encounter` tags the actions that run the encounter, not a creature's turn: a sheet that isn't a
+# creature (the Director's) runs those too.
 fields:
-  combat.active: { type: boolean, input: true, default: false }
-  combat.round: { type: integer, input: true, default: 0, min: 0 }
+  combat.active: { type: boolean, input: true, default: false, tags: [combat] }
+  combat.round: { type: integer, input: true, default: 0, min: 0, tags: [combat] }
   # Heroic abilities used outside combat, which can't be used again until a respite.
   abilities.usedOutside: { type: set, of: ability, input: true, default: [] }
 
 actions:
   - id: start-combat
-    tags: [combat]
+    tags: [combat, encounter]
     available: '!combat.active'
     results: [started]
     steps:
@@ -24,7 +26,7 @@ actions:
       - { id: done, kind: outcome, result: "'started'" }
 
   - id: start-round
-    tags: [combat]
+    tags: [combat, encounter]
     available: combat.active
     results: [started]
     steps:
@@ -78,7 +80,8 @@ actions:
   # Each turn change, run on every creature in the encounter (`ended` and `started` are the
   # creatures whose turns end and start). What the ending creature applied "until the end of its
   # next turn" ends; what the starting one applied "until the start of its next turn" ends, and
-  # what it applied "until the end of its next turn" now ends with this turn.
+  # what it applied "until the end of its next turn" now ends with this turn. The same for what
+  # lasts until the start or the end of this creature's own next turn (`own-*`), whoever applied it.
   - id: turn-boundary
     clock: turn-boundary
     tags: [combat]
@@ -105,10 +108,21 @@ actions:
               where: "has(self.duration) && self.duration == 'next-end' && self.appliedBy == params.started"
             key: duration
             value: "'this-turn'"
+          - type: removeEffect
+            when: has(params.ended) && params.ended == character.id
+            applied: { where: "has(self.duration) && self.duration == 'own-this-turn'" }
+          - type: removeEffect
+            when: has(params.started) && params.started == character.id
+            applied: { where: "has(self.duration) && self.duration == 'own-next-start'" }
+          - type: setState
+            when: has(params.started) && params.started == character.id
+            applied: { where: "has(self.duration) && self.duration == 'own-next-end'" }
+            key: duration
+            value: "'own-this-turn'"
       - { id: done, kind: outcome, result: "'passed'" }
 
   - id: end-combat
-    tags: [combat]
+    tags: [combat, encounter]
     available: combat.active
     results: [ended]
     steps:
@@ -124,14 +138,14 @@ actions:
           - type: removeEffect
             applied:
               {
-                where: "has(self.duration) && self.duration in ['eot', 'save', 'encounter', 'next-start', 'next-end', 'this-turn']",
+                where: "has(self.duration) && self.duration in ['eot', 'save', 'encounter', 'next-start', 'next-end', 'this-turn', 'own-next-start', 'own-next-end', 'own-this-turn']",
               }
       - { id: done, kind: outcome, result: "'ended'" }
 
   # A respite: Stamina and Recoveries back, Victories turned into experience.
   - id: respite
     tags: [respite]
-    available: '!combat.active && !stamina.dead'
+    available: sheet.creature && !combat.active && !stamina.dead
     results: [rested]
     steps:
       - id: rest

@@ -1,6 +1,6 @@
 {
   "name": "@opencharacter/packs",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Every official Open Character Format pack, as releases by pack ID, and their English text.",
   "keywords": [
     "character-sheet",
@@ -52,6 +52,7 @@
     "@opencharacter/awn-core": "workspace:^",
     "@opencharacter/cwn-srd": "workspace:^",
     "@opencharacter/draw-steel-heroes": "workspace:^",
+    "@opencharacter/draw-steel-monsters": "workspace:^",
     "@opencharacter/fate-core": "workspace:^",
     "@opencharacter/fitd-crew": "workspace:^",
     "@opencharacter/fitd-scoundrel": "workspace:^",

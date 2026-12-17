@@ -351,7 +351,7 @@ Dice items are rolled in order, each by the formula language's rules
   - `bounded`: the total after bounds. A set with a `total` evaluates it first, with `roll`
     bound to this result, and it becomes `total`, which the set's `value` and bands read as
     `roll.total`; without one, `bounded` is `total`. The log entry records `total`, and
-    `bounded` when it differs;
+    `bounded` when it differs, with the difference as its last item ([the log](#the-log-and-replay));
   - `band`: the first band of `bands` whose `when` holds, with `roll` bound to this result. A set
     with a `value` evaluates it once first, with `roll` bound to this result, and
     its bands see it as `roll.value`. A numeric value then takes the highest counted `atLeast`
@@ -405,7 +405,8 @@ A roll step with `of` builds and rolls nothing and is not a checkpoint:
    band?, bandSet?, bandValue?, bandBounds?, summary, tallies?, bounds? }`, `of` the earlier
    roll's full path; no `faces`. `tallies` lists each tally the step's effects reached (`value`
    the final one, `sources` the step's adds and the bounds that changed it here) and `bounds`
-   the step's own bounds. Its
+   the step's own bounds; `items` are the earlier roll's, then this step's own band set item
+   when its set's `total` changed the total ([the log](#the-log-and-replay)). Its
    summary is worked out as for any roll step, before the band.
 
 ### The roll summary
@@ -1108,7 +1109,12 @@ step recommends an option (above); over pending choices,
 `needs.choice` (above); over values, `needs.content`, the qualified ID of the content the action
 runs for (its `item`: the copy's item, the picked or granted content, an applied entry's
 source), absent when it runs for none, also on the step's random draws. The app names each
-value by `<content>.options.<value>.name` first ([i18n.md](i18n.md)). The app answers with one option; an option not offered
+value by `<content>.options.<value>.name` first ([i18n.md](i18n.md)). Over copies,
+`needs.copies` maps each offered instance ID to `{ item, templates?, name? }`: the copy's
+qualified item, its templates (saved, then kept) and its name from state (`nameFrom`), read from
+the sheet the step offers from, also on the step's random draws. A copy an earlier step of the
+run added is offered but isn't in the paused `state`'s character, so the app names copies from
+`needs.copies`, not from a character: `name`, else the item's name with each template applied. The app answers with one option; an option not offered
 (`#done` before `min` picks included) is `answer-mismatch`.
 
 **Pausing for an allocation.** `needs.allocate` (above). The app answers with `{ amounts }`; amounts
@@ -1137,6 +1143,15 @@ Every checkpoint adds a log entry:
   changed the total; `rolls`, for a roll made more than once (as in the step's result), while
   `faces` lists every roll's faces as supplied; and `summary`, the roll's [summary](#the-roll-summary), a dice-less roll's
   included;
+- for rolls whose band set's `total` changed the total, `bounded` and one more item after the
+  step result's: `{ kind: flat, value, source: { type: bandSet, id }, tags: [], tallies? }`,
+  `value` the difference (`total` less `bounded`), `id` the set's qualified ID and `tallies` the
+  roll tallies the set's `total` reads whose value isn't 0, in the order it reads them (absent
+  when none). The step result's `items` don't have it. **A roll entry's parts add up:** its
+  items sum to `total`, less what its `bounds` moved. The items before the band set's sum to the
+  total before bounds (`unbounded`); each bound in `bounds` sets the total to its `value`, the
+  last giving `bounded`; the band set's item takes `bounded` to `total`. Without a bound or a
+  band set change, the items sum to `total` and `bounded` is absent;
 - for a proposed change's rolled amount ([Other steps](#other-steps)), `kind: dice` with its
   `faces`, the `dice` as canonical text, the `total`, and the change's `tags` and `field`, at
   the path the change was proposed at (the changes step's, a choice step's for a picked option's

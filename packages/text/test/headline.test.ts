@@ -243,3 +243,34 @@ describe('MÖRK BORG', () => {
     expect(headline(character(pack, { creating: true }))).toBeUndefined();
   });
 });
+
+const party = (tokens: number, packs: CharacterDoc['packs']) => ({
+  ...character('draw-steel-heroes'),
+  packs,
+  features: [{ id: 'party', item: 'draw-steel-heroes:parties.party' }],
+  values: { 'draw-steel-heroes:heroTokens': tokens },
+});
+
+describe('Draw Steel', () => {
+  const headline = headlines('draw-steel/heroes', 'draw-steel/monsters');
+  it('words a monster by its stat block, a minion squad with its role', () => {
+    expect(headline(example('draw-steel-goblin-monarch'))).toBe('Goblin Monarch, Level 1 Leader');
+    expect(headline(example('draw-steel-spinecleavers'))).toBe(
+      'Goblin Spinecleaver, Level 1 Minion Brute',
+    );
+  });
+
+  it('words the party sheet by its hero tokens, with or without the monsters pack', () => {
+    const heroes = [{ id: 'draw-steel-heroes', version: '0.2.0' }];
+    const both = [...heroes, { id: 'draw-steel-monsters', version: '0.1.1' }];
+    const heroesOnly = headlines('draw-steel/heroes');
+    expect(heroesOnly(party(4, heroes))).toBe('Party, 4 hero tokens');
+    expect(heroesOnly(example('draw-steel-khorva'))).toBe('Level 1 Orc Fury (Berserker)');
+    expect(headline(party(1, both))).toBe('Party, 1 hero token');
+  });
+
+  it('names the build-your-own culture apart from its group', () => {
+    const { text } = load('draw-steel/heroes');
+    expect(text.content('draw-steel-heroes:cultures.culture')).toBe('Custom culture');
+  });
+});

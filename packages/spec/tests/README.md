@@ -32,7 +32,7 @@ each with a list of cases, instead of one folder per case:
 
 ```yaml
 description: Operator precedence and associativity
-specVersion: 0.4.0
+specVersion: 0.4.1
 cases:
   - name: multiplication binds tighter than addition
     parse: '1 + 2 * 3' # text to parse
@@ -109,7 +109,7 @@ cases:
 
 ```yaml
 description: Advantage keeps the higher d20
-specVersion: 0.4.0 # the earliest spec version this case applies to
+specVersion: 0.4.1 # the earliest spec version this case applies to
 call: startAction
 packs: # pack sources, in load order
   - path: ../../../../../packs/5e/srd-5.1 # a repo pack, by path, or…
@@ -254,7 +254,7 @@ Each pack in `tests/packs/` is test-only, not a game pack.
 | `test-cross`, `test-party`                                | Effects that cross between characters (who applied an entry, changes `to: applied`, clock actions, auras, a pool spent through a link), and the shared party sheet it links                                         |
 | `test-derived-choice`                                     | Content that does one thing or another by a derived value, as a choice its eligibility decides                                                                                                                      |
 | `test-describe`                                           | Actions as `describeAction` reads them                                                                                                                                                                              |
-| `test-draw-steel-foe`                                     | Made-up Draw Steel abilities and effects for the draw-steel-heroes cases: edges against a creature, its view and next-turn durations                                                                                |
+| `test-draw-steel-foe`                                     | Made-up Draw Steel abilities and effects for the draw-steel-heroes cases: edges and banes against a creature, its view, next-turn durations, typed weapon damage, per-target potency and barred keywords            |
 | `test-effects`                                            | Stacking, multiplying and issue order                                                                                                                                                                               |
 | `test-events`                                             | Follow-ups on other characters' events (who dealt the damage, `observe` changes, follow-ups `to: character`, an applier named by formula)                                                                           |
 | `test-field-sets`                                         | Effects on sets of fields, typed stacks carried into rolls, and a field whose tags are computed                                                                                                                     |

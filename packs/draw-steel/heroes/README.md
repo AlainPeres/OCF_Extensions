@@ -31,9 +31,9 @@ const { ruleset } = loaded;
 
 // A random hero: every pick drawn.
 const blank = {
-  specVersion: '0.4.0',
+  specVersion: '0.4.1',
   id: 'hero',
-  packs: [{ id: 'draw-steel-heroes', version: '0.1.1' }],
+  packs: [{ id: 'draw-steel-heroes', version: '0.2.0' }],
   creating: true,
 };
 const run = startAction(ruleset, blank, {
@@ -89,8 +89,8 @@ computeSheet(ruleset, made.character).values['draw-steel-heroes:stamina.max']?.v
   Fall against a large one), then pays the cost and Spend, so the Shadow's insight discount and an
   Elementalist's maintained abilities cost what they should, and a use that can't pay ends.
   Damage adds the characteristic, surges (checked against those held, spent only on rolled
-  damage) and the kit's bonus for that tier; 2 more surges raise one target's potency by 1
-  (`potencySurge`); conditions and other effects land behind potency; forced movement, a teleport
+  damage) and the kit's bonus for that tier (none for a tier whose bonus is 0); 2 more surges
+  raise one target's potency by 1 (`potencySurge`); conditions and other effects land behind potency; forced movement, a teleport
   and distance are in the outcome. A grabbed or taunted hero's bane counts when the grabber or
   taunter isn't among the targets.
   Content adds to an ability's forced movement, potency and distance through roll tallies
@@ -118,7 +118,8 @@ computeSheet(ruleset, made.character).values['draw-steel-heroes:stamina.max']?.v
   rules beyond the tier table (Strained, with its rolled damage, persistent abilities, Judgment,
   Mark, routines, edicts, prayers, summons' numbers) add them on tagged steps or their own
   actions. The uses are grouped by main action, maneuver and triggered action; a hero who can't
-  use triggered actions (dazed, slowed by an Entropy Ward, Smolder's strain) has none offered.
+  use triggered actions (dazed, slowed by an Entropy Ward, Smolder's strain) has none offered,
+  and one barred from a keyword (`abilities.barred`) none with it.
 
 - **Ability cards:** each tier's text names this hero's damage (characteristic and kit included),
   potency and distance, from the ability's computed values, and the book's wording without a
@@ -164,8 +165,12 @@ computeSheet(ruleset, made.character).values['draw-steel-heroes:stamina.max']?.v
   or end of the imposer's next turn, on anyone: the `turn-boundary` clock action ends them, on
   the imposer's turns) and who imposed them (an effect applied again by the same creature
   replaces its duration; another creature's is its own entry); immunities keep them off the sheet; saving throws.
+  Until the start or end of the creature's own next turn (`own-next-start`, `own-next-end`)
+  ends on its own turns, whoever imposed it, so a frightened, grabbed or taunted creature's
+  `appliedBy` stays its source.
   An ability's tier durations (`t{tier}Duration`) take the same: `eot`, `save`, `encounter`,
-  `until`, and `next-start` and `next-end` for the user's next turn.
+  `until`, `next-start` and `next-end` for the user's next turn, and `own-next-start` and
+  `own-next-end` for the target's.
 - **Combat:** start of combat, rounds and turns, Victories, experience and level-up, respite
   (not for a dead hero).
 - **Marks:** the Tactician's marks are entries the tactician applied; a new Mark ends the earlier
@@ -185,11 +190,14 @@ computeSheet(ruleset, made.character).values['draw-steel-heroes:stamina.max']?.v
   enemies' power rolls), Blessing of Secrets (a double edge to hide and sneak) and Swarm of
   Spirits (allies resist potencies as if 1 higher, +1 on saving throws).
 - **Hero tokens:** a party sheet (the `party` creation start) holds the pool; heroes link it and
-  spend from it (surges, a failed saving throw, a test reroll, Stamina).
+  spend from it (surges, a failed saving throw, a test reroll, Stamina). The party sheet shows
+  the pool and its actions only, and its headline reads "Party, 4 hero tokens".
 - **Kits:** the 21 kits and the 4 stormwight kits (with their animal forms' sizes); with two kits
   (Field Arsenal) one bonus of each kind counts, one kit's damage bonus across all three tiers.
 - **Ancestries, culture, careers, perks, complications, titles, treasures:** every trait, aspect,
-  career, perk, complication, title and treasure (100), with its numbers and choices. Armor and
+  career, perk, complication, title and treasure (100), with its numbers and choices. Wings
+  give damage weakness 5 while the hero is flying (`flying`, set by the player) at 3rd level or
+  lower. Armor and
   weapon treasures need a kit with a matching keyword (or Prayer of Soldier's Skill), abilities
   they grant (King's Roar, Kuran'zoi Prismscale) included. Brawny and Lucky Dog are offered after
   a failed test they apply to (both on one test): each loses 1d6 + level Stamina and improves the
@@ -216,9 +224,15 @@ random draws, and every ability shares the `use-ability` action.
 - **Abilities:** `use-ability` carries the tags `ability`, `usage.<usage>` and the ability's own
   keywords (`kw.*`), so a `params` effect can add a parameter to some abilities. Its power roll
   is tagged `power-roll.ability` (each target's banding `power-target`), and its damage `damage`
-  with the part `ability.damage`.
+  with the part `ability.damage`. A `potencyBonus` on the roll raises the potency against every
+  target; one on `power-target` against that target only.
+- **Barred abilities:** `abilities.barred` is a set of keywords (`kw.*` tags); an effect that
+  adds one (`kw.magic` for "can't use magic abilities") makes `use-ability` unavailable for
+  every ability with it.
 - **What a target shows an attacker:** `use-ability`'s targets are `creature` views: level,
-  characteristics, size, stability, Stamina (`stamina.current`, `stamina.max`, winded), the
+  characteristics, size, stability, whether it's flying (`flying`), Stamina (`stamina.current`,
+  `stamina.max`, `stamina.temp`, winded), damage immunity and weakness (`immunity.*`,
+  `weakness.*`, as on the sheet), the
   conditions with who frightens and who grabs it (`conditions.frightenedBy`,
   `conditions.grabbedBy`), the IDs of its `effect` content in effect (`effects.active`), its
   `side`, the Tactician's marks and the edges and banes against it. An add-on's ability reads
@@ -227,13 +241,32 @@ random draws, and every ability shares the `use-ability` action.
 - **Sides:** `side` is `heroes` for a hero and `director` for a creature whose pack sets
   `sheet.hero` false; an effect sets it for one that changes sides, and an add-on adds sides
   (`extendEnums`).
+- **Sheets that aren't creatures:** a sheet's item sets `sheet.creature` false (the party's, the
+  Director's in the monsters pack). The sheet then shows none of a creature's groups (summary,
+  characteristics, Stamina, movement, defenses, conditions, effects, abilities and their actions,
+  tests, treasures) and is never winded, dying or dead; it uses no abilities, makes no tests and
+  takes no respite. Hero resources (Surges, Victories) and the build rows behind a hero's numbers
+  (starting characteristics, Stamina's base, per level and bonus, base size and speed) show on a
+  hero's sheet only. `encounter` tags the combat actions that run the encounter rather than a
+  creature's turn (start combat, start a round, end combat).
 - **Edges and banes against a creature:** an effect on the creature adds to these fields, and
   every ability used against it counts them (`power-target`), with the others: they add up, and
   the power roll caps and cancels them.
   - `powerRoll.edgesAgainst` and `powerRoll.banesAgainst`: on any ability roll.
   - `powerRoll.strikeEdgesAgainst` and `powerRoll.strikeBanesAgainst`: on strikes.
-  - `powerRoll.meleeStrikeEdgesAgainst`: on melee strikes.
-  - `powerRoll.edgesAgainstFor`: an edge for attackers whose `side` is in the set.
+  - `powerRoll.meleeStrikeEdgesAgainst` and `powerRoll.meleeStrikeBanesAgainst`: on melee
+    strikes.
+  - `powerRoll.rangedStrikeBanesAgainst`: on ranged strikes.
+  - `powerRoll.edgesAgainstFor`: an edge on any ability roll for attackers whose `side` or
+    creature ID is in the set (sides or creature IDs).
+  - `powerRoll.strikeEdgesAgainstFor`: the same, on strikes. Both are sets: two effects that
+    list the same side or ID give one edge.
+  - `powerRoll.edgesAgainstSide.{side}` (`.heroes`, `.director`): edges on any ability roll for
+    attackers of that side, counted, so each effect that adds 1 is an edge and two are a double
+    edge (`target-side-edges-{side}`).
+  - `powerRoll.strikeEdgesAgainstSide.{side}`: the same, on strikes
+    (`target-side-strike-edges-{side}`). A pack that adds a side adds it to the `side` family
+    as well as the enum, and adds the two rules for it.
   - `powerRoll.nextStrikeEdgesAgainst`: on the next strike against it. That strike proposes
     removing, on the target, the applied entries whose content is tagged
     `ends.next-strike-against`, so the effect that gives these edges carries the tag.

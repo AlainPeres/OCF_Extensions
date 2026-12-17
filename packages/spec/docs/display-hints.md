@@ -184,14 +184,23 @@ computeSheet evaluates `hidden`, `showWhen`, `members`, `sectionBy` and `sortBy`
   tags on the sheet (computed ones included), and the character's fields and copies.
 - **A field is shown** when its hint isn't `hidden`, its `showWhen` holds, and it is in no
   fields group (it shows in "Other") or in at least one shown group. A field in a hidden group
-  and a shown one shows in the shown one only.
+  and a shown one shows in the shown one only. "Other" is for homebrew: in a pack with fields
+  groups, `pnpm validate` warns about a field that is in none, isn't `hidden` and is no other
+  field's companion ([Companions](#companions)).
 - **An actions group's members** are the listed actions its `where` matches, in list order;
   **a content group's**, the activations or applied entries its query matches, sorted by
   section, then `sortBy`, then instance order ([Sections and order](#sections-and-order)). A
   member whose `sectionBy` fails, or gives neither a whole number nor a string, has no section
   and comes after the sections; one whose `sortBy` fails, or gives neither a number nor a string,
   comes after the sorted ones. An action or content item no group lists is "Other"; one only a
-  hidden group lists isn't shown.
+  hidden group lists isn't shown. In a pack that sees content groups, `pnpm validate` warns
+  about a content type a character can hold that no content group lists (one whose `where`
+  leaves some of its items out names them). A type is held when an app can add a copy of it
+  (it isn't grant-only or one of its items isn't, its `copies.max` isn't 0, and no `from: applied`
+  group lays it out as applied entries), or when content grants an item of it, picks one in a
+  choice that activates its picks, or makes it a standard copy. A type that is only looked up (a
+  step's options, an item field's IDs, a pick with `activate: false`) is the app's catalog and
+  needs no group.
 - **A state key is shown** when its state hint isn't `hidden` and its `showWhen` holds, seeing
   the copy or pick as `self` and its item as `item`.
 - **Failures:** a `showWhen` that fails to evaluate counts as true, so a broken hint never hides

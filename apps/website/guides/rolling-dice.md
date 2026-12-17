@@ -252,12 +252,19 @@ The 5E long rest asks which class regains a hit die, and offers instance IDs:
   "step": "hitDice",
   "kind": "choice",
   "options": ["fighter", "barbarian", "#done"],
-  "recommended": "fighter"
+  "recommended": "fighter",
+  "copies": {
+    "fighter": { "item": "5e-srd-5.1:classes.fighter" },
+    "barbarian": { "item": "5e-srd-5.1:classes.barbarian" }
+  }
 }
 ```
 
 A choice like this may ask again, once per pick, with the same `step`; each pick is its own
-log entry with an `index`. `#done` stops early. Name a copy option by its item's name, a
+log entry with an `index`. `#done` stops early. Name a copy option from `needs.copies`: its
+`name` when present, else its item's name with its `templates` applied. The paused `state`
+doesn't hold the run's changes yet, so a copy an earlier step added (gear a start just rolled)
+is only there; `describeNeed` reads it. Name a
 content option (a qualified content ID) by that item's name, and `#done` by the spec's
 `actions.options.done.name`.
 
@@ -514,9 +521,11 @@ each roll's `tallies` in the log, with what contributed to them.
 check is at least the Strength score). The log's `total` is the bounded one, and its `bounds`
 lists each bound that changed it (`{ source, op, value }`); the items keep their own values, so
 show the bound beside them ("7, raised to 20"). A band set may also give the roll an effective
-total (Draw Steel's +2 for an edge): the log's `total` is then that one, and `bounded` the total
-before it ("13, 15 with an edge"). `bandBounds` lists each bound on the band set's value
-("tier 1, raised to tier 2").
+total (Draw Steel's +2 for an edge): the log's `total` is then that one, `bounded` the total
+before it, and the entry's last item carries the difference, sourced `{ type: bandSet, id }`
+with the roll tallies behind it (`tallies: [edges]`). So without a bound, the items always add
+up to `total`: "11 on 2d10 + 2 + 2 (edge) = 15". `text.rollPart(item)` words one item ("+2
+(edge)"). `bandBounds` lists each bound on the band set's value ("tier 1, raised to tier 2").
 
 ### History and replay
 

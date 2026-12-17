@@ -205,7 +205,7 @@ describe('5E', () => {
     const wizard: CharacterDoc = {
       specVersion: '0.1.0',
       id: 'wizard',
-      packs: [{ id: '5e-srd-5.1', version: '0.4.0' }],
+      packs: [{ id: '5e-srd-5.1', version: '0.4.1' }],
       inventory: [],
       features: [{ id: 'class', item: '5e-srd-5.1:classes.wizard', state: { level: 2 } }],
     };
@@ -222,7 +222,7 @@ describe('5E', () => {
     const twoRaces: CharacterDoc = {
       specVersion: '0.1.0',
       id: 'two-races',
-      packs: [{ id: '5e-srd-5.1', version: '0.4.0' }],
+      packs: [{ id: '5e-srd-5.1', version: '0.4.1' }],
       features: [
         { id: 'race1', item: '5e-srd-5.1:races.elf' },
         { id: 'race2', item: '5e-srd-5.1:races.dwarf' },
@@ -284,7 +284,7 @@ describe('5E', () => {
     const blank: CharacterDoc = {
       specVersion: '0.1.0',
       id: 'new',
-      packs: [{ id: '5e-srd-5.1', version: '0.4.0' }],
+      packs: [{ id: '5e-srd-5.1', version: '0.4.1' }],
       creating: true,
     };
     let result = paused(
@@ -506,7 +506,7 @@ describe('orc-2e', () => {
     const sheet = computeSheet(ruleset, {
       specVersion: '0.1.0',
       id: 'urchin',
-      packs: [{ id: 'orc-2e', version: '0.4.0' }],
+      packs: [{ id: 'orc-2e', version: '0.4.1' }],
       values: { 'orc-2e:skills.lore.custom1.subject': 'Absalom' },
       features: [{ id: 'background', item: 'orc-2e:backgrounds.street-urchin' }],
     });
@@ -684,6 +684,71 @@ describe('FitD standard copies', () => {
     );
     expect(worded.options).toEqual([
       { id: 'fitd-scoundrel-designs-alchemical', label: 'Alchemical formula' },
+    ]);
+  });
+});
+
+/** A small seeded dice function: the same faces for a seed on every run. */
+const seeded = (seed: number) => {
+  let s = seed;
+  const next = () => ((s = (s * 1103515245 + 12345) % 2147483648), s / 2147483648);
+  return (count: number, sides: number | 'F') =>
+    Array.from({ length: count }, () =>
+      sides === 'F' ? Math.floor(next() * 3) - 1 : 1 + Math.floor(next() * sides),
+    );
+};
+
+describe('copies a paused run added (#301)', () => {
+  const { ruleset, text } = load('awn/core');
+
+  it('names the gear a guided start rolled, with no character', () => {
+    const blank = {
+      specVersion: '0.1.0',
+      id: 'new',
+      packs: [],
+      creating: true,
+    } as unknown as CharacterDoc;
+    let found: ReturnType<typeof paused> | undefined;
+    for (let seed = 1; seed <= 300 && !found; seed++) {
+      const result = startAction(
+        ruleset,
+        blank,
+        {
+          action: { id: 'awn-core:create-character' },
+          // oxlint-disable-next-line unicorn/no-thenable
+          policy: { rules: [{ kind: 'choice', step: 'readyGear', then: 'pause' }] },
+        },
+        seeded(seed) as never,
+      );
+      if ('status' in result && result.status === 'paused') found = result;
+    }
+    const needs = found!.needs;
+    expect(needs.step).toBe('readyGear');
+    // The paused state holds the inputs, not the run's changes: the rolled gear isn't there.
+    expect((found!.state as { character: CharacterDoc }).character.inventory ?? []).toEqual([]);
+    const worded = describeNeed(ruleset, text, needs);
+    expect(worded.options.length).toBeGreaterThan(0);
+    for (const option of worded.options) {
+      expect(option.label).not.toBe(option.id);
+      expect(option.label).toBe(text.content(needs.copies![option.id]!.item));
+    }
+    expect(worded.title).toBe('Ready gear (over the Stowed limit)');
+  });
+
+  it('names a copy by its saved name, else its item with its templates', () => {
+    const worded = describeNeed(ruleset, text, {
+      kind: 'choice',
+      action: 'awn-core:create-character',
+      step: 'readyGear',
+      options: ['bag-1', 'torch-1'],
+      copies: {
+        'bag-1': { item: 'awn-core:gear.sleeping-bag', name: 'Old faithful' },
+        'torch-1': { item: 'awn-core:gear.torch' },
+      },
+    });
+    expect(worded.options).toEqual([
+      { id: 'bag-1', label: 'Old faithful' },
+      { id: 'torch-1', label: 'Torch' },
     ]);
   });
 });
@@ -920,6 +985,57 @@ describe('FitD crew factions', () => {
     expect(
       text.issue({ code: 'too-many-picks', id: 'fitd-crew:rules/nothing', data: { max: 1 } }),
     ).toBe('Too many options are picked (at most 1).');
+  });
+});
+
+const band = (value: number, tallies?: string[]) => ({
+  kind: 'flat' as const,
+  value,
+  source: { type: 'bandSet' as const, id: 'p:power' },
+  tags: [],
+  ...(tallies ? { tallies } : {}),
+});
+
+describe('roll parts', () => {
+  const spec = load('mothership/1e').spec;
+  const text = createText({
+    languages: ['en'],
+    packs: { en: { p: { 'tallies.edges.name': 'edge', 'tallies.banes.name': 'bane' } } },
+    spec: { en: spec },
+  });
+
+  it('words dice and flat items with their sign', () => {
+    const source = { type: 'rules' as const, id: 'p:test' };
+    expect(text.rollPart({ kind: 'dice', count: 2, sides: 10, source, tags: [] })).toBe('2d10');
+    expect(text.rollPart({ kind: 'dice', count: 1, sides: 4, sign: -1, source, tags: [] })).toBe(
+      '-1d4',
+    );
+    expect(text.rollPart({ kind: 'flat', value: 5, source, tags: [] })).toBe('+5');
+    expect(text.rollPart({ kind: 'flat', value: -2, source, tags: [] })).toBe('-2');
+  });
+
+  it("names a band set item's tallies", () => {
+    expect(text.rollPart(band(2, ['edges']))).toBe('+2 (edge)');
+    expect(text.rollPart(band(-2, ['banes']))).toBe('-2 (bane)');
+    expect(text.rollPart(band(2, ['edges', 'banes']))).toBe('+2 (edge and bane)');
+    expect(text.rollPart(band(2, ['autoTier1']))).toBe('+2 (autoTier1)');
+    expect(text.rollPart(band(2))).toBe('+2');
+  });
+});
+
+const power = (value: number, tallies: string[]) => ({
+  ...band(value, tallies),
+  source: { type: 'bandSet' as const, id: 'draw-steel-heroes:power' },
+});
+
+describe("Draw Steel's roll parts", () => {
+  const { text } = load('draw-steel/heroes');
+
+  it('names one edge or bane in the singular', () => {
+    expect(text.rollPart(power(2, ['edges']))).toBe('+2 (edge)');
+    expect(text.rollPart(power(-2, ['banes']))).toBe('-2 (bane)');
+    // Two edges and a bane: net one edge, read from both tallies.
+    expect(text.rollPart(power(2, ['edges', 'banes']))).toBe('+2 (edge and bane)');
   });
 });
 

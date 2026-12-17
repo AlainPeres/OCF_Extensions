@@ -1,8 +1,11 @@
 pack.name: Draw Steel Heroes
+# A hero's sheet: "Level 1 Human Fury (Berserker)"; the party's: "Party, 4 hero tokens".
 headline: >-
-  {has_type_class, select,
-    true {Level {field_level} {has_type_ancestry, select, true {{type_ancestry} } other {}}{type_class}{has_type_subclass, select, true { ({type_subclass})} other {}}}
-    other {{has_type_ancestry, select, true {{type_ancestry}} other {}}}}
+  {has_type_party, select,
+    true {Party, {field_heroTokens, plural, one {# hero token} other {# hero tokens}}}
+    other {{has_type_class, select,
+      true {Level {field_level} {has_type_ancestry, select, true {{type_ancestry} } other {}}{type_class}{has_type_subclass, select, true { ({type_subclass})} other {}}}
+      other {{has_type_ancestry, select, true {{type_ancestry}} other {}}}}}}
 creation.guided.name: Guided
 creation.guided.description: Make a hero step by step, with your class's Quick Build picks recommended.
 creation.random.name: Random
@@ -12,7 +15,6 @@ creation.party.description: Make the party's sheet, which holds the hero tokens 
 types.party.name: Party
 parties.party.name: Party
 fields.heroTokens.name: Hero tokens
-fields.sheet.party.name: Party sheet
 links.party.name: Party
 actions.create-party.name: Make the party sheet
 actions.create-party.params.heroes.name: Heroes
@@ -89,6 +91,8 @@ situational.banes.name: Banes
 situational.bonus.name: Bonus or penalty
 tallies.edges.name: Edges
 tallies.banes.name: Banes
+tallies.edges.part: edge
+tallies.banes.part: bane
 tallies.autoTier1.name: Automatic tier 1
 tallies.autoTier2.name: Automatic tier 2
 tallies.autoTier3.name: Automatic tier 3
@@ -279,6 +283,7 @@ fields.speed.name: Speed
 fields.stability.name: Stability
 fields.disengage.name: Disengage
 fields.movement.types.name: Movement
+fields.flying.name: Flying
 units.squares.name: squares
 units.squares.short: sq
 types.condition.name: Condition
@@ -426,6 +431,9 @@ groups.treasures.label: Consumables
 groups.trinkets.label: Trinkets
 groups.leveled-treasures.label: Leveled treasures
 groups.artifacts.label: Artifacts
+groups.party.label: Party
+groups.party-actions.label: Party actions
+groups.party-sheet.label: Party sheet
 tags.kw.name: Keyword
 tags.kw.animal.name: Animal
 tags.kw.animapathy.name: Animapathy
@@ -523,6 +531,8 @@ tags.recovery.name: Recovery
 tags.level-up.name: Level up
 tags.creation.name: Creation
 tags.resource.name: Resource
+tags.party.name: Party
+tags.encounter.name: Encounter
 tags.move.name: Movement
 tags.move.burrow.name: Burrow
 tags.move.climb.name: Climb
@@ -628,6 +638,8 @@ types.ability.fields.t1Duration.values.encounter.name: End of encounter
 types.ability.fields.t1Duration.values.until.name: Until removed
 types.ability.fields.t1Duration.values.next-start.name: Start of the user's next turn
 types.ability.fields.t1Duration.values.next-end.name: End of the user's next turn
+types.ability.fields.t1Duration.values.own-next-start.name: Start of the target's next turn
+types.ability.fields.t1Duration.values.own-next-end.name: End of the target's next turn
 types.ability.fields.t1Move.values.push.name: Push
 types.ability.fields.t1Move.values.pull.name: Pull
 types.ability.fields.t1Move.values.slide.name: Slide
@@ -661,6 +673,8 @@ types.ability.fields.t2Duration.values.encounter.name: End of encounter
 types.ability.fields.t2Duration.values.until.name: Until removed
 types.ability.fields.t2Duration.values.next-start.name: Start of the user's next turn
 types.ability.fields.t2Duration.values.next-end.name: End of the user's next turn
+types.ability.fields.t2Duration.values.own-next-start.name: Start of the target's next turn
+types.ability.fields.t2Duration.values.own-next-end.name: End of the target's next turn
 types.ability.fields.t2Move.values.push.name: Push
 types.ability.fields.t2Move.values.pull.name: Pull
 types.ability.fields.t2Move.values.slide.name: Slide
@@ -694,6 +708,8 @@ types.ability.fields.t3Duration.values.encounter.name: End of encounter
 types.ability.fields.t3Duration.values.until.name: Until removed
 types.ability.fields.t3Duration.values.next-start.name: Start of the user's next turn
 types.ability.fields.t3Duration.values.next-end.name: End of the user's next turn
+types.ability.fields.t3Duration.values.own-next-start.name: Start of the target's next turn
+types.ability.fields.t3Duration.values.own-next-end.name: End of the target's next turn
 types.ability.fields.t3Move.values.push.name: Push
 types.ability.fields.t3Move.values.pull.name: Pull
 types.ability.fields.t3Move.values.slide.name: Slide
@@ -742,6 +758,9 @@ types.ability.fields.t3MovePotency.name: Tier 3 forced movement behind the poten
 types.condition.state.duration.values.next-start.name: Start of the imposer's next turn
 types.condition.state.duration.values.next-end.name: End of the imposer's next turn
 types.condition.state.duration.values.this-turn.name: End of the imposer's turn
+types.condition.state.duration.values.own-next-start.name: Start of its next turn
+types.condition.state.duration.values.own-next-end.name: End of its next turn
+types.condition.state.duration.values.own-this-turn.name: End of its turn
 types.effect.name: Effect
 types.effect.state.duration.name: Duration
 types.effect.state.duration.values.eot.name: End of turn
@@ -751,3 +770,6 @@ types.effect.state.duration.values.until.name: Until removed
 types.effect.state.duration.values.next-start.name: Start of the imposer's next turn
 types.effect.state.duration.values.next-end.name: End of the imposer's next turn
 types.effect.state.duration.values.this-turn.name: End of the imposer's turn
+types.effect.state.duration.values.own-next-start.name: Start of its next turn
+types.effect.state.duration.values.own-next-end.name: End of its next turn
+types.effect.state.duration.values.own-this-turn.name: End of its turn

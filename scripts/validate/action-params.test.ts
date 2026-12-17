@@ -150,4 +150,56 @@ describe('pnpm validate on params effects, computed action tags and a use with a
     expect(warned(validate({ 'rules/extra.yaml': step('') }))).toHaveLength(1);
     expect(warned(validate({ 'rules/extra.yaml': step('repeat: { max: 1 }') }))).toEqual([]);
   });
+
+  it('warns about a field in no display group once the pack has a fields group', () => {
+    const layout = [
+      'tags: [stat]',
+      'fields:',
+      '  listed: { type: integer, input: true }',
+      '  tagged: { type: integer, input: true, tags: [stat] }',
+      '  companion: { type: integer, input: true }',
+      '  secret: { type: integer, input: true }',
+      'display:',
+      '  groups: [{ id: stats, members: { type: field, where: "\'stat\' in item.tags" } }]',
+      '  fields:',
+      '    listed: { groups: [stats], with: [{ field: companion, as: detail }] }',
+      '    secret: { hidden: true }',
+    ].join('\n');
+    const ungrouped = validate({ 'rules/extra.yaml': layout }).warnings.filter((m) =>
+      m.includes('in no display group'),
+    );
+    expect(ungrouped).toEqual([
+      'field stamina: in no display group and not hidden, so it shows in "Other"',
+      'field drama: in no display group and not hidden, so it shows in "Other"',
+    ]);
+  });
+
+  it('warns about a held content type no content group lists, once the pack has one', () => {
+    const layout = [
+      'contentTypes:',
+      '  rank: { grantOnly: true, copies: { max: 0 } }',
+      '  talent: { grantOnly: true, copies: { max: 0 } }',
+      'display:',
+      '  groups:',
+      '    - id: psionics',
+      '      kind: content',
+      `      members: { type: ability, where: "'kw.psionic' in item.tags" }`,
+      '    - { id: conditions, kind: content, members: { type: condition, from: applied } }',
+    ].join('\n');
+    const unlisted = validate({
+      'rules/extra.yaml': layout,
+      'content/features/gifted.yaml': [
+        'id: features.gifted',
+        'type: feature',
+        'choices: [{ id: talent, from: { type: talent } }]',
+      ].join('\n'),
+      'content/features/quick.yaml': 'id: features.quick\ntype: talent',
+      'content/features/novice.yaml': 'id: features.novice\ntype: rank',
+    }).warnings.filter((m) => m.includes('content display group'));
+    expect(unlisted).toEqual([
+      'content type ability: test-action-params:abilities.hurl-element in no content display group, so it shows in "Other"',
+      'content type feature: held by characters but in no content display group, so it shows in "Other"',
+      'content type talent: held by characters but in no content display group, so it shows in "Other"',
+    ]);
+  });
 });
