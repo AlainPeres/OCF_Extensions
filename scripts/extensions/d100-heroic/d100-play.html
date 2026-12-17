@@ -357,6 +357,17 @@
               <label>Damage taken <input id="dmgAmount" type="number" min="0" value="0" /></label>
               <label><input id="dmgIgnore" type="checkbox" /> ignores armour</label>
               <label>Pierce <input id="dmgPierce" type="number" min="0" value="0" /></label>
+              <label
+                >Element
+                <select id="dmgElement">
+                  <option value="none">none</option>
+                  <option value="air">air</option>
+                  <option value="darkness">darkness (cold)</option>
+                  <option value="earth">earth</option>
+                  <option value="fire">fire (heat)</option>
+                  <option value="water">water</option>
+                </select></label
+              >
               <button id="btnTake" class="primary">Take</button>
             </div>
             <h3>Situation</h3>
@@ -635,9 +646,38 @@
           ['state.exposure', 'Exposed', 'bad'],
           ['state.starving', 'Starving', 'bad'],
           ['state.thirsty', 'Thirsty', 'bad'],
+          ['state.dead', 'Dead', 'bad'],
+          ['state.paralysed', 'Paralysed', 'bad'],
+          ['state.stinking', 'Stink Bomb gas (−20% Influence)', 'bad'],
         ]
           .filter(([k]) => String(f[k]?.value) === 'true')
           .map(([, l, c]) => `<span class="badge ${c}">${l}</span>`);
+        // Spell effects counted in rounds, possession, burning, a whirlwind, afflictions.
+        const num = (k) => Number(f[k]?.value) || 0;
+        if (num('state.shaken'))
+          conds.push(`<span class="badge bad">Shaken −20% (${num('state.shaken')} rounds)</span>`);
+        if (num('state.fearProof'))
+          conds.push(`<span class="badge">Proof against Fear (${num('state.fearProof')})</span>`);
+        if (num('state.madnessProof'))
+          conds.push(
+            `<span class="badge">Proof against Madness (${num('state.madnessProof')})</span>`,
+          );
+        if (num('state.onFire'))
+          conds.push(`<span class="badge bad">On fire (1D${num('state.onFire')} a round)</span>`);
+        if (num('whirl.height'))
+          conds.push(`<span class="badge bad">In a whirlwind (${num('whirl.height')} m)</span>`);
+        const pos = f['state.possessed'];
+        if (pos && !/^No/.test(pos.value))
+          conds.push(`<span class="badge bad">Possessed (${esc(pos.value)})</span>`);
+        const lost = ['str', 'con', 'dex', 'siz', 'int', 'pow', 'cha']
+          .filter((c) => num('afflict.' + c))
+          .map((c) => `${c.toUpperCase()} −${num('afflict.' + c)}`);
+        if (lost.length)
+          conds.push(`<span class="badge bad">Poisoned or ill: ${lost.join(', ')}</span>`);
+        if (String(f['vision.dark']?.value) === 'true')
+          conds.push('<span class="badge">Dark Sight</span>');
+        if (String(f['vision.night']?.value) === 'true')
+          conds.push('<span class="badge">Night Sight</span>');
         const fat = f['fatigue.level'];
         if (fat && !/Rested/.test(fat.value))
           conds.push(`<span class="badge bad">${esc(fat.value.split(' (')[0])}</span>`);
@@ -788,6 +828,7 @@
           amount,
           ignoreArmour: $('dmgIgnore').checked,
           pierce: Number($('dmgPierce').value) || 0,
+          element: $('dmgElement').value,
         });
       };
 
@@ -903,9 +944,46 @@
         const items = v.copies.filter(
           (c) => c.where === 'inventory' && !['weapon', 'store'].includes(tid(c)),
         );
+        // A magic item: its spell, magnitude and form, and its own actions (use, recharge).
+        const spellName = (id) =>
+          String(id || '')
+            .split('.')
+            .pop()
+            .replace(/-/g, ' ')
+            .replace(/^./, (x) => x.toUpperCase());
+        const magicItem = (c) => {
+          if (tid(c) !== 'magicItem') return '';
+          const reusable = /true/.test(st(c, 'Reusable') || '');
+          const out = /true/.test(st(c, 'Discharged') || '');
+          return ` <span class="muted">${esc(st(c, 'Form') || '')}: ${esc(spellName(st(c, 'Spell')))} ${esc(st(c, 'Magnitude') || '')}${reusable ? ', reusable' : ''}${out ? ', discharged' : ''}</span>`;
+        };
+        const itemActs = (c) =>
+          tid(c) !== 'magicItem'
+            ? ''
+            : actionsFor(v, c.id)
+                .filter((a) => local(a.id) !== 'drop-item')
+                .map(
+                  (a) =>
+                    `<button class="small" data-item-act="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button> `,
+                )
+                .join('');
         $('gear').innerHTML = items.length
-          ? `<table>${items.map((c) => `<tr><td>${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}</td><td class="muted">${tid(c) === 'armour' ? (c.equipped ? 'worn' : 'not worn') : ''}</td><td class="num"><button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}" title="Get rid of it (a stack: asks how many)">Drop</button></td></tr>`).join('')}</table>`
+          ? `<table>${items.map((c) => `<tr><td>${esc(c.label)}${c.quantity > 1 ? ' ×' + c.quantity : ''}${magicItem(c)}</td><td class="muted">${tid(c) === 'armour' ? (c.equipped ? 'worn' : 'not worn') : ''}</td><td class="num">${itemActs(c)}<button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}" title="Get rid of it (a stack: asks how many)">Drop</button></td></tr>`).join('')}</table>`
           : '<p class="muted">Nothing.</p>';
+        // Using one: under duress or not, on oneself or not, as the Magic section says.
+        $('gear')
+          .querySelectorAll('[data-item-act]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run(
+                  b.dataset.itemAct,
+                  b.dataset.itemAct === 'use-magic-item'
+                    ? { duress: $('mDuress').checked, onSelf: $('mSelf').checked }
+                    : {},
+                  b.dataset.entry,
+                )),
+          );
         // Getting rid of an item (drop-item); acquiring one is among the actions (Equipment).
         for (const el of [$('gear'), $('weapons')])
           el.querySelectorAll('[data-drop]').forEach(
