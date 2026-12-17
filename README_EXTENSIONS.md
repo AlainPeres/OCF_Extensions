@@ -17,9 +17,9 @@ Everything runs from the repo's TypeScript sources, so nothing needs a build: th
 
 | System          | Procedure                                                  | What you get                                      | Tested                             |
 | --------------- | ---------------------------------------------------------- | ------------------------------------------------- | ---------------------------------- |
-| Linux           | [Linux](#linux)                                            | Everything: 19 packs, ORC included                | Not yet                            |
-| macOS           | [macOS](#macos)                                            | Everything: 19 packs, ORC included                | Not yet                            |
-| Windows         | [Windows](#windows)                                        | 17 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
+| Linux           | [Linux](#linux)                                            | Everything: 22 packs, ORC included                | Not yet                            |
+| macOS           | [macOS](#macos)                                            | Everything: 22 packs, ORC included                | Not yet                            |
+| Windows         | [Windows](#windows)                                        | 20 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
 | Windows via WSL | [Windows, cloned through WSL](#windows-cloned-through-wsl) | As Windows; a full clone stays in WSL             | Yes, 2026-11-24                    |
 
 Linux and macOS take the same commands. Windows needs a few more (no checkout at first,
@@ -53,9 +53,9 @@ pnpm validate
 What you should get:
 
 - `pnpm install` ends with `Done in …`;
-- `pnpm validate` ends with `Validated 19 pack(s) […] 54 character file(s) and 1 export(s): 0
-  error(s), 0 warning(s)` (the 19 packs include `orc-2e` and `orc-sf-2e`; the 54 characters, OCF's
-  examples, the 19 ORC ones and our 7 in `extensions/`);
+- `pnpm validate` ends with `Validated 22 pack(s) […] 63 character file(s) and 1 export(s): 0
+  error(s), 0 warning(s)` (the 22 packs: OCF's 15, `orc-2e` and `orc-sf-2e` included, and our 7;
+  the 63 characters: OCF's 28 examples, the 19 ORC ones and our 16 in `extensions/`);
 - `git status` says `nothing to commit, working tree clean`.
 
 No sparse checkout and no `core.protectNTFS`: every file is on disk, and the universal tools read
@@ -108,7 +108,7 @@ Step by step:
    esbuild` is pnpm 10's default and harmless.
 7. **The two `rmdir`** remove the links pnpm makes to the missing ORC packs
    ([pnpm's links to the ORC packs](#pnpms-links-to-the-orc-packs)). They print nothing.
-8. **`pnpm validate`** takes a few seconds, then ends with `Validated 17 pack(s) […] 35 character
+8. **`pnpm validate`** takes a few seconds, then ends with `Validated 20 pack(s) […] 44 character
    file(s) and 1 export(s): 0 error(s), 0 warning(s)`.
 
 `git status` then says `nothing to commit, working tree clean`, with `You are in a sparse checkout
@@ -123,7 +123,7 @@ junctions](#deleting-a-folder-that-holds-junctions)).
 
 What works: the SagaS, Jazz Age, D100 heroic and first edition fantasy sheets, the universal sheet
 (which even loads the ORC packs, from git: [PF2 in the universal
-tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 17 packs on disk, `pnpm typecheck`,
+tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 20 packs on disk, `pnpm typecheck`,
 and merges from `upstream`. What doesn't: `pnpm validate` and `pnpm test` on the ORC packs,
 editing them, and `pnpm lint` on OCF's files ([GitHub setup](#github-setup)).
 
@@ -249,7 +249,7 @@ git status                             # nothing to commit, working tree clean, 
 pnpm install --frozen-lockfile
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-2e
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-sf-2e
-pnpm validate                          # Validated 17 pack(s) […] 35 character file(s) […] 0 error(s)
+pnpm validate                          # Validated 20 pack(s) […] 44 character file(s) […] 0 error(s)
 ```
 
 - The copied `.git` comes from Linux, without a sparse checkout, so git first sees the left-out
@@ -2628,12 +2628,15 @@ that adds a pack:
 
 - **CI is disabled** (Actions → CI → Disable workflow). OCF's tests treat every pack under
   `packs/` as an official one: `build.test.ts` and `validate.test.ts` expect an exact list of
-  packs, `packages.test.ts` expects 19 published packages, and `licenses.test.ts` expects the
-  `@opencharacter/packs` bundle's LICENSE to name every pack. With our packs (`packs/sagas/core`,
-  `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) they fail.
+  packs, `packages.test.ts` expects 19 published packages (OCF's 4 packages and 15 packs), and
+  `licenses.test.ts` expects the `@opencharacter/packs` bundle's LICENSE to name every pack. With
+  our packs (`packs/sagas/core`, `packs/sagas/magic`, `packs/sagas/psionics`,
+  `packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) they
+  fail: `packages.test.ts` finds 26 packages (24 on Windows, without the ORC packs).
   Adapting them would mean changing OCF's files and conflicts on every merge from `upstream`.
 - **Release is disabled** too. On every push to `main` it would try to publish to npm, under the
   `@opencharacter` scope, every package not yet there, `@opencharacter/sagas-core`,
+  `@opencharacter/sagas-magic`, `@opencharacter/sagas-psionics`, `@opencharacter/sagas-supers`,
   `@opencharacter/lovecraft-jazz-age`, `@opencharacter/d100-heroic` and `@opencharacter/ogl-1e`
   included.
 - **Website** (`pages.yml`) runs only by hand; it stays as is.
@@ -2686,10 +2689,12 @@ git sparse-checkout list    # /*  !packs/orc/  !examples/characters/orc-*.yaml
 
 The consequences:
 
-- the ORC packs (`orc-2e`, `orc-sf-2e`) aren't on disk, so `pnpm validate` checks 17 packs;
+- the ORC packs (`orc-2e`, `orc-sf-2e`) aren't on disk, so `pnpm validate` checks 20 packs (OCF's 13 others and our 7);
 - the ORC example characters (`examples/characters/orc-*.yaml`) aren't on disk either, since their
   pack is missing. Git knows they are left out on purpose, so `git status` stays clean;
 - the tests that read the ORC packs fail with `ENOENT … packs/orc/2e/pack.yaml`;
+- every `publishable` test of `packages.test.ts` fails on Windows, whatever the packs: it builds
+  the expected folder with `join`, `packages\engine`, where `package.json` has `packages/engine`;
 - `git sparse-checkout disable` would bring the folder back, but on Windows the checkout of
   `con.yaml` fails;
 - the universal tools still load both packs, from git (next section);
@@ -2768,9 +2773,11 @@ git update-index --skip-worktree packages/packs/package.json
 
 ### Reinstalling dependencies (`pnpm install`)
 
-Our packs' `package.json` (`packs/sagas/core`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`,
-`packs/ogl/1e`) make them workspace packages, like every pack, and `pnpm-lock.yaml` has their
-entries (a dev dependency on the engine each, added by hand like the other packs'). So `pnpm
+Our packs' `package.json` (`packs/sagas/core`, `packs/sagas/magic`, `packs/sagas/psionics`,
+`packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) make them
+workspace packages, like every pack, and `pnpm-lock.yaml` has their entries (a dev dependency on
+the engine each, and for the three SagaS supplements a dependency on `sagas-core`,
+`workspace:^`, added by hand like the other packs'). So `pnpm
 install --frozen-lockfile` works as is, then remove the two ORC links
 ([above](#pnpms-links-to-the-orc-packs)).
 
@@ -2778,11 +2785,26 @@ Don't run a plain `pnpm install` on Windows: it would rewrite `pnpm-lock.yaml` w
 packs, which aren't on disk. If a merge from `upstream` ever drops one of their entries (a frozen
 install then stops with `ERR_PNPM_OUTDATED_LOCKFILE`), add it back in path order
 (`packs/d100/heroic` before `packs/draw-steel/heroes`, `packs/lovecraft/jazz-age` before
-`packs/mork-borg/core`, `packs/ogl/1e` before `packs/orc/2e`, `packs/sagas/core` before
-`packs/swn/revised`), the same for all but the path:
+`packs/mork-borg/core`, `packs/ogl/1e` before `packs/orc/2e`, `packs/sagas/core`, then
+`packs/sagas/magic`, `packs/sagas/psionics` and `packs/sagas/supers`, before `packs/swn/revised`),
+the same for all but the path:
 
 ```yaml
 packs/sagas/core:
+  devDependencies:
+    '@opencharacter/engine':
+      specifier: workspace:*
+      version: link:../../../packages/engine
+```
+
+A SagaS supplement adds its dependency on `sagas-core`:
+
+```yaml
+packs/sagas/magic:
+  dependencies:
+    '@opencharacter/sagas-core':
+      specifier: workspace:^
+      version: link:../core
   devDependencies:
     '@opencharacter/engine':
       specifier: workspace:*
