@@ -15,6 +15,18 @@ fields:
   breath.rounds: { type: integer, formula: chars.con }
   # A disease the character hasn't shaken off yet (a new opposed test after each delay).
   state.diseased: { type: boolean, input: true, default: false }
+  # Hit points the disease took (a Remove Disease gives them back).
+  disease.wounds: { type: integer, input: true, default: 0, min: 0 }
+  # What poisons and diseases took off the characteristics, until the poison's duration is over
+  # or the disease is overcome (or a spell cures it).
+  afflict.str: { type: integer, input: true, default: 0, min: 0 }
+  afflict.con: { type: integer, input: true, default: 0, min: 0 }
+  afflict.dex: { type: integer, input: true, default: 0, min: 0 }
+  afflict.siz: { type: integer, input: true, default: 0, min: 0 }
+  afflict.int: { type: integer, input: true, default: 0, min: 0 }
+  afflict.pow: { type: integer, input: true, default: 0, min: 0 }
+  afflict.cha: { type: integer, input: true, default: 0, min: 0 }
+
   # Skills the spot rules test, as fields (a copy's computed total can't be read here).
   skill.athletics:
     type: integer
@@ -45,6 +57,14 @@ effects:
     op: add
     value: -3
     when: "fatigue.level != 'none'"
+  # Poisons' and diseases' penalties.
+  - { target: chars.str, op: add, value: -afflict.str, when: afflict.str > 0 }
+  - { target: chars.con, op: add, value: -afflict.con, when: afflict.con > 0 }
+  - { target: chars.dex, op: add, value: -afflict.dex, when: afflict.dex > 0 }
+  - { target: chars.siz, op: add, value: -afflict.siz, when: afflict.siz > 0 }
+  - { target: chars.int, op: add, value: -afflict.int, when: afflict.int > 0 }
+  - { target: chars.pow, op: add, value: -afflict.pow, when: afflict.pow > 0 }
+  - { target: chars.cha, op: add, value: -afflict.cha, when: afflict.cha > 0 }
 
 actions:
   # A Resilience test after draining activity. Failed: fatigued; failed again while fatigued and
@@ -185,8 +205,14 @@ actions:
       metres: { type: integer, min: 0 }
       soft: { type: boolean, default: false }
       surprised: { type: boolean, default: false }
-    results: [landed, fell]
+    results: [landed, fell, cushioned]
     steps:
+      # Cushion Fall: no falling damage while it lasts.
+      - id: cushion
+        kind: outcome
+        when: 'countList(character.applied, x.active && x.source == @personal.cushion-fall) > 0'
+        result: "'cushioned'"
+        data: { damage: 0, prone: false }
       - id: test
         kind: action
         when: '!params.surprised'
@@ -231,8 +257,16 @@ actions:
       round: { type: integer, default: 1, min: 1 }
       substance:
         { type: enum, values: [water, vacuum, smoke, poison-gas, poison-smoke], default: water }
-    results: [held, inhaled]
+    results: [held, inhaled, protected]
     steps:
+      # Skin of Life: three points of SIZ a magnitude kept breathing (not against poison gas).
+      - id: skin
+        kind: outcome
+        when: >-
+          params.substance in ['water', 'vacuum', 'smoke']
+            && 3 * maxList(character.applied, x.state.magnitude, x.active && x.source == @sorcery.skin-of-life) >= chars.siz
+        result: "'protected'"
+        data: { damage: 0, poison: false }
       - id: test
         kind: action
         use: skill-test
@@ -349,6 +383,12 @@ actions:
       potency: { type: integer, min: 1 }
       damage: { type: dice, optional: true }
       healer: { type: integer, default: 0, min: 0 }
+      # Its other effect on a characteristic: a penalty (Gorgon venom: CON -3) or halving it (the
+      # Shakes: DEX halved).
+      characteristic:
+        { type: enum, values: [none, str, con, dex, siz, int, pow, cha], default: none }
+      penalty: { type: integer, default: 0, min: 0 }
+      halve: { type: boolean, default: false }
     results: [resisted, poisoned]
     steps:
       - id: test
@@ -362,9 +402,41 @@ actions:
         parts: [{ dice: params.damage }]
       - id: apply
         kind: changes
-        when: has(steps.hurt)
         changes:
-          - { type: adjust, field: hp.wounds, by: steps.hurt.total }
+          - {
+              type: adjust,
+              when: has(steps.hurt),
+              field: hp.wounds,
+              by: 'has(steps.hurt) ? steps.hurt.total : 0',
+            }
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'str'"
+            field: afflict.str
+            by: 'params.halve ? floor(chars.str / 2) : min(params.penalty, chars.str)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'con'"
+            field: afflict.con
+            by: 'params.halve ? floor(chars.con / 2) : min(params.penalty, chars.con)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'dex'"
+            field: afflict.dex
+            by: 'params.halve ? floor(chars.dex / 2) : min(params.penalty, chars.dex)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'siz'"
+            field: afflict.siz
+            by: 'params.halve ? floor(chars.siz / 2) : min(params.penalty, chars.siz)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'int'"
+            field: afflict.int
+            by: 'params.halve ? floor(chars.int / 2) : min(params.penalty, chars.int)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'pow'"
+            field: afflict.pow
+            by: 'params.halve ? floor(chars.pow / 2) : min(params.penalty, chars.pow)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'cha'"
+            field: afflict.cha
+            by: 'params.halve ? floor(chars.cha / 2) : min(params.penalty, chars.cha)'
       - id: result
         kind: outcome
         result: "steps.test.result == 'resisted' ? 'resisted' : 'poisoned'"
@@ -382,6 +454,12 @@ actions:
       potency: { type: integer, min: 1 }
       damage: { type: dice, optional: true }
       healer: { type: integer, default: 0, min: 0 }
+      # Its other effect on a characteristic: a penalty (Gorgon venom: CON -3) or halving it (the
+      # Shakes: DEX halved).
+      characteristic:
+        { type: enum, values: [none, str, con, dex, siz, int, pow, cha], default: none }
+      penalty: { type: integer, default: 0, min: 0 }
+      halve: { type: boolean, default: false }
     results: [resisted, recovered, sick]
     steps:
       - id: test
@@ -403,6 +481,38 @@ actions:
               by: 'has(steps.hurt) ? steps.hurt.total : 0',
             }
           - { type: set, field: state.diseased, value: "steps.test.result == 'succumbed'" }
+          - type: adjust
+            when: has(steps.hurt)
+            field: disease.wounds
+            by: 'has(steps.hurt) ? steps.hurt.total : 0'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'str'"
+            field: afflict.str
+            by: 'params.halve ? floor(chars.str / 2) : min(params.penalty, chars.str)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'con'"
+            field: afflict.con
+            by: 'params.halve ? floor(chars.con / 2) : min(params.penalty, chars.con)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'dex'"
+            field: afflict.dex
+            by: 'params.halve ? floor(chars.dex / 2) : min(params.penalty, chars.dex)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'siz'"
+            field: afflict.siz
+            by: 'params.halve ? floor(chars.siz / 2) : min(params.penalty, chars.siz)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'int'"
+            field: afflict.int
+            by: 'params.halve ? floor(chars.int / 2) : min(params.penalty, chars.int)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'pow'"
+            field: afflict.pow
+            by: 'params.halve ? floor(chars.pow / 2) : min(params.penalty, chars.pow)'
+          - type: adjust
+            when: "steps.test.result == 'succumbed' && params.characteristic == 'cha'"
+            field: afflict.cha
+            by: 'params.halve ? floor(chars.cha / 2) : min(params.penalty, chars.cha)'
       - id: result
         kind: outcome
         result: >-
@@ -411,3 +521,27 @@ actions:
           damage: 'has(steps.hurt) ? steps.hurt.total : 0'
           roll: steps.test.data.roll
           potencyRoll: steps.test.data.potencyRoll
+
+  # A poison's duration over, or a disease overcome and its delay past: the characteristics come
+  # back (hit points heal as usual).
+  - id: affliction-over
+    tags: [health]
+    available: >-
+      afflict.str + afflict.con + afflict.dex + afflict.siz + afflict.int + afflict.pow + afflict.cha > 0
+        || disease.wounds > 0
+    results: [over]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: set, field: afflict.str, value: 0 }
+          - { type: set, field: afflict.con, value: 0 }
+          - { type: set, field: afflict.dex, value: 0 }
+          - { type: set, field: afflict.siz, value: 0 }
+          - { type: set, field: afflict.int, value: 0 }
+          - { type: set, field: afflict.pow, value: 0 }
+          - { type: set, field: afflict.cha, value: 0 }
+          - { type: set, field: disease.wounds, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'over'"

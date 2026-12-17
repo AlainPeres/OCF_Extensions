@@ -1,6 +1,7 @@
 id: personal.countermagic
 type: personal
+# Instant in the book, but it waits on the recipient until a hostile spell comes: an entry on
+# the sheet until then (spell-ward ends it).
 fields:
   magnitude: 1
   variable: true
-  instant: true

@@ -57,6 +57,10 @@ contentTypes:
       spellSpecialties: { type: list, of: string, default: [] }
       # Regeneration a combat round (a Troll's 1D6; not damage by fire).
       regenerate: { type: dice }
+      # Dark Sight (pitch black seen as dark), Night Sight (partial darkness as lit, darkness
+      # as partial).
+      darkSight: { type: boolean, default: false }
+      nightSight: { type: boolean, default: false }
     actions:
       - use: regenerate
         available: has(item.regenerate) && hp.wounds > 0
@@ -74,6 +78,8 @@ contentTypes:
       - { target: move.fly, op: set, value: item.fly }
       - { target: move.swim, op: set, value: item.swim }
       - { target: armour.worn, op: atLeast, value: item.ap }
+      - { target: vision.dark, op: set, value: item.darkSight, when: item.darkSight }
+      - { target: vision.night, op: set, value: item.nightSight, when: item.nightSight }
 
 creation:
   - { id: creature, action: create-creature }
@@ -197,3 +203,114 @@ actions:
       - id: result
         kind: outcome
         result: "'created'"
+
+  # A hoard by Loot Factor (Loot chapter), raised by one for a group of up to 20, two up to a
+  # hundred, three beyond. 1: 1D6 CP, a 5% chance of a minor magic item. 2: 5D20 SP, 1D10 GD; a
+  # magic user, a POW% chance of 1D4 minor items. 3: 5D100 SP, 3D20 GD; a magic user, POW x 2% of
+  # 1D4 minor items. 4: 10D100 SP, 1D100 GD, POW x 3% of 1D6 minor items, POW% of 1D4 major ones.
+  # 5: 1D6 thousand SP, 1D6 minor items, POW x 3% of 1D6 major ones. 6: 1D4 million SP, 2D10 minor
+  # items, 1D8 major ones and a Relic or Artefact.
+  - id: roll-loot
+    tags: [loot]
+    params:
+      factor: { type: integer, default: 1, min: 0, max: 6 }
+      group: { type: enum, values: [alone, up-to-20, up-to-100, more], default: alone }
+      usesMagic: { type: boolean, default: false }
+    results: [treasure, nothing]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              f: "min(6, params.factor + indexOf(['alone', 'up-to-20', 'up-to-100', 'more'], params.group))"
+      - { id: none, kind: outcome, when: flags.f == 0, result: "'nothing'" }
+      - id: copper
+        kind: roll
+        when: flags.f == 1
+        tags: [loot]
+        parts: [{ dice: 1d6 }]
+      - id: silver
+        kind: roll
+        when: flags.f >= 2
+        tags: [loot]
+        parts:
+          # Thousands at factor 5, millions at 6.
+          - dice: 'flags.f == 2 ? 5d20 : flags.f == 3 ? 5d100 : flags.f == 4 ? 10d100 : flags.f == 5 ? 1d6 : 1d4'
+      - id: gold
+        kind: roll
+        when: flags.f >= 2 && flags.f <= 4
+        tags: [loot]
+        parts: [{ dice: 'flags.f == 2 ? 1d10 : flags.f == 3 ? 3d20 : 1d100' }]
+      - id: minorChance
+        kind: roll
+        tags: [loot]
+        parts: [{ dice: 1d100 }]
+      - id: majorChance
+        kind: roll
+        tags: [loot]
+        parts: [{ dice: 1d100 }]
+      - id: odds
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              minor: >-
+                flags.f == 1 ? steps.minorChance.total <= 5
+                  : flags.f == 2 ? params.usesMagic && steps.minorChance.total <= chars.pow
+                  : flags.f == 3 ? params.usesMagic && steps.minorChance.total <= 2 * chars.pow
+                  : flags.f == 4 ? steps.minorChance.total <= 3 * chars.pow : true
+              major: >-
+                flags.f == 4 ? steps.majorChance.total <= chars.pow
+                  : flags.f == 5 ? steps.majorChance.total <= 3 * chars.pow : flags.f == 6
+      - id: minorCount
+        kind: roll
+        when: flags.minor
+        tags: [loot]
+        parts:
+          - dice: 'flags.f == 1 ? 1 : flags.f <= 3 ? 1d4 : flags.f <= 5 ? 1d6 : 2d10'
+      - id: majorCount
+        kind: roll
+        when: flags.major
+        tags: [loot]
+        parts: [{ dice: 'flags.f == 4 ? 1d4 : flags.f == 5 ? 1d6 : 1d8' }]
+      - id: result
+        kind: outcome
+        result: "'treasure'"
+        data:
+          factor: flags.f
+          copper: 'has(steps.copper) ? steps.copper.total : 0'
+          silver: 'has(steps.silver) ? steps.silver.total * (flags.f == 5 ? 1000 : flags.f == 6 ? 1000000 : 1) : 0'
+          gold: 'has(steps.gold) ? steps.gold.total : 0'
+          minorItems: 'has(steps.minorCount) ? steps.minorCount.total : 0'
+          majorItems: 'has(steps.majorCount) ? steps.majorCount.total : 0'
+          relic: flags.f == 6
+
+  # A magic item of a hoard: its magic (1D6: 1-4 Personal Magic, 5 Divine Magic, 6 Sorcery,
+  # when its owner's magic doesn't say), and its spells: a minor item one spell of 1D4+1
+  # magnitude, a major one 1D3+1 spells of 1D6+2.
+  - id: roll-magic-item
+    tags: [loot]
+    params:
+      major: { type: boolean, default: false }
+    results: [rolled]
+    steps:
+      - id: kind
+        kind: roll
+        tags: [loot]
+        parts: [{ dice: 1d6 }]
+      - id: spells
+        kind: roll
+        tags: [loot]
+        parts: [{ dice: 'params.major ? 1d3 + 1 : 1' }]
+      - id: magnitude
+        kind: roll
+        tags: [loot]
+        parts: [{ dice: 'params.major ? 1d6 + 2 : 1d4 + 1' }]
+      - id: result
+        kind: outcome
+        result: "'rolled'"
+        data:
+          magic: "steps.kind.total <= 4 ? 'personal' : steps.kind.total == 5 ? 'divine' : 'sorcery'"
+          spells: steps.spells.total
+          magnitude: steps.magnitude.total

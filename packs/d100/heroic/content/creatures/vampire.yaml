@@ -54,3 +54,4 @@ fields:
   spellSpecialties:
     - ''
     - ''
+  nightSight: true

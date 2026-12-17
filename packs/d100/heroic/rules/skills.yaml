@@ -27,6 +27,9 @@ contentTypes:
       # A value set as such (a creature's skill at the book's percentage), in place of base, points
       # and growth; -1 when not set.
       fixed: { type: integer, default: -1, min: -1 }
+      # Points gained or lost outside growth: an idol's visions (+1D10% to Religion (Own)), a
+      # ransom (-1D20% to Wealth).
+      bonus: { type: integer, default: 0 }
     computed:
       base:
         type: integer
@@ -41,7 +44,7 @@ contentTypes:
             : item.char2 == @chars.pow ? chars.pow : chars.cha)) * item.times + item.plus
       total:
         type: integer
-        formula: 'self.fixed >= 0 ? self.fixed : min(100, self.base + self.creation + self.growth)'
+        formula: 'self.fixed >= 0 ? self.fixed : max(0, min(100, self.base + self.creation + self.growth + self.bonus))'
       # Expertise: 0 Novice (0-25%), 1 Apprentice (26-50%), 2 Veteran (51-75%), 3 Expert
       # (76-99%), 4 Master (100%).
       expertise:
@@ -60,9 +63,14 @@ contentTypes:
           master: self.total >= 100
           physical: self.physical
           spell: >-
-            item.id == @skills.dodge ? spell.dodge : item.id == @skills.persistence ? spell.persistence
+            (item.id == @skills.dodge ? spell.dodge : item.id == @skills.persistence ? spell.persistence
               : item.id == @skills.close-combat ? spell.close : item.id == @skills.ranged-combat ? spell.ranged
-              : item.id == @skills.unarmed-combat ? spell.unarmed : 0
+              : item.id == @skills.unarmed-combat ? spell.unarmed
+              : item.id == @skills.influence ? spell.influence - (state.stinking ? 20 : 0) : 0)
+            + sumList(character.applied, (has(x.state.hinder) && x.state.hinder ? -10 : 10) * x.state.magnitude,
+              x.active && has(x.state.skill) && x.state.skill == item.id)
+          # A Hinder (Skill) lasts one test of the skill.
+          hinderOf: item.id
           intBased: 'item.char1 == @chars.int || (has(item.char2) && item.char2 == @chars.int)'
 
 # Every character has every skill at its base score: each skill without a descriptor is a

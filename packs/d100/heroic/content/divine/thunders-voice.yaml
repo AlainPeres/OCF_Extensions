@@ -3,3 +3,8 @@ type: divine
 fields:
   magnitude: 2
   variable: false
+effects:
+  - target: spell.influence
+    op: add
+    value: 20
+    scope: applied

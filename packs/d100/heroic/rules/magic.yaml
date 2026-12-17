@@ -29,8 +29,8 @@ fields:
     type: integer
     formula: >-
       sumCopies(copy.state.fixed + 1, copy.item == @skills.religion-own && copy.state.fixed >= 0) > 0 ? sumCopies(copy.state.fixed, copy.item == @skills.religion-own && copy.state.fixed >= 0)
-        : min(100, chars.int + 10
-        + sumCopies(copy.state.creation + copy.state.growth, copy.item == @skills.religion-own))
+        : max(0, min(100, chars.int + 10
+        + sumCopies(copy.state.creation + copy.state.growth + copy.state.bonus, copy.item == @skills.religion-own)))
 
   # The magic paths: a specialist of Personal Magic (Shaman or Wise), a rank of Sorcery, a
   # religion (its name is the player's text) and a rank in it.
@@ -126,6 +126,10 @@ contentTypes:
     state:
       magnitude: { type: integer, default: item.magnitude, min: 1 }
       specialty: { type: string, default: '' }
+      # On an applied entry: the skill an Enhance or Hinder (Skill) acts on, and whether it is a
+      # Hinder (it lasts one test).
+      skill: { type: string, default: '' }
+      hinder: { type: boolean, default: false }
     actions:
       - use: cast-personal
         params:
@@ -133,6 +137,9 @@ contentTypes:
           variable: item.variable
       - use: raise-personal-spell
         available: item.variable
+      - use: unlearn-spell
+        available: '!character.creating'
+        params: { refund: self.magnitude }
       - { use: end-spell, scope: applied, params: { entry: self.id } }
 
   # A Sorcery spell: one magic point at magnitude 1, 5 minutes and 10 m, each manipulated up to
@@ -144,10 +151,15 @@ contentTypes:
       specialty: { type: string, default: '' }
       # The magnitude of an applied entry (a spell on the character); a copy doesn't use it.
       magnitude: { type: integer, default: 1, min: 1 }
+      skill: { type: string, default: '' }
+      hinder: { type: boolean, default: false }
     actions:
       - use: cast-sorcery
         params:
           focused: self.focused
+      - use: unlearn-spell
+        available: '!character.creating'
+        params: { refund: 3 }
       - { use: end-spell, scope: applied, params: { entry: self.id } }
 
   # A Divine Magic spell: always cast, no magic points, then spent until the character regains
@@ -158,6 +170,8 @@ contentTypes:
       magnitude: { type: integer, default: item.magnitude, min: 1 }
       spent: { type: integer, default: 0, min: 0 }
       specialty: { type: string, default: '' }
+      skill: { type: string, default: '' }
+      hinder: { type: boolean, default: false }
     actions:
       - use: cast-divine
         available: self.spent < self.magnitude
@@ -169,6 +183,9 @@ contentTypes:
         available: self.spent > 0
       - use: raise-divine-spell
         available: item.variable
+      - use: unlearn-spell
+        available: '!character.creating'
+        params: { refund: 2 * self.magnitude }
       - { use: end-spell, scope: applied, params: { entry: self.id } }
 
 constraints:
@@ -826,8 +843,29 @@ actions:
       opponentRoll: { type: integer, default: 50, min: 1, max: 100 }
       opponentExtraDice: { type: integer, default: 0, min: 0 }
       spiritShield: { type: integer, default: 0, min: 0 }
-    results: [won, lost, standoff, nobody]
+      # The spirit's POW (0: unknown), against a Spirit Block or a Spirit Resistance on the
+      # character, and whether it possesses a mortal it defeats.
+      opponentPow: { type: integer, default: 0, min: 0 }
+      possessor: { type: enum, values: [none, covert, dominant], default: none }
+    results: [won, lost, standoff, nobody, warded]
     steps:
+      # Spirit Block: only a spirit of POW 10, 17, 26, 37, 50, 65, 82 or 101 and more (by its
+      # magnitude) touches the recipient; Spirit Resistance: only one whose POW is at least the
+      # recipient's POW plus its magnitude.
+      - id: wards
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              block: 'maxList(character.applied, x.state.magnitude, x.active && x.source == @divine.spirit-block)'
+              resistance: 'maxList(character.applied, x.state.magnitude, x.active && x.source == @sorcery.spirit-resistance)'
+      - id: warded
+        kind: outcome
+        when: >-
+          params.opponentPow > 0 && ((flags.block > 0
+            && params.opponentPow < [10, 17, 26, 37, 50, 65, 82, 101][min(flags.block, 8) - 1])
+            || (flags.resistance > 0 && chars.pow + flags.resistance > params.opponentPow))
+        result: "'warded'"
       - id: clash
         kind: action
         use: opposed-test
@@ -855,10 +893,19 @@ actions:
           - type: adjust
             field: mp.spent
             by: 'min(mp.current, max(0, steps.hurt.total - params.spiritShield - spell.spiritShield))'
+          - type: set
+            when: >-
+              params.possessor != 'none' && !creature.bodiless
+                && mp.current - max(0, steps.hurt.total - params.spiritShield - spell.spiritShield) <= 0
+            field: state.possessed
+            value: params.possessor
       - id: result
         kind: outcome
         result: steps.clash.result
         data:
+          possessed: >-
+            steps.clash.result == 'lost' && params.possessor != 'none' && !creature.bodiless
+              && mp.current - max(0, steps.hurt.total - params.spiritShield - spell.spiritShield) <= 0
           lost: 'has(steps.hurt) ? max(0, steps.hurt.total - params.spiritShield - spell.spiritShield) : 0'
           dealt: 'has(steps.strike) ? steps.strike.total : 0'
 
@@ -885,8 +932,18 @@ actions:
       kind: { type: enum, values: [personal, sorcery, divine], default: personal }
       magnitude: { type: integer, default: 1, min: 1 }
       specialty: { type: string, default: '' }
-    results: [received]
+      # Enhance (Skill): the skill it raises.
+      skill: { type: id, of: skill, optional: true }
+    results: [received, absorbed, blocked, reflected]
     steps:
+      - id: ward
+        kind: action
+        use: spell-ward
+        params: { magnitude: params.magnitude, hostile: false }
+      - id: warded
+        kind: outcome
+        when: "steps.ward.result != 'through'"
+        result: steps.ward.result
       - id: personal
         kind: choice
         when: "params.kind == 'personal'"
@@ -894,7 +951,12 @@ actions:
         changes:
           - type: applyEffect
             source: picked.id
-            state: { magnitude: params.magnitude, specialty: params.specialty }
+            state:
+              {
+                magnitude: params.magnitude,
+                specialty: params.specialty,
+                skill: "has(params.skill) ? params.skill : ''",
+              }
       - id: sorcery
         kind: choice
         when: "params.kind == 'sorcery'"
@@ -902,7 +964,12 @@ actions:
         changes:
           - type: applyEffect
             source: picked.id
-            state: { magnitude: params.magnitude, specialty: params.specialty }
+            state:
+              {
+                magnitude: params.magnitude,
+                specialty: params.specialty,
+                skill: "has(params.skill) ? params.skill : ''",
+              }
       - id: divine
         kind: choice
         when: "params.kind == 'divine'"
@@ -910,7 +977,12 @@ actions:
         changes:
           - type: applyEffect
             source: picked.id
-            state: { magnitude: params.magnitude, specialty: params.specialty }
+            state:
+              {
+                magnitude: params.magnitude,
+                specialty: params.specialty,
+                skill: "has(params.skill) ? params.skill : ''",
+              }
       - id: result
         kind: outcome
         result: "'received'"
@@ -1046,3 +1118,141 @@ actions:
       - id: result
         kind: outcome
         result: "'achieved'"
+
+  # A spirit beaten in spirit combat by a Shaman who knows the Call spell for it: bound to one
+  # action there and then, or, for a growth point, to lasting service (a magic spirit becomes a
+  # store of its magic points).
+  - id: bind-spirit
+    tags: [magic]
+    available: "magic.specialist == 'shaman' && countCopies(copy.item == @personal.call-spirit-type) > 0"
+    params:
+      lasting: { type: boolean, default: false }
+      magicPoints: { type: integer, default: 0, min: 0 }
+    results: [bound, bound-lasting, not-enough-points]
+    steps:
+      - id: short
+        kind: outcome
+        when: params.lasting && growth.points < 1
+        result: "'not-enough-points'"
+      - id: bind
+        kind: changes
+        when: params.lasting
+        changes:
+          - { type: adjust, field: growth.points, by: -1 }
+          - type: addItem
+            when: params.magicPoints > 0
+            entry:
+              item: '@stores.bound-magic-spirit'
+              state: { capacity: params.magicPoints, mp: params.magicPoints }
+      - id: result
+        kind: outcome
+        result: "params.lasting ? 'bound-lasting' : 'bound'"
+
+  # A possessing spirit driven out (Exorcism, Drive Out Spirit, or it left).
+  - id: spirit-driven-out
+    tags: [magic]
+    available: "state.possessed != 'none'"
+    results: [freed]
+    steps:
+      - id: free
+        kind: changes
+        changes:
+          - { type: set, field: state.possessed, value: "'none'" }
+      - id: result
+        kind: outcome
+        result: "'freed'"
+
+  # Unlearning a spell in downtime: its growth points come back (one a magnitude of Personal
+  # Magic, two of Divine Magic, three for a Sorcery spell), toward a new one.
+  - id: unlearn-spell
+    tags: [magic, advancement]
+    params:
+      refund: { type: integer, min: 0 }
+    results: [unlearned]
+    steps:
+      - id: forget
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+          - { type: adjust, field: growth.points, by: params.refund }
+      - id: result
+        kind: outcome
+        result: "'unlearned'"
+        data: { refund: params.refund }
+
+  # Changing magic path: the growth points spent to become a specialist caster come back. A
+  # Shaman or Wise gives up the way (5 points); a rank of a religion or of Sorcery steps down one
+  # (its cost back: Initiate 2, Priest or Holy Warrior 5; Apprentice 2, Adept 5, Magus 10).
+  - id: give-up-rank
+    tags: [magic, advancement]
+    available: "!character.creating && (magic.specialist != 'none' || religion.rank in ['initiate', 'priest', 'holy-warrior'] || sorcery.rank != 'none')"
+    params:
+      path: { type: enum, values: [specialist, religion, sorcery], default: specialist }
+    results: [given-up, nothing-to-give-up]
+    steps:
+      - id: what
+        kind: branch
+        cases:
+          - when: "params.path == 'specialist' && magic.specialist != 'none'"
+            flags: { refund: 5, ok: true }
+          - when: "params.path == 'religion' && religion.rank in ['initiate', 'priest', 'holy-warrior']"
+            flags: { refund: "religion.rank == 'initiate' ? 2 : 5", ok: true }
+          - when: "params.path == 'sorcery' && sorcery.rank != 'none'"
+            flags:
+              refund: "sorcery.rank == 'apprentice' ? 2 : sorcery.rank == 'adept' ? 5 : 10"
+              ok: true
+          - when: true
+            flags: { refund: 0, ok: false }
+      - { id: none, kind: outcome, when: '!flags.ok', result: "'nothing-to-give-up'" }
+      - id: step
+        kind: changes
+        changes:
+          - { type: adjust, field: growth.points, by: flags.refund }
+          - {
+              type: set,
+              when: "params.path == 'specialist'",
+              field: magic.specialist,
+              value: "'none'",
+            }
+          - type: removeItem
+            when: "params.path == 'specialist'"
+            copies: { type: skill, where: item.id == @skills.shamanism }
+          - type: set
+            when: "params.path == 'religion'"
+            field: religion.rank
+            value: "religion.rank == 'initiate' ? 'lay' : 'initiate'"
+          - type: set
+            when: "params.path == 'sorcery'"
+            field: sorcery.rank
+            value: "sorcery.rank == 'apprentice' ? 'none' : sorcery.rank == 'adept' ? 'apprentice' : 'adept'"
+          - type: set
+            when: "params.path == 'sorcery' && sorcery.rank == 'magus'"
+            field: magic.apotheosis
+            value: "'none'"
+      - id: result
+        kind: outcome
+        result: "'given-up'"
+        data: { refund: flags.refund }
+
+  # A Lay Member touching an idol of the god (Create Idol): its visions add 1D10% to Religion
+  # (Own).
+  - id: idol-vision
+    tags: [magic]
+    available: "religion.rank == 'lay'"
+    results: [taught]
+    steps:
+      - id: gain
+        kind: roll
+        tags: [advancement]
+        parts: [{ dice: 1d10 }]
+      - id: learn
+        kind: changes
+        changes:
+          - type: adjustState
+            copies: { type: skill, where: item.id == @skills.religion-own }
+            key: bonus
+            by: steps.gain.total
+      - id: result
+        kind: outcome
+        result: "'taught'"
+        data: { gain: steps.gain.total }

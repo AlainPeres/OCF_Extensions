@@ -114,3 +114,33 @@ actions:
       - id: result
         kind: outcome
         result: "'ended'"
+
+  # The motives at the end of a Quest: +5 for the Saga motive completed, +2 for the Quest motive
+  # completed, +1 for each motive brought into play but not completed (once a Quest each).
+  - id: motive-award
+    tags: [advancement]
+    available: '!character.creating'
+    params:
+      saga: { type: enum, values: [untouched, in-play, completed], default: untouched }
+      quest: { type: enum, values: [untouched, in-play, completed], default: in-play }
+      others: { type: integer, default: 0, min: 0 }
+    results: [gained, nothing]
+    steps:
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              points: >-
+                (params.saga == 'completed' ? 5 : params.saga == 'in-play' ? 1 : 0)
+                  + (params.quest == 'completed' ? 2 : params.quest == 'in-play' ? 1 : 0) + params.others
+      - { id: none, kind: outcome, when: flags.points == 0, result: "'nothing'" }
+      - id: add
+        kind: changes
+        changes:
+          - { type: adjust, field: growth.points, by: flags.points }
+          - { type: adjust, field: growth.earned, by: flags.points }
+      - id: result
+        kind: outcome
+        result: "'gained'"
+        data: { points: flags.points }

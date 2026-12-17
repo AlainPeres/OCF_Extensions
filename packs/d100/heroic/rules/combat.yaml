@@ -1,4 +1,41 @@
 # Physical combat (Combat chapter) and the weapons and armour of the Equipment chapter.
+fields:
+  # Skills these rules test, as fields (a copy's computed total can't be read here).
+  skill.perception:
+    type: integer
+    formula: >-
+      sumCopies(copy.state.fixed + 1, copy.item == @skills.perception && copy.state.fixed >= 0) > 0 ? sumCopies(copy.state.fixed, copy.item == @skills.perception && copy.state.fixed >= 0)
+        : max(0, min(100, chars.int + chars.pow
+        + sumCopies(copy.state.creation + copy.state.growth + copy.state.bonus, copy.item == @skills.perception)))
+  skill.deception:
+    type: integer
+    formula: >-
+      sumCopies(copy.state.fixed + 1, copy.item == @skills.deception && copy.state.fixed >= 0) > 0 ? sumCopies(copy.state.fixed, copy.item == @skills.deception && copy.state.fixed >= 0)
+        : max(0, min(100, chars.dex + chars.int
+        + sumCopies(copy.state.creation + copy.state.growth + copy.state.bonus, copy.item == @skills.deception)))
+  skill.riding:
+    type: integer
+    formula: >-
+      sumCopies(copy.state.fixed + 1, copy.item == @skills.riding && copy.state.fixed >= 0) > 0 ? sumCopies(copy.state.fixed, copy.item == @skills.riding && copy.state.fixed >= 0)
+        : max(0, min(100, chars.dex + chars.pow
+        + sumCopies(copy.state.creation + copy.state.growth + copy.state.bonus, copy.item == @skills.riding)))
+  skill.driving:
+    type: integer
+    formula: >-
+      sumCopies(copy.state.fixed + 1, copy.item == @skills.driving && copy.state.fixed >= 0) > 0 ? sumCopies(copy.state.fixed, copy.item == @skills.driving && copy.state.fixed >= 0)
+        : max(0, min(100, chars.dex + chars.int
+        + sumCopies(copy.state.creation + copy.state.growth + copy.state.bonus, copy.item == @skills.driving)))
+  skill.wealth:
+    type: integer
+    formula: >-
+      sumCopies(copy.state.fixed + 1, copy.item == @skills.wealth && copy.state.fixed >= 0) > 0 ? sumCopies(copy.state.fixed, copy.item == @skills.wealth && copy.state.fixed >= 0)
+        : max(0, min(100, chars.int + chars.cha
+        + sumCopies(copy.state.creation + copy.state.growth + copy.state.bonus, copy.item == @skills.wealth)))
+  # Dark Sight treats pitch black as dark; Night Sight partial darkness as lit and darkness as
+  # partial (the species' or creature's).
+  vision.dark: { type: boolean, formula: false }
+  vision.night: { type: boolean, formula: false }
+
 contentTypes:
   weapon:
     carried: true
@@ -68,6 +105,11 @@ situational:
   - { id: underwater, type: boolean, default: false, rolls: [test] }
   - { id: partialDarkness, type: boolean, default: false, rolls: [test] }
   - { id: darkness, type: boolean, default: false, rolls: [test] }
+  - { id: pitchBlack, type: boolean, default: false, rolls: [test] }
+  # The rider's weapon skill is at most Riding.
+  - { id: mounted, type: boolean, default: false, rolls: [test] }
+  # A missile under Sureshot: -20% to parry or dodge it.
+  - { id: sureshotIncoming, type: boolean, default: false, rolls: [test] }
   - { id: mountedVsFoot, type: boolean, default: false, rolls: [test] }
   - { id: allOutAttack, type: boolean, default: false, rolls: [test] }
   - { id: greatAttack, type: boolean, default: false, rolls: [test] }
@@ -107,9 +149,19 @@ actions:
           - when: true
             flags:
               score: >-
-                (state.demoralised > 0 ? 0.5 : 1) * (params.skill == 'close' ? combat.close + spell.close
-                  : params.skill == 'ranged' ? combat.ranged + spell.ranged : combat.unarmed + spell.unarmed)
+                min(situational.mounted ? skill.riding : 999,
+                  (state.demoralised > 0 ? 0.5 : 1) * (params.skill == 'close' ? combat.close + spell.close
+                  : params.skill == 'ranged' ? combat.ranged + spell.ranged : combat.unarmed + spell.unarmed))
               close: "params.skill != 'ranged'"
+              # The light as the attacker sees it: 0 lit, 1 partial darkness, 2 dark, 3 pitch black.
+              light: >-
+                situational.pitchBlack ? (vision.dark ? 2 : 3) : situational.darkness ? (vision.night ? 1 : 2)
+                  : situational.partialDarkness ? (vision.night ? 0 : 1) : 0
+              # Sureshot on the missile weapon: it hits unless the roll fumbles.
+              sure: "params.skill == 'ranged' && countList(character.applied, x.active && x.source == @divine.sureshot) > 0"
+              sureIds: 'mapList(filterList(character.applied, x.active && x.source == @divine.sureshot), x.id)'
+              missiles: "params.skill == 'ranged' ? maxList(character.applied, x.state.magnitude, x.active && x.source == @personal.multimissile) : 0"
+              missileIds: 'mapList(filterList(character.applied, x.active && x.source == @personal.multimissile), x.id)'
       - id: situation
         kind: branch
         cases:
@@ -119,7 +171,7 @@ actions:
                 (situational.targetProne ? 20 : 0) + (situational.higherGround ? 20 : 0)
                   + (situational.lowerGround ? -20 : 0) + (situational.prone ? -20 : 0)
                   + (situational.unstableGround ? -20 : 0) + (situational.underwater ? -50 : 0)
-                  + (situational.partialDarkness ? -20 : 0) + (situational.darkness ? -50 : 0)
+                  + [0, -20, -50, -50][flags.light]
                   + (situational.mountedVsFoot ? 20 : 0) + (situational.allOutAttack ? -20 : 0)
                   + (situational.greatAttack ? 20 : 0) + (situational.setWeapon ? 20 : 0)
                   + (situational.offHand ? -20 : 0)
@@ -128,8 +180,8 @@ actions:
               modifier: >-
                 (situational.targetProne ? -20 : 0) + (situational.targetHelpless ? 20 : 0)
                   + (situational.prone ? -50 : 0) + (situational.unstableGround ? -20 : 0)
-                  + (situational.underwater ? -20 : 0) + (situational.partialDarkness ? -20 : 0)
-                  + (situational.darkness ? -50 : 0) + (situational.thrownCloseWeapon ? -20 : 0)
+                  + (situational.underwater ? -20 : 0) + (flags.sure ? 0 : [0, -20, -50, -100][flags.light])
+                  + (situational.thrownCloseWeapon ? -20 : 0)
                   + (situational.doubleRange ? -20 : 0) + (situational.highWind ? -20 : 0)
                   + (situational.fierceWind ? -50 : 0) + (situational.targetMoved10 ? -20 : 0)
                   + (situational.targetMoved30 ? -50 : 0) + (situational.largeTarget ? 20 : 0)
@@ -142,15 +194,27 @@ actions:
         params:
           score: floor(flags.score)
           magic: params.magic
-          modifier: params.modifier + flags.modifier
+          modifier: 'flags.sure ? 200 : params.modifier + flags.modifier'
           master: flags.score >= 100 || (flags.close && situational.targetHelpless)
           physical: true
+      # Sureshot and Multimissile are spent on the shot.
+      - id: spent
+        kind: changes
+        when: flags.sure || flags.missiles > 0
+        changes:
+          - { type: removeEffect, when: flags.sure, applied: { where: self.id in flags.sureIds } }
+          - type: removeEffect
+            when: flags.missiles > 0
+            applied: { where: self.id in flags.missileIds }
       - id: result
         kind: outcome
         result: steps.test.result
         data:
           roll: 'has(steps.test.data.roll) ? steps.test.data.roll : 0'
           target: steps.test.data.target
+          # Multimissile: as many magical missiles more, each its own attack (no damage modifier,
+          # no critical).
+          extraMissiles: flags.missiles
 
   # An Unarmed Combat attack (a strike, a hold or a throw, declared first): no weapon to hold it.
   - id: unarmed-attack
@@ -198,8 +262,9 @@ actions:
                 -20 * params.earlierDefences + (situational.higherGround ? 20 : 0)
                   + (situational.lowerGround ? -20 : 0) + (situational.prone ? -20 : 0)
                   + (situational.unstableGround ? -20 : 0) + (situational.underwater ? -50 : 0)
-                  + (situational.partialDarkness ? -20 : 0) + (situational.darkness ? -50 : 0)
-                  + (situational.mountedVsFoot ? 20 : 0)
+                  + [0, -20, -50, -50][situational.pitchBlack ? (vision.dark ? 2 : 3)
+                    : situational.darkness ? (vision.night ? 1 : 2) : situational.partialDarkness ? (vision.night ? 0 : 1) : 0]
+                  + (situational.mountedVsFoot ? 20 : 0) + (situational.sureshotIncoming ? -20 : 0)
                   + (params.reaction == 'parry' && situational.shieldDefence ? 20 : 0)
                   + (params.reaction == 'parry' && situational.changingWeapon ? -20 : 0)
                   + (params.reaction != 'dodge' && situational.fightingRetreatLargeShield ? 50
@@ -298,6 +363,8 @@ actions:
       ignoreArmour: { type: boolean, default: false }
       # Armour points the attack ignores (the attacker's Pierce).
       pierce: { type: integer, default: 0, min: 0 }
+      # The damage's element: a Resist (Element) against it takes 2 points a magnitude off.
+      element: { type: enum, values: [none, air, darkness, earth, fire, water], default: none }
     results: [minor, mortal, resisted, to-magic]
     steps:
       - id: net
@@ -307,7 +374,10 @@ actions:
             flags:
               net: >-
                 params.amount <= spell.damageResistance ? 0
-                  : params.ignoreArmour ? params.amount : max(0, params.amount - max(0, armour.ap - params.pierce))
+                  : max(0, (params.ignoreArmour ? params.amount : max(0, params.amount - max(0, armour.ap - params.pierce)))
+                    - (params.element == 'none' ? 0 : 2 * sumList(character.applied, x.state.magnitude,
+                      x.active && x.source == @personal.resist-element
+                      && x.state.specialty in [params.element, ['Air', 'Darkness', 'Earth', 'Fire', 'Water'][indexOf(['air', 'darkness', 'earth', 'fire', 'water'], params.element)]])))
       - id: resisted
         kind: outcome
         when: params.amount > 0 && params.amount <= spell.damageResistance
@@ -336,3 +406,146 @@ actions:
           amount: flags.net
           absorbed: params.amount - flags.net
           hitPoints: hp.current - flags.net
+
+  # Surprise (Combat: Surprise Attacks). Unaware: Perception against the ambushers' best
+  # Deception (Athletics for a rush, Riding or Driving mounted); lost, surprised a round (only a
+  # parry or a dodge), fumbled, not even that. Ambushing: Deception (or the rush's skill) against
+  # the foes' best Perception; won, they can only parry or dodge.
+  - id: surprise
+    tags: [combat]
+    params:
+      side: { type: enum, values: [unaware, ambushing], default: unaware }
+      skill: { type: enum, values: [deception, athletics, riding, driving], default: deception }
+      opponentResult: { type: enum, values: [critical, success, failure, fumble], default: failure }
+      opponentRoll: { type: integer, default: 50, min: 1, max: 100 }
+    results: [aware, surprised, defenceless, surprise, spotted]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: >-
+                params.side == 'unaware' ? skill.perception
+                  : params.skill == 'deception' ? skill.deception : params.skill == 'athletics' ? skill.athletics
+                  : params.skill == 'riding' ? skill.riding : skill.driving
+      - id: clash
+        kind: action
+        use: opposed-test
+        params:
+          score: flags.score
+          master: flags.score >= 100
+          opponentResult: params.opponentResult
+          opponentRoll: params.opponentRoll
+      - id: result
+        kind: outcome
+        result: >-
+          params.side == 'unaware'
+            ? (steps.clash.result == 'won' ? 'aware' : steps.clash.data.mine == 'fumble' ? 'defenceless' : 'surprised')
+            : steps.clash.result == 'won' ? 'surprise' : 'spotted'
+        data:
+          # The foes fumbled their Perception: they can't even defend.
+          foesDefenceless: "params.side == 'ambushing' && steps.clash.result == 'won' && params.opponentResult == 'fumble'"
+
+  # Running away from a fight. Faster (a quicker mount, magic), or not chased: away. Chased at a
+  # comparable speed, opposed Athletics: won, escaped; lost, caught (the pursuers get +20% on
+  # their next action); fumbled, caught and surprised (only defending in the first round).
+  - id: flee
+    tags: [combat]
+    params:
+      faster: { type: boolean, default: false }
+      opponentResult: { type: enum, values: [critical, success, failure, fumble], default: failure }
+      opponentRoll: { type: integer, default: 50, min: 1, max: 100 }
+    results: [escaped, caught, caught-surprised]
+    steps:
+      - { id: away, kind: outcome, when: params.faster, result: "'escaped'" }
+      - id: race
+        kind: action
+        use: opposed-test
+        params:
+          score: skill.athletics
+          master: skill.athletics >= 100
+          opponentResult: params.opponentResult
+          opponentRoll: params.opponentRoll
+      - id: result
+        kind: outcome
+        result: >-
+          steps.race.result == 'won' ? 'escaped' : steps.race.data.mine == 'fumble' ? 'caught-surprised' : 'caught'
+
+  # A mount not used to combat: a Riding test at the start of each round. Failed, the mount flees
+  # at the first chance this round; succeeded, it acts as if battle trained.
+  - id: control-mount
+    tags: [combat]
+    results: [steady, bolts]
+    steps:
+      - id: test
+        kind: action
+        use: skill-test
+        params:
+          score: skill.riding
+          master: skill.riding >= 100
+          physical: true
+      - id: result
+        kind: outcome
+        result: "steps.test.result == 'success' || steps.test.result == 'critical' ? 'steady' : 'bolts'"
+        data:
+          roll: 'has(steps.test.data.roll) ? steps.test.data.roll : 0'
+
+  # Surrendered and ransomed: with the Wealth rules, Wealth -1D20%.
+  - id: ransom
+    tags: [combat]
+    available: wealth.used
+    results: [ransomed]
+    steps:
+      - id: price
+        kind: roll
+        tags: [combat]
+        parts: [{ dice: 1d20 }]
+      - id: pay
+        kind: changes
+        changes:
+          - type: adjustState
+            copies: { type: skill, where: item.id == @skills.wealth }
+            key: bonus
+            by: -steps.price.total
+      - id: result
+        kind: outcome
+        result: "'ransomed'"
+        data:
+          lost: 'min(skill.wealth, steps.price.total)'
+
+  # A vision-based Perception test in the light there is (Spot Rules: Illumination): partial
+  # darkness -20%, dark -50% (movement halved), pitch black near impossible (movement a quarter).
+  # Dark Sight sees pitch black as dark; Night Sight partial darkness as lit, darkness as partial.
+  - id: look
+    tags: [test]
+    params:
+      light: { type: enum, values: [lit, partial, dark, pitch-black], default: lit }
+      difficulty: { type: enum, values: [easy, simple, normal, difficult, hard], default: normal }
+      modifier: { type: integer, default: 0 }
+    results: { bands: test }
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              seen: >-
+                params.light == 'pitch-black' ? (vision.dark ? 2 : 3) : params.light == 'dark' ? (vision.night ? 1 : 2)
+                  : params.light == 'partial' ? (vision.night ? 0 : 1) : 0
+      - id: test
+        kind: action
+        use: skill-test
+        params:
+          score: skill.perception
+          master: skill.perception >= 100 && flags.seen < 3
+          difficulty: params.difficulty
+          modifier: 'params.modifier + [0, -20, -50, -100][flags.seen]'
+      - id: result
+        kind: outcome
+        result: steps.test.result
+        data:
+          roll: 'has(steps.test.data.roll) ? steps.test.data.roll : 0'
+          target: steps.test.data.target
+          # Movement: the share of the rate left (1 lit, 2 halved, 4 a quarter).
+          movement: '[1, 1, 2, 4][flags.seen]'

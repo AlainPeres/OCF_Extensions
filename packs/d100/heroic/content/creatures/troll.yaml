@@ -42,3 +42,4 @@ fields:
     - weapons.club
     - weapons.cr-claw-1d6
   regenerate: 1d6
+  nightSight: true

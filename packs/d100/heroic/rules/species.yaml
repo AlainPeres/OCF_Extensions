@@ -46,6 +46,10 @@ contentTypes:
       natural: { type: list, of: weapon, default: [] }
       # Regeneration a combat round (a Troll's 1D6; not damage by fire).
       regenerate: { type: dice }
+      # Dark Sight (pitch black seen as dark), Night Sight (partial darkness as lit, darkness
+      # as partial).
+      darkSight: { type: boolean, default: false }
+      nightSight: { type: boolean, default: false }
     effects:
       - { target: charmax.str, op: set, value: 'maxOf(item.str) + 3' }
       - { target: charmax.con, op: set, value: 'maxOf(item.con) + 3' }
@@ -58,6 +62,8 @@ contentTypes:
       - { target: move.fly, op: set, value: item.fly }
       - { target: move.swim, op: set, value: item.swim }
       - { target: armour.worn, op: atLeast, value: item.naturalAp }
+      - { target: vision.dark, op: set, value: item.darkSight, when: item.darkSight }
+      - { target: vision.night, op: set, value: item.nightSight, when: item.nightSight }
     actions:
       - use: regenerate
         available: has(item.regenerate) && hp.wounds > 0

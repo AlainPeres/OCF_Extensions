@@ -1474,3 +1474,350 @@ actions.acquire-item.results.acquired.name: 'Acquired'
 actions.drop-item.name: 'Drop'
 actions.drop-item.params.quantity.name: 'How many (0: all)'
 actions.drop-item.results.dropped.name: 'Dropped'
+
+# Spells on their target, wards, magical healing, magic items, surprise, flight, mounts,
+# light, motives, loot, poisons' and diseases' penalties.
+actions.affliction-over.name: Poison or disease over
+actions.affliction-over.results.over.name: Over
+actions.bind-spirit.name: Bind a defeated spirit
+actions.bind-spirit.params.lasting.name: Lasting service (a growth point)
+actions.bind-spirit.params.magicPoints.name: A magic spirit's magic points
+actions.bind-spirit.results.bound-lasting.name: Bound
+actions.bind-spirit.results.bound.name: Bound for one action
+actions.bind-spirit.results.not-enough-points.name: Not enough growth points
+actions.control-mount.name: Control an untrained mount
+actions.control-mount.results.bolts.name: The mount flees
+actions.control-mount.results.steady.name: Steady this round
+actions.fall.results.cushioned.name: Cushioned (no damage)
+actions.fire-round.name: A round on fire
+actions.fire-round.params.putOut.name: Put the flames out
+actions.fire-round.results.burnt.name: Burnt
+actions.fire-round.results.put-out.name: Put out
+actions.flee.name: Run away
+actions.flee.params.faster.name: Faster, or not chased
+actions.flee.params.opponentResult.name: Pursuers' result
+actions.flee.params.opponentResult.values.critical.name: Critical
+actions.flee.params.opponentResult.values.failure.name: Failure
+actions.flee.params.opponentResult.values.fumble.name: Fumble
+actions.flee.params.opponentResult.values.success.name: Success
+actions.flee.params.opponentRoll.name: Pursuers' roll
+actions.flee.results.caught-surprised.name: Caught and surprised
+actions.flee.results.caught.name: Caught (+20% to the pursuers)
+actions.flee.results.escaped.name: Escaped
+actions.give-up-rank.name: Give up a magic rank
+actions.give-up-rank.params.path.name: Path
+actions.give-up-rank.params.path.values.religion.name: Religion rank
+actions.give-up-rank.params.path.values.sorcery.name: Sorcery rank
+actions.give-up-rank.params.path.values.specialist.name: Shaman or Wise
+actions.give-up-rank.results.given-up.name: Given up
+actions.give-up-rank.results.nothing-to-give-up.name: Nothing to give up
+actions.healing-spell.name: Healing spell received
+actions.healing-spell.params.daysDead.name: Days since death
+actions.healing-spell.params.magnitude.name: Magnitude
+actions.healing-spell.params.potency.name: Disease's Potency
+actions.healing-spell.params.spell.name: Spell
+actions.healing-spell.params.spell.values.divine-heal.name: Divine Heal
+actions.healing-spell.params.spell.values.heal.name: Heal
+actions.healing-spell.params.spell.values.remove-disease.name: Remove Disease
+actions.healing-spell.params.spell.values.restore-energy.name: Restore Energy
+actions.healing-spell.params.spell.values.resurrect.name: Resurrect
+actions.healing-spell.params.spell.values.treat-wounds.name: Treat Wounds
+actions.healing-spell.results.absorbed.name: Absorbed
+actions.healing-spell.results.blocked.name: Blocked (Spell Resistance)
+actions.healing-spell.results.cured.name: Cured
+actions.healing-spell.results.healed.name: Healed
+actions.healing-spell.results.no-effect.name: No effect
+actions.healing-spell.results.not-cured.name: Not cured
+actions.healing-spell.results.reflected.name: Reflected
+actions.healing-spell.results.revived.name: Back to life
+actions.healing-spell.results.too-late.name: Too late
+actions.idol-vision.name: Vision from an idol
+actions.idol-vision.results.taught.name: Taught
+actions.look.name: Look (vision Perception)
+actions.look.params.difficulty.name: Difficulty
+actions.look.params.difficulty.values.difficult.name: Difficult
+actions.look.params.difficulty.values.easy.name: Easy
+actions.look.params.difficulty.values.hard.name: Hard
+actions.look.params.difficulty.values.normal.name: Normal
+actions.look.params.difficulty.values.simple.name: Simple
+actions.look.params.light.name: Light
+actions.look.params.light.values.dark.name: Dark
+actions.look.params.light.values.lit.name: Lit
+actions.look.params.light.values.partial.name: Partial darkness
+actions.look.params.light.values.pitch-black.name: Pitch black
+actions.look.params.modifier.name: Modifier
+actions.make-magic-item.name: Make a magic item
+actions.make-magic-item.params.form.name: Form
+actions.make-magic-item.params.form.values.blessed.name: Blessed item
+actions.make-magic-item.params.form.values.charm.name: Charm
+actions.make-magic-item.params.form.values.matrix.name: Spell matrix
+actions.make-magic-item.params.form.values.potion.name: Potion
+actions.make-magic-item.params.form.values.scroll.name: Scroll
+actions.make-magic-item.params.harden.name: Harden it (a growth point)
+actions.make-magic-item.params.magic.name: Magic (potion, scroll)
+actions.make-magic-item.params.magic.values.personal.name: Personal Magic
+actions.make-magic-item.params.magic.values.sorcery.name: Sorcery
+actions.make-magic-item.params.magnitude.name: Magnitude
+actions.make-magic-item.params.reusable.name: Reusable (a growth point)
+actions.make-magic-item.results.made.name: Made
+actions.make-magic-item.results.no-making-spell.name: The making spell is missing
+actions.make-magic-item.results.not-enough-magic.name: Not enough magic points
+actions.make-magic-item.results.not-enough-money.name: Not enough money
+actions.make-magic-item.results.not-enough-points.name: Not enough growth points
+actions.make-magic-item.steps.divine.prompt: The Divine spell to bless the item with
+actions.make-magic-item.steps.personal.prompt: The Personal Magic spell to store
+actions.make-magic-item.steps.sorcery.prompt: The Sorcery spell to store
+actions.motive-award.name: Motives at the end of the Quest
+actions.motive-award.params.others.name: Other motives brought into play
+actions.motive-award.params.quest.name: Quest motive
+actions.motive-award.params.quest.values.completed.name: Completed
+actions.motive-award.params.quest.values.in-play.name: Brought into play
+actions.motive-award.params.quest.values.untouched.name: Not in play
+actions.motive-award.params.saga.name: Saga motive
+actions.motive-award.params.saga.values.completed.name: Completed
+actions.motive-award.params.saga.values.in-play.name: Brought into play
+actions.motive-award.params.saga.values.untouched.name: Not in play
+actions.motive-award.results.gained.name: Growth gained
+actions.motive-award.results.nothing.name: Nothing
+actions.opposed-potency.name: Magnitude against Potency
+actions.opposed-potency.params.potency.name: Potency
+actions.opposed-potency.params.score.name: Score
+actions.opposed-potency.results.lost.name: Lost
+actions.opposed-potency.results.won.name: Won
+actions.ransom.name: Ransomed
+actions.ransom.results.ransomed.name: Ransomed
+actions.recharge-blessed.name: Recharge at a temple
+actions.recharge-blessed.results.recharged.name: Recharged
+actions.resist-disease.params.characteristic.name: Characteristic
+actions.resist-disease.params.characteristic.values.cha.name: CHA
+actions.resist-disease.params.characteristic.values.con.name: CON
+actions.resist-disease.params.characteristic.values.dex.name: DEX
+actions.resist-disease.params.characteristic.values.int.name: INT
+actions.resist-disease.params.characteristic.values.none.name: None
+actions.resist-disease.params.characteristic.values.pow.name: POW
+actions.resist-disease.params.characteristic.values.siz.name: SIZ
+actions.resist-disease.params.characteristic.values.str.name: STR
+actions.resist-disease.params.halve.name: Halves it
+actions.resist-disease.params.penalty.name: Penalty
+actions.resist-poison.params.characteristic.name: Characteristic
+actions.resist-poison.params.characteristic.values.cha.name: CHA
+actions.resist-poison.params.characteristic.values.con.name: CON
+actions.resist-poison.params.characteristic.values.dex.name: DEX
+actions.resist-poison.params.characteristic.values.int.name: INT
+actions.resist-poison.params.characteristic.values.none.name: None
+actions.resist-poison.params.characteristic.values.pow.name: POW
+actions.resist-poison.params.characteristic.values.siz.name: SIZ
+actions.resist-poison.params.characteristic.values.str.name: STR
+actions.resist-poison.params.halve.name: Halves it
+actions.resist-poison.params.penalty.name: Penalty
+actions.roll-loot.name: Roll loot
+actions.roll-loot.params.factor.name: Loot Factor
+actions.roll-loot.params.group.name: Group
+actions.roll-loot.params.group.values.alone.name: Alone
+actions.roll-loot.params.group.values.more.name: Over 100
+actions.roll-loot.params.group.values.up-to-100.name: Up to 100
+actions.roll-loot.params.group.values.up-to-20.name: Up to 20
+actions.roll-loot.params.usesMagic.name: Uses magic
+actions.roll-loot.results.nothing.name: Nothing
+actions.roll-loot.results.treasure.name: Treasure
+actions.roll-magic-item.name: Roll a magic item
+actions.roll-magic-item.params.major.name: Major item
+actions.roll-magic-item.results.rolled.name: Rolled
+actions.skill-test.params.hinderOf.name: Skill tested (Hinder)
+actions.spell-effects-end.name: Spell effects over
+actions.spell-effects-end.results.ended.name: Ended
+actions.spell-received.params.skill.name: Skill (Enhance)
+actions.spell-received.results.absorbed.name: Absorbed
+actions.spell-received.results.blocked.name: Blocked (Spell Resistance)
+actions.spell-received.results.reflected.name: Reflected
+actions.spell-struck.name: Struck by a spell
+actions.spell-struck.params.characteristic.name: Characteristic
+actions.spell-struck.params.characteristic.values.cha.name: CHA
+actions.spell-struck.params.characteristic.values.con.name: CON
+actions.spell-struck.params.characteristic.values.dex.name: DEX
+actions.spell-struck.params.characteristic.values.int.name: INT
+actions.spell-struck.params.characteristic.values.pow.name: POW
+actions.spell-struck.params.characteristic.values.siz.name: SIZ
+actions.spell-struck.params.characteristic.values.str.name: STR
+actions.spell-struck.params.continuing.name: A later round
+actions.spell-struck.params.critical.name: Sorcery critical (-25%)
+actions.spell-struck.params.element.name: Element
+actions.spell-struck.params.element.values.air.name: Air
+actions.spell-struck.params.element.values.darkness.name: Darkness
+actions.spell-struck.params.element.values.earth.name: Earth
+actions.spell-struck.params.element.values.fire.name: Fire
+actions.spell-struck.params.element.values.none.name: None
+actions.spell-struck.params.element.values.water.name: Water
+actions.spell-struck.params.magnitude.name: Magnitude
+actions.spell-struck.params.skill.name: Skill (Hinder)
+actions.spell-struck.params.spell.name: Spell
+actions.spell-struck.params.spell.values.diminish.name: Diminish (characteristic)
+actions.spell-struck.params.spell.values.disruption.name: Disruption
+actions.spell-struck.params.spell.values.drive-out-spirit.name: Drive Out Spirit
+actions.spell-struck.params.spell.values.energy-projection.name: Energy Projection
+actions.spell-struck.params.spell.values.fear.name: Fear
+actions.spell-struck.params.spell.values.firearrow.name: Firearrow
+actions.spell-struck.params.spell.values.frostbite.name: Frostbite
+actions.spell-struck.params.spell.values.hinder.name: Hinder (Skill)
+actions.spell-struck.params.spell.values.ignite.name: Ignite
+actions.spell-struck.params.spell.values.leap.name: Leap
+actions.spell-struck.params.spell.values.lightning-strike.name: Lightning Strike
+actions.spell-struck.params.spell.values.madness.name: Madness
+actions.spell-struck.params.spell.values.mindblast.name: Mindblast
+actions.spell-struck.params.spell.values.palsy.name: Palsy
+actions.spell-struck.params.spell.values.sap-energy.name: Sap Energy
+actions.spell-struck.params.spell.values.scare.name: Scare
+actions.spell-struck.params.spell.values.stink-bomb.name: Stink Bomb
+actions.spell-struck.params.spell.values.sunspear.name: Sunspear
+actions.spell-struck.params.spell.values.tap.name: Tap (characteristic)
+actions.spell-struck.params.spell.values.touch-of-death.name: Touch of Death
+actions.spell-struck.params.spell.values.venom.name: Venom
+actions.spell-struck.params.spell.values.vomit.name: Vomit
+actions.spell-struck.params.spell.values.whirlwind.name: Whirlwind
+actions.spell-struck.results.absorbed.name: Absorbed
+actions.spell-struck.results.affected.name: Affected
+actions.spell-struck.results.blocked.name: Blocked (Spell Resistance)
+actions.spell-struck.results.countered.name: Countered (Countermagic)
+actions.spell-struck.results.reflected.name: Reflected
+actions.spell-struck.results.resisted.name: Resisted
+actions.spell-struck.results.unaffected.name: Unaffected
+actions.spell-ward.name: Spell wards
+actions.spell-ward.params.hostile.name: Hostile
+actions.spell-ward.params.magnitude.name: Magnitude
+actions.spell-ward.results.absorbed.name: Absorbed
+actions.spell-ward.results.blocked.name: Blocked (Spell Resistance)
+actions.spell-ward.results.countered.name: Countered (Countermagic)
+actions.spell-ward.results.reflected.name: Reflected
+actions.spell-ward.results.through.name: Through
+actions.spirit-combat.params.opponentPow.name: "Spirit's POW (0: unknown)"
+actions.spirit-combat.params.possessor.name: The spirit possesses
+actions.spirit-combat.params.possessor.values.covert.name: Covertly
+actions.spirit-combat.params.possessor.values.dominant.name: Dominantly
+actions.spirit-combat.params.possessor.values.none.name: No
+actions.spirit-combat.results.warded.name: Warded off (Spirit Block or Resistance)
+actions.spirit-driven-out.name: Spirit driven out
+actions.spirit-driven-out.results.freed.name: Freed
+actions.suffocate.results.protected.name: Protected (Skin of Life)
+actions.surprise.name: Surprise
+actions.surprise.params.opponentResult.name: Opponents' result
+actions.surprise.params.opponentResult.values.critical.name: Critical
+actions.surprise.params.opponentResult.values.failure.name: Failure
+actions.surprise.params.opponentResult.values.fumble.name: Fumble
+actions.surprise.params.opponentResult.values.success.name: Success
+actions.surprise.params.opponentRoll.name: Opponents' roll
+actions.surprise.params.side.name: Side
+actions.surprise.params.side.values.ambushing.name: Ambushing
+actions.surprise.params.side.values.unaware.name: Unaware
+actions.surprise.params.skill.name: Ambush skill
+actions.surprise.params.skill.values.athletics.name: Athletics
+actions.surprise.params.skill.values.deception.name: Deception
+actions.surprise.params.skill.values.driving.name: Driving
+actions.surprise.params.skill.values.riding.name: Riding
+actions.surprise.results.aware.name: Aware
+actions.surprise.results.defenceless.name: Surprised, defenceless
+actions.surprise.results.spotted.name: Spotted
+actions.surprise.results.surprise.name: Surprise (they only parry or dodge)
+actions.surprise.results.surprised.name: Surprised (only parry or dodge)
+actions.take-damage.params.element.name: Element
+actions.take-damage.params.element.values.air.name: Air
+actions.take-damage.params.element.values.darkness.name: Darkness
+actions.take-damage.params.element.values.earth.name: Earth
+actions.take-damage.params.element.values.fire.name: Fire
+actions.take-damage.params.element.values.none.name: None
+actions.take-damage.params.element.values.water.name: Water
+actions.unlearn-spell.name: Unlearn
+actions.unlearn-spell.params.refund.name: Growth points back
+actions.unlearn-spell.results.unlearned.name: Unlearned
+actions.use-magic-item.name: Use
+actions.use-magic-item.params.duress.name: Under duress
+actions.use-magic-item.params.form.name: Form
+actions.use-magic-item.params.form.values.blessed.name: Blessed item
+actions.use-magic-item.params.form.values.charm.name: Charm
+actions.use-magic-item.params.form.values.matrix.name: Spell matrix
+actions.use-magic-item.params.form.values.potion.name: Potion
+actions.use-magic-item.params.form.values.scroll.name: Scroll
+actions.use-magic-item.params.magic.name: Magic
+actions.use-magic-item.params.magic.values.divine.name: Divine Magic
+actions.use-magic-item.params.magic.values.personal.name: Personal Magic
+actions.use-magic-item.params.magic.values.sorcery.name: Sorcery
+actions.use-magic-item.params.magnitude.name: Magnitude
+actions.use-magic-item.params.onSelf.name: On oneself
+actions.use-magic-item.params.reusable.name: Reusable
+actions.use-magic-item.params.skill.name: Enchanter's skill
+actions.use-magic-item.params.specialty.name: Descriptor
+actions.use-magic-item.params.spell.name: Spell
+actions.use-magic-item.results.cast.name: Cast
+actions.use-magic-item.results.failed.name: Failed
+actions.use-magic-item.results.fumbled.name: Fumbled
+actions.use-magic-item.results.not-enough-magic.name: Not enough magic points
+actions.whirlwind-round.name: A round in the whirlwind
+actions.whirlwind-round.results.down.name: Down
+actions.whirlwind-round.results.landed.name: Landed
+actions.whirlwind-round.results.stays.name: Same height
+actions.whirlwind-round.results.thrown-out.name: Thrown out
+actions.whirlwind-round.results.up.name: Carried up
+fields.afflict.cha.name: CHA lost to poison or disease
+fields.afflict.con.name: CON lost to poison or disease
+fields.afflict.dex.name: DEX lost to poison or disease
+fields.afflict.int.name: INT lost to poison or disease
+fields.afflict.pow.name: POW lost to poison or disease
+fields.afflict.siz.name: SIZ lost to poison or disease
+fields.afflict.str.name: STR lost to poison or disease
+fields.disease.wounds.name: Damage from the disease
+fields.skill.deception.name: Deception
+fields.skill.driving.name: Driving
+fields.skill.perception.name: Perception
+fields.skill.riding.name: Riding
+fields.skill.wealth.name: Wealth
+fields.spell.influence.name: 'Spells: Influence bonus'
+fields.state.dead.name: Dead
+fields.state.fearProof.name: Rounds proof against Fear
+fields.state.madnessProof.name: Rounds proof against Madness
+fields.state.onFire.name: On fire (damage die)
+fields.state.paralysed.name: Paralysed
+fields.state.possessed.name: Possessed by a spirit
+fields.state.possessed.values.covert.name: Covertly
+fields.state.possessed.values.dominant.name: Dominantly
+fields.state.possessed.values.none.name: No
+fields.state.shaken.name: Rounds shaken (-20%)
+fields.state.stinking.name: In a Stink Bomb gas (-20% Influence)
+fields.vision.dark.name: Dark Sight
+fields.vision.night.name: Night Sight
+fields.whirl.height.name: Height in a whirlwind (m)
+fields.whirl.top.name: Whirlwind height (m)
+items.magic-item.name: Magic item
+situational.mounted.name: Mounted (weapon skill at most Riding)
+situational.pitchBlack.name: Pitch black
+situational.sureshotIncoming.name: Missile under Sureshot (-20%)
+tags.loot.name: Loot
+types.creature.fields.darkSight.name: Dark Sight
+types.creature.fields.nightSight.name: Night Sight
+types.magicItem.name: Magic item
+types.magicItem.state.form.values.blessed.name: Blessed item
+types.magicItem.state.form.values.charm.name: Charm
+types.magicItem.state.form.values.matrix.name: Spell matrix
+types.magicItem.state.form.values.potion.name: Potion
+types.magicItem.state.form.values.scroll.name: Scroll
+types.magicItem.state.magic.values.divine.name: Divine Magic
+types.magicItem.state.magic.values.personal.name: Personal Magic
+types.magicItem.state.magic.values.sorcery.name: Sorcery
+types.species.fields.darkSight.name: Dark Sight
+types.species.fields.nightSight.name: Night Sight
+groups.act-loot.label: Loot
+groups.magic-items.label: Magic items
+types.magicItem.state.spell.name: Spell
+types.magicItem.state.magic.name: Magic
+types.magicItem.state.magnitude.name: Magnitude
+types.magicItem.state.specialty.name: Descriptor
+types.magicItem.state.form.name: Form
+types.magicItem.state.reusable.name: Reusable
+types.magicItem.state.skill.name: Enchanter's Sorcery Casting
+types.magicItem.state.hardened.name: Hardened
+types.magicItem.state.discharged.name: Discharged
+types.personal.state.skill.name: Skill (Enhance or Hinder)
+types.personal.state.hinder.name: Hinder (one test)
+types.sorcery.state.skill.name: Skill (Enhance or Hinder)
+types.sorcery.state.hinder.name: Hinder (one test)
+types.divine.state.skill.name: Skill (Enhance or Hinder)
+types.divine.state.hinder.name: Hinder (one test)
+types.skill.state.bonus.name: Gained or lost outside growth

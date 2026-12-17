@@ -43,3 +43,4 @@ fields:
     - weapons.shortspear
     - weapons.small-shield
     - weapons.sling
+  nightSight: true

@@ -41,3 +41,4 @@ fields:
     - weapons.scimitar
     - weapons.medium-shield
     - weapons.short-bow
+  nightSight: true

@@ -1,0 +1,620 @@
+# The spells' numbers on the one they reach (Personal Magic, Sorcery and Divine Magic chapters):
+# attack spells resisted or not, the wards that stop a spell, magical healing, and what they
+# leave on the sheet. One sheet never acts on another: the target records the spell cast on it,
+# at the magnitude the caster says, and its own sheet rolls the resistance and the damage.
+fields:
+  # Rounds left shaken by Fear or Madness resisted: -20% to every skill test.
+  state.shaken: { type: integer, input: true, default: 0, min: 0 }
+  # Rounds left that a critical resistance keeps Fear or Madness off.
+  state.fearProof: { type: integer, input: true, default: 0, min: 0 }
+  state.madnessProof: { type: integer, input: true, default: 0, min: 0 }
+  # On fire: the die each round does (0: not burning). Firearrow's 1D10, Ignite's 1D6.
+  state.onFire: { type: integer, input: true, default: 0, min: 0 }
+  # Paralysed (Palsy), dead (Touch of Death, until a Resurrect), in a Stink Bomb's cloak of gas
+  # (-20% to Influence).
+  state.paralysed: { type: boolean, input: true, default: false }
+  state.dead: { type: boolean, input: true, default: false }
+  state.stinking: { type: boolean, input: true, default: false }
+  # Caught in a Whirlwind: the height in metres, and the whirlwind's (10 m a magnitude).
+  whirl.height: { type: integer, input: true, default: 0, min: 0 }
+  whirl.top: { type: integer, input: true, default: 0, min: 0 }
+  # Thunder's Voice: +20% to Influence.
+  spell.influence: { type: integer, formula: 0 }
+  # Possessed by a spirit that won a spirit combat: covertly or dominantly, until driven out.
+  state.possessed: { type: enum, values: [none, covert, dominant], input: true, default: none }
+
+actions:
+  # The wards a spell meets before it takes effect, weakest rule first. Countermagic (against a
+  # hostile spell) stops one of its magnitude or less, and ends once it has tried. Reflection
+  # sends back one of its magnitude or less, Absorption turns it into magic points (up to POW);
+  # either, beaten, ends. Spell Resistance stops one of lower magnitude, and stays.
+  - id: spell-ward
+    listed: false
+    tags: [magic]
+    params:
+      magnitude: { type: integer, min: 1 }
+      hostile: { type: boolean, default: true }
+    results: [countered, reflected, absorbed, blocked, through]
+    steps:
+      - id: wards
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cm: 'params.hostile ? maxList(character.applied, x.state.magnitude, x.active && x.source == @personal.countermagic) : 0'
+              cmIds: 'mapList(filterList(character.applied, x.active && x.source == @personal.countermagic), x.id)'
+              rf: 'maxList(character.applied, x.state.magnitude, x.active && x.source == @divine.reflection)'
+              rfIds: 'mapList(filterList(character.applied, x.active && x.source == @divine.reflection), x.id)'
+              ab: 'maxList(character.applied, x.state.magnitude, x.active && x.source == @divine.absorption)'
+              abIds: 'mapList(filterList(character.applied, x.active && x.source == @divine.absorption), x.id)'
+              sr: 'maxList(character.applied, x.state.magnitude, x.active && x.source == @sorcery.spell-resistance)'
+      - id: verdict
+        kind: branch
+        cases:
+          - when: flags.cm >= params.magnitude
+            flags: { verdict: "'countered'" }
+          - when: flags.rf >= params.magnitude
+            flags: { verdict: "'reflected'" }
+          - when: flags.ab >= params.magnitude
+            flags: { verdict: "'absorbed'" }
+          - when: flags.sr > params.magnitude
+            flags: { verdict: "'blocked'" }
+          - when: true
+            flags: { verdict: "'through'" }
+      - id: spend
+        kind: changes
+        changes:
+          - type: removeEffect
+            when: flags.cm > 0
+            applied: { where: self.id in flags.cmIds }
+          - type: removeEffect
+            when: "flags.rf > 0 && flags.rf < params.magnitude && flags.verdict != 'countered'"
+            applied: { where: self.id in flags.rfIds }
+          - type: removeEffect
+            when: "flags.ab > 0 && flags.ab < params.magnitude && flags.verdict in ['through', 'blocked']"
+            applied: { where: self.id in flags.abIds }
+          - type: adjust
+            when: "flags.verdict == 'absorbed'"
+            field: mp.spent
+            by: '-min(mp.spent, params.magnitude)'
+      - id: result
+        kind: outcome
+        result: flags.verdict
+        data:
+          magicPoints: "flags.verdict == 'absorbed' ? min(mp.spent, params.magnitude) : 0"
+
+  # A spell cast at this character, as it records it: the wards first, then its resistance test
+  # (Dodge, Persistence or Resilience as the spell says; -25% after a Sorcery critical, +10% a
+  # magnitude of a Resist (Element) against its element), then its effect. A spell that lasts a
+  # number of rounds is played again each round (continuing: no new ward or resistance).
+  - id: spell-struck
+    tags: [magic, combat]
+    params:
+      spell:
+        type: enum
+        values:
+          [
+            disruption,
+            frostbite,
+            energy-projection,
+            lightning-strike,
+            sunspear,
+            firearrow,
+            ignite,
+            sap-energy,
+            vomit,
+            scare,
+            fear,
+            madness,
+            stink-bomb,
+            palsy,
+            venom,
+            touch-of-death,
+            mindblast,
+            diminish,
+            hinder,
+            tap,
+            leap,
+            whirlwind,
+            drive-out-spirit,
+          ]
+        default: disruption
+      magnitude: { type: integer, default: 1, min: 1 }
+      # A Sorcery Casting critical: resisting is at -25%.
+      critical: { type: boolean, default: false }
+      # The spell's element, for a Resist (Element): Frostbite and Energy Projection (Cold) are
+      # darkness, Sunspear and Energy Projection (Heat) fire, and so on.
+      element: { type: enum, values: [none, air, darkness, earth, fire, water], default: none }
+      # Diminish and Tap: the characteristic; Hinder: the skill.
+      characteristic: { type: enum, values: [str, con, dex, siz, int, pow, cha], default: str }
+      skill: { type: id, of: skill, optional: true }
+      # A later round of a spell already on the character (Venom, Stink Bomb).
+      continuing: { type: boolean, default: false }
+    results: [countered, reflected, absorbed, blocked, resisted, affected, unaffected]
+    steps:
+      - id: ward
+        kind: action
+        when: "!params.continuing && params.spell != 'firearrow'"
+        use: spell-ward
+        params: { magnitude: params.magnitude }
+      - id: warded
+        kind: outcome
+        when: "has(steps.ward.result) && steps.ward.result != 'through'"
+        result: steps.ward.result
+        data: { magicPoints: steps.ward.data.magicPoints }
+      - id: kind
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              charValue: >-
+                [chars.str, chars.con, chars.dex, chars.siz, chars.int, chars.pow, chars.cha][indexOf(['str', 'con', 'dex', 'siz', 'int', 'pow', 'cha'], params.characteristic)]
+              resistWith: >-
+                params.spell in ['energy-projection', 'lightning-strike', 'sunspear', 'leap', 'whirlwind'] ? 'dodge'
+                  : params.spell in ['scare', 'fear', 'madness', 'touch-of-death', 'mindblast', 'hinder', 'tap', 'drive-out-spirit'] ? 'persistence'
+                  : params.spell == 'diminish' ? (params.characteristic in ['int', 'pow', 'cha'] ? 'persistence' : 'resilience')
+                  : params.spell in ['firearrow', 'venom'] ? 'none' : 'resilience'
+              elementBonus: >-
+                params.element == 'none' ? 0 : 10 * sumList(character.applied, x.state.magnitude,
+                  x.active && x.source == @personal.resist-element
+                  && x.state.specialty in [params.element, ['Air', 'Darkness', 'Earth', 'Fire', 'Water'][indexOf(['air', 'darkness', 'earth', 'fire', 'water'], params.element)]])
+      - id: proof
+        kind: outcome
+        when: >-
+          (params.spell == 'fear' && (state.fearProof > 0 || state.unconscious || chars.int == 0))
+            || (params.spell == 'madness' && (state.madnessProof > 0 || state.unconscious || chars.int == 0))
+            || (params.spell == 'tap' && params.magnitude < flags.charValue)
+        result: "'unaffected'"
+      - id: test
+        kind: action
+        when: "!params.continuing && flags.resistWith != 'none' || params.spell == 'stink-bomb'"
+        use: skill-test
+        params:
+          score: >-
+            flags.resistWith == 'dodge' ? resist.dodge + spell.dodge
+              : flags.resistWith == 'persistence' ? resist.persistence + spell.persistence : resist.resilience
+          master: >-
+            (flags.resistWith == 'dodge' ? resist.dodge + spell.dodge
+              : flags.resistWith == 'persistence' ? resist.persistence + spell.persistence : resist.resilience) >= 100
+          modifier: >-
+            (params.critical ? -25 : 0) + flags.elementBonus
+              + (params.spell == 'drive-out-spirit' ? -10 * params.magnitude : 0)
+      - id: venomTest
+        kind: action
+        when: "params.spell == 'venom' && !params.continuing"
+        use: resist-potency
+        params: { potency: 5 * params.magnitude }
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              band: "has(steps.test.result) ? steps.test.result : 'failure'"
+              ok: >-
+                has(steps.test.result) ? steps.test.result == 'success' || steps.test.result == 'critical'
+                  : has(steps.venomTest.result) ? steps.venomTest.result == 'resisted' : false
+              persistent: 'max(1, 20 - chars.pow)'
+      - id: hurt
+        kind: roll
+        when: >-
+          (!flags.ok && params.spell in ['disruption', 'frostbite', 'energy-projection', 'lightning-strike', 'sunspear', 'firearrow', 'ignite', 'stink-bomb', 'venom'])
+            || (params.spell == 'vomit' && flags.band == 'fumble')
+            || (params.spell == 'fear' && flags.band == 'fumble')
+        tags: [damage]
+        parts:
+          - dice: >-
+              params.spell == 'disruption' ? (params.magnitude)d4 : params.spell == 'frostbite' ? 1d8
+                : params.spell == 'energy-projection' ? 2 * params.magnitude
+                : params.spell == 'lightning-strike' ? (params.magnitude)d6 : params.spell == 'sunspear' ? 4d6
+                : params.spell == 'firearrow' ? 1d10 : params.spell == 'ignite' ? 1d6 : params.spell == 'stink-bomb' ? 1d4
+                : params.spell == 'venom' ? params.magnitude : params.spell == 'vomit' ? 1d6 : floor(hp.max / 2)
+      - id: take
+        kind: action
+        when: has(steps.hurt)
+        use: take-damage
+        params:
+          # Physical armour is no help against these spells; magical protection is, against
+          # Energy Projection. Firearrow's missile is a missile: armour counts.
+          amount: "params.spell == 'energy-projection' ? max(0, steps.hurt.total - spell.armour) : steps.hurt.total"
+          ignoreArmour: "params.spell != 'firearrow'"
+          element: params.element
+      - id: lasting
+        kind: roll
+        when: >-
+          (params.spell == 'scare' && !flags.ok) || (params.spell == 'whirlwind' && !flags.ok)
+            || (params.spell == 'tap' && !flags.ok) || (params.spell == 'madness' && flags.band == 'fumble')
+            || (params.spell == 'madness' && flags.band == 'failure') || (params.spell == 'fear' && flags.band == 'fumble')
+        tags: [magic]
+        parts:
+          - dice: "params.spell == 'fear' ? 1d12 : params.spell == 'madness' && flags.band == 'fumble' ? 1d4 : 1d6"
+      - id: fall
+        kind: action
+        when: "params.spell == 'leap' && !flags.ok"
+        use: fall
+        params: { metres: 2 * params.magnitude, surprised: true }
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, when: "params.spell == 'firearrow'", field: state.onFire, value: 10 }
+          - {
+              type: set,
+              when: "params.spell == 'ignite' && !flags.ok",
+              field: state.onFire,
+              value: 6,
+            }
+          - type: set
+            when: "params.spell == 'sap-energy' && !flags.ok"
+            field: fatigue.level
+            value: "fatigue.level == 'none' && params.magnitude == 1 ? 'fatigued' : 'heavy'"
+          - type: set
+            when: "params.spell in ['fear', 'madness'] && flags.band == 'success'"
+            field: state.shaken
+            value: flags.persistent
+          - {
+              type: set,
+              when: "params.spell == 'fear' && flags.band == 'critical'",
+              field: state.fearProof,
+              value: chars.pow,
+            }
+          - {
+              type: set,
+              when: "params.spell == 'madness' && flags.band == 'critical'",
+              field: state.madnessProof,
+              value: chars.pow,
+            }
+          - {
+              type: set,
+              when: "params.spell == 'fear' && flags.band == 'fumble'",
+              field: state.unconscious,
+              value: true,
+            }
+          - type: adjust
+            when: "params.spell == 'madness' && flags.band == 'fumble'"
+            field: chars.int
+            by: '-min(chars.int, steps.lasting.total)'
+          - { type: set, when: "params.spell == 'stink-bomb'", field: state.stinking, value: true }
+          - {
+              type: set,
+              when: "params.spell == 'stink-bomb' && flags.band == 'fumble'",
+              field: state.unconscious,
+              value: true,
+            }
+          - type: set
+            when: "params.spell == 'palsy' && !flags.ok && 4 * params.magnitude > hp.current"
+            field: state.paralysed
+            value: true
+          - {
+              type: set,
+              when: "params.spell == 'touch-of-death' && !flags.ok",
+              field: state.dead,
+              value: true,
+            }
+          - type: applyEffect
+            when: "params.spell == 'mindblast' && !flags.ok"
+            source: "'divine.mindblast'"
+            state: { magnitude: params.magnitude }
+          - type: applyEffect
+            when: "params.spell == 'diminish' && !flags.ok"
+            source: "'sorcery.diminish-characteristic'"
+            state:
+              magnitude: params.magnitude
+              specialty: "['STR', 'CON', 'DEX', 'SIZ', 'INT', 'POW', 'CHA'][indexOf(['str', 'con', 'dex', 'siz', 'int', 'pow', 'cha'], params.characteristic)]"
+          - type: applyEffect
+            when: "params.spell == 'hinder' && !flags.ok && has(params.skill)"
+            source: "'personal.hinder-skill'"
+            state: { magnitude: params.magnitude, skill: params.skill, hinder: true }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'str'",
+              field: chars.str,
+              by: '-min(chars.str, steps.lasting.total)',
+            }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'con'",
+              field: chars.con,
+              by: '-min(chars.con, steps.lasting.total)',
+            }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'dex'",
+              field: chars.dex,
+              by: '-min(chars.dex, steps.lasting.total)',
+            }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'siz'",
+              field: chars.siz,
+              by: '-min(chars.siz, steps.lasting.total)',
+            }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'int'",
+              field: chars.int,
+              by: '-min(chars.int, steps.lasting.total)',
+            }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'pow'",
+              field: chars.pow,
+              by: '-min(chars.pow, steps.lasting.total)',
+            }
+          - {
+              type: adjust,
+              when: "params.spell == 'tap' && !flags.ok && params.characteristic == 'cha'",
+              field: chars.cha,
+              by: '-min(chars.cha, steps.lasting.total)',
+            }
+          - {
+              type: set,
+              when: "params.spell == 'whirlwind' && !flags.ok",
+              field: whirl.height,
+              value: steps.lasting.total,
+            }
+          - {
+              type: set,
+              when: "params.spell == 'whirlwind' && !flags.ok",
+              field: whirl.top,
+              value: 10 * params.magnitude,
+            }
+          - {
+              type: set,
+              when: "params.spell == 'drive-out-spirit' && !flags.ok",
+              field: state.possessed,
+              value: "'none'",
+            }
+      - id: result
+        kind: outcome
+        result: "flags.ok ? 'resisted' : 'affected'"
+        data:
+          roll: 'has(steps.test.data.roll) ? steps.test.data.roll : has(steps.venomTest.data.roll) ? steps.venomTest.data.roll : 0'
+          band: flags.band
+          damage: 'has(steps.take) ? steps.take.data.amount : 0'
+          # Rounds the effect lasts: Vomit (the magnitude), Scare (1D6), Fear and Madness
+          # (20 - POW, at least 1), Stink Bomb's cloak (1D6, rolled by the player).
+          rounds: >-
+            params.spell == 'vomit' && !flags.ok ? params.magnitude
+              : params.spell == 'scare' && !flags.ok ? steps.lasting.total
+              : params.spell in ['fear', 'madness'] && flags.band in ['failure', 'success'] ? flags.persistent
+              : params.spell in ['fear', 'madness'] && flags.band == 'critical' ? chars.pow : 0
+          # Fear fumbled: hours of coma; Madness fumbled: INT lost (and minutes of catatonia,
+          # 20 - POW); Madness failed: the 1D6 random action; Tap: the points drained (a
+          # magic point each for the caster).
+          rolled: 'has(steps.lasting) ? steps.lasting.total : 0'
+          drained: "params.spell == 'tap' && !flags.ok ? min(flags.charValue, steps.lasting.total) : 0"
+          fall: 'has(steps.fall) ? steps.fall.data.damage : 0'
+
+  # Burning (Firearrow, Ignite): each round its die, until a combat action puts the flames out or
+  # an Extinguish does.
+  - id: fire-round
+    tags: [health, combat]
+    available: state.onFire > 0
+    params:
+      putOut: { type: boolean, default: false }
+    results: [burnt, put-out]
+    steps:
+      - {
+          id: out,
+          kind: changes,
+          when: params.putOut,
+          changes: [{ type: set, field: state.onFire, value: 0 }],
+        }
+      - { id: outResult, kind: outcome, when: params.putOut, result: "'put-out'" }
+      - id: hurt
+        kind: roll
+        tags: [damage]
+        parts: [{ dice: 'state.onFire >= 10 ? 1d10 : 1d6' }]
+      - id: apply
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.wounds, by: steps.hurt.total }
+      - id: result
+        kind: outcome
+        result: "'burnt'"
+        data: { damage: steps.hurt.total }
+
+  # A round in a Whirlwind: 1D6. 1-2: carried up 1D10 metres (past its top, blown out and falling
+  # from there); 3-4: no change; 5-6: down 1D6 metres, falling damage on reaching the ground.
+  - id: whirlwind-round
+    tags: [health]
+    available: whirl.height > 0
+    results: [up, stays, down, thrown-out, landed]
+    steps:
+      - id: way
+        kind: roll
+        tags: [magic]
+        parts: [{ dice: 1d6 }]
+      - id: metres
+        kind: roll
+        when: steps.way.total <= 2 || steps.way.total >= 5
+        tags: [magic]
+        parts: [{ dice: 'steps.way.total <= 2 ? 1d10 : 1d6' }]
+      - id: move
+        kind: branch
+        cases:
+          - when: steps.way.total <= 2
+            flags: { height: whirl.height + steps.metres.total }
+          - when: steps.way.total >= 5
+            flags: { height: 'max(0, whirl.height - steps.metres.total)' }
+          - when: true
+            flags: { height: whirl.height }
+      - id: fall
+        kind: action
+        when: flags.height > whirl.top || (steps.way.total >= 5 && flags.height == 0)
+        use: fall
+        params:
+          metres: 'flags.height > whirl.top ? flags.height : whirl.height'
+          surprised: true
+      - id: apply
+        kind: changes
+        changes:
+          - type: set
+            field: whirl.height
+            value: 'flags.height > whirl.top || flags.height == 0 ? 0 : flags.height'
+      - id: result
+        kind: outcome
+        result: >-
+          flags.height > whirl.top ? 'thrown-out' : flags.height == 0 ? 'landed'
+            : steps.way.total <= 2 ? 'up' : steps.way.total >= 5 ? 'down' : 'stays'
+        data:
+          height: 'flags.height > whirl.top ? 0 : flags.height'
+          damage: 'has(steps.fall) ? steps.fall.data.damage : 0'
+
+  # A healing spell cast on this character (Spell Resistance and Absorption meet it too). Heal: a
+  # hit point a magnitude; at 6 a mortal wound back to 1 hit point; at 5 a poison or disease
+  # cured (not what it did to characteristics). Treat Wounds: a hit point a magnitude each round;
+  # at 6 a mortal wound back to 1. Divine Heal: every hit point, any natural disease and deadly
+  # poison, and what they did. Restore Energy: a fatigue level a magnitude. Remove Disease: the
+  # magnitude against the disease's Potency, opposed; won, the disease, its penalties and the hit
+  # points it took are gone. Resurrect: within POW days of death, alive at 1 hit point, cured.
+  - id: healing-spell
+    tags: [magic, health]
+    params:
+      spell:
+        type: enum
+        values: [heal, treat-wounds, divine-heal, restore-energy, remove-disease, resurrect]
+        default: heal
+      magnitude: { type: integer, default: 1, min: 1 }
+      potency: { type: integer, default: 50, min: 1 }
+      daysDead: { type: integer, default: 0, min: 0 }
+    results: [absorbed, blocked, reflected, healed, cured, not-cured, revived, too-late, no-effect]
+    steps:
+      - id: ward
+        kind: action
+        use: spell-ward
+        params: { magnitude: params.magnitude, hostile: false }
+      - id: warded
+        kind: outcome
+        when: "steps.ward.result != 'through'"
+        result: steps.ward.result
+      - id: dead
+        kind: outcome
+        when: "(state.dead && params.spell != 'resurrect') || (params.spell == 'resurrect' && !state.dead)"
+        result: "'no-effect'"
+      - id: late
+        kind: outcome
+        when: "params.spell == 'resurrect' && params.daysDead > chars.pow"
+        result: "'too-late'"
+      - id: cure
+        kind: action
+        when: "params.spell == 'remove-disease'"
+        use: opposed-potency
+        params: { score: params.magnitude, potency: params.potency }
+      - id: won
+        kind: branch
+        cases:
+          - when: true
+            flags: { won: "has(steps.cure.result) && steps.cure.result == 'won'" }
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              amount: >-
+                params.spell in ['heal', 'treat-wounds']
+                  ? (params.magnitude >= 6 && state.mortal ? max(params.magnitude, hp.wounds - hp.max + 1) : params.magnitude)
+                  : params.spell == 'divine-heal' ? hp.wounds
+                  : params.spell == 'remove-disease' && flags.won ? min(hp.wounds, disease.wounds)
+                  : params.spell == 'resurrect' ? hp.wounds - hp.max + 1 : 0
+              cures: >-
+                (params.spell == 'heal' && params.magnitude >= 5) || params.spell in ['divine-heal', 'resurrect']
+                  || (params.spell == 'remove-disease' && flags.won)
+              clears: >-
+                params.spell in ['divine-heal', 'resurrect'] || (params.spell == 'remove-disease' && flags.won)
+      - id: raise
+        kind: changes
+        when: "params.spell == 'resurrect'"
+        changes:
+          - { type: set, field: state.dead, value: false }
+          - { type: set, field: state.unconscious, value: false }
+      - id: mend
+        kind: action
+        when: flags.amount > 0
+        use: magic-healing
+        params: { amount: flags.amount }
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, when: flags.cures, field: state.diseased, value: false }
+          - { type: set, when: flags.cures, field: disease.wounds, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.str, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.con, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.dex, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.siz, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.int, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.pow, value: 0 }
+          - { type: set, when: flags.clears, field: afflict.cha, value: 0 }
+          - type: set
+            when: "params.spell == 'restore-energy'"
+            field: fatigue.level
+            value: "fatigue.level == 'heavy' && params.magnitude == 1 ? 'fatigued' : 'none'"
+      - id: result
+        kind: outcome
+        result: >-
+          params.spell == 'resurrect' ? 'revived'
+            : params.spell == 'remove-disease' ? (flags.won ? 'cured' : 'not-cured')
+            : has(steps.mend) && steps.mend.result == 'no-effect' ? 'no-effect'
+            : flags.amount > 0 || params.spell == 'restore-energy' ? 'healed' : flags.cures ? 'cured' : 'no-effect'
+        data:
+          healed: 'has(steps.mend.data.healed) ? steps.mend.data.healed : 0'
+
+  # A score (a spell's magnitude) against a Potency, opposed: both roll D100 under.
+  - id: opposed-potency
+    listed: false
+    tags: [magic]
+    params:
+      score: { type: integer, min: 0 }
+      potency: { type: integer, min: 1 }
+    results: [won, lost]
+    steps:
+      - id: mine
+        kind: action
+        use: skill-test
+        params: { score: params.score }
+      - id: potency
+        kind: branch
+        cases:
+          - when: true
+            flags: { target: params.potency }
+      - id: its
+        kind: roll
+        tags: [potency]
+        better: low
+        bands: test
+        parts: [{ dice: 1d100 }]
+      - id: compare
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mine: indexOf(['fumble', 'failure', 'success', 'critical'], steps.mine.result)
+              theirs: indexOf(['fumble', 'failure', 'success', 'critical'], steps.its.band)
+              roll: 'has(steps.mine.data.roll) ? steps.mine.data.roll : 0'
+      - id: result
+        kind: outcome
+        result: >-
+          flags.mine > flags.theirs ? 'won' : flags.mine < flags.theirs ? 'lost'
+            : flags.mine >= 2 ? (flags.roll >= steps.its.total ? 'won' : 'lost')
+            : flags.roll <= steps.its.total ? 'won' : 'lost'
+        data:
+          roll: flags.roll
+          potencyRoll: steps.its.total
+
+  # Effects that ran their course: shaken, proof against Fear or Madness, paralysis, the Stink
+  # Bomb's gas.
+  - id: spell-effects-end
+    tags: [magic]
+    available: state.shaken > 0 || state.fearProof > 0 || state.madnessProof > 0 || state.paralysed || state.stinking
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: set, field: state.shaken, value: 0 }
+          - { type: set, field: state.fearProof, value: 0 }
+          - { type: set, field: state.madnessProof, value: 0 }
+          - { type: set, field: state.paralysed, value: false }
+          - { type: set, field: state.stinking, value: false }
+      - id: result
+        kind: outcome
+        result: "'ended'"

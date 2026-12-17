@@ -1,0 +1,245 @@
+# Magic items (Loot chapter: Creating Magic Items; the spells that make them): a spell stored in a
+# charm, a potion, a scroll, a spell matrix or a blessed item. The maker needs the spell and the
+# making spell (at its magnitude or more); the item is a copy holding the spell's ID and magnitude.
+# Magic point stores are in stores.yaml.
+contentTypes:
+  magicItem:
+    carried: true
+    state:
+      spell: { type: string, default: '' }
+      magic: { type: enum, values: [personal, sorcery, divine], default: personal }
+      magnitude: { type: integer, default: 1, min: 1 }
+      specialty: { type: string, default: '' }
+      form: { type: enum, values: [charm, potion, scroll, matrix, blessed], default: charm }
+      reusable: { type: boolean, default: false }
+      # A spell matrix casts at its enchanter's Sorcery Casting.
+      skill: { type: integer, default: 0, min: 0 }
+      hardened: { type: boolean, default: false }
+      # A blessed item used: back to a temple of its religion to recharge.
+      discharged: { type: boolean, default: false }
+    actions:
+      - use: drop-item
+      - use: use-magic-item
+        available: '!self.discharged'
+        params:
+          spell: self.spell
+          magic: self.magic
+          magnitude: self.magnitude
+          specialty: self.specialty
+          form: self.form
+          reusable: self.reusable
+          skill: self.skill
+      - use: recharge-blessed
+        available: "self.form == 'blessed' && self.discharged"
+
+actions:
+  # Making a magic item. A charm (Create Charms): a Personal Magic spell, reusable for a growth
+  # point. A potion (Create Potion, Make Potion): its magic points paid now (Personal Magic), 1 GD a
+  # magnitude in materials. A scroll (Create Scroll, Make Scroll): 1 GD a magnitude, reusable for a
+  # growth point (Personal Magic). A spell matrix (Make Spell Matrix): 10 GD and a growth point,
+  # another to harden it. A blessed item (Create Blessed Items, a Priest's): the Divine spell
+  # blessed into it is forgotten. 20 SP are a GD; with the Wealth rules, money is the Referee's.
+  - id: make-magic-item
+    tags: [magic]
+    available: '!character.creating'
+    params:
+      form: { type: enum, values: [charm, potion, scroll, matrix, blessed], default: charm }
+      # A potion's or a scroll's magic.
+      magic: { type: enum, values: [personal, sorcery], default: personal }
+      magnitude: { type: integer, default: 1, min: 1 }
+      reusable: { type: boolean, default: false }
+      harden: { type: boolean, default: false }
+    results: [made, no-making-spell, not-enough-points, not-enough-magic, not-enough-money]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              magic: >-
+                params.form == 'charm' ? 'personal' : params.form == 'matrix' ? 'sorcery'
+                  : params.form == 'blessed' ? 'divine' : params.magic
+              maker: >-
+                params.form == 'charm' ? countCopies(copy.item == @personal.create-charms && copy.state.magnitude >= params.magnitude) > 0
+                  : params.form == 'blessed' ? religion.rank == 'priest' && countCopies(copy.item == @divine.create-blessed-items) > 0
+                  : params.form == 'matrix' ? countCopies(copy.item == @sorcery.make-spell-matrix) > 0
+                  : params.form == 'potion' && params.magic == 'personal' ? countCopies(copy.item == @personal.create-potion && copy.state.magnitude >= params.magnitude) > 0
+                  : params.form == 'potion' ? countCopies(copy.item == @sorcery.make-potion) > 0
+                  : params.magic == 'personal' ? countCopies(copy.item == @personal.create-scroll && copy.state.magnitude >= params.magnitude) > 0
+                  : countCopies(copy.item == @sorcery.make-scroll) > 0
+              points: >-
+                (params.reusable && params.form in ['charm', 'scroll'] && params.magic == 'personal' ? 1 : 0)
+                  + (params.form == 'matrix' ? 1 + (params.harden ? 1 : 0) : 0)
+              mp: "params.form == 'potion' && params.magic == 'personal' ? params.magnitude : 0"
+              silver: "params.form in ['potion', 'scroll'] ? 20 * params.magnitude : params.form == 'matrix' ? 200 : 0"
+      - { id: noMaker, kind: outcome, when: '!flags.maker', result: "'no-making-spell'" }
+      - id: short
+        kind: outcome
+        when: growth.points < flags.points
+        result: "'not-enough-points'"
+      - { id: noMagic, kind: outcome, when: mp.current < flags.mp, result: "'not-enough-magic'" }
+      - id: poor
+        kind: outcome
+        when: '!wealth.used && money.silver < flags.silver'
+        result: "'not-enough-money'"
+        data: { silver: flags.silver }
+      - id: personal
+        kind: choice
+        when: "flags.magic == 'personal'"
+        options:
+          content:
+            type: personal
+            where: countCopies(copy.item == item.id && copy.state.magnitude >= params.magnitude) > 0
+        changes: &make
+          - type: addItem
+            entry:
+              item: '@items.magic-item'
+              state:
+                spell: picked.id
+                magic: flags.magic
+                magnitude: params.magnitude
+                form: params.form
+                reusable: "params.form == 'matrix' || (params.reusable && params.form in ['charm', 'scroll'])"
+                skill: "params.form == 'matrix' ? magic.sorceryCasting : 0"
+                hardened: "params.form == 'matrix' && params.harden"
+          - { type: adjust, field: growth.points, by: -flags.points }
+          - { type: adjust, field: mp.spent, by: flags.mp }
+          - { type: adjust, when: '!wealth.used', field: money.silver, by: -flags.silver }
+      - id: sorcery
+        kind: choice
+        when: "flags.magic == 'sorcery'"
+        options:
+          content:
+            type: sorcery
+            where: countCopies(copy.item == item.id) > 0
+        changes: *make
+      - id: divine
+        kind: choice
+        when: "flags.magic == 'divine'"
+        options:
+          content:
+            type: divine
+            where: countCopies(copy.item == item.id && copy.state.magnitude >= params.magnitude) > 0
+        changes:
+          - type: addItem
+            entry:
+              item: '@items.magic-item'
+              state:
+                spell: picked.id
+                magic: "'divine'"
+                magnitude: params.magnitude
+                form: "'blessed'"
+                reusable: true
+      # The blessed spell is forgotten.
+      - id: forget
+        kind: changes
+        when: "flags.magic == 'divine'"
+        changes:
+          - type: removeItem
+            copies: { type: divine, where: item.id == steps.divine.picked }
+      - id: result
+        kind: outcome
+        result: "'made'"
+        data:
+          silver: 'wealth.used ? 0 : flags.silver'
+          points: flags.points
+          magicPoints: flags.mp
+
+  # Using a magic item. A charm, or a Personal Magic scroll, casts with the wielder's Personal
+  # Magic Casting and magic points (calmly, it just works). A potion works at once, at no cost. A
+  # Sorcery scroll: a Sorcery Casting test, success casts it (and it fades), failure keeps it
+  # (until the skill grows), a fumble fades it for nothing. A spell matrix casts at its
+  # enchanter's skill, with the wielder's magic points. A blessed item casts its Divine spell and
+  # is discharged. A single-use item is gone once used.
+  - id: use-magic-item
+    tags: [magic]
+    params:
+      spell: { type: string }
+      magic: { type: enum, values: [personal, sorcery, divine], default: personal }
+      magnitude: { type: integer, min: 1 }
+      specialty: { type: string, default: '' }
+      form: { type: enum, values: [charm, potion, scroll, matrix, blessed], default: charm }
+      reusable: { type: boolean, default: false }
+      skill: { type: integer, default: 0, min: 0 }
+      duress: { type: boolean, default: true }
+      onSelf: { type: boolean, default: true }
+    results: [cast, failed, fumbled, not-enough-magic]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # Magic points the wielder pays on a success: the magnitude (Personal Magic), the
+              # matrix's magnitude cost (1, +1 a step past magnitude 1); none for the others.
+              cost: >-
+                params.form == 'charm' || (params.form == 'scroll' && params.magic == 'personal') ? params.magnitude
+                  : params.form == 'matrix' ? 1 + max(0, indexOf([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20], params.magnitude)) : 0
+              tested: >-
+                params.duress && (params.form == 'charm' || params.form == 'matrix' || params.form == 'scroll')
+              score: >-
+                params.form == 'matrix' ? params.skill
+                  : params.form == 'scroll' && params.magic == 'sorcery' ? magic.sorceryCasting : magic.personalCasting
+      - id: short
+        kind: outcome
+        when: mp.current + mp.borrowed < flags.cost
+        result: "'not-enough-magic'"
+      - id: test
+        kind: action
+        when: "flags.tested || (params.form == 'scroll' && params.magic == 'sorcery')"
+        use: skill-test
+        params:
+          score: flags.score
+          master: flags.score >= 100
+      - id: outcome
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              band: "has(steps.test.result) ? steps.test.result : 'success'"
+              cast: "!has(steps.test.result) || steps.test.result in ['success', 'critical']"
+              paid: >-
+                !has(steps.test.result) || steps.test.result in ['success', 'fumble'] ? flags.cost
+                  : flags.cost > 0 ? 1 : 0
+      - id: apply
+        kind: changes
+        changes:
+          - { type: adjust, field: mp.borrowed, by: '-min(mp.borrowed, flags.paid)' }
+          - { type: adjust, field: mp.spent, by: 'flags.paid - min(mp.borrowed, flags.paid)' }
+          - type: applyEffect
+            when: "params.onSelf && flags.cast && !itemField(params.spell, 'instant', false)"
+            source: params.spell
+            state: { magnitude: params.magnitude, specialty: params.specialty }
+          - {
+              type: setState,
+              when: "params.form == 'blessed'",
+              entry: self,
+              key: discharged,
+              value: true,
+            }
+          - type: removeItem
+            when: >-
+              !params.reusable && (params.form == 'potion' || (flags.cast && params.form in ['charm', 'scroll'])
+                || (params.form == 'scroll' && flags.band == 'fumble'))
+            entry: self
+      - id: result
+        kind: outcome
+        result: "flags.cast ? 'cast' : flags.band == 'fumble' ? 'fumbled' : 'failed'"
+        data:
+          magnitude: params.magnitude
+          cost: flags.paid
+          roll: 'has(steps.test.data.roll) ? steps.test.data.roll : 0'
+
+  # A blessed item recharged at a temple of its religion (hours equal to its magnitude; a Priest in
+  # the team past magnitude 2).
+  - id: recharge-blessed
+    tags: [magic]
+    results: [recharged]
+    steps:
+      - id: charge
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: discharged, value: false }
+      - id: result
+        kind: outcome
+        result: "'recharged'"

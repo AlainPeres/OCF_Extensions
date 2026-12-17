@@ -6,3 +6,8 @@ fields:
   resist: persistence
   instant: true
   ranged: true
+effects:
+  - target: chars.int
+    op: add
+    value: -self.magnitude
+    scope: applied

@@ -34,6 +34,8 @@ actions:
       spell: { type: integer, default: 0 }
       # A skill based on INT: -20% while befuddled.
       intBased: { type: boolean, default: false }
+      # The skill tested, when a Hinder (Skill) on it ends with the test.
+      hinderOf: { type: string, default: '' }
     results: { bands: test }
     steps:
       - id: target
@@ -46,7 +48,7 @@ actions:
                   + [50, 20, 0, -20, -50][indexOf(['easy', 'simple', 'normal', 'difficult', 'hard'], params.difficulty)]
                   + params.magic + (params.assisted ? 20 : 0) + params.modifier
                   + (params.physical && state.overloaded ? -20 : 0) + params.spell
-                  + (params.intBased && state.befuddled > 0 ? -20 : 0)
+                  + (params.intBased && state.befuddled > 0 ? -20 : 0) + (state.shaken > 0 ? -20 : 0)
                   + (fatigue.level == 'fatigued' ? -20 : fatigue.level == 'heavy' ? -50 : 0))
       - {
           id: mastered,
@@ -62,6 +64,13 @@ actions:
         bands: test
         parts:
           - dice: 1d100
+      - id: hindered
+        kind: changes
+        when: "params.hinderOf != '' && countList(character.applied, x.active && has(x.state.hinder) && x.state.hinder && x.state.skill == params.hinderOf) > 0"
+        to: self
+        changes:
+          - type: removeEffect
+            applied: { where: self.hinder && self.skill == params.hinderOf }
       - id: growth
         kind: changes
         when: "steps.check.band == 'critical' || steps.check.band == 'fumble'"

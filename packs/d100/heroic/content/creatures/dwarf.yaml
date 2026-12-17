@@ -46,3 +46,4 @@ fields:
     - weapons.battleaxe
     - weapons.medium-shield
     - weapons.light-crossbow
+  darkSight: true

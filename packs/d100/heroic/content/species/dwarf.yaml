@@ -15,3 +15,4 @@ fields:
   avgInt: 13
   avgPow: 11
   avgCha: 11
+  darkSight: true

@@ -31,7 +31,7 @@ display:
       members:
         type: action
         where: >-
-          'health' in item.tags && !('combat' in item.tags) && !(item.id in ['d100-heroic:fall', 'd100-heroic:suffocate', 'd100-heroic:burn', 'd100-heroic:resist-poison', 'd100-heroic:resist-disease', 'd100-heroic:travel-day', 'd100-heroic:deprivation'])
+          'health' in item.tags && !('combat' in item.tags) && !(item.id in ['d100-heroic:fall', 'd100-heroic:suffocate', 'd100-heroic:burn', 'd100-heroic:resist-poison', 'd100-heroic:resist-disease', 'd100-heroic:travel-day', 'd100-heroic:deprivation', 'd100-heroic:whirlwind-round', 'd100-heroic:affliction-over'])
     - id: act-dangers
       kind: actions
       priority: 23
@@ -39,7 +39,7 @@ display:
       members:
         type: action
         where: >-
-          item.id in ['d100-heroic:fall', 'd100-heroic:suffocate', 'd100-heroic:burn', 'd100-heroic:resist-poison', 'd100-heroic:resist-disease', 'd100-heroic:travel-day', 'd100-heroic:deprivation']
+          item.id in ['d100-heroic:fall', 'd100-heroic:suffocate', 'd100-heroic:burn', 'd100-heroic:resist-poison', 'd100-heroic:resist-disease', 'd100-heroic:travel-day', 'd100-heroic:deprivation', 'd100-heroic:whirlwind-round', 'd100-heroic:affliction-over']
     - id: act-social
       kind: actions
       priority: 24
@@ -64,6 +64,11 @@ display:
         type: action
         where: >-
           'advancement' in item.tags || item.id == 'd100-heroic:learn-specialty'
+    - id: act-loot
+      kind: actions
+      priority: 27
+      showWhen: '!character.creating'
+      members: { type: action, where: "'loot' in item.tags" }
     - id: act-creation
       kind: actions
       priority: 27
@@ -91,21 +96,24 @@ display:
         where: >-
           item.id in [@hp.current, @hp.max, @hp.wounds, @mp.current, @mp.max, @mp.spent,
             @damage.modifier, @move.rate, @move.base, @move.fly, @move.swim, @armour.ap,
-            @fortune.points]
+            @fortune.points, @vision.dark, @vision.night]
     - id: states
       priority: 3
       members:
         type: field
         where: >-
           item.id in [@state.mortal, @state.stabilised, @state.treated, @state.unconscious,
-            @state.drained, @state.overloaded, @enc.tooHeavy]
+            @state.drained, @state.overloaded, @enc.tooHeavy, @state.dead, @state.paralysed,
+            @state.shaken, @state.fearProof, @state.madnessProof, @state.onFire, @state.stinking,
+            @state.possessed, @whirl.height, @whirl.top]
     - id: combat
       priority: 4
       members:
         type: field
         where: >-
           item.id in [@combat.close, @combat.ranged, @combat.unarmed, @resist.dodge,
-            @resist.persistence, @resist.resilience]
+            @resist.persistence, @resist.resilience, @skill.perception, @skill.deception,
+            @skill.riding, @skill.driving]
     - id: possessions
       priority: 5
       members:
@@ -140,7 +148,8 @@ display:
         type: field
         where: >-
           item.id in [@fatigue.level, @state.exposure, @state.starving, @state.thirsty,
-            @state.diseased, @breath.rounds]
+            @state.diseased, @breath.rounds, @disease.wounds, @afflict.str, @afflict.con,
+            @afflict.dex, @afflict.siz, @afflict.int, @afflict.pow, @afflict.cha]
     - id: social
       priority: 9
       members:
@@ -190,6 +199,10 @@ display:
       kind: content
       priority: 17
       members: { type: store }
+    - id: magic-items
+      kind: content
+      priority: 18
+      members: { type: magicItem }
     - id: skills-unused
       kind: content
       priority: 19

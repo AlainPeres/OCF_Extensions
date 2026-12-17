@@ -3,3 +3,40 @@ type: sorcery
 fields:
   touch: true
   generic: true
+# The characteristic is the descriptor (STR, DEX…).
+effects:
+  - target: chars.str
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['STR', 'str', 'Str', 'Strength']"
+    scope: applied
+  - target: chars.con
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['CON', 'con', 'Con', 'Constitution']"
+    scope: applied
+  - target: chars.dex
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['DEX', 'dex', 'Dex', 'Dexterity']"
+    scope: applied
+  - target: chars.siz
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['SIZ', 'siz', 'Siz', 'Size']"
+    scope: applied
+  - target: chars.int
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['INT', 'int', 'Int', 'Intelligence']"
+    scope: applied
+  - target: chars.pow
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['POW', 'pow', 'Pow', 'Power']"
+    scope: applied
+  - target: chars.cha
+    op: add
+    value: self.magnitude
+    when: "self.specialty in ['CHA', 'cha', 'Cha', 'Charisma']"
+    scope: applied
