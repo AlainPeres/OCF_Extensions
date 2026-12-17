@@ -1177,16 +1177,36 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
 - **`skills.yaml`**: the `skill` type. Its base comes from one or two characteristics, a
   multiplier and a bonus (`(char1 + char2) x times + plus`); its state holds the creation points
   (30 at most) and the growth (+5% steps). The total is at most 100%; expertise and "physical"
-  (DEX or STR) are computed. Every skill without a descriptor is a standard copy.
+  (DEX or STR) are computed. Every skill without a descriptor is a standard copy. A `bonus` state
+  holds points gained or lost outside growth (an idol's visions, a ransom). A skill's test adds
+  the Enhance and Hinder (Skill) on it (the applied entries whose `skill` is the skill's item), and
+  Thunder's Voice and a Stink Bomb to Influence; a Hinder ends with the test.
 - **`checks.yaml`**: the `test` bands (critical, success, fumble, failure on D100: doubles, 00
   read as 100), `skill-test` and `opposed-test`. A skill test runs from a skill (its copy), an
-  attack from a weapon: an action content uses is listed only on its copies.
+  attack from a weapon: an action content uses is listed only on its copies. A character shaken by
+  Fear or Madness tests every skill at -20%.
 - **`combat.yaml`**:
   - the `weapon` type (kind, damage dice, hands, ENC, cost, range, rounds per shot, mechanism,
     thrown damage, shield size) and the `armour` type;
-  - 29 combat situations (the close and ranged tables, cover, Great and All-Out Attacks, the
-    shield actions…);
-  - `attack`, `unarmed-attack`, `defend`, `damage`, `unarmed-damage`, `take-damage`.
+  - 32 combat situations (the close and ranged tables, cover, Great and All-Out Attacks, the
+    shield actions, pitch black, mounted, a missile under Sureshot);
+  - `attack`, `unarmed-attack`, `defend`, `damage`, `unarmed-damage`, `take-damage`;
+  - the light as the character sees it: partial darkness, dark and pitch black, shifted by Dark
+    Sight (pitch black seen as dark) and Night Sight (partial darkness as lit, dark as partial),
+    the species' or creature's (`vision.dark`, `vision.night`). Attacks and defences take -20%,
+    -50%, -50% (ranged attacks -100% in pitch black); `look` is a vision-based Perception test
+    (-20%, -50%, near impossible), with the share of movement left;
+  - mounted, the weapon skill is at most Riding; `control-mount`: an untrained mount's Riding test
+    each round (failed, it flees);
+  - Sureshot on the character: a ranged attack hits unless it fumbles, and the spell is spent;
+    Multimissile: the attack gives its extra missiles, and is spent; parrying or dodging a missile
+    under Sureshot is at -20%;
+  - `take-damage` takes the damage's element: a Resist (Element) against it takes 2 points a
+    magnitude off;
+  - `surprise` (unaware: Perception against the ambushers' best Deception, Athletics, Riding or
+    Driving; lost, surprised a round, fumbled, defenceless; ambushing: the other way round),
+    `flee` (faster: away; else opposed Athletics: escaped, caught with +20% to the pursuers, or
+    caught and surprised on a fumble) and `ransom` (Wealth -1D20%, with the Wealth rules).
 - **`health.yaml`**:
   - `healing-received`: the patient records the healer's successful test, since one sheet never
     acts on another;
@@ -1196,7 +1216,9 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
 - **`creation.yaml`**: the guided and random starts, the four pools as constraints,
   `learn-specialty`, `finish-creation`.
 - **`advancement.yaml`**: growth points, `gain-growth`, `improve-skill`,
-  `improve-characteristic`, `end-downtime`.
+  `improve-characteristic`, `end-downtime`, and `motive-award` (the end of a Quest: +5 for the
+  Saga motive completed, +2 for the Quest motive, +1 for each motive brought into play but not
+  completed).
 - **`magic.yaml`**:
   - the casting skills and Religion (Own) as fields; the paths: a Personal Magic specialist
     (Shaman, Wise), a Sorcery rank (Apprentice, Adept, Magus), a religion (its name) and its rank
@@ -1222,7 +1244,17 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
     40% and two points, 75% and five, 50% with a combat skill at 75% and five) and
     `leave-religion`;
   - `spirit-combat`: Shamanism or Persistence against the spirit's result; the loser loses 1D6
-    magic points less a Spirit Shield, plus 1D6 for every ten POW above 20 of the winner;
+    magic points less a Spirit Shield, plus 1D6 for every ten POW above 20 of the winner. Given the
+    spirit's POW, a Spirit Block (POW 10, 17, 26… by magnitude) or a Spirit Resistance (the
+    recipient's POW plus its magnitude) wards it off; a spirit that possesses (covertly or
+    dominantly) takes a mortal it brings to 0 magic points (`state.possessed`, until
+    `spirit-driven-out`). `bind-spirit`: a Shaman who knows Call Spirit binds a beaten spirit for
+    one action, or for a growth point to lasting service (a magic spirit becomes a store of its
+    magic points);
+  - `unlearn-spell` on each spell (its growth points back: one a magnitude of Personal Magic, two
+    of Divine Magic, three for Sorcery) and `give-up-rank` (a Shaman's or Wise's five points back,
+    or a rank of a religion or of Sorcery down one, its cost back); `idol-vision`: a Lay Member's
+    vision at an idol, +1D10% to Religion (Own);
   - constraints: the magnitude limits, six points at creation, Divine Magic for an Initiate or
     higher, a sorcerer without Personal or Divine Magic, a Wise without Divine Magic, the focus
     limit;
@@ -1234,14 +1266,59 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
     bonuses), Strength, Damage Boosting, Dull Weapon (damage), Fireblade (+1D10), True (Weapon)
     (doubled dice), Pierce (armour ignored, passed to the target's `take-damage`), Mobility,
     Haste, Slow, Hamper (movement), Vigour (hit points, at most doubled), Damage Resistance,
-    Spirit Shield, Demoralise (combat skills halved) and Befuddle (INT skills -20%). A weapon
-    spell counts for every attack of the character while it lasts;
+    Spirit Shield, Demoralise (combat skills halved) and Befuddle (INT skills -20%), Thunder's
+    Voice (+20% Influence), Enhance and Diminish (characteristic) (the descriptor's
+    characteristic), Mindblast (INT), Enhance and Hinder (Skill) (the skill the entry names). A
+    weapon spell counts for every attack of the character while it lasts. `spell-received` meets
+    the wards first (`spell-ward`, below), and takes the skill an Enhance (Skill) raises;
   - the Wise's magical places (`create-magic-place`: a seclusion or sanctuary holds its magic
     points, `mp.locked`, until `end-magic-place`; a place of power is a store), `make-store`
     (Create Magic Point Store's item, reusable for a growth point), and `apotheosis`: Great
     Spirit, One with Reality, Ascended Immortal or Deity (POW then grows past its maximum); a
     Magus transcends on reaching the rank: damage goes to magic points, and physical healing no
     longer works.
+- **`spells.yaml`**: the spells' numbers on the one they reach, which records the spell cast on it
+  at the caster's magnitude and rolls on its own sheet:
+  - `spell-ward`, before any spell: Countermagic (against a hostile spell, one of its magnitude or
+    less; it ends once it has tried), Reflection (sends back one of its magnitude or less),
+    Absorption (turns it into magic points, up to POW), each ended when beaten, and Spell
+    Resistance (one of lower magnitude, and it stays);
+  - `spell-struck`: the wards, the resistance test (Dodge, Persistence or Resilience as the spell
+    says; -25% after a Sorcery critical; +10% a magnitude of a Resist (Element) against the
+    spell's element), then the effect: Disruption (1D4 a magnitude), Frostbite (1D8), Energy
+    Projection (twice the magnitude, magical protection only), Lightning Strike (1D6 a
+    magnitude), Sunspear (4D6), all ignoring armour; Firearrow (1D10, set on fire) and Ignite
+    (1D6 a round); Sap Energy (fatigue); Vomit (rounds, 1D6 on a fumble); Scare (1D6 rounds);
+    Fear and Madness (their tables: coma and half the hit points, or INT -1D4; fleeing or raving,
+    with the random action; shaken, -20% for 20 - POW rounds; proof against them for POW rounds);
+    Stink Bomb (each round 1D4, unconscious on a fumble, -20% Influence); Palsy (paralysed when
+    the magnitude is above a quarter of the hit points); Venom (Potency 5 x magnitude, then the
+    magnitude each round); Touch of Death; Mindblast, Diminish (characteristic) and Hinder
+    (Skill) (entries on the sheet); Tap (characteristic) (1D6 lost for good, if the magnitude
+    reaches the characteristic); Leap on the unwilling (a fall of 2 m a magnitude); Whirlwind
+    (caught 1D6 m up); Drive Out Spirit (the possessing spirit's Persistence at -10% a magnitude);
+  - `fire-round` (the fire's die each round, or put out), `whirlwind-round` (1D6: up 1D10, the
+    same, down 1D6; thrown out past the top or landing, a fall), `spell-effects-end`;
+  - `healing-spell`, past Spell Resistance and Absorption: Heal (a hit point a magnitude; at 6 a
+    mortal wound back to 1; at 5 a poison or disease cured, not its penalties), Treat Wounds (a
+    magnitude a round; at 6 a mortal wound back to 1), Divine Heal (every hit point, the disease
+    or poison and what it did), Restore Energy (a fatigue level a magnitude), Remove Disease (the
+    magnitude against the Potency, opposed: won, the disease, its penalties and the hit points it
+    took are gone), Resurrect (within POW days: alive at 1 hit point, cured).
+- **`items.yaml`**: magic items, the `magicItem` type (the spell's ID and magic, magnitude,
+  descriptor, form, reusable, a matrix's skill, hardened, discharged).
+  - `make-magic-item` needs the spell and the making spell (at the magnitude or more): a charm
+    (Create Charms; reusable for a growth point), a potion (Create Potion or Make Potion: the
+    Personal Magic's magic points paid now, 1 GD a magnitude), a scroll (Create Scroll or Make
+    Scroll: 1 GD a magnitude, a Personal Magic one reusable for a growth point), a spell matrix
+    (Make Spell Matrix: 10 GD and a growth point, another to harden it; it keeps the enchanter's
+    Sorcery Casting), a blessed item (Create Blessed Items, a Priest's: the Divine spell is
+    forgotten). 20 SP make a GD; with the Wealth rules the money is the Referee's.
+  - `use-magic-item`: a charm or a Personal Magic scroll casts with the wielder's skill and magic
+    points, a potion at once and free, a Sorcery scroll on a Sorcery Casting test (failed, it
+    stays; fumbled, it fades), a matrix at its enchanter's skill with the wielder's magic points,
+    a blessed item always (then discharged: `recharge-blessed` at a temple). A single-use item is
+    gone once used; on oneself, the spell becomes an entry on the sheet.
 - **`stores.yaml`**: the `store` type (the sorcerer's stone, holding up to POW, magic point
   stores, places of power, bound magic spirits), `draw-store` (magic points ready to cast with,
   `mp.borrowed`, which the casting actions spend first) and `charge-store` (refilled from the
@@ -1261,6 +1338,12 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
   - poisons and diseases: `resist-poison` and `resist-disease`, Resilience against the Potency,
     both rolled on the sheet (the potency is no character), with a healer's tenth of Healing;
     their damage rolled and taken; a disease is tested again after each delay until shaken off.
+    Their effect on a characteristic (a penalty, Gorgon venom's CON -3, or halving it, the Shakes'
+    DEX) is kept apart (`afflict.*`, rules effects on the characteristics), with the hit points a
+    disease took (`disease.wounds`), until `affliction-over` (the poison's duration over, the
+    disease overcome) or a spell cures them;
+  - Cushion Fall on the character: no falling damage; Skin of Life (three points of SIZ a
+    magnitude): no suffocating in water, vacuum or smoke.
 - **`creatures.yaml`**: creature sheets, for the Referee. The `creature` type holds a creature
   of the Creatures chapter: characteristic dice and averages (none for a spirit's STR, CON, DEX
   and SIZ: no body, so never a mortal wound), movement, flying and swimming, armour, Loot Factor,
@@ -1271,13 +1354,17 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
   place of base, points and growth: every field that totals a skill reads it first), adds the
   attacks (ready) and spells, and finishes the sheet at once. A creature's characteristics may
   pass a human's limits, and its spells the creation's six points. Spirit Combat is a skill of
-  its own (`magic.spiritCombat`), which `spirit-combat` uses first.
+  its own (`magic.spiritCombat`), which `spirit-combat` uses first. Dwarves have Dark Sight;
+  goblins, orcs, trolls and vampires Night Sight. `roll-loot`: a hoard by Loot Factor (+1 to +3
+  for a group): coppers, silver and gold, and the minor and major magic items by their chances (a
+  magic user's POW for the lower factors), a Relic or Artefact at 6; `roll-magic-item`: an
+  item's magic (1D6: 1-4 Personal, 5 Divine, 6 Sorcery), its spells and their magnitude.
 - **`species.yaml`**: non-human adventurers (optional, with the Referee's permission): the
   `species` type (characteristic dice, the averages in brackets, movement, flying and swimming,
   natural armour, natural weapons, a Troll's regeneration). Its effects set each
   characteristic's maximum (`charmax.*`: the highest roll plus three, 21 for a human), the
-  movement and the natural armour (the best of it and worn armour: armours don't layer).
-  `regenerate` heals a Troll 1D6 a round.
+  movement and the natural armour (the best of it and worn armour: armours don't layer), and
+  Dark Sight (a dwarf) or Night Sight. `regenerate` heals a Troll 1D6 a round.
 - **`social.yaml`** (social combat): `fast-talk` (opposed Influence, -20% for each failed
   argument, convinced 1D20 minutes or for good), `oratory-start`, `oratory` (1D10 of the
   audience a success, +/-10 on a critical or fumble, -20% after a failure) and `oratory-defence`
@@ -1308,7 +1395,11 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
 - **Spells (163)**: 70 of Personal Magic, 39 of Sorcery, 54 of Divine Magic (the Axe Maidens'
   Earth Scream included), their traits read from the chapters' italic lines by a script. A spell
   with a descriptor (Detect (Type), Energy Projection (Type), Call (Elemental)…) is taken once per
-  descriptor. Only the names and traits are in the pack: the effects are the book's.
+  descriptor. Their names and traits are in the pack, and the effects that change a number of the
+  sheet (`rules/magic.yaml`, `rules/spells.yaml`); the rest of their text is the book's.
+  Countermagic, instant in the book, is kept on the recipient as an entry until a hostile spell
+  comes.
+- **Magic item (1)**: one item, `items.magic-item`, whose copy holds the spell it stores.
 - **Creatures (72)**: the chapter's 42 (the four nymphs and five spirits each their own), the
   four sizes of elemental and the werewolf's two forms, and the 24 animals of the Animal
   Statistics Tables, read from the chapter by a script. Their attacks are the pack's weapons when
@@ -1364,18 +1455,32 @@ motives and background are text the player writes on the sheet.
   Referee's: the pack checks the Religion skill, the ranks and the magnitudes.
 - A wand focuses two spells (an Apprentice's), a staff one per ten points of Sorcery Casting (at
   least two, from Adept).
+- Heal at magnitude 6 on a mortal wound heals its magnitude, and at least back to 1 hit point.
+- Remove Disease's "opposed roll of the spell's magnitude against the Potency" is read as written:
+  the magnitude is the score.
+- Sureshot's hit: the attack's target becomes 100%, so only 00 fails.
+- Diminish (characteristic) isn't held at 1, Tap's characteristic at 0 doesn't kill: the
+  Referee's.
+- A spell's descriptor names the characteristic (STR, Str, Strength…) or the element (Fire,
+  fire…) it acts on.
 
 ### Not yet modelled
 
-The effects of the spells that don't change a number of the sheet (Detect, Light, Illusion…:
-the Referee's), those aimed at one skill or characteristic (Enhance (Skill), Hinder (Skill),
-Enhance and Diminish (characteristic): the player adds them as a modifier), the sorcerer's
-familiar and the priest's Allied Spirit (each its own character), the other effects of
-Transcendence and Ascension (immortality, immunities), a poison's or disease's effects other
-than damage (a characteristic penalty, sleep: the player notes them), the illumination rules
-beyond the combat situations, ships and naval combat (a vessel isn't a character), animals'
-and transport's costs. Breaking objects is an Athletics test. Creatures' special abilities
-(breath, gaze, regeneration, possession…) are text: the Referee applies them.
+What the SRD leaves to the Referee or the story, and a few limits:
+
+- the effects of the spells that don't change a number of the sheet (Detect, Light, Illusion,
+  Push/Pull, Dominate…), Dispel Magic, Neutralise Magic and Dismiss Magic (the player ends the
+  spells they remove: a combined magnitude, most powerful first, isn't a formula), Enhance
+  (Skill)'s split between several targets (each records its own part);
+- the sorcerer's familiar and the priest's Allied Spirit (each its own character), the other
+  effects of Transcendence and Ascension (immortality, immunities);
+- a poison's or disease's effects other than damage and characteristics (sleep, paralysis,
+  hallucinations: the player notes them);
+- movement in the dark (`look` gives the share of it left), ships and naval combat (a vessel isn't
+  a character), lodging and travel (services, not items), animals' and transport's costs. Breaking
+  objects is an Athletics test;
+- the narrative abilities of creatures (breath, gaze…) and the Referee's choices: a fumble's
+  effect, whether a surrender is accepted, a madness's random actions played out.
 
 ## The D100 heroic tools
 
@@ -1413,13 +1518,20 @@ characters of `examples/characters/` that use `d100-heroic` and saves to `extens
     options shared by every test: difficulty, magic and other modifiers, assistance.
   - Combat: each weapon's Attack and Damage (aim, critical, Great Attack, charge, thrown),
     unarmed attack, Dodge and Parry (defences already made), taking damage (ignoring armour,
-    Pierce), and the situations the pack offers, as checkboxes. Each weapon and item has Drop;
-    Acquire an item is among the other actions (Equipment).
+    Pierce, the element), and the situations the pack offers, as checkboxes (pitch black,
+    mounted, a missile under Sureshot among them). Each weapon and item has Drop; Acquire an item
+    is among the other actions (Equipment). A magic item shows its form, spell and magnitude, with
+    Use (under duress and on oneself as the Magic section says) and Recharge.
+  - The badges add the spells' and dangers' states: dead, paralysed, shaken (its rounds), proof
+    against Fear or Madness, on fire, in a whirlwind, possessed, in a Stink Bomb's gas, the
+    characteristics a poison or disease took, Dark Sight and Night Sight.
   - Magic: each spell's actions (cast, raise, regain), with the casting options (under duress, on
     oneself, magnitude; Sorcery's magnitude, duration, range and focus); the spells on the
     character, each with End; the stores, with Draw and Refill.
   - The rolls of each action, its result and what it changed; the other actions by theme
-    (health, dangers and travel, social combat, magic, growth), each with its form; a pause (the
+    (tests, combat, health, dangers and travel, social combat, magic, growth, loot), each with its
+    form: a spell struck, a healing spell, surprise, running away, a look in the dark, the
+    motives, a hoard; a pause (the
     skill to raise, the spell to learn) is answered on the page. The themes are the pack's
     action groups (`rules/display.yaml`), in its order: an action the page has no control of its
     own for appears under its group, or under "Other" if it has none.
