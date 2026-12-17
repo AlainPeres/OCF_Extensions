@@ -2628,11 +2628,11 @@ that adds a pack:
 
 - **CI is disabled** (Actions → CI → Disable workflow). OCF's tests treat every pack under
   `packs/` as an official one: `build.test.ts` and `validate.test.ts` expect an exact list of
-  packs, `packages.test.ts` expects 19 published packages (OCF's 4 packages and 15 packs), and
+  packs, `packages.test.ts` expects 20 published packages (OCF's 4 packages and 16 packs), and
   `licenses.test.ts` expects the `@opencharacter/packs` bundle's LICENSE to name every pack. With
   our packs (`packs/sagas/core`, `packs/sagas/magic`, `packs/sagas/psionics`,
   `packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) they
-  fail: `packages.test.ts` finds 26 packages (24 on Windows, without the ORC packs).
+  fail: `packages.test.ts` finds 27 packages (25 on Windows, without the ORC packs).
   Adapting them would mean changing OCF's files and conflicts on every merge from `upstream`.
 - **Release is disabled** too. On every push to `main` it would try to publish to npm, under the
   `@opencharacter` scope, every package not yet there, `@opencharacter/sagas-core`,
@@ -2674,6 +2674,20 @@ disk, so on Windows it flags almost all of them; check only the files you change
 On Windows, `pnpm test` fails in many places that have nothing to do with our packs: the ORC packs
 are missing, paths use `\`, symlinks need rights, and `git archive` stops on `con.yaml`.
 
+### Our changes to OCF's files
+
+Two OCF bugs are fixed here, in OCF's own files: a merge from `upstream` keeps them unless OCF
+changes the same lines (then take OCF's version if it fixes the bug, or reapply the line).
+
+- **`scripts/validate/checks.ts`** (`ungroupedFields`): a fields group's `members` query that
+  names fields by `@ID` (`item.id in [@hp.current, @hp.max]`, as our packs do) was evaluated
+  without resolving the `@ID`, so `hp.current` never equalled the field's qualified ID
+  `ogl-1e:hp.current` and every such field was reported "in no display group" (506 false
+  warnings). The query now resolves `@ID` to the field's qualified ID, as computeSheet does.
+- **`scripts/release/packages.test.ts`**: each `publishable` test compared `repository.directory`
+  (`packages/engine`) with a folder built by `join`, `packages\engine` on Windows; it now compares
+  it with `/` separators.
+
 ## Windows notes
 
 ### The ORC packs are left out
@@ -2693,8 +2707,6 @@ The consequences:
 - the ORC example characters (`examples/characters/orc-*.yaml`) aren't on disk either, since their
   pack is missing. Git knows they are left out on purpose, so `git status` stays clean;
 - the tests that read the ORC packs fail with `ENOENT … packs/orc/2e/pack.yaml`;
-- every `publishable` test of `packages.test.ts` fails on Windows, whatever the packs: it builds
-  the expected folder with `join`, `packages\engine`, where `package.json` has `packages/engine`;
 - `git sparse-checkout disable` would bring the folder back, but on Windows the checkout of
   `con.yaml` fails;
 - the universal tools still load both packs, from git (next section);
