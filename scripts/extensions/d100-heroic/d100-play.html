@@ -868,13 +868,28 @@
           ? v.applied
               .map(
                 (a) =>
-                  `<div>${esc(a.label)}${a.state.magnitude ? ' ' + esc(a.state.magnitude) : ''}${a.state.specialty ? ' (' + esc(a.state.specialty) + ')' : ''} <button class="small" data-end="${esc(a.id)}">End</button></div>`,
+                  `<div>${esc(a.label)}${a.state.magnitude ? ' ' + esc(a.state.magnitude) : ''}${a.state.specialty ? ' (' + esc(a.state.specialty) + ')' : ''} <button class="small" data-end="${esc(a.id)}">End</button> <button class="small" data-dismiss="${esc(a.id)}" title="Dismiss Magic (or Neutralise Magic) cast at this spell: asks its magnitude">Dismissed?</button></div>`,
               )
               .join('')
           : 'None.';
         $('applied')
           .querySelectorAll('[data-end]')
           .forEach((b) => (b.onclick = () => run('end-spell', {}, b.dataset.end)));
+        // Dismiss Magic against one spell: gone if its magnitude reaches the spell's.
+        $('applied')
+          .querySelectorAll('[data-dismiss]')
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                const m = Number(prompt('Magnitude of the Dismiss Magic?', '1'));
+                if (m > 0)
+                  run('magic-dispelled', {
+                    spell: 'dismiss-magic',
+                    magnitude: m,
+                    entry: b.dataset.dismiss,
+                  });
+              }),
+          );
         const stores = v.copies.filter((c) => tid(c) === 'store');
         $('stores').innerHTML = stores.length
           ? stores
