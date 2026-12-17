@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.ectoplasm
   modifier: -2
+  use: simulacrum

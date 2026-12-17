@@ -73,6 +73,45 @@ const PLAY = {
   ricochet: { fields: { wall: 'ricochet' } },
   'null-field': { fields: { nullField: 'all' } },
   'null-field-sparing': { fields: { nullField: 'others' } },
+  // use: what the effect does on the sheet besides (rules/psionics.yaml). A pool of N D6* that
+  // absorbs damage (shield: physical, mind-shield: psychical); an armor of the score against some
+  // attacks (ward; ward-laser: lasers too); an attack at the score (punch, grapple, throw) or a
+  // lasting one (fists-4, fists-6, flower-fists, living-laser); the score used for other rolls
+  // (prowess, union, unity, sensing, pattern) or +II to them (senses); damage moved onto the
+  // psion (transfer); psychic damage healed (heal-mind); a poison or disease removed (cure);
+  // time before asphyxia (hibernation); learning points (learn-1 to learn-3); rerolls
+  // (time-sense); the prior knowledge's modifier (psychonavigation); -M a simulacrum.
+  'kinetic-armor': { fields: { use: 'shield' } },
+  'kinetic-field': { fields: { use: 'shield' } },
+  'clear-mind': { fields: { use: 'mind-shield' } },
+  'electromagnetic-armor': { fields: { use: 'ward' } },
+  'electromagnetic-field': { fields: { use: 'ward-laser' } },
+  'mind-punch': { fields: { use: 'punch' } },
+  'mind-grapple': { fields: { use: 'grapple' } },
+  throw: { fields: { use: 'throw' } },
+  'iron-fists': { fields: { use: 'fists-4' } },
+  'diamond-fists': { fields: { use: 'fists-6' } },
+  'flower-fists': { fields: { use: 'flower-fists' } },
+  'living-laser': { fields: { use: 'living-laser' } },
+  prowess: { fields: { use: 'prowess' } },
+  'union-of-mind': { fields: { use: 'union' } },
+  unity: { fields: { use: 'unity' } },
+  'sharpened-senses': { fields: { use: 'senses' } },
+  'sensing-the-pattern': { fields: { use: 'sensing' } },
+  'one-with-the-pattern': { fields: { use: 'pattern' } },
+  healing: { fields: { use: 'transfer' } },
+  'heal-the-mind': { fields: { use: 'heal-mind' } },
+  'pure-body': { fields: { use: 'cure' } },
+  'cure-poison': { fields: { use: 'cure' } },
+  'cure-disease': { fields: { use: 'cure' } },
+  hibernation: { fields: { use: 'hibernation' } },
+  'fast-learning': { fields: { use: 'learn-1' } },
+  'fast-learning-double': { fields: { use: 'learn-2' } },
+  'fast-learning-triple': { fields: { use: 'learn-3' } },
+  'time-sense': { fields: { use: 'time-sense' } },
+  psychonavigation: { fields: { use: 'psychonavigation' } },
+  simulacrum: { fields: { use: 'simulacrum' } },
+  'nightmare-killer': { fields: { use: 'simulacrum' } },
 };
 function armorEffects(divisor, proof = false) {
   const effects = [

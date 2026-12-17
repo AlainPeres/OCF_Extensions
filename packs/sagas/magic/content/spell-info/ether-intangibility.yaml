@@ -4,3 +4,4 @@ fields:
   domain: domains.ether
   spell: spells.ether-intangibility
   difficulty: 4
+  use: intangible

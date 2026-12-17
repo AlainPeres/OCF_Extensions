@@ -5,6 +5,7 @@ fields:
   spell: spells.fire-fire-body
   difficulty: 4
   armor: 15
+  use: immune-fire
 effects:
   - id: armor
     target: sagas-core:protection

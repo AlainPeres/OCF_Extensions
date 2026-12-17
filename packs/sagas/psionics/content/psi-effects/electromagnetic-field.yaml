@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.biomagnetism
   modifier: 0
+  use: ward-laser

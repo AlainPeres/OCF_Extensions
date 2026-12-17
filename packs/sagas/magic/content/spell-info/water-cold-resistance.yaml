@@ -4,3 +4,4 @@ fields:
   domain: domains.water
   spell: spells.water-cold-resistance
   difficulty: 1
+  use: immune-cold

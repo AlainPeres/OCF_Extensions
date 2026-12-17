@@ -131,3 +131,77 @@ actions.hypnosis-request.params.opponentScore.name: "The target's Mental Resista
 actions.hypnosis-request.params.modifier.name: Modifier
 actions.hypnosis-request.results.holds.name: The behavior holds
 actions.hypnosis-request.results.lapsed.name: No longer changed
+types.psiEffect.fields.use.name: On the sheet
+types.psiEffect.state.pool.name: Damage it can still absorb
+fields.psi.shield.name: Kinetic armor or field (damage it still absorbs)
+fields.psi.mindShield.name: Clear mind (psychic damage it still absorbs)
+fields.psi.ward.name: Electromagnetic armor (against electricity, radiation, ferromagnetic attacks)
+fields.psi.wardLaser.name: Electromagnetic field (lasers too)
+fields.psi.paralyzed.name: 'Paralyzed (−I to physical actions)'
+fields.psi.dazzled.name: Dazzled (rounds left)
+fields.psi.rerolls.name: Time sense rerolls left
+fields.psi.rerollRounds.name: Rounds left to use them
+actions.use-psi-effect.params.prior.name: 'Psychonavigation: what was known of the subject'
+actions.use-psi-effect.params.prior.values.none.name: 'No information (−IV)'
+actions.use-psi-effect.params.prior.values.incomplete.name: 'Incomplete information (−II)'
+actions.use-psi-effect.params.prior.values.recent.name: 'Recent information (0)'
+actions.use-psi-effect.params.prior.values.detailed.name: 'Recent, detailed information (+II)'
+actions.use-psi-effect.params.simulacra.name: 'Simulacra already made (−I each)'
+actions.use-psi-effect.params.virulence.name: 'Pure body, cure poison or disease: the virulence'
+actions.use-psi-effect.params.transfer.name: 'Healing: damage to move onto the psion (0: as much as the dice allow)'
+actions.use-psi-effect.params.transferStun.name: 'Healing: moved as stun'
+actions.psi-strike.name: Psionic strike (fists, living laser)
+actions.psi-strike.params.modifier.name: Situation modifier
+actions.psi-assisted-roll.name: Roll with the effect (prowess, union, senses, pattern)
+actions.psi-assisted-roll.params.modifier.name: Situation modifier
+actions.psi-assisted-roll.steps.skill.prompt: Skill
+actions.psi-take-damage.name: Take damage (through the psionic protections)
+actions.psi-take-damage.params.kind.name: Kind
+actions.psi-take-damage.params.kind.values.physical.name: Physical
+actions.psi-take-damage.params.kind.values.psychical.name: Psychical
+actions.psi-take-damage.params.amount.name: Damage
+actions.psi-take-damage.params.against.name: Attack
+actions.psi-take-damage.params.against.values.other.name: Other
+actions.psi-take-damage.params.against.values.electric.name: Electricity or ionizing radiation
+actions.psi-take-damage.params.against.values.ferromagnetic.name: Ferromagnetic (iron, steel)
+actions.psi-take-damage.params.against.values.laser.name: Laser
+actions.psi-take-damage.params.stun.name: Stun instead of injury
+actions.psi-take-damage.params.armorPiercing.name: Armor piercing
+actions.psi-take-damage.params.ignoreArmor.name: Ignores armor
+actions.psi-take-damage.params.bullets.name: Bullets or impact
+actions.psi-take-damage.results.taken.name: Damage taken
+actions.psi-take-damage.results.shock-failed.name: Shock roll failed
+actions.psi-take-damage.results.absorbed.name: All absorbed
+actions.psi-healed.name: Healed (points of damage)
+actions.psi-healed.params.kind.name: Damage
+actions.psi-healed.params.kind.values.physical.name: Physical
+actions.psi-healed.params.kind.values.psychical.name: Psychic
+actions.psi-healed.params.points.name: Points
+actions.psi-healed.params.stunFirst.name: Stun first
+actions.psi-healed.results.healed.name: Healed
+actions.psi-revived.name: Brought back to life (touch of life)
+actions.psi-revived.results.revived.name: Alive again, unconscious and stabilized
+actions.spark-of-life.name: Spark of life (Physical Resistance, every 10 minutes)
+actions.spark-of-life.results.alive.name: Still alive
+actions.spark-of-life.results.dead.name: Truly dead
+actions.psi-paralyzed.name: Paralyzing touch
+actions.psi-paralyzed.params.on.name: Paralyzed
+actions.psi-paralyzed.results.paralyzed.name: Paralyzed
+actions.psi-paralyzed.results.recovered.name: Paralysis ended
+actions.psi-pain.name: Pain touch (shock roll)
+actions.psi-pain.results.endured.name: Endured
+actions.psi-pain.results.fainted.name: Fainted
+actions.psi-flash.name: Flash (Physical Resistance)
+actions.psi-flash.params.rounds.name: The psion's R (rounds)
+actions.psi-flash.results.resisted.name: Not dazzled
+actions.psi-flash.results.dazzled.name: Dazzled
+actions.psi-sleep.name: Psionic sleep (a round)
+actions.psi-sleep.params.virulence.name: Virulence (the psion's skill / 3)
+actions.psi-sleep.params.bonus.name: Effect bonus
+actions.psi-sleep.results.resisted.name: Resisted
+actions.psi-sleep.results.taken.name: Stun taken
+actions.psi-sleep.results.shock-failed.name: Shock roll failed
+actions.psi-reroll-used.name: Use a time sense reroll
+actions.psi-reroll-used.results.used.name: Used
+actions.psi-take-damage.params.halveArmor.name: 'Called shot: armor halved'
+actions.psi-take-damage.params.halveShock.name: 'Called shot: shock threshold halved'

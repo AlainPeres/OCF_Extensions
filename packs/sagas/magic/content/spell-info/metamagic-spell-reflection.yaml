@@ -4,3 +4,4 @@ fields:
   domain: domains.metamagic
   spell: spells.metamagic-spell-reflection
   difficulty: 2
+  use: reflection

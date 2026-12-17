@@ -4,3 +4,4 @@ fields:
   domain: domains.darkness
   spell: spells.darkness-cold-resistance
   difficulty: 1
+  use: immune-cold

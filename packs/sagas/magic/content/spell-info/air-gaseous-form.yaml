@@ -4,3 +4,4 @@ fields:
   domain: domains.air
   spell: spells.air-gaseous-form
   difficulty: 4
+  use: gaseous

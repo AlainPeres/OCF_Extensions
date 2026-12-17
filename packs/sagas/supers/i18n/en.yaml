@@ -291,3 +291,43 @@ types.package.computed.cost.name: Cost
 types.power.state.group.name: Package
 types.power.state.packageMod.name: Package modifier
 packages.package.name: Package
+types.trait.fields.charm.name: Charm
+fields.supers.transformed.str.name: STR transformed
+fields.supers.transformed.agi.name: AGI transformed
+fields.supers.transformed.end.name: END transformed
+fields.supers.transformed.dex.name: DEX transformed
+fields.supers.transformed.wit.name: WIT transformed
+fields.supers.transformed.wil.name: WIL transformed
+fields.supers.transformed.pre.name: PRE transformed
+fields.supers.transformed.ins.name: INS transformed
+fields.supers.transformRounds.name: Transformation (rounds left)
+fields.supers.blinded.name: Blinded (INS points lost by the sense)
+fields.supers.blindedSense.name: Blinded sense
+fields.supers.blindRounds.name: Blinding (rounds left)
+fields.supers.immobilized.name: Immobilized (the Strength holding)
+actions.hero-transformed.name: Transformed (transformation of the living)
+actions.hero-transformed.params.characteristic.name: Characteristic
+actions.hero-transformed.params.characteristic.values.str.name: Strength
+actions.hero-transformed.params.characteristic.values.agi.name: Agility
+actions.hero-transformed.params.characteristic.values.end.name: Endurance
+actions.hero-transformed.params.characteristic.values.dex.name: Dexterity
+actions.hero-transformed.params.characteristic.values.wit.name: Wit
+actions.hero-transformed.params.characteristic.values.wil.name: Will
+actions.hero-transformed.params.characteristic.values.pre.name: Presence
+actions.hero-transformed.params.characteristic.values.ins.name: Instinct
+actions.hero-transformed.params.points.name: 'Points (+ added, − taken off)'
+actions.hero-transformed.results.transformed.name: Transformed for 15 minutes
+actions.hero-blinded.name: Blinded (Physical Resistance)
+actions.hero-blinded.params.level.name: Blinding level
+actions.hero-blinded.params.sense.name: Sense
+actions.hero-blinded.results.resisted.name: Resisted
+actions.hero-blinded.results.blinded.name: Blinded for 10 minutes
+actions.hero-immobilized.name: Immobilized
+actions.hero-immobilized.params.strength.name: The immobilization's Strength
+actions.hero-immobilized.results.immobilized.name: Immobilized
+actions.break-immobilization.name: Break free (Strength opposition)
+actions.break-immobilization.params.modifier.name: Modifier
+actions.break-immobilization.results.broken-free.name: Freed
+actions.break-immobilization.results.still-immobilized.name: Still held
+actions.hero-take-damage.params.halveArmor.name: 'Called shot: armor halved'
+actions.hero-take-damage.params.halveShock.name: 'Called shot: shock threshold halved'

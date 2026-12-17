@@ -25,16 +25,19 @@ contentTypes:
       # The specialization of a generic skill. A generic skill is taken once per specialization,
       # each copy with its own learning level and cost.
       specialty: { type: string, default: '' }
+      # A bonus to the total from elsewhere (an add-on's advantage: Beauty's +1 Charm), not
+      # bought: it costs no points.
+      bonus: { type: integer, default: 0 }
     actions:
       - use: skill-check
         params:
           characteristic: item.characteristic
-          learning: self.learning
+          learning: self.learning + self.bonus
     computed:
       # Total level = the associated characteristic + the learning level.
       total:
         type: integer
-        formula: '(item.characteristic == @chars.str ? chars.str : item.characteristic == @chars.agi ? chars.agi : item.characteristic == @chars.end ? chars.end : item.characteristic == @chars.dex ? chars.dex : item.characteristic == @chars.wit ? chars.wit : item.characteristic == @chars.wil ? chars.wil : item.characteristic == @chars.pre ? chars.pre : item.characteristic == @chars.ins ? chars.ins : item.characteristic == @sec.cco ? sec.cco : item.characteristic == @sec.rco ? sec.rco : item.characteristic == @sec.spd ? sec.spd : 0) + self.learning'
+        formula: '(item.characteristic == @chars.str ? chars.str : item.characteristic == @chars.agi ? chars.agi : item.characteristic == @chars.end ? chars.end : item.characteristic == @chars.dex ? chars.dex : item.characteristic == @chars.wit ? chars.wit : item.characteristic == @chars.wil ? chars.wil : item.characteristic == @chars.pre ? chars.pre : item.characteristic == @chars.ins ? chars.ins : item.characteristic == @sec.cco ? sec.cco : item.characteristic == @sec.rco ? sec.rco : item.characteristic == @sec.spd ? sec.spd : 0) + self.learning + self.bonus'
       # Qualitative level: 0 incompetent, 1 beginner, 2 amateur, 3 professional, 4 expert, 5 master (21 or more).
       grade:
         type: integer

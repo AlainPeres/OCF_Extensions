@@ -41,16 +41,67 @@ contentTypes:
       proof: { type: boolean, default: false }
       wall: { type: enum, values: [none, wall, rebound, ricochet], default: none }
       nullField: { type: enum, values: [none, all, others], default: none }
+      # What else it does on the sheet (psionics-import.mjs says which effect does what):
+      # shield, mind-shield: a pool of R D6* absorbing physical or psychical damage, until it
+      # gives way (psi-take-damage); ward, ward-laser: an armor of the score against electricity,
+      # radiation and ferromagnetic attacks (and lasers); punch, grapple, throw: an attack at the
+      # score (defended at -I); fists-4, fists-6, flower-fists, living-laser: lasting, unarmed
+      # attacks (psi-strike); prowess, union, unity, sensing, pattern, senses: the score for other
+      # rolls, or +II (psi-assisted-roll); transfer: damage moved onto the psion; heal-mind: R D6*
+      # of psychic damage healed; cure: a poison or a disease removed against its virulence;
+      # hibernation: +5 a degree on the TU before asphyxia; learn-1 to learn-3: N to 3N learning
+      # points; time-sense: R rerolls within 10 rounds; psychonavigation: the prior knowledge's
+      # modifier; simulacrum: -I per simulacrum already made.
+      use:
+        type: enum
+        default: none
+        values:
+          [
+            none,
+            shield,
+            mind-shield,
+            ward,
+            ward-laser,
+            punch,
+            grapple,
+            throw,
+            fists-4,
+            fists-6,
+            flower-fists,
+            living-laser,
+            prowess,
+            union,
+            unity,
+            senses,
+            sensing,
+            pattern,
+            transfer,
+            heal-mind,
+            cure,
+            hibernation,
+            learn-1,
+            learn-2,
+            learn-3,
+            time-sense,
+            psychonavigation,
+            simulacrum,
+          ]
     # A copy is a lasting effect (section 2.3): its degree R, the score it was activated at (its
     # range and duration on the TU), the variant used, and the rounds (3 s) left of its duration
-    # on the TU; 0 for an effect kept active while the psion concentrates instead.
+    # on the TU; 0 for an effect kept active while the psion concentrates instead. A shield's pool
+    # is what it can still absorb.
     state:
       degree: { type: integer, default: 0 }
       score: { type: integer, default: 0 }
       variant: { type: enum, values: [individual, multiple, area], default: individual }
       rounds: { type: integer, default: 0, min: 0 }
+      pool: { type: integer, default: 0, min: 0 }
     actions:
       - use: end-psi-effect
+      - use: psi-strike
+        available: "item.use in ['fists-4', 'fists-6', 'flower-fists', 'living-laser']"
+      - use: psi-assisted-roll
+        available: "item.use in ['prowess', 'union', 'unity', 'senses', 'sensing', 'pattern']"
 
 constraints:
   # On unconsciousness, death or confusion, the active effects end (section 2.3).
@@ -86,6 +137,26 @@ fields:
   # The creation points spent buying powers (5 or 10 each); after the creation, a power is paid
   # with experience points.
   psi.purchase: { type: integer, input: true, default: 0, min: 0 }
+  # What the shields still absorb, physical and psychical, and the armor of a ward (its score).
+  psi.shield:
+    type: integer
+    formula: "sumCopies(copy.state.pool, copy.type == 'psiEffect' && copy.fields.use == 'shield')"
+  psi.mindShield:
+    type: integer
+    formula: "sumCopies(copy.state.pool, copy.type == 'psiEffect' && copy.fields.use == 'mind-shield')"
+  psi.ward:
+    type: integer
+    formula: "maxCopies(copy.state.score, copy.type == 'psiEffect' && copy.fields.use in ['ward', 'ward-laser'])"
+  psi.wardLaser:
+    type: boolean
+    formula: "countCopies(copy.type == 'psiEffect' && copy.fields.use == 'ward-laser') > 0"
+  # A paralyzing touch not resisted: -I to any physical action, until the referee ends it.
+  psi.paralyzed: { type: boolean, input: true, default: false }
+  # Dazzled by a Flash: these rounds left.
+  psi.dazzled: { type: integer, input: true, default: 0, min: 0 }
+  # Time sense: the rerolls left, and the rounds left to use them.
+  psi.rerolls: { type: integer, input: true, default: 0, min: 0 }
+  psi.rerollRounds: { type: integer, input: true, default: 0, min: 0 }
 
 effects:
   # Powers bought at creation count among the points spent.
@@ -194,6 +265,16 @@ actions:
       # (sustain), or for its duration on the TU at the score (+5 a shift), counted in rounds.
       sustain: { type: boolean, default: false }
       timed: { type: boolean, default: false }
+      # Psychonavigation: what was known of the subject (no information -IV, incomplete -II,
+      # recent 0, recent and detailed +II).
+      prior: { type: enum, values: [none, incomplete, recent, detailed], default: recent }
+      # A simulacrum: those already made (-I each).
+      simulacra: { type: integer, default: 0, min: 0 }
+      # Pure body, cure poison or disease: the virulence to beat.
+      virulence: { type: integer, default: 0, min: 0 }
+      # Healing: the damage moved onto the psion (0: as much as the dice allow), as stun.
+      transfer: { type: integer, default: 0, min: 0 }
+      transferStun: { type: boolean, default: true }
     results: [works, no-effect, backlash, too-hard]
     steps:
       - id: effect
@@ -227,6 +308,18 @@ actions:
                 (params.precise ? min(steps.effect.item.modifier, 0) - 1 : steps.effect.item.modifier)
                   - (params.variant == 'individual' ? 0 : 1) - params.shifts + (params.focus ? 1 : 0)
                   + params.modifier - (params.nullField || psi.inNullField ? 2 : 0)
+                  + (steps.effect.item.use == 'psychonavigation' ? [-4, -2, 0, 2][indexOf(['none', 'incomplete', 'recent', 'detailed'], params.prior)] : 0)
+                  - (steps.effect.item.use == 'simulacrum' ? params.simulacra : 0)
+      # The effect bonus on the TU line of the score (a strength's damage bonus).
+      - id: tu
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              tuBonus: >-
+                flags.score <= 0 ? -10 : flags.score >= 40 ? 90 + 5 * (flags.score - 40)
+                  : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][flags.score]
+              lasting: "steps.effect.item.use in ['shield', 'mind-shield', 'ward', 'ward-laser', 'fists-4', 'fists-6', 'flower-fists', 'living-laser', 'prowess', 'union', 'unity', 'senses', 'sensing', 'pattern']"
       - id: tooHard
         kind: outcome
         when: flags.modifier < -2
@@ -290,9 +383,88 @@ actions:
           - type: adjust
             field: sagas-core:stun.physical
             by: -min(stun.physical, max(0, flags.healed - injury.physical))
+      # Kinetic armor or field, clear mind: a pool of R D6* that absorbs damage until it gives way.
+      - id: pool
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use in ['shield', 'mind-shield']"
+        parts:
+          - dice: '(steps.roll.bandValue)d6!'
+      # Mind punch or throw: a blunt physical attack of degree R at the score, its damage the
+      # degree's dice (bare hands' DMAX 2) and the score's effect bonus on the TU, as a strength.
+      - id: strike
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use in ['punch', 'throw']"
+        parts:
+          - dice: '(min(steps.roll.bandValue, 2))d6!'
+          - value: flags.tuBonus
+      # Healing: up to R D6* of a touched subject's stun or injuries moved onto the psion.
+      - id: transferDice
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'transfer'"
+        parts:
+          - dice: '(steps.roll.bandValue)d6!'
+      - id: moved
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              moved: >-
+                has(steps.transferDice)
+                  ? (params.transfer > 0 ? min(params.transfer, steps.transferDice.total) : steps.transferDice.total) : 0
+      - id: takeOn
+        kind: action
+        when: flags.moved > 0
+        use: take-damage
+        params:
+          kind: "'physical'"
+          amount: flags.moved
+          stun: params.transferStun
+          ignoreArmor: true
+      # Heal the mind: R D6* of the subject's psychic damage, stun first.
+      - id: mindHeal
+        kind: roll
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'heal-mind'"
+        parts:
+          - dice: '(steps.roll.bandValue)d6!'
+      # Pure body, cure poison or disease: R against a roll under the virulence (an opposition).
+      - id: virulence
+        kind: action
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'cure'"
+        use: degree-roll
+        params: { score: params.virulence }
+      # Fast learning: N, 2N or 3N learning points, here experience points to spend.
+      - id: learning
+        kind: changes
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use in ['learn-1', 'learn-2', 'learn-3']"
+        changes:
+          - type: adjust
+            field: sagas-core:xp.current
+            by: "steps.roll.bandValue * (steps.effect.item.use == 'learn-3' ? 3 : steps.effect.item.use == 'learn-2' ? 2 : 1)"
+      # Time sense: R rerolls within the next 10 rounds; a new use resets them.
+      - id: rerolls
+        kind: changes
+        when: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'time-sense'"
+        changes:
+          - { type: set, field: psi.rerolls, value: steps.roll.bandValue }
+          - { type: set, field: psi.rerollRounds, value: 10 }
+      # A lasting effect: kept while the psion concentrates, or for its duration on the TU (a
+      # kinetic armor or field and a clear mind by default), a living laser for R rounds; the
+      # effects that only last are kept by concentration when nothing else is said.
+      - id: lasts
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              kept: (params.sustain || params.timed || flags.lasting) && steps.roll.bandValue >= 1
+              rounds: >-
+                steps.effect.item.use == 'living-laser' ? steps.roll.bandValue
+                  : params.sustain ? 0
+                  : params.timed || steps.effect.item.use in ['shield', 'mind-shield']
+                  ? floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][min(40, max(0, flags.score + 5 * params.shifts))] + 2) / 3)
+                  : 0
       - id: keep
         kind: changes
-        when: (params.sustain || params.timed) && steps.roll.bandValue >= 1
+        when: flags.kept
         changes:
           - type: addItem
             entry:
@@ -301,15 +473,15 @@ actions:
                 degree: steps.roll.bandValue
                 score: flags.score
                 variant: params.variant
-                rounds: >-
-                  params.sustain ? 0
-                    : floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][min(40, max(0, flags.score + 5 * params.shifts))] + 2) / 3)
+                pool: 'has(steps.pool) ? steps.pool.total : 0'
+                rounds: flags.rounds
       - id: result
         kind: outcome
         result: steps.roll.band
         data:
-          sustained: params.sustain && steps.roll.bandValue >= 1
-          timed: '!params.sustain && params.timed && steps.roll.bandValue >= 1'
+          sustained: flags.kept && flags.rounds == 0
+          timed: flags.kept && flags.rounds > 0
+          rounds: 'flags.kept ? flags.rounds : 0'
           degree: steps.roll.bandValue
           score: flags.score
           modifier: flags.modifier
@@ -317,6 +489,15 @@ actions:
           backlash: 'has(steps.backlash) ? steps.backlash.total : 0'
           healed: flags.healed
           nullField: params.nullField || psi.inNullField
+          pool: 'has(steps.pool) ? steps.pool.total : 0'
+          strike: 'has(steps.strike) ? max(0, steps.strike.total) * (params.precise ? 2 : 1) : 0'
+          grappleStrength: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'grapple' ? flags.score : 0"
+          transferred: flags.moved
+          mindHealed: 'has(steps.mindHeal) ? steps.mindHeal.total : 0'
+          cured: 'has(steps.virulence) ? steps.roll.bandValue > steps.virulence.data.degree : false'
+          breathShift: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'hibernation' ? 5 * steps.roll.bandValue : 0"
+          learningPoints: "steps.roll.bandValue >= 1 && steps.effect.item.use in ['learn-1', 'learn-2', 'learn-3'] ? steps.roll.bandValue * (steps.effect.item.use == 'learn-3' ? 3 : steps.effect.item.use == 'learn-2' ? 2 : 1) : 0"
+          rerolls: "steps.roll.bandValue >= 1 && steps.effect.item.use == 'time-sense' ? steps.roll.bandValue : 0"
 
   # An active effect ends: the psion stops concentrating on it.
   - id: end-psi-effect
@@ -363,7 +544,7 @@ actions:
   # end; those kept by concentration go on.
   - id: psi-rounds-pass
     tags: [psi]
-    available: psi.active > 0 || psi.dazed > 0
+    available: psi.active > 0 || psi.dazed > 0 || psi.dazzled > 0 || psi.rerollRounds > 0
     params:
       rounds: { type: integer, default: 1, min: 1 }
     results: [passed]
@@ -393,6 +574,9 @@ actions:
             field: sagas-core:injury.physical
             by: -min(injury.physical, max(0, flags.regen - stun.physical))
           - { type: adjust, field: psi.dazed, by: '-min(psi.dazed, params.rounds)' }
+          - { type: adjust, field: psi.dazzled, by: '-min(psi.dazzled, params.rounds)' }
+          - { type: adjust, field: psi.rerollRounds, by: '-min(psi.rerollRounds, params.rounds)' }
+          - { type: set, when: psi.rerollRounds <= params.rounds, field: psi.rerolls, value: 0 }
           - type: removeItem
             copies: { type: psiEffect, where: self.rounds > 0 && self.rounds <= params.rounds }
           - type: adjustState
@@ -588,3 +772,372 @@ actions:
           score: flags.score
           modifier: flags.modifier
           backlash: 'has(steps.backlash) ? steps.backlash.total : 0'
+
+  # A lasting strike (section 5.3, 5.4), an unarmed attack while the effect lasts. Iron, diamond
+  # and flower fists: rolled at the power's score instead of Close Combat, the damage the
+  # degree's dice within a DMAX of 4 (iron) or 6, plus the score's effect bonus on the TU instead
+  # of Strength's; flower fists ignore armor and are defended at -I. A living laser: Brawling
+  # (Close Combat), no DMAX, Strength's bonus, armor piercing 3.
+  - id: psi-strike
+    tags: [check, combat, psi]
+    params:
+      modifier: { type: integer, default: 0 }
+    results: { bands: degree }
+    steps:
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              laser: "item.use == 'living-laser'"
+              score: "item.use == 'living-laser' ? sec.cco + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.brawling) : self.score"
+              dmax: "item.use == 'fists-4' ? 4 : item.use == 'living-laser' ? 0 : 6"
+      - id: roll
+        kind: action
+        use: degree-roll
+        params: { score: flags.score, modifier: params.modifier }
+      - id: bonus
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              bonus: >-
+                flags.laser ? bonus.str
+                  : self.score <= 0 ? -10 : self.score >= 40 ? 90 + 5 * (self.score - 40)
+                  : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][self.score]
+              dice: 'flags.dmax > 0 ? min(steps.roll.data.degree, flags.dmax) : steps.roll.data.degree'
+      - id: damage
+        kind: roll
+        tags: [damage]
+        when: steps.roll.data.degree >= 1
+        parts:
+          - dice: '(flags.dice)d6!'
+          - value: flags.bonus
+      - id: result
+        kind: outcome
+        result: steps.roll.result
+        data:
+          degree: steps.roll.data.degree
+          damage: 'has(steps.damage) ? max(0, steps.damage.total) : 0'
+          armorPiercing: 'flags.laser ? 3 : 0'
+          ignoresArmor: "item.use == 'flower-fists'"
+          defenseAt: "item.use == 'flower-fists' ? -1 : 0"
+
+  # A roll with an effect of Unity of Mind or Psychometry while it lasts: prowess, the score
+  # instead of Strength; union of mind, the score for a skill based on Strength, Agility,
+  # Dexterity or Speed (unity: +I besides); sharpened senses, +II to a roll involving perception;
+  # sensing the pattern's disturbance, the score instead of Perception (one with the pattern:
+  # +II besides).
+  - id: psi-assisted-roll
+    tags: [check, psi]
+    params:
+      modifier: { type: integer, default: 0 }
+    results: { bands: degree }
+    steps:
+      - id: skill
+        kind: choice
+        when: "item.use in ['union', 'unity', 'senses']"
+        options:
+          copies:
+            type: sagas-core:skill
+            where: >-
+              action.item.use == 'senses'
+                || item.characteristic in [@chars.str, @chars.agi, @chars.dex, @sec.spd]
+        recommend: options[0]
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              score: >-
+                item.use != 'senses' ? self.score
+                  : steps.skill.self.learning + (steps.skill.item.characteristic == @chars.str ? chars.str
+                    : steps.skill.item.characteristic == @chars.agi ? chars.agi : steps.skill.item.characteristic == @chars.end ? chars.end
+                    : steps.skill.item.characteristic == @chars.dex ? chars.dex : steps.skill.item.characteristic == @chars.wit ? chars.wit
+                    : steps.skill.item.characteristic == @chars.wil ? chars.wil : steps.skill.item.characteristic == @chars.pre ? chars.pre
+                    : steps.skill.item.characteristic == @chars.ins ? chars.ins : steps.skill.item.characteristic == @sec.cco ? sec.cco
+                    : steps.skill.item.characteristic == @sec.rco ? sec.rco : sec.spd)
+              bonus: "item.use in ['senses', 'pattern'] ? 2 : item.use == 'unity' ? 1 : 0"
+      - id: roll
+        kind: action
+        use: degree-roll
+        params: { score: flags.score, modifier: params.modifier + flags.bonus }
+      - id: result
+        kind: outcome
+        result: steps.roll.result
+        data:
+          degree: steps.roll.data.degree
+          score: flags.score
+          strengthBonus: >-
+            item.use == 'prowess'
+              ? (self.score <= 0 ? -10 : self.score >= 40 ? 90 + 5 * (self.score - 40)
+                : [-10, -8, -6, -4, -2, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 12, 15, 18, 21, 24, 27, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85][self.score])
+              : 0
+
+  # Damage taken by a psion with a lasting protection: an electromagnetic armor (or field: lasers
+  # too) takes its score off electricity, ionizing radiation and ferromagnetic attacks; then a
+  # kinetic armor or field (physical) or a clear mind (psychical) absorbs what its pool still can,
+  # and gives way when it is empty; sagas-core's take-damage deals the rest.
+  - id: psi-take-damage
+    tags: [health, psi]
+    available: psi.shield > 0 || psi.mindShield > 0 || psi.ward > 0
+    params:
+      kind: { type: enum, values: [physical, psychical] }
+      amount: { type: integer, min: 0 }
+      against: { type: enum, values: [other, electric, ferromagnetic, laser], default: other }
+      stun: { type: boolean, default: false }
+      armorPiercing: { type: integer, default: 0, min: 0 }
+      ignoreArmor: { type: boolean, default: false }
+      bullets: { type: boolean, default: false }
+      halveArmor: { type: boolean, default: false }
+      halveShock: { type: boolean, default: false }
+    results: [taken, shock-failed, absorbed]
+    steps:
+      - id: ward
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ward: >-
+                params.kind == 'physical'
+                  && (params.against in ['electric', 'ferromagnetic'] || (params.against == 'laser' && psi.wardLaser))
+                  ? min(params.amount, psi.ward) : 0
+      - id: shield
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              use: "params.kind == 'physical' ? 'shield' : 'mind-shield'"
+              absorbed: "min(params.amount - flags.ward, params.kind == 'physical' ? psi.shield : psi.mindShield)"
+      - id: wear
+        kind: changes
+        when: flags.absorbed > 0
+        changes:
+          - type: removeItem
+            copies:
+              { type: psiEffect, where: 'item.use == flags.use && self.pool <= flags.absorbed' }
+          - type: adjustState
+            copies:
+              { type: psiEffect, where: 'item.use == flags.use && self.pool > flags.absorbed' }
+            key: pool
+            by: -flags.absorbed
+      - id: rest
+        kind: branch
+        cases:
+          - when: true
+            flags: { rest: params.amount - flags.ward - flags.absorbed }
+      - id: deal
+        kind: action
+        when: flags.rest > 0
+        use: take-damage
+        params:
+          kind: params.kind
+          amount: flags.rest
+          stun: params.stun
+          armorPiercing: params.armorPiercing
+          ignoreArmor: params.ignoreArmor
+          bullets: params.bullets
+          halveArmor: params.halveArmor
+          halveShock: params.halveShock
+      - id: result
+        kind: outcome
+        result: "has(steps.deal) ? steps.deal.result : 'absorbed'"
+        data:
+          ward: flags.ward
+          absorbed: flags.absorbed
+          rest: flags.rest
+
+  # Healed by a psion (healing touch: a point a round; heal the mind: R D6* of psychic damage,
+  # stun first) or by any other healing that gives points: stun first, or injuries first.
+  - id: psi-healed
+    tags: [health, psi]
+    params:
+      kind: { type: enum, values: [physical, psychical], default: physical }
+      points: { type: integer, default: 1, min: 1 }
+      stunFirst: { type: boolean, default: true }
+    results: [healed]
+    steps:
+      - id: split
+        kind: branch
+        cases:
+          - when: "params.kind == 'physical'"
+            flags:
+              first: 'params.stunFirst ? min(stun.physical, params.points) : min(injury.physical, params.points)'
+              second: 'params.stunFirst ? min(injury.physical, params.points - min(stun.physical, params.points)) : min(stun.physical, params.points - min(injury.physical, params.points))'
+          - when: true
+            flags:
+              first: 'params.stunFirst ? min(stun.psychical, params.points) : min(injury.psychical, params.points)'
+              second: 'params.stunFirst ? min(injury.psychical, params.points - min(stun.psychical, params.points)) : min(stun.psychical, params.points - min(injury.psychical, params.points))'
+      - id: heal
+        kind: changes
+        changes:
+          - type: adjust
+            when: "params.kind == 'physical'"
+            field: sagas-core:stun.physical
+            by: '-(params.stunFirst ? flags.first : flags.second)'
+          - type: adjust
+            when: "params.kind == 'physical'"
+            field: sagas-core:injury.physical
+            by: '-(params.stunFirst ? flags.second : flags.first)'
+          - type: adjust
+            when: "params.kind == 'psychical'"
+            field: sagas-core:stun.psychical
+            by: '-(params.stunFirst ? flags.first : flags.second)'
+          - type: adjust
+            when: "params.kind == 'psychical'"
+            field: sagas-core:injury.psychical
+            by: '-(params.stunFirst ? flags.second : flags.first)'
+      - id: result
+        kind: outcome
+        result: "'healed'"
+        data: { healed: flags.first + flags.second }
+
+  # Brought back by a touch of life (dead no longer than the duration on the TU): alive again,
+  # just short of the death threshold, unconscious and stabilized.
+  - id: psi-revived
+    tags: [health, psi]
+    available: state.dead
+    results: [revived]
+    steps:
+      - id: back
+        kind: changes
+        changes:
+          - { type: set, field: sagas-core:injury.physical, value: hp.physical.max + chars.end - 1 }
+          - { type: set, field: sagas-core:state.stabilized, value: true }
+      - { id: result, kind: outcome, result: "'revived'" }
+
+  # Spark of life (Purity of Body): a psion who dies rolls Physical Resistance to stay alive,
+  # again every 10 minutes; a failure, and they are truly dead.
+  - id: spark-of-life
+    tags: [health, psi]
+    available: state.dead && countCopies(copy.item == @psi-powers.purity-of-body) > 0
+    results: [alive, dead]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          score: 'chars.end + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.physical-resistance)'
+      - id: back
+        kind: changes
+        when: steps.roll.data.degree >= 1
+        changes:
+          - { type: set, field: sagas-core:injury.physical, value: hp.physical.max + chars.end - 1 }
+          - { type: set, field: sagas-core:state.stabilized, value: true }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 ? 'alive' : 'dead'"
+        data: { degree: steps.roll.data.degree }
+
+  # A paralyzing touch (Way of Death): -I to any physical action; the referee ends it.
+  - id: psi-paralyzed
+    tags: [health, psi]
+    params:
+      on: { type: boolean, default: true }
+    results: [paralyzed, recovered]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: psi.paralyzed, value: params.on }
+      - { id: result, kind: outcome, result: "params.on ? 'paralyzed' : 'recovered'" }
+
+  # A pain touch (Way of Death): a shock roll (Endurance); a degree of 0 faints.
+  - id: psi-pain
+    tags: [health, psi]
+    results: [endured, fainted]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params: { score: chars.end }
+      - id: faint
+        kind: changes
+        when: steps.roll.data.degree < 1
+        changes:
+          - { type: set, field: sagas-core:state.fainted, value: true }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 ? 'endured' : 'fainted'"
+        data: { degree: steps.roll.data.degree }
+
+  # A flash (Photomanipulation), seen within its radius: a Physical Resistance roll, or dazzled
+  # for N rounds (the psion's R).
+  - id: psi-flash
+    tags: [health, psi]
+    params:
+      rounds: { type: integer, default: 1, min: 1 }
+    results: [resisted, dazzled]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          score: 'chars.end + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.physical-resistance)'
+      - id: dazzle
+        kind: changes
+        when: steps.roll.data.degree < 1
+        changes:
+          - { type: set, field: psi.dazzled, value: 'max(psi.dazzled, params.rounds)' }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 ? 'resisted' : 'dazzled'"
+        data: { degree: steps.roll.data.degree, rounds: params.rounds }
+
+  # Sleep (The Dream Walker): a "poison" of virulence the psion's skill / 3, once a round,
+  # opposed by Mental Resistance; not resisted, 1D6* + the effect bonus of stun. It stops when
+  # the target falls unconscious.
+  - id: psi-sleep
+    tags: [health, psi]
+    params:
+      virulence: { type: integer, min: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [resisted, taken, shock-failed]
+    steps:
+      - id: mine
+        kind: action
+        use: degree-roll
+        params:
+          score: 'chars.wil + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.mental-resistance)'
+      - id: theirs
+        kind: action
+        use: degree-roll
+        params: { score: params.virulence }
+      - id: dice
+        kind: roll
+        tags: [damage]
+        when: steps.mine.data.degree < 1 || steps.mine.data.degree <= steps.theirs.data.degree
+        parts:
+          - dice: 1d6!
+          - value: params.bonus
+      - id: hurt
+        kind: action
+        when: has(steps.dice)
+        use: take-damage
+        params:
+          kind: "'physical'"
+          amount: max(0, steps.dice.total)
+          stun: true
+          ignoreArmor: true
+      - id: result
+        kind: outcome
+        result: "has(steps.hurt) ? steps.hurt.result : 'resisted'"
+        data:
+          degree: steps.mine.data.degree
+          virulenceDegree: steps.theirs.data.degree
+          stun: 'has(steps.dice) ? max(0, steps.dice.total) : 0'
+
+  # Time sense: a reroll used.
+  - id: psi-reroll-used
+    tags: [psi]
+    available: psi.rerolls > 0
+    results: [used]
+    steps:
+      - id: use
+        kind: changes
+        changes:
+          - { type: adjust, field: psi.rerolls, by: -1 }
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data: { left: psi.rerolls - 1 }

@@ -3,3 +3,4 @@ type: trait
 fields:
   kind: advantage
   price: 5
+  charm: 1

@@ -186,6 +186,8 @@ contentTypes:
       normal: { type: boolean, default: false }
       repeatable: { type: boolean, default: false }
       skills: { type: set, of: skill, default: [] }
+      # Beauty +1, Ugliness -1: added to the Charm skill's bonus while the trait is held.
+      charm: { type: integer, default: 0 }
     state:
       price: { type: integer, default: 0, min: 0 }
       specialty: { type: string, default: '' }
@@ -278,6 +280,23 @@ fields:
   supers.drained.pre: { type: integer, input: true, default: 0, min: 0 }
   supers.drained.ins: { type: integer, input: true, default: 0, min: 0 }
   supers.drainRounds: { type: integer, input: true, default: 0, min: 0 }
+  # Transformation of the living: points of each characteristic added or taken off for 15
+  # minutes (the rounds left, from the last).
+  supers.transformed.str: { type: integer, input: true, default: 0 }
+  supers.transformed.agi: { type: integer, input: true, default: 0 }
+  supers.transformed.end: { type: integer, input: true, default: 0 }
+  supers.transformed.dex: { type: integer, input: true, default: 0 }
+  supers.transformed.wit: { type: integer, input: true, default: 0 }
+  supers.transformed.wil: { type: integer, input: true, default: 0 }
+  supers.transformed.pre: { type: integer, input: true, default: 0 }
+  supers.transformed.ins: { type: integer, input: true, default: 0 }
+  supers.transformRounds: { type: integer, input: true, default: 0, min: 0 }
+  # Blinding: the INS points a sense lost (for that sense's rolls only), for 10 minutes.
+  supers.blinded: { type: integer, input: true, default: 0, min: 0 }
+  supers.blindedSense: { type: string, input: true, default: '' }
+  supers.blindRounds: { type: integer, input: true, default: 0, min: 0 }
+  # Immobilization: the Strength holding the hero, to beat with a Strength opposition.
+  supers.immobilized: { type: integer, input: true, default: 0, min: 0 }
   # Extra limbs: one more attack each (combat with several weapons, without penalty).
   supers.extraAttacks:
     {
@@ -312,6 +331,14 @@ effects:
   - { target: sagas-core:chars.wil, op: add, value: -supers.drained.wil }
   - { target: sagas-core:chars.pre, op: add, value: -supers.drained.pre }
   - { target: sagas-core:chars.ins, op: add, value: -supers.drained.ins }
+  - { target: sagas-core:chars.str, op: add, value: supers.transformed.str }
+  - { target: sagas-core:chars.agi, op: add, value: supers.transformed.agi }
+  - { target: sagas-core:chars.end, op: add, value: supers.transformed.end }
+  - { target: sagas-core:chars.dex, op: add, value: supers.transformed.dex }
+  - { target: sagas-core:chars.wit, op: add, value: supers.transformed.wit }
+  - { target: sagas-core:chars.wil, op: add, value: supers.transformed.wil }
+  - { target: sagas-core:chars.pre, op: add, value: supers.transformed.pre }
+  - { target: sagas-core:chars.ins, op: add, value: supers.transformed.ins }
 
 actions:
   # A power at an intensity and a modifier: the hero's points while the character is being
@@ -585,6 +612,11 @@ actions:
                 secondary: params.secondary
                 limit: params.limit
                 specialty: params.specialty
+          - type: adjustState
+            when: steps.trait.item.charm != 0
+            copies: { type: sagas-core:skill, where: item.id == @sagas-core:skills.charm }
+            key: bonus
+            by: steps.trait.item.charm
       - id: result
         kind: outcome
         result: "'taken'"
@@ -602,6 +634,11 @@ actions:
         recommend: options[0]
         changes:
           - { type: removeItem, entry: picked }
+          - type: adjustState
+            when: picked.item.charm != 0
+            copies: { type: sagas-core:skill, where: item.id == @sagas-core:skills.charm }
+            key: bonus
+            by: -picked.item.charm
       - id: result
         kind: outcome
         result: "'dropped'"
@@ -869,6 +906,8 @@ actions:
       armorPiercing: { type: integer, default: 0, min: 0 }
       ignoreArmor: { type: boolean, default: false }
       bullets: { type: boolean, default: false }
+      halveArmor: { type: boolean, default: false }
+      halveShock: { type: boolean, default: false }
       # A close combat attack (the force field doesn't protect), a mental attack (mental armor).
       melee: { type: boolean, default: false }
       mental: { type: boolean, default: false }
@@ -934,6 +973,8 @@ actions:
           armorPiercing: params.armorPiercing
           ignoreArmor: params.ignoreArmor
           bullets: params.bullets
+          halveArmor: params.halveArmor
+          halveShock: params.halveShock
       - id: result
         kind: outcome
         result: "flags.rest > 0 ? steps.take.result : 'protected'"
@@ -1028,6 +1069,75 @@ actions:
             when: supers.drainRounds > 0
             field: supers.drainRounds
             value: max(0, supers.drainRounds - params.rounds)
+          # A transformation of the living and a blinding run out too.
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.str,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.agi,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.end,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.dex,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.wit,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.wil,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.pre,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.transformRounds > 0 && supers.transformRounds <= params.rounds,
+              field: supers.transformed.ins,
+              value: 0,
+            }
+          - type: set
+            when: supers.transformRounds > 0
+            field: supers.transformRounds
+            value: max(0, supers.transformRounds - params.rounds)
+          - {
+              type: set,
+              when: supers.blindRounds > 0 && supers.blindRounds <= params.rounds,
+              field: supers.blinded,
+              value: 0,
+            }
+          - {
+              type: set,
+              when: supers.blindRounds > 0 && supers.blindRounds <= params.rounds,
+              field: supers.blindedSense,
+              value: "''",
+            }
+          - type: set
+            when: supers.blindRounds > 0
+            field: supers.blindRounds
+            value: max(0, supers.blindRounds - params.rounds)
       - id: result
         kind: outcome
         result: "'passed'"
@@ -1137,3 +1247,102 @@ actions:
         kind: outcome
         result: "'regenerated'"
         data: { points: params.points }
+
+  # Transformed by a hero's transformation of the living (a contact attack at INS against
+  # Physical Resistance, hit): points of a characteristic added or taken off for 15 minutes (300
+  # rounds, from the last), given back by supers-rounds-pass. It doesn't add up on one creature:
+  # a new one replaces the last on that characteristic.
+  - id: hero-transformed
+    tags: [health]
+    params:
+      characteristic: { type: enum, values: [str, agi, end, dex, wit, wil, pre, ins] }
+      points: { type: integer }
+    results: [transformed]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - type: set
+            field:
+              { formula: "fieldId('supers.transformed.{characteristic}', params.characteristic)" }
+            value: params.points
+          - { type: set, field: supers.transformRounds, value: 300 }
+      - id: result
+        kind: outcome
+        result: "'transformed'"
+        data: { characteristic: params.characteristic, points: params.points }
+
+  # Blinded by a hero's blinding (a ranged attack, hit): its level is the virulence of a disease
+  # that works one period, resisted with Physical Resistance; not resisted, the sense loses that
+  # many INS points, for its rolls only, for 10 minutes (200 rounds).
+  - id: hero-blinded
+    tags: [health]
+    params:
+      level: { type: integer, min: 0 }
+      sense: { type: string, default: 'sight' }
+    results: [resisted, blinded]
+    steps:
+      - id: mine
+        kind: action
+        use: degree-roll
+        params:
+          score: 'chars.end + sumCopies(copy.state.learning, copy.item == @sagas-core:skills.physical-resistance)'
+      - id: theirs
+        kind: action
+        use: degree-roll
+        params: { score: params.level }
+      - id: blind
+        kind: changes
+        when: steps.mine.data.degree < 1 || steps.mine.data.degree <= steps.theirs.data.degree
+        changes:
+          - { type: set, field: supers.blinded, value: params.level }
+          - { type: set, field: supers.blindedSense, value: params.sense }
+          - { type: set, field: supers.blindRounds, value: 200 }
+      - id: result
+        kind: outcome
+        result: "steps.mine.data.degree >= 1 && steps.mine.data.degree > steps.theirs.data.degree ? 'resisted' : 'blinded'"
+        data:
+          degree: steps.mine.data.degree
+          levelDegree: steps.theirs.data.degree
+          points: params.level
+
+  # Immobilized by a hero's immobilization (a ranged attack, hit): held by its Strength (the
+  # units); a Strength opposition won frees the hero.
+  - id: hero-immobilized
+    tags: [health]
+    params:
+      strength: { type: integer, min: 0 }
+    results: [immobilized]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: supers.immobilized, value: params.strength }
+      - id: result
+        kind: outcome
+        result: "'immobilized'"
+        data: { strength: params.strength }
+  - id: break-immobilization
+    tags: [check]
+    available: supers.immobilized > 0
+    params:
+      modifier: { type: integer, default: 0 }
+    results: [broken-free, still-immobilized]
+    steps:
+      - id: mine
+        kind: action
+        use: degree-roll
+        params: { score: chars.str, modifier: params.modifier }
+      - id: theirs
+        kind: action
+        use: degree-roll
+        params: { score: supers.immobilized }
+      - id: free
+        kind: changes
+        when: steps.mine.data.degree >= 1 && steps.mine.data.degree > steps.theirs.data.degree
+        changes:
+          - { type: set, field: supers.immobilized, value: 0 }
+      - id: result
+        kind: outcome
+        result: "steps.mine.data.degree >= 1 && steps.mine.data.degree > steps.theirs.data.degree ? 'broken-free' : 'still-immobilized'"
+        data: { degree: steps.mine.data.degree, opponentDegree: steps.theirs.data.degree }

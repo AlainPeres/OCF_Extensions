@@ -6,3 +6,4 @@ fields:
   difficulty: 2
   damage: intensity
   dmax: 4
+  use: needles

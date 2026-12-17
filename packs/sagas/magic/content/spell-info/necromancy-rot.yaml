@@ -5,3 +5,4 @@ fields:
   spell: spells.necromancy-rot
   difficulty: 3
   resistance: physical
+  use: rot

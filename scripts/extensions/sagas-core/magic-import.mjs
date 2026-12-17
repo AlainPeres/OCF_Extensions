@@ -45,8 +45,8 @@ const DOMAINS = [
 // psychical. resistance: what the target resists it with (Mental or Physical Resistance).
 const PLAY = {
   'fire-fireball': { damage: 'intensity' },
-  'water-water-jet': { damage: 'intensity' },
-  'water-ice-projectiles': { damage: 'intensity' },
+  'water-water-jet': { damage: 'intensity', use: 'knockback' },
+  'water-ice-projectiles': { damage: 'intensity', use: 'needles' },
   'earth-stone-projectile': { damage: 'intensity' },
   'earth-dust-projectile': { damage: 'intensity' },
   'air-lightning-bolt': { damage: 'intensity' },
@@ -60,7 +60,7 @@ const PLAY = {
   'necromancy-death-touch': { damage: 'fixed', bonus: 6, dmax: 4, kind: 'both' },
   'necromancy-fear': { resistance: 'mental' },
   'necromancy-magical-death': { damage: 'fixed', bonus: 21, dmax: 4, resistance: 'mental' },
-  'necromancy-rot': { resistance: 'physical' },
+  'necromancy-rot': { resistance: 'physical', use: 'rot' },
   'necromancy-wound': { resistance: 'physical' },
   'necromancy-disease': { resistance: 'physical' },
   'necromancy-curse': { resistance: 'mental' },
@@ -83,7 +83,7 @@ const PLAY = {
   'transformation-polymorph-other-into-animal': { resistance: 'physical' },
   'transformation-polymorph-other-into-monster': { resistance: 'physical' },
   'transformation-polymorph-other-into-object': { resistance: 'physical' },
-  'fire-fire-body': { armor: 15 },
+  'fire-fire-body': { armor: 15, use: 'immune-fire' },
   'fire-fire-armor': { reflects: true },
   'darkness-cold-armor': { reflects: true },
   'fire-fire-blade': { weapon: 'magic-fire-blade' },
@@ -98,13 +98,29 @@ const PLAY = {
   'transformation-personal-shapeshifting-into-anything': { shapeshift: true },
   'illusion-materialization': { creature: true },
   'illusion-permanent-materialization': { creature: true },
-  'water-water-body': { armor: 20 },
+  'water-water-body': { armor: 20, use: 'immune-water' },
   'water-ice-armor': { armor: 10 },
   'earth-stone-armor': { armor: 10 },
   'earth-stone-body': { armor: 20, mass: 8 },
   'earth-metal-body': { armor: 25, mass: 10 },
   'healing-heal-physical-wounds': { heals: 'physical' },
   'healing-heal-psychic-wounds': { heals: 'psychical' },
+  // use: what else a spell does on the sheet. A form that physical attacks pass through
+  // (gaseous: but fire, electricity and energy; intangible; shadow: cold neither), an immunity
+  // (fire, cold, water and acid, void: the resistances, which give no figure, and the bodies),
+  // an intensity's needles fired as an automatic weapon's bullets, a knockback of the
+  // intensity, rot (1 damage a round for the intensity's duration), a reflection (a roll under
+  // the intensity), a reroll (temporal alteration).
+  'air-gaseous-form': { use: 'gaseous' },
+  'ether-intangibility': { use: 'intangible' },
+  'necromancy-spectral-form': { use: 'intangible' },
+  'darkness-shadow-body': { use: 'shadow' },
+  'fire-fire-resistance': { use: 'immune-fire' },
+  'water-cold-resistance': { use: 'immune-cold' },
+  'darkness-cold-resistance': { use: 'immune-cold' },
+  'ether-void-resistance': { use: 'immune-void' },
+  'metamagic-spell-reflection': { use: 'reflection' },
+  'divination-temporal-alteration': { use: 'reroll' },
 };
 
 const slug = (s) =>
@@ -212,7 +228,16 @@ for (const d of DOMAINS) {
     if (play.resistance) fields.resistance = play.resistance;
     if (play.armor) fields.armor = play.armor;
     if (play.heals) fields.heals = play.heals;
-    for (const k of ['reflects', 'barrier', 'secondary', 'mass', 'size', 'shapeshift', 'creature'])
+    for (const k of [
+      'reflects',
+      'barrier',
+      'secondary',
+      'mass',
+      'size',
+      'shapeshift',
+      'creature',
+      'use',
+    ])
       if (play[k]) fields[k] = play[k];
     if (play.weapon) fields.weapon = `weapons.${play.weapon}`;
     write(`${PACK}/content/spells/${id}.yaml`, {

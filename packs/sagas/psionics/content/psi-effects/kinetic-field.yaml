@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.telekinesis
   modifier: 0
+  use: shield

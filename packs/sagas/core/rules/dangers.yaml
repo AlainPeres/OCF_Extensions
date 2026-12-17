@@ -37,23 +37,32 @@ actions:
 
   # Holding one's breath (6.3): after the 2 x Endurance rounds held automatically (prepared), an
   # Endurance roll for each further 2 x Endurance rounds, with -I more each time; unprepared, the
-  # rolls start at once. Swimming or Diving can replace Endurance (a skill check instead).
+  # rolls start at once. Swimming or Diving can replace Endurance (their total). The outcome says
+  # how many rounds a period lasts and, for the first, after how many rounds the rolls start.
   - id: hold-breath
     tags: [danger, health]
     params:
       period: { type: integer, default: 1, min: 1 }
+      with: { type: enum, values: [endurance, swimming, diving], default: endurance }
+      prepared: { type: boolean, default: true }
     results: { bands: degree }
     steps:
       - id: roll
         kind: action
         use: degree-roll
         params:
-          score: chars.end
+          score: >-
+            params.with == 'swimming' ? sec.spd + sumCopies(copy.state.learning, copy.item == @skills.swimming)
+              : params.with == 'diving' ? sec.spd + sumCopies(copy.state.learning, copy.item == @skills.diving)
+              : chars.end
           modifier: 1 - params.period
       - id: result
         kind: outcome
         result: steps.roll.result
-        data: { degree: steps.roll.data.degree }
+        data:
+          degree: steps.roll.data.degree
+          periodRounds: 2 * chars.end
+          rollsFrom: 'params.prepared ? 2 * chars.end : 0'
 
   # Suffocating or drowning (6.3): 1d6* of physical stun per round.
   - id: suffocate

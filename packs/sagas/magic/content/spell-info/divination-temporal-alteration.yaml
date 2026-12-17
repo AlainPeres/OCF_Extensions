@@ -4,3 +4,4 @@ fields:
   domain: domains.divination
   spell: spells.divination-temporal-alteration
   difficulty: 2
+  use: reroll

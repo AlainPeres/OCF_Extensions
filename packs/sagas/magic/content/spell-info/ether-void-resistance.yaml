@@ -4,3 +4,4 @@ fields:
   domain: domains.ether
   spell: spells.ether-void-resistance
   difficulty: 1
+  use: immune-void

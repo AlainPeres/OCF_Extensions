@@ -57,6 +57,11 @@ fields:
   combat.grapple: { type: enum, input: true, default: none, values: [none, grappling, grappled] }
   combat.grappleDegree: { type: integer, input: true, default: 0, min: 0 }
   combat.weaponBlocked: { type: boolean, input: true, default: false }
+  # The grappler's side: the last degree (DD) of the one held, which a weapon attack takes off.
+  combat.escapeDegree: { type: integer, input: true, default: 0, min: 0 }
+  # A dodge that left the attacker at -II or less (7.3): +II next round against them
+  # (the dodgeEdge situational choice uses it up).
+  combat.edge: { type: boolean, input: true, default: false }
   # Two weapons (7.4): the score of the "with 2 weapons" skills, which limits each weapon's; a
   # boxing or kung fu style grants the martial arts level (an untaken skill is at its base, -10).
   twoWeapons.cco:
@@ -113,6 +118,46 @@ actions:
         result: steps.roll.result
         data:
           degree: steps.roll.data.degree
+
+  # A defense against an attack of a known degree (7.3): a dodge (the Dodge skill, at least the
+  # martial arts level), a parry (the score of the weapon's or the shield's skill) or the Reflex
+  # Dodge. Its degree comes off the attack's: at I or more the attack hits. Left at -II or less,
+  # a parry wins an immediate counterattack (no parry nor dodge against it, a Reflex Dodge only)
+  # and a dodge +II next round against that attacker, who loses the initiative against the
+  # defender.
+  - id: defend
+    tags: [check, combat]
+    params:
+      defense: { type: enum, values: [dodge, parry, reflex] }
+      attackDegree: { type: integer, min: 0 }
+      score: { type: integer, default: 0 }
+    results: [hit, stopped, counterattack, edge]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          score: "params.defense == 'dodge' ? chars.agi + dodge.learning : params.defense == 'reflex' ? dodge.reflex : params.score"
+      - id: net
+        kind: branch
+        cases:
+          - when: true
+            flags: { relative: params.attackDegree - steps.roll.data.degree }
+      - id: keep
+        kind: changes
+        to: self
+        when: "params.defense == 'dodge' && flags.relative <= -2"
+        changes:
+          - { type: set, field: combat.edge, value: true }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.relative >= 1 ? 'hit'
+            : flags.relative <= -2 && params.defense == 'parry' ? 'counterattack'
+            : flags.relative <= -2 && params.defense == 'dodge' ? 'edge' : 'stopped'
+        data:
+          degree: steps.roll.data.degree
+          relative: flags.relative
 
   # A martial arts strike's damage (7.5): the degree's dice, at most the style's DMAX (2, or 3
   # for karate and kung fu), plus the equivalent Strength's bonus.
@@ -185,11 +230,13 @@ actions:
       - { id: result, kind: outcome, result: "'grappled'" }
 
   # Each round the grappler generates an attack degree (DA) on Strength, or on a hold's
-  # equivalent Strength (7.5).
+  # equivalent Strength (7.5). The one held's last degree (DD), as reported, is kept: an attack
+  # with a weapon takes it off (the grappleWeapon situational choice).
   - id: grapple-hold
     tags: [check, combat]
     params:
       hold: { type: boolean, default: false }
+      escapeDegree: { type: integer, default: 0, min: 0 }
     results: { bands: degree }
     steps:
       - id: roll
@@ -203,11 +250,34 @@ actions:
         changes:
           - { type: set, field: combat.grapple, value: "'grappling'" }
           - { type: set, field: combat.grappleDegree, value: 'max(0, steps.roll.data.degree)' }
+          - { type: set, field: combat.escapeDegree, value: params.escapeDegree }
       - id: result
         kind: outcome
         result: steps.roll.result
         data:
           degree: steps.roll.data.degree
+
+  # A grapple to keep the opponent from a weapon (7.4): a Strength opposition won makes them drop
+  # it (the opponent's degree, as reported; a hold's equivalent Strength may be used).
+  - id: grapple-disarm
+    tags: [check, combat]
+    available: "combat.grapple == 'grappling'"
+    params:
+      opponentDegree: { type: integer, default: 0, min: 0 }
+      hold: { type: boolean, default: false }
+    results: [disarmed, not-disarmed]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params:
+          score: 'params.hold ? martial.strength.hold : chars.str'
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= 1 && steps.roll.data.degree > params.opponentDegree ? 'disarmed' : 'not-disarmed'"
+        data:
+          degree: steps.roll.data.degree
+          opponentDegree: params.opponentDegree
 
   # The one held frees themself with a Strength degree (DD) above the grappler's DA (no combat
   # action); at once after the grab it is a Strength opposition with +I. A grappled weapon is

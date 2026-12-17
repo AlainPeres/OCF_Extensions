@@ -53,6 +53,30 @@ contentTypes:
       # A creature made real (materialization, nightmare): the magician's characteristics + 5
       # + 5 per degree, with no skills.
       creature: { type: boolean, default: false }
+      # What else it does (magic-import.mjs): a form physical attacks pass through (gaseous: but
+      # fire, electricity and energy; intangible; shadow: cold neither), an immunity while it
+      # lasts (fire, cold, water and acid, void), needles fired as an automatic weapon's bullets
+      # (as many as the intensity), a knockback of the intensity's force, rot, a reflection, a
+      # reroll.
+      use:
+        type: enum
+        default: none
+        values:
+          [
+            none,
+            gaseous,
+            intangible,
+            shadow,
+            immune-fire,
+            immune-cold,
+            immune-water,
+            immune-void,
+            needles,
+            knockback,
+            rot,
+            reflection,
+            reroll,
+          ]
     # A copy is a spell that lasts: its degree R, its intensity on the TU, and the rounds (3 s)
     # left of its duration on the TU. Points: those to spread (secondary characteristics,
     # shapeshifting) or the barrier's left. What it adds while it lasts: STR, AGI, END, INS, SPD,
@@ -107,6 +131,14 @@ fields:
       type: boolean,
       formula: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'reflects')) > 0",
     }
+  # A spell reflection kept: the best intensity to roll under.
+  magic.reflection:
+    type: integer
+    formula: "maxCopies(copy.state.intensity, copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'reflection')"
+  # Rot not resisted: the rounds it still deals 1 damage a round.
+  magic.rot: { type: integer, input: true, default: 0, min: 0 }
+  # Temporal alteration: the rerolls the caster still has.
+  magic.rerolls: { type: integer, input: true, default: 0, min: 0 }
 
 effects:
   # Domains bought at creation count among the points spent.
@@ -410,6 +442,12 @@ actions:
                 steps.spell.item.shapeshift ? 10 + 10 * steps.roll.bandValue
                   : steps.spell.item.secondary == 'increase' ? 5 + 5 * steps.roll.bandValue
                   : steps.spell.item.barrier ? flags.power : 0
+      # Temporal alteration: a dice roll to reroll.
+      - id: reroll
+        kind: changes
+        when: "steps.roll.bandValue >= 1 && steps.spell.item.use == 'reroll'"
+        changes:
+          - { type: adjust, field: magic.rerolls, by: 1 }
       - id: keep
         kind: changes
         when: params.keep && steps.roll.bandValue >= 1
@@ -451,6 +489,11 @@ actions:
           end: 'params.keep && steps.roll.bandValue >= 1 ? flags.end : 0'
           points: 'params.keep && steps.roll.bandValue >= 1 ? flags.points : 0'
           weapon: 'params.keep && steps.roll.bandValue >= 1 && has(steps.spell.item.weapon)'
+          # Ice projectiles: needles as many as the intensity, fired as an automatic weapon's
+          # bullets; a water jet's knockback, of the intensity's force; rot's rounds.
+          needles: "steps.roll.bandValue >= 1 && steps.spell.item.use == 'needles' ? flags.power : 0"
+          knockback: "steps.roll.bandValue >= 1 && steps.spell.item.use == 'knockback' ? flags.power : 0"
+          rerolls: "steps.roll.bandValue >= 1 && steps.spell.item.use == 'reroll' ? magic.rerolls + 1 : magic.rerolls"
 
   # A lasting spell ends, and its blade with it.
   - id: end-spell
@@ -476,10 +519,10 @@ actions:
         result: "'ended'"
 
   # Time passes (rounds of 3 s): the lasting spells count down their duration, and end when it
-  # runs out.
+  # runs out; rot not resisted deals 1 damage a round while it lasts.
   - id: magic-rounds-pass
     tags: [spell]
-    available: magic.active > 0
+    available: magic.active > 0 || magic.rot > 0
     params:
       rounds: { type: integer, default: 1, min: 1 }
     results: [passed]
@@ -490,6 +533,20 @@ actions:
           - when: true
             flags:
               ended: "countCopies(copy.type == 'spellInfo' && copy.state.rounds <= params.rounds)"
+              rot: min(magic.rot, params.rounds)
+      - id: rotting
+        kind: action
+        when: flags.rot > 0
+        use: take-damage
+        params:
+          kind: "'physical'"
+          amount: flags.rot
+          ignoreArmor: true
+      - id: rotted
+        kind: changes
+        when: flags.rot > 0
+        changes:
+          - { type: adjust, field: magic.rot, by: -flags.rot }
       - id: pass
         kind: changes
         changes:
@@ -509,7 +566,7 @@ actions:
       - id: result
         kind: outcome
         result: "'passed'"
-        data: { rounds: params.rounds, ended: flags.ended }
+        data: { rounds: params.rounds, ended: flags.ended, rot: flags.rot }
 
   # Secondary characteristics raised: the spell's 5 + 5 x R points spread on CCO, RCO, INI and
   # SPD (1 a +1), while it lasts.
@@ -686,9 +743,50 @@ actions:
       armorPiercing: { type: integer, default: 0, min: 0 }
       ignoreArmor: { type: boolean, default: false }
       bullets: { type: boolean, default: false }
+      halveArmor: { type: boolean, default: false }
+      halveShock: { type: boolean, default: false }
       melee: { type: boolean, default: false }
-    results: [taken, shock-failed, protected]
+      # What the attack is, for the forms and the immunities.
+      against:
+        {
+          type: enum,
+          values: [other, fire, cold, water, acid, electric, energy, void],
+          default: other,
+        }
+    results: [taken, shock-failed, protected, immune]
     steps:
+      # A form physical attacks pass through (gaseous: but fire, electricity and energy;
+      # intangible and spectral; a shadow body), an immunity (fire body and fire resistance, cold
+      # resistance and shadow body, water body against water and acid, void resistance).
+      - id: forms
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              gaseous: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'gaseous') > 0"
+              intangible: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') in ['intangible', 'shadow']) > 0"
+              shadow: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'shadow') > 0"
+              fire: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'immune-fire') > 0"
+              cold: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'immune-cold') > 0"
+              water: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'immune-water') > 0"
+              voidProof: "countCopies(copy.type == 'spellInfo' && itemField(copy.item, 'use') == 'immune-void') > 0"
+      - id: immunity
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              immune: >-
+                (params.kind == 'physical' && flags.gaseous && !(params.against in ['fire', 'electric', 'energy']))
+                  || (params.kind == 'physical' && flags.intangible && params.against != 'energy')
+                  || (params.against == 'fire' && flags.fire)
+                  || (params.against == 'cold' && (flags.cold || flags.shadow))
+                  || (params.against in ['water', 'acid'] && flags.water)
+                  || (params.against == 'void' && flags.voidProof)
+      - id: immune
+        kind: outcome
+        when: flags.immune
+        result: "'immune'"
+        data: { against: params.against }
       - id: barrier
         kind: branch
         cases:
@@ -726,6 +824,8 @@ actions:
           armorPiercing: params.armorPiercing
           ignoreArmor: params.ignoreArmor
           bullets: params.bullets
+          halveArmor: params.halveArmor
+          halveShock: params.halveShock
       - id: result
         kind: outcome
         result: "flags.rest > 0 ? steps.take.result : 'protected'"
@@ -735,3 +835,60 @@ actions:
           reflected: flags.reflected
           amount: 'flags.rest > 0 ? steps.take.data.amount : 0'
           absorbed: 'flags.rest > 0 ? steps.take.data.absorbed : 0'
+
+  # Rot not resisted (necromancy, resisted with Physical Resistance): living matter takes 1
+  # damage a round for the intensity's duration on the TU (8 at the start: 90 s, 30 rounds),
+  # dealt as the rounds pass.
+  - id: magic-rotting
+    tags: [health, spell]
+    params:
+      intensity: { type: integer, default: 8, min: 0, max: 40 }
+    results: [rotting]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - type: set
+            field: magic.rot
+            value: >-
+              max(magic.rot, floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][params.intensity] + 2) / 3))
+      - id: result
+        kind: outcome
+        result: "'rotting'"
+        data:
+          rounds: >-
+            max(magic.rot, floor(([1, 3, 6, 15, 30, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160, 180, 200, 225, 250, 275, 300, 400, 500, 750, 1020, 1500, 2400, 3600, 4800, 9000, 19800, 39600, 75600, 259200, 1036800, 4320000, 17280000, 69984000, 315360000, 1135296000, 4509648000][params.intensity] + 2) / 3))
+
+  # A spell reflection kept, against a spell cast at the mage: a roll under the reflection's
+  # intensity; a degree at least the spell's R (and I) sends it back.
+  - id: reflect-spell
+    tags: [check, spell]
+    available: magic.reflection > 0
+    params:
+      degree: { type: integer, default: 1, min: 0 }
+      modifier: { type: integer, default: 0 }
+    results: [reflected, not-reflected]
+    steps:
+      - id: roll
+        kind: action
+        use: degree-roll
+        params: { score: magic.reflection, modifier: params.modifier }
+      - id: result
+        kind: outcome
+        result: "steps.roll.data.degree >= max(1, params.degree) ? 'reflected' : 'not-reflected'"
+        data: { degree: steps.roll.data.degree, against: 'max(1, params.degree)' }
+
+  # Temporal alteration: a reroll used.
+  - id: magic-reroll-used
+    tags: [spell]
+    available: magic.rerolls > 0
+    results: [used]
+    steps:
+      - id: use
+        kind: changes
+        changes:
+          - { type: adjust, field: magic.rerolls, by: -1 }
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data: { left: magic.rerolls - 1 }

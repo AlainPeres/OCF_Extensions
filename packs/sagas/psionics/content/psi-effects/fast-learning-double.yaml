@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.perfect-mind
   modifier: -1
+  use: learn-2

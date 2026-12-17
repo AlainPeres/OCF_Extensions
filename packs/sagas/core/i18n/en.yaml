@@ -673,7 +673,7 @@ actions.fall.params.extraDice.name: Dice added or removed (the ground)
 actions.fall.results.taken.name: Damage taken
 actions.fall.results.shock-failed.name: Shock roll failed
 actions.fall.results.unhurt.name: Unhurt
-actions.hold-breath.name: Hold one's breath (Endurance roll)
+actions.hold-breath.name: Hold one's breath (Endurance, Swimming or Diving roll)
 actions.hold-breath.params.period.name: Period of 2 x Endurance rounds beyond the first (-I each)
 actions.suffocate.name: Suffocate or drown (1d6* stun a round)
 actions.suffocate.results.taken.name: Damage taken
@@ -861,3 +861,41 @@ actions.social-check.results.resisted.name: Resisted
 actions.social-check.results.caught.name: Caught lying
 actions.social-scene-ends.name: The scene ends (the +I won are lost)
 actions.social-scene-ends.results.ended.name: Ended
+situational.calledShotArmor.name: 'Called shot: halve the armor [-1]'
+situational.calledShotShock.name: 'Called shot: halve the shock threshold [-1]'
+situational.dodgeEdge.name: 'After a dodge at -II or less, against that opponent [+2]'
+situational.grappleWeapon.name: 'Holding: attack with a weapon [-DD]'
+actions.take-damage.params.halveArmor.name: 'Called shot: armor halved'
+actions.take-damage.params.halveShock.name: 'Called shot: shock threshold halved'
+fields.state.madness.name: Madness (until treated)
+actions.madness-treated.name: Madness treated
+actions.madness-treated.results.cured.name: Cured
+actions.madness-treated.results.injuries-left.name: Psychical injuries left to heal first
+fields.limits.human.name: Normal human (STR 20, SPD 16 at most)
+actions.improve-characteristic.results.human-limit.name: "A normal human's limit (STR 20)"
+actions.improve-secondary.results.human-limit.name: "A normal human's limit (SPD 16)"
+fields.combat.escapeDegree.name: Degree of the one held (DD)
+fields.combat.edge.name: +II next round (after a dodge)
+actions.defend.name: Defend against an attack
+actions.defend.params.defense.name: Defense
+actions.defend.params.defense.values.dodge.name: Dodge
+actions.defend.params.defense.values.parry.name: Parry
+actions.defend.params.defense.values.reflex.name: Reflex Dodge
+actions.defend.params.attackDegree.name: The attack's degree
+actions.defend.params.score.name: Parry score (the weapon's or the shield's skill)
+actions.defend.results.hit.name: Hit
+actions.defend.results.stopped.name: Stopped
+actions.defend.results.counterattack.name: Stopped, counterattack (no parry nor dodge against it)
+actions.defend.results.edge.name: Dodged, +II next round against the attacker, who loses the initiative
+actions.grapple-hold.params.escapeDegree.name: The last degree of the one held (DD)
+actions.grapple-disarm.name: Make the one held drop their weapon (Strength opposition)
+actions.grapple-disarm.params.opponentDegree.name: The opponent's Strength degree
+actions.grapple-disarm.params.hold.name: With a martial arts hold (equivalent Strength)
+actions.grapple-disarm.results.disarmed.name: Weapon dropped
+actions.grapple-disarm.results.not-disarmed.name: Weapon kept
+actions.hold-breath.params.with.name: Roll
+actions.hold-breath.params.with.values.endurance.name: Endurance
+actions.hold-breath.params.with.values.swimming.name: Swimming
+actions.hold-breath.params.with.values.diving.name: Diving
+actions.hold-breath.params.prepared.name: Prepared (2 x END rounds held before the rolls)
+types.skill.state.bonus.name: Bonus (an advantage's)

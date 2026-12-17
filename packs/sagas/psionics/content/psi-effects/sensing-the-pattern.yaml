@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.psychometry
   modifier: 1
+  use: sensing

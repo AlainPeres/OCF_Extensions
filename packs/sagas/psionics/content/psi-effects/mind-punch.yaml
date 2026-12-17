@@ -6,3 +6,4 @@ fields:
   multiple: true
   area: true
   precise: true
+  use: punch

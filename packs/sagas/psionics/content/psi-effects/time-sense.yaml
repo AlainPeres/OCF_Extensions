@@ -3,3 +3,4 @@ type: psiEffect
 fields:
   power: psi-powers.visions
   modifier: 0
+  use: time-sense

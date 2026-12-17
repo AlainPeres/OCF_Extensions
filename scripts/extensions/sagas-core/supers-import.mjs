@@ -209,7 +209,7 @@ const TRAITS = [
     { repeatable: true, variable: [0, 100] },
     'Allies. The supplement gives no cost: the referee sets it.',
   ],
-  ['beauty', 'Beauty', 'advantage', 5, {}, 'Beauty: +1 Charm.'],
+  ['beauty', 'Beauty', 'advantage', 5, { charm: 1 }, 'Beauty: +1 Charm.'],
   [
     'acuity-sight-hearing',
     'Acuity of sight or hearing',
@@ -267,7 +267,7 @@ const TRAITS = [
     { repeatable: true, variable: [0, 100] },
     'Enemies. The supplement gives no cost: the referee sets it.',
   ],
-  ['ugliness', 'Ugliness', 'disadvantage', 5, {}, 'Ugliness: −1 Charm.'],
+  ['ugliness', 'Ugliness', 'disadvantage', 5, { charm: -1 }, 'Ugliness: −1 Charm.'],
   [
     'deficiency-sight-hearing',
     'Deficiency of sight or hearing',
@@ -460,6 +460,8 @@ for (const [id, name, kind, price, o, description] of TRAITS) {
   if (o.limited) fields.limited = true;
   if (o.normal) fields.normal = true;
   if (o.repeatable) fields.repeatable = true;
+  // Beauty and Ugliness: +1 or -1 to the Charm skill (its bonus, while the trait is held).
+  if (o.charm) fields.charm = o.charm;
   if (o.skills) fields.skills = o.skills.map((s) => `skills.${s}`);
   writeFileSync(
     `${PACK}/content/traits/${id}.yaml`,

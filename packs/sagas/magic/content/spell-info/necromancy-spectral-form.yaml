@@ -4,3 +4,4 @@ fields:
   domain: domains.necromancy
   spell: spells.necromancy-spectral-form
   difficulty: 4
+  use: intangible

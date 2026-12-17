@@ -5,6 +5,7 @@ fields:
   spell: spells.water-water-body
   difficulty: 3
   armor: 20
+  use: immune-water
 effects:
   - id: armor
     target: sagas-core:protection

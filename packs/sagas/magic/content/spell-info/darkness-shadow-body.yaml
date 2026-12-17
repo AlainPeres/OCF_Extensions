@@ -4,3 +4,4 @@ fields:
   domain: domains.darkness
   spell: spells.darkness-shadow-body
   difficulty: 3
+  use: shadow

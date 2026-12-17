@@ -5,3 +5,4 @@ fields:
   modifier: 0
   multiple: true
   area: true
+  use: living-laser

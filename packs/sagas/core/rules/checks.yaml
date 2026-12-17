@@ -148,6 +148,29 @@ situational:
     type: boolean
     default: false
     rolls: [check]
+  # Called shots (7.4), each at -I: halve the target's armor, or its physical shock threshold
+  # (the target's take-damage halves them). calledShot is a hit or a grapple on a body part.
+  - id: calledShotArmor
+    type: boolean
+    default: false
+    rolls: [check]
+  - id: calledShotShock
+    type: boolean
+    default: false
+    rolls: [check]
+  # +II in the round after a dodge that left the attacker at -II or less (7.3), against that
+  # opponent; the roll uses it up.
+  - id: dodgeEdge
+    type: boolean
+    default: false
+    rolls: [check]
+    available: combat.edge
+  # The grappler attacking with a weapon (7.4): -DD, the last degree of the one held.
+  - id: grappleWeapon
+    type: boolean
+    default: false
+    rolls: [check]
+    available: "combat.grapple == 'grappling'"
 actions:
   # The 2d6* roll under a score. Degree modifiers (difficulty, situation) are added to the degree.
   - id: degree-roll
@@ -181,7 +204,7 @@ actions:
           - when: true
             flags:
               score: params.score
-              modifier: "params.modifier + [4, 2, 1, 0, -1, -2, -3, -4, -8][indexOf(['obvious', 'very-easy', 'easy', 'normal', 'difficult', 'very-difficult', 'extremely-difficult', 'almost-impossible', 'theoretically-impossible'], params.difficulty)] + (situational.attackInBack ? 1 : 0) + (situational.surprise ? 1 : 0) + (situational.calledShot ? -1 : 0) + (situational.secondaryHand ? -1 : 0) + (situational.prone ? -1 : 0) + (situational.opponentBehind ? -1 : 0) + (situational.helpless ? 4 : 0) + (situational.strengthBelowMinimum ? -1 : 0) + (situational.aim ? 1 : 0) + (situational.singleTargetBurst ? 1 : 0) + (situational.pointBlank ? 1 : 0) + (situational.charging ? -1 : 0) + (situational.invisibleMelee ? -1 : 0) + (situational.invisibleRanged ? -2 : 0) + (situational.defendInvisible ? -1 : 0) + (situational.rangeShort ? 1 : 0) + (situational.rangeLong ? -1 : 0) + (situational.rangeExtreme ? -2 : 0) + (situational.concealed ? -1 : 0) + (situational.concealedMostly ? -2 : 0) + (situational.shotgun ? 1 : 0) + (situational.moveBy ? -1 : 0) + (situational.stunBlunt ? -1 : 0) + (situational.stunEdged ? -2 : 0) + (situational.parryBareHands ? -1 : 0) + (situational.parryLargerWeapon ? -1 : 0) + (situational.weaponSize2 ? 1 : 0) + (situational.weaponSize4 ? 2 : 0) + (situational.weaponSize8 ? 3 : 0) + (situational.parryFastMissile ? -1 : 0) + (situational.parryStrongCreature ? -2 : 0) + (situational.shieldContact ? shield.contact : 0) + (situational.shieldMissile ? shield.missile : 0)"
+              modifier: "params.modifier + [4, 2, 1, 0, -1, -2, -3, -4, -8][indexOf(['obvious', 'very-easy', 'easy', 'normal', 'difficult', 'very-difficult', 'extremely-difficult', 'almost-impossible', 'theoretically-impossible'], params.difficulty)] + (situational.attackInBack ? 1 : 0) + (situational.surprise ? 1 : 0) + (situational.calledShot ? -1 : 0) + (situational.secondaryHand ? -1 : 0) + (situational.prone ? -1 : 0) + (situational.opponentBehind ? -1 : 0) + (situational.helpless ? 4 : 0) + (situational.strengthBelowMinimum ? -1 : 0) + (situational.aim ? 1 : 0) + (situational.singleTargetBurst ? 1 : 0) + (situational.pointBlank ? 1 : 0) + (situational.charging ? -1 : 0) + (situational.invisibleMelee ? -1 : 0) + (situational.invisibleRanged ? -2 : 0) + (situational.defendInvisible ? -1 : 0) + (situational.rangeShort ? 1 : 0) + (situational.rangeLong ? -1 : 0) + (situational.rangeExtreme ? -2 : 0) + (situational.concealed ? -1 : 0) + (situational.concealedMostly ? -2 : 0) + (situational.shotgun ? 1 : 0) + (situational.moveBy ? -1 : 0) + (situational.stunBlunt ? -1 : 0) + (situational.stunEdged ? -2 : 0) + (situational.parryBareHands ? -1 : 0) + (situational.parryLargerWeapon ? -1 : 0) + (situational.weaponSize2 ? 1 : 0) + (situational.weaponSize4 ? 2 : 0) + (situational.weaponSize8 ? 3 : 0) + (situational.parryFastMissile ? -1 : 0) + (situational.parryStrongCreature ? -2 : 0) + (situational.shieldContact ? shield.contact : 0) + (situational.shieldMissile ? shield.missile : 0) + (situational.calledShotArmor ? -1 : 0) + (situational.calledShotShock ? -1 : 0) + (situational.dodgeEdge ? 2 : 0) + (situational.grappleWeapon ? -combat.escapeDegree : 0)"
       - id: check
         kind: roll
         tags: [check]
@@ -189,6 +212,12 @@ actions:
         bands: degree
         parts:
           - dice: 2d6!
+      - id: edgeUsed
+        kind: changes
+        to: self
+        when: situational.dodgeEdge
+        changes:
+          - { type: set, field: combat.edge, value: false }
       - id: result
         kind: outcome
         result: steps.check.band
@@ -389,6 +418,9 @@ actions:
       ignoreArmor: { type: boolean, default: false }
       # Bullets or impact: the armor's bullet protection counts when higher (a Kevlar vest).
       bullets: { type: boolean, default: false }
+      # The attacker's called shots (7.4): the armor halved, the physical shock threshold halved.
+      halveArmor: { type: boolean, default: false }
+      halveShock: { type: boolean, default: false }
     results: [taken, shock-failed]
     steps:
       # The protection, halved for each point of armor piercing above the armor's resilience.
@@ -405,8 +437,8 @@ actions:
           - when: "params.kind == 'physical'"
             flags:
               room: hp.physical.max - stun.physical
-              threshold: shock.physical
-              absorbed: 'params.ignoreArmor ? 0 : min(params.amount, floor(flags.base / [1, 2, 4, 8, 16][flags.halvings]))'
+              threshold: 'params.halveShock ? floor(shock.physical / 2) : shock.physical'
+              absorbed: 'params.ignoreArmor ? 0 : min(params.amount, floor(flags.base / [1, 2, 4, 8, 16][flags.halvings] / (params.halveArmor ? 2 : 1)))'
           - when: true
             flags:
               room: hp.psychical.max - stun.psychical
@@ -482,12 +514,36 @@ actions:
             when: "params.kind == 'psychical' && flags.shockFailed"
             field: state.shaken
             value: true
+          # Madness (5.3) stays when the psychical injuries heal: only a treatment ends it.
+          - type: set
+            when: "params.kind == 'psychical' && injury.psychical + flags.net - flags.toStun >= hp.psychical.max + chars.pre"
+            field: state.madness
+            value: true
       - id: result
         kind: outcome
         result: "flags.shockFailed ? 'shock-failed' : 'taken'"
         data:
           amount: flags.net
           absorbed: flags.absorbed
+
+  # Madness cured (5.6): once the psychical injuries are healed, after a treatment the referee
+  # judges.
+  - id: madness-treated
+    tags: [health]
+    available: state.madness
+    results: [cured, injuries-left]
+    steps:
+      - id: left
+        kind: outcome
+        when: injury.psychical > 0
+        result: "'injuries-left'"
+        data: { injuries: injury.psychical }
+      - id: cure
+        kind: changes
+        to: self
+        changes:
+          - { type: set, field: state.madness, value: false }
+      - { id: result, kind: outcome, result: "'cured'" }
 
   # Ten minutes of rest after damage (section 5.6): stun is fully cured (an unconscious character
   # wakes up, a confused one recovers), and physical injuries drop by 5 per degree of an

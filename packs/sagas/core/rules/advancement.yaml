@@ -40,13 +40,19 @@ actions:
     available: '!character.creating'
     params:
       characteristic: { type: enum, values: [str, agi, end, dex, wit, wil, pre, ins] }
-    results: [improved, not-enough-points]
+    results: [improved, not-enough-points, human-limit]
     steps:
       - id: value
         kind: branch
         cases:
           - when: true
             flags: { value: "fieldOf('chars.{characteristic}', params.characteristic)" }
+      # A normal human's Strength stops at 20 (3.1).
+      - id: limit
+        kind: outcome
+        when: "params.characteristic == 'str' && limits.human && flags.value >= 20"
+        result: "'human-limit'"
+        data: { limit: 20 }
       - id: price
         kind: branch
         cases:
@@ -73,13 +79,19 @@ actions:
     available: '!character.creating'
     params:
       secondary: { type: enum, values: [cco, rco, spd, ini] }
-    results: [improved, not-enough-points]
+    results: [improved, not-enough-points, human-limit]
     steps:
       - id: value
         kind: branch
         cases:
           - when: true
             flags: { value: "fieldOf('sec.{secondary}', params.secondary)" }
+      # A normal human's Speed stops at 16 (3.1).
+      - id: limit
+        kind: outcome
+        when: "params.secondary == 'spd' && limits.human && flags.value >= 16"
+        result: "'human-limit'"
+        data: { limit: 16 }
       - id: price
         kind: branch
         cases:

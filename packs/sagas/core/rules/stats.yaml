@@ -72,7 +72,11 @@ fields:
   state.unconscious: { type: boolean, formula: damage.physical >= hp.physical.max }
   state.dead: { type: boolean, formula: injury.physical >= hp.physical.max + chars.end }
   state.confused: { type: boolean, formula: damage.psychical >= hp.psychical.max }
-  state.mad: { type: boolean, formula: injury.psychical >= hp.psychical.max + chars.pre }
+  state.mad:
+    { type: boolean, formula: state.madness || injury.psychical >= hp.psychical.max + chars.pre }
+  # Madness reached (5.3): kept when the psychical injuries heal, until a treatment
+  # (madness-treated).
+  state.madness: { type: boolean, input: true, default: false }
   # Fainted after a failed physical shock roll, confused after a failed psychical one (sections
   # 5.4 and 5.5): take-damage sets them, the rests and first aid clear them; the player can too.
   state.fainted: { type: boolean, input: true, default: false }
@@ -90,6 +94,13 @@ fields:
   # halves the protection (section 7.4).
   armor.resilient: { type: integer, input: true, default: 0, min: 0 }
   impact.max: { type: integer, formula: 2 * protection + shock.physical }
+
+  # Human limits (3.1): a normal human (no species, or the human one) has Strength 20 and Speed
+  # 16 at most, which the creation and the improvements keep to. The other characteristics have
+  # no limit: the price table goes beyond 20.
+  limits.human:
+    type: boolean
+    formula: "countCopies(copy.type == 'species' && copy.item != @species.human) == 0"
 
   # Skills the character studies at once: floor(min(Wit, Will) / 2).
   study.limit: { type: integer, formula: 'floor(min(chars.wit, chars.wil) / 2)' }

@@ -138,3 +138,29 @@ actions.dispel-spell.params.targetPermanent.name: A permanent spell
 actions.dispel-spell.results.dispelled.name: Dispelled
 actions.dispel-spell.results.held.name: Held
 actions.dispel-spell.results.beyond.name: A permanent spell (Suppress Permanent Magic needed)
+types.spellInfo.fields.use.name: On the sheet
+fields.magic.reflection.name: Spell reflection (intensity to roll under)
+fields.magic.rot.name: Rotting (rounds left, 1 damage a round)
+fields.magic.rerolls.name: Temporal alteration rerolls left
+actions.mage-take-damage.params.against.name: Attack
+actions.mage-take-damage.params.against.values.other.name: Other
+actions.mage-take-damage.params.against.values.fire.name: Fire
+actions.mage-take-damage.params.against.values.cold.name: Cold
+actions.mage-take-damage.params.against.values.water.name: Water
+actions.mage-take-damage.params.against.values.acid.name: Acid
+actions.mage-take-damage.params.against.values.electric.name: Electricity
+actions.mage-take-damage.params.against.values.energy.name: Energy
+actions.mage-take-damage.params.against.values.void.name: Void
+actions.mage-take-damage.results.immune.name: Immune
+actions.magic-rotting.name: Rotting (rot not resisted)
+actions.magic-rotting.params.intensity.name: The spell's intensity on the TU
+actions.magic-rotting.results.rotting.name: Rotting
+actions.reflect-spell.name: Reflect a spell
+actions.reflect-spell.params.degree.name: The spell's R
+actions.reflect-spell.params.modifier.name: Modifier
+actions.reflect-spell.results.reflected.name: Reflected
+actions.reflect-spell.results.not-reflected.name: Not reflected
+actions.magic-reroll-used.name: Use a temporal alteration reroll
+actions.magic-reroll-used.results.used.name: Used
+actions.mage-take-damage.params.halveArmor.name: 'Called shot: armor halved'
+actions.mage-take-damage.params.halveShock.name: 'Called shot: shock threshold halved'
