@@ -600,6 +600,149 @@ actions:
           roll: flags.roll
           potencyRoll: steps.its.total
 
+  # Dispel Magic, Neutralise Magic or Dismiss Magic cast on this character, as it records it (past
+  # Spell Resistance, Absorption and Reflection). Against one spell (its entry): gone if the
+  # magnitude reaches the spell's. Against the character: a combined magnitude up to its own,
+  # most powerful first; Dispel and Dismiss stop at the first spell too strong, Neutralise passes
+  # it by and goes on to the next (the ten strongest spells are looked at).
+  - id: magic-dispelled
+    tags: [magic]
+    available: countList(character.applied, x.active && has(x.state.magnitude)) > 0
+    params:
+      spell:
+        {
+          type: enum,
+          values: [dispel-magic, neutralise-magic, dismiss-magic],
+          default: dispel-magic,
+        }
+      magnitude: { type: integer, default: 1, min: 1 }
+      # One spell aimed at (Dismiss Magic, or a Neutralise Magic as a reaction): its entry.
+      entry: { type: string, default: '' }
+    results: [absorbed, blocked, reflected, dispelled, nothing-dispelled]
+    steps:
+      - id: ward
+        kind: action
+        use: spell-ward
+        params: { magnitude: params.magnitude, hostile: false }
+      - id: warded
+        kind: outcome
+        when: "steps.ward.result != 'through'"
+        result: steps.ward.result
+      - id: sorted
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              list: >-
+                sortList(filterList(character.applied, x.active && has(x.state.magnitude)
+                  && (params.entry == '' || x.id == params.entry)), -x.state.magnitude)
+      - id: lists
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mags: mapList(flags.list, x.state.magnitude)
+              ids: mapList(flags.list, x.id)
+      - id: spell0
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k0: "params.spell == 'neutralise-magic' ? size(flags.mags) > 0 && flags.mags[0] <= params.magnitude : true && size(flags.mags) > 0 && flags.mags[0] <= params.magnitude"
+              go0: 'true && size(flags.mags) > 0 && flags.mags[0] <= params.magnitude'
+              r0: 'params.magnitude - (size(flags.mags) > 0 && flags.mags[0] <= params.magnitude ? flags.mags[0] : 0)'
+      - id: spell1
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k1: "params.spell == 'neutralise-magic' ? size(flags.mags) > 1 && flags.mags[1] <= flags.r0 : flags.go0 && size(flags.mags) > 1 && flags.mags[1] <= flags.r0"
+              go1: 'flags.go0 && size(flags.mags) > 1 && flags.mags[1] <= flags.r0'
+              r1: 'flags.r0 - (size(flags.mags) > 1 && flags.mags[1] <= flags.r0 ? flags.mags[1] : 0)'
+      - id: spell2
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k2: "params.spell == 'neutralise-magic' ? size(flags.mags) > 2 && flags.mags[2] <= flags.r1 : flags.go1 && size(flags.mags) > 2 && flags.mags[2] <= flags.r1"
+              go2: 'flags.go1 && size(flags.mags) > 2 && flags.mags[2] <= flags.r1'
+              r2: 'flags.r1 - (size(flags.mags) > 2 && flags.mags[2] <= flags.r1 ? flags.mags[2] : 0)'
+      - id: spell3
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k3: "params.spell == 'neutralise-magic' ? size(flags.mags) > 3 && flags.mags[3] <= flags.r2 : flags.go2 && size(flags.mags) > 3 && flags.mags[3] <= flags.r2"
+              go3: 'flags.go2 && size(flags.mags) > 3 && flags.mags[3] <= flags.r2'
+              r3: 'flags.r2 - (size(flags.mags) > 3 && flags.mags[3] <= flags.r2 ? flags.mags[3] : 0)'
+      - id: spell4
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k4: "params.spell == 'neutralise-magic' ? size(flags.mags) > 4 && flags.mags[4] <= flags.r3 : flags.go3 && size(flags.mags) > 4 && flags.mags[4] <= flags.r3"
+              go4: 'flags.go3 && size(flags.mags) > 4 && flags.mags[4] <= flags.r3'
+              r4: 'flags.r3 - (size(flags.mags) > 4 && flags.mags[4] <= flags.r3 ? flags.mags[4] : 0)'
+      - id: spell5
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k5: "params.spell == 'neutralise-magic' ? size(flags.mags) > 5 && flags.mags[5] <= flags.r4 : flags.go4 && size(flags.mags) > 5 && flags.mags[5] <= flags.r4"
+              go5: 'flags.go4 && size(flags.mags) > 5 && flags.mags[5] <= flags.r4'
+              r5: 'flags.r4 - (size(flags.mags) > 5 && flags.mags[5] <= flags.r4 ? flags.mags[5] : 0)'
+      - id: spell6
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k6: "params.spell == 'neutralise-magic' ? size(flags.mags) > 6 && flags.mags[6] <= flags.r5 : flags.go5 && size(flags.mags) > 6 && flags.mags[6] <= flags.r5"
+              go6: 'flags.go5 && size(flags.mags) > 6 && flags.mags[6] <= flags.r5'
+              r6: 'flags.r5 - (size(flags.mags) > 6 && flags.mags[6] <= flags.r5 ? flags.mags[6] : 0)'
+      - id: spell7
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k7: "params.spell == 'neutralise-magic' ? size(flags.mags) > 7 && flags.mags[7] <= flags.r6 : flags.go6 && size(flags.mags) > 7 && flags.mags[7] <= flags.r6"
+              go7: 'flags.go6 && size(flags.mags) > 7 && flags.mags[7] <= flags.r6'
+              r7: 'flags.r6 - (size(flags.mags) > 7 && flags.mags[7] <= flags.r6 ? flags.mags[7] : 0)'
+      - id: spell8
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k8: "params.spell == 'neutralise-magic' ? size(flags.mags) > 8 && flags.mags[8] <= flags.r7 : flags.go7 && size(flags.mags) > 8 && flags.mags[8] <= flags.r7"
+              go8: 'flags.go7 && size(flags.mags) > 8 && flags.mags[8] <= flags.r7'
+              r8: 'flags.r7 - (size(flags.mags) > 8 && flags.mags[8] <= flags.r7 ? flags.mags[8] : 0)'
+      - id: spell9
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              k9: "params.spell == 'neutralise-magic' ? size(flags.mags) > 9 && flags.mags[9] <= flags.r8 : flags.go8 && size(flags.mags) > 9 && flags.mags[9] <= flags.r8"
+              go9: 'flags.go8 && size(flags.mags) > 9 && flags.mags[9] <= flags.r8'
+              r9: 'flags.r8 - (size(flags.mags) > 9 && flags.mags[9] <= flags.r8 ? flags.mags[9] : 0)'
+      - id: chosen
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              gone: 'filterList(flags.ids, i < 10 && [flags.k0, flags.k1, flags.k2, flags.k3, flags.k4, flags.k5, flags.k6, flags.k7, flags.k8, flags.k9][i])'
+      - id: remove
+        kind: changes
+        when: size(flags.gone) > 0
+        changes:
+          - type: removeEffect
+            applied: { where: self.id in flags.gone }
+      - id: result
+        kind: outcome
+        result: "size(flags.gone) > 0 ? 'dispelled' : 'nothing-dispelled'"
+        data:
+          spells: size(flags.gone)
+          # The combined magnitude of the spells ended.
+          used: sumList(flags.list, x.state.magnitude, x.id in flags.gone)
+
   # Effects that ran their course: shaken, proof against Fear or Madness, paralysis, the Stink
   # Bomb's gas.
   - id: spell-effects-end

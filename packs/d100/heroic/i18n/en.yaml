@@ -1821,3 +1821,15 @@ types.sorcery.state.hinder.name: Hinder (one test)
 types.divine.state.skill.name: Skill (Enhance or Hinder)
 types.divine.state.hinder.name: Hinder (one test)
 types.skill.state.bonus.name: Gained or lost outside growth
+actions.magic-dispelled.name: Dispelled (Dispel, Neutralise, Dismiss Magic)
+actions.magic-dispelled.params.spell.name: Spell
+actions.magic-dispelled.params.spell.values.dispel-magic.name: Dispel Magic
+actions.magic-dispelled.params.spell.values.neutralise-magic.name: Neutralise Magic
+actions.magic-dispelled.params.spell.values.dismiss-magic.name: Dismiss Magic
+actions.magic-dispelled.params.magnitude.name: Magnitude
+actions.magic-dispelled.params.entry.name: One spell only (its entry)
+actions.magic-dispelled.results.absorbed.name: Absorbed
+actions.magic-dispelled.results.blocked.name: Blocked (Spell Resistance)
+actions.magic-dispelled.results.reflected.name: Reflected
+actions.magic-dispelled.results.dispelled.name: Spells ended
+actions.magic-dispelled.results.nothing-dispelled.name: Nothing ended
