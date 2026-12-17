@@ -2275,6 +2275,54 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
   specialty of Craft, Perform or Profession (one skill each, its specialty noted as text, which no
   rule reads) shows once the skill has a rank; "Other languages" is free text for the languages
   learned after creation (the race's and the bonus ones are copies).
+- **`conditions.yaml`**: the conditions of the glossary (blinded… stunned) as flags with their
+  rounds left, and their numbers (−2 to attacks, saves and checks when sickened or shaken, −4 to
+  melee and AC against melee when prone, AC and Dexterity lost when helpless, flat-footed or
+  stunned…); fear's steps (shaken, frightened, panicked, cowering), negative levels (−1 to every
+  d20 roll and 5 hit points each, a Fortitude save a day to shed them), temporary hit points
+  (lost first, the largest kept), stable, energy resistance, immunity and vulnerability.
+  `set-condition`, `frightened`, `fear-ends`, `rounds-pass` (conditions and spell effects count
+  down and end), `energy-drained`, `gain-temporary-hp`, `stabilize`. Damage (`combat.yaml`) goes
+  through energy resistance, damage reduction and temporary hit points; nonlethal damage past the
+  maximum hit points becomes lethal; ability damage, drain and penalties lower the score; age's
+  modifiers (middle, old, venerable) apply. The situational modifiers of an attack (flanking,
+  charging, higher ground, squeezing, underwater, a prone, helpless, pinned or defenseless
+  target, cover and concealment, aid another) are the pack's `situational` choices.
+- **`buffs.yaml`**: the `buff` type, a spell's effect on the character (its caster level, rounds
+  left, the amount rolled), its bonuses by type (morale, luck, competence, insight, sacred,
+  profane: the largest of each type counts) to attack, damage, saves, skills, checks and AC,
+  its penalties, its size change, speed, concealment, extra attack and polymorph (one at a time).
+  `receive-buff` (the same buff again replaces it; temporary hit points, the largest kept),
+  `end-buff`, `healed-by-spell` (cure and inflict spells, undead reversed, a Will save for half).
+  The 66 effects (bless, haste, the +4 ability spells, enlarge person, stoneskin, mage armor,
+  barkskin, resist energy, beast shape and elemental body forms…) are written by
+  `scripts/extensions/ogl-1e/buffs-import.mjs`.
+- **`afflictions.yaml`**: the `affliction` type (poison, disease or curse: its save, DC,
+  frequency, cure in consecutive saves, effects on one or two abilities, damage or drain, hit
+  points, a condition). `contract-affliction` (the save, +2 DC a dose past the first),
+  `affliction-tick` (each frequency: the save, the effect, the streak toward the cure, the end
+  after its last time), `cure-affliction`. The 34 poisons of Table 17–2, 11 diseases and 6 curses
+  come from `scripts/extensions/ogl-1e/afflictions-import.mjs`.
+- **`magic.yaml`** (more): the metamagic feats (a spell prepared or cast in a higher slot, the
+  feat needed), a specialist wizard's school (one more slot a level) and opposition schools (two
+  slots to prepare one of theirs), Spell Focus and Greater Spell Focus in the DC, a cleric's
+  spontaneous cure or inflict spell, `identify-spell` (Spellcraft 15 + the level),
+  `concentration-check`, `spell-penetration`, `dispel-check`, `copy-spell` (to the spellbook:
+  10 × level² gp, Spellcraft 15 + level, +2 in the specialist's school).
+- **`crafting.yaml`**: `craft-magic-item`: the feat by category, the price (potion, scroll, wand
+  from the spell's level and caster level; the others the item's), half of it in gold, a day a
+  1,000 gp, Spellcraft 5 + caster level, +5 a requirement missing; failed, or cursed by 5 or more.
+- **`environment.yaml`**: falls (1d6 each 10 ft., the first die nonlethal on a jump, water),
+  falling objects, the exposures (heat, cold, smoke, starvation, thirst, holding one's breath,
+  drowning, suffocation: the DC rising each check), catching fire and burning, acid, lava and
+  boiling water, traps (their attack or save, Perception to find, Disable Device), breaking and
+  damaging objects (hardness, hit points, size), overland travel (terrain, forced march).
+- **`restrictions.yaml`**: a class's alignment and the druid's metal armor as rules issues.
+- **`companions.yaml`**: the familiar's bonus to its master, and wild shape (the forms a druid's
+  level allows, its daily uses, an hour a level).
+- `advancement.yaml` (more): `award-experience`, the XP of a CR shared by the party.
+  `class-features.yaml` (more): rest also heals a point of ability damage each and ends fatigue.
+  Their English text is in `i18n/en/rules.yaml`.
 
 ### Content (`content/`)
 
@@ -2379,9 +2427,9 @@ prohibited schools, and the spells' effects are text. The spells a recommended s
 
 A prestige class can be taken at level-up whatever its requirements: one not met is a rules
 issue on the sheet. The mystic theurge advances the one casting class tracked. No
-creation start offers a prestige class, and the random one no NPC class either. The magic weapon and
-armor special abilities (flaming, keen…), the special materials, intelligent items and the
-random treasure tables are text or left out.
+creation start offers a prestige class, and the random one no NPC class either. The magic weapon
+and armor special abilities (flaming, keen…) and the special materials apply their numbers;
+intelligent items and the random treasure tables are left out.
 
 ### Lots
 
@@ -2394,6 +2442,23 @@ random treasure tables are text or left out.
 7. Sheet pages of its own (done).
 8. The bestiary: creature types, creatures, natural attacks, monster feats, the creature start
    (done).
+9. The numeric rules left: conditions, spell effects, afflictions, metamagic and schools, item
+   creation, the environment, experience (done).
+
+### Not yet modelled
+
+- The powers of domains, bloodlines and schools: their uses and dice are text.
+- Casting in more than one class (one casting class is tracked).
+- The animal companion, and the familiar as a creature of its own (its bonus to the master is
+  modelled); the hawk's and owl's bonuses that depend on the light.
+- An affliction's onset, and its first effect at exposure: the first frequency is a tick.
+- A poison's unconsciousness and other effects with no number.
+- Plant shape and elemental body IV.
+- The conditional bonuses of spell effects (against fear, against evil), protection from evil.
+- A universalist still picks opposition schools (they count for nothing).
+- A metamagic spell's name ends with a space.
+- Left to the game master: a change of alignment, the weather, the treasure tables, movement on
+  the grid, a cursed item's effects.
 
 ## The first edition fantasy sheet
 
@@ -2445,13 +2510,27 @@ characters of `examples/characters/` that use `ogl-1e` and saves to `extensions/
     Acquire an item or a magic item (paid from the gold, or found); a shield bash or spikes
     with Attack while their armor is worn; the possessions as free text (a box under the
     equipment, saved as typed);
+  - the situational modifiers of an attack (flanking, cover…) above the weapons, sent with the
+    roll; the options flurry of blows and against an aligned foe;
+  - Conditions and effects: the conditions on (End), the ability damage, drain and penalties, the
+    spell effects with their rounds left, the afflictions with their DC, saves and times (Its
+    frequency comes round, Cured);
+  - Rules: every action of the new rules in groups (conditions, afflictions, spell effects,
+    environment, crafting…), each a form from its parameters;
+  - spells: Metamagic… (prepare or cast with the feats held), Spontaneous… (a cleric's cure or
+    inflict), Identify;
   - the pauses (a feat or spell to pick at level-up…), the log of rolls and their outcome, the
     YAML.
+
+`/api/data` also carries the spell effects and afflictions, and the view (`universal-lib.ts`)
+every computed value (`values`), for the flags no field group shows (a condition).
 
 The pages were driven in a headless Edge (its DevTools protocol): loading, attacks, saves,
 checks, resources, magic items, a wand's spell, a wizard's spells prepared and cast, the starts,
 a creature picked and played (the owlbear: the book's numbers, its claw at +8), without a script
-error.
+error; then bless and aid received, a condition set and run down, a fall, a poison contracted and
+its tick, an attack flanking (+2), experience awarded. The metamagic and spontaneous buttons were
+tested in the engine only: no example character holds spells.
 
 ## The universal tools
 
