@@ -278,6 +278,7 @@
             <label class="inline">Bonus <input type="number" id="aBonus" value="0" /></label>
           </div>
           <div class="row" id="attackOptions"></div>
+          <div class="row" id="situational"></div>
           <table id="weapons"></table>
           <div class="row">
             <select id="mKind"></select>
@@ -296,6 +297,18 @@
             <button id="btnRest">Rest (8 hours)</button>
             <button id="btnLevel" class="hidden primary">Level up</button>
           </div>
+        </section>
+        <section>
+          <h2>Conditions and effects</h2>
+          <div id="effects"></div>
+        </section>
+        <section>
+          <h2>Rules</h2>
+          <div id="actionGroups"></div>
+        </section>
+        <section id="secForm" class="hidden">
+          <h2 id="formTitle"></h2>
+          <div id="formBody"></div>
         </section>
         <section>
           <h2>Class abilities</h2>
@@ -415,6 +428,7 @@
           action: P(action),
           ...(entry ? { entry } : {}),
           params,
+          situational: situation(),
           auto: false,
           ...(answers ? { answers } : {}),
         });
@@ -425,6 +439,8 @@
 
       const fieldsOf = (v) => {
         const out = {};
+        // Every value first (a condition's flag the groups don't show), then the shown ones.
+        for (const [id, value] of Object.entries(v.values ?? {})) out[local(id)] = { id, value };
         for (const g of v.groups) for (const f of g.fields) out[local(f.id)] = f;
         return out;
       };
@@ -515,6 +531,13 @@
           ['rage.active', 'Raging'],
           ['performance.courage', 'Inspiring courage'],
           ['smite.active', 'Smiting evil'],
+          ['state.stable', 'Stable'],
+          ['abilities.knockedOut', 'Knocked out'],
+          ['cond.fear', 'Afraid'],
+          ['env.onFire', 'On fire'],
+          ['class.alignmentBroken', 'Alignment outside a class'],
+          ['druid.metal', 'Druid in metal armor'],
+          ...CONDITIONS.map((c) => [`condition.${c}`, cap(c)]),
         ]
           .filter(([k]) => String(f[k]?.value) === 'true')
           .map(([, l]) => `<span class="badge bad">${l}</span>`);
@@ -555,6 +578,15 @@
           stat('Damage reduction', val('dr.value')),
           stat('Spell resistance', val('sr.value')),
           stat('Vision', val('senses.vision')),
+          ...(Number(f['hp.temporary']?.value) > 0
+            ? [stat('Temporary hit points', val('hp.temporary'))]
+            : []),
+          ...(Number(f['negative.total']?.value) > 0
+            ? [stat('Negative levels', val('negative.total'), 'bad')]
+            : []),
+          ...(Number(f['defense.concealment']?.value) > 0
+            ? [stat('Concealment', `${val('defense.concealment')} %`)]
+            : []),
         ].join('');
         renderSaves(v, f);
         renderCombat(v, f);
@@ -562,6 +594,8 @@
         renderSkills(v, f);
         renderSpells(v, f);
         renderGear(v, f);
+        renderEffects(v, f);
+        renderActions(v);
         $('btnLevel').classList.toggle('hidden', !has(v, 'level-up'));
         renderPause(v);
         if (v.outcome) {
@@ -625,6 +659,8 @@
           ['twoWeapon', 'Two weapons'],
           ['thrown', 'Thrown'],
           ['intoMelee', 'Into melee'],
+          ['flurry', 'Flurry of blows', 'monk'],
+          ['vsAligned', 'Aligned weapon vs. foe'],
         ];
         const kept = new Set(
           [...$('attackOptions').querySelectorAll('input:checked')].map((i) => i.dataset.opt),
@@ -634,6 +670,7 @@
             ([, , need]) =>
               !need ||
               feats.has(need) ||
+              (need === 'monk' && held.has('classes.monk')) ||
               (need === 'rogue' &&
                 Number(
                   state.groups
@@ -832,6 +869,16 @@
         const spells = copiesOf(v, 'spell')
           .map((c) => ({ c, level: item(c.item).fields[field] ?? -1 }))
           .toSorted((a, b) => a.level - b.level || a.c.label.localeCompare(b.c.label));
+        // Metamagic feats held: the metamagic forms only then.
+        const feats = new Set(
+          copiesOf(v, 'feat')
+            .map((c) => local(c.item))
+            .filter((i) =>
+              /^feats\.(empower|enlarge|extend|heighten|maximize|quicken|silent|still|widen)-spell$/.test(
+                i,
+              ),
+            ),
+        );
         const byLevel = new Map();
         for (const s of spells)
           (byLevel.get(s.level) ?? byLevel.set(s.level, []).get(s.level)).push(s);
@@ -843,7 +890,8 @@
                   const acts = actionsOf(v, c.id).map((a) => local(a.id));
                   const p = stateOf(c, 'prepared') ?? 0;
                   const cast = stateOf(c, 'cast') ?? 0;
-                  return `<tr><td><a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>${p ? ` <span class="muted">prepared ${p}${cast ? `, cast ${cast}` : ''}</span>` : ''}</td><td class="num">${acts.includes('prepare-spell') ? `<button class="small" data-spell="prepare-spell" data-entry="${esc(c.id)}">Prepare</button>` : ''} ${acts.includes('unprepare-spell') ? `<button class="small" data-spell="unprepare-spell" data-entry="${esc(c.id)}">Unprepare</button>` : ''} ${acts.includes('cast-spell') ? `<button class="small primary" data-spell="cast-spell" data-entry="${esc(c.id)}">Cast</button>` : ''}</td></tr>`;
+                  const meta = stateOf(c, 'metaPrepared') ?? 0;
+                  return `<tr><td><a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>${p ? ` <span class="muted">prepared ${p}${cast ? `, cast ${cast}` : ''}${meta ? ` (${meta} ${esc(stateOf(c, 'metamagic') ?? '')})` : ''}</span>` : ''}</td><td class="num">${acts.includes('prepare-spell') ? `<button class="small" data-spell="prepare-spell" data-entry="${esc(c.id)}">Prepare</button>${feats.size ? ` <button class="small" data-form="prepare-spell" data-entry="${esc(c.id)}">Metamagic…</button>` : ''}` : ''} ${acts.includes('unprepare-spell') ? `<button class="small" data-spell="unprepare-spell" data-entry="${esc(c.id)}">Unprepare</button>` : ''} ${acts.includes('cast-spell') ? `<button class="small primary" data-spell="cast-spell" data-entry="${esc(c.id)}">Cast</button>` : ''}${acts.includes('cast-spell') && feats.size ? ` <button class="small" data-form="cast-spell" data-entry="${esc(c.id)}">Metamagic…</button>` : ''}${acts.includes('cast-spontaneous') ? ` <button class="small" data-form="cast-spontaneous" data-entry="${esc(c.id)}">Spontaneous…</button>` : ''}${acts.includes('identify-spell') ? ` <button class="small" data-spell="identify-spell" data-entry="${esc(c.id)}">Identify</button>` : ''}</td></tr>`;
                 })
                 .join('')}</table>`,
           )
@@ -851,6 +899,9 @@
         $('spellList')
           .querySelectorAll('[data-spell]')
           .forEach((b) => (b.onclick = () => run(b.dataset.spell, {}, b.dataset.entry)));
+        $('spellList')
+          .querySelectorAll('[data-form]')
+          .forEach((b) => (b.onclick = () => openForm(b.dataset.form, b.dataset.entry)));
         bindDescriptions();
       }
 
@@ -993,6 +1044,210 @@
       }
 
       // A pause: the player's choice (a feat, a spell, a class at level-up…) or points to spend.
+      // ---- Conditions, spell effects and afflictions on the character
+      const CONDITIONS = [
+        'blinded',
+        'confused',
+        'cowering',
+        'dazed',
+        'dazzled',
+        'deafened',
+        'entangled',
+        'exhausted',
+        'fascinated',
+        'fatigued',
+        'flatfooted',
+        'frightened',
+        'grappled',
+        'helpless',
+        'invisible',
+        'nauseated',
+        'panicked',
+        'paralyzed',
+        'pinned',
+        'prone',
+        'shaken',
+        'sickened',
+        'stunned',
+      ];
+      const cap = (s) => (s === 'flatfooted' ? 'Flat-footed' : s[0].toUpperCase() + s.slice(1));
+      function renderEffects(v, f) {
+        const on = CONDITIONS.filter((c) => String(f[`condition.${c}`]?.value) === 'true');
+        const conds = on.length
+          ? `<p>${on
+              .map((c) => {
+                const r = Number(f[`condition.${c}.rounds`]?.value ?? 0);
+                return `<span class="badge bad">${esc(cap(c))}${r ? ` ${r} rd.` : ''}</span> <button class="small" data-off="${c}">End</button>`;
+              })
+              .join(' ')}</p>`
+          : '<p class="muted">No condition.</p>';
+        const damaged = ['str', 'dex', 'con', 'int', 'wis', 'cha']
+          .map((a) => [
+            a,
+            ['damage', 'drain', 'penalty'].map((k) => Number(f[`abilities.${a}.${k}`]?.value ?? 0)),
+          ])
+          .filter(([, n]) => n.some((x) => x));
+        const abil = damaged.length
+          ? `<p class="muted">${damaged.map(([a, [d, r, p]]) => `${a.toUpperCase()}: ${[d && `damage ${d}`, r && `drain ${r}`, p && `penalty ${p}`].filter(Boolean).join(', ')}`).join(' · ')}</p>`
+          : '';
+        const row = (c, extra) => {
+          const acts = actionsOf(v, c.id);
+          return `<tr><td><a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a> <span class="muted">${extra}</span></td><td class="num">${acts.map((a) => `<button class="small" data-act="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')}</td></tr>`;
+        };
+        const buffs = copiesOf(v, 'buff').map((c) => {
+          const r = Number(stateOf(c, 'rounds') ?? 0);
+          return row(
+            c,
+            `CL ${esc(stateOf(c, 'casterLevel') ?? 1)}${r ? ` · ${r} rd. left` : ''}${stateOf(c, 'amount') ? ` · ${esc(stateOf(c, 'amount'))}` : ''}`,
+          );
+        });
+        const ills = copiesOf(v, 'affliction').map((c) => {
+          const it = item(c.item).fields;
+          return row(
+            c,
+            `${esc(it.kind ?? '')} · DC ${esc(it.dc ?? '')}${it.cure ? ` · ${esc(stateOf(c, 'streak') ?? 0)}/${esc(it.cure)} saves` : ''}${it.times ? ` · ${esc(stateOf(c, 'times') ?? 0)}/${esc(it.times)}` : ''}`,
+          );
+        });
+        $('effects').innerHTML =
+          conds +
+          abil +
+          (buffs.length ? `<h3>Spell effects</h3><table>${buffs.join('')}</table>` : '') +
+          (ills.length
+            ? `<h3>Poisons, diseases and curses</h3><table>${ills.join('')}</table>`
+            : '');
+        $('effects')
+          .querySelectorAll('[data-off]')
+          .forEach(
+            (b) =>
+              (b.onclick = () => run('set-condition', { condition: b.dataset.off, on: false })),
+          );
+        $('effects')
+          .querySelectorAll('[data-act]')
+          .forEach((b) => (b.onclick = () => run(b.dataset.act, {}, b.dataset.entry)));
+        bindDescriptions();
+      }
+
+      // ---- Situational modifiers (the pack's): sent with every action
+      const SITUATIONAL_VALUES = {
+        cover: ['none', 'partial', 'cover', 'improved'],
+        concealment: ['none', 'concealment', 'total'],
+        coverReflex: ['none', 'cover', 'improved'],
+      };
+      function situation() {
+        const out = {};
+        document.querySelectorAll('#situational [data-sit]').forEach((el) => {
+          if (el.type === 'checkbox') {
+            if (el.checked) out[el.dataset.sit] = true;
+          } else if (el.type === 'number') {
+            if (Number(el.value)) out[el.dataset.sit] = Math.trunc(Number(el.value));
+          } else if (el.value && el.value !== 'none') out[el.dataset.sit] = el.value;
+        });
+        return out;
+      }
+      function renderSituational(v) {
+        const was = situation();
+        $('situational').innerHTML = (v.situational ?? [])
+          .map((s) => {
+            const id = local(s.id);
+            if (SITUATIONAL_VALUES[id])
+              return `<label class="inline">${esc(s.label)} <select data-sit="${esc(s.id)}">${SITUATIONAL_VALUES[id].map((x) => `<option ${was[s.id] === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
+            if (id === 'aided')
+              return `<label class="inline">${esc(s.label)} <input type="number" min="0" style="width:3em" data-sit="${esc(s.id)}" value="${was[s.id] ?? 0}"></label>`;
+            return `<label class="inline"><input type="checkbox" data-sit="${esc(s.id)}" ${was[s.id] ? 'checked' : ''}> ${esc(s.label)}</label>`;
+          })
+          .join('');
+      }
+
+      // ---- The rules' other actions, by theme (rules/display.yaml), each with its form
+      const OWN_CONTROLS = [
+        'ability-check',
+        'skill-check',
+        'saving-throw',
+        'weapon-attack',
+        'combat-maneuver',
+        'initiative',
+        'take-damage',
+        'heal',
+        'rest',
+        'level-up',
+        'add-spell',
+        'acquire-item',
+        'acquire-magic-item',
+        'use-resource',
+        'channel-energy',
+        'lay-on-hands',
+        'stunning-fist',
+        'bull-rush',
+        'attack-roll',
+      ];
+      function renderActions(v) {
+        renderSituational(v);
+        const rules = v.actions.filter(
+          (a) =>
+            !a.entry &&
+            !a.start &&
+            !a.hiddenByPack &&
+            a.group &&
+            !OWN_CONTROLS.includes(local(a.id)),
+        );
+        const groups = new Map((v.actionGroups ?? []).map((g) => [g, []]));
+        for (const a of rules) groups.get(a.group)?.push(a);
+        $('actionGroups').innerHTML = [...groups]
+          .filter(([, list]) => list.length)
+          .map(
+            ([g, list]) =>
+              `<h3>${esc(g)}</h3><div class="row">${list.map((a) => `<button class="small" data-form="${esc(local(a.id))}">${esc(a.name)}</button>`).join(' ')}</div>`,
+          )
+          .join('');
+        $('actionGroups')
+          .querySelectorAll('[data-form]')
+          .forEach((b) => (b.onclick = () => openForm(b.dataset.form)));
+      }
+      async function openForm(id, entry) {
+        let d;
+        try {
+          d = await api('/api/describe', {
+            sid: state.sid,
+            action: P(id),
+            ...(entry ? { entry } : {}),
+          });
+        } catch (e) {
+          return flash(e.message, 'err');
+        }
+        if (d.error) return flash(d.error, 'err');
+        if (!d.params.length) return run(id, {}, entry);
+        $('secForm').classList.remove('hidden');
+        $('formTitle').textContent = d.label;
+        const input = (p) => {
+          const name = `data-name="${esc(p.name)}"`;
+          const opts = p.options || p.values;
+          if (opts)
+            return `<select ${name}>${p.required || p.default !== undefined ? '' : '<option value=""></option>'}${opts.map((o) => `<option value="${esc(o.id)}" ${o.id === p.default ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+          if (p.type === 'boolean')
+            return `<input type="checkbox" ${name} ${p.default ? 'checked' : ''}>`;
+          if (p.type === 'integer' || p.type === 'decimal')
+            return `<input type="number" ${name} value="${p.default ?? ''}" style="width:6em">`;
+          return `<input ${name} value="${esc(p.default ?? '')}" size="12">`;
+        };
+        $('formBody').innerHTML =
+          `<table>${d.params.map((p) => `<tr><td>${esc(p.label)}</td><td>${input(p)}</td></tr>`).join('')}</table>
+          <div class="row"><button class="primary" id="fRun">Run</button><button id="fClose">Close</button></div>`;
+        $('fRun').onclick = () => {
+          const params = {};
+          for (const p of d.params) {
+            const el = $('formBody').querySelector(`[data-name="${CSS.escape(p.name)}"]`);
+            if (p.type === 'boolean') params[p.name] = el.checked;
+            else if (el.value === '') continue;
+            else if (p.type === 'integer') params[p.name] = Math.trunc(Number(el.value));
+            else if (p.type === 'decimal') params[p.name] = Number(el.value);
+            else params[p.name] = el.value;
+          }
+          $('secForm').classList.add('hidden');
+          run(id, params, entry);
+        };
+        $('fClose').onclick = () => $('secForm').classList.add('hidden');
+      }
+
       function renderPause(v) {
         const p = v.paused;
         $('secPause').classList.toggle('hidden', !p);

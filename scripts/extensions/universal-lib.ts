@@ -489,6 +489,8 @@ function view(sid: string, extra: Record<string, unknown> = {}) {
     creating: !!S.character.creating,
     mode: modeOf(S),
     groups,
+    // Every computed value by field ID, for what the groups don't show (a condition's flag).
+    values: Object.fromEntries(Object.entries(values).map(([k, x]: Any) => [k, x?.value])),
     copies,
     // The pack's content types with items, for the "Not held" list (/api/catalog).
     contentTypes: Object.keys(R.contentTypes ?? {})

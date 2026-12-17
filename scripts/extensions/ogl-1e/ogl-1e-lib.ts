@@ -29,6 +29,8 @@ function sheetData() {
     'race',
     'feat',
     'creature',
+    'buff',
+    'affliction',
   ];
   for (const [id, it] of Object.entries(R.content) as [string, Any][])
     if (TYPES.includes(local(it.type)))
