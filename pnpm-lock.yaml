@@ -305,6 +305,36 @@ importers:
         specifier: workspace:*
         version: link:../../../packages/engine
 
+  packs/sagas/magic:
+    dependencies:
+      '@opencharacter/sagas-core':
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      '@opencharacter/engine':
+        specifier: workspace:*
+        version: link:../../../packages/engine
+
+  packs/sagas/psionics:
+    dependencies:
+      '@opencharacter/sagas-core':
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      '@opencharacter/engine':
+        specifier: workspace:*
+        version: link:../../../packages/engine
+
+  packs/sagas/supers:
+    dependencies:
+      '@opencharacter/sagas-core':
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      '@opencharacter/engine':
+        specifier: workspace:*
+        version: link:../../../packages/engine
+
   packs/swn/revised:
     devDependencies:
       '@opencharacter/engine':
