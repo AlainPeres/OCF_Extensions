@@ -1297,6 +1297,11 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
     (Skill) (entries on the sheet); Tap (characteristic) (1D6 lost for good, if the magnitude
     reaches the characteristic); Leap on the unwilling (a fall of 2 m a magnitude); Whirlwind
     (caught 1D6 m up); Drive Out Spirit (the possessing spirit's Persistence at -10% a magnitude);
+  - `magic-dispelled`: Dispel Magic, Neutralise Magic or Dismiss Magic cast on the character,
+    past the wards. Against one spell (its entry; on the sheet, "Dismissed?" on each spell), gone
+    if the magnitude reaches it; against the character, a combined magnitude up to its own, most
+    powerful first: Dispel and Dismiss stop at the first spell too strong, Neutralise passes it by
+    and goes on (the ten strongest spells are looked at);
   - `fire-round` (the fire's die each round, or put out), `whirlwind-round` (1D6: up 1D10, the
     same, down 1D6; thrown out past the top or landing, a fall), `spell-effects-end`;
   - `healing-spell`, past Spell Resistance and Absorption: Heal (a hit point a magnitude; at 6 a
@@ -1469,9 +1474,9 @@ motives and background are text the player writes on the sheet.
 What the SRD leaves to the Referee or the story, and a few limits:
 
 - the effects of the spells that don't change a number of the sheet (Detect, Light, Illusion,
-  Push/Pull, Dominate…), Dispel Magic, Neutralise Magic and Dismiss Magic (the player ends the
-  spells they remove: a combined magnitude, most powerful first, isn't a formula), Enhance
-  (Skill)'s split between several targets (each records its own part);
+  Push/Pull, Dominate…), Enhance (Skill)'s split between several targets (each records its own
+  part), and a Neutralise or Dismiss Magic cast as a reaction against a spell being cast (the
+  caster's story: the spell never reaches the sheet);
 - the sorcerer's familiar and the priest's Allied Spirit (each its own character), the other
   effects of Transcendence and Ascension (immortality, immunities);
 - a poison's or disease's effects other than damage and characteristics (sleep, paralysis,
@@ -1527,11 +1532,12 @@ characters of `examples/characters/` that use `d100-heroic` and saves to `extens
     characteristics a poison or disease took, Dark Sight and Night Sight.
   - Magic: each spell's actions (cast, raise, regain), with the casting options (under duress, on
     oneself, magnitude; Sorcery's magnitude, duration, range and focus); the spells on the
-    character, each with End; the stores, with Draw and Refill.
+    character, each with End and Dismissed? (a Dismiss Magic's magnitude against it); the
+    stores, with Draw and Refill.
   - The rolls of each action, its result and what it changed; the other actions by theme
     (tests, combat, health, dangers and travel, social combat, magic, growth, loot), each with its
-    form: a spell struck, a healing spell, surprise, running away, a look in the dark, the
-    motives, a hoard; a pause (the
+    form: a spell struck, a healing spell, a dispel, surprise, running away, a look in the dark,
+    the motives, a hoard; a pause (the
     skill to raise, the spell to learn) is answered on the page. The themes are the pack's
     action groups (`rules/display.yaml`), in its order: an action the page has no control of its
     own for appears under its group, or under "Other" if it has none.
