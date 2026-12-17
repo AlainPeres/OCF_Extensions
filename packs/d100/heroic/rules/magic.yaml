@@ -260,7 +260,12 @@ actions:
       onSelf: { type: boolean, default: false }
       magic: { type: integer, default: 0 }
       modifier: { type: integer, default: 0 }
-    results: [cast, failed, fumbled, not-enough-magic]
+      # Enhance or Hinder (Skill): the skill it acts on, and the magnitude points the caster keeps
+      # (on oneself); the others go to as many more targets, each recording its part (a bonus or
+      # penalty of 10% a point) with spell-received or spell-struck.
+      skill: { type: id, of: skill, optional: true }
+      ownShare: { type: integer, min: 1, optional: true }
+    results: [cast, failed, fumbled, not-enough-magic, share-too-large]
     steps:
       - id: setup
         kind: branch
@@ -268,6 +273,18 @@ actions:
           - when: true
             flags:
               magnitude: 'params.variable && has(params.magnitude) ? min(params.magnitude, params.known) : params.known'
+              split: item.id in [@personal.enhance-skill, @personal.hinder-skill]
+      - id: share
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              own: 'flags.split && has(params.ownShare) ? params.ownShare : flags.magnitude'
+      - id: tooLarge
+        kind: outcome
+        when: flags.own > flags.magnitude
+        result: "'share-too-large'"
+        data: { magnitude: flags.magnitude }
       - id: short
         kind: outcome
         when: mp.current + mp.borrowed < flags.magnitude
@@ -283,12 +300,17 @@ actions:
           - type: applyEffect
             when: params.onSelf && !item.instant
             source: item.id
-            state: { magnitude: flags.magnitude, specialty: self.specialty }
+            state:
+              magnitude: flags.own
+              specialty: self.specialty
+              skill: "has(params.skill) ? params.skill : ''"
+              hinder: item.id == @personal.hinder-skill
       - id: calmResult
         kind: outcome
         when: '!params.duress'
         result: "'cast'"
-        data: { magnitude: flags.magnitude, cost: flags.magnitude }
+        data:
+          { magnitude: flags.magnitude, cost: flags.magnitude, others: flags.magnitude - flags.own }
       - id: test
         kind: action
         use: skill-test
@@ -312,7 +334,11 @@ actions:
           - type: applyEffect
             when: params.onSelf && !item.instant && flags.cast
             source: item.id
-            state: { magnitude: flags.magnitude, specialty: self.specialty }
+            state:
+              magnitude: flags.own
+              specialty: self.specialty
+              skill: "has(params.skill) ? params.skill : ''"
+              hinder: item.id == @personal.hinder-skill
       - id: result
         kind: outcome
         result: >-
@@ -321,6 +347,8 @@ actions:
           magnitude: flags.magnitude
           cost: flags.cost
           roll: 'has(steps.test.data.roll) ? steps.test.data.roll : 0'
+          # Enhance or Hinder (Skill): the magnitude points left for the other targets.
+          others: flags.magnitude - flags.own
 
   # Casting Sorcery: magnitude, duration and range each from its default (1, 5 minutes, 10 m) to
   # what the skill allows (a step per ten points of Sorcery Casting, the 91-99% step, and the

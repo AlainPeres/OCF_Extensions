@@ -1833,3 +1833,6 @@ actions.magic-dispelled.results.blocked.name: Blocked (Spell Resistance)
 actions.magic-dispelled.results.reflected.name: Reflected
 actions.magic-dispelled.results.dispelled.name: Spells ended
 actions.magic-dispelled.results.nothing-dispelled.name: Nothing ended
+actions.cast-personal.params.skill.name: Skill (Enhance or Hinder)
+actions.cast-personal.params.ownShare.name: Magnitude kept for oneself (the rest to others)
+actions.cast-personal.results.share-too-large.name: Share above the magnitude
