@@ -1,0 +1,6 @@
+id: advantages.daze
+type: advantage
+fields:
+  kind: skill
+  ranked: true
+  maxRanks: 2

@@ -1,0 +1,4 @@
+id: advantages.quick-draw
+type: advantage
+fields:
+  kind: combat

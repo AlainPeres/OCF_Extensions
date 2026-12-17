@@ -1,0 +1,6 @@
+id: advantages.minion
+type: advantage
+fields:
+  kind: general
+  ranked: true
+  maxRanks: 0

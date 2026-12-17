@@ -1,0 +1,64 @@
+# Skills (Skills): 16 skills, each with its ability; 2 ranks a character point. A check rolls
+# d20 + ranks + the ability's rank. Seven are trained only: without a rank they can't be used,
+# unless the hero has Jack-of-All-Trades.
+#
+# Close Combat, Ranged Combat and Expertise are one skill each here, their specialty (an attack,
+# an area of expertise) noted as text, which no rule reads.
+families:
+  skill:
+    [
+      acrobatics,
+      athletics,
+      closeCombat,
+      deception,
+      expertise,
+      insight,
+      intimidation,
+      investigation,
+      perception,
+      persuasion,
+      rangedCombat,
+      sleightOfHand,
+      stealth,
+      technology,
+      treatment,
+      vehicles,
+    ]
+
+fields:
+  'skills.{skill}.ranks': { type: integer, input: true, default: 0, min: 0, tags: [skill-ranks] }
+  'skills.{skill}.ability':
+    type: integer
+    formula: >-
+      '{skill}' == 'athletics' ? abilities.str.rank
+        : '{skill}' in ['acrobatics', 'stealth'] ? abilities.agl.rank
+        : '{skill}' in ['rangedCombat', 'sleightOfHand', 'vehicles'] ? abilities.dex.rank
+        : '{skill}' == 'closeCombat' ? abilities.fgt.rank
+        : '{skill}' in ['expertise', 'investigation', 'technology', 'treatment'] ? abilities.int.rank
+        : '{skill}' in ['insight', 'perception'] ? abilities.awe.rank
+        : abilities.pre.rank
+  'skills.{skill}.total':
+    type: integer
+    formula: 'skills.{skill}.ranks + skills.{skill}.ability'
+    tags: [skill]
+  # Trained only (Table: Skills): Acrobatics, Expertise (most areas), Investigation, Sleight of
+  # Hand, Technology, Treatment, Vehicles.
+  'skills.{skill}.trainedOnly':
+    type: boolean
+    formula: >-
+      '{skill}' in ['acrobatics', 'expertise', 'investigation', 'sleightOfHand', 'technology', 'treatment', 'vehicles']
+        && skills.{skill}.ranks == 0
+        && countCopies(copy.item == @advantages.jack-of-all-trades) == 0
+  skills.closeCombat.specialty: { type: string, input: true, default: '' }
+  skills.rangedCombat.specialty: { type: string, input: true, default: '' }
+  skills.expertise.specialty: { type: string, input: true, default: '' }
+  skills.ranks:
+    type: integer
+    formula: >-
+      skills.acrobatics.ranks + skills.athletics.ranks + skills.closeCombat.ranks + skills.deception.ranks
+        + skills.expertise.ranks + skills.insight.ranks + skills.intimidation.ranks + skills.investigation.ranks
+        + skills.perception.ranks + skills.persuasion.ranks + skills.rangedCombat.ranks + skills.sleightOfHand.ranks
+        + skills.stealth.ranks + skills.technology.ranks + skills.treatment.ranks + skills.vehicles.ranks
+  # An attack with the Close Combat or Ranged Combat specialty adds the skill's ranks.
+  attack.closeSkill: { type: integer, formula: attack.close + skills.closeCombat.ranks }
+  attack.rangedSkill: { type: integer, formula: attack.ranged + skills.rangedCombat.ranks }

@@ -1,0 +1,66 @@
+# The sheet's layout: identity, power level and points, abilities, defenses and combat, skills,
+# advantages; the actions by kind.
+display:
+  groups:
+    - id: identity
+      kind: fields
+      priority: 0
+      members:
+        type: field
+        where: >-
+          item.id in [@identity.name, @identity.realName, @identity.origin, @identity.motivation,
+            @identity.complications, @identity.description]
+    - id: points
+      kind: fields
+      priority: 1
+      members:
+        type: field
+        where: >-
+          item.id in [@power.level, @points.starting, @points.earned, @points.total, @points.abilities,
+            @points.defenses, @points.skills, @points.advantages, @points.spent, @points.remaining,
+            @victory.points]
+    - id: abilities
+      kind: fields
+      priority: 2
+      members: { type: field, where: "'ability' in item.tags || 'ability-base' in item.tags" }
+    - id: defenses
+      kind: fields
+      priority: 3
+      members:
+        type: field
+        where: >-
+          'defense' in item.tags || 'defense-ranks' in item.tags
+            || item.id in [@initiative, @attack.close, @attack.ranged, @attack.closeSkill,
+              @attack.rangedSkill, @damage.unarmed]
+    - id: skills
+      kind: fields
+      priority: 4
+      members:
+        type: field
+        where: >-
+          'skill' in item.tags || 'skill-ranks' in item.tags
+            || item.id in [@skills.closeCombat.specialty, @skills.rangedCombat.specialty,
+              @skills.expertise.specialty, @skills.ranks]
+    - id: advantages
+      kind: content
+      priority: 5
+      members: { type: advantage }
+    - id: act-checks
+      kind: actions
+      priority: 20
+      members: { type: action, where: "'check' in item.tags" }
+    - id: act-advancement
+      kind: actions
+      priority: 21
+      members: { type: action, where: "'advancement' in item.tags" }
+    - id: act-creation
+      kind: actions
+      priority: 22
+      members: { type: action, where: "'creation' in item.tags" }
+  fields:
+    'abilities.{ability}.absent': { groups: [abilities] }
+    'skills.{skill}.ability': { hidden: true }
+    'skills.{skill}.trainedOnly': { hidden: true }
+    limits.skill: { hidden: true }
+    limits.unarmed: { hidden: true }
+    limits.advantageRanks: { hidden: true }

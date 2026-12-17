@@ -1,0 +1,4 @@
+id: advantages.skill-mastery
+type: advantage
+fields:
+  kind: skill

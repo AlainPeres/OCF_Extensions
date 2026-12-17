@@ -1,0 +1,101 @@
+# The core of a hero (The Basics, Character Creation, Abilities): the eight abilities, the five
+# defenses, initiative and the attack bonuses, the power level and the character points.
+families:
+  ability: [str, sta, agl, dex, fgt, int, awe, pre]
+
+fields:
+  # An ability's rank, from 0 (an average adult): bought at 2 points a rank, or lowered to −5 for
+  # 2 points back a rank. An absent ability (a construct's Stamina) gives 10 points back and has
+  # no rank.
+  'abilities.{ability}.base':
+    type: integer
+    input: true
+    default: 0
+    min: -5
+    max: 30
+    tags: [ability-base]
+  'abilities.{ability}.absent': { type: boolean, input: true, default: false }
+  'abilities.{ability}.rank':
+    type: integer
+    formula: 'abilities.{ability}.absent ? 0 : abilities.{ability}.base'
+    tags: [ability]
+
+  # The defenses: each its ability's rank and the ranks bought (1 point a rank). Toughness can't
+  # be bought: only advantages (Defensive Roll) and powers raise it above Stamina.
+  defenses.dodge.ranks: { type: integer, input: true, default: 0, min: 0, tags: [defense-ranks] }
+  defenses.parry.ranks: { type: integer, input: true, default: 0, min: 0, tags: [defense-ranks] }
+  defenses.fortitude.ranks:
+    { type: integer, input: true, default: 0, min: 0, tags: [defense-ranks] }
+  defenses.will.ranks: { type: integer, input: true, default: 0, min: 0, tags: [defense-ranks] }
+  # Defensive Roll is an active defense: lost when vulnerable or defenseless.
+  defenses.dodge:
+    { type: integer, formula: abilities.agl.rank + defenses.dodge.ranks, tags: [defense] }
+  defenses.parry:
+    { type: integer, formula: abilities.fgt.rank + defenses.parry.ranks, tags: [defense] }
+  defenses.fortitude:
+    type: integer
+    formula: abilities.sta.rank + defenses.fortitude.ranks
+    tags: [defense]
+  defenses.toughness:
+    type: integer
+    formula: 'abilities.sta.rank + sumCopies(copy.state.ranks, copy.item == @advantages.defensive-roll)'
+    tags: [defense]
+  defenses.will:
+    { type: integer, formula: abilities.awe.rank + defenses.will.ranks, tags: [defense] }
+
+  # Initiative: Agility, +4 a rank of Improved Initiative.
+  initiative:
+    type: integer
+    formula: 'abilities.agl.rank + 4 * sumCopies(copy.state.ranks, copy.item == @advantages.improved-initiative)'
+  # The attack bonuses: Fighting for close attacks, Dexterity for ranged ones, +1 a rank of Close
+  # Attack or Ranged Attack. The Close Combat and Ranged Combat skills add their ranks for their
+  # own kind of attack (skills.yaml).
+  attack.close:
+    type: integer
+    formula: 'abilities.fgt.rank + sumCopies(copy.state.ranks, copy.item == @advantages.close-attack)'
+  attack.ranged:
+    type: integer
+    formula: 'abilities.dex.rank + sumCopies(copy.state.ranks, copy.item == @advantages.ranged-attack)'
+  # An unarmed strike's damage: Strength.
+  damage.unarmed: { type: integer, formula: abilities.str.rank }
+
+  # The power level (Character Creation): the series' measure of effectiveness, which sets the
+  # starting points (15 a level) and limits the traits (limits.yaml).
+  power.level: { type: integer, input: true, default: 10, min: 1, max: 30 }
+  # Character points: the starting ones (15 × power level unless the Gamemaster says otherwise)
+  # and those earned in play.
+  points.starting: { type: integer, input: true, default: 150, min: 0 }
+  points.earned: { type: integer, input: true, default: 0, min: 0 }
+  points.total: { type: integer, formula: points.starting + points.earned }
+  # Spent: 2 a rank of ability (−2 a rank below 0, −10 an absent ability), 1 a defense rank, 1 for
+  # 2 skill ranks (rounded up), 1 an advantage rank.
+  points.abilities:
+    type: integer
+    formula: >-
+      (abilities.str.absent ? -10 : 2 * abilities.str.base) + (abilities.sta.absent ? -10 : 2 * abilities.sta.base)
+        + (abilities.agl.absent ? -10 : 2 * abilities.agl.base) + (abilities.dex.absent ? -10 : 2 * abilities.dex.base)
+        + (abilities.fgt.absent ? -10 : 2 * abilities.fgt.base) + (abilities.int.absent ? -10 : 2 * abilities.int.base)
+        + (abilities.awe.absent ? -10 : 2 * abilities.awe.base) + (abilities.pre.absent ? -10 : 2 * abilities.pre.base)
+  points.defenses:
+    type: integer
+    formula: defenses.dodge.ranks + defenses.parry.ranks + defenses.fortitude.ranks + defenses.will.ranks
+  points.skills: { type: integer, formula: 'ceil(skills.ranks / 2)' }
+  points.advantages:
+    type: integer
+    formula: "sumCopies(copy.state.ranks, copy.type == 'advantage')"
+  points.spent:
+    type: integer
+    formula: points.abilities + points.defenses + points.skills + points.advantages
+  points.remaining: { type: integer, formula: points.total - points.spent }
+
+  # Victory Points (Victory Points): 1 at the start of each session, earned in play.
+  victory.points: { type: integer, input: true, default: 1, min: 0 }
+
+  # Identity (Character Creation, 9. Details): free text.
+  identity.name: { type: string, input: true, default: '' }
+  identity.realName: { type: string, input: true, default: '' }
+  identity.origin: { type: string, input: true, default: '' }
+  identity.motivation: { type: string, input: true, default: '' }
+  # Complications (8. Complications): one per line, motivation first.
+  identity.complications: { type: string, input: true, default: '' }
+  identity.description: { type: string, input: true, default: '' }

@@ -1,0 +1,4 @@
+id: advantages.taunt
+type: advantage
+fields:
+  kind: skill

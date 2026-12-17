@@ -1,0 +1,30 @@
+# Advancement (Advancement, Gamemastering: Awards): character points awarded at the end of an
+# adventure, spent on any trait at its cost within the power level; the Gamemaster raises the
+# power level. Victory Points start each session at 1.
+actions:
+  - id: award-points
+    tags: [advancement]
+    params:
+      points: { type: integer, default: 1, min: 1 }
+    results: [awarded]
+    steps:
+      - id: award
+        kind: changes
+        changes:
+          - { type: adjust, field: points.earned, by: params.points }
+      - id: result
+        kind: outcome
+        result: "'awarded'"
+        data: { remaining: points.remaining + params.points }
+
+  - id: new-session
+    tags: [advancement]
+    results: [started]
+    steps:
+      - id: reset
+        kind: changes
+        changes:
+          - { type: set, field: victory.points, value: 1 }
+      - id: result
+        kind: outcome
+        result: "'started'"

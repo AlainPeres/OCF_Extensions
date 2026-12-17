@@ -1,0 +1,6 @@
+id: advantages.languages
+type: advantage
+fields:
+  kind: skill
+  ranked: true
+  maxRanks: 0

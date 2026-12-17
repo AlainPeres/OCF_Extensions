@@ -1,0 +1,6 @@
+id: advantages.close-attack
+type: advantage
+fields:
+  kind: combat
+  ranked: true
+  maxRanks: 0

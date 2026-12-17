@@ -1,0 +1,4 @@
+id: advantages.startle
+type: advantage
+fields:
+  kind: skill

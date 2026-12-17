@@ -1,0 +1,4 @@
+id: advantages.weapon-bind
+type: advantage
+fields:
+  kind: combat

@@ -1,0 +1,6 @@
+id: advantages.inspire
+type: advantage
+fields:
+  kind: fortune
+  ranked: true
+  maxRanks: 5

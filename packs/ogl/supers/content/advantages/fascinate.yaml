@@ -1,0 +1,6 @@
+id: advantages.fascinate
+type: advantage
+fields:
+  kind: skill
+  ranked: true
+  maxRanks: 0

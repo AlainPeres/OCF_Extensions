@@ -1,0 +1,7 @@
+id: advantages.luck
+type: advantage
+fields:
+  kind: fortune
+  ranked: true
+  maxRanks: 0
+  halfPowerLevel: true

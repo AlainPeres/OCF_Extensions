@@ -1,0 +1,4 @@
+id: advantages.power-attack
+type: advantage
+fields:
+  kind: combat

@@ -1,0 +1,17 @@
+# Advantages (Advantages): 74, each of a type (combat, fortune, general, skill), some ranked, at 1
+# character point a rank. A copy a time the hero takes it (Benefit, Skill Mastery and the like
+# can be taken again for another specialty, noted as text); a ranked one's ranks are its state.
+contentTypes:
+  advantage:
+    copies: { perItem: 10 }
+    fields:
+      kind: { type: enum, values: [combat, fortune, general, skill], required: true }
+      ranked: { type: boolean, default: false }
+      # The most ranks: 1 for an advantage without ranks, 0 for no maximum.
+      maxRanks: { type: integer, default: 1, min: 0 }
+      # Luck's maximum: half the power level (rounded down).
+      halfPowerLevel: { type: boolean, default: false }
+    state:
+      ranks: { type: integer, default: 1, min: 1 }
+      # What the advantage applies to: a Benefit, a skill mastered, a favored foe…
+      specialty: { type: string, default: '' }

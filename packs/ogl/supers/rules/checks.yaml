@@ -1,0 +1,253 @@
+# Checks (The Basics): d20 + a rank against a difficulty class (DC). A routine check (no pressure)
+# counts the die as 10. Graded: one degree for meeting the DC (or missing it), one more every 5
+# full points above (or below); a natural 20 adds a degree, which can turn a failure into a
+# success. Circumstance modifiers: ±2, or ±5 for a major one.
+#
+# Each check gives its total and, against a DC, its degree: 1 to 4 for a success, −1 to −4 for a
+# failure.
+actions:
+  - id: ability-check
+    tags: [check]
+    params:
+      ability: { type: enum, values: [str, sta, agl, dex, fgt, int, awe, pre] }
+      dc: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+      routine: { type: boolean, default: false }
+    results: [rolled, success, failure, absent]
+    steps:
+      # A hero lacking the ability fails any check of it.
+      - id: absent
+        kind: outcome
+        when: fieldOf('abilities.{ability}.absent', params.ability)
+        result: "'absent'"
+      - id: check
+        kind: roll
+        tags: [d20, check]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: "fieldOf('abilities.{ability}.rank', params.ability)"
+          - { value: params.bonus, when: params.bonus != 0 }
+      # The degree (Table: Degrees of Success and Failure), a natural 20 adding one.
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: 'has(params.dc) ? params.dc : 0'
+              natural: 'params.routine ? 0 : steps.check.faces[0]'
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                flags.natural == 20
+                  ? (floor((steps.check.total - flags.dc) / 5) + 1 > 0
+                    ? floor((steps.check.total - flags.dc) / 5) + 2
+                    : flags.dc - steps.check.total <= 5 ? 1 : -floor((flags.dc - steps.check.total - 1) / 5))
+                  : steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1
+                  : -(floor((flags.dc - steps.check.total - 1) / 5) + 1)
+      - id: result
+        kind: outcome
+        result: "!has(params.dc) ? 'rolled' : flags.degree > 0 ? 'success' : 'failure'"
+        data:
+          total: steps.check.total
+          degree: 'has(params.dc) ? flags.degree : 0'
+
+  - id: skill-check
+    tags: [check, skill]
+    params:
+      skill:
+        type: enum
+        values:
+          [
+            acrobatics,
+            athletics,
+            close-combat,
+            deception,
+            expertise,
+            insight,
+            intimidation,
+            investigation,
+            perception,
+            persuasion,
+            ranged-combat,
+            sleight-of-hand,
+            stealth,
+            technology,
+            treatment,
+            vehicles,
+          ]
+      dc: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+      routine: { type: boolean, default: false }
+    results: [rolled, success, failure, untrained]
+    steps:
+      # The skill's fields (close-combat is skills.closeCombat).
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              key: >-
+                params.skill == 'close-combat' ? 'closeCombat'
+                  : params.skill == 'ranged-combat' ? 'rangedCombat'
+                  : params.skill == 'sleight-of-hand' ? 'sleightOfHand' : params.skill
+      # A trained-only skill without a rank can't be used (Jack-of-All-Trades allows it).
+      - id: untrained
+        kind: outcome
+        when: "fieldOf('skills.{skill}.trainedOnly', flags.key)"
+        result: "'untrained'"
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: "fieldOf('skills.{skill}.total', flags.key)"
+          - { value: params.bonus, when: params.bonus != 0 }
+      # The degree (Table: Degrees of Success and Failure), a natural 20 adding one.
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: 'has(params.dc) ? params.dc : 0'
+              natural: 'params.routine ? 0 : steps.check.faces[0]'
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                flags.natural == 20
+                  ? (floor((steps.check.total - flags.dc) / 5) + 1 > 0
+                    ? floor((steps.check.total - flags.dc) / 5) + 2
+                    : flags.dc - steps.check.total <= 5 ? 1 : -floor((flags.dc - steps.check.total - 1) / 5))
+                  : steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1
+                  : -(floor((flags.dc - steps.check.total - 1) / 5) + 1)
+      - id: result
+        kind: outcome
+        result: "!has(params.dc) ? 'rolled' : flags.degree > 0 ? 'success' : 'failure'"
+        data:
+          total: steps.check.total
+          degree: 'has(params.dc) ? flags.degree : 0'
+
+  # A resistance check (Abilities, Resistance Checks): a defense against an effect's or a
+  # hazard's DC. Without the ability behind it (Stamina for Fortitude, Intellect or Presence for
+  # Will) there is no such defense: the check fails.
+  - id: resistance-check
+    tags: [check, resistance]
+    params:
+      defense: { type: enum, values: [dodge, parry, fortitude, toughness, will] }
+      dc: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [rolled, success, failure, no-defense]
+    steps:
+      - id: none
+        kind: outcome
+        when: >-
+          (params.defense == 'fortitude' && abilities.sta.absent)
+            || (params.defense == 'dodge' && abilities.agl.absent)
+            || (params.defense == 'will' && (abilities.int.absent || abilities.pre.absent))
+        result: "'no-defense'"
+      - id: check
+        kind: roll
+        tags: [d20, check, resistance]
+        parts:
+          - dice: 1d20
+          - value:
+              "(params.defense == 'dodge' ? defenses.dodge : params.defense == 'parry' ? defenses.parry
+              : params.defense == 'fortitude' ? defenses.fortitude
+              : params.defense == 'toughness' ? defenses.toughness : defenses.will)"
+          - { value: params.bonus, when: params.bonus != 0 }
+      # The degree (Table: Degrees of Success and Failure), a natural 20 adding one.
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: 'has(params.dc) ? params.dc : 0'
+              natural: 'steps.check.faces[0]'
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                flags.natural == 20
+                  ? (floor((steps.check.total - flags.dc) / 5) + 1 > 0
+                    ? floor((steps.check.total - flags.dc) / 5) + 2
+                    : flags.dc - steps.check.total <= 5 ? 1 : -floor((flags.dc - steps.check.total - 1) / 5))
+                  : steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1
+                  : -(floor((flags.dc - steps.check.total - 1) / 5) + 1)
+      - id: result
+        kind: outcome
+        result: "!has(params.dc) ? 'rolled' : flags.degree > 0 ? 'success' : 'failure'"
+        data:
+          total: steps.check.total
+          degree: 'has(params.dc) ? flags.degree : 0'
+
+  # An opposed check (The Basics): the hero's skill, ability or defense against an opponent's
+  # bonus, both rolled. The higher total wins; on a tie, the higher bonus; on equal bonuses, a
+  # d20 (1–10 the hero, 11–20 the opponent).
+  - id: opposed-check
+    tags: [check]
+    params:
+      trait:
+        {
+          type: id,
+          of: field,
+          where: "'skill' in item.tags || 'ability' in item.tags || 'defense' in item.tags",
+        }
+      opponent: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [won, lost]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check]
+        parts:
+          - dice: 1d20
+          - value: params.trait.value
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: opposition
+        kind: roll
+        parts:
+          - dice: 1d20
+          - { value: params.opponent, when: params.opponent != 0 }
+      - id: tie
+        kind: roll
+        when: >-
+          steps.check.total == steps.opposition.total
+            && params.trait.value + params.bonus == params.opponent
+        parts: [{ dice: 1d20 }]
+      - id: result
+        kind: outcome
+        result: >-
+          steps.check.total > steps.opposition.total ? 'won'
+            : steps.check.total < steps.opposition.total ? 'lost'
+            : params.trait.value + params.bonus > params.opponent ? 'won'
+            : params.trait.value + params.bonus < params.opponent ? 'lost'
+            : steps.tie.total <= 10 ? 'won' : 'lost'
+        data:
+          total: steps.check.total
+          opponent: steps.opposition.total
+
+  # Initiative (Action & Adventure): d20 + Agility + Improved Initiative.
+  - id: initiative-check
+    tags: [check, combat]
+    results: [rolled]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, initiative]
+        parts:
+          - dice: 1d20
+          - value: initiative
+      - id: result
+        kind: outcome
+        result: "'rolled'"
+        data:
+          total: steps.check.total

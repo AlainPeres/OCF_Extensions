@@ -1,0 +1,4 @@
+id: advantages.weapon-break
+type: advantage
+fields:
+  kind: combat

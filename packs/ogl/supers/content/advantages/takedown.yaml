@@ -1,0 +1,6 @@
+id: advantages.takedown
+type: advantage
+fields:
+  kind: combat
+  ranked: true
+  maxRanks: 2

@@ -1,0 +1,6 @@
+id: advantages.ranged-attack
+type: advantage
+fields:
+  kind: combat
+  ranked: true
+  maxRanks: 0

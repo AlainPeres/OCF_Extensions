@@ -1,0 +1,4 @@
+id: advantages.artificer
+type: advantage
+fields:
+  kind: skill

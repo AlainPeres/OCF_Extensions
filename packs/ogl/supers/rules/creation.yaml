@@ -1,0 +1,91 @@
+# Character creation (Character Creation): the power level and its starting points, then the
+# abilities, defenses, skills and advantages bought with them. Powers come in a later lot: the
+# guided start leaves about a third of the points for them, the random one a tenth.
+creation:
+  - { id: guided, action: create-character }
+  - { id: random, action: create-character, params: { random: true }, random: true }
+
+actions:
+  - id: create-character
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    results: [created]
+    steps:
+      # The power level: 15 starting points a level (Table: Starting Character Points). The
+      # random start keeps the recommended 10.
+      - id: powerLevel
+        kind: choice
+        options: { values: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }
+        recommend: "'10'"
+        changes:
+          - { type: set, field: power.level, value: picked.value }
+          - { type: set, field: points.starting, value: 15 * picked.value }
+
+      # Abilities from 0, 2 points a rank, each up to the power level. The guided start
+      # recommends two fifths of the power level in each (4 at level 10, 64 points); the random
+      # one spends two fifths of its points at random.
+      - id: abilities
+        kind: allocate
+        sheet: proposed
+        tags: [creation.abilities]
+        fields: { type: field, where: "'ability-base' in item.tags" }
+        budget: 'params.random ? floor(points.total * 2 / 5) : points.remaining'
+        spend: upTo
+        cost: 2 * amount
+        limit: max(0, power.level - field.value)
+        random: params.random
+        recommend: floor(power.level * 2 / 5)
+
+      # Defenses: Dodge, Parry, Fortitude and Will, 1 point a rank, within the power level's
+      # pairs (Dodge and Parry each with Toughness, Fortitude with Will: half the room each).
+      - id: defenses
+        kind: allocate
+        sheet: proposed
+        tags: [creation.defenses]
+        fields: { type: field, where: "'defense-ranks' in item.tags" }
+        budget: 'params.random ? floor(points.total * 3 / 20) : points.remaining'
+        spend: upTo
+        limit: >-
+          max(0, field.id == @defenses.dodge.ranks ? 2 * power.level - defenses.dodge - defenses.toughness
+            : field.id == @defenses.parry.ranks ? 2 * power.level - defenses.parry - defenses.toughness
+            : floor((2 * power.level - defenses.fortitude - defenses.will) / 2))
+        random: params.random
+        recommend: floor(power.level * 2 / 5)
+
+      # Skills: 2 ranks a point, at most 10 ranks a skill (with abilities at most the power
+      # level, the modifier stays within power level + 10). The budget is in ranks.
+      - id: skills
+        kind: allocate
+        sheet: proposed
+        tags: [creation.skills]
+        fields: { type: field, where: "'skill-ranks' in item.tags" }
+        budget: '(params.random ? floor(points.total / 5) : points.remaining) * 2 + skills.ranks % 2'
+        spend: upTo
+        limit: max(0, 10 - field.value)
+        random: params.random
+        recommend: floor(power.level / 4)
+
+      # Advantages, 1 point a rank: the random start takes one a 15 points of the total, at
+      # random; the guided one leaves them to the player.
+      - id: advantages
+        kind: choice
+        sheet: proposed
+        tags: [creation.advantages]
+        random: params.random
+        repeat: { max: 'params.random ? floor(points.total / 15) : 30' }
+        options:
+          content: { type: advantage, where: 'picks == 0 && points.remaining >= 1' }
+        recommend: "params.random ? options[0] : '#done'"
+        changes:
+          - { type: addItem, entry: { item: picked.id } }
+
+      - id: finish
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: finishCreation }
+      - id: result
+        kind: outcome
+        result: "'created'"

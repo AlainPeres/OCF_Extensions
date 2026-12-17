@@ -1,0 +1,50 @@
+# The power level's limits (Character Creation, Power Level), and the character points: rules
+# issues on the sheet, which the Gamemaster may waive.
+fields:
+  # The highest skill modifier (ranks and ability).
+  limits.skill:
+    type: integer
+    formula: >-
+      max(skills.acrobatics.total, skills.athletics.total, skills.closeCombat.total, skills.deception.total,
+        skills.expertise.total, skills.insight.total, skills.intimidation.total, skills.investigation.total,
+        skills.perception.total, skills.persuasion.total, skills.rangedCombat.total, skills.sleightOfHand.total,
+        skills.stealth.total, skills.technology.total, skills.treatment.total, skills.vehicles.total)
+  # An unarmed attack: its best attack bonus and Strength's damage.
+  limits.unarmed:
+    { type: integer, formula: 'max(attack.close, attack.closeSkill) + damage.unarmed' }
+  # Ranks beyond an advantage's maximum (Luck's: half the power level).
+  limits.advantageRanks:
+    type: integer
+    formula: >-
+      countCopies(copy.type == 'advantage' && (copy.fields.halfPowerLevel
+        ? copy.state.ranks > floor(power.level / 2)
+        : copy.fields.maxRanks > 0 && copy.state.ranks > copy.fields.maxRanks))
+
+constraints:
+  # Character points: no more spent than the hero has.
+  - id: points-within-budget
+    check: points.remaining >= 0
+    data: { over: '-points.remaining' }
+  # Skill modifier: at most power level + 10.
+  - id: skill-limit
+    check: limits.skill <= power.level + 10
+    data: { limit: power.level + 10 }
+  # Attack and effect: an attack's bonus and its effect rank, at most twice the power level.
+  - id: attack-effect-limit
+    check: limits.unarmed <= 2 * power.level
+    data: { limit: 2 * power.level }
+  # Dodge and Toughness, Parry and Toughness, Fortitude and Will: each pair at most twice the
+  # power level.
+  - id: dodge-toughness-limit
+    check: defenses.dodge + defenses.toughness <= 2 * power.level
+    data: { limit: 2 * power.level }
+  - id: parry-toughness-limit
+    check: defenses.parry + defenses.toughness <= 2 * power.level
+    data: { limit: 2 * power.level }
+  - id: fortitude-will-limit
+    check: defenses.fortitude + defenses.will <= 2 * power.level
+    data: { limit: 2 * power.level }
+  # An advantage's ranks: at most its maximum.
+  - id: advantage-ranks
+    check: limits.advantageRanks == 0
+    data: {}

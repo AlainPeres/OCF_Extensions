@@ -296,6 +296,12 @@ importers:
         specifier: workspace:*
         version: link:../../../packages/engine
 
+  packs/ogl/supers:
+    devDependencies:
+      '@opencharacter/engine':
+        specifier: workspace:*
+        version: link:../../../packages/engine
+
   packs/orc/2e:
     devDependencies:
       '@opencharacter/engine':
