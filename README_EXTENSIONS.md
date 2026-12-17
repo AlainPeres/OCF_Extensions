@@ -1229,7 +1229,9 @@ characters made in the sheet, `d100-dragon.yaml` a creature. `pnpm validate` pas
     resist, touch, instant, permanent, concentration, ranged, area, duration, common, descriptor);
   - `cast-personal` (calm: it just works; under duress a Personal Magic Casting test: the
     magnitude in magic points, 1 on a critical or a failure, the magnitude on a fumble; a variable
-    spell may be cast lower), `cast-sorcery` (magnitude, duration and range manipulated up to the
+    spell may be cast lower; Enhance or Hinder (Skill) names its skill and may be split: the
+    caster keeps some magnitude points, the rest go to as many more targets, each recording its
+    part, and the result says how many are left for them), `cast-sorcery` (magnitude, duration and range manipulated up to the
     skill's step, a magic point a step; +20% with the focus; a critical costs only the base point;
     magic points from the stone or bound spirits apart), `cast-divine` (always cast, no magic
     points, spent until regained; a variable spell split) and `regain-divine` (a worshipper duty
@@ -1474,9 +1476,8 @@ motives and background are text the player writes on the sheet.
 What the SRD leaves to the Referee or the story, and a few limits:
 
 - the effects of the spells that don't change a number of the sheet (Detect, Light, Illusion,
-  Push/Pull, Dominate…), Enhance (Skill)'s split between several targets (each records its own
-  part), and a Neutralise or Dismiss Magic cast as a reaction against a spell being cast (the
-  caster's story: the spell never reaches the sheet);
+  Push/Pull, Dominate…), and a Neutralise or Dismiss Magic cast as a reaction against a spell
+  being cast (the caster's story: the spell never reaches the sheet);
 - the sorcerer's familiar and the priest's Allied Spirit (each its own character), the other
   effects of Transcendence and Ascension (immortality, immunities);
 - a poison's or disease's effects other than damage and characteristics (sleep, paralysis,
@@ -1531,7 +1532,9 @@ characters of `examples/characters/` that use `d100-heroic` and saves to `extens
     against Fear or Madness, on fire, in a whirlwind, possessed, in a Stink Bomb's gas, the
     characteristics a poison or disease took, Dark Sight and Night Sight.
   - Magic: each spell's actions (cast, raise, regain), with the casting options (under duress, on
-    oneself, magnitude; Sorcery's magnitude, duration, range and focus); the spells on the
+    oneself, magnitude; Sorcery's magnitude, duration, range and focus; an Enhance or Hinder
+    (Skill) takes the skill its descriptor names, and on oneself asks the points kept); the spells
+    on the
     character, each with End and Dismissed? (a Dismiss Magic's magnitude against it); the
     stores, with Draw and Refill.
   - The rolls of each action, its result and what it changed; the other actions by theme
