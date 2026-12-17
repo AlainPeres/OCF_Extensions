@@ -911,6 +911,28 @@
         const n = Number(prompt('How many magic points?', '1'));
         if (n > 0) run(action, { amount: n }, entry);
       }
+      // Enhance or Hinder (Skill): the skill its descriptor names (a skill of the sheet with that
+      // label), and, on oneself, the magnitude points kept (the rest go to other targets).
+      function splitSpell(entry) {
+        const c = state.copies.find((x) => x.id === entry);
+        if (!c || !/personal\.(enhance|hinder)-skill$/.test(c.item || '')) return {};
+        const name = String(st(c, 'Descriptor') || '').toLowerCase();
+        const skill = state.copies.find(
+          (x) => tid(x) === 'skill' && x.label.toLowerCase().replace(/ \(.*\)$/, '') === name,
+        );
+        const out = skill ? { skill: skill.item } : {};
+        if ($('mSelf').checked) {
+          const known = Number($('mMag').value) || Number(st(c, 'Magnitude known')) || 1;
+          const own = Number(
+            prompt(
+              `Magnitude points for yourself, of ${known} (the rest go to other targets)?`,
+              String(known),
+            ),
+          );
+          if (own > 0) out.ownShare = own;
+        }
+        return out;
+      }
       function spellAction(action, entry) {
         const mag = Number($('mMag').value) || undefined;
         if (action === 'cast-personal')
@@ -922,6 +944,7 @@
               magic: Number($('tMagic').value) || 0,
               modifier: Number($('tMod').value) || 0,
               ...(mag ? { magnitude: mag } : {}),
+              ...splitSpell(entry),
             },
             entry,
           );
