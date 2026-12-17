@@ -17,9 +17,9 @@ Everything runs from the repo's TypeScript sources, so nothing needs a build: th
 
 | System          | Procedure                                                  | What you get                                      | Tested                             |
 | --------------- | ---------------------------------------------------------- | ------------------------------------------------- | ---------------------------------- |
-| Linux           | [Linux](#linux)                                            | Everything: 22 packs, ORC included                | Not yet                            |
-| macOS           | [macOS](#macos)                                            | Everything: 22 packs, ORC included                | Not yet                            |
-| Windows         | [Windows](#windows)                                        | 20 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
+| Linux           | [Linux](#linux)                                            | Everything: 24 packs, ORC included                | Not yet                            |
+| macOS           | [macOS](#macos)                                            | Everything: 24 packs, ORC included                | Not yet                            |
+| Windows         | [Windows](#windows)                                        | 22 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
 | Windows via WSL | [Windows, cloned through WSL](#windows-cloned-through-wsl) | As Windows; a full clone stays in WSL             | Yes, 2026-11-24                    |
 
 Linux and macOS take the same commands. Windows needs a few more (no checkout at first,
@@ -53,9 +53,9 @@ pnpm validate
 What you should get:
 
 - `pnpm install` ends with `Done in …`;
-- `pnpm validate` ends with `Validated 22 pack(s) […] 63 character file(s) and 1 export(s): 0
-  error(s), 0 warning(s)` (the 22 packs: OCF's 15, `orc-2e` and `orc-sf-2e` included, and our 7;
-  the 63 characters: OCF's 28 examples, the 19 ORC ones and our 16 in `extensions/`);
+- `pnpm validate` ends with `Validated 24 pack(s) […] 65 character file(s) and 1 export(s): 0
+  error(s), 0 warning(s)` (the 24 packs: OCF's 16, `orc-2e` and `orc-sf-2e` included, and our 8;
+  the 65 characters: OCF's 30 examples, the 19 ORC ones and our 16 in `extensions/`);
 - `git status` says `nothing to commit, working tree clean`.
 
 No sparse checkout and no `core.protectNTFS`: every file is on disk, and the universal tools read
@@ -108,7 +108,7 @@ Step by step:
    esbuild` is pnpm 10's default and harmless.
 7. **The two `rmdir`** remove the links pnpm makes to the missing ORC packs
    ([pnpm's links to the ORC packs](#pnpms-links-to-the-orc-packs)). They print nothing.
-8. **`pnpm validate`** takes a few seconds, then ends with `Validated 20 pack(s) […] 44 character
+8. **`pnpm validate`** takes a few seconds, then ends with `Validated 22 pack(s) […] 46 character
    file(s) and 1 export(s): 0 error(s), 0 warning(s)`.
 
 `git status` then says `nothing to commit, working tree clean`, with `You are in a sparse checkout
@@ -123,7 +123,7 @@ junctions](#deleting-a-folder-that-holds-junctions)).
 
 What works: the SagaS, Jazz Age, D100 heroic and first edition fantasy sheets, the universal sheet
 (which even loads the ORC packs, from git: [PF2 in the universal
-tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 20 packs on disk, `pnpm typecheck`,
+tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 22 packs on disk, `pnpm typecheck`,
 and merges from `upstream`. What doesn't: `pnpm validate` and `pnpm test` on the ORC packs,
 editing them, and `pnpm lint` on OCF's files ([GitHub setup](#github-setup)).
 
@@ -249,7 +249,7 @@ git status                             # nothing to commit, working tree clean, 
 pnpm install --frozen-lockfile
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-2e
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-sf-2e
-pnpm validate                          # Validated 20 pack(s) […] 44 character file(s) […] 0 error(s)
+pnpm validate                          # Validated 22 pack(s) […] 46 character file(s) […] 0 error(s)
 ```
 
 - The copied `.git` comes from Linux, without a sparse checkout, so git first sees the left-out
@@ -370,6 +370,9 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
 | `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
 | `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
+| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lot 1: abilities, defenses, skills, 74 advantages, checks, creation)            |
+| `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                              |
+| `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                             |
 | `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save           |
 | `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                         |
 
@@ -421,6 +424,7 @@ They print their result and end; no server.
 | `lovecraft-jazz-age/bestiary-import.mjs --check` | Each creature through the creature start, against its entry                                                                                           |
 | `ogl-1e/srd-import.mjs`                          | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
 | `ogl-1e/bestiary-import.mjs`                     | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
+| `ogl_supers/srd-import.mjs`                      | The superhero SRD into the pack: the 74 advantages and their names                                                                                    |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -434,6 +438,7 @@ node scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs --check
 node scripts/extensions/ogl-1e/srd-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/bestiary-import.mjs --differences
+node scripts/extensions/ogl_supers/srd-import.mjs
 ```
 
 ### From VS Code
@@ -2532,6 +2537,60 @@ error; then bless and aid received, a condition set and run down, a fall, a pois
 its tick, an attack flanking (+2), experience awarded. The metamagic and spontaneous buttons were
 tested in the engine only: no example character holds spells.
 
+## The open superhero pack (`packs/ogl/supers`)
+
+Pack ID `ogl-supers`, version 0.1.0, spec 0.4.0, licensed under OGL 1.0a. It models the Open Game
+Content of a third edition superhero d20 game, as the d20herosrd site gives it; its pages are in
+`scripts/extensions/ogl_supers/sources/`. The game's name, its publisher's and the two terms the
+publisher reserves are Product Identity: the pack carries a generic name, uses the site's own
+replacements ("Character Points", "Victory Points"), and names the game only in the section 15
+notices the license requires (`pack.yaml` and `LICENSE`). It holds names and numbers only, no
+descriptions: the site also shows a CC BY-SA badge, a question left open.
+
+### Lots
+
+The rules come in six lots: (1) the core, (2) powers, extras and flaws, (3) combat, conditions,
+extra effort and Victory Points, (4) equipment, vehicles and headquarters, (5) archetypes and NPCs
+as ready starts, (6) the sheet. Lot 1 is done:
+
+- **Points** (`rules/core.yaml`): the power level, 15 starting points a level, points earned,
+  spent on abilities (2 a rank; an absent ability gives 10 back), defenses (1 a rank), skills (1
+  for 2 ranks) and advantages (1 a rank); `points.remaining`.
+- **Abilities**: the 8 (`str`, `sta`, `agl`, `dex`, `fgt`, `int`, `awe`, `pre`), bought from 0,
+  down to −5, or absent.
+- **Defenses**: Dodge (Agility), Parry (Fighting), Fortitude (Stamina) and Will (Awareness) with
+  ranks bought; Toughness from Stamina and Defensive Roll. Initiative (Agility, +4 a rank of
+  Improved Initiative), close and ranged attack bonuses (Close Attack, Ranged Attack), unarmed
+  damage (Strength).
+- **Skills** (`rules/skills.yaml`): the 16 and their ability; Close Combat, Ranged Combat and
+  Expertise with a free-text specialty; trained-only skills unusable without a rank unless the
+  hero has Jack-of-All-Trades. Field names are camelCase (`skills.closeCombat`) and the skill
+  check's values kebab-case (`close-combat`), as the format requires.
+- **Advantages** (`rules/advantages.yaml`, `content/advantages/`): 74, generated by
+  `srd-import.mjs`, with their kind (combat, fortune, general, skill), whether ranked, their
+  maximum ranks (0: none) and Luck's half the power level; a copy's ranks and specialty.
+- **Limits** (`rules/limits.yaml`): constraints on the points budget, skill modifiers (power
+  level + 10), attack + unarmed damage, Dodge or Parry + Toughness and Fortitude + Will (twice the
+  power level), and advantage ranks.
+- **Checks** (`rules/checks.yaml`): ability, skill, resistance, opposed and initiative; d20 +
+  bonus against a DC, routine checks (the die counts 10), degrees of success and failure (one per
+  5 points; a natural 20 adds one), an opposed tie to the higher bonus, then a die.
+- **Creation** (`rules/creation.yaml`): guided and random. The power level (10 recommended),
+  abilities, defenses, skills, then advantages. The guided start recommends 4 in each ability,
+  defenses to 8, 2 ranks in each skill and no advantage: 96 of 150 points, the rest for powers.
+  The random one spends most of its points at random within the limits and picks advantages.
+- **Advancement** (`rules/advancement.yaml`): points awarded, a new session (1 Victory Point).
+
+Tested in the engine: both starts (96 and 122 points, no issue), the degrees (Perception 6 against
+DC 15: 57 % successes in 400 rolls, 60 % expected, a natural 20 adding a degree), every check,
+and each constraint on a hero over the limits.
+
+### Not yet modelled
+
+Powers, extras and flaws; combat, damage, conditions and extra effort; the use of Victory Points;
+the advantages' effects beyond their points and the numbers above; equipment, vehicles and
+headquarters; archetypes and NPCs; a sheet of its own (the universal sheet opens the pack).
+
 ## The universal tools
 
 They work for any pack under `packs/`, with nothing of a pack written in their code: the engine
@@ -2631,14 +2690,15 @@ that adds a pack:
   packs, `packages.test.ts` expects 20 published packages (OCF's 4 packages and 16 packs), and
   `licenses.test.ts` expects the `@opencharacter/packs` bundle's LICENSE to name every pack. With
   our packs (`packs/sagas/core`, `packs/sagas/magic`, `packs/sagas/psionics`,
-  `packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) they
-  fail: `packages.test.ts` finds 27 packages (25 on Windows, without the ORC packs).
+  `packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`,
+  `packs/ogl/supers`) they fail: `packages.test.ts` finds 28 packages (26 on Windows, without the
+  ORC packs).
   Adapting them would mean changing OCF's files and conflicts on every merge from `upstream`.
 - **Release is disabled** too. On every push to `main` it would try to publish to npm, under the
   `@opencharacter` scope, every package not yet there, `@opencharacter/sagas-core`,
   `@opencharacter/sagas-magic`, `@opencharacter/sagas-psionics`, `@opencharacter/sagas-supers`,
-  `@opencharacter/lovecraft-jazz-age`, `@opencharacter/d100-heroic` and `@opencharacter/ogl-1e`
-  included.
+  `@opencharacter/lovecraft-jazz-age`, `@opencharacter/d100-heroic`, `@opencharacter/ogl-1e` and
+  `@opencharacter/ogl-supers` included.
 - **Website** (`pages.yml`) runs only by hand; it stays as is.
 - **Dependabot is off**: `.github/dependabot.yml` is removed and its settings are off (Settings →
   Code security). Dependency updates come with the merges from `upstream`.
@@ -2786,7 +2846,8 @@ git update-index --skip-worktree packages/packs/package.json
 ### Reinstalling dependencies (`pnpm install`)
 
 Our packs' `package.json` (`packs/sagas/core`, `packs/sagas/magic`, `packs/sagas/psionics`,
-`packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`) make them
+`packs/sagas/supers`, `packs/lovecraft/jazz-age`, `packs/d100/heroic`, `packs/ogl/1e`,
+`packs/ogl/supers`) make them
 workspace packages, like every pack, and `pnpm-lock.yaml` has their entries (a dev dependency on
 the engine each, and for the three SagaS supplements a dependency on `sagas-core`,
 `workspace:^`, added by hand like the other packs'). So `pnpm
@@ -2797,7 +2858,7 @@ Don't run a plain `pnpm install` on Windows: it would rewrite `pnpm-lock.yaml` w
 packs, which aren't on disk. If a merge from `upstream` ever drops one of their entries (a frozen
 install then stops with `ERR_PNPM_OUTDATED_LOCKFILE`), add it back in path order
 (`packs/d100/heroic` before `packs/draw-steel/heroes`, `packs/lovecraft/jazz-age` before
-`packs/mork-borg/core`, `packs/ogl/1e` before `packs/orc/2e`, `packs/sagas/core`, then
+`packs/mork-borg/core`, `packs/ogl/1e` then `packs/ogl/supers` before `packs/orc/2e`, `packs/sagas/core`, then
 `packs/sagas/magic`, `packs/sagas/psionics` and `packs/sagas/supers`, before `packs/swn/revised`),
 the same for all but the path:
 
