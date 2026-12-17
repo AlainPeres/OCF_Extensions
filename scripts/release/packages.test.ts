@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
@@ -57,7 +57,8 @@ describe('published packages', () => {
     it(`${pkg.name}: publishable`, () => {
       expect(pkg.private).toBeUndefined();
       expect(pkg.publishConfig).toMatchObject({ access: 'public' });
-      expect(pkg.repository?.directory).toBe(dir);
+      // package.json writes the folder with /, join with \ on Windows.
+      expect(pkg.repository?.directory).toBe(dir.split(sep).join('/'));
       for (const field of ['description', 'license', 'homepage', 'bugs', 'keywords', 'engines'])
         expect(pkg[field], field).toBeDefined();
       expect(pkg.type).toBe('module');

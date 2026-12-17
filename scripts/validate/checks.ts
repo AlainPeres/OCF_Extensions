@@ -1572,6 +1572,8 @@ export class PackChecker {
         if (!tree.ok) return true;
         const result = evaluate(tree.value, {
           field: () => undefined,
+          // An @ID is a field's qualified ID, as computeSheet resolves it (`item.id in [@hp.max]`).
+          id: (ref: string) => this.ruleset.field(ref, this.scope)?.qid ?? ref,
           roots: { item: { id: field.qid, type: def.type, tags: tags as string[] } },
         });
         return !result.ok || (result.value.kind === 'bool' && result.value.value);
