@@ -210,3 +210,42 @@ display:
       members:
         type: skill
         where: 'item.id == @skills.wealth && !wealth.used'
+  # The states, the spells' numbers, the species' maximums and the helpers, each in its group.
+  fields:
+    state.demoralised: { groups: [states] }
+    state.befuddled: { groups: [states] }
+    state.deprived: { groups: [conditions] }
+    magic.sanctuary: { groups: [magic] }
+    magic.transcended: { groups: [magic] }
+    magic.powUnlimited: { groups: [magic] }
+    skill.wealth: { groups: [attributes] }
+    creature.present: { groups: [identity] }
+    creature.bodiless: { groups: [identity] }
+    spell.armour: { groups: [magic] }
+    spell.close: { groups: [magic] }
+    spell.unarmed: { groups: [magic] }
+    spell.ranged: { groups: [magic] }
+    spell.dodge: { groups: [magic] }
+    spell.persistence: { groups: [magic] }
+    spell.damage: { groups: [magic] }
+    spell.fireblade: { groups: [magic] }
+    spell.trueWeapon: { groups: [magic] }
+    spell.pierce: { groups: [magic] }
+    spell.move: { groups: [magic] }
+    spell.hp: { groups: [magic] }
+    spell.damageResistance: { groups: [magic] }
+    spell.spiritShield: { groups: [magic] }
+    spell.influence: { groups: [magic] }
+    charmax.str: { groups: [characteristics] }
+    charmax.con: { groups: [characteristics] }
+    charmax.dex: { groups: [characteristics] }
+    charmax.siz: { groups: [characteristics] }
+    charmax.int: { groups: [characteristics] }
+    charmax.pow: { groups: [characteristics] }
+    charmax.cha: { groups: [characteristics] }
+    species.nonHuman: { groups: [identity] }
+    skill.athletics: { groups: [attributes] }
+    skill.naturalLore: { groups: [attributes] }
+    damage.strSiz: { groups: [attributes] }
+    hp.base: { groups: [attributes] }
+    armour.worn: { groups: [attributes] }

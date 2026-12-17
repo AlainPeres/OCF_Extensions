@@ -1,0 +1,25 @@
+# The supplement's display: its own fields group, and a content group a type the character
+# holds.
+display:
+  groups:
+    - id: magic
+      kind: fields
+      priority: 0
+    - id: domains
+      kind: content
+      priority: 4
+      members: { type: domain }
+    - id: spells
+      kind: content
+      priority: 4
+      members: { type: spellInfo }
+  fields:
+    magic.domains: { groups: [magic] }
+    magic.natural: { groups: [magic] }
+    magic.active: { groups: [magic] }
+    magic.barrier: { groups: [magic] }
+    magic.reflects: { groups: [magic] }
+    magic.reflection: { groups: [magic] }
+    magic.rot: { groups: [magic] }
+    magic.rerolls: { groups: [magic] }
+    magic.purchase: { groups: [creation-points] }

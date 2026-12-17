@@ -22,6 +22,11 @@ display:
           type: field,
           where: 'item.id in [@hp.current, @hp.max, @hp.nonlethal, @state.disabled, @state.dying, @state.dead, @state.staggered, @state.unconscious]',
         }
+    # The conditions and effects on the character: its conditions, fear, negative levels, temporary
+    # hit points, energy resistances, ability damage, the environment's checks.
+    - id: conditions
+      kind: fields
+      priority: 3
     - id: defense
       kind: fields
       priority: 4
@@ -229,3 +234,102 @@ display:
     spells.slots8.preparedLeft: { hidden: true }
     spells.slots9.preparedLeft: { hidden: true }
     casting.prestige: { hidden: true }
+    # The conditions' and spell effects' fields, and the numbers the rules read: in their groups,
+    # or hidden when they have no name.
+    'condition.{condition}': { groups: [conditions] }
+    'condition.{condition}.rounds': { groups: [conditions] }
+    cond.fear: { groups: [conditions] }
+    cond.helpless: { groups: [conditions] }
+    hp.temporary: { groups: [conditions] }
+    negative.temporary: { groups: [conditions] }
+    negative.permanent: { groups: [conditions] }
+    negative.total: { groups: [conditions] }
+    state.stable: { groups: [conditions] }
+    env.onFire: { groups: [conditions] }
+    env.choking: { groups: [conditions] }
+    'env.{hazard}.checks': { groups: [conditions] }
+    'immune.{energy}': { groups: [conditions] }
+    'vulnerable.{energy}': { groups: [conditions] }
+    'resist.{energy}': { groups: [conditions] }
+    'resist.{energy}.manual': { groups: [conditions] }
+    dr.manual: { groups: [conditions] }
+    'abilities.{ability}.damage': { groups: [conditions] }
+    'abilities.{ability}.drain': { groups: [conditions] }
+    'abilities.{ability}.penalty': { groups: [conditions] }
+    abilities.knockedOut: { groups: [conditions] }
+    ac.armor: { groups: [defense] }
+    ac.shield: { groups: [defense] }
+    ac.natural: { groups: [defense] }
+    ac.deflection: { groups: [defense] }
+    ac.dodge: { groups: [defense] }
+    ac.dex: { groups: [defense] }
+    ac.misc: { groups: [defense] }
+    defense.concealment: { groups: [defense] }
+    defense.fortification: { groups: [defense] }
+    combat.charged: { groups: [offense] }
+    age.category: { groups: [identity] }
+    hp.base: { groups: [health] }
+    'abilities.{ability}.base': { groups: [abilities] }
+    familiar.kind: { groups: [class-features] }
+    wizard.school: { groups: [magic] }
+    wizard.opposition: { groups: [magic] }
+    'abilities.{ability}.size': { groups: [abilities] }
+    'abilities.{ability}.age': { groups: [abilities] }
+    'abilities.{ability}.none': { groups: [abilities] }
+    bonus.ac: { groups: [defense] }
+    'bonus.ac.{bonusType}': { groups: [defense] }
+    bonus.attack: { groups: [offense] }
+    'bonus.attack.{bonusType}': { groups: [offense] }
+    bonus.checks: { groups: [conditions] }
+    'bonus.checks.{bonusType}': { groups: [conditions] }
+    bonus.damage: { groups: [offense] }
+    'bonus.damage.{bonusType}': { groups: [offense] }
+    bonus.saves: { groups: [conditions] }
+    'bonus.saves.{bonusType}': { groups: [conditions] }
+    bonus.skills: { groups: [conditions] }
+    'bonus.skills.{bonusType}': { groups: [conditions] }
+    buffs.polymorphs: { groups: [conditions] }
+    combat.extraAttack: { groups: [offense] }
+    penalty.ac: { groups: [defense] }
+    penalty.attack: { groups: [offense] }
+    penalty.checks: { groups: [conditions] }
+    penalty.damage: { groups: [offense] }
+    penalty.saves: { groups: [conditions] }
+    penalty.skills: { groups: [conditions] }
+    speed.enhancement: { groups: [conditions] }
+    combat.naturalAttacks: { groups: [offense] }
+    saves.fort.base: { groups: [defense] }
+    saves.ref.base: { groups: [defense] }
+    saves.will.base: { groups: [defense] }
+    size.mod: { groups: [offense] }
+    speed.base: { groups: [equipment] }
+    ac.vsMelee: { groups: [defense] }
+    ac.vsRanged: { groups: [defense] }
+    cond.ac: { groups: [defense] }
+    cond.attack: { groups: [offense] }
+    cond.checks: { groups: [conditions] }
+    cond.loseDex: { groups: [defense] }
+    cond.missChance: { groups: [defense] }
+    cond.saves: { groups: [conditions] }
+    classes.held: { groups: [identity] }
+    creature.conMod: { groups: [identity] }
+    creature.construct: { groups: [identity] }
+    creature.race: { groups: [identity] }
+    creature.undead: { groups: [identity] }
+    feats.bonus: { groups: [identity] }
+    hp.construct: { groups: [health] }
+    hp.favored: { groups: [health] }
+    size.index: { groups: [identity] }
+    xp.levelUp: { groups: [identity] }
+    creature.ofType: { groups: [identity] }
+    creature.present: { groups: [identity] }
+    creature.sheet: { groups: [identity] }
+    armor.wornMaxDex: { groups: [equipment] }
+    armor.wornPenalty: { groups: [equipment] }
+    combat.offHand: { groups: [offense] }
+    combat.offHandLight: { groups: [offense] }
+    speed.steady: { groups: [equipment] }
+    feat.multiattack: { groups: [offense] }
+    class.alignmentBroken: { groups: [class-features] }
+    druid.metal: { groups: [class-features] }
+    'skills.{skill}.classSkill': { groups: [skills] }

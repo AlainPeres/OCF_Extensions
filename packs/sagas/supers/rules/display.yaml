@@ -1,0 +1,61 @@
+# The supplement's display: its own fields group, and a content group a type the character
+# holds.
+display:
+  groups:
+    - id: supers
+      kind: fields
+      priority: 0
+    - id: powers
+      kind: content
+      priority: 4
+      members: { type: power }
+    - id: packages
+      kind: content
+      priority: 4
+      members: { type: package }
+    - id: traits
+      kind: content
+      priority: 4
+      members: { type: trait }
+  fields:
+    supers.concentrating: { groups: [supers] }
+    supers.field: { groups: [supers] }
+    supers.absorbs: { groups: [supers] }
+    supers.mentalArmor: { groups: [supers] }
+    supers.intangible: { groups: [supers] }
+    supers.invisible: { groups: [supers] }
+    supers.powerPoints: { groups: [supers] }
+    supers.regenPhysical: { groups: [supers] }
+    supers.regenPsychical: { groups: [supers] }
+    supers.willDamage: { groups: [supers] }
+    supers.drained.str: { groups: [supers] }
+    supers.drained.agi: { groups: [supers] }
+    supers.drained.end: { groups: [supers] }
+    supers.drained.dex: { groups: [supers] }
+    supers.drained.wit: { groups: [supers] }
+    supers.drained.wil: { groups: [supers] }
+    supers.drained.pre: { groups: [supers] }
+    supers.drained.ins: { groups: [supers] }
+    supers.drainRounds: { groups: [supers] }
+    supers.transformed.str: { groups: [supers] }
+    supers.transformed.agi: { groups: [supers] }
+    supers.transformed.end: { groups: [supers] }
+    supers.transformed.dex: { groups: [supers] }
+    supers.transformed.wit: { groups: [supers] }
+    supers.transformed.wil: { groups: [supers] }
+    supers.transformed.pre: { groups: [supers] }
+    supers.transformed.ins: { groups: [supers] }
+    supers.transformRounds: { groups: [supers] }
+    supers.blinded: { groups: [supers] }
+    supers.blindedSense: { groups: [supers] }
+    supers.blindRounds: { groups: [supers] }
+    supers.immobilized: { groups: [supers] }
+    supers.extraAttacks: { groups: [supers] }
+    supers.willLeft: { groups: [supers] }
+    supers.controlled: { groups: [supers] }
+    supers.traits: { groups: [supers] }
+    supers.remaining: { groups: [supers] }
+    supers.covered: { groups: [supers] }
+    supers.points: { groups: [creation-points] }
+    supers.purchase: { groups: [creation-points] }
+    supers.boost: { groups: [creation-points] }

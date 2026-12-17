@@ -123,3 +123,21 @@ display:
     adapted.violenceLoss: { hidden: true }
     # For the tests only: whether an addiction cancels a drug's bonus.
     disorder.addicted: { hidden: true }
+    # A creature's traits in its group; the creation's trades with the resources.
+    creature.organism: { groups: [creature] }
+    creature.punctureResistant: { groups: [creature] }
+    creature.physicalResistant: { groups: [creature] }
+    creature.unnaturalMatter: { groups: [creature] }
+    creature.unnaturalArmor: { groups: [creature] }
+    creature.transcendent: { groups: [creature] }
+    creature.electricityVulnerable: { groups: [creature] }
+    creature.sunlightVulnerable: { groups: [creature] }
+    creature.regeneration: { groups: [creature] }
+    creature.flicker: { groups: [creature] }
+    creature.feast: { groups: [creature] }
+    creature.lightSensitivity: { groups: [creature] }
+    bonds.boosts: { groups: [resources] }
+    bonds.boost: { groups: [resources] }
+    bonds.lows: { groups: [resources] }
+    condition.any: { groups: [states] }
+    creature.present: { groups: [creature] }

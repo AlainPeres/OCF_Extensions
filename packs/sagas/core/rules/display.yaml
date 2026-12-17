@@ -137,6 +137,14 @@ display:
         type: field
         where: >-
           item.id in [@creation.points, @creation.social, @points.budget, @points.chars, @points.secondary, @points.skills, @points.spent, @points.remaining, @creation.cco, @creation.rco, @creation.spd, @creation.ini]
+    - id: creature
+      kind: content
+      priority: 1
+      members: { type: creature }
+    - id: species
+      kind: content
+      priority: 1
+      members: { type: species }
     - id: skills
       kind: content
       priority: 1
@@ -168,3 +176,22 @@ display:
       priority: 9
       showWhen: 'false'
       members: { type: armor, where: 'item.techLevel > universe.techLevel' }
+  # The combat and health inputs, the species' and raw values, each in its group.
+  fields:
+    combat.escapeDegree: { groups: [combat] }
+    combat.edge: { groups: [combat] }
+    state.madness: { groups: [health] }
+    creature.present: { groups: [identity] }
+    race.str: { groups: [characteristics] }
+    race.agi: { groups: [characteristics] }
+    race.end: { groups: [characteristics] }
+    race.dex: { groups: [characteristics] }
+    race.wit: { groups: [characteristics] }
+    race.wil: { groups: [characteristics] }
+    race.pre: { groups: [characteristics] }
+    race.ins: { groups: [characteristics] }
+    raw.cco: { groups: [derived] }
+    raw.rco: { groups: [derived] }
+    raw.spd: { groups: [derived] }
+    raw.ini: { groups: [derived] }
+    limits.human: { groups: [characteristics] }

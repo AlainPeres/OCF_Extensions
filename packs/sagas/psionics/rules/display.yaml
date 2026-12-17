@@ -1,0 +1,32 @@
+# The supplement's display: its own fields group, and a content group a type the character
+# holds.
+display:
+  groups:
+    - id: psionics
+      kind: fields
+      priority: 0
+    - id: disciplines
+      kind: content
+      priority: 4
+      members: { type: discipline }
+    - id: psi-effects
+      kind: content
+      priority: 4
+      members: { type: psiEffect }
+  fields:
+    psi.dazed: { groups: [psionics] }
+    psi.mindHeld: { groups: [psionics] }
+    psi.mindHeldR: { groups: [psionics] }
+    psi.active: { groups: [psionics] }
+    psi.inNullField: { groups: [psionics] }
+    psi.regenerates: { groups: [psionics] }
+    psi.concentrating: { groups: [psionics] }
+    psi.shield: { groups: [psionics] }
+    psi.mindShield: { groups: [psionics] }
+    psi.ward: { groups: [psionics] }
+    psi.wardLaser: { groups: [psionics] }
+    psi.paralyzed: { groups: [psionics] }
+    psi.dazzled: { groups: [psionics] }
+    psi.rerolls: { groups: [psionics] }
+    psi.rerollRounds: { groups: [psionics] }
+    psi.purchase: { groups: [creation-points] }
