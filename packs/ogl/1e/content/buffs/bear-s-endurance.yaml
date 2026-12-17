@@ -1,0 +1,11 @@
+id: buffs.bear-s-endurance
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.bear-s-endurance
+  roundsPerLevel: 10
+effects:
+  - target: abilities.con.enhancement
+    op: atLeast
+    value: 4

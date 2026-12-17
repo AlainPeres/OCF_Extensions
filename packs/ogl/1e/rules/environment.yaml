@@ -1,0 +1,616 @@
+# The environment (chapter 13, Environmental Rules), traps, objects (chapter 7, Breaking and
+# Entering) and overland travel (chapter 7):
+# - fall: 1d6 a 10 feet (at most 20d6); a deliberate jump or a soft landing makes the first die
+#   nonlethal each, a DC 15 Acrobatics check on a jump takes the first 10 feet off; into deep
+#   water, the first 20 feet nothing, the next 20 feet 1d3 nonlethal a 10 feet. Lethal damage:
+#   prone.
+# - falling-object: by its size (2d6 Small to 10d6 Colossal), half under 30 feet, double over
+#   150; a DC 15 Reflex save halves it when one sees it coming.
+# - exposure: heat, cold, smoke, hunger, thirst, held breath, deep water. Each comes with its
+#   check (a Fortitude save, DC 15; a Constitution check, DC 10), +1 for each earlier one (counted
+#   on the sheet, reset with `reset`), and its damage on a failure; nonlethal damage beyond the
+#   hit points is lethal, and heat, cold, hunger and thirst fatigue. Extreme heat and cold also
+#   deal their damage each minute without a save. A failed breath check: unconscious at 0 hit
+#   points (then −1 and dying, then dead: the referee's rounds).
+# - catch-fire and burning: a DC 15 Reflex save, failed: 1d6 fire damage and on fire; each round
+#   on fire another save (+4 rolling on the ground), success puts it out. acid-lava-boiling:
+#   per round of exposure (immersed: ten times the dice); lava burns 1d3 rounds more at half.
+# - trap-attack and trap-save: a trap's attack against the AC (touch, flat-footed) or a save,
+#   then its damage; find-trap and disable-trap: Perception and Disable Device against its DC
+#   (disabling failed by 5 or more sets it off).
+# - break-object: a Strength check against the break DC (size: ±4 a category); damage-object:
+#   an object's hardness and hit points (energy and ranged attacks half), broken at half.
+# - overland-travel: miles in the hours walked by speed and terrain; each hour of forced march
+#   past 8, a Constitution check (DC 10, +2 an hour) or 1d6 nonlethal and fatigued.
+families:
+  hazard: [heat, cold, smoke, hunger, thirst, breath, water]
+
+fields:
+  # The earlier checks against each hazard (the DC goes up by one each).
+  'env.{hazard}.checks': { type: integer, input: true, default: 0, min: 0 }
+  # Smoke: rounds in a row choking.
+  env.choking: { type: integer, input: true, default: 0, min: 0 }
+  env.onFire: { type: boolean, input: true, default: false }
+
+actions:
+  - id: fall
+    tags: [environment, health]
+    params:
+      feet: { type: integer, default: 10, min: 0 }
+      deliberate: { type: boolean, default: false }
+      soft: { type: boolean, default: false }
+      water: { type: boolean, default: false }
+    results: [landed]
+    steps:
+      - id: acrobatics
+        kind: action
+        when: params.deliberate && !params.water
+        use: skill-check
+        params: { skill: '@skills.acrobatics.bonus', dc: 15 }
+      - id: dice
+        kind: branch
+        cases:
+          - when: params.water
+            flags:
+              lethal: 'max(0, min(20, floor(params.feet / 10)) - 4)'
+              nonlethal: 'max(0, min(2, floor(params.feet / 10) - 2))'
+              water: true
+          - when: true
+            flags:
+              total: >-
+                max(0, min(20, floor(params.feet / 10))
+                  - (has(steps.acrobatics) && steps.acrobatics.result == 'success' ? 1 : 0))
+              soft: '(params.deliberate ? 1 : 0) + (params.soft ? 1 : 0)'
+              water: false
+      - id: split
+        kind: branch
+        cases:
+          - when: '!flags.water'
+            flags:
+              nonlethal: min(flags.total, flags.soft)
+              lethal: flags.total - min(flags.total, flags.soft)
+          - when: true
+            flags: {}
+      - id: lethalRoll
+        kind: roll
+        when: flags.lethal > 0
+        tags: [environment]
+        parts: [{ dice: '(flags.lethal)d6' }]
+      - id: nonlethalRoll
+        kind: roll
+        when: flags.nonlethal > 0
+        tags: [environment]
+        parts:
+          - { dice: '(flags.nonlethal)d3', when: flags.water }
+          - { dice: '(flags.nonlethal)d6', when: '!flags.water' }
+      - id: hurt
+        kind: action
+        when: flags.lethal > 0
+        use: take-damage
+        params: { amount: steps.lethalRoll.total }
+      - id: stun
+        kind: action
+        when: flags.nonlethal > 0
+        use: take-damage
+        params: { amount: steps.nonlethalRoll.total, nonlethal: true }
+      - id: prone
+        kind: changes
+        when: flags.lethal > 0
+        changes:
+          - { type: set, field: condition.prone, value: true }
+      - id: result
+        kind: outcome
+        result: "'landed'"
+        data:
+          lethal: 'has(steps.lethalRoll) ? steps.lethalRoll.total : 0'
+          nonlethal: 'has(steps.nonlethalRoll) ? steps.nonlethalRoll.total : 0'
+
+  - id: falling-object
+    tags: [environment, health]
+    params:
+      size:
+        { type: enum, values: [small, medium, large, huge, gargantuan, colossal], default: medium }
+      feet: { type: integer, default: 30, min: 0 }
+      aware: { type: boolean, default: true }
+    results: [hit, halved]
+    steps:
+      - id: save
+        kind: action
+        when: params.aware
+        use: saving-throw
+        params: { save: "'ref'", dc: 15 }
+      - id: damage
+        kind: roll
+        tags: [environment]
+        parts:
+          - dice: >-
+              params.size == 'small' ? 2d6 : params.size == 'medium' ? 3d6 : params.size == 'large' ? 4d6
+                : params.size == 'huge' ? 6d6 : params.size == 'gargantuan' ? 8d6 : 10d6
+      - id: amount
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              halved: has(steps.save) && steps.save.result == 'success'
+              amount: >-
+                floor(steps.damage.total * (params.feet < 30 ? 0.5 : params.feet > 150 ? 2 : 1)
+                  / (has(steps.save) && steps.save.result == 'success' ? 2 : 1))
+      - id: hurt
+        kind: action
+        use: take-damage
+        params: { amount: flags.amount }
+      - id: result
+        kind: outcome
+        result: "flags.halved ? 'halved' : 'hit'"
+        data: { amount: flags.amount }
+
+  - id: exposure
+    tags: [environment, health]
+    params:
+      hazard:
+        type: enum
+        values:
+          [
+            heat,
+            severe-heat,
+            extreme-heat,
+            cold,
+            severe-cold,
+            extreme-cold,
+            smoke,
+            hunger,
+            thirst,
+            breath,
+            deep-water,
+          ]
+        default: heat
+      # Heat: heavy clothing or armor (−4 on the save); deep water: its depth in feet.
+      heavy: { type: boolean, default: false }
+      depth: { type: integer, default: 100, min: 0 }
+      # A bonus on the save (Survival, endure elements' help…).
+      bonus: { type: integer, default: 0 }
+      # The first check of a new exposure (the DC starts over).
+      reset: { type: boolean, default: false }
+    results: [resisted, harmed, choking, out-of-breath]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              group: >-
+                params.hazard in ['heat', 'severe-heat', 'extreme-heat'] ? 'heat'
+                  : params.hazard in ['cold', 'severe-cold', 'extreme-cold'] ? 'cold'
+                  : params.hazard == 'deep-water' ? 'water' : params.hazard
+              con: params.hazard in ['hunger', 'thirst', 'breath']
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              earlier: "params.reset ? 0 : fieldOf('env.{hazard}.checks', flags.group)"
+      - id: dc
+        kind: branch
+        cases:
+          - when: true
+            flags: { dc: '(flags.con ? 10 : 15) + flags.earlier' }
+      - id: save
+        kind: action
+        when: '!flags.con'
+        use: saving-throw
+        params:
+          save: "'fort'"
+          dc: flags.dc
+          bonus: "params.bonus - (flags.group == 'heat' && params.heavy ? 4 : 0)"
+      - id: check
+        kind: action
+        when: flags.con
+        use: ability-check
+        params: { ability: "'con'", dc: flags.dc, bonus: params.bonus }
+      - id: failed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failed: >-
+                has(steps.save) ? steps.save.result != 'success' : steps.check.result != 'success'
+      # Extreme heat and cold: 1d6 lethal (fire) damage a minute, saved or not.
+      - id: extreme
+        kind: roll
+        when: params.hazard in ['extreme-heat', 'extreme-cold']
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: harm
+        kind: roll
+        when: "flags.failed && !(params.hazard in ['breath', 'smoke'])"
+        tags: [environment]
+        parts:
+          - dice: 1d4
+            when: params.hazard in ['heat', 'severe-heat', 'extreme-heat', 'extreme-cold']
+          - dice: '(max(1, floor(params.depth / 100)))d6'
+            when: params.hazard == 'deep-water'
+          - dice: 1d6
+            when: params.hazard in ['cold', 'severe-cold', 'hunger', 'thirst']
+      - id: smoke
+        kind: roll
+        when: params.hazard == 'smoke' && flags.failed && env.choking >= 1
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: burn
+        kind: action
+        when: has(steps.extreme)
+        use: take-damage
+        params:
+          amount: steps.extreme.total
+          energy: "params.hazard == 'extreme-heat' ? 'fire' : 'cold'"
+      - id: lethal
+        kind: action
+        when: has(steps.harm) && params.hazard == 'deep-water'
+        use: take-damage
+        params: { amount: steps.harm.total }
+      - id: nonlethal
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              amount: >-
+                (has(steps.harm) && params.hazard != 'deep-water' ? steps.harm.total : 0)
+                  + (has(steps.smoke) ? steps.smoke.total : 0)
+      - id: stun
+        kind: action
+        when: flags.amount > 0
+        use: take-damage
+        params: { amount: flags.amount, nonlethal: true }
+      - id: apply
+        kind: changes
+        changes:
+          - type: set
+            field: { formula: "'env.' + flags.group + '.checks'" }
+            value: flags.earlier + 1
+          - type: set
+            field: condition.fatigued
+            value: true
+            when: flags.amount > 0 && flags.group in ['heat', 'cold', 'hunger', 'thirst']
+          - type: set
+            field: env.choking
+            value: 'flags.failed ? env.choking + 1 : 0'
+            when: params.hazard == 'smoke'
+          - type: set
+            field: hp.current
+            value: 'min(hp.current, 0)'
+            when: params.hazard == 'breath' && flags.failed
+      - id: result
+        kind: outcome
+        result: >-
+          params.hazard == 'breath' && flags.failed ? 'out-of-breath'
+            : params.hazard == 'smoke' && flags.failed ? 'choking'
+            : flags.failed || has(steps.extreme) ? 'harmed' : 'resisted'
+        data:
+          dc: flags.dc
+          nonlethal: flags.amount
+          lethal: >-
+            (has(steps.extreme) ? steps.extreme.total : 0)
+              + (has(steps.harm) && params.hazard == 'deep-water' ? steps.harm.total : 0)
+
+  - id: catch-fire
+    tags: [environment, health]
+    available: '!env.onFire'
+    results: [safe, on-fire]
+    steps:
+      - id: save
+        kind: action
+        use: saving-throw
+        params: { save: "'ref'", dc: 15 }
+      - id: damage
+        kind: roll
+        when: steps.save.result != 'success'
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: burn
+        kind: action
+        when: has(steps.damage)
+        use: take-damage
+        params: { amount: steps.damage.total, energy: "'fire'" }
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: env.onFire, value: true, when: has(steps.damage) }
+      - id: result
+        kind: outcome
+        result: "has(steps.damage) ? 'on-fire' : 'safe'"
+        data: { damage: 'has(steps.damage) ? steps.damage.total : 0' }
+
+  - id: burning
+    tags: [environment, health]
+    available: env.onFire
+    params:
+      # Rolling on the ground or smothering the flames (+4); jumping into water puts it out.
+      smother: { type: boolean, default: false }
+      water: { type: boolean, default: false }
+    results: [out, burning]
+    steps:
+      - id: save
+        kind: action
+        when: '!params.water'
+        use: saving-throw
+        params: { save: "'ref'", dc: 15, bonus: 'params.smother ? 4 : 0' }
+      - id: damage
+        kind: roll
+        when: has(steps.save) && steps.save.result != 'success'
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: burn
+        kind: action
+        when: has(steps.damage)
+        use: take-damage
+        params: { amount: steps.damage.total, energy: "'fire'" }
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: env.onFire, value: false, when: '!has(steps.damage)' }
+      - id: result
+        kind: outcome
+        result: "has(steps.damage) ? 'burning' : 'out'"
+        data: { damage: 'has(steps.damage) ? steps.damage.total : 0' }
+
+  - id: acid-lava-boiling
+    tags: [environment, health]
+    params:
+      kind: { type: enum, values: [acid, lava, boiling-water], default: acid }
+      immersed: { type: boolean, default: false }
+      # Lava's rounds after the exposure ends (half its damage).
+      after: { type: boolean, default: false }
+    results: [harmed]
+    steps:
+      - id: damage
+        kind: roll
+        tags: [environment]
+        parts:
+          - dice: >-
+              params.kind == 'lava' ? (params.immersed ? 20d6 : 2d6)
+                : (params.immersed ? 10d6 : 1d6)
+      - id: hurt
+        kind: action
+        use: take-damage
+        params:
+          amount: 'params.after ? floor(steps.damage.total / 2) : steps.damage.total'
+          energy: "params.kind == 'acid' ? 'acid' : 'fire'"
+      - id: result
+        kind: outcome
+        result: "'harmed'"
+        data:
+          rolled: steps.damage.total
+          taken: steps.hurt.data.taken
+
+  - id: trap-attack
+    tags: [environment, health]
+    params:
+      attack: { type: integer, default: 10 }
+      damage: { type: dice, default: 1d6 }
+      touch: { type: boolean, default: false }
+      # A trap's poison or energy is taken apart (contract-affliction, energy).
+      energy: { type: enum, values: [none, acid, cold, electricity, fire, sonic], default: none }
+    results: [hit, missed]
+    steps:
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags: { dc: 'params.touch ? ac.touch : ac.total' }
+      - id: attack
+        kind: roll
+        tags: [d20, trap]
+        bands: dc
+        parts:
+          - dice: 1d20
+          - value: params.attack
+      - id: damage
+        kind: roll
+        when: steps.attack.band == 'success'
+        tags: [environment]
+        parts: [{ dice: params.damage }]
+      - id: hurt
+        kind: action
+        when: has(steps.damage)
+        use: take-damage
+        params: { amount: steps.damage.total, energy: params.energy }
+      - id: result
+        kind: outcome
+        result: "has(steps.damage) ? 'hit' : 'missed'"
+        data: { attack: steps.attack.total, damage: 'has(steps.damage) ? steps.damage.total : 0' }
+
+  - id: trap-save
+    tags: [environment, health, save]
+    params:
+      save: { type: enum, values: [fort, ref, will], default: ref }
+      dc: { type: integer, default: 15 }
+      damage: { type: dice, default: 2d6 }
+      # A successful save halves the damage (else it negates it).
+      half: { type: boolean, default: true }
+      energy: { type: enum, values: [none, acid, cold, electricity, fire, sonic], default: none }
+    results: [saved, harmed]
+    steps:
+      - id: save
+        kind: action
+        use: saving-throw
+        params: { save: params.save, dc: params.dc, against: "'traps'" }
+      - id: damage
+        kind: roll
+        when: steps.save.result != 'success' || params.half
+        tags: [environment]
+        parts: [{ dice: params.damage }]
+      - id: hurt
+        kind: action
+        when: has(steps.damage)
+        use: take-damage
+        params:
+          amount: "steps.save.result == 'success' ? floor(steps.damage.total / 2) : steps.damage.total"
+          energy: params.energy
+      - id: result
+        kind: outcome
+        result: "steps.save.result == 'success' ? 'saved' : 'harmed'"
+        data: { taken: 'has(steps.hurt) ? steps.hurt.data.taken : 0' }
+
+  - id: find-trap
+    tags: [environment, check]
+    params:
+      dc: { type: integer, default: 20 }
+    results: [found, missed]
+    steps:
+      - id: check
+        kind: action
+        use: skill-check
+        params: { skill: '@skills.perception.bonus', dc: params.dc }
+      - id: result
+        kind: outcome
+        result: "steps.check.result == 'success' ? 'found' : 'missed'"
+
+  - id: disable-trap
+    tags: [environment, check]
+    params:
+      dc: { type: integer, default: 20 }
+    results: [disabled, failed, triggered, untrained]
+    steps:
+      - id: check
+        kind: action
+        use: skill-check
+        params: { skill: '@skills.disableDevice.bonus', dc: params.dc }
+      - id: result
+        kind: outcome
+        result: >-
+          steps.check.result == 'untrained' ? 'untrained'
+            : steps.check.result == 'success' ? 'disabled'
+            : steps.check.data.total <= params.dc - 5 ? 'triggered' : 'failed'
+
+  - id: break-object
+    tags: [environment, check]
+    params:
+      dc: { type: integer, default: 18 }
+      # A crowbar or a portable ram (+2).
+      tool: { type: boolean, default: false }
+    results: [broken, held]
+    steps:
+      - id: check
+        kind: action
+        use: ability-check
+        params:
+          ability: "'str'"
+          dc: params.dc
+          bonus: '4 * (size.index - 4) + (params.tool ? 2 : 0)'
+      - id: result
+        kind: outcome
+        result: "steps.check.result == 'success' ? 'broken' : 'held'"
+
+  - id: damage-object
+    tags: [environment]
+    params:
+      hardness: { type: integer, default: 5, min: 0 }
+      hp: { type: integer, default: 10, min: 1 }
+      damage: { type: integer, default: 10, min: 0 }
+      # Energy (but fire on paper, cloth…) and ranged weapons deal half.
+      halved: { type: boolean, default: false }
+    results: [unharmed, damaged, broken, destroyed]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              taken: 'max(0, (params.halved ? floor(params.damage / 2) : params.damage) - params.hardness)'
+      - id: left
+        kind: branch
+        cases:
+          - when: true
+            flags: { left: 'max(0, params.hp - flags.taken)' }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.taken == 0 ? 'unharmed' : flags.left == 0 ? 'destroyed'
+            : flags.left <= params.hp / 2 ? 'broken' : 'damaged'
+        data: { taken: flags.taken, left: flags.left }
+
+  - id: overland-travel
+    tags: [environment]
+    params:
+      hours: { type: integer, default: 8, min: 1, max: 24 }
+      terrain:
+        type: enum
+        values: [desert, forest, hills, jungle, moor, mountains, plains, swamp, tundra]
+        default: plains
+      way: { type: enum, values: [highway, road, trackless], default: road }
+      # Hours already marched today (a forced march's checks start past 8).
+      before: { type: integer, default: 0, min: 0 }
+    results: [travelled]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              factor: >-
+                params.way == 'highway' ? (params.terrain == 'mountains' ? 0.75 : 1)
+                  : params.way == 'road'
+                    ? (params.terrain in ['desert'] ? 0.5
+                      : params.terrain in ['forest', 'moor', 'plains'] ? 1 : 0.75)
+                    : (params.terrain == 'jungle' ? 0.25
+                      : params.terrain in ['moor', 'plains', 'tundra'] ? 0.75 : 0.5)
+              # Hours of forced march: past the 8th of the day.
+              forced: 'max(0, params.before + params.hours - max(8, params.before))'
+              first: 'max(9, params.before + 1)'
+      - id: miles
+        kind: branch
+        cases:
+          - when: true
+            flags: { miles: 'floor(speed.land / 10 * flags.factor * params.hours * 10) / 10' }
+      - id: march1
+        kind: action
+        when: flags.forced >= 1
+        use: ability-check
+        params: { ability: "'con'", dc: '10 + 2 * (flags.first - 8)' }
+      - id: march2
+        kind: action
+        when: flags.forced >= 2
+        use: ability-check
+        params: { ability: "'con'", dc: '12 + 2 * (flags.first - 8)' }
+      - id: march3
+        kind: action
+        when: flags.forced >= 3
+        use: ability-check
+        params: { ability: "'con'", dc: '14 + 2 * (flags.first - 8)' }
+      - id: march4
+        kind: action
+        when: flags.forced >= 4
+        use: ability-check
+        params: { ability: "'con'", dc: '16 + 2 * (flags.first - 8)' }
+      - id: fails
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              fails: >-
+                (has(steps.march1) && steps.march1.result != 'success' ? 1 : 0)
+                  + (has(steps.march2) && steps.march2.result != 'success' ? 1 : 0)
+                  + (has(steps.march3) && steps.march3.result != 'success' ? 1 : 0)
+                  + (has(steps.march4) && steps.march4.result != 'success' ? 1 : 0)
+      - id: damage
+        kind: roll
+        when: flags.fails > 0
+        tags: [environment]
+        parts: [{ dice: '(flags.fails)d6' }]
+      - id: stun
+        kind: action
+        when: has(steps.damage)
+        use: take-damage
+        params: { amount: steps.damage.total, nonlethal: true }
+      - id: tire
+        kind: changes
+        when: has(steps.damage)
+        changes:
+          - { type: set, field: condition.fatigued, value: true }
+      - id: result
+        kind: outcome
+        result: "'travelled'"
+        data:
+          miles: flags.miles
+          forced: flags.forced
+          nonlethal: 'has(steps.damage) ? steps.damage.total : 0'

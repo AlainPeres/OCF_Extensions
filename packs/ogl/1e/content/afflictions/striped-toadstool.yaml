@@ -1,0 +1,15 @@
+id: afflictions.striped-toadstool
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 11
+  times: 4
+  cure: 1
+  cost: 180
+  ability1: wis
+  dice1: 1d3
+  ability2: int
+  dice2: 1d1

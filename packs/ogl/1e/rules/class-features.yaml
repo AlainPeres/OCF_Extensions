@@ -515,6 +515,31 @@ actions:
             copies: { type: spell }
             key: cast
             value: 0
+          - type: setState
+            copies: { type: spell }
+            key: metaCast
+            value: 0
+          - type: adjust
+            field: abilities.str.damage
+            by: -min(1, abilities.str.damage)
+          - type: adjust
+            field: abilities.dex.damage
+            by: -min(1, abilities.dex.damage)
+          - type: adjust
+            field: abilities.con.damage
+            by: -min(1, abilities.con.damage)
+          - type: adjust
+            field: abilities.int.damage
+            by: -min(1, abilities.int.damage)
+          - type: adjust
+            field: abilities.wis.damage
+            by: -min(1, abilities.wis.damage)
+          - type: adjust
+            field: abilities.cha.damage
+            by: -min(1, abilities.cha.damage)
+          # A night's rest ends fatigue; exhaustion becomes fatigue after an hour, then ends too.
+          - { type: set, field: condition.fatigued, value: false }
+          - { type: set, field: condition.exhausted, value: false }
           - type: adjust
             field: hp.current
             by: 'max(0, min(level.total, hp.max - hp.current))'

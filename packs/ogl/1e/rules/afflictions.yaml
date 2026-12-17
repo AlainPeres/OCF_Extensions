@@ -1,0 +1,180 @@
+# Afflictions (glossary): poisons, diseases and curses, the `affliction` type, written by
+# scripts/extensions/ogl-1e/afflictions-import.mjs from the glossary's samples. One has a
+# Fortitude (or Will) DC, a frequency's number of times (0: until cured), the consecutive saves
+# that cure it (0: only magic), and what a failed save does: ability damage or drain (up to two
+# abilities, dice each), hit point damage, a condition for some rounds; a first failure may do
+# something else (an initial effect: burnt othur fumes' Con drain, then Con damage).
+# - contract-affliction: exposed to one, a save; failed, it's on the sheet (a copy).
+# - affliction-tick, on the copy: its frequency comes round. A save: made, one more in a row
+#   (enough: cured); failed, its effect, and the row starts over. Its times run out: it ends.
+# - cure-affliction, on the copy: cured by magic (neutralize poison, remove disease, remove
+#   curse).
+# A curse's lasting penalty (bestow curse) is the content's own effect while it's held.
+contentTypes:
+  affliction:
+    copies: { perItem: 1 }
+    fields:
+      kind: { type: enum, values: [poison, disease, curse], required: true }
+      vector:
+        type: enum
+        values: [contact, ingested, inhaled, injury, spell, none]
+        default: none
+      save: { type: enum, values: [fort, will], default: fort }
+      dc: { type: integer, default: 10 }
+      # How many times its frequency comes round (0: until cured), and the saves in a row that
+      # cure it (0: only magic).
+      times: { type: integer, default: 0 }
+      cure: { type: integer, default: 1 }
+      # A failed save: damage (or drain) to up to two abilities, hit points, a condition.
+      ability1: { type: enum, values: [none, str, dex, con, int, wis, cha], default: none }
+      dice1: { type: dice, default: 1d1 }
+      drain1: { type: boolean, default: false }
+      ability2: { type: enum, values: [none, str, dex, con, int, wis, cha], default: none }
+      dice2: { type: dice, default: 1d1 }
+      drain2: { type: boolean, default: false }
+      hp: { type: dice, default: 1d1 }
+      hasHp: { type: boolean, default: false }
+      condition: { type: enum, values: [none, fatigued, confused, paralyzed], default: none }
+      conditionRounds: { type: integer, default: 0 }
+      # The first failed save's effect instead (none: the same).
+      first: { type: enum, values: [none, str, dex, con, int, wis, cha], default: none }
+      firstDice: { type: dice, default: 1d1 }
+      firstDrain: { type: boolean, default: false }
+      cost: { type: decimal, default: 0 }
+    state:
+      # Times its frequency came round, failed saves, saves made in a row.
+      times: { type: integer, default: 0, min: 0 }
+      failed: { type: integer, default: 0, min: 0 }
+      streak: { type: integer, default: 0, min: 0 }
+    actions:
+      - use: affliction-tick
+      - use: cure-affliction
+
+actions:
+  # Exposed to an affliction: its save (the DC raised for more doses of a poison: +2 each).
+  - id: contract-affliction
+    tags: [affliction, save]
+    params:
+      doses: { type: integer, default: 1, min: 1 }
+    results: [resisted, contracted]
+    steps:
+      - id: affliction
+        kind: choice
+        options: { content: { type: affliction } }
+        recommend: options[0]
+      - id: save
+        kind: action
+        use: saving-throw
+        params:
+          save: steps.affliction.item.save
+          dc: steps.affliction.item.dc + 2 * (params.doses - 1)
+          against: >-
+            steps.affliction.item.kind == 'poison' ? 'poison'
+              : steps.affliction.item.kind == 'disease' ? 'disease' : 'any'
+      - id: add
+        kind: changes
+        when: steps.save.result != 'success'
+        changes:
+          - type: removeItem
+            copies: { type: affliction, where: item.id == steps.affliction.picked }
+          - { type: addItem, entry: { item: steps.affliction.picked } }
+      - id: result
+        kind: outcome
+        result: "steps.save.result == 'success' ? 'resisted' : 'contracted'"
+        data: { dc: steps.affliction.item.dc + 2 * (params.doses - 1) }
+
+  - id: affliction-tick
+    tags: [affliction, save]
+    results: [cured, saved, affected, ended]
+    steps:
+      - id: save
+        kind: action
+        use: saving-throw
+        params:
+          save: item.save
+          dc: item.dc
+          against: "item.kind == 'poison' ? 'poison' : item.kind == 'disease' ? 'disease' : 'any'"
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              made: steps.save.result == 'success'
+              cured: steps.save.result == 'success' && item.cure > 0 && self.streak + 1 >= item.cure
+              initial: self.failed == 0 && item.first != 'none'
+              over: item.times > 0 && self.times + 1 >= item.times
+      - id: first
+        kind: roll
+        when: '!flags.made && flags.initial'
+        tags: [affliction]
+        parts: [{ dice: item.firstDice }]
+      - id: one
+        kind: roll
+        when: "!flags.made && !flags.initial && item.ability1 != 'none'"
+        tags: [affliction]
+        parts: [{ dice: item.dice1 }]
+      - id: two
+        kind: roll
+        when: "!flags.made && !flags.initial && item.ability2 != 'none'"
+        tags: [affliction]
+        parts: [{ dice: item.dice2 }]
+      - id: hp
+        kind: roll
+        when: '!flags.made && !flags.initial && item.hasHp'
+        tags: [affliction]
+        parts: [{ dice: item.hp }]
+      - id: apply
+        kind: changes
+        changes:
+          - type: adjust
+            field:
+              { formula: "'abilities.' + item.first + (item.firstDrain ? '.drain' : '.damage')" }
+            by: steps.first.total
+            when: has(steps.first)
+          - type: adjust
+            field:
+              { formula: "'abilities.' + item.ability1 + (item.drain1 ? '.drain' : '.damage')" }
+            by: steps.one.total
+            when: has(steps.one)
+          - type: adjust
+            field:
+              { formula: "'abilities.' + item.ability2 + (item.drain2 ? '.drain' : '.damage')" }
+            by: steps.two.total
+            when: has(steps.two)
+          - { type: adjust, field: hp.current, by: -steps.hp.total, when: has(steps.hp) }
+          - type: set
+            field: { formula: "'condition.' + item.condition" }
+            value: true
+            when: "!flags.made && !flags.initial && item.condition != 'none'"
+          - type: set
+            field: { formula: "'condition.' + item.condition + '.rounds'" }
+            value: item.conditionRounds
+            when: "!flags.made && !flags.initial && item.condition != 'none'"
+          - { type: adjustState, entry: self, key: times, by: 1 }
+          - { type: adjustState, entry: self, key: failed, by: 1, when: '!flags.made' }
+          - type: setState
+            entry: self
+            key: streak
+            value: 'flags.made ? self.streak + 1 : 0'
+          - { type: removeItem, entry: self, when: flags.cured || flags.over }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.cured ? 'cured' : flags.over ? 'ended' : flags.made ? 'saved' : 'affected'
+        data:
+          streak: 'flags.made ? self.streak + 1 : 0'
+          damage1: 'has(steps.first) ? steps.first.total : has(steps.one) ? steps.one.total : 0'
+          damage2: 'has(steps.two) ? steps.two.total : 0'
+          hp: 'has(steps.hp) ? steps.hp.total : 0'
+
+  - id: cure-affliction
+    tags: [affliction]
+    results: [cured]
+    steps:
+      - id: cure
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+      - id: result
+        kind: outcome
+        result: "'cured'"

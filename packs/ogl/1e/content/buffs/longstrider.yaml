@@ -1,0 +1,11 @@
+id: buffs.longstrider
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.longstrider
+  roundsPerLevel: 600
+effects:
+  - target: speed.enhancement
+    op: atLeast
+    value: 10

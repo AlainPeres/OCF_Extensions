@@ -21,9 +21,24 @@ fields:
     tags: [ability-base]
   # An enhancement bonus (a belt, a headband: the best one counts).
   'abilities.{ability}.enhancement': { type: integer, formula: 0 }
+  # Ability drain lowers the score; ability damage and a penalty (a spell's) give −1 to the
+  # modifier per 2 points, without changing the score. Healed by rest (damage, 1 a day) or magic.
+  'abilities.{ability}.damage': { type: integer, input: true, default: 0, min: 0 }
+  'abilities.{ability}.drain': { type: integer, input: true, default: 0, min: 0 }
+  'abilities.{ability}.penalty': { type: integer, input: true, default: 0, min: 0 }
+  # Age (Table 7–3's categories): middle age −1 to the physical abilities and +1 to the mental
+  # ones, old −3 and +2, venerable −6 and +3 (cumulative).
+  'abilities.{ability}.age':
+    type: integer
+    formula: >-
+      '{ability}' in ['str', 'dex', 'con']
+        ? (age.category == 'middle' ? -1 : age.category == 'old' ? -3 : age.category == 'venerable' ? -6 : 0)
+        : (age.category == 'middle' ? 1 : age.category == 'old' ? 2 : age.category == 'venerable' ? 3 : 0)
   'abilities.{ability}.score':
     type: integer
-    formula: 'abilities.{ability}.base + abilities.{ability}.enhancement'
+    formula: >-
+      max(0, abilities.{ability}.base + abilities.{ability}.enhancement + abilities.{ability}.age
+        - abilities.{ability}.drain)
     min: 0
     max: 80
     tags: [ability]
@@ -32,8 +47,21 @@ fields:
   'abilities.{ability}.none': { type: boolean, input: true, default: false }
   'abilities.{ability}.mod':
     type: integer
-    formula: 'abilities.{ability}.none ? 0 : floor((abilities.{ability}.score - 10) / 2)'
+    formula: >-
+      abilities.{ability}.none ? 0
+        : floor((abilities.{ability}.score - 10) / 2)
+          - floor((abilities.{ability}.damage + abilities.{ability}.penalty) / 2)
     tags: [ability-mod]
+  age.category: { type: enum, values: [adult, middle, old, venerable], input: true, default: adult }
+  # Ability damage at least the score: unconscious (Constitution: dead); a score drained to 0.
+  abilities.knockedOut:
+    type: boolean
+    formula: >-
+      (!abilities.str.none && abilities.str.damage > 0 && abilities.str.damage >= abilities.str.score)
+        || (!abilities.dex.none && abilities.dex.damage > 0 && abilities.dex.damage >= abilities.dex.score)
+        || (!abilities.int.none && abilities.int.damage > 0 && abilities.int.damage >= abilities.int.score)
+        || (!abilities.wis.none && abilities.wis.damage > 0 && abilities.wis.damage >= abilities.wis.score)
+        || (!abilities.cha.none && abilities.cha.damage > 0 && abilities.cha.damage >= abilities.cha.score)
 
   level.total: { type: integer, formula: "sumCopies(copy.state.level, copy.type == 'class')" }
   classes.held: { type: set, of: class }
@@ -97,11 +125,23 @@ fields:
   hp.current: { type: integer, input: true, default: 1, min: -100, max: hp.max }
   hp.nonlethal: { type: integer, input: true, default: 0, min: 0 }
   state.disabled: { type: boolean, formula: 'hp.current == 0' }
-  state.dying: { type: boolean, formula: 'hp.current < 0 && hp.current > -abilities.con.score' }
-  state.dead: { type: boolean, formula: 'hp.current <= -abilities.con.score' }
+  # Negative hit points: dying, or stable (unconscious, no longer losing hit points).
+  state.dying:
+    type: boolean
+    formula: 'hp.current < 0 && hp.current > -abilities.con.score && !state.stable'
+  state.dead:
+    type: boolean
+    formula: >-
+      hp.current <= -abilities.con.score
+        || (!abilities.con.none && (abilities.con.score <= 0
+          || (abilities.con.damage > 0 && abilities.con.damage >= abilities.con.score)))
+        || (level.total > 0 && negative.total >= level.total)
   state.staggered:
     { type: boolean, formula: 'hp.nonlethal > 0 && hp.nonlethal == max(0, hp.current)' }
-  state.unconscious: { type: boolean, formula: 'hp.nonlethal > max(0, hp.current)' }
+  state.unconscious:
+    type: boolean
+    formula: >-
+      hp.nonlethal > max(0, hp.current) || abilities.knockedOut || (hp.current < 0 && state.stable)
 
   # A feat at every odd level, plus the race's (human); an ability score increase every 4th level.
   feats.bonus: { type: integer, formula: 0 }

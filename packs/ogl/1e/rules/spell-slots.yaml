@@ -53,7 +53,8 @@ fields:
   spells.slots1.max:
     type: integer
     formula: "spells.base1 < 0 || casting.score < 11 ? 0 : spells.base1 + (casting.mod >= 1 ?
-      floor((casting.mod - 1) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 1) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots1.used:
     type: integer
     input: true
@@ -91,7 +92,8 @@ fields:
   spells.slots2.max:
     type: integer
     formula: "spells.base2 < 0 || casting.score < 12 ? 0 : spells.base2 + (casting.mod >= 2 ?
-      floor((casting.mod - 2) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 2) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots2.used:
     type: integer
     input: true
@@ -129,7 +131,8 @@ fields:
   spells.slots3.max:
     type: integer
     formula: "spells.base3 < 0 || casting.score < 13 ? 0 : spells.base3 + (casting.mod >= 3 ?
-      floor((casting.mod - 3) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 3) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots3.used:
     type: integer
     input: true
@@ -167,7 +170,8 @@ fields:
   spells.slots4.max:
     type: integer
     formula: "spells.base4 < 0 || casting.score < 14 ? 0 : spells.base4 + (casting.mod >= 4 ?
-      floor((casting.mod - 4) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 4) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots4.used:
     type: integer
     input: true
@@ -205,7 +209,8 @@ fields:
   spells.slots5.max:
     type: integer
     formula: "spells.base5 < 0 || casting.score < 15 ? 0 : spells.base5 + (casting.mod >= 5 ?
-      floor((casting.mod - 5) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 5) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots5.used:
     type: integer
     input: true
@@ -243,7 +248,8 @@ fields:
   spells.slots6.max:
     type: integer
     formula: "spells.base6 < 0 || casting.score < 16 ? 0 : spells.base6 + (casting.mod >= 6 ?
-      floor((casting.mod - 6) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 6) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots6.used:
     type: integer
     input: true
@@ -281,7 +287,8 @@ fields:
   spells.slots7.max:
     type: integer
     formula: "spells.base7 < 0 || casting.score < 17 ? 0 : spells.base7 + (casting.mod >= 7 ?
-      floor((casting.mod - 7) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 7) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots7.used:
     type: integer
     input: true
@@ -319,7 +326,8 @@ fields:
   spells.slots8.max:
     type: integer
     formula: "spells.base8 < 0 || casting.score < 18 ? 0 : spells.base8 + (casting.mod >= 8 ?
-      floor((casting.mod - 8) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 8) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots8.used:
     type: integer
     input: true
@@ -357,7 +365,8 @@ fields:
   spells.slots9.max:
     type: integer
     formula: "spells.base9 < 0 || casting.score < 19 ? 0 : spells.base9 + (casting.mod >= 9 ?
-      floor((casting.mod - 9) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)"
+      floor((casting.mod - 9) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class ==
+      'wizard' && wizard.school != '') ? 1 : 0)"
   spells.slots9.used:
     type: integer
     input: true

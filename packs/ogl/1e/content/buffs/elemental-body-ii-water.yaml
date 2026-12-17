@@ -1,0 +1,18 @@
+id: buffs.elemental-body-ii-water
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.elemental-body-ii
+  roundsPerLevel: 10
+  polymorph: true
+effects:
+  - target: size.index
+    op: set
+    value: 4
+  - target: abilities.con.size
+    op: add
+    value: 4
+  - target: ac.natural
+    op: add
+    value: 5

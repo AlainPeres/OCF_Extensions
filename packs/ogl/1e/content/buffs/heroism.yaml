@@ -1,0 +1,17 @@
+id: buffs.heroism
+type: buff
+tags:
+  - buff
+fields:
+  spell: ''
+  roundsPerLevel: 100
+effects:
+  - target: bonus.attack.morale
+    op: atLeast
+    value: 2
+  - target: bonus.saves.morale
+    op: atLeast
+    value: 2
+  - target: bonus.skills.morale
+    op: atLeast
+    value: 2

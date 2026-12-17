@@ -1,0 +1,11 @@
+id: afflictions.cackle-fever
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: inhaled
+  dc: 16
+  cure: 2
+  ability1: wis
+  dice1: 1d6

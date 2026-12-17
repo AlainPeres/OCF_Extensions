@@ -1,0 +1,11 @@
+id: buffs.resistance
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.resistance
+  roundsFixed: 10
+effects:
+  - target: saves.resistance
+    op: atLeast
+    value: 1

@@ -1,0 +1,13 @@
+id: afflictions.id-moss
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 14
+  times: 6
+  cure: 1
+  cost: 125
+  ability1: int
+  dice1: 1d3

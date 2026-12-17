@@ -1,0 +1,13 @@
+id: afflictions.malyass-root-paste
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: contact
+  dc: 16
+  times: 6
+  cure: 1
+  cost: 250
+  ability1: dex
+  dice1: 1d2

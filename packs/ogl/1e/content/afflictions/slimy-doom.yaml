@@ -1,0 +1,11 @@
+id: afflictions.slimy-doom
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: contact
+  dc: 14
+  cure: 2
+  ability1: con
+  dice1: 1d4

@@ -1,0 +1,23 @@
+id: buffs.slow
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.slow
+  roundsPerLevel: 1
+effects:
+  - target: attack.melee
+    op: add
+    value: -1
+  - target: attack.ranged
+    op: add
+    value: -1
+  - target: ac.misc
+    op: add
+    value: -1
+  - target: saves.ref.total
+    op: add
+    value: -1
+  - target: speed.land
+    op: multiply
+    value: 0.5

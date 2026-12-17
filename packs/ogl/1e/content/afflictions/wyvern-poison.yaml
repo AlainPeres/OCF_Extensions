@@ -1,0 +1,13 @@
+id: afflictions.wyvern-poison
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 17
+  times: 6
+  cure: 2
+  cost: 3000
+  ability1: con
+  dice1: 1d4

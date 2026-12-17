@@ -149,6 +149,15 @@ choices:
         - options.bond-arcane-familiar
     recommend: options[0]
     when: '!creature.sheet'
+  - id: opposition-schools
+    pick: 2
+    from:
+      type: classOption
+      where: item.kind == 'school'
+    eligible: item.id != @options.school-universalist && !(item.id in picksOf('classes.wizard',
+      'arcane-school'))
+    recommend: options[0]
+    when: '!creature.sheet'
   - id: bonus-feat
     slots:
       - 5

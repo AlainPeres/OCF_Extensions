@@ -1,0 +1,23 @@
+id: buffs.crushing-despair
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.crushing-despair
+  roundsPerLevel: 10
+effects:
+  - target: penalty.attack
+    op: add
+    value: -2
+  - target: penalty.damage
+    op: add
+    value: -2
+  - target: penalty.saves
+    op: add
+    value: -2
+  - target: penalty.skills
+    op: add
+    value: -2
+  - target: penalty.checks
+    op: add
+    value: -2

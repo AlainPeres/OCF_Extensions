@@ -1,0 +1,11 @@
+id: afflictions.mindfire
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: inhaled
+  dc: 12
+  cure: 2
+  ability1: int
+  dice1: 1d4

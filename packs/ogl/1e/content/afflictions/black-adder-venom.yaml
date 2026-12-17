@@ -1,0 +1,13 @@
+id: afflictions.black-adder-venom
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 11
+  times: 6
+  cure: 1
+  cost: 120
+  ability1: con
+  dice1: 1d2

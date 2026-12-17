@@ -1,0 +1,9 @@
+id: afflictions.curse-of-the-ages
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: curse
+  save: will
+  dc: 17
+  cure: 0

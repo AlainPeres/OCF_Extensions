@@ -1,0 +1,13 @@
+id: afflictions.belladonna
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 14
+  times: 6
+  cure: 1
+  cost: 100
+  ability1: str
+  dice1: 1d2

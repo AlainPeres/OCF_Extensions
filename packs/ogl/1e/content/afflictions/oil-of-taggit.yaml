@@ -1,0 +1,11 @@
+id: afflictions.oil-of-taggit
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 15
+  times: 1
+  cure: 1
+  cost: 90

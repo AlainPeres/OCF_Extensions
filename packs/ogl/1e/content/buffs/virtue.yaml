@@ -1,0 +1,9 @@
+id: buffs.virtue
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.virtue
+  roundsFixed: 10
+  tempPerLevel: 1
+  tempMax: 1

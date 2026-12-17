@@ -74,6 +74,94 @@ fields:
   attack.ranged: { type: integer, formula: 'combat.bab + abilities.dex.mod + size.mod' }
   # The extra attacks a full attack gives: one more at -5 for each 5 points of base attack past 1.
   attack.iterative: { type: integer, formula: 'min(3, max(0, floor((combat.bab - 1) / 5)))' }
+  # After a charge, until the next turn: −2 AC.
+  combat.charged: { type: boolean, input: true, default: false }
+
+# Situations at roll time (chapter 8): the attacker's (flanking, charging, higher ground,
+# squeezing, underwater), the target's (prone, helpless, pinned, denied its Dexterity by
+# blindness, stunning or cowering; cover, concealment), and the aid of others (+2 each).
+effects:
+  - { target: ac.misc, op: add, value: -2, when: combat.charged }
+
+situational:
+  - id: flanking
+    type: boolean
+    default: false
+    rolls: [attack.melee]
+    effects: [{ target: { rolls: [attack.melee] }, op: add, value: 2 }]
+  - id: charging
+    type: boolean
+    default: false
+    rolls: [attack.melee]
+    effects: [{ target: { rolls: [attack.melee] }, op: add, value: 2 }]
+  - id: higherGround
+    type: boolean
+    default: false
+    rolls: [attack.melee]
+    effects: [{ target: { rolls: [attack.melee] }, op: add, value: 1 }]
+  - id: squeezing
+    type: boolean
+    default: false
+    rolls: [attack]
+    effects: [{ target: { rolls: [attack] }, op: add, value: -4 }]
+  - id: underwater
+    type: boolean
+    default: false
+    rolls: [attack]
+    effects: [{ target: { rolls: [attack] }, op: add, value: -2 }]
+  - id: targetProne
+    type: boolean
+    default: false
+    rolls: [attack]
+    effects:
+      - { target: { rolls: [attack.melee] }, op: add, value: 4 }
+      - { target: { rolls: [attack.ranged] }, op: add, value: -4 }
+  - id: targetHelpless
+    type: boolean
+    default: false
+    rolls: [attack.melee]
+    effects: [{ target: { rolls: [attack.melee] }, op: add, value: 4 }]
+  - id: targetPinned
+    type: boolean
+    default: false
+    rolls: [attack]
+    effects: [{ target: { rolls: [attack] }, op: add, value: 4 }]
+  - id: targetDefenseless
+    type: boolean
+    default: false
+    rolls: [attack]
+    effects: [{ target: { rolls: [attack] }, op: add, value: 2 }]
+  - id: cover
+    type: enum
+    values: [none, partial, cover, improved]
+    default: none
+    rolls: [attack]
+    effects:
+      - target: { rolls: [attack] }
+        op: add
+        value: "situational.cover == 'partial' ? -2 : situational.cover == 'cover' ? -4 : -8"
+  - id: concealment
+    type: enum
+    values: [none, concealment, total]
+    default: none
+    rolls: [attack]
+  - id: aided
+    type: integer
+    default: 0
+    rolls: [attack, skill, check]
+    effects:
+      - target: { rolls: [attack, skill, check] }
+        op: add
+        value: 2 * situational.aided
+  - id: coverReflex
+    type: enum
+    values: [none, cover, improved]
+    default: none
+    rolls: [save.ref]
+    effects:
+      - target: { rolls: [save.ref] }
+        op: add
+        value: "situational.coverReflex == 'improved' ? 4 : 2"
 
 resultBands:
   # A save or combat maneuver: a natural 20 always succeeds, a natural 1 always fails.
@@ -146,7 +234,7 @@ actions:
       bonus: { type: integer, default: 0 }
       # The lowest natural roll that threatens (20, 19 for a 19–20 weapon…).
       threat: { type: integer, default: 20, min: 2, max: 20 }
-    results: [rolled, threat, hit, critical, miss]
+    results: [rolled, threat, hit, critical, miss, missed]
     steps:
       - id: target
         kind: branch
@@ -172,10 +260,21 @@ actions:
           - field: "'attack.' + params.kind"
           - value: params.bonus
             when: params.bonus != 0
+      # Concealment (20%), total concealment (50%; every opponent of a blinded attacker): a d100
+      # after a hit, the attack missing at or below the chance.
+      - id: missChance
+        kind: roll
+        when: >-
+          max(situational.concealment == 'total' ? 50 : situational.concealment == 'concealment'
+            ? 20 : 0, cond.missChance) > 0 && steps.attack.band in ['threat', 'hit', 'rolled']
+        tags: [miss-chance]
+        parts: [{ dice: 1d100 }]
       - id: result
         kind: outcome
         result: >-
-          steps.attack.band == 'natural-miss' ? 'miss'
+          has(steps.missChance) && steps.missChance.total <= max(situational.concealment == 'total'
+            ? 50 : situational.concealment == 'concealment' ? 20 : 0, cond.missChance) ? 'missed'
+          : steps.attack.band == 'natural-miss' ? 'miss'
             : steps.attack.band == 'threat'
               ? (flags.ac < 0 ? 'threat'
                 : steps.confirm.band == 'threat' || steps.confirm.band == 'hit' ? 'critical'
@@ -240,22 +339,65 @@ actions:
         data:
           total: steps.roll.total
 
-  # Damage: lethal from the hit points, nonlethal added to the nonlethal damage.
+  # Damage: lethal from the hit points (the temporary ones first), nonlethal added to the
+  # nonlethal damage. Energy damage: none with immunity, half again with vulnerability, less the
+  # resistance; other damage less the damage reduction, unless something bypasses it. Damage
+  # wakes no one stable: a stable character hurt is dying again.
   - id: take-damage
     tags: [health]
     params:
       amount: { type: integer, min: 0, default: 1 }
       nonlethal: { type: boolean, default: false }
-    results: [damaged]
+      energy: { type: enum, values: [none, acid, cold, electricity, fire, sonic], default: none }
+      # Something that bypasses the damage reduction (its material, magic, alignment).
+      bypassDr: { type: boolean, default: false }
+    results: [damaged, resisted]
     steps:
+      - id: reduce
+        kind: branch
+        cases:
+          - when: "params.energy != 'none'"
+            flags:
+              immune: fieldOf('immune.{energy}', params.energy)
+              after: >-
+                fieldOf('immune.{energy}', params.energy) ? 0
+                  : max(0, (fieldOf('vulnerable.{energy}', params.energy)
+                    ? floor(params.amount * 3 / 2) : params.amount)
+                    - fieldOf('resist.{energy}', params.energy))
+          - when: true
+            flags:
+              immune: false
+              after: 'params.bypassDr ? params.amount : max(0, params.amount - dr.value)'
+      - id: temporary
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              temporary: 'params.nonlethal ? 0 : min(hp.temporary, flags.after)'
+              # Nonlethal damage past the maximum hit points is lethal (chapter 8).
+              overflow: 'params.nonlethal ? max(0, hp.nonlethal + flags.after - max(hp.max, hp.nonlethal)) : 0'
       - id: damage
         kind: changes
         changes:
-          - { type: adjust, field: hp.current, by: -params.amount, when: '!params.nonlethal' }
-          - { type: adjust, field: hp.nonlethal, by: params.amount, when: params.nonlethal }
+          - { type: adjust, field: hp.temporary, by: -flags.temporary, when: flags.temporary > 0 }
+          - type: adjust
+            field: hp.current
+            by: -(flags.after - flags.temporary)
+            when: '!params.nonlethal && flags.after > flags.temporary'
+          - type: adjust
+            field: hp.nonlethal
+            by: flags.after - flags.overflow
+            when: params.nonlethal && flags.after > flags.overflow
+          - { type: adjust, field: hp.current, by: -flags.overflow, when: flags.overflow > 0 }
+          - { type: set, field: state.stable, value: false, when: flags.after > 0 }
       - id: result
         kind: outcome
-        result: "'damaged'"
+        result: "flags.after > 0 ? 'damaged' : 'resisted'"
+        data:
+          amount: params.amount
+          taken: flags.after
+          temporary: flags.temporary
+          immune: flags.immune
 
   # Healing: hit points up to the maximum, and as much nonlethal damage healed.
   - id: heal
@@ -276,3 +418,54 @@ actions:
       - id: result
         kind: outcome
         result: "'healed'"
+
+  # Aid another (chapter 8): a melee attack against AC 10, or a skill check against DC 10; a
+  # success gives an ally +2 on its next attack (or AC), or on its check.
+  - id: aid-another
+    tags: [combat]
+    params:
+      kind: { type: enum, values: [attack, skill], default: attack }
+      skill: { type: id, of: field, where: "'skill' in item.tags", optional: true }
+    results: [helped, failed]
+    steps:
+      - id: attack
+        kind: action
+        when: "params.kind == 'attack'"
+        use: attack-roll
+        params: { kind: "'melee'", ac: 10 }
+      - id: skill
+        kind: action
+        when: "params.kind == 'skill' && has(params.skill)"
+        use: skill-check
+        params: { skill: params.skill, dc: 10 }
+      - id: result
+        kind: outcome
+        result: >-
+          (has(steps.attack) && steps.attack.result in ['hit', 'critical'])
+            || (has(steps.skill) && steps.skill.result == 'success') ? 'helped' : 'failed'
+
+  # A feint (chapter 8): Bluff against 10 + the target's base attack bonus + its Wisdom modifier,
+  # or 10 + its Sense Motive bonus if higher; +4 against a nonhumanoid, +8 against an animal
+  # (Intelligence 1 or 2). Won: the target loses its Dexterity bonus to AC against the next
+  # melee attack.
+  - id: feint
+    tags: [combat]
+    params:
+      targetBab: { type: integer, default: 0 }
+      targetWis: { type: integer, default: 0 }
+      targetSenseMotive: { type: integer, default: 0 }
+      target: { type: enum, values: [humanoid, nonhumanoid, animal], default: humanoid }
+    results: [feinted, failed]
+    steps:
+      - id: bluff
+        kind: action
+        use: skill-check
+        params:
+          skill: '@skills.bluff.bonus'
+          dc: >-
+            max(10 + params.targetBab + params.targetWis, 10 + params.targetSenseMotive)
+              + (params.target == 'animal' ? 8 : params.target == 'nonhumanoid' ? 4 : 0)
+      - id: result
+        kind: outcome
+        result: "steps.bluff.result == 'success' ? 'feinted' : 'failed'"
+        data: { total: steps.bluff.data.total }

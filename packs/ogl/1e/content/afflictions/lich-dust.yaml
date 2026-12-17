@@ -1,0 +1,13 @@
+id: afflictions.lich-dust
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 17
+  times: 6
+  cure: 2
+  cost: 400
+  ability1: str
+  dice1: 1d3

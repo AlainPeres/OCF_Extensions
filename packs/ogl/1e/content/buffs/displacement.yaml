@@ -1,0 +1,11 @@
+id: buffs.displacement
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.displacement
+  roundsPerLevel: 1
+effects:
+  - target: defense.concealment
+    op: atLeast
+    value: 50

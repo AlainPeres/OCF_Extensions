@@ -1,0 +1,11 @@
+id: buffs.expeditious-retreat
+type: buff
+tags:
+  - buff
+fields:
+  spell: ''
+  roundsPerLevel: 10
+effects:
+  - target: speed.enhancement
+    op: atLeast
+    value: 30

@@ -1,0 +1,14 @@
+id: buffs.invisibility-greater
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.invisibility-greater
+  roundsPerLevel: 1
+effects:
+  - target: defense.concealment
+    op: atLeast
+    value: 50
+  - target: cond.attack
+    op: add
+    value: 2

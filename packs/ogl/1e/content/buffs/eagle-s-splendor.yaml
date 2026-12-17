@@ -1,0 +1,11 @@
+id: buffs.eagle-s-splendor
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.eagle-s-splendor
+  roundsPerLevel: 10
+effects:
+  - target: abilities.cha.enhancement
+    op: atLeast
+    value: 4

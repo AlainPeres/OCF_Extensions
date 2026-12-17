@@ -1,0 +1,23 @@
+id: buffs.good-hope
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.good-hope
+  roundsPerLevel: 10
+effects:
+  - target: bonus.attack.morale
+    op: atLeast
+    value: 2
+  - target: bonus.damage.morale
+    op: atLeast
+    value: 2
+  - target: bonus.saves.morale
+    op: atLeast
+    value: 2
+  - target: bonus.skills.morale
+    op: atLeast
+    value: 2
+  - target: bonus.checks.morale
+    op: atLeast
+    value: 2

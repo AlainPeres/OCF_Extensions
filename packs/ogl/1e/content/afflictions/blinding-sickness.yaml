@@ -1,0 +1,11 @@
+id: afflictions.blinding-sickness
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: ingested
+  dc: 16
+  cure: 2
+  ability1: str
+  dice1: 1d4

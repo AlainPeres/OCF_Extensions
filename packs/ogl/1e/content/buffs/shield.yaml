@@ -1,0 +1,11 @@
+id: buffs.shield
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.shield
+  roundsPerLevel: 10
+effects:
+  - target: ac.shield
+    op: atLeast
+    value: 4

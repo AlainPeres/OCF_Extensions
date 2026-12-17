@@ -1,0 +1,17 @@
+id: buffs.enlarge-person
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.enlarge-person
+  roundsPerLevel: 10
+effects:
+  - target: size.index
+    op: add
+    value: 1
+  - target: abilities.str.size
+    op: add
+    value: 2
+  - target: abilities.dex.size
+    op: add
+    value: -2

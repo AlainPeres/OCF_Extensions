@@ -1,0 +1,18 @@
+id: buffs.beast-shape-iii-medium-beast
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.beast-shape-iii
+  roundsPerLevel: 10
+  polymorph: true
+effects:
+  - target: size.index
+    op: set
+    value: 4
+  - target: abilities.str.size
+    op: add
+    value: 4
+  - target: ac.natural
+    op: add
+    value: 4

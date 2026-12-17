@@ -1,0 +1,13 @@
+id: afflictions.wolfsbane
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 16
+  times: 6
+  cure: 1
+  cost: 500
+  ability1: con
+  dice1: 1d3

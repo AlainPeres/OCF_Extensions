@@ -1,0 +1,22 @@
+id: buffs.heroism-greater
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.heroism-greater
+  roundsPerLevel: 10
+  tempPerLevel: 1
+  tempMax: 20
+effects:
+  - target: bonus.attack.morale
+    op: atLeast
+    value: 4
+  - target: bonus.saves.morale
+    op: atLeast
+    value: 4
+  - target: bonus.skills.morale
+    op: atLeast
+    value: 4
+  - target: cond.fear
+    op: set
+    value: false

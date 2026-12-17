@@ -1,0 +1,267 @@
+# Spells and effects on the character (chapter 10): the `buff` type, one content item a
+# spell's effect on whoever receives it (bless, haste, bull's strength, mage armor, barkskin,
+# the polymorph forms…), written by scripts/extensions/ogl-1e/buffs-import.mjs from the
+# spells' numbers. A copy keeps the caster level it was cast at, the amount rolled (temporary
+# hit points, a penalty) and the rounds left (0: not counted); rounds-pass counts them down.
+# - Bonuses of a type don't stack (chapter 9: the best counts): each type has its own field
+#   for each roll it helps (`bonus.<roll>.<type>`), which the buffs raise with atLeast;
+#   penalties (`penalty.<roll>`) add up.
+# - receive-buff: a buff received, at a caster level (its duration from it; its temporary hit
+#   points rolled); end-buff ends one; a polymorph replaces another.
+contentTypes:
+  buff:
+    copies: { perItem: 1 }
+    fields:
+      # The spell it comes from.
+      spell: { type: string, default: '' }
+      # Its duration: rounds a caster level, or a fixed number of rounds (0: until ended).
+      roundsPerLevel: { type: integer, default: 0 }
+      roundsFixed: { type: integer, default: 0 }
+      # Temporary hit points: dice (when tempRoll), plus one a caster level (or a half: perLevel 2), at most max.
+      tempDice: { type: dice, default: 1d8 }
+      tempRoll: { type: boolean, default: false }
+      tempPerLevel: { type: integer, default: 0 }
+      tempMax: { type: integer, default: 0 }
+      # A rolled amount the effects read (ray of enfeeblement's penalty), the same way.
+      amountDice: { type: dice, default: 1d6 }
+      amountRoll: { type: boolean, default: false }
+      amountPerLevel: { type: integer, default: 0 }
+      amountMax: { type: integer, default: 0 }
+      # A polymorph (one at a time).
+      polymorph: { type: boolean, default: false }
+    state:
+      casterLevel: { type: integer, default: 1, min: 1, max: 40 }
+      amount: { type: integer, default: 0 }
+      rounds: { type: integer, default: 0, min: 0 }
+    actions:
+      - use: end-buff
+
+families:
+  bonusType: [morale, luck, competence, insight, sacred, profane]
+
+fields:
+  'bonus.attack.{bonusType}': { type: integer, formula: 0, tags: [buff] }
+  penalty.attack: { type: integer, formula: 0, tags: [buff] }
+  bonus.attack:
+    type: integer
+    formula: >-
+      bonus.attack.morale + bonus.attack.luck + bonus.attack.competence + bonus.attack.insight + bonus.attack.sacred + bonus.attack.profane + penalty.attack
+  'bonus.damage.{bonusType}': { type: integer, formula: 0, tags: [buff] }
+  penalty.damage: { type: integer, formula: 0, tags: [buff] }
+  bonus.damage:
+    type: integer
+    formula: >-
+      bonus.damage.morale + bonus.damage.luck + bonus.damage.competence + bonus.damage.insight + bonus.damage.sacred + bonus.damage.profane + penalty.damage
+  'bonus.saves.{bonusType}': { type: integer, formula: 0, tags: [buff] }
+  penalty.saves: { type: integer, formula: 0, tags: [buff] }
+  bonus.saves:
+    type: integer
+    formula: >-
+      bonus.saves.morale + bonus.saves.luck + bonus.saves.competence + bonus.saves.insight + bonus.saves.sacred + bonus.saves.profane + penalty.saves
+  'bonus.skills.{bonusType}': { type: integer, formula: 0, tags: [buff] }
+  penalty.skills: { type: integer, formula: 0, tags: [buff] }
+  bonus.skills:
+    type: integer
+    formula: >-
+      bonus.skills.morale + bonus.skills.luck + bonus.skills.competence + bonus.skills.insight + bonus.skills.sacred + bonus.skills.profane + penalty.skills
+  'bonus.checks.{bonusType}': { type: integer, formula: 0, tags: [buff] }
+  penalty.checks: { type: integer, formula: 0, tags: [buff] }
+  bonus.checks:
+    type: integer
+    formula: >-
+      bonus.checks.morale + bonus.checks.luck + bonus.checks.competence + bonus.checks.insight + bonus.checks.sacred + bonus.checks.profane + penalty.checks
+  'bonus.ac.{bonusType}': { type: integer, formula: 0, tags: [buff] }
+  penalty.ac: { type: integer, formula: 0, tags: [buff] }
+  bonus.ac:
+    type: integer
+    formula: >-
+      bonus.ac.morale + bonus.ac.luck + bonus.ac.competence + bonus.ac.insight + bonus.ac.sacred + bonus.ac.profane + penalty.ac
+  # A size bonus or penalty to an ability (a polymorph, enlarge person).
+  'abilities.{ability}.size': { type: integer, formula: 0, tags: [buff] }
+  # Enhancement to speed (longstrider, expeditious retreat: the best counts) and haste's.
+  speed.enhancement: { type: integer, formula: 0 }
+  # Concealment against attacks on the character (blur 20 %, displacement 50 %).
+  defense.concealment: { type: integer, formula: 0 }
+  # Haste's extra attack in a full attack (and divine power's).
+  combat.extraAttack: { type: boolean, formula: false }
+  buffs.polymorphs:
+    {
+      type: integer,
+      formula: "countCopies(copy.type == 'buff' && itemField(copy.item, 'polymorph', false))",
+    }
+
+constraints:
+  - id: one-polymorph
+    check: buffs.polymorphs <= 1
+
+effects:
+  - { target: attack.melee, op: add, value: bonus.attack }
+  - { target: attack.ranged, op: add, value: bonus.attack }
+  - { target: { rolls: [damage] }, op: add, value: bonus.damage }
+  - { target: saves.fort.total, op: add, value: bonus.saves }
+  - { target: saves.ref.total, op: add, value: bonus.saves }
+  - { target: saves.will.total, op: add, value: bonus.saves }
+  - target: { fields: { where: "'skill' in item.tags" } }
+    op: add
+    value: bonus.skills
+  - { target: { rolls: [check] }, op: add, value: bonus.checks }
+  - { target: ac.misc, op: add, value: bonus.ac }
+  - { target: 'abilities.str.score', op: add, value: abilities.str.size }
+  - { target: 'abilities.dex.score', op: add, value: abilities.dex.size }
+  - { target: 'abilities.con.score', op: add, value: abilities.con.size }
+  - { target: speed.land, op: add, value: speed.enhancement }
+
+actions:
+  # A buff received: the caster level (its duration and numbers from it); its temporary hit
+  # points and amount rolled. Received again, it starts over; a polymorph ends the other.
+  - id: receive-buff
+    tags: [buff, magic]
+    params:
+      casterLevel: { type: integer, default: 1, min: 1, max: 40 }
+      # A duration the player counts instead (0: the spell's).
+      rounds: { type: integer, default: 0, min: 0 }
+    results: [received]
+    steps:
+      - id: buff
+        kind: choice
+        options: { content: { type: buff } }
+        recommend: options[0]
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rounds: >-
+                params.rounds > 0 ? params.rounds
+                  : steps.buff.item.roundsFixed + steps.buff.item.roundsPerLevel * params.casterLevel
+              tempBonus: >-
+                steps.buff.item.tempPerLevel == 0 ? 0
+                  : min(steps.buff.item.tempMax, floor(params.casterLevel / steps.buff.item.tempPerLevel))
+              amountBonus: >-
+                steps.buff.item.amountPerLevel == 0 ? 0
+                  : min(steps.buff.item.amountMax, floor(params.casterLevel / steps.buff.item.amountPerLevel))
+      - id: temp
+        kind: roll
+        when: 'steps.buff.item.tempRoll || flags.tempBonus > 0'
+        tags: [buff]
+        parts:
+          - { dice: steps.buff.item.tempDice, when: 'steps.buff.item.tempRoll' }
+          - { value: flags.tempBonus }
+      - id: amount
+        kind: roll
+        when: 'steps.buff.item.amountRoll'
+        tags: [buff]
+        parts:
+          - { dice: steps.buff.item.amountDice }
+          - { value: flags.amountBonus }
+      - id: add
+        kind: changes
+        changes:
+          - type: removeItem
+            copies:
+              {
+                type: buff,
+                where: 'item.id == steps.buff.picked || (item.polymorph && steps.buff.item.polymorph)',
+              }
+          - type: addItem
+            entry:
+              item: steps.buff.picked
+              state:
+                casterLevel: params.casterLevel
+                rounds: flags.rounds
+                amount: 'has(steps.amount) ? steps.amount.total : 0'
+          - type: set
+            field: hp.temporary
+            value: 'max(hp.temporary, steps.temp.total)'
+            when: has(steps.temp)
+      - id: result
+        kind: outcome
+        result: "'received'"
+        data:
+          rounds: flags.rounds
+          temporary: 'has(steps.temp) ? steps.temp.total : 0'
+          amount: 'has(steps.amount) ? steps.amount.total : 0'
+
+  - id: end-buff
+    tags: [buff, magic]
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self }
+      - id: result
+        kind: outcome
+        result: "'ended'"
+
+  # Healed by a spell (chapter 10): cure light, moderate, serious and critical wounds 1d8 to 4d8
+  # + the caster level (at most +5, +10, +15, +20), their mass versions +CL up to 25 to 40, heal
+  # 10 a caster level (at most 150). An undead takes it as damage instead (Will half), and an
+  # inflict spell the other way round.
+  - id: healed-by-spell
+    tags: [health, magic]
+    params:
+      spell:
+        type: enum
+        values:
+          [
+            light,
+            moderate,
+            serious,
+            critical,
+            light-mass,
+            moderate-mass,
+            serious-mass,
+            critical-mass,
+            heal,
+          ]
+        default: light
+      casterLevel: { type: integer, default: 1, min: 1, max: 40 }
+      # An inflict spell (harm for heal): damage to the living, healing to the undead.
+      inflict: { type: boolean, default: false }
+      # The Will save's DC when it harms.
+      dc: { type: integer, default: 15 }
+    results: [healed, harmed]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dice: >-
+                params.spell in ['light', 'light-mass'] ? 1
+                  : params.spell in ['moderate', 'moderate-mass'] ? 2
+                  : params.spell in ['serious', 'serious-mass'] ? 3
+                  : params.spell == 'heal' ? 0 : 4
+              cap: >-
+                params.spell == 'light' ? 5 : params.spell == 'moderate' ? 10
+                  : params.spell == 'serious' ? 15 : params.spell == 'critical' ? 20
+                  : params.spell == 'light-mass' ? 25 : params.spell == 'moderate-mass' ? 30
+                  : params.spell == 'serious-mass' ? 35 : 40
+              harm: params.inflict != creature.undead
+      - id: amount
+        kind: roll
+        tags: [healing]
+        parts:
+          - { dice: '(flags.dice)d8', when: flags.dice > 0 }
+          - value: "params.spell == 'heal' ? min(150, 10 * params.casterLevel) : min(flags.cap, params.casterLevel)"
+      - id: save
+        kind: action
+        when: flags.harm
+        use: saving-throw
+        params: { save: "'will'", dc: params.dc }
+      - id: hurt
+        kind: action
+        when: flags.harm
+        use: take-damage
+        params:
+          amount: "steps.save.result == 'success' ? floor(steps.amount.total / 2) : steps.amount.total"
+      - id: heal
+        kind: action
+        when: '!flags.harm'
+        use: heal
+        params: { amount: steps.amount.total }
+      - id: result
+        kind: outcome
+        result: "flags.harm ? 'harmed' : 'healed'"
+        data: { amount: steps.amount.total }

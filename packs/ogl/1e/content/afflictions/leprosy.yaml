@@ -1,0 +1,11 @@
+id: afflictions.leprosy
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: contact
+  dc: 12
+  cure: 2
+  ability1: cha
+  dice1: 1d2

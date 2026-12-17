@@ -1,0 +1,11 @@
+id: buffs.bane
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.bane
+  roundsPerLevel: 10
+effects:
+  - target: penalty.attack
+    op: add
+    value: -1

@@ -1,0 +1,15 @@
+id: afflictions.sassone-leaf-residue
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: contact
+  dc: 16
+  times: 6
+  cure: 1
+  cost: 300
+  ability1: con
+  dice1: 1d1
+  hp: 2d12
+  hasHp: true

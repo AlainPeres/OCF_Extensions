@@ -1,0 +1,15 @@
+id: buffs.aid
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.aid
+  roundsPerLevel: 10
+  tempDice: 1d8
+  tempRoll: true
+  tempPerLevel: 1
+  tempMax: 10
+effects:
+  - target: bonus.attack.morale
+    op: atLeast
+    value: 1

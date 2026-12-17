@@ -2208,6 +2208,16 @@ const CLASS_CHOICES = {
       recommend: '(filterList(options, x == @options.school-universalist) + options)[0]',
     },
     { id: 'arcane-bond', from: { items: bondIds('arcane-bond') }, recommend: 'options[0]' },
+    // A specialist's two opposition schools (not its own, not universalist). A universalist
+    // picks them too (a choice can't read another's picks), but they then count for nothing.
+    {
+      id: 'opposition-schools',
+      pick: 2,
+      from: kindOf('school'),
+      eligible:
+        "item.id != @options.school-universalist && !(item.id in picksOf('classes.wizard', 'arcane-school'))",
+      recommend: 'options[0]',
+    },
   ],
 };
 const textOf = {
@@ -2225,6 +2235,7 @@ const textOf = {
   bloodline: 'Bloodline',
   'arcane-school': 'Arcane school',
   'arcane-bond': 'Arcane bond',
+  'opposition-schools': 'Opposition schools',
 };
 // The monk's, ranger's and wizard's bonus feats: from a list (the monk's and ranger's
 // ignoring prerequisites), by the slot's level.
@@ -2752,7 +2763,7 @@ for (let L = 0; L <= 9; L++) {
   const bonus =
     L === 0
       ? '0'
-      : `(casting.mod >= ${L} ? floor((casting.mod - ${L}) / 4) + 1 : 0) + (casting.class == 'cleric' ? 1 : 0)`;
+      : `(casting.mod >= ${L} ? floor((casting.mod - ${L}) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class == 'wizard' && wizard.school != '') ? 1 : 0)`;
   slotFields[`spells.slots${L}.max`] = {
     type: 'integer',
     formula: `spells.base${L} < 0 || casting.score < ${10 + L} ? 0 : spells.base${L} + ${bonus}`,

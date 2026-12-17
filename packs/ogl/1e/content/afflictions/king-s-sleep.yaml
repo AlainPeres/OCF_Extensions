@@ -1,0 +1,14 @@
+id: afflictions.king-s-sleep
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 19
+  times: 0
+  cure: 2
+  cost: 5000
+  ability1: con
+  dice1: 1d1
+  drain1: true

@@ -1,0 +1,11 @@
+id: afflictions.demon-fever
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: injury
+  dc: 18
+  cure: 2
+  ability1: con
+  dice1: 1d6

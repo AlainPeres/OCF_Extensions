@@ -1,0 +1,63 @@
+# A familiar's gift to its master and a druid's wild shape (chapter 3).
+# - The familiar (a wizard's or sorcerer's arcane bond, chosen on the sheet): +3 on a skill (bat
+#   Fly, cat Stealth, lizard Climb, monkey Acrobatics, raven Appraise, viper Bluff), +2 on a save
+#   (rat Fortitude, weasel Reflex) or +3 hit points (toad). A hawk's and an owl's Perception bonus
+#   depends on the light: the player adds it. The familiar itself is a creature apart.
+# - wild-shape: a daily use (class-features.yaml) for a polymorph form (buffs.yaml) of the
+#   druid's level: beast shape I at 4th, II and elemental body I at 6th, beast shape III's
+#   animals and elemental body II at 8th, elemental body III at 10th; for an hour a druid level.
+fields:
+  familiar.kind:
+    type: enum
+    values: [none, bat, cat, hawk, lizard, monkey, owl, rat, raven, toad, viper, weasel]
+    input: true
+    default: none
+
+effects:
+  - { target: skills.fly.bonus, op: add, value: 3, when: "familiar.kind == 'bat'" }
+  - { target: skills.stealth.bonus, op: add, value: 3, when: "familiar.kind == 'cat'" }
+  - { target: skills.climb.bonus, op: add, value: 3, when: "familiar.kind == 'lizard'" }
+  - { target: skills.acrobatics.bonus, op: add, value: 3, when: "familiar.kind == 'monkey'" }
+  - { target: skills.appraise.bonus, op: add, value: 3, when: "familiar.kind == 'raven'" }
+  - { target: skills.bluff.bonus, op: add, value: 3, when: "familiar.kind == 'viper'" }
+  - { target: saves.fort.total, op: add, value: 2, when: "familiar.kind == 'rat'" }
+  - { target: saves.ref.total, op: add, value: 2, when: "familiar.kind == 'weasel'" }
+  - { target: hp.max, op: add, value: 3, when: "familiar.kind == 'toad'" }
+
+actions:
+  - id: wild-shape
+    tags: [class, buff]
+    available: classes.druid.level >= 4 && daily.wildShape.left > 0
+    results: [changed]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: classes.druid.level
+      - id: form
+        kind: choice
+        options:
+          content:
+            type: buff
+            where: >-
+              item.polymorph && (item.spell == 'spells.beast-shape-i'
+                || (flags.level >= 6 && item.spell in ['spells.beast-shape-ii', 'spells.elemental-body-i'])
+                || (flags.level >= 8 && (item.id in [@buffs.beast-shape-iii-diminutive,
+                  @buffs.beast-shape-iii-huge] || item.spell == 'spells.elemental-body-ii'))
+                || (flags.level >= 10 && item.spell == 'spells.elemental-body-iii'))
+        recommend: options[0]
+      - id: change
+        kind: changes
+        changes:
+          - { type: removeItem, copies: { type: buff, where: item.polymorph } }
+          - type: addItem
+            entry:
+              item: steps.form.picked
+              state: { casterLevel: flags.level, rounds: 600 * flags.level }
+          - { type: adjust, field: daily.wildShape.used, by: 1 }
+      - id: result
+        kind: outcome
+        result: "'changed'"
+        data: { rounds: 600 * flags.level }

@@ -1,0 +1,15 @@
+id: afflictions.dark-reaver-powder
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 18
+  times: 6
+  cure: 2
+  cost: 800
+  ability1: con
+  dice1: 1d3
+  ability2: str
+  dice2: 1d1

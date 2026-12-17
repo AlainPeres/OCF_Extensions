@@ -1,0 +1,13 @@
+id: afflictions.dragon-bile
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: contact
+  dc: 26
+  times: 6
+  cure: 0
+  cost: 1500
+  ability1: str
+  dice1: 1d3

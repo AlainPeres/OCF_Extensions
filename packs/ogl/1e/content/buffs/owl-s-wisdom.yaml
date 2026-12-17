@@ -1,0 +1,11 @@
+id: buffs.owl-s-wisdom
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.owl-s-wisdom
+  roundsPerLevel: 10
+effects:
+  - target: abilities.wis.enhancement
+    op: atLeast
+    value: 4

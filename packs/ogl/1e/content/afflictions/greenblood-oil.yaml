@@ -1,0 +1,13 @@
+id: afflictions.greenblood-oil
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 13
+  times: 4
+  cure: 1
+  cost: 100
+  ability1: con
+  dice1: 1d1

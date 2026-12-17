@@ -1,0 +1,11 @@
+id: buffs.blur
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.blur
+  roundsPerLevel: 10
+effects:
+  - target: defense.concealment
+    op: atLeast
+    value: 20

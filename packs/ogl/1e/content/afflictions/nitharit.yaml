@@ -1,0 +1,13 @@
+id: afflictions.nitharit
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: contact
+  dc: 13
+  times: 6
+  cure: 1
+  cost: 650
+  ability1: con
+  dice1: 1d3

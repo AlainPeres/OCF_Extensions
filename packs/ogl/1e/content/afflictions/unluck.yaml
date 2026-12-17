@@ -1,0 +1,9 @@
+id: afflictions.unluck
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: curse
+  save: will
+  dc: 20
+  cure: 0

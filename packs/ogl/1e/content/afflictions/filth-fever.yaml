@@ -1,0 +1,13 @@
+id: afflictions.filth-fever
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: injury
+  dc: 12
+  cure: 2
+  ability1: dex
+  dice1: 1d3
+  ability2: con
+  dice2: 1d3

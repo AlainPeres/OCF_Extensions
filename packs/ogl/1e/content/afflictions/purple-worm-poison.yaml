@@ -1,0 +1,13 @@
+id: afflictions.purple-worm-poison
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 24
+  times: 6
+  cure: 2
+  cost: 700
+  ability1: str
+  dice1: 1d3

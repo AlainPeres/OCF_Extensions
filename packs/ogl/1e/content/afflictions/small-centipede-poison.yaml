@@ -1,0 +1,13 @@
+id: afflictions.small-centipede-poison
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 11
+  times: 4
+  cure: 1
+  cost: 90
+  ability1: dex
+  dice1: 1d1

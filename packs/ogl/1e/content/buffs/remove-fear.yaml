@@ -1,0 +1,11 @@
+id: buffs.remove-fear
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.remove-fear
+  roundsFixed: 100
+effects:
+  - target: cond.fear
+    op: set
+    value: false

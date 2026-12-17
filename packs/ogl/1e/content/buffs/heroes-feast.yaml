@@ -1,0 +1,21 @@
+id: buffs.heroes-feast
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.heroes-feast
+  roundsFixed: 7200
+  tempDice: 1d8
+  tempRoll: true
+  tempPerLevel: 2
+  tempMax: 10
+effects:
+  - target: bonus.attack.morale
+    op: atLeast
+    value: 1
+  - target: saves.will.total
+    op: add
+    value: 1
+  - target: cond.fear
+    op: set
+    value: false

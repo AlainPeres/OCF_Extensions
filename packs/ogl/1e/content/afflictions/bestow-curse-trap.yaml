@@ -1,0 +1,13 @@
+id: afflictions.bestow-curse-trap
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: curse
+  save: will
+  dc: 14
+  cure: 0
+effects:
+  - target: abilities.str.score
+    op: add
+    value: -6

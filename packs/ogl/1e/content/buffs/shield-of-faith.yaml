@@ -1,0 +1,11 @@
+id: buffs.shield-of-faith
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.shield-of-faith
+  roundsPerLevel: 10
+effects:
+  - target: ac.deflection
+    op: atLeast
+    value: min(5, 2 + floor(self.casterLevel / 6))

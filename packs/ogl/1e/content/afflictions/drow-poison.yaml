@@ -1,0 +1,11 @@
+id: afflictions.drow-poison
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 13
+  times: 2
+  cure: 1
+  cost: 75

@@ -1,0 +1,11 @@
+id: buffs.barkskin
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.barkskin
+  roundsPerLevel: 100
+effects:
+  - target: ac.natural
+    op: atLeast
+    value: min(5, 2 + floor(max(0, self.casterLevel - 3) / 3))

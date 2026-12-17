@@ -1,0 +1,13 @@
+id: afflictions.insanity-mist
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: inhaled
+  dc: 15
+  times: 6
+  cure: 1
+  cost: 1500
+  ability1: wis
+  dice1: 1d3

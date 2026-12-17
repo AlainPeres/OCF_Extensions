@@ -1,0 +1,13 @@
+id: afflictions.black-lotus-extract
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: contact
+  dc: 20
+  times: 6
+  cure: 2
+  cost: 4500
+  ability1: con
+  dice1: 1d6

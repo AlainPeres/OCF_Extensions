@@ -1,0 +1,16 @@
+id: afflictions.shadow-essence
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 17
+  times: 6
+  cure: 1
+  cost: 250
+  first: str
+  firstDice: 1d1
+  firstDrain: true
+  ability1: str
+  dice1: 1d2

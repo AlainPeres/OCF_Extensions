@@ -1,0 +1,13 @@
+id: afflictions.deathblade
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 20
+  times: 6
+  cure: 2
+  cost: 1800
+  ability1: con
+  dice1: 1d3

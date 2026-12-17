@@ -1,0 +1,14 @@
+id: buffs.invisibility
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.invisibility
+  roundsPerLevel: 10
+effects:
+  - target: defense.concealment
+    op: atLeast
+    value: 50
+  - target: cond.attack
+    op: add
+    value: 2

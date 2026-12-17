@@ -1,0 +1,11 @@
+id: buffs.bull-s-strength
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.bull-s-strength
+  roundsPerLevel: 10
+effects:
+  - target: abilities.str.enhancement
+    op: atLeast
+    value: 4

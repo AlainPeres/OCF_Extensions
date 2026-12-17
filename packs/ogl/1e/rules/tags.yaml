@@ -8,6 +8,12 @@ tags:
   - combat
   - creation
   - health
+  - condition
+  - affliction
+  - buff
+  - environment
+  - crafting
+  - miss-chance
   - level-up
   - save
   - skill
@@ -95,6 +101,9 @@ tags:
   - group.thrown
   - magic
   - spell-failure
+  - concentration
+  - trap
+  - caster-level
   - abjuration
   - conjuration
   - divination

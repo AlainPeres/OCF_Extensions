@@ -1,0 +1,24 @@
+id: buffs.elemental-body-i-fire
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.elemental-body-i
+  roundsPerLevel: 10
+  polymorph: true
+effects:
+  - target: size.index
+    op: set
+    value: 3
+  - target: abilities.dex.size
+    op: add
+    value: 2
+  - target: ac.natural
+    op: add
+    value: 2
+  - target: resist.fire
+    op: atLeast
+    value: 20
+  - target: vulnerable.cold
+    op: set
+    value: true

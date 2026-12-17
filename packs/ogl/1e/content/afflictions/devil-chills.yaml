@@ -1,0 +1,11 @@
+id: afflictions.devil-chills
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: injury
+  dc: 14
+  cure: 3
+  ability1: str
+  dice1: 1d4

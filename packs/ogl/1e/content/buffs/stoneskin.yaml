@@ -1,0 +1,11 @@
+id: buffs.stoneskin
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.stoneskin
+  roundsPerLevel: 100
+effects:
+  - target: dr.value
+    op: atLeast
+    value: 10

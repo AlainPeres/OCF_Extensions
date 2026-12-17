@@ -1,0 +1,16 @@
+id: afflictions.burnt-othur-fumes
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: inhaled
+  dc: 18
+  times: 6
+  cure: 2
+  cost: 2100
+  first: con
+  firstDice: 1d1
+  firstDrain: true
+  ability1: con
+  dice1: 1d3

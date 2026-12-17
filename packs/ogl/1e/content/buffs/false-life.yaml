@@ -1,0 +1,11 @@
+id: buffs.false-life
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.false-life
+  roundsPerLevel: 600
+  tempDice: 1d10
+  tempRoll: true
+  tempPerLevel: 1
+  tempMax: 10

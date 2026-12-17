@@ -1,0 +1,14 @@
+id: buffs.divine-favor
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.divine-favor
+  roundsFixed: 10
+effects:
+  - target: bonus.attack.luck
+    op: atLeast
+    value: min(3, max(1, floor(self.casterLevel / 3)))
+  - target: bonus.damage.luck
+    op: atLeast
+    value: min(3, max(1, floor(self.casterLevel / 3)))

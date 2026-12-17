@@ -1,0 +1,11 @@
+id: buffs.mage-armor
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.mage-armor
+  roundsPerLevel: 600
+effects:
+  - target: ac.armor
+    op: atLeast
+    value: 4

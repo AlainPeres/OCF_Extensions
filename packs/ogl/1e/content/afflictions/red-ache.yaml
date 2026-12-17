@@ -1,0 +1,11 @@
+id: afflictions.red-ache
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: injury
+  dc: 15
+  cure: 2
+  ability1: str
+  dice1: 1d6

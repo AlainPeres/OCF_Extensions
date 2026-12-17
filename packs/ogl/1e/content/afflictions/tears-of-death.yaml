@@ -1,0 +1,15 @@
+id: afflictions.tears-of-death
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: contact
+  dc: 22
+  times: 6
+  cure: 0
+  cost: 6500
+  ability1: con
+  dice1: 1d6
+  condition: paralyzed
+  conditionRounds: 10

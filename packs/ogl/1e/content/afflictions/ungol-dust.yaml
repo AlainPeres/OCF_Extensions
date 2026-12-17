@@ -1,0 +1,16 @@
+id: afflictions.ungol-dust
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: inhaled
+  dc: 15
+  times: 4
+  cure: 1
+  cost: 1000
+  first: cha
+  firstDice: 1d1
+  firstDrain: true
+  ability1: cha
+  dice1: 1d2

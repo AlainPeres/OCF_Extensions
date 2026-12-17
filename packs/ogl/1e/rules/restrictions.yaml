@@ -1,0 +1,22 @@
+# Class restrictions (chapter 3): a class's alignments (a paladin lawful good, a monk lawful, a
+# barbarian not lawful, a druid neutral on one axis: an ex-member loses its powers), and a druid
+# in metal armor or with a metal shield (darkwood or other nonmetal materials aside) loses its
+# spells and supernatural powers for a day.
+fields:
+  class.alignmentBroken:
+    type: boolean
+    formula: >-
+      countCopies(copy.type == 'class' && size(itemField(copy.item, 'alignments', [])) > 0
+        && !(identity.alignment in itemField(copy.item, 'alignments', []))) > 0
+  druid.metal:
+    type: boolean
+    formula: >-
+      classes.druid.level > 0
+        && countCopies(copy.type == 'armor' && copy.equipped && copy.item in [@armor.banded-mail, @armor.breastplate, @armor.buckler, @armor.chain-shirt, @armor.chainmail, @armor.full-plate, @armor.half-plate, @armor.scale-mail, @armor.shield-heavy-steel, @armor.shield-light-steel, @armor.splint-mail]
+          && !(copy.state.material in ['darkwood'])) > 0
+
+constraints:
+  - id: class-alignment
+    check: character.creating || !class.alignmentBroken
+  - id: druid-metal-armor
+    check: '!druid.metal'

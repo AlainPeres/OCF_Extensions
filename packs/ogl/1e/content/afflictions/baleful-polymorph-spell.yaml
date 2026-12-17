@@ -1,0 +1,9 @@
+id: afflictions.baleful-polymorph-spell
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: curse
+  save: fort
+  dc: 17
+  cure: 0

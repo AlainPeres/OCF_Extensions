@@ -1,0 +1,13 @@
+id: afflictions.blue-whinnis
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 14
+  times: 2
+  cure: 1
+  cost: 120
+  ability1: con
+  dice1: 1d1

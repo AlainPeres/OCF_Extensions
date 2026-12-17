@@ -1,0 +1,15 @@
+id: buffs.ray-of-enfeeblement
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.ray-of-enfeeblement
+  roundsPerLevel: 1
+  amountDice: 1d6
+  amountRoll: true
+  amountPerLevel: 2
+  amountMax: 5
+effects:
+  - target: abilities.str.penalty
+    op: add
+    value: self.amount

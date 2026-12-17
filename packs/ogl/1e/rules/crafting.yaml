@@ -1,0 +1,96 @@
+# Making a magic item (chapter 16, Magic Item Creation; chapter 5, item creation feats): its
+# feat (Brew Potion, Scribe Scroll, Craft Wand, Craft Wondrous Item, Forge Ring, Craft Rod,
+# Craft Staff, Craft Magic Arms and Armor), raw materials for half its price, 1 day for each
+# 1,000 gp of it (a potion of 250 gp or less: 2 hours), then a Spellcraft check against 5 + its
+# caster level, +5 for each prerequisite not met. A failed check ruins the materials; failed by
+# 5 or more, the item is cursed. A potion, scroll or wand: its spell's level × caster level ×
+# 50, 25 or 750 gp (a 0-level spell counts as ½).
+actions:
+  - id: craft-magic-item
+    tags: [crafting, magic]
+    available: casting.class != 'none'
+    params:
+      category:
+        type: enum
+        values: [ring, rod, staff, wondrous, armor, shield, weapon, potion, scroll, wand]
+        default: wondrous
+      # A potion's, scroll's or wand's spell level and caster level.
+      spellLevel: { type: integer, default: 1, min: 0, max: 9 }
+      casterLevel: { type: integer, default: 1, min: 1, max: 20 }
+      # Prerequisites not met (spells, other requirements): +5 to the DC each.
+      missing: { type: integer, default: 0, min: 0 }
+      pay: { type: boolean, default: true }
+    results: [made, failed, cursed, no-feat, not-enough-gold]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags: { category: params.category }
+      - id: item
+        kind: choice
+        options: { content: { type: magicItem, where: item.category == flags.category } }
+        recommend: options[0]
+      - id: numbers
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              feat: >-
+                params.category == 'potion' ? countCopies(copy.item == @feats.brew-potion)
+                  : params.category == 'scroll' ? countCopies(copy.item == @feats.scribe-scroll)
+                  : params.category == 'wand' ? countCopies(copy.item == @feats.craft-wand)
+                  : params.category == 'ring' ? countCopies(copy.item == @feats.forge-ring)
+                  : params.category == 'rod' ? countCopies(copy.item == @feats.craft-rod)
+                  : params.category == 'staff' ? countCopies(copy.item == @feats.craft-staff)
+                  : params.category == 'wondrous' ? countCopies(copy.item == @feats.craft-wondrous-item)
+                  : countCopies(copy.item == @feats.craft-magic-arms-and-armor)
+              price: >-
+                params.category in ['potion', 'scroll', 'wand']
+                  ? (params.spellLevel == 0 ? 0.5 : params.spellLevel) * params.casterLevel
+                    * (params.category == 'potion' ? 50 : params.category == 'scroll' ? 25 : 750)
+                  : steps.item.item.price
+              casterLevel: >-
+                params.category in ['potion', 'scroll', 'wand'] ? params.casterLevel
+                  : steps.item.item.casterLevel
+      - id: costs
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cost: flags.price / 2
+              days: 'max(1, ceil(flags.price / 1000))'
+              hours: "params.category == 'potion' && flags.price <= 250 ? 2 : 0"
+              dc: 5 + flags.casterLevel + 5 * params.missing
+      - id: noFeat
+        kind: outcome
+        when: flags.feat == 0
+        result: "'no-feat'"
+      - id: broke
+        kind: outcome
+        when: params.pay && money.gp < flags.cost
+        result: "'not-enough-gold'"
+        data: { cost: flags.cost }
+      - id: check
+        kind: action
+        use: skill-check
+        params: { skill: '@skills.spellcraft.bonus', dc: flags.dc }
+      - id: make
+        kind: changes
+        changes:
+          - { type: adjust, field: money.gp, by: -flags.cost, when: params.pay }
+          - type: addItem
+            when: steps.check.result == 'success'
+            entry: { item: steps.item.picked }
+      - id: result
+        kind: outcome
+        result: >-
+          steps.check.result == 'success' ? 'made'
+            : steps.check.data.total <= flags.dc - 5 ? 'cursed' : 'failed'
+        data:
+          cost: 'params.pay ? flags.cost : 0'
+          price: flags.price
+          days: 'flags.hours > 0 ? 0 : flags.days'
+          hours: flags.hours
+          dc: flags.dc
+          total: steps.check.data.total

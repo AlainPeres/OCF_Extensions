@@ -1,0 +1,11 @@
+id: buffs.fox-s-cunning
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.fox-s-cunning
+  roundsPerLevel: 10
+effects:
+  - target: abilities.int.enhancement
+    op: atLeast
+    value: 4

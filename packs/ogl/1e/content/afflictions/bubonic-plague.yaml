@@ -1,0 +1,14 @@
+id: afflictions.bubonic-plague
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: disease
+  vector: injury
+  dc: 17
+  cure: 2
+  ability1: con
+  dice1: 1d4
+  ability2: cha
+  dice2: 1d1
+  condition: fatigued

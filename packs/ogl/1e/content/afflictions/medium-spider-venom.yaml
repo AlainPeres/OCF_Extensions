@@ -1,0 +1,13 @@
+id: afflictions.medium-spider-venom
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 14
+  times: 4
+  cure: 1
+  cost: 150
+  ability1: str
+  dice1: 1d2

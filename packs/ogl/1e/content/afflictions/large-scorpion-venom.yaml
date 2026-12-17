@@ -1,0 +1,13 @@
+id: afflictions.large-scorpion-venom
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 17
+  times: 6
+  cure: 1
+  cost: 200
+  ability1: str
+  dice1: 1d2

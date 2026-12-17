@@ -1,0 +1,13 @@
+id: afflictions.mummy-rot
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: curse
+  save: fort
+  dc: 16
+  cure: 0
+  ability1: con
+  dice1: 1d6
+  ability2: cha
+  dice2: 1d6

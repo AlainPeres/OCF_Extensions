@@ -1,0 +1,26 @@
+id: buffs.righteous-might
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.righteous-might
+  roundsPerLevel: 1
+effects:
+  - target: size.index
+    op: add
+    value: 1
+  - target: abilities.str.size
+    op: add
+    value: 4
+  - target: abilities.con.size
+    op: add
+    value: 4
+  - target: abilities.dex.size
+    op: add
+    value: -2
+  - target: ac.natural
+    op: add
+    value: 2
+  - target: dr.value
+    op: atLeast
+    value: 'self.casterLevel >= 15 ? 10 : 5'

@@ -1,0 +1,15 @@
+id: afflictions.bloodroot
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: injury
+  dc: 12
+  times: 4
+  cure: 1
+  cost: 100
+  ability1: con
+  dice1: 1d1
+  ability2: wis
+  dice2: 1d1

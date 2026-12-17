@@ -1,0 +1,584 @@
+# Conditions and what wears a character down (chapter 17's glossary): the conditions and their
+# penalties, fear and how it grows, negative levels (energy drain), temporary hit points, energy
+# resistance, immunity and vulnerability, the stable state of a dying character, and the rounds
+# that count them down. Ability damage, drain and penalties are core.yaml's (they change the
+# modifier and the score).
+families:
+  condition:
+    [
+      blinded,
+      confused,
+      cowering,
+      dazed,
+      dazzled,
+      deafened,
+      entangled,
+      exhausted,
+      fascinated,
+      fatigued,
+      flatfooted,
+      frightened,
+      grappled,
+      helpless,
+      invisible,
+      nauseated,
+      panicked,
+      paralyzed,
+      pinned,
+      prone,
+      shaken,
+      sickened,
+      stunned,
+    ]
+  energy: [acid, cold, electricity, fire, sonic]
+
+fields:
+  # A condition on the character, and the rounds it has left (0: not counted, it ends by an
+  # action or a rest).
+  'condition.{condition}': { type: boolean, input: true, default: false, tags: [condition] }
+  'condition.{condition}.rounds': { type: integer, input: true, default: 0, min: 0 }
+
+  # Fear (shaken, frightened, panicked): the same −2, never twice.
+  cond.fear:
+    type: boolean
+    formula: 'condition.shaken || condition.frightened || condition.panicked'
+  # Helpless: paralyzed, unconscious, dying, or bound or asleep (the condition set by hand).
+  cond.helpless:
+    type: boolean
+    formula: 'condition.helpless || condition.paralyzed || state.unconscious || state.dying'
+  # Its Dexterity bonus to AC lost (flat-footed): blinded, stunned, cowering, pinned, helpless.
+  cond.loseDex:
+    type: boolean
+    formula: >-
+      condition.flatfooted || condition.blinded || condition.stunned || condition.cowering
+        || condition.pinned || cond.helpless
+  # The penalties (and the invisible's bonus) on attack rolls.
+  cond.attack:
+    type: integer
+    formula: >-
+      (cond.fear && !condition.panicked ? -2 : 0) + (condition.sickened ? -2 : 0)
+        + (condition.grappled ? -2 : 0) + (condition.entangled ? -2 : 0)
+        + (condition.dazzled ? -1 : 0) + (condition.invisible ? 2 : 0)
+  cond.saves: { type: integer, formula: '(cond.fear ? -2 : 0) + (condition.sickened ? -2 : 0)' }
+  cond.checks: { type: integer, formula: '(cond.fear ? -2 : 0) + (condition.sickened ? -2 : 0)' }
+  cond.ac:
+    type: integer
+    formula: >-
+      (condition.blinded ? -2 : 0) + (condition.stunned ? -2 : 0) + (condition.cowering ? -2 : 0)
+        + (condition.pinned ? -4 : 0)
+  # A prone defender: +4 AC against ranged attacks, −4 against melee ones.
+  ac.vsMelee: { type: integer, formula: 'ac.total - (condition.prone ? 4 : 0)' }
+  ac.vsRanged: { type: integer, formula: 'ac.total + (condition.prone ? 4 : 0)' }
+  # All opponents have total concealment (50%) against a blinded character.
+  cond.missChance: { type: integer, formula: 'condition.blinded ? 50 : 0' }
+
+  # Negative levels (energy drain): temporary ones (a save each day removes one) and permanent
+  # ones. Each: −1 on ability checks, attack rolls, combat maneuvers, CMD, saves and skill checks,
+  # −5 hit points, one level less for spellcasting. As many as the Hit Dice: dead.
+  negative.temporary: { type: integer, input: true, default: 0, min: 0 }
+  negative.permanent: { type: integer, input: true, default: 0, min: 0 }
+  negative.total: { type: integer, formula: 'negative.temporary + negative.permanent' }
+
+  # Temporary hit points: lost first; the higher of two, they don't stack.
+  hp.temporary: { type: integer, input: true, default: 0, min: 0 }
+
+  # A dying character who stopped losing hit points.
+  state.stable: { type: boolean, input: true, default: false }
+
+  # Energy resistance (the best counts: a feature, an item, a spell), immunity and vulnerability.
+  'resist.{energy}.manual': { type: integer, input: true, default: 0, min: 0 }
+  'resist.{energy}': { type: integer, formula: 'resist.{energy}.manual' }
+  'immune.{energy}': { type: boolean, input: true, default: false }
+  'vulnerable.{energy}': { type: boolean, input: true, default: false }
+  # Damage reduction besides the classes' (a creature's, an item's), and what bypasses it.
+  dr.manual: { type: integer, input: true, default: 0, min: 0 }
+
+effects:
+  # Conditions.
+  - { target: attack.melee, op: add, value: 'cond.attack - (condition.prone ? 4 : 0)' }
+  - { target: attack.ranged, op: add, value: cond.attack }
+  - { target: saves.fort.total, op: add, value: cond.saves }
+  - { target: saves.ref.total, op: add, value: cond.saves }
+  - { target: saves.will.total, op: add, value: cond.saves }
+  - target: { fields: { where: "'skill' in item.tags" } }
+    op: add
+    value: 'cond.checks - negative.total'
+  - target: { fields: { where: "'armor-check' in item.tags" } }
+    op: add
+    value: -4
+    when: condition.blinded
+  - { target: { rolls: [check] }, op: add, value: 'cond.checks - negative.total' }
+  - { target: { rolls: [damage] }, op: add, value: -2, when: condition.sickened }
+  - { target: ac.misc, op: add, value: cond.ac }
+  - { target: ac.dex, op: atMost, value: 0, when: cond.loseDex }
+  - { target: ac.dex, op: set, value: -5, when: cond.helpless }
+  - { target: abilities.dex.mod, op: set, value: -5, when: condition.paralyzed }
+  - { target: abilities.str.mod, op: set, value: -5, when: condition.paralyzed }
+  - target: abilities.str.score
+    op: add
+    value: 'condition.exhausted ? -6 : -2'
+    when: condition.exhausted || condition.fatigued
+  - target: abilities.dex.score
+    op: add
+    value: >-
+      (condition.exhausted ? -6 : condition.fatigued ? -2 : 0) + (condition.entangled ? -4 : 0)
+        + (condition.grappled ? -4 : 0)
+    when: condition.exhausted || condition.fatigued || condition.entangled || condition.grappled
+  - { target: initiative.total, op: add, value: -4, when: condition.deafened }
+  - target: speed.land
+    op: multiply
+    value: 0.5
+    when: condition.entangled || condition.exhausted
+  - { target: cmb.total, op: add, value: -2, when: condition.grappled }
+  - { target: cmb.grapple, op: add, value: 2, when: condition.grappled }
+
+  # Negative levels.
+  - { target: attack.melee, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: attack.ranged, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: saves.fort.total, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: saves.ref.total, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: saves.will.total, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: cmb.total, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: cmd.total, op: add, value: -negative.total, when: negative.total > 0 }
+  - { target: hp.max, op: add, value: -5 * negative.total, when: negative.total > 0 }
+  - target: casting.casterLevel
+    op: add
+    value: -negative.total
+    when: negative.total > 0
+
+  # Damage reduction besides the classes'.
+  - { target: dr.value, op: atLeast, value: dr.manual, when: dr.manual > 0 }
+  # Immune to fire: vulnerable to cold, and the other way round.
+  - { target: vulnerable.cold, op: set, value: true, when: immune.fire }
+  - { target: vulnerable.fire, op: set, value: true, when: immune.cold }
+
+actions:
+  # A condition set or ended (rounds: 0 when it isn't counted).
+  - id: set-condition
+    tags: [health, condition]
+    params:
+      condition:
+        type: enum
+        values:
+          [
+            blinded,
+            confused,
+            cowering,
+            dazed,
+            dazzled,
+            deafened,
+            entangled,
+            exhausted,
+            fascinated,
+            fatigued,
+            flatfooted,
+            grappled,
+            helpless,
+            invisible,
+            nauseated,
+            paralyzed,
+            pinned,
+            prone,
+            sickened,
+            stunned,
+          ]
+      on: { type: boolean, default: true }
+      rounds: { type: integer, default: 0, min: 0 }
+    results: [set, ended]
+    steps:
+      - id: set
+        kind: changes
+        changes:
+          - type: set
+            field: { formula: "'condition.' + params.condition" }
+            value: params.on
+          - type: set
+            field: { formula: "'condition.' + params.condition + '.rounds'" }
+            value: 'params.on ? params.rounds : 0'
+          # A fatigued character made fatigued again is exhausted.
+          - type: set
+            field: condition.exhausted
+            value: true
+            when: "params.on && params.condition == 'fatigued' && condition.fatigued"
+      - id: result
+        kind: outcome
+        result: "params.on ? 'set' : 'ended'"
+        data:
+          condition: "params.on && params.condition == 'fatigued' && condition.fatigued ? 'exhausted' : params.condition"
+
+  # Fear: shaken, frightened or panicked, for a number of rounds; fear effects add up (a shaken
+  # character made shaken again is frightened, made frightened panicked; a frightened one made
+  # shaken or frightened is panicked).
+  - id: frightened
+    tags: [health, condition]
+    params:
+      level: { type: enum, values: [shaken, frightened, panicked], default: shaken }
+      rounds: { type: integer, default: 0, min: 0 }
+    results: [shaken, frightened, panicked]
+    steps:
+      - id: level
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                params.level == 'panicked' || condition.panicked
+                  || condition.frightened ? 'panicked'
+                : condition.shaken ? (params.level == 'frightened' ? 'panicked' : 'frightened')
+                : params.level
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: condition.shaken, value: "flags.level == 'shaken'" }
+          - { type: set, field: condition.frightened, value: "flags.level == 'frightened'" }
+          - { type: set, field: condition.panicked, value: "flags.level == 'panicked'" }
+          - type: set
+            field: { formula: "'condition.' + flags.level + '.rounds'" }
+            value: params.rounds
+      - id: result
+        kind: outcome
+        result: flags.level
+
+  - id: fear-ends
+    tags: [health, condition]
+    available: cond.fear
+    results: [ended]
+    steps:
+      - id: end
+        kind: changes
+        changes:
+          - { type: set, field: condition.shaken, value: false }
+          - { type: set, field: condition.frightened, value: false }
+          - { type: set, field: condition.panicked, value: false }
+      - { id: result, kind: outcome, result: "'ended'" }
+
+  # Rounds pass: the conditions and spell effects counted in rounds count down, and end at 0.
+  - id: rounds-pass
+    tags: [health, condition]
+    params:
+      rounds: { type: integer, default: 1, min: 1 }
+    results: [passed]
+    steps:
+      - id: conditions
+        kind: changes
+        changes:
+          - type: set
+            field: condition.blinded
+            value: false
+            when: condition.blinded.rounds > 0 && condition.blinded.rounds <= params.rounds
+          - type: set
+            field: condition.blinded.rounds
+            value: max(0, condition.blinded.rounds - params.rounds)
+            when: condition.blinded.rounds > 0
+          - type: set
+            field: condition.confused
+            value: false
+            when: condition.confused.rounds > 0 && condition.confused.rounds <= params.rounds
+          - type: set
+            field: condition.confused.rounds
+            value: max(0, condition.confused.rounds - params.rounds)
+            when: condition.confused.rounds > 0
+          - type: set
+            field: condition.cowering
+            value: false
+            when: condition.cowering.rounds > 0 && condition.cowering.rounds <= params.rounds
+          - type: set
+            field: condition.cowering.rounds
+            value: max(0, condition.cowering.rounds - params.rounds)
+            when: condition.cowering.rounds > 0
+          - type: set
+            field: condition.dazed
+            value: false
+            when: condition.dazed.rounds > 0 && condition.dazed.rounds <= params.rounds
+          - type: set
+            field: condition.dazed.rounds
+            value: max(0, condition.dazed.rounds - params.rounds)
+            when: condition.dazed.rounds > 0
+          - type: set
+            field: condition.dazzled
+            value: false
+            when: condition.dazzled.rounds > 0 && condition.dazzled.rounds <= params.rounds
+          - type: set
+            field: condition.dazzled.rounds
+            value: max(0, condition.dazzled.rounds - params.rounds)
+            when: condition.dazzled.rounds > 0
+          - type: set
+            field: condition.deafened
+            value: false
+            when: condition.deafened.rounds > 0 && condition.deafened.rounds <= params.rounds
+          - type: set
+            field: condition.deafened.rounds
+            value: max(0, condition.deafened.rounds - params.rounds)
+            when: condition.deafened.rounds > 0
+          - type: set
+            field: condition.entangled
+            value: false
+            when: condition.entangled.rounds > 0 && condition.entangled.rounds <= params.rounds
+          - type: set
+            field: condition.entangled.rounds
+            value: max(0, condition.entangled.rounds - params.rounds)
+            when: condition.entangled.rounds > 0
+          - type: set
+            field: condition.exhausted
+            value: false
+            when: condition.exhausted.rounds > 0 && condition.exhausted.rounds <= params.rounds
+          - type: set
+            field: condition.exhausted.rounds
+            value: max(0, condition.exhausted.rounds - params.rounds)
+            when: condition.exhausted.rounds > 0
+          - type: set
+            field: condition.fascinated
+            value: false
+            when: condition.fascinated.rounds > 0 && condition.fascinated.rounds <= params.rounds
+          - type: set
+            field: condition.fascinated.rounds
+            value: max(0, condition.fascinated.rounds - params.rounds)
+            when: condition.fascinated.rounds > 0
+          - type: set
+            field: condition.fatigued
+            value: false
+            when: condition.fatigued.rounds > 0 && condition.fatigued.rounds <= params.rounds
+          - type: set
+            field: condition.fatigued.rounds
+            value: max(0, condition.fatigued.rounds - params.rounds)
+            when: condition.fatigued.rounds > 0
+          - type: set
+            field: condition.flatfooted
+            value: false
+            when: condition.flatfooted.rounds > 0 && condition.flatfooted.rounds <= params.rounds
+          - type: set
+            field: condition.flatfooted.rounds
+            value: max(0, condition.flatfooted.rounds - params.rounds)
+            when: condition.flatfooted.rounds > 0
+          - type: set
+            field: condition.frightened
+            value: false
+            when: condition.frightened.rounds > 0 && condition.frightened.rounds <= params.rounds
+          - type: set
+            field: condition.frightened.rounds
+            value: max(0, condition.frightened.rounds - params.rounds)
+            when: condition.frightened.rounds > 0
+          - type: set
+            field: condition.grappled
+            value: false
+            when: condition.grappled.rounds > 0 && condition.grappled.rounds <= params.rounds
+          - type: set
+            field: condition.grappled.rounds
+            value: max(0, condition.grappled.rounds - params.rounds)
+            when: condition.grappled.rounds > 0
+          - type: set
+            field: condition.helpless
+            value: false
+            when: condition.helpless.rounds > 0 && condition.helpless.rounds <= params.rounds
+          - type: set
+            field: condition.helpless.rounds
+            value: max(0, condition.helpless.rounds - params.rounds)
+            when: condition.helpless.rounds > 0
+          - type: set
+            field: condition.invisible
+            value: false
+            when: condition.invisible.rounds > 0 && condition.invisible.rounds <= params.rounds
+          - type: set
+            field: condition.invisible.rounds
+            value: max(0, condition.invisible.rounds - params.rounds)
+            when: condition.invisible.rounds > 0
+          - type: set
+            field: condition.nauseated
+            value: false
+            when: condition.nauseated.rounds > 0 && condition.nauseated.rounds <= params.rounds
+          - type: set
+            field: condition.nauseated.rounds
+            value: max(0, condition.nauseated.rounds - params.rounds)
+            when: condition.nauseated.rounds > 0
+          - type: set
+            field: condition.panicked
+            value: false
+            when: condition.panicked.rounds > 0 && condition.panicked.rounds <= params.rounds
+          - type: set
+            field: condition.panicked.rounds
+            value: max(0, condition.panicked.rounds - params.rounds)
+            when: condition.panicked.rounds > 0
+          - type: set
+            field: condition.paralyzed
+            value: false
+            when: condition.paralyzed.rounds > 0 && condition.paralyzed.rounds <= params.rounds
+          - type: set
+            field: condition.paralyzed.rounds
+            value: max(0, condition.paralyzed.rounds - params.rounds)
+            when: condition.paralyzed.rounds > 0
+          - type: set
+            field: condition.pinned
+            value: false
+            when: condition.pinned.rounds > 0 && condition.pinned.rounds <= params.rounds
+          - type: set
+            field: condition.pinned.rounds
+            value: max(0, condition.pinned.rounds - params.rounds)
+            when: condition.pinned.rounds > 0
+          - type: set
+            field: condition.prone
+            value: false
+            when: condition.prone.rounds > 0 && condition.prone.rounds <= params.rounds
+          - type: set
+            field: condition.prone.rounds
+            value: max(0, condition.prone.rounds - params.rounds)
+            when: condition.prone.rounds > 0
+          - type: set
+            field: condition.shaken
+            value: false
+            when: condition.shaken.rounds > 0 && condition.shaken.rounds <= params.rounds
+          - type: set
+            field: condition.shaken.rounds
+            value: max(0, condition.shaken.rounds - params.rounds)
+            when: condition.shaken.rounds > 0
+          - type: set
+            field: condition.sickened
+            value: false
+            when: condition.sickened.rounds > 0 && condition.sickened.rounds <= params.rounds
+          - type: set
+            field: condition.sickened.rounds
+            value: max(0, condition.sickened.rounds - params.rounds)
+            when: condition.sickened.rounds > 0
+          - type: set
+            field: condition.stunned
+            value: false
+            when: condition.stunned.rounds > 0 && condition.stunned.rounds <= params.rounds
+          - type: set
+            field: condition.stunned.rounds
+            value: max(0, condition.stunned.rounds - params.rounds)
+            when: condition.stunned.rounds > 0
+      # The buffs (buffs.yaml): those whose rounds run out end, the others count down.
+      - id: buffs
+        kind: changes
+        changes:
+          - type: removeItem
+            copies: { type: buff, where: self.rounds > 0 && self.rounds <= params.rounds }
+          - type: adjustState
+            copies: { type: buff, where: self.rounds > params.rounds }
+            key: rounds
+            by: -params.rounds
+      - id: result
+        kind: outcome
+        result: "'passed'"
+        data: { rounds: params.rounds }
+
+  # Negative levels gained (energy drain): temporary, or permanent.
+  - id: energy-drained
+    tags: [health]
+    params:
+      levels: { type: integer, default: 1, min: 1 }
+      permanent: { type: boolean, default: false }
+    results: [drained, dead]
+    steps:
+      - id: drain
+        kind: changes
+        changes:
+          - {
+              type: adjust,
+              field: negative.temporary,
+              by: params.levels,
+              when: '!params.permanent',
+            }
+          - { type: adjust, field: negative.permanent, by: params.levels, when: params.permanent }
+      - id: result
+        kind: outcome
+        result: "negative.total + params.levels >= level.total ? 'dead' : 'drained'"
+        data: { levels: negative.total + params.levels }
+
+  # Each day after a negative level: a Fortitude save against the effect's DC for each temporary
+  # one; a success removes it, a failure makes it permanent.
+  - id: negative-level-save
+    tags: [health, save]
+    available: negative.temporary > 0
+    params:
+      dc: { type: integer, default: 15 }
+    results: [removed, permanent]
+    steps:
+      - id: save
+        kind: action
+        use: saving-throw
+        params: { save: "'fort'", dc: params.dc }
+      - id: apply
+        kind: changes
+        changes:
+          - { type: adjust, field: negative.temporary, by: -1 }
+          - type: adjust
+            field: negative.permanent
+            by: 1
+            when: steps.save.result != 'success'
+      - id: result
+        kind: outcome
+        result: "steps.save.result == 'success' ? 'removed' : 'permanent'"
+        data: { left: negative.temporary - 1, permanent: negative.permanent }
+
+  # A negative level removed (restoration).
+  - id: negative-level-removed
+    tags: [health]
+    available: negative.total > 0
+    params:
+      levels: { type: integer, default: 1, min: 1 }
+      permanent: { type: boolean, default: false }
+    results: [removed]
+    steps:
+      - id: remove
+        kind: changes
+        changes:
+          - type: set
+            field: negative.permanent
+            value: 'max(0, negative.permanent - params.levels)'
+            when: params.permanent
+          - type: set
+            field: negative.temporary
+            value: 'max(0, negative.temporary - params.levels)'
+            when: '!params.permanent'
+      - { id: result, kind: outcome, result: "'removed'" }
+
+  # Temporary hit points: the higher of the two counts.
+  - id: gain-temporary-hp
+    tags: [health]
+    params:
+      amount: { type: integer, default: 1, min: 0 }
+    results: [gained]
+    steps:
+      - id: gain
+        kind: changes
+        changes:
+          - { type: set, field: hp.temporary, value: 'max(hp.temporary, params.amount)' }
+      - id: result
+        kind: outcome
+        result: "'gained'"
+        data: { temporary: 'max(hp.temporary, params.amount)' }
+
+  # A dying character (negative hit points, not stable) each round: a DC 10 Constitution check,
+  # at minus the negative hit points (a natural 20 succeeds): stable, else 1 hit point lost. Aid
+  # (a DC 15 Heal check, any healing) makes it stable at once.
+  - id: stabilize
+    tags: [health]
+    available: state.dying && !state.stable
+    params:
+      aided: { type: boolean, default: false }
+    results: [stable, bleeding]
+    steps:
+      - id: roll
+        kind: roll
+        when: '!params.aided'
+        tags: [d20, check.con]
+        parts:
+          - dice: 1d20
+          - field: "'abilities.con.mod'"
+          - value: hp.current
+      - id: target
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              stable: >-
+                params.aided || steps.roll.kept[0] == 20 || steps.roll.total >= 10
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: state.stable, value: true, when: flags.stable }
+          - { type: adjust, field: hp.current, by: -1, when: '!flags.stable' }
+      - id: result
+        kind: outcome
+        result: "flags.stable ? 'stable' : 'bleeding'"
+        data: { hp: 'flags.stable ? hp.current : hp.current - 1' }

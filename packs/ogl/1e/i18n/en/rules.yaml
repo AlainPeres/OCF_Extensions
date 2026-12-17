@@ -1,0 +1,702 @@
+# English text for the ogl-1e numeric rules (conditions, afflictions, buffs, magic, crafting,
+# environment, companions).
+actions.acid-lava-boiling.name: Acid, lava or boiling water
+actions.acid-lava-boiling.params.after.name: After the exposure (lava, half)
+actions.acid-lava-boiling.params.immersed.name: Immersed
+actions.acid-lava-boiling.params.kind.name: Kind
+actions.acid-lava-boiling.params.kind.values.acid.name: Acid
+actions.acid-lava-boiling.params.kind.values.boiling-water.name: Boiling water
+actions.acid-lava-boiling.params.kind.values.lava.name: Lava
+actions.acid-lava-boiling.results.harmed.name: Harmed
+actions.affliction-tick.name: Its frequency comes round
+actions.affliction-tick.results.affected.name: Affected
+actions.affliction-tick.results.cured.name: Cured
+actions.affliction-tick.results.ended.name: Ran its course
+actions.affliction-tick.results.saved.name: Saved
+actions.aid-another.name: Aid another
+actions.aid-another.params.kind.name: Kind
+actions.aid-another.params.kind.values.attack.name: Attack
+actions.aid-another.params.kind.values.skill.name: Skill
+actions.aid-another.params.skill.name: Skill
+actions.aid-another.results.failed.name: Failed
+actions.aid-another.results.helped.name: Helped
+actions.attack-roll.results.missed.name: Missed (concealment)
+actions.award-experience.name: Award experience
+actions.award-experience.params.count.name: How many
+actions.award-experience.params.cr.name: Challenge rating
+actions.award-experience.params.cr.values.1-2.name: CR 1/2
+actions.award-experience.params.cr.values.1-3.name: CR 1/3
+actions.award-experience.params.cr.values.1-4.name: CR 1/4
+actions.award-experience.params.cr.values.1-6.name: CR 1/6
+actions.award-experience.params.cr.values.1-8.name: CR 1/8
+actions.award-experience.params.cr.values.1.name: CR 1
+actions.award-experience.params.cr.values.10.name: CR 10
+actions.award-experience.params.cr.values.11.name: CR 11
+actions.award-experience.params.cr.values.12.name: CR 12
+actions.award-experience.params.cr.values.13.name: CR 13
+actions.award-experience.params.cr.values.14.name: CR 14
+actions.award-experience.params.cr.values.15.name: CR 15
+actions.award-experience.params.cr.values.16.name: CR 16
+actions.award-experience.params.cr.values.17.name: CR 17
+actions.award-experience.params.cr.values.18.name: CR 18
+actions.award-experience.params.cr.values.19.name: CR 19
+actions.award-experience.params.cr.values.2.name: CR 2
+actions.award-experience.params.cr.values.20.name: CR 20
+actions.award-experience.params.cr.values.21.name: CR 21
+actions.award-experience.params.cr.values.22.name: CR 22
+actions.award-experience.params.cr.values.23.name: CR 23
+actions.award-experience.params.cr.values.24.name: CR 24
+actions.award-experience.params.cr.values.25.name: CR 25
+actions.award-experience.params.cr.values.3.name: CR 3
+actions.award-experience.params.cr.values.4.name: CR 4
+actions.award-experience.params.cr.values.5.name: CR 5
+actions.award-experience.params.cr.values.6.name: CR 6
+actions.award-experience.params.cr.values.7.name: CR 7
+actions.award-experience.params.cr.values.8.name: CR 8
+actions.award-experience.params.cr.values.9.name: CR 9
+actions.award-experience.params.party.name: Characters sharing it
+actions.award-experience.results.awarded.name: Experience awarded
+actions.break-object.name: Break an object
+actions.break-object.params.dc.name: Break DC
+actions.break-object.params.tool.name: Crowbar or ram
+actions.break-object.results.broken.name: Broken
+actions.break-object.results.held.name: Held
+actions.burning.name: Burning (each round)
+actions.burning.params.smother.name: Rolling on the ground (+4)
+actions.burning.params.water.name: Jumped into water
+actions.burning.results.burning.name: Still burning
+actions.burning.results.out.name: Put out
+actions.cast-spell.params.empower.name: Empower (metamagic)
+actions.cast-spell.params.enlarge.name: Enlarge (metamagic)
+actions.cast-spell.params.extend.name: Extend (metamagic)
+actions.cast-spell.params.heighten.name: Heighten (levels)
+actions.cast-spell.params.maximize.name: Maximize (metamagic)
+actions.cast-spell.params.prepared.name: Prepared with metamagic
+actions.cast-spell.params.quicken.name: Quicken (metamagic)
+actions.cast-spell.params.silent.name: Silent (metamagic)
+actions.cast-spell.params.still.name: Still (metamagic)
+actions.cast-spell.params.widen.name: Widen (metamagic)
+actions.cast-spell.results.no-feat.name: Metamagic feat missing
+actions.cast-spell.results.too-high.name: Slot too high
+actions.cast-spontaneous.name: Cast spontaneously
+actions.cast-spontaneous.params.kind.name: Spell
+actions.cast-spontaneous.params.kind.values.cure.name: Cure
+actions.cast-spontaneous.params.kind.values.inflict.name: Inflict
+actions.cast-spontaneous.results.cast.name: Cast
+actions.cast-spontaneous.results.lost.name: Lost (spell failure)
+actions.catch-fire.name: Catching fire
+actions.catch-fire.results.on-fire.name: On fire
+actions.catch-fire.results.safe.name: Safe
+actions.concentration-check.name: Concentration check
+actions.concentration-check.params.damage.name: Damage taken
+actions.concentration-check.params.dc.name: DC (other)
+actions.concentration-check.params.grapplerCmb.name: Grappler's CMB
+actions.concentration-check.params.reason.name: Reason
+actions.concentration-check.params.reason.values.defensive.name: Casting defensively
+actions.concentration-check.params.reason.values.entangled.name: Entangled
+actions.concentration-check.params.reason.values.grappled.name: Grappled
+actions.concentration-check.params.reason.values.injured.name: Injured while casting
+actions.concentration-check.params.reason.values.other.name: Other (DC)
+actions.concentration-check.params.reason.values.storm.name: Storm, hail
+actions.concentration-check.params.reason.values.vigorous.name: Vigorous motion
+actions.concentration-check.params.reason.values.violent.name: Violent motion
+actions.concentration-check.params.reason.values.wind.name: High wind, rain
+actions.concentration-check.params.spellLevel.name: Spell level
+actions.concentration-check.results.failure.name: Failure
+actions.concentration-check.results.success.name: Success
+actions.contract-affliction.name: Exposed to an affliction
+actions.contract-affliction.params.doses.name: Doses
+actions.contract-affliction.results.contracted.name: Contracted
+actions.contract-affliction.results.resisted.name: Resisted
+actions.contract-affliction.steps.affliction.prompt: Which poison, disease or curse?
+actions.copy-spell.name: Copy a spell into the spellbook
+actions.copy-spell.params.pay.name: Pay the cost
+actions.copy-spell.results.copied.name: Copied
+actions.copy-spell.results.failed.name: Failed
+actions.copy-spell.results.not-enough-gold.name: Not enough gold
+actions.copy-spell.steps.spell.prompt: Which spell?
+actions.craft-magic-item.name: Craft a magic item
+actions.craft-magic-item.params.casterLevel.name: Caster level (potion, scroll, wand)
+actions.craft-magic-item.params.category.name: Kind
+actions.craft-magic-item.params.category.values.armor.name: Armor
+actions.craft-magic-item.params.category.values.potion.name: Potion
+actions.craft-magic-item.params.category.values.ring.name: Ring
+actions.craft-magic-item.params.category.values.rod.name: Rod
+actions.craft-magic-item.params.category.values.scroll.name: Scroll
+actions.craft-magic-item.params.category.values.shield.name: Shield
+actions.craft-magic-item.params.category.values.staff.name: Staff
+actions.craft-magic-item.params.category.values.wand.name: Wand
+actions.craft-magic-item.params.category.values.weapon.name: Weapon
+actions.craft-magic-item.params.category.values.wondrous.name: Wondrous
+actions.craft-magic-item.params.missing.name: Prerequisites not met
+actions.craft-magic-item.params.pay.name: Pay the materials
+actions.craft-magic-item.params.spellLevel.name: Spell level (potion, scroll, wand)
+actions.craft-magic-item.results.cursed.name: Cursed item
+actions.craft-magic-item.results.failed.name: Materials ruined
+actions.craft-magic-item.results.made.name: Made
+actions.craft-magic-item.results.no-feat.name: Item creation feat missing
+actions.craft-magic-item.results.not-enough-gold.name: Not enough gold
+actions.craft-magic-item.steps.item.prompt: Which item?
+actions.cure-affliction.name: Cured by magic
+actions.cure-affliction.results.cured.name: Cured
+actions.damage-object.name: Damage an object
+actions.damage-object.params.damage.name: Damage
+actions.damage-object.params.halved.name: Energy or ranged (half)
+actions.damage-object.params.hardness.name: Hardness
+actions.damage-object.params.hp.name: Hit points
+actions.damage-object.results.broken.name: Broken
+actions.damage-object.results.damaged.name: Damaged
+actions.damage-object.results.destroyed.name: Destroyed
+actions.damage-object.results.unharmed.name: Unharmed
+actions.disable-trap.name: Disable a trap
+actions.disable-trap.params.dc.name: DC
+actions.disable-trap.results.disabled.name: Disabled
+actions.disable-trap.results.failed.name: Failed
+actions.disable-trap.results.triggered.name: Set off
+actions.disable-trap.results.untrained.name: Untrained
+actions.dispel-check.name: Dispel check
+actions.dispel-check.params.greater.name: Greater dispel magic
+actions.dispel-check.params.targetCasterLevel.name: Effect's caster level
+actions.dispel-check.results.failure.name: Failure
+actions.dispel-check.results.success.name: Success
+actions.end-buff.name: End
+actions.end-buff.results.ended.name: Ended
+actions.energy-drained.name: Energy drained
+actions.energy-drained.params.levels.name: Negative levels
+actions.energy-drained.params.permanent.name: Permanent
+actions.energy-drained.results.dead.name: Dead
+actions.energy-drained.results.drained.name: Drained
+actions.exposure.name: Exposure (heat, cold, smoke, hunger, thirst, breath)
+actions.exposure.params.bonus.name: Save bonus
+actions.exposure.params.depth.name: Depth (feet)
+actions.exposure.params.hazard.name: Hazard
+actions.exposure.params.hazard.values.breath.name: Holding breath
+actions.exposure.params.hazard.values.cold.name: Cold (below 40° F, an hour)
+actions.exposure.params.hazard.values.deep-water.name: Deep water (a minute)
+actions.exposure.params.hazard.values.extreme-cold.name: Extreme cold (a minute)
+actions.exposure.params.hazard.values.extreme-heat.name: Extreme heat (a minute)
+actions.exposure.params.hazard.values.heat.name: Heat (above 90° F, an hour)
+actions.exposure.params.hazard.values.hunger.name: Hunger (a day)
+actions.exposure.params.hazard.values.severe-cold.name: Severe cold (10 minutes)
+actions.exposure.params.hazard.values.severe-heat.name: Severe heat (10 minutes)
+actions.exposure.params.hazard.values.smoke.name: Smoke (a round)
+actions.exposure.params.hazard.values.thirst.name: Thirst (an hour)
+actions.exposure.params.heavy.name: Heavy clothing or armor
+actions.exposure.params.reset.name: A new exposure
+actions.exposure.results.choking.name: Choking
+actions.exposure.results.harmed.name: Harmed
+actions.exposure.results.out-of-breath.name: Out of breath
+actions.exposure.results.resisted.name: Resisted
+actions.fall.name: Fall
+actions.fall.params.deliberate.name: Jumped
+actions.fall.params.feet.name: Feet
+actions.fall.params.soft.name: Soft ground
+actions.fall.params.water.name: Into deep water
+actions.fall.results.landed.name: Landed
+actions.falling-object.name: Hit by a falling object
+actions.falling-object.params.aware.name: Sees it coming
+actions.falling-object.params.feet.name: Feet fallen
+actions.falling-object.params.size.name: Size
+actions.falling-object.params.size.values.colossal.name: Colossal
+actions.falling-object.params.size.values.gargantuan.name: Gargantuan
+actions.falling-object.params.size.values.huge.name: Huge
+actions.falling-object.params.size.values.large.name: Large
+actions.falling-object.params.size.values.medium.name: Medium
+actions.falling-object.params.size.values.small.name: Small
+actions.falling-object.results.halved.name: Halved
+actions.falling-object.results.hit.name: Hit
+actions.fear-ends.name: Fear ends
+actions.fear-ends.results.ended.name: Ended
+actions.feint.name: Feint
+actions.feint.params.target.name: Target
+actions.feint.params.target.values.animal.name: Animal
+actions.feint.params.target.values.humanoid.name: Humanoid
+actions.feint.params.target.values.nonhumanoid.name: Nonhumanoid
+actions.feint.params.targetBab.name: Target's base attack
+actions.feint.params.targetSenseMotive.name: Target's Sense Motive
+actions.feint.params.targetWis.name: Target's Wisdom modifier
+actions.feint.results.failed.name: Failed
+actions.feint.results.feinted.name: Feinted
+actions.find-trap.name: Find a trap
+actions.find-trap.params.dc.name: DC
+actions.find-trap.results.found.name: Found
+actions.find-trap.results.missed.name: Missed
+actions.frightened.name: Frightened
+actions.frightened.params.level.name: Fear
+actions.frightened.params.level.values.frightened.name: Frightened
+actions.frightened.params.level.values.panicked.name: Panicked
+actions.frightened.params.level.values.shaken.name: Shaken
+actions.frightened.params.rounds.name: Rounds
+actions.frightened.results.frightened.name: Frightened
+actions.frightened.results.panicked.name: Panicked
+actions.frightened.results.shaken.name: Shaken
+actions.gain-temporary-hp.name: Temporary hit points
+actions.gain-temporary-hp.params.amount.name: Amount
+actions.gain-temporary-hp.results.gained.name: Gained
+actions.healed-by-spell.name: Healed by a spell
+actions.healed-by-spell.params.casterLevel.name: Caster level
+actions.healed-by-spell.params.dc.name: Will DC (harm)
+actions.healed-by-spell.params.inflict.name: Inflict (harm)
+actions.healed-by-spell.params.spell.name: Spell
+actions.healed-by-spell.params.spell.values.critical-mass.name: Mass cure critical wounds
+actions.healed-by-spell.params.spell.values.critical.name: Cure critical wounds
+actions.healed-by-spell.params.spell.values.heal.name: Heal
+actions.healed-by-spell.params.spell.values.light-mass.name: Mass cure light wounds
+actions.healed-by-spell.params.spell.values.light.name: Cure light wounds
+actions.healed-by-spell.params.spell.values.moderate-mass.name: Mass cure moderate wounds
+actions.healed-by-spell.params.spell.values.moderate.name: Cure moderate wounds
+actions.healed-by-spell.params.spell.values.serious-mass.name: Mass cure serious wounds
+actions.healed-by-spell.params.spell.values.serious.name: Cure serious wounds
+actions.healed-by-spell.results.harmed.name: Harmed
+actions.healed-by-spell.results.healed.name: Healed
+actions.identify-spell.name: Identify a spell being cast
+actions.identify-spell.results.failed.name: Failed
+actions.identify-spell.results.identified.name: Identified
+actions.improve-item.params.aligned.name: Aligned (holy, unholy…)
+actions.improve-item.params.aligned.values.anarchic.name: Anarchic
+actions.improve-item.params.aligned.values.axiomatic.name: Axiomatic
+actions.improve-item.params.aligned.values.holy.name: Holy
+actions.improve-item.params.aligned.values.none.name: None
+actions.improve-item.params.aligned.values.unholy.name: Unholy
+actions.improve-item.params.broken.name: Broken
+actions.improve-item.params.flaming.name: Flaming
+actions.improve-item.params.fortification.name: Fortification (%)
+actions.improve-item.params.frost.name: Frost
+actions.improve-item.params.keen.name: Keen
+actions.improve-item.params.material.name: Material
+actions.improve-item.params.material.values.adamantine.name: Adamantine
+actions.improve-item.params.material.values.cold-iron.name: Cold iron
+actions.improve-item.params.material.values.darkwood.name: Darkwood
+actions.improve-item.params.material.values.mithral.name: Mithral
+actions.improve-item.params.material.values.normal.name: Normal
+actions.improve-item.params.material.values.silver.name: Silver
+actions.improve-item.params.resistAmount.name: Energy resistance
+actions.improve-item.params.resistEnergy.name: Resisted energy
+actions.improve-item.params.resistEnergy.values.acid.name: Acid
+actions.improve-item.params.resistEnergy.values.cold.name: Cold
+actions.improve-item.params.resistEnergy.values.electricity.name: Electricity
+actions.improve-item.params.resistEnergy.values.fire.name: Fire
+actions.improve-item.params.resistEnergy.values.none.name: None
+actions.improve-item.params.resistEnergy.values.sonic.name: Sonic
+actions.improve-item.params.shadow.name: Shadow (Stealth)
+actions.improve-item.params.shock.name: Shock
+actions.improve-item.params.slick.name: Slick (Escape Artist)
+actions.negative-level-removed.name: Negative levels removed
+actions.negative-level-removed.params.levels.name: Levels
+actions.negative-level-removed.params.permanent.name: Permanent
+actions.negative-level-removed.results.removed.name: Removed
+actions.negative-level-save.name: Save against a negative level
+actions.negative-level-save.params.dc.name: DC
+actions.negative-level-save.results.permanent.name: Permanent
+actions.negative-level-save.results.removed.name: Removed
+actions.overland-travel.name: Overland travel
+actions.overland-travel.params.before.name: Hours already marched today
+actions.overland-travel.params.hours.name: Hours
+actions.overland-travel.params.terrain.name: Terrain
+actions.overland-travel.params.terrain.values.desert.name: Desert
+actions.overland-travel.params.terrain.values.forest.name: Forest
+actions.overland-travel.params.terrain.values.hills.name: Hills
+actions.overland-travel.params.terrain.values.jungle.name: Jungle
+actions.overland-travel.params.terrain.values.moor.name: Moor
+actions.overland-travel.params.terrain.values.mountains.name: Mountains
+actions.overland-travel.params.terrain.values.plains.name: Plains
+actions.overland-travel.params.terrain.values.swamp.name: Swamp
+actions.overland-travel.params.terrain.values.tundra.name: Tundra
+actions.overland-travel.params.way.name: Way
+actions.overland-travel.params.way.values.highway.name: Highway
+actions.overland-travel.params.way.values.road.name: Road or trail
+actions.overland-travel.params.way.values.trackless.name: Trackless
+actions.overland-travel.results.travelled.name: Travelled
+actions.prepare-spell.params.empower.name: Empower (metamagic)
+actions.prepare-spell.params.enlarge.name: Enlarge (metamagic)
+actions.prepare-spell.params.extend.name: Extend (metamagic)
+actions.prepare-spell.params.heighten.name: Heighten (levels)
+actions.prepare-spell.params.maximize.name: Maximize (metamagic)
+actions.prepare-spell.params.quicken.name: Quicken (metamagic)
+actions.prepare-spell.params.silent.name: Silent (metamagic)
+actions.prepare-spell.params.still.name: Still (metamagic)
+actions.prepare-spell.params.widen.name: Widen (metamagic)
+actions.prepare-spell.results.no-feat.name: Metamagic feat missing
+actions.prepare-spell.results.other-metamagic.name: Already prepared with other metamagic
+actions.prepare-spell.results.too-high.name: Slot too high
+actions.receive-buff.name: Receive a spell effect
+actions.receive-buff.params.casterLevel.name: Caster level
+actions.receive-buff.params.rounds.name: "Rounds (0: the spell's)"
+actions.receive-buff.results.received.name: Received
+actions.receive-buff.steps.buff.prompt: Which effect?
+actions.rounds-pass.name: Rounds pass
+actions.rounds-pass.params.rounds.name: Rounds
+actions.rounds-pass.results.passed.name: Passed
+actions.set-condition.name: Condition
+actions.set-condition.params.condition.name: Condition
+actions.set-condition.params.condition.values.blinded.name: Blinded
+actions.set-condition.params.condition.values.confused.name: Confused
+actions.set-condition.params.condition.values.cowering.name: Cowering
+actions.set-condition.params.condition.values.dazed.name: Dazed
+actions.set-condition.params.condition.values.dazzled.name: Dazzled
+actions.set-condition.params.condition.values.deafened.name: Deafened
+actions.set-condition.params.condition.values.entangled.name: Entangled
+actions.set-condition.params.condition.values.exhausted.name: Exhausted
+actions.set-condition.params.condition.values.fascinated.name: Fascinated
+actions.set-condition.params.condition.values.fatigued.name: Fatigued
+actions.set-condition.params.condition.values.flatfooted.name: Flat-footed
+actions.set-condition.params.condition.values.grappled.name: Grappled
+actions.set-condition.params.condition.values.helpless.name: Helpless
+actions.set-condition.params.condition.values.invisible.name: Invisible
+actions.set-condition.params.condition.values.nauseated.name: Nauseated
+actions.set-condition.params.condition.values.paralyzed.name: Paralyzed
+actions.set-condition.params.condition.values.pinned.name: Pinned
+actions.set-condition.params.condition.values.prone.name: Prone
+actions.set-condition.params.condition.values.sickened.name: Sickened
+actions.set-condition.params.condition.values.stunned.name: Stunned
+actions.set-condition.params.on.name: On
+actions.set-condition.params.rounds.name: 'Rounds (0: not counted)'
+actions.set-condition.results.ended.name: Ended
+actions.set-condition.results.set.name: Set
+actions.spell-penetration.name: Spell penetration
+actions.spell-penetration.params.sr.name: Spell resistance
+actions.spell-penetration.results.failure.name: Failure
+actions.spell-penetration.results.success.name: Success
+actions.stabilize.name: Stabilize (dying)
+actions.stabilize.params.aided.name: Aided (Heal check)
+actions.stabilize.results.bleeding.name: Still dying
+actions.stabilize.results.stable.name: Stable
+actions.take-damage.params.bypassDr.name: Bypasses damage reduction
+actions.take-damage.params.energy.name: Energy
+actions.take-damage.params.energy.values.acid.name: Acid
+actions.take-damage.params.energy.values.cold.name: Cold
+actions.take-damage.params.energy.values.electricity.name: Electricity
+actions.take-damage.params.energy.values.fire.name: Fire
+actions.take-damage.params.energy.values.none.name: None
+actions.take-damage.params.energy.values.sonic.name: Sonic
+actions.take-damage.results.resisted.name: No damage
+actions.trap-attack.name: A trap's attack
+actions.trap-attack.params.attack.name: Attack bonus
+actions.trap-attack.params.damage.name: Damage
+actions.trap-attack.params.energy.name: Energy
+actions.trap-attack.params.energy.values.acid.name: Acid
+actions.trap-attack.params.energy.values.cold.name: Cold
+actions.trap-attack.params.energy.values.electricity.name: Electricity
+actions.trap-attack.params.energy.values.fire.name: Fire
+actions.trap-attack.params.energy.values.none.name: None
+actions.trap-attack.params.energy.values.sonic.name: Sonic
+actions.trap-attack.params.touch.name: Touch attack
+actions.trap-attack.results.hit.name: Hit
+actions.trap-attack.results.missed.name: Missed
+actions.trap-save.name: A trap's save
+actions.trap-save.params.damage.name: Damage
+actions.trap-save.params.dc.name: DC
+actions.trap-save.params.energy.name: Energy
+actions.trap-save.params.energy.values.acid.name: Acid
+actions.trap-save.params.energy.values.cold.name: Cold
+actions.trap-save.params.energy.values.electricity.name: Electricity
+actions.trap-save.params.energy.values.fire.name: Fire
+actions.trap-save.params.energy.values.none.name: None
+actions.trap-save.params.energy.values.sonic.name: Sonic
+actions.trap-save.params.half.name: Save for half
+actions.trap-save.params.save.name: Save
+actions.trap-save.params.save.values.fort.name: Fort
+actions.trap-save.params.save.values.ref.name: Ref
+actions.trap-save.params.save.values.will.name: Will
+actions.trap-save.results.harmed.name: Harmed
+actions.trap-save.results.saved.name: Saved
+actions.unprepare-spell.params.metamagic.name: One with metamagic
+actions.weapon-attack.params.flurry.name: Flurry of blows
+actions.weapon-attack.params.vsAligned.name: Against the opposed alignment (+2d6)
+actions.weapon-attack.results.missed.name: Missed (concealment)
+actions.wild-shape.name: Wild shape
+actions.wild-shape.results.changed.name: Changed
+actions.wild-shape.steps.form.prompt: Which form?
+constraints.class-alignment: The alignment is one each class allows (an ex-member loses its powers).
+constraints.druid-metal-armor: A druid wears no metal armor or shield.
+constraints.one-polymorph: One polymorph at a time.
+fields.abilities.cha.age.name: 'Charisma: age modifier'
+fields.abilities.cha.damage.name: 'Charisma: damage'
+fields.abilities.cha.drain.name: 'Charisma: drain'
+fields.abilities.cha.penalty.name: 'Charisma: penalty'
+fields.abilities.cha.size.name: 'Charisma: size bonus'
+fields.abilities.con.age.name: 'Constitution: age modifier'
+fields.abilities.con.damage.name: 'Constitution: damage'
+fields.abilities.con.drain.name: 'Constitution: drain'
+fields.abilities.con.penalty.name: 'Constitution: penalty'
+fields.abilities.con.size.name: 'Constitution: size bonus'
+fields.abilities.dex.age.name: 'Dexterity: age modifier'
+fields.abilities.dex.damage.name: 'Dexterity: damage'
+fields.abilities.dex.drain.name: 'Dexterity: drain'
+fields.abilities.dex.penalty.name: 'Dexterity: penalty'
+fields.abilities.dex.size.name: 'Dexterity: size bonus'
+fields.abilities.int.age.name: 'Intelligence: age modifier'
+fields.abilities.int.damage.name: 'Intelligence: damage'
+fields.abilities.int.drain.name: 'Intelligence: drain'
+fields.abilities.int.penalty.name: 'Intelligence: penalty'
+fields.abilities.int.size.name: 'Intelligence: size bonus'
+fields.abilities.knockedOut.name: Knocked out (ability damage)
+fields.abilities.str.age.name: 'Strength: age modifier'
+fields.abilities.str.damage.name: 'Strength: damage'
+fields.abilities.str.drain.name: 'Strength: drain'
+fields.abilities.str.penalty.name: 'Strength: penalty'
+fields.abilities.str.size.name: 'Strength: size bonus'
+fields.abilities.wis.age.name: 'Wisdom: age modifier'
+fields.abilities.wis.damage.name: 'Wisdom: damage'
+fields.abilities.wis.drain.name: 'Wisdom: drain'
+fields.abilities.wis.penalty.name: 'Wisdom: penalty'
+fields.abilities.wis.size.name: 'Wisdom: size bonus'
+fields.ac.vsMelee.name: AC against melee
+fields.ac.vsRanged.name: AC against ranged
+fields.age.category.name: Age category
+fields.age.category.values.adult.name: Adult
+fields.age.category.values.middle.name: Middle age
+fields.age.category.values.old.name: Old
+fields.age.category.values.venerable.name: Venerable
+fields.bonus.ac.competence.name: 'Ac: competence bonus'
+fields.bonus.ac.insight.name: 'Ac: insight bonus'
+fields.bonus.ac.luck.name: 'Ac: luck bonus'
+fields.bonus.ac.morale.name: 'Ac: morale bonus'
+fields.bonus.ac.name: 'Ac: bonuses and penalties'
+fields.bonus.ac.profane.name: 'Ac: profane bonus'
+fields.bonus.ac.sacred.name: 'Ac: sacred bonus'
+fields.bonus.attack.competence.name: 'Attack: competence bonus'
+fields.bonus.attack.insight.name: 'Attack: insight bonus'
+fields.bonus.attack.luck.name: 'Attack: luck bonus'
+fields.bonus.attack.morale.name: 'Attack: morale bonus'
+fields.bonus.attack.name: 'Attack: bonuses and penalties'
+fields.bonus.attack.profane.name: 'Attack: profane bonus'
+fields.bonus.attack.sacred.name: 'Attack: sacred bonus'
+fields.bonus.checks.competence.name: 'Checks: competence bonus'
+fields.bonus.checks.insight.name: 'Checks: insight bonus'
+fields.bonus.checks.luck.name: 'Checks: luck bonus'
+fields.bonus.checks.morale.name: 'Checks: morale bonus'
+fields.bonus.checks.name: 'Checks: bonuses and penalties'
+fields.bonus.checks.profane.name: 'Checks: profane bonus'
+fields.bonus.checks.sacred.name: 'Checks: sacred bonus'
+fields.bonus.damage.competence.name: 'Damage: competence bonus'
+fields.bonus.damage.insight.name: 'Damage: insight bonus'
+fields.bonus.damage.luck.name: 'Damage: luck bonus'
+fields.bonus.damage.morale.name: 'Damage: morale bonus'
+fields.bonus.damage.name: 'Damage: bonuses and penalties'
+fields.bonus.damage.profane.name: 'Damage: profane bonus'
+fields.bonus.damage.sacred.name: 'Damage: sacred bonus'
+fields.bonus.saves.competence.name: 'Saves: competence bonus'
+fields.bonus.saves.insight.name: 'Saves: insight bonus'
+fields.bonus.saves.luck.name: 'Saves: luck bonus'
+fields.bonus.saves.morale.name: 'Saves: morale bonus'
+fields.bonus.saves.name: 'Saves: bonuses and penalties'
+fields.bonus.saves.profane.name: 'Saves: profane bonus'
+fields.bonus.saves.sacred.name: 'Saves: sacred bonus'
+fields.bonus.skills.competence.name: 'Skills: competence bonus'
+fields.bonus.skills.insight.name: 'Skills: insight bonus'
+fields.bonus.skills.luck.name: 'Skills: luck bonus'
+fields.bonus.skills.morale.name: 'Skills: morale bonus'
+fields.bonus.skills.name: 'Skills: bonuses and penalties'
+fields.bonus.skills.profane.name: 'Skills: profane bonus'
+fields.bonus.skills.sacred.name: 'Skills: sacred bonus'
+fields.buffs.polymorphs.name: Polymorphs
+fields.class.alignmentBroken.name: Alignment outside a class's
+fields.combat.charged.name: Charged this round
+fields.combat.extraAttack.name: Extra attack (haste)
+fields.cond.ac.name: 'Conditions: AC'
+fields.cond.attack.name: 'Conditions: attack'
+fields.cond.checks.name: 'Conditions: checks'
+fields.cond.fear.name: Afraid
+fields.cond.helpless.name: Helpless
+fields.cond.loseDex.name: Loses Dexterity to AC
+fields.cond.missChance.name: Miss chance (%)
+fields.cond.saves.name: 'Conditions: saves'
+fields.condition.blinded.name: Blinded
+fields.condition.blinded.rounds.name: 'Blinded: rounds'
+fields.condition.confused.name: Confused
+fields.condition.confused.rounds.name: 'Confused: rounds'
+fields.condition.cowering.name: Cowering
+fields.condition.cowering.rounds.name: 'Cowering: rounds'
+fields.condition.dazed.name: Dazed
+fields.condition.dazed.rounds.name: 'Dazed: rounds'
+fields.condition.dazzled.name: Dazzled
+fields.condition.dazzled.rounds.name: 'Dazzled: rounds'
+fields.condition.deafened.name: Deafened
+fields.condition.deafened.rounds.name: 'Deafened: rounds'
+fields.condition.entangled.name: Entangled
+fields.condition.entangled.rounds.name: 'Entangled: rounds'
+fields.condition.exhausted.name: Exhausted
+fields.condition.exhausted.rounds.name: 'Exhausted: rounds'
+fields.condition.fascinated.name: Fascinated
+fields.condition.fascinated.rounds.name: 'Fascinated: rounds'
+fields.condition.fatigued.name: Fatigued
+fields.condition.fatigued.rounds.name: 'Fatigued: rounds'
+fields.condition.flatfooted.name: Flat-footed
+fields.condition.flatfooted.rounds.name: 'Flat-footed: rounds'
+fields.condition.frightened.name: Frightened
+fields.condition.frightened.rounds.name: 'Frightened: rounds'
+fields.condition.grappled.name: Grappled
+fields.condition.grappled.rounds.name: 'Grappled: rounds'
+fields.condition.helpless.name: Helpless
+fields.condition.helpless.rounds.name: 'Helpless: rounds'
+fields.condition.invisible.name: Invisible
+fields.condition.invisible.rounds.name: 'Invisible: rounds'
+fields.condition.nauseated.name: Nauseated
+fields.condition.nauseated.rounds.name: 'Nauseated: rounds'
+fields.condition.panicked.name: Panicked
+fields.condition.panicked.rounds.name: 'Panicked: rounds'
+fields.condition.paralyzed.name: Paralyzed
+fields.condition.paralyzed.rounds.name: 'Paralyzed: rounds'
+fields.condition.pinned.name: Pinned
+fields.condition.pinned.rounds.name: 'Pinned: rounds'
+fields.condition.prone.name: Prone
+fields.condition.prone.rounds.name: 'Prone: rounds'
+fields.condition.shaken.name: Shaken
+fields.condition.shaken.rounds.name: 'Shaken: rounds'
+fields.condition.sickened.name: Sickened
+fields.condition.sickened.rounds.name: 'Sickened: rounds'
+fields.condition.stunned.name: Stunned
+fields.condition.stunned.rounds.name: 'Stunned: rounds'
+fields.defense.concealment.name: Concealment (miss chance %)
+fields.defense.fortification.name: Fortification (%)
+fields.dr.manual.name: Damage reduction (other)
+fields.druid.metal.name: Druid in metal armor
+fields.env.breath.checks.name: Breath checks so far
+fields.env.choking.name: Rounds choking
+fields.env.cold.checks.name: Cold checks so far
+fields.env.heat.checks.name: Heat checks so far
+fields.env.hunger.checks.name: Hunger checks so far
+fields.env.onFire.name: On fire
+fields.env.smoke.checks.name: Smoke checks so far
+fields.env.thirst.checks.name: Thirst checks so far
+fields.env.water.checks.name: Deep water checks so far
+fields.familiar.kind.name: Familiar
+fields.familiar.kind.values.bat.name: Bat
+fields.familiar.kind.values.cat.name: Cat
+fields.familiar.kind.values.hawk.name: Hawk
+fields.familiar.kind.values.lizard.name: Lizard
+fields.familiar.kind.values.monkey.name: Monkey
+fields.familiar.kind.values.none.name: None
+fields.familiar.kind.values.owl.name: Owl
+fields.familiar.kind.values.rat.name: Rat
+fields.familiar.kind.values.raven.name: Raven
+fields.familiar.kind.values.toad.name: Toad
+fields.familiar.kind.values.viper.name: Viper
+fields.familiar.kind.values.weasel.name: Weasel
+fields.hp.temporary.name: Temporary hit points
+fields.immune.acid.name: Immune to acid
+fields.immune.cold.name: Immune to cold
+fields.immune.electricity.name: Immune to electricity
+fields.immune.fire.name: Immune to fire
+fields.immune.sonic.name: Immune to sonic
+fields.negative.permanent.name: Negative levels (permanent)
+fields.negative.temporary.name: Negative levels (temporary)
+fields.negative.total.name: Negative levels
+fields.penalty.ac.name: 'Ac: penalties'
+fields.penalty.attack.name: 'Attack: penalties'
+fields.penalty.checks.name: 'Checks: penalties'
+fields.penalty.damage.name: 'Damage: penalties'
+fields.penalty.saves.name: 'Saves: penalties'
+fields.penalty.skills.name: 'Skills: penalties'
+fields.resist.acid.manual.name: Resist acid (other)
+fields.resist.acid.name: Resist acid
+fields.resist.cold.manual.name: Resist cold (other)
+fields.resist.cold.name: Resist cold
+fields.resist.electricity.manual.name: Resist electricity (other)
+fields.resist.electricity.name: Resist electricity
+fields.resist.fire.manual.name: Resist fire (other)
+fields.resist.fire.name: Resist fire
+fields.resist.sonic.manual.name: Resist sonic (other)
+fields.resist.sonic.name: Resist sonic
+fields.speed.enhancement.name: Speed (enhancement)
+fields.state.stable.name: Stable
+fields.vulnerable.acid.name: Vulnerable to acid
+fields.vulnerable.cold.name: Vulnerable to cold
+fields.vulnerable.electricity.name: Vulnerable to electricity
+fields.vulnerable.fire.name: Vulnerable to fire
+fields.vulnerable.sonic.name: Vulnerable to sonic
+fields.wizard.opposition.name: Opposition schools
+fields.wizard.school.name: Specialist school
+situational.aided.name: Aided (+2 each)
+situational.charging.name: Charging
+situational.concealment.name: Target concealment
+situational.concealment.values.concealment.name: Concealment
+situational.concealment.values.none.name: None
+situational.concealment.values.total.name: Total
+situational.cover.name: Target cover
+situational.cover.values.cover.name: Cover
+situational.cover.values.improved.name: Improved
+situational.cover.values.none.name: None
+situational.cover.values.partial.name: Partial
+situational.coverReflex.name: Cover (Reflex)
+situational.coverReflex.values.cover.name: Cover
+situational.coverReflex.values.improved.name: Improved
+situational.coverReflex.values.none.name: None
+situational.flanking.name: Flanking
+situational.higherGround.name: Higher ground
+situational.squeezing.name: Squeezing
+situational.targetDefenseless.name: Target defenseless (+2)
+situational.targetHelpless.name: Target helpless
+situational.targetPinned.name: Target pinned
+situational.targetProne.name: Target prone
+situational.underwater.name: Underwater
+tags.affliction.name: Affliction
+tags.buff.name: Spell effect
+tags.caster-level.name: Caster level check
+tags.concentration.name: Concentration
+tags.condition.name: Condition
+tags.crafting.name: Crafting
+tags.environment.name: Environment
+tags.miss-chance.name: Miss chance
+tags.trap.name: Trap
+types.affliction.fields.ability1.name: Ability1
+types.affliction.fields.ability2.name: Ability2
+types.affliction.fields.condition.name: Condition
+types.affliction.fields.conditionRounds.name: Condition rounds
+types.affliction.fields.cost.name: Cost
+types.affliction.fields.cure.name: Saves to cure
+types.affliction.fields.dc.name: DC
+types.affliction.fields.dice1.name: Dice1
+types.affliction.fields.dice2.name: Dice2
+types.affliction.fields.drain1.name: Drain1
+types.affliction.fields.drain2.name: Drain2
+types.affliction.fields.first.name: 'First failure: ability'
+types.affliction.fields.firstDice.name: 'First failure: dice'
+types.affliction.fields.firstDrain.name: 'First failure: drain'
+types.affliction.fields.hasHp.name: Deals hit point damage
+types.affliction.fields.hp.name: Hit point damage
+types.affliction.fields.kind.name: Kind
+types.affliction.fields.save.name: Save
+types.affliction.fields.times.name: Times
+types.affliction.fields.vector.name: Vector
+types.affliction.name: Affliction
+types.armor.state.material.values.adamantine.name: Adamantine
+types.armor.state.material.values.darkwood.name: Darkwood
+types.armor.state.material.values.mithral.name: Mithral
+types.armor.state.material.values.normal.name: Normal
+types.armor.state.resistEnergy.values.acid.name: Acid
+types.armor.state.resistEnergy.values.cold.name: Cold
+types.armor.state.resistEnergy.values.electricity.name: Electricity
+types.armor.state.resistEnergy.values.fire.name: Fire
+types.armor.state.resistEnergy.values.none.name: None
+types.armor.state.resistEnergy.values.sonic.name: Sonic
+types.buff.fields.amountDice.name: 'Amount: dice'
+types.buff.fields.amountMax.name: 'Amount: at most'
+types.buff.fields.amountPerLevel.name: 'Amount: caster levels each'
+types.buff.fields.amountRoll.name: 'Amount: rolled'
+types.buff.fields.polymorph.name: Polymorph
+types.buff.fields.roundsFixed.name: Rounds
+types.buff.fields.roundsPerLevel.name: Rounds a caster level
+types.buff.fields.spell.name: Spell
+types.buff.fields.tempDice.name: 'Temporary hit points: dice'
+types.buff.fields.tempMax.name: 'Temporary hit points: at most'
+types.buff.fields.tempPerLevel.name: 'Temporary hit points: caster levels each'
+types.buff.fields.tempRoll.name: 'Temporary hit points: rolled'
+types.buff.name: Spell effect
+types.weapon.state.aligned.values.anarchic.name: Anarchic
+types.weapon.state.aligned.values.axiomatic.name: Axiomatic
+types.weapon.state.aligned.values.holy.name: Holy
+types.weapon.state.aligned.values.none.name: None
+types.weapon.state.aligned.values.unholy.name: Unholy
+types.weapon.state.material.values.adamantine.name: Adamantine
+types.weapon.state.material.values.cold-iron.name: Cold iron
+types.weapon.state.material.values.darkwood.name: Darkwood
+types.weapon.state.material.values.mithral.name: Mithral
+types.weapon.state.material.values.normal.name: Normal
+types.weapon.state.material.values.silver.name: Silver
+groups.act-conditions.label: Conditions
+groups.act-afflictions.label: Poisons, diseases and curses
+groups.act-buffs.label: Spell effects
+groups.act-environment.label: Environment, traps and travel
+groups.act-crafting.label: Crafting

@@ -1,0 +1,9 @@
+id: afflictions.werewolf-lycanthropy
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: curse
+  save: fort
+  dc: 15
+  cure: 0

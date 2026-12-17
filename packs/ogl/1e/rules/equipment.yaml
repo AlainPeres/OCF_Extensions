@@ -34,6 +34,19 @@ contentTypes:
       # Masterwork (+1 to hit), or magic: an enhancement bonus to attack and damage.
       masterwork: { type: boolean, default: false }
       enhancement: { type: integer, default: 0, min: 0, max: 5 }
+      # Special abilities (chapter 16): +1d6 of energy each (flaming, frost, shock), keen (the
+      # threat range doubled, not with Improved Critical), an alignment's +2d6 against the
+      # opposed alignment; a special material (chapter 6); broken (chapter 17).
+      flaming: { type: boolean, default: false }
+      frost: { type: boolean, default: false }
+      shock: { type: boolean, default: false }
+      keen: { type: boolean, default: false }
+      aligned: { type: enum, values: [none, holy, unholy, axiomatic, anarchic], default: none }
+      material:
+        type: enum
+        values: [normal, adamantine, cold-iron, silver, mithral, darkwood]
+        default: normal
+      broken: { type: boolean, default: false }
     effects:
       - { target: combat.wielded, op: grant, value: { formula: item.id }, when: self.equipped }
       - target: combat.naturalAttacks
@@ -60,27 +73,77 @@ contentTypes:
     state:
       masterwork: { type: boolean, default: false }
       enhancement: { type: integer, default: 0, min: 0, max: 5 }
+      # Special abilities (chapter 16): fortification (a 25, 50 or 75% chance to ignore a
+      # critical hit or sneak attack), energy resistance (10, 20, 30), shadow and slick (+5, +10,
+      # +15 to Stealth, to Escape Artist); a special material (chapter 6: mithral's maximum
+      # Dexterity +2, check penalty −3, spell failure −10%; adamantine's damage reduction 1, 2
+      # or 3 by its category; a darkwood shield's check penalty −2); broken (its AC bonus halved,
+      # its check penalty doubled).
+      fortification: { type: integer, default: 0, min: 0, max: 75 }
+      resistEnergy:
+        { type: enum, values: [none, acid, cold, electricity, fire, sonic], default: none }
+      resistAmount: { type: integer, default: 0, min: 0, max: 30 }
+      shadow: { type: integer, default: 0, min: 0, max: 15 }
+      slick: { type: integer, default: 0, min: 0, max: 15 }
+      material: { type: enum, values: [normal, adamantine, mithral, darkwood], default: normal }
+      broken: { type: boolean, default: false }
     effects:
       - id: armor-bonus
         target: ac.armor
         op: set
-        value: item.bonus + self.enhancement
+        value: '(self.broken ? floor(item.bonus / 2) : item.bonus) + self.enhancement'
         when: self.equipped && item.category in ['light', 'medium', 'heavy']
       - id: shield-bonus
         target: ac.shield
         op: set
-        value: item.bonus + self.enhancement
+        value: '(self.broken ? floor(item.bonus / 2) : item.bonus) + self.enhancement'
         when: self.equipped && item.category in ['shield', 'tower']
-      - { target: armor.wornMaxDex, op: atMost, value: item.maxDex, when: self.equipped }
+      - target: armor.wornMaxDex
+        op: atMost
+        value: "item.maxDex + (self.material == 'mithral' && item.maxDex < 99 ? 2 : 0)"
+        when: self.equipped
       - target: armor.wornPenalty
         op: add
-        value: 'max(0, item.checkPenalty - (self.masterwork || self.enhancement > 0 ? 1 : 0))'
+        value: >-
+          max(0, item.checkPenalty - (self.masterwork || self.enhancement > 0 ? 1 : 0)
+            - (self.material == 'mithral' ? 3 : self.material == 'darkwood' ? 2 : 0))
+            * (self.broken ? 2 : 1)
         when: self.equipped
       - target: armor.shieldPenalty
         op: add
-        value: item.checkPenalty
+        value: >-
+          max(0, item.checkPenalty - (self.material == 'mithral' ? 3
+            : self.material == 'darkwood' ? 2 : 0)) * (self.broken ? 2 : 1)
         when: self.equipped && item.category in ['shield', 'tower']
-      - { target: armor.spellFailure, op: add, value: item.spellFailure, when: self.equipped }
+      - target: armor.spellFailure
+        op: add
+        value: "max(0, item.spellFailure - (self.material == 'mithral' ? 10 : 0))"
+        when: self.equipped
+      - target: dr.value
+        op: atLeast
+        value: "item.category == 'heavy' ? 3 : item.category == 'medium' ? 2 : 1"
+        when: "self.equipped && self.material == 'adamantine' && item.category in ['light', 'medium', 'heavy']"
+      - target: defense.fortification
+        op: atLeast
+        value: self.fortification
+        when: self.equipped && self.fortification > 0
+      - target:
+          {
+            formula: "fieldId('resist.{energy}', self.resistEnergy == 'none' ? 'fire' : self.resistEnergy)",
+          }
+        op: atLeast
+        value: self.resistAmount
+        when: "self.equipped && self.resistEnergy != 'none' && self.resistAmount > 0"
+      - {
+          target: skills.stealth.bonus,
+          op: add,
+          value: self.shadow,
+          when: self.equipped && self.shadow > 0,
+        }
+      - target: skills.escapeArtist.bonus
+        op: add
+        value: self.slick
+        when: self.equipped && self.slick > 0
       - target: armor.weight
         op: set
         value: item.category
@@ -146,6 +209,8 @@ fields:
   armor.wornMaxDex: { type: integer, formula: 99 }
   armor.wornPenalty: { type: integer, formula: 0 }
   armor.spellFailure: { type: integer, formula: 0 }
+  # A chance to ignore a critical hit or a sneak attack (armor of fortification).
+  defense.fortification: { type: integer, formula: 0 }
   armor.weight: { type: enum, values: [light, medium, heavy], formula: "'light'" }
   armor.nonproficient: { type: integer, formula: 0 }
   # A shield's check penalty (Weapon Finesse's attacks take it).
@@ -232,7 +297,12 @@ actions:
       # A rogue's sneak attack (flanking, the target denied its Dexterity): its dice, not
       # multiplied by a critical.
       sneakAttack: { type: boolean, default: false }
-    results: [rolled, threat, hit, critical, miss]
+      # A monk's flurry of blows (a full attack): as Two-Weapon Fighting (−2), the base attack
+      # bonus the monk level.
+      flurry: { type: boolean, default: false }
+      # The target is of the alignment the weapon's holy, unholy, axiomatic or anarchic opposes.
+      vsAligned: { type: boolean, default: false }
+    results: [rolled, threat, hit, critical, miss, missed]
     steps:
       - id: setup
         kind: branch
@@ -254,7 +324,8 @@ actions:
                 (item.id in picksOf('feats.weapon-specialization', 'weapon') ? 2 : 0)
                   + (item.id in picksOf('feats.greater-weapon-specialization', 'weapon') ? 2 : 0)
               threat: >-
-                item.id in picksOf('feats.improved-critical', 'weapon')
+                self.broken ? 20
+                  : item.id in picksOf('feats.improved-critical', 'weapon') || self.keen
                   ? 21 - (21 - item.threat) * 2 : item.threat
               twoWeaponPenalty: >-
                 !params.twoWeapon ? 0
@@ -317,6 +388,7 @@ actions:
               intoMelee: 'params.intoMelee && flags.ranged && feat.preciseShot == 0'
               # Vital Strike, Improved and Greater: the weapon's dice once, twice or thrice more.
               vital: 'params.vitalStrike ? min(3, feat.vitalStrike) : 0'
+              flurry: 'params.flurry && classes.monk.level > 0 && !flags.ranged'
               nonlethal: >-
                 'nonlethal' in item.tags
                   && !(item.id == @weapons.unarmed-strike && feat.unarmed > 0)
@@ -332,6 +404,8 @@ actions:
                   - (flags.power || flags.aim ? combat.tradeOff : 0) + (flags.pointBlank ? 1 : 0)
                   - (flags.rapid ? 2 : 0) - (flags.intoMelee ? 4 : 0) + params.bonus
                   + flags.training + (flags.smite ? max(0, abilities.cha.mod) : 0)
+                  + (flags.flurry ? -2 + classes.monk.level - floor(classes.monk.level * 3 / 4) : 0)
+                  - (self.broken ? 2 : 0)
                   + (self.enhancement > 0 ? self.enhancement : self.masterwork ? 1 : 0)
               # Power Attack's damage: 2 a step, ×1.5 two-handed, ×0.5 in the off hand.
               powerDamage: >-
@@ -359,13 +433,24 @@ actions:
           - field: "flags.ranged ? 'attack.ranged' : 'attack.melee'"
           - { value: flags.attackMod, when: flags.attackMod != 0 }
           - { value: 4, when: feat.criticalFocus > 0 }
+      # Concealment (20%), total concealment (50%; every opponent of a blinded attacker).
+      - id: missChance
+        kind: roll
+        when: >-
+          max(situational.concealment == 'total' ? 50 : situational.concealment == 'concealment'
+            ? 20 : 0, cond.missChance) > 0 && steps.attack.band in ['threat', 'hit', 'rolled']
+        tags: [miss-chance]
+        parts: [{ dice: 1d100 }]
       - id: outcome
         kind: branch
         cases:
           - when: true
             flags:
               result: >-
-                steps.attack.band == 'natural-miss' ? 'miss'
+                has(steps.missChance) && steps.missChance.total <= max(situational.concealment
+                  == 'total' ? 50 : situational.concealment == 'concealment' ? 20 : 0,
+                  cond.missChance) ? 'missed'
+                : steps.attack.band == 'natural-miss' ? 'miss'
                   : steps.attack.band == 'threat'
                     ? (flags.ac < 0 ? 'threat'
                       : steps.confirm.band == 'threat' || steps.confirm.band == 'hit' ? 'critical'
@@ -376,11 +461,12 @@ actions:
         cases:
           - when: true
             flags:
-              times: "flags.result == 'critical' ? item.multiplier : 1"
+              times: "flags.result == 'critical' ? (self.broken ? 2 : item.multiplier) : 1"
               damageMod: >-
                 flags.strength + flags.specialization + flags.powerDamage
                   + (flags.pointBlank ? 1 : 0) + params.damageBonus + flags.training
                   + (flags.smite ? classes.paladin.level : 0) + self.enhancement
+                  - (self.broken ? 2 : 0) - (self.material == 'silver' ? 1 : 0)
       - id: damage
         kind: roll
         when: flags.result in ['rolled', 'threat', 'hit', 'critical']
@@ -395,6 +481,10 @@ actions:
           - { dice: flags.dice, when: flags.vital >= 3 }
           - dice: dieOf(1d6, sneakAttack.dice)
             when: params.sneakAttack && sneakAttack.dice > 0
+          - { dice: 1d6, when: self.flaming }
+          - { dice: 1d6, when: self.frost }
+          - { dice: 1d6, when: self.shock }
+          - { dice: 2d6, when: "params.vsAligned && self.aligned != 'none'" }
           - { value: flags.damageMod * flags.times, when: flags.damageMod != 0 }
       - id: result
         kind: outcome
@@ -403,6 +493,10 @@ actions:
           attack: steps.attack.total
           damage: 'has(steps.damage) ? max(1, steps.damage.total) : 0'
           nonlethal: flags.nonlethal
+          material: self.material
+          extraAttacks: >-
+            flags.flurry ? 1 + (classes.monk.level >= 8 ? 1 : 0) + (classes.monk.level >= 15 ? 1 : 0)
+              : 0
 
   # Equipment after creation: acquire-item gives a weapon, an armor or shield, or gear (bought:
   # its cost times the quantity from the gold, else "not enough gold"; found or given: free).
@@ -500,6 +594,23 @@ actions:
     params:
       enhancement: { type: integer, default: 0, min: 0, max: 5 }
       masterwork: { type: boolean, default: true }
+      # What else to set (left out: unchanged).
+      flaming: { type: boolean, optional: true }
+      frost: { type: boolean, optional: true }
+      shock: { type: boolean, optional: true }
+      keen: { type: boolean, optional: true }
+      aligned: { type: enum, values: [none, holy, unholy, axiomatic, anarchic], optional: true }
+      material:
+        type: enum
+        values: [normal, adamantine, cold-iron, silver, mithral, darkwood]
+        optional: true
+      broken: { type: boolean, optional: true }
+      fortification: { type: integer, min: 0, max: 75, optional: true }
+      resistEnergy:
+        { type: enum, values: [none, acid, cold, electricity, fire, sonic], optional: true }
+      resistAmount: { type: integer, min: 0, max: 30, optional: true }
+      shadow: { type: integer, min: 0, max: 15, optional: true }
+      slick: { type: integer, min: 0, max: 15, optional: true }
     results: [improved]
     steps:
       - id: set
@@ -509,7 +620,89 @@ actions:
           - type: setState
             entry: self
             key: masterwork
-            value: params.masterwork || params.enhancement > 0
+            value: params.masterwork || params.enhancement > 0 || (has(params.material) && params.material in ['adamantine', 'mithral', 'darkwood'])
+          - {
+              type: setState,
+              entry: self,
+              key: broken,
+              value: params.broken,
+              when: has(params.broken),
+            }
+          - type: setState
+            entry: self
+            key: material
+            value: params.material
+            when: "has(params.material) && (item.type == 'weapon' || params.material in ['normal', 'adamantine', 'mithral', 'darkwood'])"
+          - {
+              type: setState,
+              entry: self,
+              key: flaming,
+              value: params.flaming,
+              when: "has(params.flaming) && item.type == 'weapon'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: frost,
+              value: params.frost,
+              when: "has(params.frost) && item.type == 'weapon'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: shock,
+              value: params.shock,
+              when: "has(params.shock) && item.type == 'weapon'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: keen,
+              value: params.keen,
+              when: "has(params.keen) && item.type == 'weapon'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: aligned,
+              value: params.aligned,
+              when: "has(params.aligned) && item.type == 'weapon'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: fortification,
+              value: params.fortification,
+              when: "has(params.fortification) && item.type == 'armor'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: resistEnergy,
+              value: params.resistEnergy,
+              when: "has(params.resistEnergy) && item.type == 'armor'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: resistAmount,
+              value: params.resistAmount,
+              when: "has(params.resistAmount) && item.type == 'armor'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: shadow,
+              value: params.shadow,
+              when: "has(params.shadow) && item.type == 'armor'",
+            }
+          - {
+              type: setState,
+              entry: self,
+              key: slick,
+              value: params.slick,
+              when: "has(params.slick) && item.type == 'armor'",
+            }
       - id: result
         kind: outcome
         result: "'improved'"

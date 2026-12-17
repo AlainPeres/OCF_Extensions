@@ -1,0 +1,11 @@
+id: buffs.bless
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.bless
+  roundsPerLevel: 10
+effects:
+  - target: bonus.attack.morale
+    op: atLeast
+    value: 1

@@ -103,6 +103,32 @@ display:
       priority: 10
       members: { type: field, where: 'item.id in [@identity.notes]' }
 
+    # The numeric rules' themes come first: an action shows in the first group holding it.
+    - id: act-conditions
+      kind: actions
+      priority: 20
+      showWhen: '!character.creating'
+      members: { type: action, where: "'condition' in item.tags" }
+    - id: act-afflictions
+      kind: actions
+      priority: 22
+      showWhen: '!character.creating'
+      members: { type: action, where: "'affliction' in item.tags" }
+    - id: act-buffs
+      kind: actions
+      priority: 22
+      showWhen: '!character.creating'
+      members: { type: action, where: "'buff' in item.tags" }
+    - id: act-environment
+      kind: actions
+      priority: 22
+      showWhen: '!character.creating'
+      members: { type: action, where: "'environment' in item.tags" }
+    - id: act-crafting
+      kind: actions
+      priority: 24
+      showWhen: '!character.creating'
+      members: { type: action, where: "'crafting' in item.tags" }
     - id: act-checks
       kind: actions
       priority: 20

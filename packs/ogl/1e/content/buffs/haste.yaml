@@ -1,0 +1,26 @@
+id: buffs.haste
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.haste
+  roundsPerLevel: 1
+effects:
+  - target: attack.melee
+    op: add
+    value: 1
+  - target: attack.ranged
+    op: add
+    value: 1
+  - target: ac.dodge
+    op: add
+    value: 1
+  - target: saves.ref.total
+    op: add
+    value: 1
+  - target: speed.enhancement
+    op: atLeast
+    value: min(30, speed.base)
+  - target: combat.extraAttack
+    op: set
+    value: true

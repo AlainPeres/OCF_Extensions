@@ -1,0 +1,20 @@
+id: buffs.rage
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.rage
+  roundsPerLevel: 1
+effects:
+  - target: abilities.str.score
+    op: add
+    value: 2
+  - target: abilities.con.score
+    op: add
+    value: 2
+  - target: saves.will.total
+    op: add
+    value: 1
+  - target: ac.misc
+    op: add
+    value: -2

@@ -1,0 +1,20 @@
+id: buffs.prayer
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.prayer
+  roundsPerLevel: 1
+effects:
+  - target: bonus.attack.luck
+    op: atLeast
+    value: 1
+  - target: bonus.damage.luck
+    op: atLeast
+    value: 1
+  - target: bonus.saves.luck
+    op: atLeast
+    value: 1
+  - target: bonus.skills.luck
+    op: atLeast
+    value: 1

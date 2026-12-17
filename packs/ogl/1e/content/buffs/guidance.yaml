@@ -1,0 +1,20 @@
+id: buffs.guidance
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.guidance
+  roundsFixed: 10
+effects:
+  - target: bonus.attack.competence
+    op: atLeast
+    value: 1
+  - target: bonus.saves.competence
+    op: atLeast
+    value: 1
+  - target: bonus.skills.competence
+    op: atLeast
+    value: 1
+  - target: bonus.checks.competence
+    op: atLeast
+    value: 1

@@ -1,0 +1,11 @@
+id: buffs.resist-energy-acid
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.resist-energy
+  roundsPerLevel: 100
+effects:
+  - target: resist.acid
+    op: atLeast
+    value: 'self.casterLevel >= 11 ? 30 : self.casterLevel >= 7 ? 20 : 10'

@@ -1,0 +1,20 @@
+id: buffs.prayer-foe
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.prayer
+  roundsPerLevel: 1
+effects:
+  - target: penalty.attack
+    op: add
+    value: -1
+  - target: penalty.damage
+    op: add
+    value: -1
+  - target: penalty.saves
+    op: add
+    value: -1
+  - target: penalty.skills
+    op: add
+    value: -1

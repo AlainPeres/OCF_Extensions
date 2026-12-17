@@ -1,0 +1,13 @@
+id: afflictions.arsenic
+type: affliction
+tags:
+  - affliction
+fields:
+  kind: poison
+  vector: ingested
+  dc: 13
+  times: 4
+  cure: 1
+  cost: 120
+  ability1: con
+  dice1: 1d2

@@ -1,0 +1,11 @@
+id: buffs.cat-s-grace
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.cat-s-grace
+  roundsPerLevel: 10
+effects:
+  - target: abilities.dex.enhancement
+    op: atLeast
+    value: 4

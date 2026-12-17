@@ -3286,6 +3286,7 @@ classes.rogue.choices.rogue-talent.prompt: Rogue talent (level {slot})
 classes.sorcerer.choices.bloodline.prompt: Bloodline
 classes.wizard.choices.arcane-school.prompt: Arcane school
 classes.wizard.choices.arcane-bond.prompt: Arcane bond
+classes.wizard.choices.opposition-schools.prompt: Opposition schools
 classes.wizard.choices.bonus-feat.prompt: Bonus feat (level {slot})
 races.gnome.choices.obsessive.prompt: 'Obsessive: +2 to which skill?'
 races.gnome.choices.obsessive.options.craft.name: Craft
