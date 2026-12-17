@@ -107,6 +107,17 @@
         gap: 6px;
         flex-wrap: wrap;
       }
+      #condInfo .pill {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        font-size: 12px;
+      }
+      #condInfo .pill.bad {
+        background: #f6d5d5;
+        color: #8a1f1f;
+      }
       .combat .pill {
         display: inline-flex;
         gap: 5px;
@@ -709,6 +720,32 @@
             >
           </div>
           <div class="row" style="margin-bottom: 8px">
+            <span class="muted">For some effects:</span>
+            <label title="Psychonavigation: what was known of the subject"
+              >known
+              <select id="psiPrior">
+                <option value="none">nothing (−IV)</option>
+                <option value="incomplete">incomplete (−II)</option>
+                <option value="recent" selected>recent (0)</option>
+                <option value="detailed">recent, detailed (+II)</option>
+              </select></label
+            >
+            <label title="Simulacrum: those already made, −I each"
+              >simulacra
+              <input type="number" id="psiSimulacra" value="0" min="0" style="width: 4em"
+            /></label>
+            <label title="Pure body, cure poison or disease: the virulence to beat"
+              >virulence
+              <input type="number" id="psiVirulence" value="0" min="0" style="width: 4em"
+            /></label>
+            <label title="Healing: the damage moved onto the psion; 0: as much as the dice allow"
+              >moved <input type="number" id="psiTransfer" value="0" min="0" style="width: 4em"
+            /></label>
+            <label title="Healing: the damage moved is taken as stun"
+              ><input type="checkbox" id="psiTransferStun" checked /> as stun</label
+            >
+          </div>
+          <div class="row" style="margin-bottom: 8px">
             <strong>Defend</strong>
             <select id="psiDefMode" title="A defensive action against a direct psionic attack">
               <option value="parry">Parry (a power)</option>
@@ -989,6 +1026,24 @@
               Reflex Dodge
             </button>
             <button id="btnDodge" title="The Dodge skill">Dodge</button>
+            <select id="defKind" title="A defense against the attacker's degree (DA)">
+              <option value="dodge">Dodge</option>
+              <option value="reflex">Reflex Dodge</option>
+              <option value="parry">Parry</option>
+            </select>
+            <label title="The attacker's degree of success"
+              >DA <input type="number" id="defDA" value="1" min="0" style="width: 52px"
+            /></label>
+            <label id="defScoreLabel" hidden title="The parrying weapon's skill total"
+              >score <input type="number" id="defScore" value="10" min="0" style="width: 52px"
+            /></label>
+            <button
+              id="btnDefend"
+              class="roll"
+              title="Stopped when the defense's degree is at least the DA; −II or better: a counterattack after a parry, +I on the next dodge after a dodge"
+            >
+              🎲 Defend
+            </button>
             <span class="muted"
               >Parry: the weapon's row. Tell the attacker the degree to subtract; parry modifiers
               and shield are in the situations.</span
@@ -1025,6 +1080,10 @@
             <label title="A martial arts hold: its equivalent Strength"
               ><input type="checkbox" id="grappleHoldArt" /> hold (martial arts)</label
             >
+            <label
+              title="The one held's last degree (DD): your attack with a weapon takes −DD (situation 'Grappler with a weapon')"
+              >their DD <input type="number" id="grappleDD" value="0" min="0" style="width: 52px"
+            /></label>
             <button
               id="btnGrappleHold"
               class="roll"
@@ -1044,6 +1103,13 @@
               title="Strength degree above the DA (not a combat action)"
             >
               🎲 Free myself
+            </button>
+            <button
+              id="btnGrappleDisarm"
+              class="roll"
+              title="A Strength opposition against the opponent's degree (DA field): won, they drop their weapon"
+            >
+              🎲 Disarm
             </button>
             <button id="btnGrappleEnd">End</button>
           </div>
@@ -1144,7 +1210,20 @@
               <label title="The protection does not apply"
                 ><input type="checkbox" id="dmgIgnore" /> Ignores armor</label
               >
+              <label title="A called shot at a weak point won: the protection is halved"
+                ><input type="checkbox" id="dmgHalveArmor" /> armor halved (called shot)</label
+              >
             </span>
+            <label title="A called shot at a vital point won: the shock threshold is halved"
+              ><input type="checkbox" id="dmgHalveShock" /> shock threshold halved</label
+            >
+            <select
+              id="dmgAgainst"
+              hidden
+              title="What the damage is: a mage's forms and resistances, a psion's wards, stop some"
+            >
+              <option value="other">other</option>
+            </select>
             <span id="supDmg" class="row" hidden>
               <label title="A force field doesn't protect in close combat"
                 ><input type="checkbox" id="dmgMelee" /> Close combat</label
@@ -1219,6 +1298,103 @@
             <span class="muted" id="dazedInfo"></span>
             <span id="mindHeldInfo"></span>
           </div>
+          <div class="form" id="condRow" hidden>
+            <strong>Conditions</strong>
+            <span id="condInfo"></span>
+            <button
+              id="btnMadTreat"
+              hidden
+              title="A long-term treatment: the madness stays while psychical injuries remain"
+            >
+              Madness treated
+            </button>
+          </div>
+          <div class="form" id="psiHealthRow" hidden>
+            <strong>Psionics received</strong>
+            <select id="psiHealKind">
+              <option value="physical">physical</option>
+              <option value="psychical">psychical</option>
+            </select>
+            <label
+              >points <input type="number" id="psiHealPts" value="5" min="1" style="width: 4em"
+            /></label>
+            <button id="btnPsiHealed" title="Healing, Heal the mind: stun first, then injuries">
+              Healed
+            </button>
+            <button id="btnPsiRevived" title="Brought back from death by a psion">Revived</button>
+            <button id="btnSpark" title="Purity of body's spark of life, at death">
+              Spark of life
+            </button>
+            <button id="btnPsiPara" class="bad" title="Paralyzing touch: −I to physical actions">
+              Paralyzed
+            </button>
+            <button id="btnPsiUnpara">Paralysis ends</button>
+            <button id="btnPsiPain" class="bad" title="Pain touch: a shock roll">Pain</button>
+            <label
+              >rounds <input type="number" id="psiFlashR" value="3" min="1" style="width: 4em"
+            /></label>
+            <button id="btnPsiFlash" class="bad" title="Flash: dazzled for the rounds">
+              Dazzled
+            </button>
+            <label
+              >virulence <input type="number" id="psiSleepV" value="10" min="0" style="width: 4em"
+            /></label>
+            <button id="btnPsiSleep" class="bad" title="Sleep: resisted like a poison">
+              Sleep
+            </button>
+            <button id="btnPsiReroll" hidden title="Time sense: a reroll used">Reroll used</button>
+          </div>
+          <div class="form" id="magHealthRow" hidden>
+            <strong>Magic received</strong>
+            <label
+              >intensity <input type="number" id="magRotI" value="10" min="1" style="width: 4em"
+            /></label>
+            <button id="btnRot" class="bad" title="Rot: 1 injury a round, its duration on the TU">
+              Rotting
+            </button>
+            <label
+              >spell R <input type="number" id="magReflR" value="1" min="0" style="width: 4em"
+            /></label>
+            <button
+              id="btnReflect"
+              class="roll"
+              title="Spell reflection: a roll under its intensity"
+            >
+              🎲 Reflect
+            </button>
+            <button id="btnMagReroll" hidden title="Temporal alteration: a reroll used">
+              Reroll used
+            </button>
+          </div>
+          <div class="form" id="supHealthRow" hidden>
+            <strong>Powers received</strong>
+            <select id="supTrChar" title="Transformation of the living: a characteristic changed">
+              <option value="str">STR</option>
+              <option value="agi">AGI</option>
+              <option value="end">END</option>
+              <option value="dex">DEX</option>
+              <option value="wit">WIT</option>
+              <option value="wil">WIL</option>
+              <option value="pre">PRE</option>
+              <option value="ins">INS</option>
+            </select>
+            <label>± <input type="number" id="supTrPts" value="-2" style="width: 4em" /></label>
+            <button id="btnSupTr" title="For 15 minutes (300 rounds)">Transformed</button>
+            <label title="The Blindness power's level"
+              >level <input type="number" id="supBlLvl" value="10" min="0" style="width: 4em"
+            /></label>
+            <input id="supBlSense" value="sight" style="width: 6em" title="The sense reached" />
+            <button id="btnSupBl" class="bad" title="Physical Resistance against the level">
+              Blinded
+            </button>
+            <label title="The Immobilization's strength"
+              >strength <input type="number" id="supImStr" value="15" min="0" style="width: 4em"
+            /></label>
+            <button id="btnSupIm" class="bad">Immobilized</button>
+            <button id="btnSupBreak" class="roll" hidden title="A Strength roll against it">
+              🎲 Break free
+            </button>
+          </div>
           <div class="form" id="timeRow" hidden>
             <strong>Time</strong>
             <label title="A round is 3 seconds; 20 a minute, 300 a quarter of an hour"
@@ -1281,7 +1457,16 @@
             <label title="Each further period of 2 × Endurance rounds: −I more"
               >Period <input type="number" id="breathPeriod" value="1" min="1" style="width: 52px"
             /></label>
-            <button id="btnBreath">Endurance roll</button>
+            <select id="breathWith" title="The roll: Endurance, or Swimming or Diving under water">
+              <option value="endurance">Endurance</option>
+              <option value="swimming">Swimming</option>
+              <option value="diving">Diving</option>
+            </select>
+            <label
+              title="Breath taken beforehand: the first 2 × Endurance rounds need no roll; unprepared, the rolls start at once"
+              ><input type="checkbox" id="breathPrepared" checked /> prepared</label
+            >
+            <button id="btnBreath">Roll</button>
             <button id="btnSuffocate" class="bad" title="1d6* of physical stun">
               Suffocate (a round)
             </button>
@@ -2010,7 +2195,7 @@
             lines.push(`<div class="line muted">Protection absorbed ${o.data.absorbed}</div>`);
           // A fall, flames…: their damage roll comes first; a shock roll is one with a band.
           lines.push(
-            `<div class="line">${o.data.amount ?? o.data.damage} damage taken${o.result === 'shock-failed' ? ' · <span class="result shock-failed">shock failed</span>' : result.rolls?.some((r) => r.band) ? ' · <span class="result success">shock resisted</span>' : ''}</div>`,
+            `<div class="line">${o.data.amount ?? o.data.damage ?? o.data.stun} damage taken${o.result === 'shock-failed' ? ' · <span class="result shock-failed">shock failed</span>' : result.rolls?.some((r) => r.band) ? ' · <span class="result success">shock resisted</span>' : ''}</div>`,
           );
         }
         // First aid, dying and poison outcomes.
@@ -2086,7 +2271,8 @@
           'too-hard': (d) =>
             `<span class="result failure">Too hard</span>: modifier ${roman(d.modifier)}, below −II`,
         }[o?.result];
-        if (psi) lines.push(`<div class="line">${psi(o.data ?? {})}</div>`);
+        if (psi && o.data?.relative === undefined)
+          lines.push(`<div class="line">${psi(o.data ?? {})}</div>`);
         if (o?.result === 'works' && o.data?.sustained)
           lines.push('<div class="line">Kept active while concentrating.</div>');
         if (o?.result === 'works' && o.data?.timed)
@@ -2105,7 +2291,7 @@
           off: () => 'Off.',
           regenerated: (d) => `${d.points} damage recovered, injuries first.`,
           passed: (d) =>
-            `${d.rounds} round(s) pass${d.ended ? ` · ${d.ended} effect(s) ended` : ''}${d.regenerated ? ` · regeneration: ${d.regenerated} recovered` : ''}${d.physical || d.psychical ? ` · regenerated ${[d.physical ? `${d.physical} physical` : '', d.psychical ? `${d.psychical} psychical` : ''].filter(Boolean).join(', ')}` : ''}.`,
+            `${d.rounds} round(s) pass${d.ended ? ` · ${d.ended} effect(s) ended` : ''}${d.regenerated ? ` · regeneration: ${d.regenerated} recovered` : ''}${d.rot ? ` · rot: ${d.rot} injury(ies)` : ''}${d.physical || d.psychical ? ` · regenerated ${[d.physical ? `${d.physical} physical` : '', d.psychical ? `${d.psychical} psychical` : ''].filter(Boolean).join(', ')}` : ''}.`,
           protected: () => '<span class="result success">All stopped by the protections.</span>',
           warded: (d) =>
             `<span class="result success">Warded off</span>: mental armor took ${d.armor} of ${d.points}.`,
@@ -2117,7 +2303,9 @@
           detected: (d) => `Mental armor took ${d.armor} · <b>detected</b> (margin ${d.rest}).`,
           free: () => '<span class="result success">Free of the control</span>: the Will heals.',
           healed: (d) =>
-            `<span class="result success">Healed</span>: degree ${roman(d.degree)} · <b>${d.healed}</b> damage recovered${d.self ? ' (oneself)' : ' for the subject'}; the degree adds to their Physical Resistance against a disease or a poison.`,
+            d.degree === undefined
+              ? `<span class="result success">Healed</span>: <b>${d.healed}</b> damage recovered.`
+              : `<span class="result success">Healed</span>: degree ${roman(d.degree)} · <b>${d.healed}</b> damage recovered${d.self ? ' (oneself)' : ' for the subject'}; the degree adds to their Physical Resistance against a disease or a poison.`,
           revived: () => '<span class="result success">Revived</span>.',
           drained: (d) => `${String(d.characteristic).toUpperCase()} −${d.points} for 15 minutes.`,
           held: (d) =>
@@ -2150,6 +2338,67 @@
             `<div class="line muted">Degrees ${roman(o.data.firstDegree)} and ${roman(o.data.secondDegree)}: weapon ${o.data.weapon} kept.</div>`,
           );
         if (held) lines.push(`<div class="line">${held(o.data ?? {})}</div>`);
+        // Defense, conditions and what the supplements bring.
+        const versus = (d) =>
+          `degree ${roman(d.degree)} against ${roman(d.opponentDegree ?? d.against ?? d.levelDegree ?? 0)}`;
+        const more = {
+          stopped: (d) =>
+            d.relative !== undefined
+              ? `<span class="result success">Stopped</span> · degree ${roman(d.degree)}.`
+              : '',
+          hit: (d) =>
+            d.relative !== undefined
+              ? `<span class="result failure">Hit</span> · the attack wins by ${roman(d.relative)}.`
+              : '',
+          counterattack: (d) =>
+            `<span class="result success">Stopped, a counterattack</span> · degree ${roman(d.degree)}: a free attack at once.`,
+          edge: (d) =>
+            `<span class="result success">Dodged</span> · degree ${roman(d.degree)}: +I on the next dodge.`,
+          disarmed: (d) =>
+            `<span class="result success">Disarmed</span> · ${versus(d)}: the weapon drops.`,
+          'not-disarmed': (d) => `<span class="result failure">Weapon kept</span> · ${versus(d)}.`,
+          cured: () => '<span class="result success">Madness cured</span>.',
+          'injuries-left': (d) =>
+            `<span class="result failure">Still mad</span>: ${d.injuries} psychical injuries to heal first.`,
+          alive: (d) =>
+            `<span class="result success">Alive again</span> · degree ${roman(d.degree)}.`,
+          dead: () => '<span class="result failure">Still dead</span>.',
+          endured: (d) =>
+            `<span class="result success">Pain endured</span> · degree ${roman(d.degree)}.`,
+          fainted: () => '<span class="result failure">Fainted</span> from the pain.',
+          dazzled: (d) => `<span class="result failure">Dazzled</span> for ${d.rounds} round(s).`,
+          paralyzed: () => '<span class="result failure">Paralyzed</span>: −I to physical actions.',
+          recovered: () => 'The paralysis ends.',
+          used: (d) => `Reroll used · ${d.left} left.`,
+          rotting: (d) =>
+            `<span class="result failure">Rotting</span>: 1 injury a round for ${d.rounds} round(s).`,
+          reflected: (d) =>
+            `<span class="result success">Reflected</span> · ${versus(d)}: the spell goes back to its caster.`,
+          'not-reflected': (d) =>
+            `<span class="result failure">Not reflected</span> · ${versus(d)}.`,
+          immune: (d) => `<span class="result success">Immune</span> to ${esc(d.against)} damage.`,
+          absorbed: (d) =>
+            `<span class="result success">All stopped</span>${d.ward ? ` · ward ${d.ward}` : ''}${d.absorbed ? ` · shield ${d.absorbed}` : ''}.`,
+          transformed: (d) =>
+            `${String(d.characteristic).toUpperCase()} ${d.points >= 0 ? '+' : ''}${d.points} for 15 minutes.`,
+          blinded: (d) =>
+            `<span class="result failure">Blinded</span> · ${versus(d)} · ${d.points} point(s) for 10 minutes.`,
+          immobilized: (d) =>
+            `<span class="result failure">Immobilized</span> at strength ${d.strength}.`,
+          'broken-free': (d) => `<span class="result success">Broken free</span> · ${versus(d)}.`,
+          'still-immobilized': (d) =>
+            `<span class="result failure">Still immobilized</span> · ${versus(d)}.`,
+        }[o?.result];
+        const moreLine = more?.(o.data ?? {});
+        if (moreLine) lines.push(`<div class="line">${moreLine}</div>`);
+        if (o?.data?.defenseAt !== undefined)
+          lines.push(
+            `<div class="line">Damage dealt: <span class="result">${o.data.damage}</span>${o.data.ignoresArmor ? ' · ignores armor' : o.data.armorPiercing ? ` · armor piercing ${o.data.armorPiercing}` : ''}${o.data.defenseAt ? ` · defense at ${roman(o.data.defenseAt)}` : ''}</div>`,
+          );
+        if (o?.data?.strengthBonus)
+          lines.push(
+            `<div class="line muted">Strength bonus +${o.data.strengthBonus} to the damage.</div>`,
+          );
         if (o?.result === 'works' && o.data?.score !== undefined)
           lines.push(
             `<div class="line muted">${esc(psiReach(o.data.score, opts, o.data.degree))}</div>`,
@@ -2211,8 +2460,94 @@
         $('yaml').textContent = await r.text();
       }
 
+      // The protections a psion's effects give against damage (psi-take-damage).
+      const psiGuarded = () =>
+        isPsi() &&
+        ['psi.shield', 'psi.mindShield', 'psi.ward'].some((k) => (V(`${PSI()}:${k}`) ?? 0) > 0);
+      const AGAINST = {
+        psi: ['other', 'electric', 'ferromagnetic', 'laser'],
+        mag: ['other', 'fire', 'cold', 'water', 'acid', 'electric', 'energy', 'void'],
+      };
+      function renderConditions() {
+        const on = (k) => V(k);
+        const pill = (text, title, bad = true) =>
+          `<span class="pill${bad ? ' bad' : ''}" title="${esc(title)}">${esc(text)}</span>`;
+        const pills = [];
+        if (on('state.madness'))
+          pills.push(
+            pill('Mad', 'Psychical damage beyond the threshold: treated in the long term'),
+          );
+        if (on('combat.edge'))
+          pills.push(pill('+I on the next dodge', 'A dodge won by −II or better', false));
+        if (isPsi()) {
+          if (on(`${PSI()}:psi.paralyzed`)) pills.push(pill('Paralyzed', '−I to physical actions'));
+          const dz = on(`${PSI()}:psi.dazzled`) ?? 0;
+          if (dz > 0) pills.push(pill(`Dazzled ${dz} round(s)`, 'Flash'));
+          const rr = on(`${PSI()}:psi.rerolls`) ?? 0;
+          if (rr > 0) pills.push(pill(`${rr} reroll(s)`, 'Time sense', false));
+          const sh = on(`${PSI()}:psi.shield`) ?? 0;
+          if (sh > 0)
+            pills.push(pill(`Psi shield ${sh}`, 'Kinetic armor or field: points left', false));
+          const ms = on(`${PSI()}:psi.mindShield`) ?? 0;
+          if (ms > 0) pills.push(pill(`Mind shield ${ms}`, 'Clear mind: points left', false));
+          const wd = on(`${PSI()}:psi.ward`) ?? 0;
+          if (wd > 0)
+            pills.push(pill(`Ward ${wd}`, 'Against electricity and ferromagnetic attacks', false));
+        }
+        if (isMag()) {
+          const rot = on(`${MAG()}:magic.rot`) ?? 0;
+          if (rot > 0) pills.push(pill(`Rotting ${rot} round(s)`, '1 injury a round'));
+          const rr = on(`${MAG()}:magic.rerolls`) ?? 0;
+          if (rr > 0) pills.push(pill(`${rr} reroll(s)`, 'Temporal alteration', false));
+          const rf = on(`${MAG()}:magic.reflection`) ?? 0;
+          if (rf > 0)
+            pills.push(pill(`Reflection ${rf}`, 'Spell reflection: its intensity', false));
+        }
+        if (isSup()) {
+          const tr = ['str', 'agi', 'end', 'dex', 'wit', 'wil', 'pre', 'ins']
+            .map((c) => [c, on(`${SUP()}:supers.transformed.${c}`) ?? 0])
+            .filter(([, v]) => v);
+          if (tr.length)
+            pills.push(
+              pill(
+                `Transformed ${tr.map(([c, v]) => `${c.toUpperCase()} ${v > 0 ? '+' : ''}${v}`).join(' ')}`,
+                `${on(`${SUP()}:supers.transformRounds`) ?? 0} round(s) left`,
+              ),
+            );
+          const bl = on(`${SUP()}:supers.blinded`) ?? 0;
+          if (bl > 0)
+            pills.push(
+              pill(
+                `Blinded (${on(`${SUP()}:supers.blindedSense`) || 'sight'}) ${bl}`,
+                `${on(`${SUP()}:supers.blindRounds`) ?? 0} round(s) left`,
+              ),
+            );
+          const im = on(`${SUP()}:supers.immobilized`) ?? 0;
+          if (im > 0) pills.push(pill(`Immobilized ${im}`, 'Break free with Strength'));
+        }
+        $('condInfo').innerHTML = pills.join(' ');
+        $('btnMadTreat').hidden = !on('state.madness');
+        $('condRow').hidden = !pills.length;
+        $('psiHealthRow').hidden = !isPsi();
+        $('btnPsiReroll').hidden = !((on(`${PSI()}:psi.rerolls`) ?? 0) > 0);
+        $('magHealthRow').hidden = !isMag();
+        $('btnMagReroll').hidden = !((on(`${MAG()}:magic.rerolls`) ?? 0) > 0);
+        $('supHealthRow').hidden = !isSup();
+        $('btnSupBreak').hidden = !((on(`${SUP()}:supers.immobilized`) ?? 0) > 0);
+        $('btnGrappleDisarm').hidden = on('combat.grapple') !== 'grappling';
+        // What the damage is, for a mage's or a guarded psion's protections.
+        const kinds = isMag() ? AGAINST.mag : psiGuarded() ? AGAINST.psi : null;
+        const sel = $('dmgAgainst');
+        sel.hidden = !kinds || isSup();
+        if (kinds && sel.dataset.kinds !== kinds.join()) {
+          sel.dataset.kinds = kinds.join();
+          sel.innerHTML = kinds.map((k) => `<option value="${k}">${k}</option>`).join('');
+        }
+      }
+
       function render() {
         if (!ch) return;
+        renderConditions();
         if (!$('secYaml').hidden) showYaml();
         const name = V('identity.name');
         $('title').textContent = name || ch.id;
@@ -2679,6 +3014,47 @@
           });
           end.onclick = () =>
             act(`${e.name}: ended`, { action: { id: `${PSI()}:end-psi-effect`, entry: f.id } });
+          const use = e.fields.use;
+          if (PSI_STRIKES.includes(use))
+            line.append(
+              rollButton(
+                () =>
+                  check(`${e.name}: strike`, {
+                    action: { id: `${PSI()}:psi-strike`, entry: f.id },
+                  }),
+                'An attack with it: the damage follows the degree',
+              ),
+              ' ',
+            );
+          if (PSI_ASSISTS.includes(use)) {
+            const sel = document.createElement('select');
+            if (['union', 'unity', 'senses'].includes(use)) {
+              sel.innerHTML = skillRows()
+                .filter(
+                  (r) =>
+                    r.feat &&
+                    r.id.startsWith(P('skills.')) &&
+                    (use === 'senses' ||
+                      ['chars.str', 'chars.agi', 'chars.dex', 'sec.spd'].some((c) =>
+                        r.it.fields.characteristic.endsWith(c),
+                      )),
+                )
+                .map((r) => `<option value="${esc(r.feat.id)}">${esc(r.name)}</option>`)
+                .join('');
+              line.append(sel, ' ');
+            }
+            line.append(
+              rollButton(
+                () =>
+                  check(`${e.name}: assisted roll`, {
+                    action: { id: `${PSI()}:psi-assisted-roll`, entry: f.id },
+                    ...(sel.options.length ? { answers: [{ option: sel.value }] } : {}),
+                  }),
+                'A roll it helps',
+              ),
+              ' ',
+            );
+          }
           line.append(end);
           box.append(line);
         }
@@ -3012,6 +3388,8 @@
           { options: extra.join(', '), magic: params },
         );
       }
+      const PSI_STRIKES = ['fists-4', 'fists-6', 'flower-fists', 'living-laser'];
+      const PSI_ASSISTS = ['prowess', 'union', 'unity', 'senses', 'sensing', 'pattern'];
       function renderPsionics() {
         $('secPsi').hidden = !isPsi();
         if (!isPsi()) return;
@@ -3083,6 +3461,11 @@
           sustain: $('psiSustain').checked,
           timed: $('psiTimed').checked,
           nullField: $('psiNull').checked,
+          prior: $('psiPrior').value,
+          simulacra: Math.max(0, Number($('psiSimulacra').value) || 0),
+          virulence: Math.max(0, Number($('psiVirulence').value) || 0),
+          transfer: Math.max(0, Number($('psiTransfer').value) || 0),
+          transferStun: $('psiTransferStun').checked,
         };
         const extra = [
           params.variant !== 'individual' ? $('psiVariant').selectedOptions[0].textContent : '',
@@ -3783,6 +4166,15 @@
             else if (params.armorPiercing) notes.push(`armor piercing ${params.armorPiercing}`);
           }
           if (stun) notes.push('stun');
+          params.halveArmor = kind === 'physical' && $('dmgHalveArmor').checked;
+          params.halveShock = $('dmgHalveShock').checked;
+          if (params.halveArmor) notes.push('armor halved');
+          if (params.halveShock) notes.push('shock threshold halved');
+          const against = $('dmgAgainst').value;
+          if (!$('dmgAgainst').hidden && against !== 'other') {
+            params.against = against;
+            notes.push(against);
+          }
           // A hero's protections first (force field, absorption, mental armor).
           if (isSup()) {
             params.melee = $('dmgMelee').checked;
@@ -3803,7 +4195,9 @@
                 ? `${SUP()}:hero-take-damage`
                 : isMag()
                   ? `${MAG()}:mage-take-damage`
-                  : P('take-damage'),
+                  : psiGuarded()
+                    ? `${PSI()}:psi-take-damage`
+                    : P('take-damage'),
             },
             params,
           });
@@ -3936,6 +4330,8 @@
           const rounds = Math.max(1, Number($('roundsN').value) || 1);
           const timed =
             dazed() > 0 ||
+            (V(`${PSI()}:psi.dazzled`) ?? 0) > 0 ||
+            (V(`${PSI()}:psi.rerollRounds`) ?? 0) > 0 ||
             (ch.features ?? []).some(
               (f) => f.state?.rounds > 0 && D.psionics.effects.some((e) => e.id === f.item),
             );
@@ -4018,8 +4414,95 @@
         $('btnGrappleHold').onclick = needChar(() =>
           check('Grapple: attack degree', {
             action: { id: P('grapple-hold') },
-            params: { hold: $('grappleHoldArt').checked },
+            params: { hold: $('grappleHoldArt').checked, escapeDegree: num('grappleDD', 0) },
           }),
+        );
+        $('btnGrappleDisarm').onclick = needChar(() =>
+          check(`Grapple: disarm against degree ${num('grappleDA', 0)}`, {
+            action: { id: P('grapple-disarm') },
+            params: { opponentDegree: num('grappleDA', 0), hold: $('grappleHoldArt').checked },
+          }),
+        );
+        $('defKind').onchange = () => ($('defScoreLabel').hidden = $('defKind').value !== 'parry');
+        $('btnDefend').onclick = needChar(() =>
+          check(`${$('defKind').selectedOptions[0].textContent} against DA ${num('defDA', 0)}`, {
+            action: { id: P('defend') },
+            params: {
+              defense: $('defKind').value,
+              attackDegree: num('defDA', 0),
+              score: num('defScore', 0),
+            },
+          }),
+        );
+        // Conditions and what the supplements bring.
+        $('btnMadTreat').onclick = needChar(() =>
+          act('Madness treated', { action: { id: P('madness-treated') } }),
+        );
+        const psiAct = (title, id, params = {}) =>
+          needChar(() => act(title, { action: { id: `${PSI()}:${id}` }, params }));
+        $('btnPsiHealed').onclick = needChar(() =>
+          act(`Healed by a psion: ${num('psiHealPts', 1)} ${$('psiHealKind').value}`, {
+            action: { id: `${PSI()}:psi-healed` },
+            params: { kind: $('psiHealKind').value, points: num('psiHealPts', 1) },
+          }),
+        );
+        $('btnPsiRevived').onclick = psiAct('Revived by a psion', 'psi-revived');
+        $('btnSpark').onclick = psiAct('Spark of life', 'spark-of-life');
+        $('btnPsiPara').onclick = psiAct('Paralyzed', 'psi-paralyzed', { on: true });
+        $('btnPsiUnpara').onclick = psiAct('Paralysis ends', 'psi-paralyzed', { on: false });
+        $('btnPsiPain').onclick = psiAct('Pain touch', 'psi-pain');
+        $('btnPsiFlash').onclick = needChar(() =>
+          act(`Dazzled for ${num('psiFlashR', 1)} round(s)`, {
+            action: { id: `${PSI()}:psi-flash` },
+            params: { rounds: num('psiFlashR', 1) },
+          }),
+        );
+        $('btnPsiSleep').onclick = needChar(() =>
+          act(`Sleep, virulence ${num('psiSleepV', 0)}`, {
+            action: { id: `${PSI()}:psi-sleep` },
+            params: { virulence: num('psiSleepV', 0) },
+          }),
+        );
+        $('btnPsiReroll').onclick = psiAct('Time sense: reroll used', 'psi-reroll-used');
+        $('btnRot').onclick = needChar(() =>
+          act(`Rotting, intensity ${num('magRotI', 1)}`, {
+            action: { id: `${MAG()}:magic-rotting` },
+            params: { intensity: num('magRotI', 1) },
+          }),
+        );
+        $('btnReflect').onclick = needChar(() =>
+          check(`Spell reflection against R ${roman(num('magReflR', 0))}`, {
+            action: { id: `${MAG()}:reflect-spell` },
+            params: { degree: num('magReflR', 0) },
+          }),
+        );
+        $('btnMagReroll').onclick = needChar(() =>
+          act('Temporal alteration: reroll used', { action: { id: `${MAG()}:magic-reroll-used` } }),
+        );
+        $('btnSupTr').onclick = needChar(() => {
+          const points = num('supTrPts');
+          return act(
+            `Transformed: ${$('supTrChar').value.toUpperCase()} ${points >= 0 ? '+' : ''}${points}`,
+            {
+              action: { id: `${SUP()}:hero-transformed` },
+              params: { characteristic: $('supTrChar').value, points },
+            },
+          );
+        });
+        $('btnSupBl').onclick = needChar(() =>
+          act(`Blindness, level ${num('supBlLvl', 0)}`, {
+            action: { id: `${SUP()}:hero-blinded` },
+            params: { level: num('supBlLvl', 0), sense: $('supBlSense').value || 'sight' },
+          }),
+        );
+        $('btnSupIm').onclick = needChar(() =>
+          act(`Immobilized, strength ${num('supImStr', 0)}`, {
+            action: { id: `${SUP()}:hero-immobilized` },
+            params: { strength: num('supImStr', 0) },
+          }),
+        );
+        $('btnSupBreak').onclick = needChar(() =>
+          check('Break the immobilization', { action: { id: `${SUP()}:break-immobilization` } }),
         );
         $('btnGrappleEscape').onclick = needChar(() =>
           check(`Grapple: free myself against DA ${num('grappleDA', 0)}`, {
@@ -4100,10 +4583,17 @@
           }),
         );
         $('btnBreath').onclick = needChar(() =>
-          act(`Hold breath, period ${num('breathPeriod', 1)}`, {
-            action: { id: P('hold-breath') },
-            params: { period: num('breathPeriod', 1) },
-          }),
+          act(
+            `Hold breath (${$('breathWith').selectedOptions[0].textContent}), period ${num('breathPeriod', 1)}${$('breathPrepared').checked ? '' : ', unprepared'}`,
+            {
+              action: { id: P('hold-breath') },
+              params: {
+                period: num('breathPeriod', 1),
+                with: $('breathWith').value,
+                prepared: $('breathPrepared').checked,
+              },
+            },
+          ),
         );
         $('btnSuffocate').onclick = needChar(() =>
           act('Suffocating', { action: { id: P('suffocate') } }),
