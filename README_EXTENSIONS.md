@@ -513,6 +513,16 @@ section 15 in `pack.yaml`, the bestiary's line included). Mechanics live in `rul
   failed, the injuries go to the death threshold). `resist-poison`: Physical Resistance against
   the virulence, plus first aid's degree as reported; a final degree of I resists. No sheet acts
   on another: what one character does to another goes through the players.
+  Further rules of the book:
+  - **called shots** (7.4): beside the −I situations (`calledShotArmor`, `calledShotShock`),
+    `take-damage` halves the protection (`halveArmor`, a weak point) or the shock threshold
+    (`halveShock`, a vital point) when the shot hit;
+  - **madness** (5.5): psychical injuries at the psychical hit points plus Presence make the
+    character mad (`state.madness`), and it stays after the injuries heal: `madness-treated`
+    (a long-term treatment) cures it once the psychical injuries are gone. What form it takes is
+    the referee's;
+  - **skill bonuses**: a skill copy's `bonus` (a trait's, Beauty's +1 in Charm) adds to its total
+    and to its rolls.
 - **`gear.yaml`**: weapons (kind, skill, damage bonus, required Strength, DMAX, range on the
   Universal Table, armor piercing (AP), technological level; for the examples of 14.3, shots,
   rate of fire, weight, tripod) with their damage action: extra dice for bursts and bullets, a
@@ -549,7 +559,15 @@ section 15 in `pack.yaml`, the bestiary's line included). Mechanics live in `rul
     a weapon blocked in `combat.weaponBlocked`); `grapple-hold` is the grappler's attack degree
     (DA) each round on Strength, or a martial arts hold's equivalent Strength
     (`combat.grappleDegree`); `grapple-escape` frees the one held with a Strength degree above
-    the DA (+I at once after the grab), which also frees a blocked weapon;
+    the DA (+I at once after the grab), which also frees a blocked weapon. The one held's last
+    degree (DD), given to `grapple-hold`, is kept in `combat.escapeDegree`: the grappler's attack
+    with a weapon takes −DD (the `grappleWeapon` situation). `grapple-disarm` is the Strength
+    opposition that makes the opponent drop a weapon;
+  - **defense** (7.3): `defend` rolls a dodge (AGI + Dodge's learning), a Reflex Dodge or a
+    parry (the weapon's score given) against the attacker's degree (DA): stopped when the
+    defense's degree is at least the DA. A parry won by −II or better gives a counterattack; a
+    dodge won by −II or better gives +I on the next dodge (`combat.edge`, the `dodgeEdge`
+    situation, used once);
   - **two weapons**: `two-weapon-attack` rolls each weapon's skill score, each limited by the
     "with 2 weapons" skill (`twoWeapons.cco`, `twoWeapons.rco`; boxing and kung fu grant the
     martial arts level), and keeps the better, with no secondary-hand penalty;
@@ -565,7 +583,8 @@ section 15 in `pack.yaml`, the bestiary's line included). Mechanics live in `rul
     takes the damage, at most the object's maximum impact bonus (2 x armor + a fifth of its hit
     points, as for a character: the book doesn't say how it is worked out).
 - **`dangers.yaml`**: falls (1d6* per 3 m), holding one's breath (2 x Endurance rounds, then
-  Endurance rolls at -I more each period), suffocation (1d6* stun a round), flames (1d6* or
+  Endurance rolls at -I more each period; unprepared, the rolls start at once; Swimming or
+  Diving can replace Endurance under water, their total: Speed plus their learning), suffocation (1d6* stun a round), flames (1d6* or
   2d6*) and explosions (base + relative degree x 1d6*, with armor piercing), each taken with
   `take-damage`. The book doesn't say whether armor protects from falls, suffocation and flames:
   it doesn't here.
@@ -616,8 +635,9 @@ and the creature start ([Creatures](#creatures-rulescreaturesyaml)).
   2. the power level (150, 250 or 350 points);
   3. the social class (privileged −10, average, less favored +10);
   4. the universe's technological level (TL0–TL8), which limits the skills and gear offered;
-  5. the main characteristics, bought at their cost from the species' baseline;
-  6. the secondary characteristic bonuses;
+  5. the main characteristics, bought at their cost from the species' baseline (a human's
+     Strength at most 20, `limits.human`);
+  6. the secondary characteristic bonuses (a human's Speed at most 16);
   7. the skills of the universe to raise, one step at a time while the points last;
   8. weapons and armor.
 
@@ -711,8 +731,8 @@ value rises with it), and a skill bought with a trainer at full price.
 | Action                   | Does                                                                                                                                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `gain-experience`        | 5 points after a scenario, plus a bonus of 0 to 5 for exceptional role-playing (`xp.earned` totals them)                                                                                               |
-| `improve-characteristic` | +1 to a main characteristic: 3, 6, 12, 24 or 48 points by the new value                                                                                                                                |
-| `improve-secondary`      | +1 to a secondary one (to its bought bonus, `creation.cco`…): three times as much                                                                                                                      |
+| `improve-characteristic` | +1 to a main characteristic: 3, 6, 12, 24 or 48 points by the new value; a human's Strength stops at 20 (`human-limit`)                                                                                |
+| `improve-secondary`      | +1 to a secondary one (to its bought bonus, `creation.cco`…): three times as much; a human's Speed stops at 16                                                                                         |
 | `improve-skill`          | one step of a skill of the universe (any copy: a standard one, from its initial level, or a specialty's): 1 point a step of 5 below 0, then 1, 2, 4, 8 or 16 a level; half (rounded up) with a trainer |
 | `set-tech-level`         | the universe's technological level; skills above it lose their points (not given back): a standard one goes back to its initial level, a generic one's specialties are removed                         |
 
@@ -729,10 +749,10 @@ standard copies named a skill's copy freely (`dodge`): the SagaS sheet renames i
 ### Not yet modelled
 
 The French translation; what an influence or a
-seduction brings about is the referee's, and so is a vehicle's shock in a chase (a function out
-of order). In a grapple, attacking with a weapon at −DD and
-the Strength opposition that makes the opponent drop a weapon are rolled with the opposed check;
-over several targets, the extra dice of automatic fire are shared at the table.
+seduction brings about is the referee's, and so are a natural 2's advantage, a 12's fumble, a
+minor character's death at the shock, a poison's effects besides its damage, the form a madness
+takes and a vehicle's shock in a chase (a function out of order). Over several targets, the extra
+dice of automatic fire are shared at the table.
 
 ## The SagaS psionics, magic and supers packs
 
@@ -792,6 +812,37 @@ of the TU line of the skill for some) and the variants it allows (multiple, area
 - `psi-rounds-pass`: rounds pass; the effects with a duration count it down, and end when it runs
   out; an active Regeneration recovers 1 a round. A constraint flags active effects left
   on an unconscious psion (`psi-effects-end`).
+
+What the effects do (an effect's `use`, written by `psionics-import.mjs`):
+
+- **Shields**: Kinetic armor or field, Clear mind and the electromagnetic armor or field. Kept
+  active, the first two hold a pool of R D6\* (`psi.shield`, `psi.mindShield`) that
+  `psi-take-damage` uses up before `take-damage`; the effect gives way when it is empty. An
+  electromagnetic ward stops its score of electric and ferromagnetic damage (`psi.ward`; the
+  laser one laser damage too). The damage's kind is `against`. They last their duration on the TU
+  even without `timed`.
+- **Strikes** (`psi-strike`, on the active effect): Iron and Diamond fists, Flower fists, the
+  living laser. A roll at the effect's score (the laser: Close Combat plus Brawling's learning),
+  then min(R, 2) D6\* plus the score's effect bonus (DMAX 4 for iron, 6 for diamond; the laser
+  has no DMAX, armor piercing 3, STR's bonus; Flower fists ignore armor and put the defense at
+  −I). Punch, Grapple and Throw report their damage with the effect.
+- **Assisted rolls** (`psi-assisted-roll`): Prowess (STR's bonus to the damage), Union of mind
+  (a STR, AGI, DEX or SPD skill at the effect's score), Unity (+I), Sharpened senses (a skill at
+  its total +II), Sensing and One with the pattern (+II).
+- **Healing**: Healing moves R D6\* of damage from the subject onto the psion (`transfer`, as
+  stun by default, through `take-damage`); Heal the mind heals R D6\* of psychical damage. The
+  subject records them with `psi-healed`; `psi-revived` brings a dead subject back, and
+  `spark-of-life` (Purity of body) is a last roll at death.
+- **Cures**: Pure body, Cure poison and Cure disease: a roll against the `virulence`.
+  Hibernation adds +5 per degree on the TU to the time before suffocating (`breathShift`).
+- **Fast learning**: N, 2N or 3N experience points a month, added to the pool.
+- **Time sense**: R rerolls for 10 rounds (`psi.rerolls`, `psi-reroll-used`).
+- **Psychonavigation**: −IV to +II by what is known of the subject (`prior`); **Simulacrum**: −I
+  for each one already made (`simulacra`), −II for the Nightmare killer.
+- **What a target suffers**: `psi-paralyzed` (Paralyzing touch, −I to physical actions),
+  `psi-pain` (Pain touch, an Endurance shock roll), `psi-flash` (dazzled for N rounds unless a
+  Physical Resistance roll succeeds), `psi-sleep` (Sleep, resisted like a poison of virulence
+  score / 3: the stun of the degree's dice).
 
 **Supers.** A power (`super-powers.*`, type `power`) has its family, rank, base price, price per
 unit (`divisor`: units per price unit, 2 for Adherence's ½ per point of STR) and most units; a
@@ -884,11 +935,22 @@ limit) for a limited secondary characteristic. Scholar, Gift of tongues, Scienti
 Resourcefulness name a group of skills (knowledge, languages, sciences, techniques); wealth and
 poverty stay the core's social class. Two constraints check them: a limited secondary
 characteristic stays at its limit, a Normal has no power, no characteristic above 20 and no SPD
-above 16. Beauty, Ugliness, the acuities, deficiencies and a lost limb are described, not applied.
+above 16. Beauty and Ugliness change Charm (below); the acuities, deficiencies and a lost limb are described, not applied.
 
 - `take-trait`, `drop-trait`: take or drop an advantage or disadvantage, while creating.
 - `hero-skill-to-zero`: a skill of a group an advantage opens, from below 0 to 0, for 1 hero's
   point.
+- Beauty gives +1 to Charm, Ugliness −1 (the skill's `bonus`, set by `take-trait` and taken back
+  by `drop-trait`).
+
+What a hero suffers from another's powers:
+
+- `hero-transformed`: Transformation of the living, a characteristic changed (±) for 15 minutes
+  (`supers.transformed.*`, 300 rounds counted by `supers-rounds-pass`).
+- `hero-blinded`: Blindness, a Physical Resistance roll opposed by a roll under the power's
+  level; lost, the sense is gone for 10 minutes (`supers.blinded`, `supers.blindedSense`).
+- `hero-immobilized`, `break-immobilization`: Immobilization at a strength; a Strength roll
+  opposed by a roll under it frees the hero.
 
 **Magic** (`packs/sagas/magic`, `sagas-magic`, from `magic.md` by `magic-import.mjs`; its tarot
 part is left out). The supplement's old vocabulary is today's: EMP and PER are Instinct, AST is
@@ -939,21 +1001,34 @@ What the spells do on the sheet while they last:
 - **Suppress Magic** (`dispel-spell`): an opposition between the spell's total (its difficulty in
   the modifier) and the score of the spell to cancel; won, it is `dispelled`, else it `held`.
   Only Suppress Permanent Magic cancels a permanent spell (`beyond`).
+- **Forms and resistances** (a spell's `use`): Gaseous form, Shadow body, Spectral form and
+  Intangibility make the mage immune to ordinary physical damage (not to energy; gaseous not to
+  fire, shadow and spectral not to light's energy); Fire body and Fire resistance to fire, Water
+  body to water, the Cold resistances (water, darkness) to cold, Void resistance to the void.
+  `mage-take-damage` takes the damage's kind (`against`) and answers `immune`. The supplement
+  gives no figure for the resistances: they are immunities.
+- **Ice projectiles**: the intensity in ice needles (an automatic weapon); **Water jet**: a
+  knockback with a force of the intensity (8 + 5 a shift on the TU).
+- **Rot** (`magic-rotting`, on the target): 1 injury a round, for the intensity's duration on the
+  TU in rounds (`magic.rot`), through `magic-rounds-pass`.
+- **Spell reflection** (`reflect-spell`): while it lasts, a roll under its intensity against an
+  incoming spell's R sends it back.
+- **Temporal alteration**: rerolls (`magic.rerolls`, `magic-reroll-used`).
 
 ### Not yet modelled (psionics, magic and supers)
 
-The ranges and areas read on the TU are shown by the sheet, not computed by the pack; homunculi,
-simulacra and transformations; the special backgrounds, a random start with powers
-in the packs themselves (the sheet draws one). What absorption's power points are used for is the
-referee's, and so is what a probe of telepathy reveals; a suppressed power's lost intensity is
-the referee's to take off. Illusion, object creation, conjuration, poison, the transformations,
-shape change, imitation, duplication, the damage zone, specific protection and the resistances (vacuum,
-air, sleep, aging) are described, not applied; the movement and detection powers are read on the
-TU, not applied. A body alteration on raises STR, END and SPD, so an experience raise priced while
-it is on is priced at the altered value; so does a lasting spell. Magic: the spells are described,
-not applied, beyond those above (shapeshifting into an animal or an object, polymorphing another,
-illusions, conjurations and elementals, detections, the mind's spells), and so are rituals' own
-times; psionics: hypnosis's memories and behaviors, and the visions, are described, not applied, nor are the kinds of psion (awakened, dormant, wild) and the effects' preparation times; a materialized creature is not a sheet of its own.
+The ranges and areas read on the TU are shown by the sheet, not computed by the pack; so are the
+movement and detection powers. Homunculi, simulacra, materialized creatures and elementals are
+not sheets of their own. The special backgrounds, the kinds of psion (awakened, dormant, wild)
+and a random start with powers in the packs themselves (the sheet draws one) are left out. The
+referee's: what absorption's power points are used for, what a probe of telepathy reveals, a
+suppressed power's lost intensity, and the narrative powers and spells (illusions, visions,
+detections, telepathy, conjurations, shape changes and polymorphs, imitation, duplication, object
+creation, hypnosis's memories and behaviors). Not applied: the damage zone, specific protection,
+the resistances to air, sleep and aging, the acuities and deficiencies of the senses,
+ambidexterity, a blindness's effect on the rolls, and rituals' and effects' own times. A body
+alteration on raises STR, END and SPD, so an experience raise priced while it is on is priced at
+the altered value; so does a lasting spell or a transformation.
 
 ## The SagaS tools
 
@@ -1022,7 +1097,13 @@ least the attack's R, resists it (compared by the sheet, not the pack); "if not 
 what a failure brings: dazed for R rounds (`psi-dazed`, −I then added to every roll), or the mind
 held by a suggestion or a domination (`psi-mind-held`), shown beside it with Break free (a
 domination) and Released. A psion with Influence has a Hypnosis row: a new request, its number
-and the target's opposition (`hypnosis-request`).
+and the target's opposition (`hypnosis-request`). A second row gives what some effects need:
+what is known (Psychonavigation), the simulacra made, the virulence (the cures), the damage moved
+and "as stun" (Healing). An active effect that strikes or helps a roll has its own roll button
+(`psi-strike`, `psi-assisted-roll`, with the skill for Union of mind, Unity and Sharpened
+senses). Health has a "Psionics received" row (healed, revived, spark of life, paralyzed and
+its end, pain, dazzled, sleep, a reroll used); a psion with a shield or a ward takes damage
+through `psi-take-damage`, with the damage's kind.
 
 A mage's Create has a Magic section: a domain bought (natural or not), a spell of a domain bought
 written on the sheet, the spells raised as skills; taking a domain out takes its spells with it.
@@ -1036,7 +1117,10 @@ spell or a shape (Spread, Shape). A blade appears in Gear and attacks like a swo
 Health's Take damage has Close combat (a returning armor) and goes through the magical protection,
 and the Resist row becomes Resist a spell, with the intensity to reach. Suppress Magic and
 Suppress Permanent Magic have a Dispel roll against the score of the spell to cancel ("to
-cancel", and "permanent" for a permanent one; `dispel-spell`).
+cancel", and "permanent" for a permanent one; `dispel-spell`). Take damage then also has the
+damage's kind (fire, cold, void…) for the forms and resistances, and Health a "Magic received"
+row: rotting, Reflect (`reflect-spell`) and a reroll used. A hero's Health has a "Powers
+received" row: transformed, blinded, immobilized and Break free.
 
 The random character follows the universe: a psion keeps three tenths of the points for 1 to 3
 powers (`learn-psi-power`) and raises them with what is left; a mage keeps as much for 1 or 2
@@ -1112,14 +1196,19 @@ come from the engine.
     damage; help,
     neighboring and simultaneous skills for skill rolls; Drop on each weapon and protection,
     and Acquire (a weapon or a protection of the universe's level), through the pack's actions;
-  - combat: initiative (kept for the fight), Reflex Dodge, Dodge, martial arts (style, strike and
-    projection damage), a grapple (I hold / I'm held, attack degree, free myself), two weapons
+  - combat: initiative (kept for the fight), Reflex Dodge, Dodge, Defend (a dodge, Reflex Dodge
+    or parry against the attacker's DA: stopped, counterattack, +I on the next dodge), martial
+    arts (style, strike and projection damage), a grapple (I hold / I'm held, the one held's DD,
+    attack degree, free myself, disarm while holding), two weapons
     (the better roll, then its damage), automatic fire (bursts, shots left, single target: the
     bullets, then the attack and its extra dice), breaking an object (a material of table 16 or
     another object's protection), the combat modifiers among the situations;
   - social interactions: influence or deceive (the skills of each, the target's total, the
     role-playing, a +I won used, the scene's end);
-  - dangers: fall, holding one's breath and suffocation, flames, explosion; a long-term action
+  - Take damage has the called shot's halved armor and shock threshold; a Conditions row shows
+    madness (with Madness treated), the +I of a dodge and the supplements' states;
+  - dangers: fall, holding one's breath (Endurance, Swimming or Diving, prepared or not) and
+    suffocation, flames, explosion; a long-term action
     (start with its kind, then a roll a step with a skill, against an opposition: Interrogation
     or Intimidation for an interrogation, Charm for a seduction; for a chase, Speed on foot, or
     the weaker of a vehicle's or a mount's speed and the driving skill, two skills at once, 4.6);
