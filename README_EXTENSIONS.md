@@ -2494,23 +2494,36 @@ the random treasure tables are left out.
 10. Traps, natural hazards, weather, getting lost, siege engines, pursuit, mounted combat, the
     gamemaster's tables, random height and weight, cursed items, artifacts and intelligent items
     (done).
+11. The numeric rules left after that (done):
+    - an affliction's onset (`onset-over` ends it; ticks wait), and the first effect at
+      exposure when there is no onset; a trap's poison goes through `contract-affliction`, with
+      the insanity mist's 1-round delay;
+    - the harm trap leaves 1 hit point;
+    - the spell effects' bonuses against fear (bless, remove fear), immunity to fear (greater
+      heroism, heroes' feast: `frightened` and fear saves), protection from evil, good, chaos
+      and law (`ac.vs.{foe}`, the saving throw's `foe`);
+    - plant shape I to III and elemental body IV;
+    - the hawk's and owl's +3 Perception by the light (`env.light`, on the Play sheet's
+      weather block);
+    - an intelligent item's powers and dedicated powers chosen from the SRD's tables (their Ego
+      and price), and the dedicated luck power (+2 luck while it pursues its purpose);
+    - a metamagic spell's name has no trailing space.
 
 ### Not yet modelled
 
 - The powers of domains, bloodlines and schools: their uses and dice are text.
 - Casting in more than one class (one casting class is tracked).
 - The animal companion, and the familiar as a creature of its own (its bonus to the master is
-  modelled); the hawk's and owl's bonuses that depend on the light.
-- An affliction's onset, and its first effect at exposure: the first frequency is a tick.
+  modelled).
 - A poison's unconsciousness and other effects with no number.
-- Plant shape and elemental body IV.
-- The conditional bonuses of spell effects (against fear, against evil), protection from evil.
-- A universalist still picks opposition schools (they count for nothing).
-- A metamagic spell's name ends with a space.
-- A cursed item's and an artifact's effects (text); an intelligent item's powers (their Ego and
-  price are entered, not chosen from the tables).
-- A trap's onset delay, a magic trap's summoned monster, the meteor swarm's other meteors; a
-  harm trap can still bring a character below 1 hit point.
+- Protection from evil's other parts (the mental control it blocks, the summoned creatures it
+  keeps away).
+- A universalist still picks opposition schools (they count for nothing): a choice's condition
+  can read only input fields, not the school picked.
+- A cursed item's and an artifact's effects (text); an intelligent item's powers beyond their
+  Ego and price (the spells it casts, its purpose's foes); the "other" powers are entered by
+  hand.
+- A magic trap's summoned monster, the meteor swarm's other meteors.
 - Beyond 20th level: the SRD gives guidelines only.
 - Left to the game master: a change of alignment, the treasure tables' rolls, movement on the
   grid, the weather's rolls, the chase's terrain.
