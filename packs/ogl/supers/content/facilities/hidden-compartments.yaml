@@ -1,0 +1,8 @@
+id: facilities.hidden-compartments
+type: facility
+fields:
+  usedBy: vehicle
+  value: 20
+  step: 5
+  max: 0
+  maxRanks: 0

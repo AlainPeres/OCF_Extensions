@@ -1,0 +1,10 @@
+id: vehicles.bomber
+type: vehicle
+fields:
+  size: colossal
+  movement: air
+  strength: 13
+  speed: 9
+  defense: 2
+  toughness: 13
+  cost: 59

@@ -1,0 +1,6 @@
+id: installations.village
+type: installation
+fields:
+  size: colossal
+  toughness: 6
+  cost: 5

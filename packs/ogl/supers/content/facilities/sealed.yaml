@@ -1,0 +1,4 @@
+id: facilities.sealed
+type: facility
+fields:
+  usedBy: installation

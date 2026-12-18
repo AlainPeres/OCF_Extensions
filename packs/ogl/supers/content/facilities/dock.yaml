@@ -1,0 +1,4 @@
+id: facilities.dock
+type: facility
+fields:
+  usedBy: installation

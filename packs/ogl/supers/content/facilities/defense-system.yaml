@@ -1,0 +1,4 @@
+id: facilities.defense-system
+type: facility
+fields:
+  usedBy: installation

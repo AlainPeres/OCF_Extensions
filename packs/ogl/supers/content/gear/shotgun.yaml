@@ -1,0 +1,11 @@
+id: gear.shotgun
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 5
+  critical: 20
+  accurate: 1
+  cost: 10

@@ -1,0 +1,7 @@
+id: gear.whip
+type: gear
+fields:
+  category: melee
+  kind: general
+  range: close
+  cost: 5

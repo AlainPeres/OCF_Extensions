@@ -1,0 +1,4 @@
+id: facilities.movable
+type: facility
+fields:
+  usedBy: installation

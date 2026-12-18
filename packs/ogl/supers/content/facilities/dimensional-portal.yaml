@@ -1,0 +1,4 @@
+id: facilities.dimensional-portal
+type: facility
+fields:
+  usedBy: installation

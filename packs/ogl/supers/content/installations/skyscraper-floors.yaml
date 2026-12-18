@@ -1,0 +1,6 @@
+id: installations.skyscraper-floors
+type: installation
+fields:
+  size: large
+  toughness: 8
+  cost: 4

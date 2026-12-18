@@ -1,0 +1,10 @@
+id: gear.rocket-launcher
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 10
+  critical: 20
+  cost: 27

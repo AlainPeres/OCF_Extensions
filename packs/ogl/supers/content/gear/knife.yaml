@@ -1,0 +1,11 @@
+id: gear.knife
+type: gear
+fields:
+  category: melee
+  kind: attack
+  range: close
+  resistance: toughness
+  effectRank: 1
+  strengthBased: true
+  critical: 19
+  cost: 2

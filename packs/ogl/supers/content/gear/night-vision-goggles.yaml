@@ -1,0 +1,5 @@
+id: gear.night-vision-goggles
+type: gear
+fields:
+  category: surveillance
+  cost: 1

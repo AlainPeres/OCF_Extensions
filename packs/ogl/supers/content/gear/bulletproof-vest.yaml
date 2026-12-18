@@ -1,0 +1,8 @@
+id: gear.bulletproof-vest
+type: gear
+fields:
+  category: armor
+  kind: defense
+  protection: 4
+  ballistic: true
+  cost: 3

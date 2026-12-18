@@ -1,0 +1,5 @@
+id: gear.concealable-microphone
+type: gear
+fields:
+  category: surveillance
+  cost: 1

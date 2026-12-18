@@ -1,0 +1,10 @@
+id: vehicles.submarine
+type: vehicle
+fields:
+  size: colossal
+  movement: water
+  strength: 16
+  speed: 5
+  defense: 2
+  toughness: 13
+  cost: 30

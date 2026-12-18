@@ -1,0 +1,5 @@
+id: gear.computer
+type: gear
+fields:
+  category: electronics
+  cost: 1

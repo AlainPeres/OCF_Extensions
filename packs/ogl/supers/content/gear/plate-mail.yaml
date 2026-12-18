@@ -1,0 +1,7 @@
+id: gear.plate-mail
+type: gear
+fields:
+  category: armor
+  kind: defense
+  protection: 5
+  cost: 5

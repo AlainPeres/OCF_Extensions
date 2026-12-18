@@ -1,0 +1,11 @@
+id: gear.stun-gun
+type: gear
+fields:
+  category: melee
+  kind: attack
+  range: close
+  resistance: fortitude
+  effectRank: 5
+  strengthBased: false
+  critical: 20
+  cost: 5

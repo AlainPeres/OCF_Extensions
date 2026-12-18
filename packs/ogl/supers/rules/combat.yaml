@@ -135,10 +135,11 @@ effects:
     value: effort.strength
 
 actions:
-  # An attack with a power (Attack): d20 + its attack bonus against the target's defense class.
-  # A natural 20 always hits, a natural 1 always misses; a threat (natural 20, or less with
-  # Improved Critical) that also beats the defense class is a critical hit (+5 to the effect's
-  # DC, or an added or alternate effect). A perception power hits with no check.
+  # An attack with a power or a weapon (Attack): d20 + its attack bonus against the target's
+  # defense class. A natural 20 always hits, a natural 1 always misses; a threat (natural 20, or
+  # less with Improved Critical or a weapon's critical range) that also beats the defense class is
+  # a critical hit (+5 to the effect's DC, or an added or alternate effect). A perception power
+  # hits with no check; an area one too, the targets making a Dodge check (DC 10 + rank) for half.
   - id: attack
     tags: [combat, attack]
     available: "item.kind == 'attack'"
@@ -158,10 +159,11 @@ actions:
     steps:
       - id: perception
         kind: outcome
-        when: "item.range == 'perception' || item.range == 'personal'"
+        when: "item.range == 'perception' || item.range == 'personal' || item.area"
         result: "'no-check'"
         data:
           dc: self.dc
+          dodgeDc: 'item.area ? 10 + self.rank : 0'
       - id: check
         kind: roll
         tags: [d20, check, attack]
@@ -208,7 +210,7 @@ actions:
         kind: outcome
         result: >-
           flags.natural == 1 ? 'miss'
-            : flags.natural >= attack.threat && steps.check.total >= flags.dc ? 'critical'
+            : flags.natural >= self.threat && steps.check.total >= flags.dc ? 'critical'
             : flags.natural == 20 || steps.check.total >= flags.dc ? 'hit' : 'miss'
         data:
           total: steps.check.total
@@ -295,6 +297,8 @@ actions:
       rank: { type: integer, min: 0 }
       critical: { type: boolean, default: false }
       minion: { type: boolean, default: false }
+      # A ballistic attack: armor limited to ballistic attacks adds (equipment.yaml).
+      ballistic: { type: boolean, default: false }
       bonus: { type: integer, default: 0 }
     results: [unhurt, bruised, dazed, staggered, incapacitated, dying, dead]
     steps:
@@ -304,6 +308,8 @@ actions:
         parts:
           - dice: 1d20
           - value: defenses.toughness
+          - value: max(0, equipment.ballisticArmor - max(equipment.armor, defenses.protectionPowers))
+            when: params.ballistic && equipment.ballisticArmor > max(equipment.armor, defenses.protectionPowers)
           - { value: -damage.penalty, when: damage.penalty > 0 }
           - { value: params.bonus, when: params.bonus != 0 }
       - id: grade

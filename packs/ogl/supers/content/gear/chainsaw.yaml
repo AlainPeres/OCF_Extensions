@@ -1,0 +1,11 @@
+id: gear.chainsaw
+type: gear
+fields:
+  category: melee
+  kind: attack
+  range: close
+  resistance: toughness
+  effectRank: 6
+  strengthBased: false
+  critical: 20
+  cost: 6

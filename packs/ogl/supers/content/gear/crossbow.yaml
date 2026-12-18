@@ -1,0 +1,10 @@
+id: gear.crossbow
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 3
+  critical: 19
+  cost: 7

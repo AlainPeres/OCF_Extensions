@@ -1,0 +1,4 @@
+id: facilities.variable-environment
+type: facility
+fields:
+  usedBy: installation

@@ -1,0 +1,6 @@
+id: installations.house
+type: installation
+fields:
+  size: small
+  toughness: 6
+  cost: 0

@@ -1,0 +1,10 @@
+id: gear.sniper-rifle
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 5
+  critical: 19
+  cost: 11

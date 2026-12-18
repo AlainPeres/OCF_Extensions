@@ -1,0 +1,4 @@
+id: facilities.transport
+type: facility
+fields:
+  usedBy: installation

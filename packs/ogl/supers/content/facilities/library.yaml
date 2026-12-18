@@ -1,0 +1,4 @@
+id: facilities.library
+type: facility
+fields:
+  usedBy: installation

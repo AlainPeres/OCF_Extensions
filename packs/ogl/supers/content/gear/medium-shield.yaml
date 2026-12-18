@@ -1,0 +1,7 @@
+id: gear.medium-shield
+type: gear
+fields:
+  category: shield
+  kind: defense
+  activeDefense: 2
+  cost: 4

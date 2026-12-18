@@ -1,0 +1,8 @@
+id: gear.undercover-shirt
+type: gear
+fields:
+  category: armor
+  kind: defense
+  protection: 2
+  ballistic: true
+  cost: 2

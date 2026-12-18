@@ -1,0 +1,10 @@
+id: vehicles.space-battleship
+type: vehicle
+fields:
+  size: awesome
+  movement: space
+  strength: 22
+  speed: 16
+  defense: 0
+  toughness: 18
+  cost: 93

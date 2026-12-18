@@ -1,0 +1,7 @@
+id: gear.full-plate
+type: gear
+fields:
+  category: armor
+  kind: defense
+  protection: 6
+  cost: 6

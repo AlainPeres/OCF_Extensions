@@ -1,0 +1,4 @@
+id: facilities.workshop
+type: facility
+fields:
+  usedBy: installation

@@ -1,0 +1,4 @@
+id: facilities.teleport-lock
+type: facility
+fields:
+  usedBy: installation

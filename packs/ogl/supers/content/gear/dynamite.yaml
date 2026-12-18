@@ -1,0 +1,11 @@
+id: gear.dynamite
+type: gear
+fields:
+  category: explosive
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 5
+  critical: 20
+  area: true
+  cost: 15

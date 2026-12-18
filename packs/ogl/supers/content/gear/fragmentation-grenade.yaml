@@ -1,0 +1,11 @@
+id: gear.fragmentation-grenade
+type: gear
+fields:
+  category: grenade
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 5
+  critical: 20
+  area: true
+  cost: 15

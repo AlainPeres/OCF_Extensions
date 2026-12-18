@@ -1,0 +1,10 @@
+id: vehicles.time-machine
+type: vehicle
+fields:
+  size: huge
+  movement: temporal
+  strength: 8
+  speed: 0
+  defense: 6
+  toughness: 9
+  cost: 8

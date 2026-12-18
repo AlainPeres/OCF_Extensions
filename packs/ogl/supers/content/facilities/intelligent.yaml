@@ -1,0 +1,4 @@
+id: facilities.intelligent
+type: facility
+fields:
+  usedBy: installation

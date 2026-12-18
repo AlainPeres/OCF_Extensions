@@ -63,6 +63,30 @@ display:
       kind: fields
       priority: 8
       members: { type: field, where: "'condition' in item.tags" }
+    - id: equipment
+      kind: fields
+      priority: 9
+      members:
+        type: field
+        where: >-
+          item.id in [@equipment.points, @equipment.spent, @equipment.remaining, @equipment.armor,
+            @equipment.ballisticArmor, @equipment.shield]
+    - id: gear
+      kind: content
+      priority: 10
+      members: { type: gear }
+    - id: vehicles
+      kind: content
+      priority: 11
+      members: { type: vehicle }
+    - id: installations
+      kind: content
+      priority: 12
+      members: { type: installation }
+    - id: facilities
+      kind: content
+      priority: 13
+      members: { type: facility }
     - id: act-checks
       kind: actions
       priority: 20
@@ -87,6 +111,14 @@ display:
       kind: actions
       priority: 22
       members: { type: action, where: "'creation' in item.tags" }
+    - id: act-equipment
+      kind: actions
+      priority: 23
+      members:
+        {
+          type: action,
+          where: "'equipment' in item.tags || 'vehicle' in item.tags || 'repair' in item.tags",
+        }
   fields:
     'abilities.{ability}.absent': { groups: [abilities] }
     'skills.{skill}.ability': { hidden: true }
@@ -108,3 +140,8 @@ display:
     points.powersBase: { hidden: true }
     points.powersAlternate: { hidden: true }
     points.powersRemovable: { hidden: true }
+    equipment.gear: { hidden: true }
+    equipment.vehicles: { hidden: true }
+    equipment.installations: { hidden: true }
+    equipment.facilities: { hidden: true }
+    defenses.protectionPowers: { hidden: true }

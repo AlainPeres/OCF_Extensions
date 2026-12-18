@@ -1,0 +1,11 @@
+id: gear.sleep-gas-grenade
+type: gear
+fields:
+  category: grenade
+  kind: attack
+  range: ranged
+  resistance: fortitude
+  effectRank: 4
+  critical: 20
+  area: true
+  cost: 12

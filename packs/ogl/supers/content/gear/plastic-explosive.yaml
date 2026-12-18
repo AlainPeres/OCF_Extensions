@@ -1,0 +1,11 @@
+id: gear.plastic-explosive
+type: gear
+fields:
+  category: explosive
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 10
+  critical: 20
+  area: true
+  cost: 30

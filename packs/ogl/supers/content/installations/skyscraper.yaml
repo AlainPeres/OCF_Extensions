@@ -1,0 +1,6 @@
+id: installations.skyscraper
+type: installation
+fields:
+  size: gargantuan
+  toughness: 8
+  cost: 6

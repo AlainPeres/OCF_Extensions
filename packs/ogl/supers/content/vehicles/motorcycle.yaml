@@ -1,0 +1,10 @@
+id: vehicles.motorcycle
+type: vehicle
+fields:
+  size: medium
+  movement: ground
+  strength: 1
+  speed: 6
+  defense: 10
+  toughness: 8
+  cost: 10

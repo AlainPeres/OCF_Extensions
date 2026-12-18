@@ -1,0 +1,4 @@
+id: facilities.holding-cells
+type: facility
+fields:
+  usedBy: installation

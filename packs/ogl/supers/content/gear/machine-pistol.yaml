@@ -1,0 +1,11 @@
+id: gear.machine-pistol
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 3
+  critical: 20
+  multiattack: true
+  cost: 9

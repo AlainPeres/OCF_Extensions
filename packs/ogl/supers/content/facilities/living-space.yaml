@@ -1,0 +1,4 @@
+id: facilities.living-space
+type: facility
+fields:
+  usedBy: installation

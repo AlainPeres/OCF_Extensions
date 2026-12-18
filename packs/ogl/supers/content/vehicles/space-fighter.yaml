@@ -1,0 +1,10 @@
+id: vehicles.space-fighter
+type: vehicle
+fields:
+  size: huge
+  movement: space
+  strength: 10
+  speed: 14
+  defense: 6
+  toughness: 11
+  cost: 56

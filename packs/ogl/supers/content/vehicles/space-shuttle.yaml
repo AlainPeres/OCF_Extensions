@@ -1,0 +1,10 @@
+id: vehicles.space-shuttle
+type: vehicle
+fields:
+  size: colossal
+  movement: space
+  strength: 16
+  speed: 12
+  defense: 2
+  toughness: 13
+  cost: 28

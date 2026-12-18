@@ -1,0 +1,10 @@
+id: vehicles.mole-machine
+type: vehicle
+fields:
+  size: huge
+  movement: burrowing
+  strength: 11
+  speed: 4
+  defense: 6
+  toughness: 12
+  cost: 10

@@ -1,0 +1,5 @@
+id: gear.camera
+type: gear
+fields:
+  category: electronics
+  cost: 1

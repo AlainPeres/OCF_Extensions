@@ -1,0 +1,7 @@
+id: gear.leather
+type: gear
+fields:
+  category: armor
+  kind: defense
+  protection: 1
+  cost: 1

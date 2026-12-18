@@ -1,0 +1,10 @@
+id: vehicles.train-engine
+type: vehicle
+fields:
+  size: huge
+  movement: ground
+  strength: 10
+  speed: 5
+  defense: 6
+  toughness: 10
+  cost: 10

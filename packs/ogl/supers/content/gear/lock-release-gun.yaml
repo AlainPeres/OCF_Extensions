@@ -1,0 +1,5 @@
+id: gear.lock-release-gun
+type: gear
+fields:
+  category: criminal
+  cost: 1

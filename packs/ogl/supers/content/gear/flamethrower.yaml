@@ -1,0 +1,11 @@
+id: gear.flamethrower
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 6
+  critical: 20
+  area: true
+  cost: 13

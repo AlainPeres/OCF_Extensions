@@ -1,0 +1,10 @@
+id: vehicles.space-cruiser
+type: vehicle
+fields:
+  size: colossal
+  movement: space
+  strength: 18
+  speed: 14
+  defense: 2
+  toughness: 15
+  cost: 79

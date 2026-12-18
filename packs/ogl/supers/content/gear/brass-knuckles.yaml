@@ -1,0 +1,11 @@
+id: gear.brass-knuckles
+type: gear
+fields:
+  category: melee
+  kind: attack
+  range: close
+  resistance: toughness
+  effectRank: 1
+  strengthBased: true
+  critical: 20
+  cost: 1

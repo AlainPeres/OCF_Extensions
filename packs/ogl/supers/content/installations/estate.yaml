@@ -1,0 +1,6 @@
+id: installations.estate
+type: installation
+fields:
+  size: large
+  toughness: 6
+  cost: 3

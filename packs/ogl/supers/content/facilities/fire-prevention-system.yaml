@@ -1,0 +1,4 @@
+id: facilities.fire-prevention-system
+type: facility
+fields:
+  usedBy: installation

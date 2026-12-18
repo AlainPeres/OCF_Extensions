@@ -1,0 +1,10 @@
+id: gear.heavy-pistol
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 4
+  critical: 20
+  cost: 8

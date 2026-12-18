@@ -1,0 +1,11 @@
+id: gear.warhammer
+type: gear
+fields:
+  category: melee
+  kind: attack
+  range: close
+  resistance: toughness
+  effectRank: 3
+  strengthBased: true
+  critical: 20
+  cost: 3

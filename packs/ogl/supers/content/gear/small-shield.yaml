@@ -1,0 +1,7 @@
+id: gear.small-shield
+type: gear
+fields:
+  category: shield
+  kind: defense
+  activeDefense: 1
+  cost: 2

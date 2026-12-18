@@ -1,0 +1,5 @@
+id: gear.audio-recorder
+type: gear
+fields:
+  category: electronics
+  cost: 1

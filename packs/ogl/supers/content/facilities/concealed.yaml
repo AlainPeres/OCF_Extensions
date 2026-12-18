@@ -1,0 +1,8 @@
+id: facilities.concealed
+type: facility
+fields:
+  usedBy: installation
+  value: 10
+  step: 5
+  max: 30
+  maxRanks: 0

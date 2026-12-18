@@ -1,0 +1,6 @@
+id: installations.large-warehouse
+type: installation
+fields:
+  size: large
+  toughness: 6
+  cost: 2

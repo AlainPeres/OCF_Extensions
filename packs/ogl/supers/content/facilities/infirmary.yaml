@@ -1,0 +1,4 @@
+id: facilities.infirmary
+type: facility
+fields:
+  usedBy: installation

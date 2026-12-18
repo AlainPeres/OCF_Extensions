@@ -1,0 +1,4 @@
+id: facilities.laboratory
+type: facility
+fields:
+  usedBy: installation

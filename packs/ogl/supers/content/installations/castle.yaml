@@ -1,0 +1,6 @@
+id: installations.castle
+type: installation
+fields:
+  size: huge
+  toughness: 8
+  cost: 5

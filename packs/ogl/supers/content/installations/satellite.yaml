@@ -1,0 +1,6 @@
+id: installations.satellite
+type: installation
+fields:
+  size: gargantuan
+  toughness: 10
+  cost: 8

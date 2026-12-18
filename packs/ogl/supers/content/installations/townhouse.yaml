@@ -1,0 +1,6 @@
+id: installations.townhouse
+type: installation
+fields:
+  size: tiny
+  toughness: 6
+  cost: -1

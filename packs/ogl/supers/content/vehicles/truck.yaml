@@ -1,0 +1,10 @@
+id: vehicles.truck
+type: vehicle
+fields:
+  size: huge
+  movement: ground
+  strength: 9
+  speed: 5
+  defense: 6
+  toughness: 9
+  cost: 7

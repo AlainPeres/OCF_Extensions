@@ -1,0 +1,4 @@
+id: facilities.temporal-limbo
+type: facility
+fields:
+  usedBy: installation

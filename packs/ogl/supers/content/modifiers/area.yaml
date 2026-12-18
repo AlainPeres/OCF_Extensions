@@ -6,3 +6,4 @@ tags:
   - extra
 fields:
   perRank: prior.perRank + 1
+  area: 'true'

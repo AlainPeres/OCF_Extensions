@@ -1,0 +1,10 @@
+id: vehicles.destroyer
+type: vehicle
+fields:
+  size: colossal
+  movement: water
+  strength: 16
+  speed: 5
+  defense: 2
+  toughness: 14
+  cost: 38

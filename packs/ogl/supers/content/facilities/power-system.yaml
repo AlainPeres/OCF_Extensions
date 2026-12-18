@@ -1,0 +1,4 @@
+id: facilities.power-system
+type: facility
+fields:
+  usedBy: installation

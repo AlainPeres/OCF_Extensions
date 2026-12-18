@@ -1,0 +1,10 @@
+id: vehicles.cruise-ship
+type: vehicle
+fields:
+  size: awesome
+  movement: water
+  strength: 20
+  speed: 5
+  defense: 0
+  toughness: 15
+  cost: 10

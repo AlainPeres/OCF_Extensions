@@ -1,0 +1,10 @@
+id: vehicles.semi
+type: vehicle
+fields:
+  size: gargantuan
+  movement: ground
+  strength: 13
+  speed: 5
+  defense: 4
+  toughness: 11
+  cost: 9

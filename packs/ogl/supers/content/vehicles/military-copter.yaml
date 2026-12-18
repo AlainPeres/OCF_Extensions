@@ -1,0 +1,10 @@
+id: vehicles.military-copter
+type: vehicle
+fields:
+  size: huge
+  movement: air
+  strength: 8
+  speed: 8
+  defense: 6
+  toughness: 11
+  cost: 45

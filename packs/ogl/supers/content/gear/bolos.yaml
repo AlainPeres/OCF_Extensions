@@ -1,0 +1,10 @@
+id: gear.bolos
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: dodge
+  effectRank: 3
+  critical: 20
+  cost: 6

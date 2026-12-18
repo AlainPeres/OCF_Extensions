@@ -1,0 +1,4 @@
+id: facilities.remote-control
+type: facility
+fields:
+  usedBy: vehicle

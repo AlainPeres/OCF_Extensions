@@ -1,0 +1,10 @@
+id: vehicles.jumbo-jet
+type: vehicle
+fields:
+  size: colossal
+  movement: air
+  strength: 16
+  speed: 7
+  defense: 2
+  toughness: 13
+  cost: 18

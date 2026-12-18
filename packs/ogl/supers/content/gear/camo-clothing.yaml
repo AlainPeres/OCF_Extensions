@@ -1,0 +1,6 @@
+id: gear.camo-clothing
+type: gear
+fields:
+  category: survival
+  checkBonus: 5
+  cost: 1

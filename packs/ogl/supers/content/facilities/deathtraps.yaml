@@ -1,0 +1,4 @@
+id: facilities.deathtraps
+type: facility
+fields:
+  usedBy: installation

@@ -1,0 +1,4 @@
+id: facilities.caltrops
+type: facility
+fields:
+  usedBy: vehicle

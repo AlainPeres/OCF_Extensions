@@ -1,0 +1,5 @@
+id: gear.cell-phone
+type: gear
+fields:
+  category: electronics
+  cost: 1

@@ -1,0 +1,5 @@
+id: gear.flashlight
+type: gear
+fields:
+  category: survival
+  cost: 1

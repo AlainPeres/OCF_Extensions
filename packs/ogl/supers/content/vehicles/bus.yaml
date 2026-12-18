@@ -1,0 +1,10 @@
+id: vehicles.bus
+type: vehicle
+fields:
+  size: gargantuan
+  movement: ground
+  strength: 12
+  speed: 5
+  defense: 4
+  toughness: 11
+  cost: 8

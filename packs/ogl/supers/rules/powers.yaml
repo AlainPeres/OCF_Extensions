@@ -73,6 +73,8 @@ contentTypes:
           item.kind != 'attack' || item.range == 'perception' || item.range == 'personal' ? 0
             : (item.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill))
               + 2 * (has(self.accurate) ? self.accurate : 0) - 2 * (has(self.inaccurate) ? self.inaccurate : 0)
+      # The lowest roll that threatens a critical hit (Improved Critical).
+      threat: { type: integer, formula: attack.threat }
 
     actions:
       - use: toggle-power
@@ -83,6 +85,8 @@ contentTypes:
 templateFields:
   perRank: { type: integer, default: 0 }
   flat: { type: integer, default: 0 }
+  # Area: no attack check (attack in combat.yaml).
+  area: { type: boolean, default: false }
 
 constraints:
   # Attack and effect (Power Level): an attack power's bonus + its rank at most twice the power

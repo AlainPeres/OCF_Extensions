@@ -1,0 +1,7 @@
+id: gear.large-shield
+type: gear
+fields:
+  category: shield
+  kind: defense
+  activeDefense: 3
+  cost: 6

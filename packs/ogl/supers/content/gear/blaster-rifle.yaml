@@ -1,0 +1,10 @@
+id: gear.blaster-rifle
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 8
+  critical: 20
+  cost: 16

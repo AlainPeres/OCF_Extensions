@@ -1,0 +1,10 @@
+id: vehicles.jet-ski
+type: vehicle
+fields:
+  size: medium
+  movement: water
+  strength: 1
+  speed: 5
+  defense: 10
+  toughness: 7
+  cost: 8

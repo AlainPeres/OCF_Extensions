@@ -1,0 +1,10 @@
+id: vehicles.armored-car
+type: vehicle
+fields:
+  size: huge
+  movement: ground
+  strength: 8
+  speed: 5
+  defense: 6
+  toughness: 12
+  cost: 8

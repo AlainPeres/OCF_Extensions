@@ -1,0 +1,6 @@
+id: installations.cottage
+type: installation
+fields:
+  size: tiny
+  toughness: 6
+  cost: -1

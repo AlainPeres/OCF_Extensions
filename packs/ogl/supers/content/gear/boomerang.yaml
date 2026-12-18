@@ -1,0 +1,11 @@
+id: gear.boomerang
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 1
+  critical: 20
+  strengthBased: true
+  cost: 2

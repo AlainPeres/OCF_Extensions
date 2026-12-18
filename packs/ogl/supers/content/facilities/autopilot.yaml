@@ -1,0 +1,8 @@
+id: facilities.autopilot
+type: facility
+fields:
+  usedBy: vehicle
+  value: 4
+  step: 4
+  max: 0
+  maxRanks: 0

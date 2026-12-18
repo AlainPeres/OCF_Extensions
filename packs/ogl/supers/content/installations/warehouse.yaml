@@ -1,0 +1,6 @@
+id: installations.warehouse
+type: installation
+fields:
+  size: medium
+  toughness: 6
+  cost: 1

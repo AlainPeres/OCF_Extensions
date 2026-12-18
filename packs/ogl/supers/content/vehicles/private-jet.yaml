@@ -1,0 +1,10 @@
+id: vehicles.private-jet
+type: vehicle
+fields:
+  size: gargantuan
+  movement: air
+  strength: 12
+  speed: 8
+  defense: 4
+  toughness: 11
+  cost: 19

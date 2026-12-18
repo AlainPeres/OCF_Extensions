@@ -1,0 +1,4 @@
+id: facilities.trophy-room
+type: facility
+fields:
+  usedBy: installation

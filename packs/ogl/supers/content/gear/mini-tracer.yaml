@@ -1,0 +1,5 @@
+id: gear.mini-tracer
+type: gear
+fields:
+  category: surveillance
+  cost: 1

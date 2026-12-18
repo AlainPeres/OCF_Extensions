@@ -6,7 +6,7 @@ Identity: this pack uses a generic name, and "Character Points" and "Victory Poi
 document itself does (`pack.yaml` and `LICENSE` hold the license, its section 15 and the Product
 Identity statement).
 
-The first three lots hold the core of a hero, its powers and its combat:
+The first four lots hold the core of a hero, its powers, its combat and its equipment:
 
 - the power level (6 to 15) and its starting points, 15 a level; points earned later;
 - 8 abilities from 0, 2 points a rank (down to −5, 2 points back a rank; an absent ability
@@ -34,10 +34,18 @@ The first three lots hold the core of a hero, its powers and its combat:
   Affliction one (three conditions, ongoing effects shaken off); Recover, a minute of rest, the
   dying check; extra effort and its fatigue; Victory Points (improve a roll, recover, the others
   noted);
+- equipment: 5 equipment points a rank of Equipment; 72 items of gear (general equipment,
+  weapons, grenades and explosives, armor and shields), 32 vehicles, 17 headquarters and 42
+  vehicle and headquarters features, with their costs, Alternate Equipment at 1 point; weapons
+  attacking as powers do (critical range, accessories, area), armor that doesn't stack with
+  Protection (ballistic armor against ballistic attacks only), shields on the active defenses;
+  vehicle control and crashes, evasive maneuvers, damage to vehicles and headquarters, repairs
+  and jury-rigs; inventing and rituals;
 - creation, guided and random (`create-character`), with powers; Victory Points a session,
   points awarded.
 
 Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
 flat points), an Alternate Effect's cost against its primary's, Alternate Form; grabs, trips,
-disarms and the other combat actions beyond the attack (resolved with the checks); equipment, vehicles and headquarters; archetypes and NPCs; the
-advantages' effects beyond their numbers above.
+disarms and the other combat actions beyond the attack (resolved with the checks); the gear's
+and features' effects beyond their numbers, redlining, vehicle modifiers, chases; archetypes, NPCs
+and constructs; the advantages' effects beyond their numbers above.

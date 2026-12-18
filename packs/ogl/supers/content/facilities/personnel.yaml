@@ -1,0 +1,4 @@
+id: facilities.personnel
+type: facility
+fields:
+  usedBy: installation

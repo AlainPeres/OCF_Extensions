@@ -1,0 +1,6 @@
+id: installations.complex
+type: installation
+fields:
+  size: colossal
+  toughness: 8
+  cost: 7

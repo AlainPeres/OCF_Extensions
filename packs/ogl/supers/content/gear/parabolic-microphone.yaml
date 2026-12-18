@@ -1,0 +1,6 @@
+id: gear.parabolic-microphone
+type: gear
+fields:
+  category: surveillance
+  checkBonus: 5
+  cost: 1

@@ -1,0 +1,10 @@
+id: vehicles.car
+type: vehicle
+fields:
+  size: large
+  movement: ground
+  strength: 5
+  speed: 5
+  defense: 8
+  toughness: 8
+  cost: 10

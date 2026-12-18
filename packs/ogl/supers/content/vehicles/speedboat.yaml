@@ -1,0 +1,10 @@
+id: vehicles.speedboat
+type: vehicle
+fields:
+  size: large
+  movement: water
+  strength: 6
+  speed: 6
+  defense: 8
+  toughness: 7
+  cost: 8

@@ -1,0 +1,6 @@
+id: installations.massive-complex
+type: installation
+fields:
+  size: awesome
+  toughness: 8
+  cost: 8

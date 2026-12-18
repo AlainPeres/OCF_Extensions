@@ -1,0 +1,10 @@
+id: vehicles.cutter
+type: vehicle
+fields:
+  size: gargantuan
+  movement: water
+  strength: 13
+  speed: 5
+  defense: 4
+  toughness: 12
+  cost: 27

@@ -1,0 +1,10 @@
+id: vehicles.police-cruiser
+type: vehicle
+fields:
+  size: large
+  movement: ground
+  strength: 6
+  speed: 6
+  defense: 8
+  toughness: 9
+  cost: 11

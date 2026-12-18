@@ -1,0 +1,4 @@
+id: facilities.remote-feature
+type: facility
+fields:
+  usedBy: installation

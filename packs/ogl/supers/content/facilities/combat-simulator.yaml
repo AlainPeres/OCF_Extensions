@@ -1,0 +1,4 @@
+id: facilities.combat-simulator
+type: facility
+fields:
+  usedBy: installation

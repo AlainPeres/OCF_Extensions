@@ -1,0 +1,6 @@
+id: installations.apartment
+type: installation
+fields:
+  size: diminutive
+  toughness: 4
+  cost: -4

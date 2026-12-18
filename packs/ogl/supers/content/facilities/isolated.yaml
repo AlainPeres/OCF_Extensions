@@ -1,0 +1,4 @@
+id: facilities.isolated
+type: facility
+fields:
+  usedBy: installation

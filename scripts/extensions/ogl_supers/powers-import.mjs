@@ -304,7 +304,7 @@ const mods = [
   ['alternate-resistance', 'Alternate Resistance (+0)', true, 0, 0],
   ['alternate-resistance-lower', 'Alternate Resistance (+1)', true, 1, 0],
   // Each +1 more a rank (in `extras`) moves the area's distance rank up by 1.
-  ['area', 'Area', true, 1, 0],
+  ['area', 'Area', true, 1, 0, null, { area: 'true' }],
   [
     'attack',
     'Attack',
@@ -513,7 +513,13 @@ for (const m of mods) {
   if (m.flat) fields.flat = `prior.flat ${m.flat > 0 ? '+' : '-'} ${Math.abs(m.flat)}`;
   for (const [k, v] of Object.entries(m.sets ?? {}))
     fields[k] =
-      k === 'kind' || k === 'range' ? (v.includes("'") ? { formula: v } : v) : { formula: v };
+      k === 'kind' || k === 'range'
+        ? v.includes("'")
+          ? { formula: v }
+          : v
+        : k === 'area'
+          ? v
+          : { formula: v };
   if (Object.keys(fields).length) item.fields = fields;
   if (m.keyed) {
     const [use, [min, max]] = Object.entries(m.keyed)[0];

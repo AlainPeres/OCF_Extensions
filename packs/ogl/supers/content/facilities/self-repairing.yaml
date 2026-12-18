@@ -1,0 +1,4 @@
+id: facilities.self-repairing
+type: facility
+fields:
+  usedBy: installation

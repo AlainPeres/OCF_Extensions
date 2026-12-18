@@ -1,0 +1,11 @@
+id: gear.nunchaku
+type: gear
+fields:
+  category: melee
+  kind: attack
+  range: close
+  resistance: toughness
+  effectRank: 2
+  strengthBased: true
+  critical: 19
+  cost: 3

@@ -1,0 +1,4 @@
+id: facilities.grounds
+type: facility
+fields:
+  usedBy: installation

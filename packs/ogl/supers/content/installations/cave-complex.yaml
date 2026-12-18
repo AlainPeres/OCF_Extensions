@@ -1,0 +1,6 @@
+id: installations.cave-complex
+type: installation
+fields:
+  size: huge
+  toughness: 8
+  cost: 5

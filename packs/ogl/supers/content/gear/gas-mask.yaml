@@ -1,0 +1,5 @@
+id: gear.gas-mask
+type: gear
+fields:
+  category: survival
+  cost: 1

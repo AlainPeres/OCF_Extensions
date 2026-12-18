@@ -1,0 +1,4 @@
+id: facilities.gym
+type: facility
+fields:
+  usedBy: installation

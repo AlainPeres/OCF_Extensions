@@ -1,0 +1,8 @@
+id: facilities.security-system
+type: facility
+fields:
+  usedBy: installation
+  value: 20
+  step: 5
+  max: 40
+  maxRanks: 0

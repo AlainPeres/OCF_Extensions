@@ -1,0 +1,4 @@
+id: facilities.dual-size
+type: facility
+fields:
+  usedBy: both

@@ -1,0 +1,10 @@
+id: gear.taser
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: fortitude
+  effectRank: 5
+  critical: 20
+  cost: 10

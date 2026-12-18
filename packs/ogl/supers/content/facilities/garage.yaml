@@ -1,0 +1,4 @@
+id: facilities.garage
+type: facility
+fields:
+  usedBy: installation

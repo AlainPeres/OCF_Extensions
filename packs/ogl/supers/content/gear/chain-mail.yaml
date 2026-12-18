@@ -1,0 +1,7 @@
+id: gear.chain-mail
+type: gear
+fields:
+  category: armor
+  kind: defense
+  protection: 3
+  cost: 3
