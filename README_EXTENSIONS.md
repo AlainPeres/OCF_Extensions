@@ -2508,13 +2508,37 @@ the random treasure tables are left out.
     - an intelligent item's powers and dedicated powers chosen from the SRD's tables (their Ego
       and price), and the dedicated luck power (+2 luck while it pursues its purpose);
     - a metamagic spell's name has no trailing space.
+12. The granted powers and the animal companion (done):
+    - 156 powers (`content/powers/`, type `power` in `rules/powers.yaml`) of the 34 domains, 10
+      bloodlines and 8 schools, read from the SRD by `scripts/extensions/ogl-1e/powers-import.mjs`
+      (run at the end of `srd-import.mjs`), each granted by its option (`grants:`) from its
+      level: its uses a day (3 + the ability, the level, half of it, one a day, the breath's 1 to
+      3…), the touch attack, the dice (by level or half of it), the energy, the healing, the
+      save and its DC (10 + half the level + the ability). `use-power` spends them, `rest`
+      renews them;
+    - the passive powers' numbers: the energy resistances of the domains and bloodlines (and
+      immunity at 20th level), natural armor, damage reduction, poison saves, the abjurer's
+      resistance, the diviner's initiative, the transmuter's physical enhancement, Protective
+      Faith's resistance bonus, the class skills of Nature Lore, Scholar and Deceiver;
+    - `choose-power`: a draconic or elemental bloodline's energy, the transmuter's ability, for
+      every power of the option at once;
+    - the animal companion (`rules/companions.yaml`): its kind among the SRD's 18 starting
+      animals, its effective druid level (a druid's, a ranger's minus 3, the Animal domain's
+      minus 3), its advancement at 4th or 7th level, Hit Dice, base attack, abilities and their
+      increases, hit points, AC, saves, attack and CMD, skill ranks, feats, bonus tricks,
+      evasion, devotion, multiattack and improved evasion;
+    - Play: the powers in a table (left today, Use, Choose) and the companion's block (its kind
+      picked, its numbers).
 
 ### Not yet modelled
 
-- The powers of domains, bloodlines and schools: their uses and dice are text.
-- Casting in more than one class (one casting class is tracked).
-- The animal companion, and the familiar as a creature of its own (its bonus to the master is
-  modelled).
+- Casting in more than one class: the magic tracks one casting class (`casting.class`) in its
+  slots, spells known, DCs and concentration; a second one would mean rewriting it.
+- The powers with no number (their effect is in their name only, their description isn't
+  imported); Fated's conditional bonus; the claws' damage dice.
+- The animal companion's feats, skills and tricks picked by the player, its special attacks
+  (text in its attacks), share spells and link; the familiar as a creature of its own (its
+  bonus to the master is modelled).
 - A poison's unconsciousness and other effects with no number.
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
@@ -2586,6 +2610,10 @@ characters of `examples/characters/` that use `ogl-1e` and saves to `extensions/
     frequency comes round, Cured); the wind, the weather, ice, acclimated and buried, with the
     penalties they give; mounted (combat-trained, military saddle, bareback); the lifestyle and
     the expected wealth;
+  - the granted powers of the domains, bloodline or school (kind and level, uses left, Use with
+    the touch AC or the rounds spent, Choose for an energy or an ability), and the animal
+    companion (its kind picked from a list; its level, Hit Dice, hit points, AC, saves, attack,
+    CMD, speed, abilities and what it gains);
   - Rules: every action of the new rules in groups (conditions, afflictions, spell effects,
     environment, gamemaster, crafting…), each a form from its parameters (a trap picked from the
     list in a pause);
