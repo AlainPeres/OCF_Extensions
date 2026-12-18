@@ -93,8 +93,48 @@ fields:
     type: integer
     formula: >-
       maxCopies(copy.state.ranks,
-        copy.type == 'effect' && (copy.item == @effects.protection || copy.item == @effects.force-field)
+        copy.type == 'effect' && (copy.item == @effects.protection || copy.item == @effects.force-field
+            || (copy.item == @effects.enhanced-defense && copy.state.defense == 'toughness'))
           && copy.state.active && @modifiers.impervious in copy.templates)
+  # Impervious on another defense (Impervious, with the GM's permission): an Enhanced Defense
+  # with the Impervious extra. An effect of a rank up to half of it has no effect.
+  defenses.imperviousDodge:
+    type: integer
+    formula: >-
+      maxCopies(copy.state.ranks, copy.item == @effects.enhanced-defense && copy.state.defense == 'dodge'
+        && copy.state.active && @modifiers.impervious in copy.templates)
+  defenses.imperviousFortitude:
+    type: integer
+    formula: >-
+      maxCopies(copy.state.ranks, copy.item == @effects.enhanced-defense && copy.state.defense == 'fortitude'
+        && copy.state.active && @modifiers.impervious in copy.templates)
+  defenses.imperviousWill:
+    type: integer
+    formula: >-
+      maxCopies(copy.state.ranks, copy.item == @effects.enhanced-defense && copy.state.defense == 'will'
+        && copy.state.active && @modifiers.impervious in copy.templates)
+  # Broad immunities (Immunity): all Fortitude or Will effects at 30 ranks, all Toughness effects
+  # at 80, entrapment (grabs, snares, bonds) at 5. Their resistance checks succeed.
+  immunity.fortitude:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @effects.immunity && copy.state.covers == 'fortitude'
+        && copy.state.ranks >= 30 && copy.state.active) > 0
+  immunity.will:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @effects.immunity && copy.state.covers == 'will'
+        && copy.state.ranks >= 30 && copy.state.active) > 0
+  immunity.toughness:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @effects.immunity && copy.state.covers == 'toughness'
+        && copy.state.ranks >= 80 && copy.state.active) > 0
+  immunity.entrapment:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @effects.immunity && copy.state.covers == 'entrapment'
+        && copy.state.ranks >= 5 && copy.state.active) > 0
 
 effects:
   - target: defenses.toughness
@@ -182,6 +222,10 @@ contentTypes:
       # A weapon that grabs or trips well (a whip): Improved Grab, Improved Trip while carried.
       grantsGrab: { type: boolean, default: false }
       grantsTrip: { type: boolean, default: false }
+      # Improved Hold (a whip): −5 to escape the wielder's holds.
+      grantsHold: { type: boolean, default: false }
+      # Reach ranks (Reach, flat 1 point a rank): the close weapon reaches 5 feet more a rank.
+      deviceReach: { type: integer, default: 0, min: 0 }
       accessories: { type: integer, default: 0, min: 0 }
       # Damaging Equipment: −1 to checks with the item each time it is damaged, until repaired.
       damage: { type: integer, default: 0, min: 0 }
@@ -213,6 +257,8 @@ contentTypes:
             : (item.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill))
               + 2 * (item.accurate + (self.laserSight ? 1 : 0)) - self.damage
       threat: { type: integer, formula: 'min(20, attack.threat - (20 - item.critical))' }
+      # Its close reach in feet: 5, and 5 more a rank of Reach.
+      reachFeet: { type: integer, formula: "item.range == 'close' ? 5 + 5 * self.deviceReach : 0" }
       cost:
         type: integer
         formula: >-

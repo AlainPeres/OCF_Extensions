@@ -130,5 +130,6 @@ fields:
   gearMultiattack: []
   gearPenetrating: []
   gearGrabTrip: []
+  gearReach: []
   points: 115
   adjustment: 0

@@ -51,6 +51,11 @@ effects.healing.name: Healing
 effects.illusion.name: Illusion
 effects.immortality.name: Immortality
 effects.immunity.name: Immunity
+effects.immunity.state.covers.values.other.name: Something else (noted)
+effects.immunity.state.covers.values.fortitude.name: All Fortitude effects
+effects.immunity.state.covers.values.will.name: All Will effects
+effects.immunity.state.covers.values.toughness.name: All Toughness effects
+effects.immunity.state.covers.values.entrapment.name: Entrapment (grabs, snares, bonds)
 effects.insubstantial.name: Insubstantial
 effects.leaping.name: Leaping
 effects.luck-control.name: Luck Control

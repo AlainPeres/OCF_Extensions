@@ -6,3 +6,13 @@ fields:
   range: personal
   duration: permanent
   costMin: 1
+state:
+  covers:
+    type: enum
+    values:
+      - other
+      - fortitude
+      - will
+      - toughness
+      - entrapment
+    default: other

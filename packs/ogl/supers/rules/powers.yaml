@@ -91,6 +91,10 @@ contentTypes:
               + 2 * (has(self.accurate) ? self.accurate : 0) - 2 * (has(self.inaccurate) ? self.inaccurate : 0)
       # The lowest roll that threatens a critical hit (Improved Critical).
       threat: { type: integer, formula: attack.threat }
+      # A close effect's reach in feet: 5, and 5 more a rank of Reach.
+      reachFeet:
+        type: integer
+        formula: "item.range == 'close' ? 5 + 5 * (has(self.reach) ? self.reach : 0) : 0"
 
     actions:
       - use: toggle-power

@@ -61,6 +61,12 @@ fields:
       countCopies(copy.item == @advantages.improved-grab
         || copy.item == @advantages.grabbing-finesse
         || (copy.type == 'gear' && copy.state.worn && copy.state.grantsGrab)) > 0
+  # Improved Hold (the advantage, or a weapon that gives it): −5 to escape your holds.
+  combat.holdImproved:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @advantages.improved-hold
+        || (copy.type == 'gear' && copy.state.worn && copy.state.grantsHold)) > 0
 
 actions:
   # Grab: a close attack against the target's Parry; on a hit the target resists your Strength
@@ -132,6 +138,7 @@ actions:
           resistance: steps.resist.total
           dc: flags.rank + 10
           degrees: flags.failures
+          improvedHold: combat.holdImproved
 
   # Letting go of a hold (a free action).
   - id: release
@@ -152,8 +159,13 @@ actions:
     params:
       rank: { type: integer, min: 0 }
       bonus: { type: integer, default: 0 }
-    results: [resisted, restrained, bound]
+    results: [resisted, restrained, bound, immune]
     steps:
+      # Immune to entrapment (Immunity 5): the grab fails.
+      - id: immune
+        kind: outcome
+        when: immunity.entrapment
+        result: "'immune'"
       - id: check
         kind: roll
         tags: [d20, check, resistance]
@@ -195,6 +207,16 @@ actions:
       bonus: { type: integer, default: 0 }
     results: [escaped, held]
     steps:
+      - id: immune
+        kind: changes
+        when: immunity.entrapment
+        changes:
+          - { type: set, field: conditions.restrained, value: false }
+          - { type: set, field: conditions.bound, value: false }
+      - id: freed
+        kind: outcome
+        when: immunity.entrapment
+        result: "'escaped'"
       - id: check
         kind: roll
         tags: [d20, check, skill]

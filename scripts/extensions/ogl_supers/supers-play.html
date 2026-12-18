@@ -247,6 +247,9 @@
           <div class="stats" id="defenses"></div>
           <div class="row">
             <label class="inline">DC <input type="number" id="kDc" /></label>
+            <label class="inline" title="Against an Impervious defense: the effect's rank"
+              >effect rank <input type="number" id="kRank" min="0" style="width: 3em"
+            /></label>
             <label class="inline">Bonus <input type="number" id="kBonus" value="0" /></label>
             <label class="inline"><input type="checkbox" id="kRoutine" /> routine</label>
             <label class="inline"
@@ -352,6 +355,7 @@
               >Penetrating
               <input type="number" id="dPenetrating" min="0" value="0" style="width: 3em"
             /></label>
+            <label class="inline"><input type="checkbox" id="dImmune" /> immune</label>
             <button id="btnResist" class="primary">Resist damage</button>
           </div>
           <div class="row">
@@ -365,6 +369,11 @@
             <select id="fSecond"></select>
             <select id="fThird"></select>
             <label class="inline"><input type="checkbox" id="fOngoing" /> ongoing</label>
+            <label class="inline"
+              >Penetrating
+              <input type="number" id="fPenetrating" min="0" value="0" style="width: 3em"
+            /></label>
+            <label class="inline"><input type="checkbox" id="fImmune" /> immune</label>
             <button id="btnAffliction">Resist affliction</button>
           </div>
           <h3>Turn</h3>
@@ -631,6 +640,28 @@
           `<div ${data ? `data-defense="${data}" style="cursor:pointer"` : ''}><small>${esc(label)}</small><b>${esc(value)}</b></div>`;
         $('defenses').innerHTML = [
           ...DEFENSES.map((d) => stat(cap(d), val(`defenses.${d}`), d)),
+          ...(() => {
+            const imp = [
+              ['defenses.impervious', 'Toughness'],
+              ['defenses.imperviousDodge', 'Dodge'],
+              ['defenses.imperviousFortitude', 'Fortitude'],
+              ['defenses.imperviousWill', 'Will'],
+            ]
+              .filter(([k]) => Number(f[k]?.value) > 0)
+              .map(([k, l]) => `${l} ${f[k].value}`);
+            const imm = [
+              ['immunity.fortitude', 'Fortitude effects'],
+              ['immunity.will', 'Will effects'],
+              ['immunity.toughness', 'Toughness effects'],
+              ['immunity.entrapment', 'entrapment'],
+            ]
+              .filter(([k]) => String(f[k]?.value) === 'true')
+              .map(([, l]) => l);
+            return [
+              ...(imp.length ? [stat('Impervious', imp.join(', '))] : []),
+              ...(imm.length ? [stat('Immune to', imm.join(', '))] : []),
+            ];
+          })(),
           stat('Initiative', val('initiative')),
           stat('Close / ranged', `${val('attack.close')} / ${val('attack.ranged')}`),
           stat('Unarmed damage', val('damage.unarmed')),
@@ -648,6 +679,7 @@
                 run('resistance-check', {
                   defense: d.dataset.defense,
                   ...(num('kDc') !== undefined ? { dc: num('kDc') } : {}),
+                  ...(num('kRank') !== undefined ? { rank: num('kRank') } : {}),
                   bonus: num('kBonus') ?? 0,
                   gearBonus: $('kGear').checked,
                 })),
@@ -731,7 +763,7 @@
           const acts = actionsOf(v, c.id).map((a) => local(a.id));
           if (!acts.includes('attack')) continue;
           rows.push(
-            `<tr><td>${esc(c.label)}</td><td class="num">${esc(computed(c, 'attackBonus') ?? '')}</td><td class="num">${esc(computed(c, 'rank') ?? '')} (DC ${esc(computed(c, 'dc') ?? '')})</td><td class="num"><button class="small primary" data-attack="${esc(c.id)}">Attack</button></td></tr>`,
+            `<tr><td>${esc(c.label)}</td><td class="num">${esc(computed(c, 'attackBonus') ?? '')}</td><td class="num">${esc(computed(c, 'rank') ?? '')} (DC ${esc(computed(c, 'dc') ?? '')})${Number(computed(c, 'reachFeet')) > 5 ? ` <span class="muted">reach ${esc(computed(c, 'reachFeet'))} ft</span>` : ''}</td><td class="num"><button class="small primary" data-attack="${esc(c.id)}">Attack</button></td></tr>`,
           );
         }
         $('attacks').innerHTML =
@@ -779,7 +811,7 @@
                   <div class="row" style="margin-top:2px">${powerSettings(c, st, it, powers)}</div>
                   <div class="row" style="margin-top:2px"><select data-modsel="${esc(c.id)}" style="max-width:160px"><option value="">extra or flaw…</option>${mods.map(([id, m]) => `<option value="${esc(id)}">${esc(m.name)} (${m.tags.includes('extra') ? 'extra' : 'flaw'})</option>`).join('')}</select></div></td>
                   <td class="num"><input type="number" min="1" data-ranks="${esc(c.id)}" value="${esc(st.ranks ?? '')}" style="width:4em"></td>
-                  <td class="num">${esc(computed(c, 'rank') ?? '')}${Number(computed(c, 'dc')) > 0 ? `, DC ${esc(computed(c, 'dc'))}` : ''}</td>
+                  <td class="num">${esc(computed(c, 'rank') ?? '')}${Number(computed(c, 'dc')) > 0 ? `, DC ${esc(computed(c, 'dc'))}` : ''}${Number(computed(c, 'reachFeet')) > 5 ? `, reach ${esc(computed(c, 'reachFeet'))} ft` : ''}</td>
                   <td class="num">${onOff} ${acts.includes('effect-check') ? `<button class="small" data-check="${esc(c.id)}">Effect check</button>` : ''} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
               })
               .join('')
@@ -1057,7 +1089,7 @@
                         })
                         .join(
                           ' ',
-                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label> <label class="inline">Penetrating <input type="number" min="0" style="width:3em" data-snum="devicePenetrating" data-entry="${esc(c.id)}" value="${esc(st.devicePenetrating ?? 0)}"></label> <label class="inline"><input type="checkbox" data-sbool="grantsGrab" data-entry="${esc(c.id)}" ${st.grantsGrab ? 'checked' : ''}> Improved Grab</label> <label class="inline"><input type="checkbox" data-sbool="grantsTrip" data-entry="${esc(c.id)}" ${st.grantsTrip ? 'checked' : ''}> Improved Trip</label>` : ''}`
+                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label> <label class="inline">Penetrating <input type="number" min="0" style="width:3em" data-snum="devicePenetrating" data-entry="${esc(c.id)}" value="${esc(st.devicePenetrating ?? 0)}"></label> <label class="inline"><input type="checkbox" data-sbool="grantsGrab" data-entry="${esc(c.id)}" ${st.grantsGrab ? 'checked' : ''}> Improved Grab</label> <label class="inline"><input type="checkbox" data-sbool="grantsTrip" data-entry="${esc(c.id)}" ${st.grantsTrip ? 'checked' : ''}> Improved Trip</label> <label class="inline"><input type="checkbox" data-sbool="grantsHold" data-entry="${esc(c.id)}" ${st.grantsHold ? 'checked' : ''}> Improved Hold</label>${it.range === 'close' ? ` <label class="inline">Reach <input type="number" min="0" style="width:3em" data-snum="deviceReach" data-entry="${esc(c.id)}" value="${esc(st.deviceReach ?? 0)}"></label>` : ''}` : ''}`
                     : '';
                 // A weapon's accessories: a laser sight (Accurate 1), a targeting scope (Improved Aim).
                 const accessories =
@@ -1313,6 +1345,7 @@
           minion: $('dMinion').checked,
           dcIncrease: Math.max(0, num('dIncrease') ?? 0),
           penetrating: Math.max(0, num('dPenetrating') ?? 0),
+          immune: $('dImmune').checked,
           bonus: num('kBonus') ?? 0,
         });
       $('btnAffliction').onclick = () =>
@@ -1323,6 +1356,8 @@
           ...($('fSecond').value ? { second: $('fSecond').value } : {}),
           ...($('fThird').value ? { third: $('fThird').value } : {}),
           ongoing: $('fOngoing').checked,
+          penetrating: Math.max(0, num('fPenetrating') ?? 0),
+          immune: $('fImmune').checked,
           bonus: num('kBonus') ?? 0,
         });
       $('btnRecover').onclick = () => run('recover');

@@ -375,9 +375,16 @@ actions:
       # (then resisted at the Penetrating rank). A volley doesn't pierce Impervious.
       dcIncrease: { type: integer, default: 0, min: 0 }
       penetrating: { type: integer, default: 0, min: 0 }
+      # Immune to this damage (Immunity to its descriptor); Immunity to all Toughness effects
+      # applies by itself.
+      immune: { type: boolean, default: false }
       bonus: { type: integer, default: 0 }
-    results: [unhurt, bruised, dazed, staggered, incapacitated, dying, dead, ignored]
+    results: [unhurt, bruised, dazed, staggered, incapacitated, dying, dead, ignored, immune]
     steps:
+      - id: immune
+        kind: outcome
+        when: params.immune || immunity.toughness
+        result: "'immune'"
       - id: impervious
         kind: outcome
         when: >-
@@ -459,9 +466,36 @@ actions:
       third: { type: id, of: field, where: "'condition' in item.tags", optional: true }
       ongoing: { type: boolean, default: false }
       minion: { type: boolean, default: false }
+      # Penetrating ranks, against an Impervious defense (an Enhanced Defense with Impervious): a
+      # rank up to half of it has no effect, unless Penetrating.
+      penetrating: { type: integer, default: 0, min: 0 }
+      # Immune to this effect (Immunity to its descriptor); Immunity to all Fortitude or Will
+      # effects applies by itself.
+      immune: { type: boolean, default: false }
       bonus: { type: integer, default: 0 }
-    results: [resisted, first, second, third, shaken-off, still-affected]
+    results: [resisted, first, second, third, shaken-off, still-affected, immune, ignored]
     steps:
+      - id: immune
+        kind: outcome
+        when: >-
+          params.immune || (params.defense == 'fortitude' && immunity.fortitude)
+            || (params.defense == 'will' && immunity.will)
+        result: "'immune'"
+      - id: shield
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              impervious: >-
+                params.defense == 'dodge' ? defenses.imperviousDodge
+                  : params.defense == 'fortitude' ? defenses.imperviousFortitude : defenses.imperviousWill
+      - id: ignored
+        kind: outcome
+        when: >-
+          flags.impervious > 0 && params.penetrating == 0
+            && params.rank <= floor((flags.impervious + 1) / 2)
+        result: "'ignored'"
+        data: { impervious: flags.impervious }
       - id: check
         kind: roll
         tags: [d20, check, resistance]
@@ -476,7 +510,10 @@ actions:
         cases:
           - when: true
             flags:
-              dc: 'params.rank + 10 + (params.critical ? 5 : 0)'
+              dc: >-
+                (flags.impervious > 0 && params.rank <= floor((flags.impervious + 1) / 2)
+                  ? min(params.rank, params.penetrating) : params.rank)
+                  + 10 + (params.critical ? 5 : 0)
       - id: degree
         kind: branch
         cases:

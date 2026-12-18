@@ -95,7 +95,7 @@ fields:
     - ''
   powerTraits:
     - ''
-    - ''
+    - fortitude
     - ''
     - ''
   powerStrength:
@@ -116,5 +116,6 @@ fields:
   gearMultiattack: []
   gearPenetrating: []
   gearGrabTrip: []
+  gearReach: []
   points: 150
   adjustment: 0

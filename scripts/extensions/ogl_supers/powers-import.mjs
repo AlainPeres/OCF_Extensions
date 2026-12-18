@@ -160,6 +160,18 @@ const own = {
       },
     ],
   },
+  // Immunity (Immunity): what it covers. A broad immunity makes its resistance checks succeed
+  // (rules/combat.yaml): all Fortitude or Will effects (30 ranks), all Toughness effects (80),
+  // entrapment (grabs, snares and bonds, 5); another (a descriptor, an environment) is noted.
+  immunity: {
+    state: {
+      covers: {
+        type: 'enum',
+        values: ['other', 'fortitude', 'will', 'toughness', 'entrapment'],
+        default: 'other',
+      },
+    },
+  },
   'enhanced-skill': {
     state: {
       skill: {
@@ -260,6 +272,13 @@ for (const v of [
   'vehicles',
 ])
   valueNames[v] = v[0].toUpperCase() + v.slice(1);
+Object.assign(valueNames, {
+  'immunity.other': 'Something else (noted)',
+  'immunity.fortitude': 'All Fortitude effects',
+  'immunity.will': 'All Will effects',
+  'immunity.toughness': 'All Toughness effects',
+  'immunity.entrapment': 'Entrapment (grabs, snares, bonds)',
+});
 function add(target, value) {
   return { target, op: 'add', value, when: 'self.active' };
 }
@@ -498,7 +517,8 @@ for (const e of all) {
   names[`effects.${e.id}.name`] = e.name;
   for (const [key, decl] of Object.entries(own[e.id]?.state ?? {}))
     for (const v of decl.values ?? [])
-      names[`effects.${e.id}.state.${key}.values.${v}.name`] = valueNames[v];
+      names[`effects.${e.id}.state.${key}.values.${v}.name`] =
+        valueNames[`${e.id}.${v}`] ?? valueNames[v];
 }
 const stateKeys = { perRank: [], flat: [], alternate: [], removable: [] };
 for (const m of mods) {

@@ -182,3 +182,11 @@ display:
     equipment.mecha: { hidden: true }
     defenses.protectionPowers: { hidden: true }
     defenses.impervious: { hidden: true }
+    defenses.imperviousDodge: { hidden: true }
+    defenses.imperviousFortitude: { hidden: true }
+    defenses.imperviousWill: { hidden: true }
+    immunity.fortitude: { hidden: true }
+    immunity.will: { hidden: true }
+    immunity.toughness: { hidden: true }
+    immunity.entrapment: { hidden: true }
+    combat.holdImproved: { hidden: true }

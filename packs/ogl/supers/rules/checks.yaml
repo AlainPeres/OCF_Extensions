@@ -156,8 +156,38 @@ actions:
       bonus: { type: integer, default: 0 }
       # An item's equipment bonus to resist (flash goggles against a bright light's Dazzle).
       gearBonus: { type: boolean, default: false }
-    results: [rolled, success, failure, no-defense]
+      # The effect's rank and Penetrating ranks, against an Impervious defense: a rank up to half
+      # of it has no effect, unless Penetrating (then resisted at the Penetrating rank).
+      rank: { type: integer, optional: true, min: 0 }
+      penetrating: { type: integer, default: 0, min: 0 }
+      # Immune to this effect (Immunity to its descriptor). A broad Immunity applies by itself.
+      immune: { type: boolean, default: false }
+    results: [rolled, success, failure, no-defense, immune, ignored]
     steps:
+      - id: immune
+        kind: outcome
+        when: >-
+          params.immune || (params.defense == 'fortitude' && immunity.fortitude)
+            || (params.defense == 'will' && immunity.will)
+            || (params.defense == 'toughness' && immunity.toughness)
+        result: "'immune'"
+      - id: shield
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              impervious: >-
+                params.defense == 'dodge' ? defenses.imperviousDodge
+                  : params.defense == 'fortitude' ? defenses.imperviousFortitude
+                  : params.defense == 'will' ? defenses.imperviousWill
+                  : params.defense == 'toughness' ? defenses.impervious : 0
+      - id: ignored
+        kind: outcome
+        when: >-
+          has(params.rank) && flags.impervious > 0 && params.penetrating == 0
+            && params.rank <= floor((flags.impervious + 1) / 2)
+        result: "'ignored'"
+        data: { impervious: flags.impervious }
       - id: none
         kind: outcome
         when: >-
@@ -183,7 +213,11 @@ actions:
         cases:
           - when: true
             flags:
-              dc: 'has(params.dc) ? params.dc : 0'
+              dc: >-
+                !has(params.dc) ? 0
+                  : has(params.rank) && flags.impervious > 0 && params.rank <= floor((flags.impervious + 1) / 2)
+                    ? params.dc - params.rank + min(params.rank, params.penetrating)
+                  : params.dc
               natural: 'steps.check.faces[0]'
       - id: degree
         kind: branch

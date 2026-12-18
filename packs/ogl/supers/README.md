@@ -73,6 +73,9 @@ characters:
   Impervious Toughness and Penetrating, partial modifiers, Improved Aim (and a targeting scope),
   a weapon's Improved Grab and Trip, Burrowing and Leaping ranks, a mecha dazed at two degrees of
   damage and its weapons lock.
+- Impervious on Dodge, Fortitude and Will (an Enhanced Defense with Impervious), the broad
+  immunities (all Fortitude, Will or Toughness effects, entrapment), a close effect's reach in
+  feet (Reach), Improved Hold in a grab's result.
 
 Not yet modelled: the effects' own modifiers (as generic extras, flaws and flat points), an Alternate Effect's cost against an array priced as a whole; delaying, readying and the initiative order (left to the table); the gear's
 and features' effects beyond their numbers, a chase's obstacles; the effects of a custom

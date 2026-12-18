@@ -123,5 +123,10 @@ fields:
     - 0
     - 0
     - 0
+  gearReach:
+    - 0
+    - 0
+    - 0
+    - 0
   points: 60
   adjustment: 0

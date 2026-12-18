@@ -133,7 +133,7 @@ const BLOCKS: Block[] = [
     adv: [['eidetic-memory'], ['ranged-attack', 5]],
     pw: [
       { e: 'protection', r: 11, n: 'Armored', flat: 6 },
-      { e: 'immunity', r: 30, n: 'Unliving' },
+      { e: 'immunity', r: 30, n: 'Unliving', t: 'fortitude' },
       { e: 'blast', r: 10, n: 'Elemental' },
     ],
   },
@@ -593,7 +593,7 @@ const BLOCKS: Block[] = [
     pw: [
       { e: 'protection', r: 12, n: 'Armor', m: ['impervious'] },
       { e: 'growth', r: 16, n: 'Giant', m: ['permanent', 'innate'] },
-      { e: 'immunity', r: 30, n: 'Robot' },
+      { e: 'immunity', r: 30, n: 'Robot', t: 'fortitude' },
     ],
   },
   {
@@ -609,7 +609,7 @@ const BLOCKS: Block[] = [
     adv: [],
     pw: [
       { e: 'protection', r: 10, n: 'Armor', flat: 6 },
-      { e: 'immunity', r: 30, n: 'Robot' },
+      { e: 'immunity', r: 30, n: 'Robot', t: 'fortitude' },
     ],
   },
   {
@@ -623,7 +623,7 @@ const BLOCKS: Block[] = [
     sk: {},
     adv: [],
     pw: [
-      { e: 'immunity', r: 30, n: 'Undead' },
+      { e: 'immunity', r: 30, n: 'Undead', t: 'fortitude' },
       { e: 'protection', r: 3, n: 'Undead: Protection' },
     ],
   },
@@ -678,7 +678,7 @@ const BLOCKS: Block[] = [
         ],
       },
       ...(t.gun === 5 ? [{ e: 'blast', r: 6, n: 'Rocket-Propelled Grenade', m: ['area'] }] : []),
-      { e: 'immunity', r: 30, n: 'Immunity to Fortitude' },
+      { e: 'immunity', r: 30, n: 'Immunity to Fortitude', t: 'fortitude' },
       { e: 'senses', r: 6, n: 'Senses' },
       { e: 'shrinking', r: 6, n: 'Small', m: ['permanent', 'innate'] },
       { e: 'protection', r: t.armor, n: 'Durable Plating' },
@@ -1360,6 +1360,7 @@ variant('weapon-master', 'weapon-master-whip', 'Weapon Master (Whip)', (b) => {
       rank: 4,
       multi: true,
       grabTrip: true,
+      reach: 3,
     },
   ];
 });
@@ -1444,6 +1445,7 @@ function lists(b: Block, abilities: number[], defenses: number[], skills: number
     gearMultiattack: (b.gear ?? []).map((g) => (isDevice(g) && g.multi ? 1 : 0)),
     gearPenetrating: (b.gear ?? []).map((g) => (isDevice(g) ? (g.penetrating ?? 0) : 0)),
     gearGrabTrip: (b.gear ?? []).map((g) => (isDevice(g) && g.grabTrip ? 1 : 0)),
+    gearReach: (b.gear ?? []).map((g) => (isDevice(g) ? (g.reach ?? 0) : 0)),
   };
 }
 
@@ -1457,8 +1459,10 @@ type Device = {
   rank?: number;
   multi?: true;
   penetrating?: number;
-  /** A weapon that gives Improved Grab and Improved Trip (a whip). */
+  /** A weapon that gives Improved Grab, Improved Hold and Improved Trip (a whip). */
   grabTrip?: true;
+  /** Reach ranks of a close weapon (a whip's 3). */
+  reach?: number;
 };
 function isDevice(g: unknown): g is Device {
   return typeof g === 'object' && g !== null && !Array.isArray(g);
@@ -1524,6 +1528,7 @@ function sheet(b: Block, L: Any, points: number, adjustment: number) {
         'enhanced-defense': 'defense',
         'enhanced-skill': 'skill',
         'enhanced-advantage': 'advantage',
+        immunity: 'covers',
       }[p.e];
       if (key) state[key] = p.t;
     }
