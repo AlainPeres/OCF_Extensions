@@ -2831,7 +2831,7 @@ and tags. It lists the characters of `examples/characters/` that use `ogl-supers
 `extensions/`.
 
 - **Create** (`supers-create.html`): a new hero, then the guided, random or ready-made start (the
-  45 archetypes and their options, constructs and sample characters); each pause as a form (power level, abilities,
+  49 archetypes and their options, constructs and sample characters); each pause as a form (power level, abilities,
   defenses, skills, powers, advantages…), the recommended choice marked, "Recommended for the
   rest" taking it and every later one. The identity (name, real name, origin, motivation, the
   specialties of Close Combat, Ranged Combat and Expertise, complications, description) as fields.
@@ -2895,25 +2895,43 @@ rank, extras, flaws, flat points, descriptors and its effect's own: Strength-bas
 of an Enhanced Trait). Driven in Edge without a script error: the daggers' rank 2 → 3 (DC 21),
 Crippling Strike made an alternate of Blocking, an extra rank, a Perception check with the box.
 
+**Alternate Effects, Alternate Form, Multiattack, movement, a mecha's daze.** An Alternate
+Effect costs at most its array's primary (the power named as its array): `limits.alternates`
+counts the others (each effect copy's `effects`, written into rules/powers.yaml by
+powers-import.mjs) and the `alternate-effect-cost` constraint holds them, while
+`limits.checkAlternates` is on (the ready-made starts turn it off: the book prices the Psychic's,
+Earth Controller's, Pyrokinetic's and Witch's arrays as a whole). On Play, naming the array also
+adds or removes the Alternate Effect modifier, so its cost drops to 1 (Weapon Master: powers
+10 → 6 and back). An Alternate Form is the powers sharing a `form` name, assumed or left together
+(`assume-form`), an Activation flaw on one of them for its action. Multiattack against a single
+target (an attack option, for a Multiattack power, weapon or custom device): DC +2 at two degrees,
++5 at three or more (1,000 dagger attacks: DC 20, 22 and 25 as expected). Burrowing (rank − 5) and
+Leaping (distance rank, rank − 2) join the speeds. A mecha takes damage as a character does: dazed
+at two degrees (until `mecha-turn-end`; 400 hits at rank 10 on the STAU: 128 unhurt, 87 damaged,
+90 dazed, 95 staggered). The Weapon Master's daggers are a melee and a thrown copy (Multiattack,
+the thrown one's points in the first's), and its other options are starts (Bow, Gun, Sword,
+Motorcycle): 49 starts finish.
+
 ### Not yet modelled
 
 Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
-points); an Alternate Effect's cost against its primary's (not checked); Alternate Form; the
-numbers of the other effects (burrowing and leaping, senses, immunities…); delaying, readying,
+points); an Alternate Effect's cost against an array priced as a whole (the check compares it with
+the one power named as its array; the ready-made starts turn it off, their blocks pricing some
+arrays as a whole); the numbers of the other effects (senses, immunities…); delaying, readying,
 the initiative order and an Indirect attack's surprise (left to the table; a surprised target is
 "vulnerable" on the attack); Set-Up (a feint's or demoralizing's benefit passed to allies, noted);
-dragging a grabbed target;
-the advantages' effects beyond their points and the numbers above; equipment's effects beyond
-the numbers above (the general items' Features, a weapon's Improved Grab or Reach, a scope's
-Improved Aim, stun ammo, a custom device's effects beyond its points, Protection and rank: a
-utility belt's array, a grapple gun's swinging, the daggers' Multiattack and throw), a chase's
-obstacles and the GM's other chase maneuvers, a feature's effect beyond its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
+dragging a grabbed target; Multiattack against several targets or as covering fire (the single
+target's DC is applied); the advantages' effects beyond their points and the numbers above;
+equipment's effects beyond the numbers above (the general items' Features, a weapon's Improved
+Grab or Reach, a scope's Improved Aim, stun ammo, a custom device's effects beyond its points,
+Protection, rank and Multiattack: a utility belt's array, a grapple gun's swinging, a sword's
+Penetrating), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
+its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
 a mecha's powers beyond its main weapon (as `powers` points), morphing and composite mecha (the
-Combine rank shown), the weapons lock, a mecha's dazed result; the options that are only a
-choice of descriptor or of specialty (the Energy Controller's energy, the Weapon Master's other
-weapons: daggers are given), the Gimmick option (a 10-point device of powers); the Duplicator's
-and the Mob Boss's minions; the Craftsman (advantages outside the SRD) and the slime creature
-(defenses beyond its power level).
+Combine rank shown), the weapons lock; the options that are only a choice of descriptor (the
+Energy Controller's energy), the Weapon Master's whip, the Gimmick option (a 10-point device of
+powers the player picks); the Duplicator's and the Mob Boss's minions; the Craftsman (advantages
+outside the SRD) and the slime creature (defenses beyond its power level).
 
 ## The universal tools
 
