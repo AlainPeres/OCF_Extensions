@@ -370,7 +370,7 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
 | `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
 | `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
-| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lots 1–2: core, 74 advantages, 63 powers, 69 extras and flaws)                  |
+| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lots 1–3: core, 74 advantages, 63 powers, 69 modifiers, combat)                 |
 | `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                              |
 | `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                             |
 | `scripts/extensions/ogl_supers/powers-import.mjs`              | The SRD into the pack: effects, sample powers, extras and flaws, the cost formulas                     |
@@ -2554,7 +2554,7 @@ descriptions: the site also shows a CC BY-SA badge, a question left open.
 
 The rules come in six lots: (1) the core, (2) powers, extras and flaws, (3) combat, conditions,
 extra effort and Victory Points, (4) equipment, vehicles and headquarters, (5) archetypes and NPCs
-as ready starts, (6) the sheet. Lots 1 and 2 are done:
+as ready starts, (6) the sheet. Lots 1 to 3 are done:
 
 - **Points** (`rules/core.yaml`): the power level, 15 starting points a level, points earned,
   spent on abilities (2 a rank; an absent ability gives 10 back), defenses (1 a rank), skills (1
@@ -2612,7 +2612,40 @@ as ready starts, (6) the sheet. Lots 1 and 2 are done:
   graded. The attack and effect limit counts attack powers (twice the rank for a perception one),
   and a power's ranks stay within its maximum.
 
-Tested in the engine: both starts (96 points for the guided one, about 150 with three powers for
+- **Conditions** (`rules/combat.yaml`): the 29 of the SRD as flags (`conditions.*`); the combined
+  ones count as the basic ones they hold (`status.*`, hidden): defenseless (active defenses 0)
+  and vulnerable (halved, rounded up) on `defenses.dodgeActive` and `parryActive` and their
+  defense classes (10 more), impaired −2 and disabled −5 on every roll tagged `check`.
+- **Attacks**: `attack`, on an attack power (its attack bonus, its DC), and `unarmed-attack`
+  (Fighting or Close Combat, Strength damage), against the target's defense given as a
+  number: a natural 1 misses, a natural 20 hits, a threat (20, less a rank of Improved Critical
+  each: `attack.threat`) that beats the defense class is a critical hit, its DC 5 more. The
+  maneuvers (Accurate, All-Out, Defensive, Power, 1 or 2 points; All-Out and Defensive shift the
+  active defenses until the next turn), range (medium −2, long −5), cover and concealment (−2,
+  −5), aim (`aim`: +5 close, +2 ranged, vulnerable meanwhile), charge (−2), a prone target or
+  attacker. A perception power hits with no check.
+- **Resistance**: `resist-damage` (Toughness less `damage.penalty` against rank + 15): one degree
+  of failure −1 to further checks, two dazed, three staggered (staggered again: incapacitated and
+  prone), four incapacitated; incapacitated already, dying; dying already, dead; a minion takes
+  the worst. `resist-affliction`: Dodge, Fortitude or Will against rank + 10, the attacker's
+  three conditions at one, two and three degrees; ongoing, resisted again at the end of the turn,
+  a success removes them.
+- **Recovery**: `recover` (once a conflict: the worst damage or fatigue condition, +2 active
+  defenses until the next turn), `recover-condition` (a minute of rest), `dying-check`
+  (Fortitude DC 15: two degrees of success stabilize, three degrees of failure in all kill),
+  `end-conflict`, `clear-conditions`.
+- **Extra effort** (`extra-effort`, once a turn): its benefit (Strength or speed +1 until the
+  next turn; the others told in the roll's bonus); `start-turn` brings the fatigue (fatigued,
+  exhausted, incapacitated) unless a Victory Point is spent, and ends what lasted a turn.
+- **Victory Points** (`spend-victory`): improve a roll (a new d20, 1 to 10 counting 10 more),
+  recover (dazed, fatigued or stunned removed, exhausted to fatigued), the other uses noted.
+
+Tested in the engine: Blast 8 against defense 8 with Improved Critical 2 (34 % hits, 15 %
+critical in 500 attacks, as expected), a Power Attack's DC, Toughness 4 against DC 23 (the
+degrees as expected in 400 checks), a hero hit until dead, Recover then rest, an Affliction to
+three degrees then shaken off, the impaired penalty, extra effort's Strength and fatigue (and a
+Victory Point against it), an improved roll, the dying check; and for the earlier lots, both
+starts (96 points for the guided one, about 150 with three powers for
 the random one, no issue), nine power costs (Blast 10: 20; Damage 8 Accurate 2 with Increased
 Range: 18; Protection 6 Limited: 3; Flight 10 Removable: 16; an Alternate Effect: 1…), the trait
 changes of Protection, Growth and Enhanced Trait on and off, the degrees (Perception 6 against
@@ -2623,8 +2656,9 @@ and each constraint on a hero over the limits.
 
 Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
 points); an Alternate Effect's cost against its primary's (not checked); Alternate Form; the
-numbers of the other effects (movement speeds, senses, immunities…); combat, damage, conditions
-and extra effort; the use of Victory Points;
+numbers of the other effects (movement speeds, senses, immunities…); grabs, trips, disarms,
+smashes, feints and the other combat actions beyond the attack (resolved with the checks); team
+attacks; speed ranks (hindered and immobile, extra effort's speed);
 the advantages' effects beyond their points and the numbers above; equipment, vehicles and
 headquarters; archetypes and NPCs; a sheet of its own (the universal sheet opens the pack).
 
