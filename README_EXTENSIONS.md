@@ -2530,27 +2530,53 @@ the random treasure tables are left out.
       evasion, devotion, multiattack and improved evasion;
     - Play: the powers in a table (left today, Use, Choose) and the companion's block (its kind
       picked, its numbers).
+13. Monsters and the last numbers (done):
+    - the simple templates (`rules/monsters.yaml`, `creature.template`, their rebuild rules):
+      advanced, celestial and fiendish (darkvision, resistances and DR by Hit Dice, SR of the new
+      CR + 5, smite 1/day: + Charisma to hit, + Hit Dice to damage), giant and young (a size up
+      or down, abilities, natural armor, natural attacks' dice a step up or down);
+    - `advance-creature`: racial Hit Dice added (the type's levels, skill ranks, the average hit
+      points of its Hit Die) and size categories gained (Table 14's abilities and natural
+      armor); the new CR from the hit points added (Table 13) and the template's, and its XP;
+    - the universal monster rules with numbers: fast healing and regeneration (`creature-turn`;
+      regeneration keeps the creature alive until its weakness stops it), ferocity; 158 special
+      attacks of 141 creatures (constrict, trample, rend, breath weapon, frightful presence, burn,
+      powerful charge, rake, swallow whole, energy drain, stench, distraction, poison, gaze,
+      paralysis, whirlwind) read from their stat block by
+      `scripts/extensions/ogl-1e/monsters-import.mjs` (run at the end of `bestiary-import.mjs`,
+      which now keeps the hit points line's fast healing or regeneration), each rolled with its
+      DC (`use-creature-ability`);
+    - the animal companion's feats, skill ranks (its skills) and tricks, checked against what
+      it gains;
+    - an intelligent item's spell powers: the spell named, its uses a day (3/day, 1/day, at will),
+      its DC (10 + level + the item's best mental modifier); `item-power`, renewed by `rest`;
+    - the summon monster trap's elemental, the meteor swarm trap's −4 after a hit and the other
+      meteors' 18d6;
+    - the claws' dice (1d4, 1d3 Small, 1d6 from 7th level, + 1d6 energy from 11th) and Fated's
+      luck bonus while flat-footed;
+    - Play: a creature's template, Add Hit Dice…, Start of turn, its special attacks as buttons;
+      the companion's picks; an intelligent item's powers as buttons (their spell in Mind…).
 
 ### Not yet modelled
 
 - Casting in more than one class: the magic tracks one casting class (`casting.class`) in its
   slots, spells known, DCs and concentration; a second one would mean rewriting it.
 - The powers with no number (their effect is in their name only, their description isn't
-  imported); Fated's conditional bonus; the claws' damage dice.
-- The animal companion's feats, skills and tricks picked by the player, its special attacks
-  (text in its attacks), share spells and link; the familiar as a creature of its own (its
-  bonus to the master is modelled).
-- The creatures' special abilities, spell-like abilities and spells (text in their description),
-  templates (advanced, giant, half-dragon…) and monster advancement by Hit Dice.
+  imported).
+- The animal companion's special attacks (text in its attacks), share spells and link; the
+  familiar as a creature of its own (its bonus to the master is modelled).
+- The creatures' special abilities without numbers, spell-like abilities and spells (text in
+  their description); a special attack's effect beyond its dice and DC (grabbed, swallowed,
+  frightened); the acquired and inherited templates (half-dragon, lich…: text); a template's
+  dice step on special attacks; class levels added to a creature.
 - A poison's unconsciousness and other effects with no number.
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
 - A universalist still picks opposition schools (they count for nothing): a choice's condition
   can read only input fields, not the school picked.
-- A cursed item's and an artifact's effects (text); an intelligent item's powers beyond their
-  Ego and price (the spells it casts, its purpose's foes); the "other" powers are entered by
-  hand.
-- A magic trap's summoned monster, the meteor swarm's other meteors.
+- A cursed item's and an artifact's effects (text); an intelligent item's purpose's foes, and
+  its powers that cast no spell (limbs, fly, change shape) beyond their Ego and price; the
+  "other" powers are entered by hand.
 - Beyond 20th level: the SRD gives guidelines only.
 - Left to the game master: a change of alignment, the treasure tables' rolls, movement on the
   grid, the weather's rolls, the chase's terrain.
