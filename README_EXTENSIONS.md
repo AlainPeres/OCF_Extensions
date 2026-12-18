@@ -2705,6 +2705,32 @@ as ready starts, (6) the sheet. All six are done (the sheet: [below](#the-superh
   control checks; a Minion destroyed 294 times in 400 hits at rank 8; chase tallies won and out;
   Athletics with tools 22.1 on average, makeshift 20.8, none 17.5; in Edge, the box, the share
   and the modifier, a redline, a chase check and a check without tools, without a script error.
+- **Mecha and the sample characters' equipment** (a ninth lot): `rules/mecha.yaml`, a `mecha`
+  bought with equipment points (its point total; `equipmentRanks` the Equipment ranks it needs,
+  `combineRanks` a composite's Combine rank, the total / 15), with its own Strength, Agility,
+  Dexterity, Fighting, Awareness, Dodge, Parry, Toughness, ground speed and flight, and a main
+  weapon (rank, close or ranged, area). `mecha-check`: the pilot's skill ranks with the mecha's
+  ability (Vehicles with its Dexterity, trained only; Acrobatics and Stealth its Agility,
+  Athletics its Strength, Perception its Awareness; or Vehicles for an Agility or Strength
+  skill); `mecha-attack`: its Fighting or Dexterity, the pilot's Close or Ranged Attack ranks and
+  Close or Ranged Combat ranks (or another count), its Strength unarmed, an area weapon without a
+  check; `mecha-effort`: extra effort's stress (impaired −2, disabled −5 and −1 speed rank,
+  immobilized); `object-damage` as a character takes damage (staggered at three degrees, out at
+  four, destroyed after), a minion out at any failure; `repair` at DC 15, DC 25 once staggered.
+  `content/mecha/`: the three sample mecha (`equipment-import.mjs`). The ready-made start now
+  adds the equipment a block lists that the pack has (`gear`, a headquarters with its size steps
+  and Toughness, its features), after creation (three sample characters' weapons go past their
+  power level's limit, as printed); `archetypes-import.ts` adds the Equipment ranks a block
+  lacks for it (the Steel Brawler 1, the Criminal Minion 3, the Duplicator 2, the Hitman 5, the
+  Veteran Officer 5, the Mob Boss 8) and raises a printed total by as many. The Play page lists
+  mecha with their stat line and adds them. Tested in the engine: the Special Tactics Armored Unit
+  (86, 18 Equipment ranks, Combine 6) and the Titan-V (135, 27) on 221 equipment points; its
+  pulse rifle at +14 for a pilot with Ranged Attack 6 and 6 ranks; stress to immobilized (no
+  check then) and a DC 15 repair; the Titan-V's first hit at rank 30 (DC 45): 201 disabled, 75
+  staggered, 12 damaged, 12 unhurt in 300, as a character's degrees give; a staggered repair at
+  DC 25; every start finishing; in Edge, the Mob Boss with his gear and house and a STAU: its
+  attack at +8 (the book's, Ranged Combat 6), a pilot check, stress and damage, without a script
+  error. The weapon's breaking badge now reads the computed value (it showed on every item).
 
 - **Equipment points** (`rules/equipment.yaml`): 5 a rank of the Equipment advantage
   (`equipment.points`), spent on gear, vehicles, headquarters and their features
@@ -2860,10 +2886,12 @@ the advantages' effects beyond their points and the numbers above; equipment's e
 the numbers above (the general items' Features, a weapon's Improved Grab or Reach, a scope's
 Improved Aim, stun ammo), the equipment bonus's stacking (the highest counts: noted), a chase's
 obstacles and the GM's other chase maneuvers, a feature's effect beyond its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
-mecha; the archetypes' other options and stat changes, the sample characters' gear and HQ, the
-Duplicator's and the Mob Boss's minions; the Craftsman (advantages outside the SRD) and the
-slime creature (defenses beyond its power level); Toughness from gear in a block (a costume, a
-vest). On the sheet: a power's array and the stats of its effect (an Affliction's conditions,
+a mecha's powers beyond its main weapon (as `powers` points), morphing and composite mecha (the
+Combine rank shown), the weapons lock, a mecha's dazed result; the archetypes' other options and
+stat changes, the custom devices of a block's equipment (a costume, a grapple gun, a utility
+belt, a weapon master's weapon) and the items the pack lacks (a heavy machine gun, a light
+rocket launcher), the Duplicator's and the Mob Boss's minions; the Craftsman (advantages
+outside the SRD) and the slime creature (defenses beyond its power level). On the sheet: a power's array and the stats of its effect (an Affliction's conditions,
 a Movement's kind…) are shown, not edited (the universal sheet edits any state).
 
 ## The universal tools
