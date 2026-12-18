@@ -370,12 +370,16 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
 | `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
 | `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
-| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lots 1–5: core, advantages, powers, modifiers, combat, equipment, archetypes)   |
+| `packs/ogl/supers/`                                            | The `ogl-supers` pack (core, advantages, powers, modifiers, combat, equipment, archetypes)             |
 | `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                              |
 | `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                             |
 | `scripts/extensions/ogl_supers/powers-import.mjs`              | The SRD into the pack: effects, sample powers, extras and flaws, the cost formulas                     |
 | `scripts/extensions/ogl_supers/equipment-import.mjs`           | The SRD into the pack: gear, vehicles, headquarters and their features                                 |
 | `scripts/extensions/ogl_supers/archetypes-import.ts`           | The SRD's archetypes, constructs and sample characters into the pack, checked in the engine            |
+| `scripts/extensions/ogl_supers/supers.ts` + `.html`            | Open superhero sheet: Create and Play in one page                                                      |
+| `scripts/extensions/ogl_supers/supers-create.html`             | The superhero sheet's Create mode                                                                      |
+| `scripts/extensions/ogl_supers/supers-play.html`               | The superhero sheet's Play mode                                                                        |
+| `scripts/extensions/ogl_supers/supers-lib.ts`                  | The superhero pages' own route: the pack's data (effects, extras and flaws, advantages, gear…)         |
 | `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save           |
 | `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                         |
 
@@ -404,9 +408,10 @@ terminal stops it. `--port N` changes the port, `--no-open` doesn't open the bro
 | Jazz Age (Create and Play)            | 5182 | `node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/jazz.ts` |
 | D100 heroic (Create and Play)         | 5181 | `node --import tsx --conditions @opencharacter/source scripts/extensions/d100-heroic/d100.ts`        |
 | First edition fantasy (Create, Play)  | 5183 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/ogl-1e.ts`           |
+| Open superheroes (Create, Play)       | 5184 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl_supers/supers.ts`       |
 | Universal (any pack, Create and Play) | 5176 | `node --import tsx --conditions @opencharacter/source scripts/extensions/universal.ts`               |
 
-The five can run at once, on their own ports. Two copies of one sheet need `--port` for the
+The six can run at once, on their own ports. Two copies of one sheet need `--port` for the
 second.
 
 ### The command-line tools
@@ -454,7 +459,7 @@ node --import tsx --conditions @opencharacter/source scripts/extensions/ogl_supe
 
 Three ways, all from the repo folder opened in VS Code:
 
-- **F5**: open the tool's `.ts` file (`sagas.ts`, `jazz.ts`, `d100.ts`, `universal.ts`,
+- **F5**: open the tool's `.ts` file (`sagas.ts`, `jazz.ts`, `d100.ts`, `ogl-1e.ts`, `supers.ts`, `universal.ts`,
   `validate-pack.ts`…)
   and press F5. The launch configuration "Exécuter le fichier TS courant (tsx)" runs the open file
   with the command above, in the integrated terminal, and stops at breakpoints. Shift+F5 stops it.
@@ -2560,7 +2565,7 @@ descriptions: the site also shows a CC BY-SA badge, a question left open.
 
 The rules come in six lots: (1) the core, (2) powers, extras and flaws, (3) combat, conditions,
 extra effort and Victory Points, (4) equipment, vehicles and headquarters, (5) archetypes and NPCs
-as ready starts, (6) the sheet. Lots 1 to 5 are done:
+as ready starts, (6) the sheet. All six are done (the sheet: [below](#the-superhero-sheet)):
 
 - **Points** (`rules/core.yaml`): the power level, 15 starting points a level, points earned,
   spent on abilities (2 a rank; an absent ability gives 10 back), defenses (1 a rank), skills (1
@@ -2732,6 +2737,62 @@ and each constraint on a hero over the limits. For lot 5, every one of the 37
 starts, run as a player runs it: creation finished, no rules issue, 0 points left, Dodge,
 Parry, Fortitude and Will as printed.
 
+### The superhero sheet
+
+**`supers.ts`** (port 5184) is the pack's sheet: one page with two modes, Create
+(`supers-create.html`) and Play (`supers-play.html`), switched in its header, as the first
+edition fantasy sheet's ([above](#the-first-edition-fantasy-sheet)): each mode its page, framed
+and kept loaded, the character the server's session passed from one to the other. The server is
+the universal tools' (`universal-lib.ts`) with the route of `supers-lib.ts`: `/api/data`, the
+pack's effects, extras and flaws (their names without the template's `{base}, `, their ranked
+state key), advantages, gear, vehicles, headquarters, features and archetypes, with their fields
+and tags. It lists the characters of `examples/characters/` that use `ogl-supers` and saves to
+`extensions/`.
+
+- **Create** (`supers-create.html`): a new hero, then the guided, random or ready-made start (the
+  37 archetypes, constructs and sample characters); each pause as a form (power level, abilities,
+  defenses, skills, powers, advantages…), the recommended choice marked, "Recommended for the
+  rest" taking it and every later one. The identity (name, real name, origin, motivation, the
+  specialties of Close Combat, Ranged Combat and Expertise, complications, description) as fields.
+  Beside it, the hero as it stands: abilities (— when absent), defenses, initiative, attacks and
+  unarmed damage, the points by trait with the adjustment, skills with ranks, advantages with
+  ranks, powers (name, effect and ranks, extras and flaws, the power it is an alternate of), the
+  rules issues; while the guided start is paused, a preview (the rest as recommended).
+- **Play** (`supers-play.html`):
+  - the hero: archetype, power level, points spent of the total, real name; the conditions on
+    and the damage penalty as badges, extra effort's coming fatigue; abilities (a click: an
+    ability check), defenses (a click: a resistance check), initiative, close and ranged attack,
+    unarmed damage, Victory Points; the DC, bonus and routine those checks use;
+  - combat: the attack options (target defense, maneuver, trade, range, cover, concealment,
+    aimed, charge, target prone, routine, bonus) and every attack (unarmed, each attack power,
+    each weapon, with its bonus, rank and DC); a hit (damage rank, critical, ballistic, minion);
+    an affliction (its rank, the defense, a condition for each degree, ongoing); recover, a minute
+    of rest, the dying check, extra effort (its benefit), the start of the turn (a Victory Point
+    against fatigue), the end of the conflict; Victory Points spent (improve a roll, recover…);
+  - the 29 conditions as boxes, and Clear every condition;
+  - powers: name and ranks edited, rank and DC, Turn on / off, Effect check, the extras and flaws
+    (× removes one, the list adds one), Remove; Add a power (an effect, named);
+  - skills (a click: a check), advantages (ranks edited, Remove, Add);
+  - equipment: the points spent of the Equipment advantage's, each item with its actions (a
+    vehicle's control check, evasive maneuvers, damage; a headquarters' features…), armor and
+    shields worn or not, Remove; Add gear, a vehicle, a headquarters or a feature;
+  - Rules: the other actions in groups (checks, advancement, combat…), each a form from its
+    parameters;
+  - the pauses, the log of rolls and their outcome (a value without a label of its own, an
+    internal state, left out), the YAML.
+
+The pages were driven in a headless Edge (its DevTools protocol), without a script error: the
+three starts (the Speedster ready-made: 150 of 150 points, its powers with their extras and
+flaws; the random: 140; the guided with the recommended choices: 96) and the switch to Play in
+the frame; then ability, skill, resistance, initiative and effect checks, a power's attack (a
+critical against defense 12), an unarmed one, damage 10 (dazed, −1), an affliction to the
+second degree, Recover (+2 Dodge and Parry), extra effort (Strength +1) then its fatigue bought
+off with the last Victory Point, prone set then every condition cleared, the end of the
+conflict; Damage's ranks raised (points 150 → 156, DC 22), Accurate added then removed, a
+defense power turned off (Dodge 15 → 4) and on, Flight added, the Equipment advantage at rank 3
+(15 points), a blaster pistol (10) and its attack, leather worn (Toughness 5 → 6) and not, an
+APC and its control check (a crash), Character Points awarded.
+
 ### Not yet modelled
 
 Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
@@ -2747,7 +2808,8 @@ bonus, the installations' power level, devices borrowed or on hand for a Victory
 mecha; the archetypes' other options and stat changes, the sample characters' gear and HQ, the
 Duplicator's and the Mob Boss's minions; the Craftsman (advantages outside the SRD) and the
 slime creature (defenses beyond its power level); Toughness from gear in a block (a costume, a
-vest); a sheet of its own (the universal sheet opens the pack).
+vest). On the sheet: a power's array and the stats of its effect (an Affliction's conditions,
+a Movement's kind…) are shown, not edited (the universal sheet edits any state).
 
 ## The universal tools
 
