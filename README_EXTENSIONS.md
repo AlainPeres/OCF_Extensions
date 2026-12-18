@@ -370,11 +370,12 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
 | `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
 | `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
-| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lots 1–4: core, 74 advantages, 63 powers, 69 modifiers, combat, equipment)      |
+| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lots 1–5: core, advantages, powers, modifiers, combat, equipment, archetypes)   |
 | `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                              |
 | `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                             |
 | `scripts/extensions/ogl_supers/powers-import.mjs`              | The SRD into the pack: effects, sample powers, extras and flaws, the cost formulas                     |
 | `scripts/extensions/ogl_supers/equipment-import.mjs`           | The SRD into the pack: gear, vehicles, headquarters and their features                                 |
+| `scripts/extensions/ogl_supers/archetypes-import.ts`           | The SRD's archetypes, constructs and sample characters into the pack, checked in the engine            |
 | `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save           |
 | `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                         |
 
@@ -429,6 +430,7 @@ They print their result and end; no server.
 | `ogl_supers/srd-import.mjs`                      | The superhero SRD into the pack: the 74 advantages and their names                                                                                    |
 | `ogl_supers/powers-import.mjs`                   | The superhero SRD's powers into the pack: effects, sample powers, modifiers (templates), `rules/power-costs.yaml`                                     |
 | `ogl_supers/equipment-import.mjs`                | The superhero SRD's gadgets and gear into the pack: gear, vehicles, installation archetypes, vehicle and headquarters features                        |
+| `ogl_supers/archetypes-import.ts`                | The superhero SRD's ready-made characters into the pack, their bought ranks worked out in the engine; each start then run and checked                 |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -444,6 +446,8 @@ node scripts/extensions/ogl-1e/srd-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/bestiary-import.mjs --differences
 node scripts/extensions/ogl_supers/srd-import.mjs
 node scripts/extensions/ogl_supers/powers-import.mjs
+node scripts/extensions/ogl_supers/equipment-import.mjs
+node --import tsx --conditions @opencharacter/source scripts/extensions/ogl_supers/archetypes-import.ts
 ```
 
 ### From VS Code
@@ -2556,7 +2560,7 @@ descriptions: the site also shows a CC BY-SA badge, a question left open.
 
 The rules come in six lots: (1) the core, (2) powers, extras and flaws, (3) combat, conditions,
 extra effort and Victory Points, (4) equipment, vehicles and headquarters, (5) archetypes and NPCs
-as ready starts, (6) the sheet. Lots 1 to 4 are done:
+as ready starts, (6) the sheet. Lots 1 to 5 are done:
 
 - **Points** (`rules/core.yaml`): the power level, 15 starting points a level, points earned,
   spent on abilities (2 a rank; an absent ability gives 10 back), defenses (1 a rank), skills (1
@@ -2681,6 +2685,28 @@ as ready starts, (6) the sheet. Lots 1 to 4 are done:
   cost, a jury-rig for a Victory Point against 15 + the cost; a mishap at three degrees of failure
   or a natural 1; the time (hours, minutes or rounds) in the result.
 
+- **Ready-made characters** (`rules/archetypes.yaml`, `content/archetypes/`, 37): the 15
+  archetypes (power level 10, 150 points), the 3 constructs (giant robot, robot, zombie) and 19
+  of the Gamemaster's sample characters under generic role names (three turrets, Bruiser, Steel
+  Brawler, Criminal Minion, Brute Warlord, Duplicator, Earth Controller, Tree Brute, Hitman,
+  Winged Shrinker, Mob Boss, Police Officer, Veteran Officer, Animal Marksman, Slugger,
+  Pyrokinetic, Witch). An archetype is a stat block as lists: the bought ranks of abilities,
+  defenses and skills, the advantages (ranks, specialty) and the powers (ranks, cost per rank,
+  name, array, the trait an Enhanced effect raises, Strength-based) with their extras and flaws
+  (templates, ranks). The `archetype` start (`create-from-archetype`) copies it onto the sheet
+  and finishes creation. `archetypes-import.ts` encodes each block by hand and lets the engine
+  work out what is bought (a printed rank less Enhanced Trait or Growth; a defense less its
+  ability and powers; a sample character's skill bonus less its ability, its Close and Ranged
+  Combat bonuses less the attack bonus), then sets the archetype's `adjustment`
+  (`points.adjustment`, added to the points spent) to what the block counts and the sheet
+  doesn't (a second Close Combat or Expertise, a device's Removable over several powers, an
+  effect's own modifiers). Options: the first listed ("choose three Alternate Effects": copies
+  of the primary power, for the player to rename); equipment: the Equipment advantage's points,
+  unspent. Two rules changed for the blocks: an absent Stamina stays absent under Growth (a
+  giant robot), and an area attack power counts twice its rank in the attack limit, as a
+  perception one does. An Enhanced Advantage power that is on now counts for Close Attack, Ranged
+  Attack, Improved Initiative and Defensive Roll, as the bought advantage does.
+
 Tested in the engine: the equipment budget (Equipment 3: 15 points, 18 spent with a sword, a
 light pistol and its laser sight, a vest and a shield); plate-mail over Stamina 2 (Toughness 7),
 the same with Protection 4 (still 7), a vest only against a ballistic attack (+4) and not
@@ -2702,7 +2728,9 @@ the random one, no issue), nine power costs (Blast 10: 20; Damage 8 Accurate 2 w
 Range: 18; Protection 6 Limited: 3; Flight 10 Removable: 16; an Alternate Effect: 1…), the trait
 changes of Protection, Growth and Enhanced Trait on and off, the degrees (Perception 6 against
 DC 15: 57 % successes in 400 rolls, 60 % expected, a natural 20 adding a degree), every check,
-and each constraint on a hero over the limits.
+and each constraint on a hero over the limits. For lot 5, every one of the 37
+starts, run as a player runs it: creation finished, no rules issue, 0 points left, Dodge,
+Parry, Fortitude and Will as printed.
 
 ### Not yet modelled
 
@@ -2716,8 +2744,10 @@ the numbers above (the general items' Features, a weapon's Improved Grab or Reac
 Improved Aim, stun ammo), a melee weapon's Strength limit, redlining a vehicle, the Durable,
 Minion and Summonable vehicle modifiers, chases and races, a feature's effect beyond its DC or
 bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
-constructs and mecha (characters, lot 5); archetypes and NPCs; a sheet of its own (the universal
-sheet opens the pack).
+mecha; the archetypes' other options and stat changes, the sample characters' gear and HQ, the
+Duplicator's and the Mob Boss's minions; the Craftsman (advantages outside the SRD) and the
+slime creature (defenses beyond its power level); Toughness from gear in a block (a costume, a
+vest); a sheet of its own (the universal sheet opens the pack).
 
 ## The universal tools
 
