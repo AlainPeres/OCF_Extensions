@@ -2680,6 +2680,31 @@ as ready starts, (6) the sheet. All six are done (the sheet: [below](#the-superh
   attack (rank 8 → 13), a slam at full speed (rank 16, 8 to resist), running (ground 16, back to
   15 at the next turn), a finishing attack; in Edge, grab, release, trip, feint, run and a
   finishing attack from the Play page, without a script error.
+- **Vehicles, chases and the equipment rules** (an eighth lot, from Gadgets & Gear and Action &
+  Adventure): vehicles as alternates (`equipment.vehicleArray`: the dearest's full cost, 1 point
+  each other) and shared with the team (a vehicle's `share` state: the points this hero pays);
+  the Durable, Minion and Summonable modifiers on a vehicle (`modifier` state; character points
+  added to `points.spent` through `equipment.vehicleModifiers`: Durable ceil(cost / 5), Minion
+  twice, Summonable with restoration twice): Durable staggers at the fourth degree, a Minion is
+  destroyed by any failure, `summon-vehicle` sends it away and calls it back (restored, damage and
+  strain gone, with that option). `redline` pushes a vehicle a speed rank higher for the round,
+  each time a step worse (impaired −2 to its checks, disabled −5 and a rank slower, immobilized);
+  `repair` mends the strain. Chases and races (`rules/chases.yaml`): `chase-start` (successes
+  needed, 3 by default), `chase-check` (Acrobatics, Athletics, Expertise, Stealth, Deception or
+  another trait, DC 15 by default; +2 to the faster side at two ranks of speed apart, +5 at three;
+  degrees of success and failure tallied: won at the needed successes, out at as many failures),
+  and `vehicle-chase` on a vehicle (Vehicles with its damage and strain, its current speed). A
+  melee weapon's Toughness (`weaponToughness`, generated: 4 for wood, 7 or 8 for metal; the SRD
+  names none) breaks it on a hit when the wielder's Strength is higher; a broken weapon can't
+  attack until repaired. Skill checks take tools (makeshift −2, none −5). The Play page shows a
+  weapon's breaking, a vehicle's strain, stagger, absence and current speed, its share and
+  modifier, the vehicles-as-alternates box, the chase tally and the tools. Tested in the engine
+  on the Powerhouse with Equipment 10: a car (10) and a fighter jet, 76 points, 67 as alternates,
+  the jet shared at 5; Durable 2 character points; a club breaking at Strength 12 then repaired;
+  a car redlined to immobilized (speed 6, 4, 0) then repaired; 374 crashes in 400 strained
+  control checks; a Minion destroyed 294 times in 400 hits at rank 8; chase tallies won and out;
+  Athletics with tools 22.1 on average, makeshift 20.8, none 17.5; in Edge, the box, the share
+  and the modifier, a redline, a chase check and a check without tools, without a script error.
 
 - **Equipment points** (`rules/equipment.yaml`): 5 a rank of the Equipment advantage
   (`equipment.points`), spent on gear, vehicles, headquarters and their features
@@ -2833,9 +2858,8 @@ the initiative order and an Indirect attack's surprise (left to the table; a sur
 dragging a grabbed target;
 the advantages' effects beyond their points and the numbers above; equipment's effects beyond
 the numbers above (the general items' Features, a weapon's Improved Grab or Reach, a scope's
-Improved Aim, stun ammo), a melee weapon's Strength limit, redlining a vehicle, the Durable,
-Minion and Summonable vehicle modifiers, chases and races, a feature's effect beyond its DC or
-bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
+Improved Aim, stun ammo), the equipment bonus's stacking (the highest counts: noted), a chase's
+obstacles and the GM's other chase maneuvers, a feature's effect beyond its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
 mecha; the archetypes' other options and stat changes, the sample characters' gear and HQ, the
 Duplicator's and the Mob Boss's minions; the Craftsman (advantages outside the SRD) and the
 slime creature (defenses beyond its power level); Toughness from gear in a block (a costume, a
