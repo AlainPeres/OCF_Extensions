@@ -1,0 +1,104 @@
+id: archetypes.slugger
+type: archetype
+fields:
+  category: npc
+  level: 6
+  abilities:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 0
+    - 2
+    - 1
+  absent: []
+  defenses:
+    - 2
+    - 2
+    - 3
+    - 1
+  skills:
+    - 6
+    - 6
+    - 3
+    - 5
+    - 0
+    - 0
+    - 9
+    - 0
+    - 4
+    - 3
+    - 0
+    - 4
+    - 4
+    - 0
+    - 0
+    - 0
+  closeCombat: Unarmed
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.close-attack
+    - advantages.defensive-roll
+    - advantages.jack-of-all-trades
+    - advantages.power-attack
+  advantageRanks:
+    - 1
+    - 2
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.quickness
+    - effects.speed
+    - effects.enhanced-advantage
+  powerRanks:
+    - 3
+    - 6
+    - 2
+  powerCost:
+    - 1
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - 'Super Speed: Quickness'
+    - Super Speed
+    - 'Super Speed: Initiative'
+  powerArrays:
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - improved-initiative
+  powerStrength:
+    - 0
+    - 0
+    - 0
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  points: 93
+  adjustment: 1

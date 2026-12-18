@@ -1,0 +1,84 @@
+id: archetypes.robot
+type: archetype
+fields:
+  category: construct
+  level: 5
+  abilities:
+    - 5
+    - 0
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+  absent:
+    - sta
+    - int
+    - pre
+  defenses:
+    - 1
+    - 0
+    - 0
+    - 0
+  skills:
+    - 0
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: Unarmed
+  rangedCombat: ''
+  expertise: ''
+  advantages: []
+  advantageRanks: []
+  advantageSpecialties: []
+  powers:
+    - effects.protection
+    - effects.immunity
+  powerRanks:
+    - 10
+    - 30
+  powerCost:
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+  powerFlat:
+    - 6
+    - 0
+  powerActive:
+    - 1
+    - 1
+  powerNames:
+    - Armor
+    - Robot
+  powerArrays:
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  points: 25
+  adjustment: 0

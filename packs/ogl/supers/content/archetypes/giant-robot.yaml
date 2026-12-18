@@ -1,0 +1,104 @@
+id: archetypes.giant-robot
+type: archetype
+fields:
+  category: construct
+  level: 8
+  abilities:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  absent:
+    - sta
+    - int
+    - pre
+  defenses:
+    - 0
+    - 0
+    - 0
+    - 0
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: ''
+  advantages: []
+  advantageRanks: []
+  advantageSpecialties: []
+  powers:
+    - effects.protection
+    - effects.growth
+    - effects.immunity
+  powerRanks:
+    - 12
+    - 16
+    - 30
+  powerCost:
+    - 1
+    - 2
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Armor
+    - Giant
+    - Robot
+  powerArrays:
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 1
+    - 1
+  modifiers:
+    - modifiers.impervious
+    - modifiers.permanent
+    - modifiers.innate
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+  points: 57
+  adjustment: 16

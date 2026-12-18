@@ -1,0 +1,144 @@
+id: archetypes.earth-controller
+type: archetype
+fields:
+  category: npc
+  level: 8
+  abilities:
+    - 5
+    - 5
+    - 2
+    - 2
+    - 3
+    - -1
+    - 1
+    - -1
+  absent: []
+  defenses:
+    - 4
+    - 3
+    - 3
+    - 2
+  skills:
+    - 0
+    - 7
+    - 4
+    - 8
+    - 0
+    - 0
+    - 13
+    - 0
+    - 7
+    - 0
+    - 5
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: Unarmed, improvised
+  rangedCombat: Rocks
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.attractive
+    - advantages.improvised-weapon
+    - advantages.power-attack
+  advantageRanks:
+    - 1
+    - 2
+    - 2
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.element-control
+    - effects.flight
+    - effects.affliction
+    - effects.burrowing
+    - effects.protection
+  powerRanks:
+    - 6
+    - 6
+    - 8
+    - 6
+    - 3
+  powerCost:
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Earth Control
+    - 'Earth Control: Flight'
+    - 'Earth Control: Earth Break'
+    - 'Earth Control: Burrowing'
+    - Protection
+  powerArrays:
+    - ''
+    - Earth Control
+    - Earth Control
+    - Earth Control
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 1
+    - 1
+    - 2
+    - 2
+    - 3
+  modifiers:
+    - modifiers.limited
+    - modifiers.limited
+    - modifiers.alternate-effect
+    - modifiers.area
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 90
+  adjustment: 6

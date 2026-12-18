@@ -1,0 +1,124 @@
+id: archetypes.steel-brawler
+type: archetype
+fields:
+  category: npc
+  level: 9
+  abilities:
+    - 2
+    - 2
+    - 3
+    - 2
+    - 4
+    - 3
+    - 3
+    - 0
+  absent: []
+  defenses:
+    - 6
+    - 5
+    - 4
+    - 4
+  skills:
+    - 0
+    - 8
+    - 6
+    - 10
+    - 0
+    - 5
+    - 10
+    - 7
+    - 6
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: Fists
+  rangedCombat: Thrown
+  expertise: ''
+  advantages:
+    - advantages.connected
+    - advantages.contacts
+    - advantages.power-attack
+    - advantages.startle
+    - advantages.uncanny-dodge
+    - advantages.well-informed
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.growth
+    - effects.immunity
+    - effects.protection
+    - effects.damage
+  powerRanks:
+    - 3
+    - 13
+    - 5
+    - 1
+  powerCost:
+    - 2
+    - 1
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 3
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - 'Steel Form: Density'
+    - 'Steel Form: Immunities'
+    - 'Steel Form: Protection'
+    - Steel Fists
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 1
+  modifierPowers:
+    - 0
+  modifiers:
+    - modifiers.activation
+  modifierRanks:
+    - 1
+  points: 126
+  adjustment: 8

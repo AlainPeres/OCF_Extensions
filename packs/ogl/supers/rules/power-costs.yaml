@@ -18,4 +18,4 @@ fields:
     formula: points.powersBase + points.powersAlternate - points.powersRemovable
   limits.powers:
     type: integer
-    formula: "countCopies(copy.type == 'effect' && copy.fields.kind == 'attack' && (copy.fields.range == 'perception' ? 2 * copy.state.ranks : copy.state.ranks + ((has(copy.state.strengthBased) && copy.state.strengthBased) ? abilities.str.rank : 0) + (copy.fields.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill)) + 2 * (has(copy.state.accurate) ? copy.state.accurate : 0) - 2 * (has(copy.state.inaccurate) ? copy.state.inaccurate : 0)) > 2 * power.level)"
+    formula: "countCopies(copy.type == 'effect' && copy.fields.kind == 'attack' && (copy.fields.range == 'perception' || copy.fields.area ? 2 * copy.state.ranks : copy.state.ranks + ((has(copy.state.strengthBased) && copy.state.strengthBased) ? abilities.str.rank : 0) + (copy.fields.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill)) + 2 * (has(copy.state.accurate) ? copy.state.accurate : 0) - 2 * (has(copy.state.inaccurate) ? copy.state.inaccurate : 0)) > 2 * power.level)"

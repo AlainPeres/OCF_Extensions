@@ -1,0 +1,191 @@
+id: archetypes.energy-controller
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 1
+    - 2
+    - 4
+    - 3
+    - 4
+    - 0
+    - 2
+    - 2
+  absent: []
+  defenses:
+    - 4
+    - 0
+    - 5
+    - 6
+  skills:
+    - 6
+    - 0
+    - 0
+    - 7
+    - 0
+    - 4
+    - 0
+    - 0
+    - 4
+    - 4
+    - 5
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: Energy Control
+  expertise: ''
+  advantages:
+    - advantages.accurate-attack
+    - advantages.all-out-attack
+    - advantages.power-attack
+    - advantages.precise-attack
+    - advantages.taunt
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - Ranged; Cover
+    - ''
+  powers:
+    - effects.damage
+    - effects.blast
+    - effects.blast
+    - effects.blast
+    - effects.blast
+    - effects.immunity
+    - effects.flight
+    - effects.protection
+    - effects.feature
+  powerRanks:
+    - 3
+    - 12
+    - 12
+    - 12
+    - 12
+    - 5
+    - 7
+    - 10
+    - 1
+  powerCost:
+    - 1
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 2
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Energy Aura
+    - Energy Control
+    - Alternate Effect 1
+    - Alternate Effect 2
+    - Alternate Effect 3
+    - Energy Immunity
+    - Flight
+    - Force Field
+    - Quick Change
+  powerArrays:
+    - ''
+    - ''
+    - Energy Control
+    - Energy Control
+    - Energy Control
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 2
+    - 3
+    - 4
+    - 7
+    - 7
+  modifiers:
+    - modifiers.reaction
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.impervious
+    - modifiers.sustained
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 150
+  adjustment: 6

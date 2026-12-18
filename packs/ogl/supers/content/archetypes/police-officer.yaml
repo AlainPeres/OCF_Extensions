@@ -1,0 +1,77 @@
+id: archetypes.police-officer
+type: archetype
+fields:
+  category: npc
+  level: 5
+  abilities:
+    - 2
+    - 2
+    - 2
+    - 3
+    - 3
+    - 0
+    - 1
+    - 1
+  absent: []
+  defenses:
+    - 3
+    - 2
+    - 1
+    - 2
+  skills:
+    - 2
+    - 6
+    - 0
+    - 0
+    - 8
+    - 0
+    - 6
+    - 6
+    - 6
+    - 2
+    - 6
+    - 0
+    - 0
+    - 0
+    - 4
+    - 0
+  closeCombat: Grab, unarmed
+  rangedCombat: Guns
+  expertise: Law enforcement
+  advantages:
+    - advantages.accurate-attack
+    - advantages.close-attack
+    - advantages.equipment
+    - advantages.improved-grab
+    - advantages.improved-initiative
+    - advantages.power-attack
+  advantageRanks:
+    - 1
+    - 3
+    - 5
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers: []
+  powerRanks: []
+  powerCost: []
+  powerExtras: []
+  powerFlaws: []
+  powerFlat: []
+  powerActive: []
+  powerNames: []
+  powerArrays: []
+  powerTraits: []
+  powerStrength: []
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  points: 71
+  adjustment: 0

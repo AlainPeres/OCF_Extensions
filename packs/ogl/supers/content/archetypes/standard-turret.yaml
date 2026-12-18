@@ -1,0 +1,139 @@
+id: archetypes.standard-turret
+type: archetype
+fields:
+  category: npc
+  level: 5
+  abilities:
+    - 0
+    - 0
+    - 0
+    - 6
+    - 0
+    - 0
+    - 0
+    - 0
+  absent:
+    - str
+    - sta
+    - int
+    - pre
+  defenses:
+    - 0
+    - 0
+    - 0
+    - 2
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 8
+    - 0
+    - 0
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: Guns
+  expertise: ''
+  advantages:
+    - advantages.improved-aim
+    - advantages.improved-initiative
+  advantageRanks:
+    - 1
+    - 2
+  advantageSpecialties:
+    - ''
+    - ''
+  powers:
+    - effects.blast
+    - effects.immunity
+    - effects.senses
+    - effects.shrinking
+    - effects.protection
+  powerRanks:
+    - 4
+    - 30
+    - 6
+    - 6
+    - 6
+  powerCost:
+    - 2
+    - 1
+    - 1
+    - 2
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Guns
+    - Immunity to Fortitude
+    - Senses
+    - Small
+    - Durable Plating
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+  modifiers:
+    - modifiers.extended-range
+    - modifiers.multiattack
+    - modifiers.penetrating
+    - modifiers.permanent
+    - modifiers.innate
+  modifierRanks:
+    - 1
+    - 0
+    - 2
+    - 0
+    - 0
+  points: 60
+  adjustment: 13

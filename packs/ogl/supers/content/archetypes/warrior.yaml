@@ -1,0 +1,147 @@
+id: archetypes.warrior
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 10
+    - 8
+    - 6
+    - 4
+    - 10
+    - 1
+    - 4
+    - 4
+  absent: []
+  defenses:
+    - 4
+    - 0
+    - 2
+    - 6
+  skills:
+    - 6
+    - 5
+    - 0
+    - 0
+    - 4
+    - 6
+    - 5
+    - 0
+    - 6
+    - 0
+    - 0
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: History
+  advantages:
+    - advantages.agile-feint
+    - advantages.defensive-roll
+    - advantages.move-by-action
+    - advantages.power-attack
+    - advantages.ranged-attack
+    - advantages.takedown
+    - advantages.accurate-attack
+    - advantages.all-out-attack
+    - advantages.animal-empathy
+    - advantages.benefit
+  advantageRanks:
+    - 1
+    - 2
+    - 1
+    - 1
+    - 4
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.enhanced-ability
+    - effects.immunity
+    - effects.swimming
+    - effects.movement
+    - effects.senses
+  powerRanks:
+    - 2
+    - 1
+    - 6
+    - 1
+    - 1
+  powerCost:
+    - 2
+    - 1
+    - 1
+    - 2
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - 'Super-Strength: Lifting'
+    - 'Aquatic: Drowning'
+    - 'Aquatic: Swimming'
+    - 'Aquatic: Environmental Adaptation'
+    - 'Aquatic: Low-light Vision'
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - str
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+  modifiers:
+    - modifiers.limited
+  modifierRanks:
+    - 0
+  points: 150
+  adjustment: 0

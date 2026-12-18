@@ -1,0 +1,211 @@
+id: archetypes.mystic
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 0
+    - 0
+    - 1
+    - 3
+    - 4
+    - 3
+    - 6
+    - 4
+  absent: []
+  defenses:
+    - 7
+    - 2
+    - 6
+    - 7
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 10
+    - 6
+    - 4
+    - 0
+    - 4
+    - 0
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: Magic
+  advantages:
+    - advantages.fearless
+    - advantages.ranged-attack
+    - advantages.ritualist
+    - advantages.trance
+  advantageRanks:
+    - 1
+    - 5
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.remote-sensing
+    - effects.flight
+    - effects.protection
+    - effects.senses
+    - effects.blast
+    - effects.blast
+    - effects.blast
+    - effects.blast
+    - effects.blast
+    - effects.blast
+  powerRanks:
+    - 10
+    - 4
+    - 12
+    - 2
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+    - 12
+  powerCost:
+    - 3
+    - 2
+    - 1
+    - 1
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Astral Projection
+    - Levitation
+    - Mystic Shield
+    - Mystic Senses
+    - Spellcasting
+    - Alternate Effect 1
+    - Alternate Effect 2
+    - Alternate Effect 3
+    - Alternate Effect 4
+    - Alternate Effect 5
+  powerArrays:
+    - ''
+    - Astral Projection
+    - Astral Projection
+    - ''
+    - ''
+    - Spellcasting
+    - Spellcasting
+    - Spellcasting
+    - Spellcasting
+    - Spellcasting
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 1
+    - 2
+    - 2
+    - 2
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+  modifiers:
+    - modifiers.subtle
+    - modifiers.alternate-effect
+    - modifiers.impervious
+    - modifiers.sustained
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+  modifierRanks:
+    - 2
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 150
+  adjustment: -1

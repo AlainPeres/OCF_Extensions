@@ -15,7 +15,7 @@ effects:
   - target: abilities.sta.rank
     op: add
     value: self.ranks
-    when: self.active
+    when: self.active && !abilities.sta.absent
   - target: skills.intimidation.total
     op: add
     value: floor(self.ranks / 2)

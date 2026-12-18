@@ -1,0 +1,168 @@
+id: archetypes.gadgeteer
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 0
+    - 0
+    - 1
+    - 3
+    - 4
+    - 10
+    - 5
+    - 0
+  absent: []
+  defenses:
+    - 7
+    - 4
+    - 7
+    - 5
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 10
+    - 5
+    - 0
+    - 4
+    - 5
+    - 0
+    - 0
+    - 0
+    - 0
+    - 10
+    - 0
+    - 5
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: Science
+  advantages:
+    - advantages.beginners-luck
+    - advantages.defensive-roll
+    - advantages.eidetic-memory
+    - advantages.improved-initiative
+    - advantages.improvised-tools
+    - advantages.inspire
+    - advantages.inventor
+    - advantages.luck
+    - advantages.ranged-attack
+    - advantages.skill-mastery
+  advantageRanks:
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 5
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - Technology
+  powers:
+    - effects.blast
+    - effects.dazzle
+    - effects.protection
+    - effects.flight
+    - effects.quickness
+  powerRanks:
+    - 12
+    - 12
+    - 10
+    - 5
+    - 4
+  powerCost:
+    - 2
+    - 2
+    - 1
+    - 2
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Blaster
+    - 'Blaster: Dazzle'
+    - Force Shield Belt
+    - Jet-Pack
+    - Quick-Thinking
+  powerArrays:
+    - ''
+    - Blaster
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 1
+    - 2
+    - 2
+    - 2
+    - 2
+    - 3
+    - 4
+  modifiers:
+    - modifiers.removable
+    - modifiers.alternate-effect
+    - modifiers.impervious
+    - modifiers.sustained
+    - modifiers.precise
+    - modifiers.removable
+    - modifiers.removable
+    - modifiers.limited
+  modifierRanks:
+    - 2
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 150
+  adjustment: 1

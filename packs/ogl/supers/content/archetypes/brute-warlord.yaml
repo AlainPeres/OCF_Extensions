@@ -1,0 +1,161 @@
+id: archetypes.brute-warlord
+type: archetype
+fields:
+  category: npc
+  level: 11
+  abilities:
+    - 10
+    - 7
+    - 4
+    - 1
+    - 6
+    - -1
+    - 1
+    - 0
+  absent: []
+  defenses:
+    - 7
+    - 5
+    - 7
+    - 7
+  skills:
+    - 8
+    - 4
+    - 4
+    - 0
+    - 0
+    - 0
+    - 16
+    - 0
+    - 12
+    - 0
+    - 0
+    - 0
+    - 3
+    - 0
+    - 0
+    - 0
+  closeCombat: Blades
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.diehard
+    - advantages.fearless
+    - advantages.great-endurance
+    - advantages.improved-smash
+    - advantages.power-attack
+    - advantages.ranged-attack
+    - advantages.startle
+    - advantages.throwing-mastery
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 5
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.feature
+    - effects.immunity
+    - effects.protection
+    - effects.regeneration
+    - effects.speed
+    - effects.damage
+  powerRanks:
+    - 9
+    - 11
+    - 4
+    - 4
+    - 4
+    - 2
+  powerCost:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - 'Durability: Impervious Toughness'
+    - 'Durability: Immunities'
+    - 'Durability: Protection'
+    - 'Durability: Regeneration'
+    - Faster
+    - Signature Knives
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+  modifierPowers:
+    - 5
+    - 5
+    - 5
+  modifiers:
+    - modifiers.multiattack
+    - modifiers.penetrating
+    - modifiers.removable
+  modifierRanks:
+    - 0
+    - 5
+    - 2
+  points: 165
+  adjustment: 6

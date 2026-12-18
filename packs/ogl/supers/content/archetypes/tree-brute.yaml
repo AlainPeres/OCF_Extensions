@@ -1,0 +1,216 @@
+id: archetypes.tree-brute
+type: archetype
+fields:
+  category: npc
+  level: 11
+  abilities:
+    - 9
+    - 6
+    - 2
+    - 0
+    - 5
+    - 3
+    - 2
+    - 0
+  absent: []
+  defenses:
+    - 6
+    - 5
+    - 3
+    - 7
+  skills:
+    - 0
+    - 2
+    - 4
+    - 0
+    - 0
+    - 0
+    - 10
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: Unarmed
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.diehard
+    - advantages.fast-grab
+    - advantages.improved-grab
+    - advantages.improved-hold
+    - advantages.power-attack
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.environment
+    - effects.immunity
+    - effects.protection
+    - effects.feature
+    - effects.damage
+    - effects.deflect
+    - effects.immortality
+    - effects.regeneration
+    - effects.elongation
+    - effects.growth
+    - effects.immunity
+  powerRanks:
+    - 3
+    - 10
+    - 4
+    - 10
+    - 10
+    - 8
+    - 2
+    - 5
+    - 1
+    - 4
+    - 2
+  powerCost:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 2
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+  powerNames:
+    - Glowing Spores
+    - 'Hard Bark: Immunity'
+    - 'Hard Bark: Protection'
+    - 'Hard Bark: Impervious Toughness'
+    - Vine Whip
+    - Wooden Shield
+    - 'Regrowth: Immortality'
+    - 'Regrowth: Regeneration'
+    - 'Stretching: Elongation'
+    - 'Stretching: Growth'
+    - Take Root
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - Vine Whip
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 4
+    - 5
+    - 5
+    - 6
+    - 10
+    - 10
+  modifiers:
+    - modifiers.area
+    - modifiers.limited
+    - modifiers.alternate-effect
+    - modifiers.limited
+    - modifiers.activation
+    - modifiers.quirk
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  points: 165
+  adjustment: 11

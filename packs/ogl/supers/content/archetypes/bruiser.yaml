@@ -1,0 +1,93 @@
+id: archetypes.bruiser
+type: archetype
+fields:
+  category: npc
+  level: 7
+  abilities:
+    - 6
+    - 6
+    - 3
+    - 2
+    - 4
+    - -1
+    - 1
+    - 0
+  absent: []
+  defenses:
+    - 3
+    - 2
+    - 3
+    - 1
+  skills:
+    - 6
+    - 8
+    - 4
+    - 4
+    - 0
+    - 0
+    - 10
+    - 0
+    - 6
+    - 0
+    - 5
+    - 8
+    - 5
+    - 0
+    - 0
+    - 0
+  closeCombat: Unarmed, improvised
+  rangedCombat: Thrown
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.improvised-weapon
+    - advantages.power-attack
+    - advantages.throwing-mastery
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.leaping
+    - effects.protection
+  powerRanks:
+    - 9
+    - 2
+  powerCost:
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+  powerNames:
+    - Leaping
+    - Protection
+  powerArrays:
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  points: 94
+  adjustment: 0

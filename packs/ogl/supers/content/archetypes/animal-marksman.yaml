@@ -1,0 +1,216 @@
+id: archetypes.animal-marksman
+type: archetype
+fields:
+  category: npc
+  level: 10
+  abilities:
+    - 1
+    - 3
+    - 6
+    - 6
+    - 4
+    - 4
+    - 2
+    - 3
+  absent: []
+  defenses:
+    - 0
+    - 0
+    - 0
+    - 0
+  skills:
+    - 2
+    - 6
+    - 0
+    - 8
+    - 0
+    - 0
+    - 0
+    - 0
+    - 2
+    - 0
+    - 6
+    - 0
+    - 0
+    - 10
+    - 0
+    - 6
+  closeCombat: ''
+  rangedCombat: Guns
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.defensive-roll
+    - advantages.equipment
+    - advantages.evasion
+    - advantages.hide-in-plain-sight
+    - advantages.improved-initiative
+    - advantages.improvised-tools
+    - advantages.jack-of-all-trades
+    - advantages.precise-attack
+    - advantages.taunt
+  advantageRanks:
+    - 1
+    - 5
+    - 11
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - Ranged; Cover
+    - ''
+  powers:
+    - effects.enhanced-skill
+    - effects.enhanced-skill
+    - effects.enhanced-skill
+    - effects.enhanced-defense
+    - effects.enhanced-defense
+    - effects.enhanced-defense
+    - effects.enhanced-advantage
+    - effects.leaping
+    - effects.quickness
+    - effects.senses
+    - effects.shrinking
+  powerRanks:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 6
+    - 4
+    - 3
+    - 4
+    - 2
+    - 4
+  powerCost:
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - 'Cybernetic Implants: Acrobatics'
+    - 'Cybernetic Implants: Athletics'
+    - 'Cybernetic Implants: Perception'
+    - 'Cybernetic Implants: Dodge'
+    - 'Cybernetic Implants: Fortitude'
+    - 'Cybernetic Implants: Parry'
+    - 'Cybernetic Implants: Close Attack'
+    - 'Genetic Alteration: Leaping'
+    - 'Genetic Alteration: Quickness'
+    - 'Genetic Alteration: Senses'
+    - Small
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - acrobatics
+    - athletics
+    - perception
+    - dodge
+    - fortitude
+    - parry
+    - close-attack
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 10
+    - 10
+  modifiers:
+    - modifiers.permanent
+    - modifiers.innate
+  modifierRanks:
+    - 0
+    - 0
+  points: 150
+  adjustment: 10

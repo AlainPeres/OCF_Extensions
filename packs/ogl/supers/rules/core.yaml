@@ -38,7 +38,9 @@ fields:
     tags: [defense]
   defenses.toughness:
     type: integer
-    formula: 'abilities.sta.rank + sumCopies(copy.state.ranks, copy.item == @advantages.defensive-roll)'
+    formula: >-
+      abilities.sta.rank + sumCopies(copy.state.ranks, copy.item == @advantages.defensive-roll)
+        + sumCopies(copy.state.ranks, copy.item == @effects.enhanced-advantage && copy.state.active && copy.state.advantage == 'defensive-roll')
     tags: [defense]
   defenses.will:
     { type: integer, formula: abilities.awe.rank + defenses.will.ranks, tags: [defense] }
@@ -46,16 +48,23 @@ fields:
   # Initiative: Agility, +4 a rank of Improved Initiative.
   initiative:
     type: integer
-    formula: 'abilities.agl.rank + 4 * sumCopies(copy.state.ranks, copy.item == @advantages.improved-initiative)'
+    formula: >-
+      abilities.agl.rank + 4 * (sumCopies(copy.state.ranks, copy.item == @advantages.improved-initiative)
+        + sumCopies(copy.state.ranks, copy.item == @effects.enhanced-advantage && copy.state.active && copy.state.advantage == 'improved-initiative'))
   # The attack bonuses: Fighting for close attacks, Dexterity for ranged ones, +1 a rank of Close
-  # Attack or Ranged Attack. The Close Combat and Ranged Combat skills add their ranks for their
-  # own kind of attack (skills.yaml).
+  # Attack or Ranged Attack (bought, or an Enhanced Advantage power that is on, as for Improved
+  # Initiative and Defensive Roll). The Close Combat and Ranged Combat skills add their ranks for
+  # their own kind of attack (skills.yaml).
   attack.close:
     type: integer
-    formula: 'abilities.fgt.rank + sumCopies(copy.state.ranks, copy.item == @advantages.close-attack)'
+    formula: >-
+      abilities.fgt.rank + sumCopies(copy.state.ranks, copy.item == @advantages.close-attack)
+        + sumCopies(copy.state.ranks, copy.item == @effects.enhanced-advantage && copy.state.active && copy.state.advantage == 'close-attack')
   attack.ranged:
     type: integer
-    formula: 'abilities.dex.rank + sumCopies(copy.state.ranks, copy.item == @advantages.ranged-attack)'
+    formula: >-
+      abilities.dex.rank + sumCopies(copy.state.ranks, copy.item == @advantages.ranged-attack)
+        + sumCopies(copy.state.ranks, copy.item == @effects.enhanced-advantage && copy.state.active && copy.state.advantage == 'ranged-attack')
   # An unarmed strike's damage: Strength.
   damage.unarmed: { type: integer, formula: abilities.str.rank }
 
@@ -68,7 +77,7 @@ fields:
   points.earned: { type: integer, input: true, default: 0, min: 0 }
   points.total: { type: integer, formula: points.starting + points.earned }
   # Spent: 2 a rank of ability (−2 a rank below 0, −10 an absent ability), 1 a defense rank, 1 for
-  # 2 skill ranks (rounded up), 1 an advantage rank.
+  # 2 skill ranks (rounded up), 1 an advantage rank, and the adjustment (archetypes.yaml).
   points.abilities:
     type: integer
     formula: >-
@@ -85,7 +94,9 @@ fields:
     formula: "sumCopies(copy.state.ranks, copy.type == 'advantage')"
   points.spent:
     type: integer
-    formula: points.abilities + points.defenses + points.skills + points.advantages + points.powers
+    formula: >-
+      points.abilities + points.defenses + points.skills + points.advantages + points.powers
+        + points.adjustment
   points.remaining: { type: integer, formula: points.total - points.spent }
 
   # Victory Points (Victory Points): 1 at the start of each session, earned in play.

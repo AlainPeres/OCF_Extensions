@@ -1,0 +1,208 @@
+id: archetypes.battlesuit
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 0
+    - 1
+    - 1
+    - 2
+    - 4
+    - 5
+    - 2
+    - 0
+  absent: []
+  defenses:
+    - 5
+    - 0
+    - 5
+    - 6
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 5
+    - 4
+    - 0
+    - 0
+    - 3
+    - 4
+    - 0
+    - 0
+    - 0
+    - 8
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: Business
+  advantages:
+    - advantages.accurate-attack
+    - advantages.improvised-tools
+    - advantages.inventor
+    - advantages.ranged-attack
+    - advantages.second-chance
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+    - 4
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - Technology checks
+  powers:
+    - effects.protection
+    - effects.flight
+    - effects.communication
+    - effects.immunity
+    - effects.senses
+    - effects.enhanced-ability
+    - effects.blast
+    - effects.enhanced-defense
+    - effects.enhanced-ability
+    - effects.enhanced-advantage
+  powerRanks:
+    - 11
+    - 8
+    - 2
+    - 10
+    - 12
+    - 12
+    - 12
+    - 2
+    - 4
+    - 2
+  powerCost:
+    - 1
+    - 2
+    - 4
+    - 1
+    - 1
+    - 2
+    - 2
+    - 1
+    - 2
+    - 1
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Armor
+    - Boot Jets
+    - Comm System
+    - Life Support System
+    - Sensors
+    - Servo Motors
+    - Force Beams
+    - 'Tactical Computer: Dodge'
+    - 'Tactical Computer: Fighting'
+    - 'Tactical Computer: Ranged Attack'
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - Servo Motors
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - str
+    - ''
+    - dodge
+    - fgt
+    - ranged-attack
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+  modifiers:
+    - modifiers.impervious
+    - modifiers.removable
+    - modifiers.removable
+    - modifiers.removable
+    - modifiers.removable
+    - modifiers.removable
+    - modifiers.removable
+    - modifiers.alternate-effect
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 150
+  adjustment: -5

@@ -1,0 +1,73 @@
+id: archetypes.mimic
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 8
+    - 1
+    - 1
+    - 2
+  absent: []
+  defenses:
+    - 7
+    - 0
+    - 7
+    - 7
+  skills:
+    - 0
+    - 0
+    - 0
+    - 6
+    - 4
+    - 8
+    - 0
+    - 0
+    - 6
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.assessment
+  advantageRanks:
+    - 1
+  advantageSpecialties:
+    - ''
+  powers:
+    - effects.variable
+  powerRanks:
+    - 12
+  powerCost:
+    - 7
+  powerExtras:
+    - 0
+  powerFlaws:
+    - 0
+  powerFlat:
+    - 0
+  powerActive:
+    - 1
+  powerNames:
+    - Mimic
+  powerArrays:
+    - ''
+  powerTraits:
+    - ''
+  powerStrength:
+    - 0
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  points: 150
+  adjustment: 0

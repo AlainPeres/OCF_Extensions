@@ -203,7 +203,8 @@ const own = {
   growth: {
     effects: [
       add('abilities.str.rank', 'self.ranks'),
-      add('abilities.sta.rank', 'self.ranks'),
+      // An absent Stamina (a construct's) stays absent.
+      { ...add('abilities.sta.rank', 'self.ranks'), when: 'self.active && !abilities.sta.absent' },
       add('skills.intimidation.total', 'floor(self.ranks / 2)'),
       add('skills.stealth.total', '-self.ranks'),
       add('defenses.dodge', '-floor((self.ranks + 1) / 2)'),
@@ -548,7 +549,7 @@ const byRanks = `(${perRank} >= 1 ? ${perRank} * copy.state.ranks : (copy.state.
 const total = `max(1, floor(${byRanks}) + ${flat})`;
 const alternate = st('alternateEffect');
 const removable = st('removable');
-const attack = `(copy.fields.range == 'perception' ? 2 * copy.state.ranks : copy.state.ranks + ((has(copy.state.strengthBased) && copy.state.strengthBased) ? abilities.str.rank : 0) + (copy.fields.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill)) + 2 * ${st('accurate')} - 2 * ${st('inaccurate')})`;
+const attack = `(copy.fields.range == 'perception' || copy.fields.area ? 2 * copy.state.ranks : copy.state.ranks + ((has(copy.state.strengthBased) && copy.state.strengthBased) ? abilities.str.rank : 0) + (copy.fields.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill)) + 2 * ${st('accurate')} - 2 * ${st('inaccurate')})`;
 const rules = {
   fields: {
     // Every power but the Alternate Effects, at its full cost.
@@ -571,7 +572,7 @@ const rules = {
       formula: 'points.powersBase + points.powersAlternate - points.powersRemovable',
     },
     // Attack powers over the limit: attack bonus + effect rank above twice the power level (a
-    // perception power, with no attack check: twice its rank).
+    // perception or area power, with no attack check: twice its rank).
     'limits.powers': {
       type: 'integer',
       formula: `countCopies(copy.type == 'effect' && copy.fields.kind == 'attack' && ${attack} > 2 * power.level)`,

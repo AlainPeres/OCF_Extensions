@@ -1,0 +1,124 @@
+id: archetypes.pyrokinetic
+type: archetype
+fields:
+  category: npc
+  level: 7
+  abilities:
+    - 0
+    - 2
+    - 4
+    - 4
+    - 4
+    - 2
+    - 0
+    - 1
+  absent: []
+  defenses:
+    - 3
+    - 3
+    - 2
+    - 7
+  skills:
+    - 4
+    - 0
+    - 4
+    - 8
+    - 0
+    - 4
+    - 8
+    - 0
+    - 8
+    - 4
+    - 4
+    - 4
+    - 8
+    - 0
+    - 0
+    - 0
+  closeCombat: Energy
+  rangedCombat: Bolts
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.defensive-roll
+    - advantages.improved-initiative
+  advantageRanks:
+    - 1
+    - 4
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.damage
+    - effects.blast
+    - effects.energy-aura
+    - effects.flight
+  powerRanks:
+    - 6
+    - 6
+    - 6
+    - 6
+  powerCost:
+    - 1
+    - 2
+    - 4
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Flamethrower
+    - Fire Bolt
+    - Flaming Aura
+    - Flight
+  powerArrays:
+    - ''
+    - Flamethrower
+    - Flamethrower
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 0
+    - 1
+    - 2
+  modifiers:
+    - modifiers.area
+    - modifiers.secondary-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 115
+  adjustment: 0

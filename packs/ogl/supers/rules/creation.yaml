@@ -4,6 +4,8 @@
 creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-character, params: { random: true }, random: true }
+  # A ready-made character (archetypes.yaml): an archetype, a construct or a sample character.
+  - { id: archetype, action: create-from-archetype }
 
 actions:
   - id: create-character

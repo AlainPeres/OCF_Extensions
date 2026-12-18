@@ -1,0 +1,142 @@
+id: archetypes.paragon
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 2
+    - 2
+    - 3
+    - 3
+    - 8
+    - 0
+    - 1
+    - 1
+  absent: []
+  defenses:
+    - 5
+    - 0
+    - 0
+    - 7
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 7
+    - 6
+    - 0
+    - 0
+    - 8
+    - 6
+    - 7
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: Throwing
+  expertise: ''
+  advantages:
+    - advantages.power-attack
+  advantageRanks:
+    - 1
+  advantageSpecialties:
+    - ''
+  powers:
+    - effects.flight
+    - effects.enhanced-ability
+    - effects.immunity
+    - effects.feature
+    - effects.quickness
+    - effects.enhanced-ability
+    - effects.enhanced-ability
+  powerRanks:
+    - 9
+    - 10
+    - 10
+    - 12
+    - 2
+    - 10
+    - 2
+  powerCost:
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 2
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+  powerNames:
+    - Flight
+    - 'Invulnerability: Stamina'
+    - 'Invulnerability: Life Support'
+    - 'Invulnerability: Impervious Toughness'
+    - Super-Speed
+    - Super-Strength
+    - 'Super-Strength: Lifting'
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - sta
+    - ''
+    - ''
+    - ''
+    - str
+    - str
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 6
+  modifiers:
+    - modifiers.limited
+  modifierRanks:
+    - 0
+  points: 150
+  adjustment: -4

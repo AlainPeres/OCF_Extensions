@@ -1,0 +1,174 @@
+id: archetypes.powerhouse
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 4
+    - 4
+    - 1
+    - 1
+    - 6
+    - 0
+    - 1
+    - 1
+  absent: []
+  defenses:
+    - 5
+    - 0
+    - 0
+    - 5
+  skills:
+    - 0
+    - 0
+    - 2
+    - 0
+    - 6
+    - 5
+    - 7
+    - 0
+    - 5
+    - 0
+    - 7
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: Unarmed
+  rangedCombat: Throwing
+  expertise: ''
+  advantages:
+    - advantages.all-out-attack
+    - advantages.power-attack
+    - advantages.ultimate-effort
+  advantageRanks:
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - Toughness checks
+  powers:
+    - effects.damage
+    - effects.affliction
+    - effects.leaping
+    - effects.enhanced-ability
+    - effects.immunity
+    - effects.feature
+    - effects.enhanced-ability
+    - effects.enhanced-ability
+  powerRanks:
+    - 10
+    - 10
+    - 10
+    - 10
+    - 12
+    - 12
+    - 8
+    - 4
+  powerCost:
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 2
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+  powerNames:
+    - Shockwave
+    - Groundstrike
+    - Leaping
+    - Super-Stamina
+    - 'Super-Stamina: Immunities'
+    - 'Super-Stamina: Impervious Toughness'
+    - Super-Strength
+    - 'Super-Strength: Lifting'
+  powerArrays:
+    - ''
+    - Shockwave
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - sta
+    - ''
+    - ''
+    - str
+    - str
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 7
+  modifiers:
+    - modifiers.area
+    - modifiers.limited
+    - modifiers.area
+    - modifiers.limited
+    - modifiers.alternate-effect
+    - modifiers.limited
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 150
+  adjustment: 0

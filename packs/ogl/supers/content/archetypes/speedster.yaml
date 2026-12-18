@@ -1,0 +1,188 @@
+id: archetypes.speedster
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 2
+    - 2
+    - 4
+    - 3
+    - 4
+    - 0
+    - 1
+    - 2
+  absent: []
+  defenses:
+    - 0
+    - 0
+    - 8
+    - 9
+  skills:
+    - 4
+    - 8
+    - 6
+    - 6
+    - 6
+    - 0
+    - 0
+    - 0
+    - 8
+    - 0
+    - 6
+    - 0
+    - 0
+    - 6
+    - 0
+    - 0
+  closeCombat: Unarmed
+  rangedCombat: Thrown
+  expertise: ''
+  advantages:
+    - advantages.defensive-roll
+    - advantages.instant-up
+    - advantages.move-by-action
+  advantageRanks:
+    - 3
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.damage
+    - effects.damage
+    - effects.enhanced-defense
+    - effects.enhanced-defense
+    - effects.enhanced-advantage
+    - effects.quickness
+    - effects.speed
+    - effects.movement
+    - effects.movement
+  powerRanks:
+    - 3
+    - 3
+    - 11
+    - 11
+    - 3
+    - 10
+    - 15
+    - 1
+    - 2
+  powerCost:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Fast Attack
+    - 'Fast Attack: Burst'
+    - 'Fast Defense: Dodge'
+    - 'Fast Defense: Parry'
+    - 'Super-Speed: Initiative'
+    - 'Super-Speed: Quickness'
+    - Super-Speed
+    - Run On Water
+    - Run Up Walls
+  powerArrays:
+    - ''
+    - Fast Attack
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - dodge
+    - parry
+    - improved-initiative
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 7
+    - 8
+  modifiers:
+    - modifiers.multiattack
+    - modifiers.selective
+    - modifiers.area
+    - modifiers.selective
+    - modifiers.alternate-effect
+    - modifiers.limited
+    - modifiers.limited
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 150
+  adjustment: 4

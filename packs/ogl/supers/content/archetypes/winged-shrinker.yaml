@@ -1,0 +1,99 @@
+id: archetypes.winged-shrinker
+type: archetype
+fields:
+  category: npc
+  level: 7
+  abilities:
+    - 3
+    - 3
+    - 4
+    - 4
+    - 4
+    - 0
+    - 0
+    - 2
+  absent: []
+  defenses:
+    - 1
+    - 1
+    - 1
+    - 9
+  skills:
+    - 6
+    - 7
+    - 2
+    - 8
+    - 0
+    - 0
+    - 8
+    - 0
+    - 0
+    - 0
+    - 2
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+  closeCombat: Swords
+  rangedCombat: Thrown
+  expertise: ''
+  advantages:
+    - advantages.close-attack
+    - advantages.defensive-roll
+    - advantages.improved-initiative
+    - advantages.move-by-action
+    - advantages.ranged-attack
+    - advantages.throwing-mastery
+  advantageRanks:
+    - 2
+    - 4
+    - 1
+    - 1
+    - 2
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.flight
+    - effects.shrinking
+  powerRanks:
+    - 6
+    - 8
+  powerCost:
+    - 2
+    - 2
+  powerExtras:
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 0
+  powerNames:
+    - Wings
+    - Shrinking
+  powerArrays:
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  points: 114
+  adjustment: 4

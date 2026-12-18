@@ -1,0 +1,183 @@
+id: archetypes.witch
+type: archetype
+fields:
+  category: npc
+  level: 8
+  abilities:
+    - 0
+    - 2
+    - 4
+    - 4
+    - 2
+    - 3
+    - 2
+    - 1
+  absent: []
+  defenses:
+    - 4
+    - 4
+    - 3
+    - 4
+  skills:
+    - 0
+    - 0
+    - 5
+    - 10
+    - 0
+    - 6
+    - 0
+    - 0
+    - 8
+    - 0
+    - 5
+    - 4
+    - 8
+    - 0
+    - 6
+    - 0
+  closeCombat: Poison
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.accurate-attack
+    - advantages.improved-initiative
+    - advantages.move-by-action
+  advantageRanks:
+    - 1
+    - 2
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.force-field
+    - effects.magic
+    - effects.affliction
+    - effects.blast
+    - effects.energy-aura
+    - effects.healing
+    - effects.weaken
+    - effects.teleport
+  powerRanks:
+    - 6
+    - 7
+    - 5
+    - 6
+    - 6
+    - 8
+    - 8
+    - 6
+  powerCost:
+    - 1
+    - 2
+    - 1
+    - 2
+    - 4
+    - 2
+    - 1
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Force Field
+    - Magic
+    - 'Magic: Sleep'
+    - 'Magic: Fire'
+    - 'Magic: Poison Aura'
+    - 'Magic: Healing'
+    - 'Magic: Weaken Strength'
+    - 'Magic: Teleport'
+  powerArrays:
+    - ''
+    - ''
+    - Magic
+    - Magic
+    - Magic
+    - Magic
+    - Magic
+    - Magic
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 2
+    - 2
+    - 3
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  modifiers:
+    - modifiers.activation
+    - modifiers.increased-range-perception
+    - modifiers.alternate-effect
+    - modifiers.area
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+  modifierRanks:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 106
+  adjustment: 0

@@ -17,7 +17,8 @@ display:
         type: field
         where: >-
           item.id in [@power.level, @points.starting, @points.earned, @points.total, @points.abilities,
-            @points.defenses, @points.skills, @points.advantages, @points.powers, @points.spent, @points.remaining,
+            @points.defenses, @points.skills, @points.advantages, @points.powers, @points.adjustment, @points.spent,
+            @points.remaining,
             @victory.points]
     - id: abilities
       kind: fields
@@ -71,6 +72,10 @@ display:
         where: >-
           item.id in [@equipment.points, @equipment.spent, @equipment.remaining, @equipment.armor,
             @equipment.ballisticArmor, @equipment.shield]
+    - id: archetypes
+      kind: content
+      priority: 1
+      members: { type: archetype }
     - id: gear
       kind: content
       priority: 10
