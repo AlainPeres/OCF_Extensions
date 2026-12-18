@@ -9,3 +9,6 @@ fields:
   cure: 2
   ability1: con
   dice1: 1d6
+  onsetUnit: day
+  onset: 1d1
+  onsetTimes: 1

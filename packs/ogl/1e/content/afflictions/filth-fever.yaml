@@ -11,3 +11,6 @@ fields:
   dice1: 1d3
   ability2: con
   dice2: 1d3
+  onsetUnit: day
+  onset: 1d3
+  onsetTimes: 1

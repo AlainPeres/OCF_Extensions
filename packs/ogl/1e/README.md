@@ -64,7 +64,9 @@ the creatures:
 - the hazards: 33 sample traps (`spring-trap`) and trap design, cave-ins, slimes and molds,
   altitude, forest fires, wind and weather, getting lost, siege engines, pursuit; mounted combat
   (Ride, the lance's charge); the gamemaster's tables (encounters, treasure, wealth, NPC gear,
-  cost of living); random height and weight; cursed items, artifacts and intelligent items;
+  cost of living); random height and weight; cursed items, artifacts and intelligent items
+  (their powers from the tables); afflictions' onset; protection from alignments and fear;
+  plant shape and elemental body IV;
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
 Not yet modelled: more than one casting class a character, the powers of domains, bloodlines and

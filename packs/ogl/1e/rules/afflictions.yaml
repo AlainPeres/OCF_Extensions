@@ -4,7 +4,10 @@
 # that cure it (0: only magic), and what a failed save does: ability damage or drain (up to two
 # abilities, dice each), hit point damage, a condition for some rounds; a first failure may do
 # something else (an initial effect: burnt othur fumes' Con drain, then Con damage).
-# - contract-affliction: exposed to one, a save; failed, it's on the sheet (a copy).
+# - contract-affliction: exposed to one, a save; failed, it's on the sheet (a copy). With an onset
+#   (10 minutes, 1d3 days…) it waits for it (onset-over); without one, the failed save is its
+#   first frequency: its first effect now.
+# - onset-over, on the copy: the onset has passed; its frequency starts.
 # - affliction-tick, on the copy: its frequency comes round. A save: made, one more in a row
 #   (enough: cured); failed, its effect, and the row starts over. Its times run out: it ends.
 # - cure-affliction, on the copy: cured by magic (neutralize poison, remove disease, remove
@@ -41,12 +44,19 @@ contentTypes:
       firstDice: { type: dice, default: 1d1 }
       firstDrain: { type: boolean, default: false }
       cost: { type: decimal, default: 0 }
+      # Its onset: dice × times of a unit (none: no onset).
+      onsetUnit: { type: enum, values: [none, round, minute, hour, day, week], default: none }
+      onset: { type: dice, default: 1d1 }
+      onsetTimes: { type: integer, default: 1, min: 1 }
     state:
+      # The onset left, in its unit (0: it has passed).
+      onsetLeft: { type: integer, default: 0, min: 0 }
       # Times its frequency came round, failed saves, saves made in a row.
       times: { type: integer, default: 0, min: 0 }
       failed: { type: integer, default: 0, min: 0 }
       streak: { type: integer, default: 0, min: 0 }
     actions:
+      - use: onset-over
       - use: affliction-tick
       - use: cure-affliction
 
@@ -56,11 +66,18 @@ actions:
     tags: [affliction, save]
     params:
       doses: { type: integer, default: 1, min: 1 }
+      # Given by another action (a trap's poison): that affliction, and an onset in rounds the
+      # source adds (a gas trap's delay).
+      affliction: { type: id, of: affliction, optional: true }
+      delay: { type: integer, default: 0, min: 0 }
     results: [resisted, contracted]
     steps:
       - id: affliction
         kind: choice
-        options: { content: { type: affliction } }
+        options:
+          content:
+            type: affliction
+            where: '!has(params.affliction) || item.id == params.affliction'
         recommend: options[0]
       - id: save
         kind: action
@@ -71,20 +88,116 @@ actions:
           against: >-
             steps.affliction.item.kind == 'poison' ? 'poison'
               : steps.affliction.item.kind == 'disease' ? 'disease' : 'any'
+      - id: onset
+        kind: roll
+        when: "steps.save.result != 'success' && steps.affliction.item.onsetUnit != 'none'"
+        parts: [{ dice: steps.affliction.item.onset }]
+      # No onset: the failed save is the first frequency; its effect (the initial one if any).
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              now: >-
+                steps.save.result != 'success' && steps.affliction.item.onsetUnit == 'none'
+                  && params.delay == 0
+              initial: steps.affliction.item.first != 'none'
+              left: >-
+                has(steps.onset) ? steps.onset.total * steps.affliction.item.onsetTimes
+                  : steps.save.result != 'success' ? params.delay : 0
+              # A single dose with no frequency (times 1): over after its effect.
+              over: steps.affliction.item.times == 1
+      - id: first
+        kind: roll
+        when: flags.now && flags.initial
+        tags: [affliction]
+        parts: [{ dice: steps.affliction.item.firstDice }]
+      - id: one
+        kind: roll
+        when: "flags.now && !flags.initial && steps.affliction.item.ability1 != 'none'"
+        tags: [affliction]
+        parts: [{ dice: steps.affliction.item.dice1 }]
+      - id: two
+        kind: roll
+        when: "flags.now && !flags.initial && steps.affliction.item.ability2 != 'none'"
+        tags: [affliction]
+        parts: [{ dice: steps.affliction.item.dice2 }]
+      - id: hp
+        kind: roll
+        when: flags.now && !flags.initial && steps.affliction.item.hasHp
+        tags: [affliction]
+        parts: [{ dice: steps.affliction.item.hp }]
       - id: add
         kind: changes
         when: steps.save.result != 'success'
         changes:
           - type: removeItem
             copies: { type: affliction, where: item.id == steps.affliction.picked }
-          - { type: addItem, entry: { item: steps.affliction.picked } }
+          - type: addItem
+            when: '!(flags.now && flags.over)'
+            entry:
+              item: steps.affliction.picked
+              state:
+                onsetLeft: flags.left
+                times: 'flags.now ? 1 : 0'
+                failed: 'flags.now ? 1 : 0'
+          - type: adjust
+            field:
+              formula: >-
+                'abilities.' + steps.affliction.item.first
+                  + (steps.affliction.item.firstDrain ? '.drain' : '.damage')
+            by: steps.first.total
+            when: has(steps.first)
+          - type: adjust
+            field:
+              formula: >-
+                'abilities.' + steps.affliction.item.ability1
+                  + (steps.affliction.item.drain1 ? '.drain' : '.damage')
+            by: steps.one.total
+            when: has(steps.one)
+          - type: adjust
+            field:
+              formula: >-
+                'abilities.' + steps.affliction.item.ability2
+                  + (steps.affliction.item.drain2 ? '.drain' : '.damage')
+            by: steps.two.total
+            when: has(steps.two)
+          - { type: adjust, field: hp.current, by: -steps.hp.total, when: has(steps.hp) }
+          - type: set
+            field: { formula: "'condition.' + steps.affliction.item.condition" }
+            value: true
+            when: "flags.now && !flags.initial && steps.affliction.item.condition != 'none'"
+          - type: set
+            field: { formula: "'condition.' + steps.affliction.item.condition + '.rounds'" }
+            value: steps.affliction.item.conditionRounds
+            when: "flags.now && !flags.initial && steps.affliction.item.condition != 'none'"
       - id: result
         kind: outcome
         result: "steps.save.result == 'success' ? 'resisted' : 'contracted'"
-        data: { dc: steps.affliction.item.dc + 2 * (params.doses - 1) }
+        data:
+          dc: steps.affliction.item.dc + 2 * (params.doses - 1)
+          onset: flags.left
+          onsetUnit: steps.affliction.item.onsetUnit
+          damage1: 'has(steps.first) ? steps.first.total : has(steps.one) ? steps.one.total : 0'
+          damage2: 'has(steps.two) ? steps.two.total : 0'
+          hp: 'has(steps.hp) ? steps.hp.total : 0'
+
+  # The onset has passed: the affliction's frequency starts.
+  - id: onset-over
+    tags: [affliction]
+    available: self.onsetLeft > 0
+    results: [started]
+    steps:
+      - id: start
+        kind: changes
+        changes: [{ type: setState, entry: self, key: onsetLeft, value: 0 }]
+      - id: result
+        kind: outcome
+        result: "'started'"
 
   - id: affliction-tick
     tags: [affliction, save]
+    available: self.onsetLeft == 0
     results: [cured, saved, affected, ended]
     steps:
       - id: save

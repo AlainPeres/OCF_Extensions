@@ -363,11 +363,15 @@ actions:
                   || (params.widen && countCopies(copy.item == @feats.widen-spell) == 0)
                   || (params.heighten > 0 && countCopies(copy.item == @feats.heighten-spell) == 0)
               names: >-
-                (params.empower ? 'empowered ' : '') + (params.enlarge ? 'enlarged ' : '')
-                  + (params.extend ? 'extended ' : '') + (params.maximize ? 'maximized ' : '')
-                  + (params.quicken ? 'quickened ' : '') + (params.silent ? 'silent ' : '')
-                  + (params.still ? 'still ' : '') + (params.widen ? 'widened ' : '')
-                  + (params.heighten > 0 ? 'heightened+' + string(params.heighten) : '')
+                (params.empower ? 'empowered' : '')
+                  + (params.enlarge ? (params.empower ? ' ' : '') + 'enlarged' : '')
+                  + (params.extend ? (params.empower || params.enlarge ? ' ' : '') + 'extended' : '')
+                  + (params.maximize ? (params.empower || params.enlarge || params.extend ? ' ' : '') + 'maximized' : '')
+                  + (params.quicken ? (params.empower || params.enlarge || params.extend || params.maximize ? ' ' : '') + 'quickened' : '')
+                  + (params.silent ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken ? ' ' : '') + 'silent' : '')
+                  + (params.still ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent ? ' ' : '') + 'still' : '')
+                  + (params.widen ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent || params.still ? ' ' : '') + 'widened' : '')
+                  + (params.heighten > 0 ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent || params.still || params.widen ? ' ' : '') + 'heightened+' + string(params.heighten) : '')
               meta: casting.prepares && params.prepared
       - id: slot
         kind: branch
@@ -537,11 +541,15 @@ actions:
                   || (params.widen && countCopies(copy.item == @feats.widen-spell) == 0)
                   || (params.heighten > 0 && countCopies(copy.item == @feats.heighten-spell) == 0)
               names: >-
-                (params.empower ? 'empowered ' : '') + (params.enlarge ? 'enlarged ' : '')
-                  + (params.extend ? 'extended ' : '') + (params.maximize ? 'maximized ' : '')
-                  + (params.quicken ? 'quickened ' : '') + (params.silent ? 'silent ' : '')
-                  + (params.still ? 'still ' : '') + (params.widen ? 'widened ' : '')
-                  + (params.heighten > 0 ? 'heightened+' + string(params.heighten) : '')
+                (params.empower ? 'empowered' : '')
+                  + (params.enlarge ? (params.empower ? ' ' : '') + 'enlarged' : '')
+                  + (params.extend ? (params.empower || params.enlarge ? ' ' : '') + 'extended' : '')
+                  + (params.maximize ? (params.empower || params.enlarge || params.extend ? ' ' : '') + 'maximized' : '')
+                  + (params.quicken ? (params.empower || params.enlarge || params.extend || params.maximize ? ' ' : '') + 'quickened' : '')
+                  + (params.silent ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken ? ' ' : '') + 'silent' : '')
+                  + (params.still ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent ? ' ' : '') + 'still' : '')
+                  + (params.widen ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent || params.still ? ' ' : '') + 'widened' : '')
+                  + (params.heighten > 0 ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent || params.still || params.widen ? ' ' : '') + 'heightened+' + string(params.heighten) : '')
       - id: slot
         kind: branch
         cases:

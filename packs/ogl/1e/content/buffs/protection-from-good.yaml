@@ -1,0 +1,11 @@
+id: buffs.protection-from-good
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.protection-from-good
+  roundsPerLevel: 10
+effects:
+  - target: protection.good
+    op: set
+    value: true

@@ -230,8 +230,12 @@ actions:
     params:
       level: { type: enum, values: [shaken, frightened, panicked], default: shaken }
       rounds: { type: integer, default: 0, min: 0 }
-    results: [shaken, frightened, panicked]
+    results: [shaken, frightened, panicked, immune]
     steps:
+      - id: immune
+        kind: outcome
+        when: immune.fear
+        result: "'immune'"
       - id: level
         kind: branch
         cases:

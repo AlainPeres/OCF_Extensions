@@ -9,3 +9,4 @@ fields:
   reset: 'repair'
   neverMiss: true
   poison: 'afflictions.insanity-mist'
+  poisonDelay: 1

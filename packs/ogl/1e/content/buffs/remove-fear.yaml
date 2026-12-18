@@ -9,3 +9,6 @@ effects:
   - target: cond.fear
     op: set
     value: false
+  - target: bonus.vsFear.morale
+    op: atLeast
+    value: 4

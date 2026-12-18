@@ -1,0 +1,11 @@
+id: buffs.protection-from-law
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.protection-from-law
+  roundsPerLevel: 10
+effects:
+  - target: protection.law
+    op: set
+    value: true

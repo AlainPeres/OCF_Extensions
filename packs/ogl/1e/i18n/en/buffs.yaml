@@ -33,6 +33,10 @@ buffs.displacement.name: Displacement
 buffs.invisibility.name: Invisibility
 buffs.invisibility-greater.name: Invisibility, Greater
 buffs.remove-fear.name: Remove Fear
+buffs.protection-from-evil.name: Protection from Evil
+buffs.protection-from-good.name: Protection from Good
+buffs.protection-from-chaos.name: Protection from Chaos
+buffs.protection-from-law.name: Protection from Law
 buffs.longstrider.name: Longstrider
 buffs.expeditious-retreat.name: Expeditious Retreat
 buffs.guidance.name: Guidance
@@ -65,3 +69,11 @@ buffs.elemental-body-iii-air.name: Elemental Body III (Large air elemental)
 buffs.elemental-body-iii-earth.name: Elemental Body III (Large earth elemental)
 buffs.elemental-body-iii-fire.name: Elemental Body III (Large fire elemental)
 buffs.elemental-body-iii-water.name: Elemental Body III (Large water elemental)
+buffs.elemental-body-iv-air.name: Elemental Body IV (Huge air elemental)
+buffs.elemental-body-iv-earth.name: Elemental Body IV (Huge earth elemental)
+buffs.elemental-body-iv-fire.name: Elemental Body IV (Huge fire elemental)
+buffs.elemental-body-iv-water.name: Elemental Body IV (Huge water elemental)
+buffs.plant-shape-i-small.name: Plant Shape I (Small plant)
+buffs.plant-shape-i-medium.name: Plant Shape I (Medium plant)
+buffs.plant-shape-ii-large.name: Plant Shape II (Large plant)
+buffs.plant-shape-iii-huge.name: Plant Shape III (Huge plant)

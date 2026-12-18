@@ -1,8 +1,8 @@
 # A familiar's gift to its master and a druid's wild shape (chapter 3).
 # - The familiar (a wizard's or sorcerer's arcane bond, chosen on the sheet): +3 on a skill (bat
 #   Fly, cat Stealth, lizard Climb, monkey Acrobatics, raven Appraise, viper Bluff), +2 on a save
-#   (rat Fortitude, weasel Reflex) or +3 hit points (toad). A hawk's and an owl's Perception bonus
-#   depends on the light: the player adds it. The familiar itself is a creature apart.
+#   (rat Fortitude, weasel Reflex) or +3 hit points (toad); a hawk's +3 Perception in bright light,
+#   an owl's in shadows (env.light). The familiar itself is a creature apart.
 # - wild-shape: a daily use (class-features.yaml) for a polymorph form (buffs.yaml) of the
 #   druid's level: beast shape I at 4th, II and elemental body I at 6th, beast shape III's
 #   animals and elemental body II at 8th, elemental body III at 10th; for an hour a druid level.
@@ -12,8 +12,14 @@ fields:
     values: [none, bat, cat, hawk, lizard, monkey, owl, rat, raven, toad, viper, weasel]
     input: true
     default: none
+  # The light where the character is (chapter 7): bright, normal, dim (shadows), darkness.
+  env.light: { type: enum, values: [bright, normal, dim, darkness], input: true, default: normal }
 
 effects:
+  - target: skills.perception.bonus
+    op: add
+    value: 3
+    when: "(familiar.kind == 'hawk' && env.light == 'bright') || (familiar.kind == 'owl' && env.light == 'dim')"
   - { target: skills.fly.bonus, op: add, value: 3, when: "familiar.kind == 'bat'" }
   - { target: skills.stealth.bonus, op: add, value: 3, when: "familiar.kind == 'cat'" }
   - { target: skills.climb.bonus, op: add, value: 3, when: "familiar.kind == 'lizard'" }

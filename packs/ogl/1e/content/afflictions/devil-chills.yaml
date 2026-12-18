@@ -9,3 +9,6 @@ fields:
   cure: 3
   ability1: str
   dice1: 1d4
+  onsetUnit: day
+  onset: 1d4
+  onsetTimes: 1

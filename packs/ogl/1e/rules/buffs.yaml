@@ -38,8 +38,19 @@ contentTypes:
 
 families:
   bonusType: [morale, luck, competence, insight, sacred, profane]
+  foe: [evil, good, chaos, law]
 
 fields:
+  # Against fear: a morale bonus (bless +1, remove fear +4: the best counts); immune to fear
+  # (heroes' feast, greater heroism).
+  bonus.vsFear.morale: { type: integer, formula: 0, tags: [buff] }
+  immune.fear: { type: boolean, formula: false }
+  # Protection from evil (good, chaos, law): +2 deflection to AC and +2 resistance on saves
+  # against such a creature (a save's `foe`); the AC against it shown.
+  'protection.{foe}': { type: boolean, formula: false }
+  'ac.vs.{foe}':
+    type: integer
+    formula: 'ac.total + (protection.{foe} ? max(0, 2 - ac.deflection) : 0)'
   'bonus.attack.{bonusType}': { type: integer, formula: 0, tags: [buff] }
   penalty.attack: { type: integer, formula: 0, tags: [buff] }
   bonus.attack:
@@ -95,6 +106,7 @@ constraints:
     check: buffs.polymorphs <= 1
 
 effects:
+  - { target: saves.vs.fear, op: add, value: bonus.vsFear.morale, when: bonus.vsFear.morale > 0 }
   - { target: attack.melee, op: add, value: bonus.attack }
   - { target: attack.ranged, op: add, value: bonus.attack }
   - { target: { rolls: [damage] }, op: add, value: bonus.damage }

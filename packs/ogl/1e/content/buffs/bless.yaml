@@ -9,3 +9,6 @@ effects:
   - target: bonus.attack.morale
     op: atLeast
     value: 1
+  - target: bonus.vsFear.morale
+    op: atLeast
+    value: 1

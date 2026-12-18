@@ -1,0 +1,11 @@
+id: buffs.protection-from-chaos
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.protection-from-chaos
+  roundsPerLevel: 10
+effects:
+  - target: protection.chaos
+    op: set
+    value: true

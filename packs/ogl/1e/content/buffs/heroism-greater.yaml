@@ -20,3 +20,6 @@ effects:
   - target: cond.fear
     op: set
     value: false
+  - target: immune.fear
+    op: set
+    value: true

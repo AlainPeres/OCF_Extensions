@@ -194,6 +194,8 @@ actions:
         type: enum
         values: [any, fear, poison, disease, spells, enchantment, illusion, traps, fey]
         default: any
+      # The creature behind it (a protection from evil, good, chaos or law: +2 resistance).
+      foe: { type: enum, values: [none, evil, good, chaos, law], default: none }
     results: [rolled, success, failure]
     steps:
       - id: target
@@ -218,9 +220,13 @@ actions:
             when: params.against != 'any'
           - value: params.bonus
             when: params.bonus != 0
+          # A protection's +2 resistance: over the resistance bonus already held.
+          - value: 'max(0, 2 - saves.resistance)'
+            when: "params.foe != 'none' && fieldOf('protection.{foe}', params.foe)"
       - id: result
         kind: outcome
-        result: steps.save.band
+        # Immune to fear: a save against it always succeeds.
+        result: "params.against == 'fear' && immune.fear ? 'success' : steps.save.band"
         data:
           total: steps.save.total
 

@@ -261,6 +261,18 @@ display:
     wealth.expected: { groups: [equipment] }
     living.lifestyle: { groups: [equipment] }
     env.buried: { groups: [conditions] }
+    bonus.vsFear.morale: { groups: [conditions] }
+    immune.fear: { groups: [conditions] }
+    protection.evil: { groups: [conditions] }
+    protection.good: { groups: [conditions] }
+    protection.chaos: { groups: [conditions] }
+    protection.law: { groups: [conditions] }
+    ac.vs.evil: { groups: [conditions] }
+    ac.vs.good: { groups: [conditions] }
+    ac.vs.chaos: { groups: [conditions] }
+    ac.vs.law: { groups: [conditions] }
+    env.light: { groups: [conditions] }
+    items.dedicatedLuck: { groups: [conditions] }
     env.altitude.checks: { groups: [conditions] }
     env.acclimated: { groups: [conditions] }
     env.lostHours: { groups: [conditions] }

@@ -1,0 +1,11 @@
+id: buffs.protection-from-evil
+type: buff
+tags:
+  - buff
+fields:
+  spell: spells.protection-from-evil
+  roundsPerLevel: 10
+effects:
+  - target: protection.evil
+    op: set
+    value: true

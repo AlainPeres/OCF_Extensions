@@ -262,6 +262,7 @@ const TRAPS = [
       reset: 'repair',
       neverMiss: true,
       poison: 'insanity-mist',
+      poisonDelay: 1,
     },
   ],
   [
@@ -381,6 +382,7 @@ const TRAPS = [
       save: 'will',
       saveDc: 19,
       fixed: 130,
+      leaveOne: true,
     },
   ],
   [
@@ -521,6 +523,8 @@ for (const [id, name, t] of TRAPS) {
   if (t.energy) f.energy = t.energy;
   if (t.neverMiss) f.neverMiss = true;
   if (t.poison) f.poison = `afflictions.${t.poison}`;
+  if (t.poisonDelay) f.poisonDelay = t.poisonDelay;
+  if (t.leaveOne) f.leaveOne = true;
   if (t.drain) Object.assign(f, { hasDrain: true, drain: t.drain });
   if (t.rounds) f.rounds = t.rounds;
   const body = Object.entries(f)

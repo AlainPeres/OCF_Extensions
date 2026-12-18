@@ -975,6 +975,24 @@
         }
         // A cursed item or an artifact: a badge. An intelligent item: its scores, senses,
         // powers and purpose, its Ego, its price, and the conflict with its wielder.
+        const POWERS = [
+          'none',
+          'cantrip-at-will',
+          'first-3-day',
+          'magic-aura',
+          'second-1-day',
+          'skill-5',
+          'limbs',
+          'third-1-day',
+          'second-3-day',
+          'skill-10',
+          'change-shape',
+          'fly',
+          'fourth-1-day',
+          'teleport',
+          'third-3-day',
+          'fourth-3-day',
+        ];
         const MIND = [
           ['intelligent', 'bool', 'Intelligent'],
           [
@@ -1001,10 +1019,28 @@
           ['blindsense', 'bool', 'Blindsense'],
           ['readLanguages', 'bool', 'Read languages'],
           ['readMagic', 'bool', 'Read magic'],
-          ['powersEgo', 'num', 'Powers: Ego'],
-          ['powersPrice', 'num', 'Powers: price'],
+          ['powersEgo', 'num', 'Other powers: Ego'],
+          ['powersPrice', 'num', 'Other powers: price'],
           ['purpose', 'bool', 'Special purpose'],
-          ['dedicatedEgo', 'num', 'Dedicated power (Ego)'],
+          ['power1', POWERS, 'Power'],
+          ['power2', POWERS, 'Power'],
+          ['power3', POWERS, 'Power'],
+          [
+            'dedicated',
+            [
+              'none',
+              'detect-foes',
+              'fourth-at-will',
+              'luck',
+              'fifth-at-will',
+              'sixth-at-will',
+              'seventh-at-will',
+              'true-resurrection',
+            ],
+            'Dedicated power',
+          ],
+          ['purposeActive', 'bool', 'Pursuing its purpose'],
+          ['dedicatedEgo', 'num', 'Other dedicated power (Ego)'],
           ['opposed', 'bool', 'Opposed to the wielder'],
         ];
         for (const c of list.filter((x) => local(x.typeId) === 'magicItem')) {
@@ -1224,7 +1260,7 @@
           .map(([k, l]) => (Number(f[k].value) <= -99 ? `${l} impossible` : `${l} ${f[k].value}`));
         if (String(f['env.rangedImpossible']?.value) === 'true') pens.unshift('no ranged attacks');
         if (String(f['env.ice']?.value) === 'true') pens.push('Acrobatics −5');
-        const envBlock = `<h3>Weather, mount and lifestyle</h3><p>Wind ${pick('env.wind', ['light', 'moderate', 'strong', 'severe', 'windstorm', 'hurricane', 'tornado'])} Weather ${pick('env.weather', ['clear', 'rain', 'snow', 'heavy-snow', 'sleet', 'hail', 'fog', 'sandstorm', 'storm', 'powerful-storm'])} ${tick('env.ice', 'On ice')} ${tick('env.acclimated', 'Acclimated')} ${tick('env.buried', 'Buried')}${Number(f['env.lostHours']?.value ?? 0) ? ` <span class="muted">lost ${esc(f['env.lostHours'].value)} h</span>` : ''}</p>${pens.length ? `<p class="muted">${esc(pens.join(' · '))}</p>` : ''}<p>${tick('mounted.riding', 'Mounted')} ${tick('mounted.combatTrained', 'Combat-trained mount')} ${tick('mounted.militarySaddle', 'Military saddle')} ${tick('mounted.bareback', 'Bareback')}</p><p>Lifestyle ${pick('living.lifestyle', ['destitute', 'poor', 'average', 'wealthy', 'extravagant'])} <span class="muted">expected wealth ${esc(f['wealth.expected']?.value ?? 0)} gp</span></p>`;
+        const envBlock = `<h3>Weather, mount and lifestyle</h3><p>Wind ${pick('env.wind', ['light', 'moderate', 'strong', 'severe', 'windstorm', 'hurricane', 'tornado'])} Weather ${pick('env.weather', ['clear', 'rain', 'snow', 'heavy-snow', 'sleet', 'hail', 'fog', 'sandstorm', 'storm', 'powerful-storm'])} ${tick('env.ice', 'On ice')} ${tick('env.acclimated', 'Acclimated')} ${tick('env.buried', 'Buried')} Light ${pick('env.light', ['bright', 'normal', 'dim', 'darkness'])}${Number(f['env.lostHours']?.value ?? 0) ? ` <span class="muted">lost ${esc(f['env.lostHours'].value)} h</span>` : ''}</p>${pens.length ? `<p class="muted">${esc(pens.join(' · '))}</p>` : ''}<p>${tick('mounted.riding', 'Mounted')} ${tick('mounted.combatTrained', 'Combat-trained mount')} ${tick('mounted.militarySaddle', 'Military saddle')} ${tick('mounted.bareback', 'Bareback')}</p><p>Lifestyle ${pick('living.lifestyle', ['destitute', 'poor', 'average', 'wealthy', 'extravagant'])} <span class="muted">expected wealth ${esc(f['wealth.expected']?.value ?? 0)} gp</span></p>`;
         $('effects').innerHTML =
           conds +
           abil +

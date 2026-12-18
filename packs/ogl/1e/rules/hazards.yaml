@@ -68,6 +68,10 @@ contentTypes:
       # Never misses (a gas): its poison without an attack.
       neverMiss: { type: boolean, default: false }
       poison: { type: id, of: affliction, optional: true }
+      # Its poison's onset delay in rounds (a gas trap).
+      poisonDelay: { type: integer, default: 0, min: 0 }
+      # The damage can't bring the character below 1 hit point (harm).
+      leaveOne: { type: boolean, default: false }
       # Temporary negative levels on a hit (energy drain).
       hasDrain: { type: boolean, default: false }
       drain: { type: dice, default: 2d4 }
@@ -273,6 +277,13 @@ actions:
                   : steps.trap.item.saveMode == 'reduces'
                     ? (steps.trap.item.empowered ? floor(steps.reducedRoll.total * 3 / 2) : steps.reducedRoll.total)
                   : floor(flags.raw / 2)
+      - id: floor
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              energy: >-
+                steps.trap.item.leaveOne ? max(0, min(flags.energy, hp.current - 1)) : flags.energy
       # Struck by an attack: the weapon's damage (with a fall's); then the effect's, with its
       # energy (an energy trap without an effect: its attack's).
       - id: hurt
@@ -291,23 +302,15 @@ actions:
         kind: roll
         when: steps.trap.item.hasDrain && flags.struck
         parts: [{ dice: steps.trap.item.drain }]
+      # Its poison: contracted as any (its first effect now, or after its onset or the trap's
+      # delay).
       - id: poisonSave
         kind: action
         when: >-
           has(steps.trap.item.poison) && (flags.struck || steps.trap.item.neverMiss)
             && (!steps.trap.item.hasAttack || flags.h1 || flags.h2 || flags.h3 || flags.h4)
-        use: saving-throw
-        params:
-          save: "'fort'"
-          dc: itemField(steps.trap.item.poison, 'dc', 10)
-          against: "'poison'"
-      - id: poisoned
-        kind: changes
-        when: has(steps.poisonSave) && steps.poisonSave.result != 'success'
-        changes:
-          - type: removeItem
-            copies: { type: affliction, where: item.id == steps.trap.item.poison }
-          - { type: addItem, entry: { item: steps.trap.item.poison } }
+        use: contract-affliction
+        params: { affliction: steps.trap.item.poison, delay: steps.trap.item.poisonDelay }
       - id: drained
         kind: changes
         when: has(steps.drainRoll)
@@ -317,12 +320,12 @@ actions:
         kind: outcome
         result: >-
           flags.physical + flags.energy > 0 || has(steps.drainRoll)
-            || (has(steps.poisonSave) && steps.poisonSave.result != 'success') ? 'harmed' : 'unharmed'
+            || (has(steps.poisonSave) && steps.poisonSave.result == 'contracted') ? 'harmed' : 'unharmed'
         data:
           hits: '(flags.h1 ? 1 : 0) + (flags.h2 ? 1 : 0) + (flags.h3 ? 1 : 0) + (flags.h4 ? 1 : 0)'
           damage: flags.physical
           energy: flags.energy
-          poisoned: has(steps.poisonSave) && steps.poisonSave.result != 'success'
+          poisoned: has(steps.poisonSave) && steps.poisonSave.result == 'contracted'
           negativeLevels: 'has(steps.drainRoll) ? steps.drainRoll.total : 0'
           rounds: steps.trap.item.rounds
 

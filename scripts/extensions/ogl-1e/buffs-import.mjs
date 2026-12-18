@@ -31,7 +31,11 @@ const BUFFS = [];
 const buff = (id, spell, name, duration, extra, effects) =>
   BUFFS.push({ id, spell, name, duration, extra, effects });
 
-buff('bless', 'bless', null, { perLevel: MIN }, {}, bonus('morale', ['attack'], 1));
+// Bless: +1 morale on attacks and on saves against fear.
+buff('bless', 'bless', null, { perLevel: MIN }, {}, [
+  ...bonus('morale', ['attack'], 1),
+  at('bonus.vsFear.morale', 1),
+]);
 buff('bane', 'bane', null, { perLevel: MIN }, {}, penalty(['attack'], -1));
 buff(
   'aid',
@@ -68,6 +72,7 @@ buff(
 buff('heroism-greater', 'heroism-greater', null, { perLevel: MIN }, { temp: [null, 1, 20] }, [
   ...bonus('morale', ['attack', 'saves', 'skills'], 4),
   set('cond.fear', false),
+  set('immune.fear', true),
 ]);
 buff(
   'good-hope',
@@ -160,7 +165,20 @@ buff('invisibility-greater', 'invisibility-greater', null, { perLevel: R }, {}, 
   at('defense.concealment', 50),
   add('cond.attack', 2),
 ]);
-buff('remove-fear', 'remove-fear', null, { fixed: TEN }, {}, [set('cond.fear', false)]);
+// Remove fear: +4 morale against fear, and the fear suppressed.
+buff('remove-fear', 'remove-fear', null, { fixed: TEN }, {}, [
+  set('cond.fear', false),
+  at('bonus.vsFear.morale', 4),
+]);
+// Protection from evil (good, chaos, law): +2 deflection to AC and +2 resistance on saves
+// against what such creatures do.
+for (const [foe, spell] of [
+  ['evil', 'protection-from-evil'],
+  ['good', 'protection-from-good'],
+  ['chaos', 'protection-from-chaos'],
+  ['law', 'protection-from-law'],
+])
+  buff(spell, spell, null, { perLevel: MIN }, {}, [set(`protection.${foe}`, true)]);
 buff('longstrider', 'longstrider', null, { perLevel: HOUR }, {}, [at('speed.enhancement', 10)]);
 buff('expeditious-retreat', '', 'Expeditious Retreat', { perLevel: MIN }, {}, [
   at('speed.enhancement', 30),
@@ -178,6 +196,7 @@ buff('heroes-feast', 'heroes-feast', null, { fixed: 12 * HOUR }, { temp: ['1d8',
   ...bonus('morale', ['attack'], 1),
   add('saves.will.total', 1),
   set('cond.fear', false),
+  set('immune.fear', true),
 ]);
 buff('rage', 'rage', null, { perLevel: R }, {}, [
   add('abilities.str.score', 2),
@@ -248,6 +267,23 @@ forms('elemental-body-iii', 'Elemental Body III', [
   ['earth', 'Large earth elemental', 'large', { str: 6, dex: -2, con: 2 }, 6],
   ['fire', 'Large fire elemental', 'large', { dex: 4, con: 2 }, 4, fire],
   ['water', 'Large water elemental', 'large', { str: 2, dex: -2, con: 6 }, 6],
+]);
+forms('elemental-body-iv', 'Elemental Body IV', [
+  ['air', 'Huge air elemental', 'huge', { str: 4, dex: 6 }, 4, [at('dr.value', 5)]],
+  ['earth', 'Huge earth elemental', 'huge', { str: 8, dex: -2, con: 4 }, 6, [at('dr.value', 5)]],
+  ['fire', 'Huge fire elemental', 'huge', { dex: 6, con: 4 }, 4, [...fire, at('dr.value', 5)]],
+  ['water', 'Huge water elemental', 'huge', { str: 4, dex: -2, con: 8 }, 6, [at('dr.value', 5)]],
+]);
+// Plant shape: the plant's size, its size bonuses and natural armor.
+forms('plant-shape-i', 'Plant Shape I', [
+  ['small', 'Small plant', 'small', { con: 2 }, 2],
+  ['medium', 'Medium plant', 'medium', { str: 2, con: 2 }, 2],
+]);
+forms('plant-shape-ii', 'Plant Shape II', [
+  ['large', 'Large plant', 'large', { str: 4, con: 2 }, 4],
+]);
+forms('plant-shape-iii', 'Plant Shape III', [
+  ['huge', 'Huge plant', 'huge', { str: 8, dex: -2, con: 4 }, 6],
 ]);
 
 rmSync(`${PACK}/content/buffs`, { recursive: true, force: true });

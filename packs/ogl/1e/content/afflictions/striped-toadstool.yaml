@@ -13,3 +13,6 @@ fields:
   dice1: 1d3
   ability2: int
   dice2: 1d1
+  onsetUnit: minute
+  onset: 1d1
+  onsetTimes: 10

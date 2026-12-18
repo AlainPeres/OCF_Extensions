@@ -11,3 +11,6 @@ fields:
   cost: 500
   ability1: con
   dice1: 1d3
+  onsetUnit: minute
+  onset: 1d1
+  onsetTimes: 10

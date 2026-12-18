@@ -14,3 +14,4 @@ fields:
   saveDc: 19
   hasEffect: true
   fixed: 130
+  leaveOne: true

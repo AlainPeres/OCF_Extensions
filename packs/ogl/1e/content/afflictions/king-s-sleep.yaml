@@ -12,3 +12,6 @@ fields:
   ability1: con
   dice1: 1d1
   drain1: true
+  onsetUnit: day
+  onset: 1d1
+  onsetTimes: 1
