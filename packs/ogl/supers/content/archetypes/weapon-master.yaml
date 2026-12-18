@@ -113,8 +113,19 @@ fields:
   modifierRanks:
     - 2
     - 2
-  gear: []
-  gearSizeSteps: []
-  gearToughness: []
+  gear:
+    - gear.custom-melee-weapon
+  gearSizeSteps:
+    - 0
+  gearToughness:
+    - 0
+  gearNames:
+    - Daggers
+  gearPoints:
+    - 15
+  gearProtection:
+    - 0
+  gearRank:
+    - 2
   points: 150
   adjustment: 3

@@ -257,6 +257,9 @@
                 <option value="none">none (−5)</option>
               </select></label
             >
+            <label class="inline"
+              ><input type="checkbox" id="kGear" /> equipment bonus (skills, resistance)</label
+            >
             <button id="btnInit">Initiative</button>
           </div>
         </section>
@@ -631,6 +634,7 @@
                   defense: d.dataset.defense,
                   ...(num('kDc') !== undefined ? { dc: num('kDc') } : {}),
                   bonus: num('kBonus') ?? 0,
+                  gearBonus: $('kGear').checked,
                 })),
           );
         $('victory').textContent = `${val('victory.points')} Victory Point(s)`;
@@ -751,6 +755,7 @@
                   ? `<button class="small" data-toggle="${esc(c.id)}">${st.active === false ? 'Turn on' : 'Turn off'}</button>`
                   : '';
                 return `<tr><td><input data-name="${esc(c.id)}" value="${esc(st.name ?? '')}" placeholder="name" size="12"> ${esc(it.name)}${st.array ? ` <span class="muted">(alternate of ${esc(st.array)})</span>` : ''}${st.active === false ? ' <span class="muted">(off)</span>' : ''}<div>${templates}</div>
+                  <div class="row" style="margin-top:2px">${powerSettings(c, st, it, powers)}</div>
                   <div class="row" style="margin-top:2px"><select data-modsel="${esc(c.id)}" style="max-width:160px"><option value="">extra or flaw…</option>${mods.map(([id, m]) => `<option value="${esc(id)}">${esc(m.name)} (${m.tags.includes('extra') ? 'extra' : 'flaw'})</option>`).join('')}</select></div></td>
                   <td class="num"><input type="number" min="1" data-ranks="${esc(c.id)}" value="${esc(st.ranks ?? '')}" style="width:4em"></td>
                   <td class="num">${esc(computed(c, 'rank') ?? '')}${Number(computed(c, 'dc')) > 0 ? `, DC ${esc(computed(c, 'dc'))}` : ''}</td>
@@ -813,7 +818,65 @@
                 b.dataset.check,
               )),
         );
+        bindState(box);
         bindRemove(box);
+      }
+      // A power's settings: the array it's an Alternate Effect in (its primary power's name), its
+      // cost per rank when the effect's varies, other extras and flaws per rank, flat points,
+      // descriptors, and the effect's own settings (Damage: Strength-based; Enhanced Trait: its
+      // trait).
+      function powerSettings(c, st, it, powers) {
+        const f = it.fields ?? {};
+        const primaries = powers
+          .filter((p) => p.id !== c.id && !(raw(p.id).state ?? {}).array)
+          .map((p) => (raw(p.id).state ?? {}).name || item(p.item).name);
+        const n = (key, label, min = 0) =>
+          `<label class="inline">${esc(label)} <input type="number" ${min === null ? '' : `min="${min}"`} style="width:3.2em" data-snum="${esc(key)}" data-entry="${esc(c.id)}" value="${esc(st[key] ?? '')}"></label>`;
+        const parts = [
+          `<label class="inline">alternate of <select data-senum="array" data-entry="${esc(c.id)}"><option value="">—</option>${[...new Set([...primaries, st.array ?? ''].filter(Boolean))].map((p) => `<option ${st.array === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></label>`,
+          f.costMax !== undefined && f.costMax !== f.costMin
+            ? n('costPerRank', `cost/rank (${f.costMin}–${f.costMax})`, f.costMin)
+            : '',
+          n('extras', 'extras/rank'),
+          n('flaws', 'flaws/rank'),
+          n('flat', 'flat', null),
+          `<label class="inline">descriptors <input size="10" data-sstr="descriptors" data-entry="${esc(c.id)}" value="${esc(st.descriptors ?? '')}"></label>`,
+        ];
+        for (const [key, def] of Object.entries(it.stateDefs ?? {})) {
+          const value = st[key] ?? def.default;
+          parts.push(
+            def.type === 'boolean'
+              ? `<label class="inline"><input type="checkbox" data-sbool="${esc(key)}" data-entry="${esc(c.id)}" ${value === true ? 'checked' : ''}> ${esc(key)}</label>`
+              : def.type === 'enum'
+                ? `<label class="inline">${esc(key)} <select data-senum="${esc(key)}" data-entry="${esc(c.id)}">${def.values.map((x) => `<option ${value === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`
+                : `<label class="inline">${esc(key)} <input size="12" data-sstr="${esc(key)}" data-entry="${esc(c.id)}" value="${esc(value ?? '')}"></label>`,
+          );
+        }
+        return parts.join(' ');
+      }
+      // The copies' settings: a number, a text, a choice or a box, each its state key.
+      function bindState(box) {
+        const set = (el, value) =>
+          changes([{ type: 'setState', entry: el.dataset.entry, key: el.dataset.key, value }]);
+        box.querySelectorAll('[data-snum]').forEach((el) => {
+          el.dataset.key = el.dataset.snum;
+          el.onchange = () => {
+            const v = Math.trunc(Number(el.value) || 0);
+            set(el, el.min === '' ? v : Math.max(Number(el.min), v));
+          };
+        });
+        box.querySelectorAll('[data-sstr]').forEach((el) => {
+          el.dataset.key = el.dataset.sstr;
+          el.onchange = () => set(el, el.value);
+        });
+        box.querySelectorAll('[data-senum]').forEach((el) => {
+          el.dataset.key = el.dataset.senum;
+          el.onchange = () => set(el, el.value);
+        });
+        box.querySelectorAll('[data-sbool]').forEach((el) => {
+          el.dataset.key = el.dataset.sbool;
+          el.onchange = () => set(el, el.checked);
+        });
       }
       function bindRemove(box) {
         box
@@ -865,6 +928,7 @@
                   skill: a.dataset.skill,
                   ...checkParams(),
                   tools: $('kTools').value,
+                  gearBonus: $('kGear').checked,
                 });
               }),
           );
@@ -929,8 +993,23 @@
                 );
                 // Armor and shields count only worn (on by default).
                 const it = item(c.item).fields;
+                // A custom device: its name, points, Protection and effect rank.
+                const custom =
+                  type === 'gear' && it.category === 'custom'
+                    ? `<input size="14" placeholder="name" data-sstr="name" data-entry="${esc(c.id)}" value="${esc(st.name ?? '')}"> ${[
+                        'devicePoints:points',
+                        'deviceProtection:Protection',
+                        'deviceRank:rank',
+                      ]
+                        .map((kl) => {
+                          const [k, l] = kl.split(':');
+                          return `<label class="inline">${l} <input type="number" min="0" style="width:3em" data-snum="${k}" data-entry="${esc(c.id)}" value="${esc(st[k] ?? 0)}"></label>`;
+                        })
+                        .join(' ')}`
+                    : '';
                 const wear =
-                  type === 'gear' && (it.protection > 0 || it.activeDefense > 0)
+                  type === 'gear' &&
+                  (it.protection > 0 || it.activeDefense > 0 || Number(st.deviceProtection) > 0)
                     ? `<label class="inline"><input type="checkbox" data-worn="${esc(c.id)}" ${st.worn !== false ? 'checked' : ''}> worn</label>`
                     : '';
                 const damage =
@@ -963,10 +1042,11 @@
                     : type === 'mecha'
                       ? `<select data-modifier="${esc(c.id)}">${['none', 'minion'].map((m) => `<option ${(st.modifier ?? 'none') === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`
                       : '';
-                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${wear}${veh} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
+                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${custom}${wear}${veh} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
               })
               .join('')
           : '<tr><td class="muted">No equipment.</td></tr>';
+        bindState($('gear'));
         $('gear')
           .querySelectorAll('[data-worn]')
           .forEach(

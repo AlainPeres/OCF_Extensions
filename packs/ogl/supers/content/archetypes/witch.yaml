@@ -182,5 +182,9 @@ fields:
   gear: []
   gearSizeSteps: []
   gearToughness: []
+  gearNames: []
+  gearPoints: []
+  gearProtection: []
+  gearRank: []
   points: 106
   adjustment: 0

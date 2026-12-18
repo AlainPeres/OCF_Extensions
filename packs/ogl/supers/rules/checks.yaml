@@ -84,6 +84,9 @@ actions:
       routine: { type: boolean, default: false }
       # Tools (The Basics: Tools): −5 without the tools a task needs, −2 with makeshift ones.
       tools: { type: enum, values: [proper, makeshift, none], default: proper }
+      # Equipment bonuses (Equipment): an item's bonus to this skill when it applies (binoculars
+      # at a distance, camouflage in its environment…); they don't stack, the highest counts.
+      gearBonus: { type: boolean, default: false }
     results: [rolled, success, failure, untrained]
     steps:
       # The skill's fields (close-combat is skills.closeCombat).
@@ -108,8 +111,12 @@ actions:
           - { dice: 1d20, when: '!params.routine' }
           - { value: 10, when: params.routine }
           - value: "fieldOf('skills.{skill}.total', flags.key)"
-          - value: "params.tools == 'none' ? -5 : -2"
+          # A multi-tool makes doing without the proper tools −2, not −5.
+          - value: >-
+              params.tools == 'none' && countCopies(copy.item == @gear.multi-tool) == 0 ? -5 : -2
             when: "params.tools != 'proper'"
+          - value: "maxCopies(copy.fields.checkBonus, copy.type == 'gear' && copy.fields.bonusTo == params.skill)"
+            when: params.gearBonus
           - { value: params.bonus, when: params.bonus != 0 }
       # The degree (Table: Degrees of Success and Failure), a natural 20 adding one.
       - id: grade
@@ -147,6 +154,8 @@ actions:
       defense: { type: enum, values: [dodge, parry, fortitude, toughness, will] }
       dc: { type: integer, optional: true }
       bonus: { type: integer, default: 0 }
+      # An item's equipment bonus to resist (flash goggles against a bright light's Dazzle).
+      gearBonus: { type: boolean, default: false }
     results: [rolled, success, failure, no-defense]
     steps:
       - id: none
@@ -165,6 +174,8 @@ actions:
               "(params.defense == 'dodge' ? defenses.dodge : params.defense == 'parry' ? defenses.parry
               : params.defense == 'fortitude' ? defenses.fortitude
               : params.defense == 'toughness' ? defenses.toughness : defenses.will)"
+          - value: "maxCopies(copy.fields.checkBonus, copy.type == 'gear' && copy.fields.bonusTo == 'resistance')"
+            when: params.gearBonus
           - { value: params.bonus, when: params.bonus != 0 }
       # The degree (Table: Degrees of Success and Failure), a natural 20 adding one.
       - id: grade

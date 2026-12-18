@@ -18,7 +18,8 @@ fields:
   equipment.gear:
     type: integer
     formula: >-
-      sumCopies(copy.state.alternate ? 1 : copy.fields.cost + (copy.state.laserSight ? 1 : 0) + copy.state.accessories,
+      sumCopies(copy.state.alternate ? 1
+          : copy.fields.cost + copy.state.devicePoints + (copy.state.laserSight ? 1 : 0) + copy.state.accessories,
         copy.type == 'gear')
   # Alternate Vehicles: with the array on, the most expensive vehicle in full and 1 point each
   # for the others. Shared Vehicles: a vehicle's share (the points this hero pays), when set.
@@ -66,8 +67,9 @@ fields:
   equipment.armor:
     type: integer
     formula: >-
-      maxCopies(copy.fields.protection,
-        copy.type == 'gear' && copy.state.worn && copy.fields.protection > 0 && !copy.fields.ballistic)
+      maxCopies(copy.fields.protection + copy.state.deviceProtection,
+        copy.type == 'gear' && copy.state.worn && !copy.fields.ballistic
+          && copy.fields.protection + copy.state.deviceProtection > 0)
   equipment.ballisticArmor:
     type: integer
     formula: >-
@@ -128,6 +130,7 @@ contentTypes:
             explosive,
             armor,
             shield,
+            custom,
           ]
         required: true
       kind: { type: enum, values: [attack, defense, general], default: general }
@@ -141,6 +144,8 @@ contentTypes:
       accurate: { type: integer, default: 0, min: 0 }
       multiattack: { type: boolean, default: false }
       area: { type: boolean, default: false }
+      # A burst on the other targets around the one hit (a light rocket's Damage 5): its rank.
+      burstRank: { type: integer, default: 0, min: 0 }
       critical: { type: integer, default: 20, min: 1, max: 20 }
       # Armor's Protection (limited to ballistic attacks for modern armor), a shield's bonus to
       # the active defenses, an item's equipment bonus to some checks.
@@ -148,6 +153,11 @@ contentTypes:
       ballistic: { type: boolean, default: false }
       activeDefense: { type: integer, default: 0, min: 0 }
       checkBonus: { type: integer, default: 0, min: 0 }
+      # What that bonus is to: a skill, or resistance checks.
+      bonusTo:
+        type: enum
+        values: [none, perception, stealth, expertise, technology, resistance]
+        default: none
       # A melee weapon's Toughness (Melee Weapons): wielded with more Strength, it breaks.
       weaponToughness: { type: integer, default: 0, min: 0 }
       cost: { type: integer, required: true, min: 0 }
@@ -163,6 +173,11 @@ contentTypes:
       damage: { type: integer, default: 0, min: 0 }
       broken: { type: boolean, default: false }
       name: { type: string, default: '' }
+      # A custom device (category custom): its points, its Protection (a costume: armor) and
+      # its effect rank (a signature weapon), set on the copy.
+      devicePoints: { type: integer, default: 0, min: 0 }
+      deviceProtection: { type: integer, default: 0, min: 0 }
+      deviceRank: { type: integer, default: 0, min: 0 }
     computed:
       # Its wielder's Strength above its Toughness: it breaks when used.
       breaks:
@@ -170,7 +185,7 @@ contentTypes:
         formula: item.strengthBased && item.weaponToughness > 0 && abilities.str.rank > item.weaponToughness
       rank:
         type: integer
-        formula: 'item.effectRank + (item.strengthBased ? abilities.str.rank : 0)'
+        formula: 'item.effectRank + self.deviceRank + (item.strengthBased ? abilities.str.rank : 0)'
       dc:
         type: integer
         formula: "item.resistance == 'none' ? 0 : self.rank + (item.resistance == 'toughness' ? 15 : 10)"
@@ -183,7 +198,8 @@ contentTypes:
       threat: { type: integer, formula: 'min(20, attack.threat - (20 - item.critical))' }
       cost:
         type: integer
-        formula: 'self.alternate ? 1 : item.cost + (self.laserSight ? 1 : 0) + self.accessories'
+        formula: >-
+          self.alternate ? 1 : item.cost + self.devicePoints + (self.laserSight ? 1 : 0) + self.accessories
     actions:
       - use: attack
       - use: repair

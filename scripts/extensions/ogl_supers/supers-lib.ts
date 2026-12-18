@@ -38,6 +38,9 @@ function sheetData() {
         tags: (it.tags ?? []).map(local),
         // A template's own state key (a ranked extra or flaw: Accurate, Removable…).
         stateKeys: Object.keys(it.state ?? {}),
+        // An effect's own settings (Damage: Strength-based; Enhanced Trait: its trait), for the
+        // Play page to edit.
+        ...(local(it.type) === 'effect' && it.state ? { stateDefs: it.state } : {}),
       };
   return { pack: PACK, items };
 }

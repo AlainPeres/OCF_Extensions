@@ -1,0 +1,8 @@
+id: gear.custom-ranged-weapon
+type: gear
+fields:
+  category: custom
+  kind: attack
+  range: ranged
+  resistance: toughness
+  cost: 0

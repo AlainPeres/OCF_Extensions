@@ -88,5 +88,25 @@ fields:
     - 0
     - 0
     - 0
+  gearNames:
+    - ''
+    - ''
+    - ''
+    - ''
+  gearPoints:
+    - 0
+    - 0
+    - 0
+    - 0
+  gearProtection:
+    - 0
+    - 0
+    - 0
+    - 0
+  gearRank:
+    - 0
+    - 0
+    - 0
+    - 0
   points: 60
   adjustment: 0

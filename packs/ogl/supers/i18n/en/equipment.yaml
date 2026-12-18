@@ -52,6 +52,8 @@ gear.taser.name: Taser
 gear.flamethrower.name: Flamethrower
 gear.grenade-launcher.name: Grenade Launcher
 gear.rocket-launcher.name: Rocket Launcher
+gear.heavy-machine-gun.name: Heavy Machine Gun
+gear.light-rocket-launcher.name: Light Rocket Launcher
 gear.bolos.name: Bolos
 gear.boomerang.name: Boomerang
 gear.javelin.name: Javelin
@@ -72,6 +74,9 @@ gear.bulletproof-vest.name: Bulletproof Vest
 gear.small-shield.name: Small Shield
 gear.medium-shield.name: Medium Shield
 gear.large-shield.name: Large Shield
+gear.custom-device.name: Custom Device
+gear.custom-melee-weapon.name: Custom Melee Weapon
+gear.custom-ranged-weapon.name: Custom Ranged Weapon
 vehicles.motorcycle.name: Motorcycle
 vehicles.car.name: Car
 vehicles.police-cruiser.name: Police Cruiser

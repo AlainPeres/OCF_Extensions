@@ -214,9 +214,31 @@ fields:
     - 0
   gear:
     - gear.blaster-rifle
+    - gear.heavy-machine-gun
+    - gear.light-rocket-launcher
   gearSizeSteps:
     - 0
+    - 0
+    - 0
   gearToughness:
+    - 0
+    - 0
+    - 0
+  gearNames:
+    - ''
+    - ''
+    - ''
+  gearPoints:
+    - 0
+    - 0
+    - 0
+  gearProtection:
+    - 0
+    - 0
+    - 0
+  gearRank:
+    - 0
+    - 0
     - 0
   points: 150
   adjustment: 10

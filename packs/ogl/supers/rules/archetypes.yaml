@@ -53,6 +53,11 @@ contentTypes:
       gear: { type: list, of: string, default: [] }
       gearSizeSteps: { type: list, of: integer, default: [] }
       gearToughness: { type: list, of: integer, default: [] }
+      # A custom device's name, points, Protection and effect rank (0 or '' for other gear).
+      gearNames: { type: list, of: string, default: [] }
+      gearPoints: { type: list, of: integer, default: [] }
+      gearProtection: { type: list, of: integer, default: [] }
+      gearRank: { type: list, of: integer, default: [] }
 
 fields:
   # Points the sheet doesn't count but the hero's build does (a ready-made character's
@@ -277,6 +282,30 @@ actions:
             entry: { formula: x }
             key: extraToughness
             value: 'steps.archetype.item.gearToughness[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: "size(steps.archetype.item.gearNames) > i && steps.archetype.item.gearNames[i] != ''"
+            entry: { formula: x }
+            key: name
+            value: 'steps.archetype.item.gearNames[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: 'size(steps.archetype.item.gearPoints) > i && steps.archetype.item.gearPoints[i] != 0'
+            entry: { formula: x }
+            key: devicePoints
+            value: 'steps.archetype.item.gearPoints[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: 'size(steps.archetype.item.gearProtection) > i && steps.archetype.item.gearProtection[i] != 0'
+            entry: { formula: x }
+            key: deviceProtection
+            value: 'steps.archetype.item.gearProtection[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: 'size(steps.archetype.item.gearRank) > i && steps.archetype.item.gearRank[i] != 0'
+            entry: { formula: x }
+            key: deviceRank
+            value: 'steps.archetype.item.gearRank[i]'
       - id: result
         kind: outcome
         result: "'created'"

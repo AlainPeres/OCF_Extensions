@@ -1,0 +1,106 @@
+id: archetypes.construct-soldier
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 11
+    - 0
+    - 3
+    - 3
+    - 9
+    - 5
+    - 1
+    - 0
+  absent:
+    - sta
+  defenses:
+    - 6
+    - 0
+    - 0
+    - 8
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 2
+    - 5
+    - 4
+    - 0
+    - 0
+    - 0
+    - 5
+    - 0
+    - 2
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.eidetic-memory
+    - advantages.ranged-attack
+  advantageRanks:
+    - 1
+    - 5
+  advantageSpecialties:
+    - ''
+    - ''
+  powers:
+    - effects.protection
+    - effects.immunity
+    - effects.blast
+  powerRanks:
+    - 11
+    - 30
+    - 10
+  powerCost:
+    - 1
+    - 1
+    - 2
+  powerExtras:
+    - 0
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 6
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Armored
+    - Unliving
+    - Built-in Weapon
+  powerArrays:
+    - ''
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  gear: []
+  gearSizeSteps: []
+  gearToughness: []
+  gearNames: []
+  gearPoints: []
+  gearProtection: []
+  gearRank: []
+  points: 150
+  adjustment: 0

@@ -1,0 +1,175 @@
+id: archetypes.psychic-mind-control
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 0
+    - 0
+    - 1
+    - 2
+    - 2
+    - 2
+    - 6
+    - 3
+  absent: []
+  defenses:
+    - 7
+    - 6
+    - 6
+    - 8
+  skills:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 6
+    - 6
+    - 0
+    - 0
+    - 4
+    - 8
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  closeCombat: ''
+  rangedCombat: ''
+  expertise: ''
+  advantages:
+    - advantages.ultimate-effort
+  advantageRanks:
+    - 1
+  advantageSpecialties:
+    - Will defense
+  powers:
+    - effects.senses
+    - effects.move-object
+    - effects.protection
+    - effects.flight
+    - effects.mind-reading
+    - effects.communication
+    - effects.affliction
+    - effects.mental-blast
+  powerRanks:
+    - 2
+    - 8
+    - 12
+    - 5
+    - 5
+    - 2
+    - 5
+    - 5
+  powerCost:
+    - 1
+    - 2
+    - 1
+    - 2
+    - 2
+    - 4
+    - 1
+    - 4
+  powerExtras:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 4
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  powerNames:
+    - Mental Awareness
+    - Telekinesis
+    - Telekinetic Field
+    - Telekinetic Levitation
+    - Telepathy
+    - 'Telepathy: Mental Communication'
+    - Mind Control
+    - Mental Blast
+  powerArrays:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - Telepathy
+    - Telepathy
+  powerTraits:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  modifierPowers:
+    - 2
+    - 2
+    - 5
+    - 6
+    - 6
+    - 7
+  modifiers:
+    - modifiers.impervious
+    - modifiers.sustained
+    - modifiers.area
+    - modifiers.increased-range-perception
+    - modifiers.alternate-effect
+    - modifiers.alternate-effect
+  modifierRanks:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  gear: []
+  gearSizeSteps: []
+  gearToughness: []
+  gearNames: []
+  gearPoints: []
+  gearProtection: []
+  gearRank: []
+  points: 150
+  adjustment: 0

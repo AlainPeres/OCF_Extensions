@@ -1,0 +1,108 @@
+id: archetypes.crime-fighter-sentinel
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 3
+    - 3
+    - 6
+    - 6
+    - 12
+    - 4
+    - 4
+    - 4
+  absent: []
+  defenses:
+    - 6
+    - 0
+    - 3
+    - 6
+  skills:
+    - 6
+    - 6
+    - 2
+    - 6
+    - 4
+    - 6
+    - 8
+    - 8
+    - 6
+    - 0
+    - 8
+    - 4
+    - 8
+    - 2
+    - 0
+    - 4
+  closeCombat: Unarmed
+  rangedCombat: Thrown
+  expertise: ''
+  advantages:
+    - advantages.defensive-roll
+    - advantages.equipment
+    - advantages.uncanny-dodge
+    - advantages.agile-feint
+    - advantages.assessment
+    - advantages.benefit
+    - advantages.contacts
+  advantageRanks:
+    - 3
+    - 4
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers: []
+  powerRanks: []
+  powerCost: []
+  powerExtras: []
+  powerFlaws: []
+  powerFlat: []
+  powerActive: []
+  powerNames: []
+  powerArrays: []
+  powerTraits: []
+  powerStrength: []
+  modifierPowers: []
+  modifiers: []
+  modifierRanks: []
+  gear:
+    - gear.custom-device
+    - gear.custom-device
+    - gear.custom-melee-weapon
+  gearSizeSteps:
+    - 0
+    - 0
+    - 0
+  gearToughness:
+    - 0
+    - 0
+    - 0
+  gearNames:
+    - Costume
+    - Grapple Gun (Movement 1, Swinging)
+    - Tonfa
+  gearPoints:
+    - 2
+    - 2
+    - 1
+  gearProtection:
+    - 2
+    - 0
+    - 0
+  gearRank:
+    - 0
+    - 0
+    - 1
+  points: 150
+  adjustment: 0

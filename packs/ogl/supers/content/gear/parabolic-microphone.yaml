@@ -3,4 +3,5 @@ type: gear
 fields:
   category: surveillance
   checkBonus: 5
+  bonusTo: perception
   cost: 1

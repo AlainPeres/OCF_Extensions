@@ -232,6 +232,10 @@ actions:
           broke: has(self.breaks) && self.breaks
           dc: self.dc + flags.shift
           criticalDc: self.dc + flags.shift + 5
+          # A weapon's burst: the other targets in the area resist its rank (DC rank + 15), a
+          # Dodge check (DC 10 + rank) halving it.
+          burstDc: 'has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 15 : 0'
+          burstDodgeDc: 'has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 10 : 0'
 
   # An unarmed attack: the better of Fighting and Close Combat (unarmed) against Parry, Strength
   # damage (DC Strength + 15).

@@ -58,14 +58,20 @@ characters:
 - ready-made characters (`create-from-archetype`): the 15 archetypes, 3 constructs and 19 of
   the Gamemaster's sample characters (under generic role names), each a stat block the start
   copies onto the sheet (bought ranks, advantages, powers with their extras and flaws), with a
-  points adjustment for what the block counts and the sheet doesn't; options take the first
-  listed; the equipment and headquarters a block lists, when the pack has them, with the
-  Equipment ranks they need.
+  points adjustment for what the block counts and the sheet doesn't; the archetypes' other
+  options as starts of their own (Construct: Soldier, Undead Revenant, Wraith; Crime Fighter:
+  Sentinel, Vehicle; Psychic: Mind Control; Warrior: Strong, Weapon); the equipment and
+  headquarters a block lists, with the Equipment ranks they need, its own devices (a costume,
+  a grapple gun, a utility belt, a signature weapon) as custom devices;
+- custom devices (`gear.custom-device`, `custom-melee-weapon`, `custom-ranged-weapon`): their
+  points, Protection and effect rank set on the copy; equipment bonuses (binoculars, camouflage,
+  GPS, flash goggles…) on skill and resistance checks, the highest only; a multi-tool for
+  missing tools (−2, not −5); a weapon's burst (the light rocket launcher).
 
 Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
 flat points), an Alternate Effect's cost against its primary's, Alternate Form; delaying, readying and the initiative order (left to the table); the gear's
-and features' effects beyond their numbers, a chase's obstacles; the
-archetypes' other options and the custom devices of their equipment; a mecha's powers beyond its
+and features' effects beyond their numbers, a chase's obstacles; the effects of a custom
+device beyond its points, Protection and rank (a utility belt's array); a mecha's powers beyond its
 main weapon, morphing and composite mecha; two sample characters (one with
 advantages outside the document, one with defenses beyond its power level); the advantages'
 effects beyond their numbers above.

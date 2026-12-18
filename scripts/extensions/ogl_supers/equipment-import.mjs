@@ -82,17 +82,17 @@ const gear = [
   criminal('Handcuffs'),
   criminal('Lock Release Gun'),
   criminal('Restraints'),
-  surveillance('Binoculars', 1, { checkBonus: 5 }),
+  surveillance('Binoculars', 1, { checkBonus: 5, bonusTo: 'perception' }),
   surveillance('Concealable Microphone'),
   surveillance('Mini-Tracer'),
   surveillance('Night Vision Goggles'),
-  surveillance('Parabolic Microphone', 1, { checkBonus: 5 }),
-  survival('Camo Clothing', 1, { checkBonus: 5 }),
-  survival('Flash Goggles', 1, { checkBonus: 5 }),
+  surveillance('Parabolic Microphone', 1, { checkBonus: 5, bonusTo: 'perception' }),
+  survival('Camo Clothing', 1, { checkBonus: 5, bonusTo: 'stealth' }),
+  survival('Flash Goggles', 1, { checkBonus: 5, bonusTo: 'resistance' }),
   survival('Flashlight'),
   survival('Fire Extinguisher'),
   survival('Gas Mask'),
-  survival('GPS', 1, { checkBonus: 5 }),
+  survival('GPS', 1, { checkBonus: 5, bonusTo: 'expertise' }),
   survival('Multi-tool'),
   survival('Rebreather'),
   survival('SCUBA Gear'),
@@ -128,6 +128,11 @@ const gear = [
   area('Flamethrower', 'ranged', 6, 13),
   area('Grenade Launcher', 'ranged', 5, 15),
   ranged('Rocket Launcher', 'ranged', 10, 20, 27),
+  // The Animal Marksman's weapons (sources/7_gamemastering/017): their costs make its
+  // Equipment 11 (55 points) with the blaster rifle; the rocket's burst (Damage 5 on the other
+  // targets in the area) is an extra 5 points, its area rank kept in burstRank.
+  ranged('Heavy Machine Gun', 'ranged', 6, 20, 18, { multiattack: true }),
+  ranged('Light Rocket Launcher', 'ranged', 8, 20, 21, { burstRank: 5 }),
   ranged('Bolos', 'ranged', 3, 20, 6, { resistance: 'dodge' }),
   ranged('Boomerang', 'ranged', 1, 20, 2, { strengthBased: true }),
   ranged('Javelin', 'ranged', 2, 20, 4, { strengthBased: true }),
@@ -150,6 +155,22 @@ const gear = [
   shield('Small Shield', 1, 2),
   shield('Medium Shield', 2, 4),
   shield('Large Shield', 3, 6),
+  // Custom devices (Devices and Equipment): a sample character's own gear (a costume, a grapple
+  // gun, a utility belt, a signature weapon), its points, Protection and effect rank set on the
+  // copy (devicePoints, deviceProtection, deviceRank).
+  ['Custom Device', 'custom', 0, {}],
+  [
+    'Custom Melee Weapon',
+    'custom',
+    0,
+    { kind: 'attack', range: 'close', resistance: 'toughness', strengthBased: true },
+  ],
+  [
+    'Custom Ranged Weapon',
+    'custom',
+    0,
+    { kind: 'attack', range: 'ranged', resistance: 'toughness' },
+  ],
 ];
 
 // ---------------------------------------------------------------------------------------------

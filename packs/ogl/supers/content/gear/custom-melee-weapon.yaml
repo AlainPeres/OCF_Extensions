@@ -1,0 +1,9 @@
+id: gear.custom-melee-weapon
+type: gear
+fields:
+  category: custom
+  kind: attack
+  range: close
+  resistance: toughness
+  strengthBased: true
+  cost: 0

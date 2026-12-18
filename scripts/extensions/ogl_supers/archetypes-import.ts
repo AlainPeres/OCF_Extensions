@@ -78,7 +78,7 @@ interface Block {
   adv: Array<[string, number?, string?]>;
   pw: P[];
   /** Equipment: content IDs, or [ID, size steps, extra Toughness] for a headquarters. */
-  gear?: Array<string | [string, number, number]>;
+  gear?: Array<string | [string, number, number] | Device>;
 }
 
 const alt = (e: string, r: number, n: string, array: string, more: Partial<P> = {}): P => ({
@@ -141,7 +141,12 @@ const BLOCKS: Block[] = [
     id: 'crime-fighter',
     name: 'Crime Fighter',
     cat: 'archetype',
-    gear: ['gear.comm-link'],
+    gear: [
+      'gear.comm-link',
+      { id: 'gear.custom-device', name: 'Costume', points: 2, protection: 2 },
+      { id: 'gear.custom-device', name: 'Grapple Gun (Movement 1, Swinging)', points: 2 },
+      { id: 'gear.custom-device', name: 'Utility Belt (array: flash-bangs…)', points: 12 },
+    ],
     level: 10,
     points: 150,
     ab: { str: 3, agl: 6, fgt: 12, awe: 4, sta: 3, dex: 6, int: 4, pre: 4 },
@@ -523,6 +528,8 @@ const BLOCKS: Block[] = [
     id: 'weapon-master',
     name: 'Weapon Master',
     cat: 'archetype',
+    // Its weapon (15 points), daggers: Strength-based Damage 2, Multiattack 5, thrown (Ranged 5).
+    gear: [{ id: 'gear.custom-melee-weapon', name: 'Daggers', points: 15, rank: 2 }],
     level: 10,
     points: 150,
     ab: { str: 3, agl: 5, fgt: 7, awe: 1, sta: 2, dex: 5, int: 0, pre: 2 },
@@ -1123,7 +1130,7 @@ const BLOCKS: Block[] = [
     id: 'animal-marksman',
     name: 'Animal Marksman',
     cat: 'npc',
-    gear: ['gear.blaster-rifle'],
+    gear: ['gear.blaster-rifle', 'gear.heavy-machine-gun', 'gear.light-rocket-launcher'],
     level: 10,
     points: 150,
     ab: { str: 0, agl: 6, fgt: 4, awe: 2, sta: 3, dex: 6, int: 4, pre: 3 },
@@ -1266,6 +1273,73 @@ const BLOCKS: Block[] = [
   },
 ];
 
+// The archetypes' other options (Options, sources/2_character_creation): each one a start of its
+// own, its block the archetype's with the option's changes.
+function variant(base: string, id: string, name: string, change: (b: Block) => void) {
+  const from = BLOCKS.find((b) => b.id === base);
+  if (!from) throw new Error(`no block ${base}`);
+  const b: Block = structuredClone(from);
+  b.id = id;
+  b.name = name;
+  change(b);
+  BLOCKS.splice(
+    BLOCKS.indexOf(from) + 1 + BLOCKS.filter((x) => x.id.startsWith(`${base}-`)).length,
+    0,
+    b,
+  );
+}
+const swap = (b: Block, e: string, ...by: P[]) => {
+  const i = b.pw.findIndex((p) => p.e === e);
+  b.pw.splice(i, 1, ...by);
+};
+// Construct: Soldier (a built-in weapon), Undead Revenant, Wraith, for the elemental blast.
+variant('construct', 'construct-soldier', 'Construct (Soldier)', (b) =>
+  swap(b, 'blast', { e: 'blast', r: 10, n: 'Built-in Weapon' }),
+);
+variant('construct', 'construct-revenant', 'Construct (Undead Revenant)', (b) =>
+  swap(
+    b,
+    'blast',
+    { e: 'immortality', r: 5, n: 'Undead Revenant: Immortality' },
+    { e: 'regeneration', r: 10, n: 'Undead Revenant: Regeneration' },
+  ),
+);
+variant('construct', 'construct-wraith', 'Construct (Wraith)', (b) =>
+  swap(b, 'blast', { e: 'insubstantial', r: 4, n: 'Wraith' }),
+);
+// Crime Fighter: Sentinel (no commlink nor utility belt, a tonfa), Vehicle (a vehicle of up to
+// 20 equipment points, 4 more ranks of Equipment, for the optional advantages).
+variant('crime-fighter', 'crime-fighter-sentinel', 'Crime Fighter (Sentinel)', (b) => {
+  b.gear = [
+    { id: 'gear.custom-device', name: 'Costume', points: 2, protection: 2 },
+    { id: 'gear.custom-device', name: 'Grapple Gun (Movement 1, Swinging)', points: 2 },
+    { id: 'gear.custom-melee-weapon', name: 'Tonfa', points: 1, rank: 1 },
+  ];
+});
+variant('crime-fighter', 'crime-fighter-vehicle', 'Crime Fighter (Vehicle)', (b) => {
+  b.adv = [['defensive-roll', 3], ['equipment', 8], ['uncanny-dodge']];
+  b.gear = [...(b.gear ?? []), 'vehicles.car'];
+});
+// Psychic: Mind Control, Affliction 5 (Will; Dazed, Compelled, Controlled), Cumulative (an
+// extra), Perception range, for the Telepathic Illusion.
+variant('psychic', 'psychic-mind-control', 'Psychic (Mind Control)', (b) =>
+  swap(
+    b,
+    'illusion',
+    alt('affliction', 5, 'Mind Control', 'Telepathy', { m: ['increased-range-perception'], x: 1 }),
+  ),
+);
+// Warrior: Strong (+2 Strength, −2 Fighting and Parry), Weapon (−3 Strength, a unique weapon:
+// Strength-based Damage 3, Penetrating 5, Easily Removable).
+variant('warrior', 'warrior-strong', 'Warrior (Strong)', (b) => {
+  b.ab = { ...b.ab, str: (b.ab.str ?? 0) + 2, fgt: (b.ab.fgt ?? 0) - 2 };
+  b.def = [b.def[0], b.def[1] - 2, b.def[2], b.def[3]];
+});
+variant('warrior', 'warrior-weapon', 'Warrior (Weapon)', (b) => {
+  b.ab = { ...b.ab, str: (b.ab.str ?? 0) - 3 };
+  b.pw.push({ e: 'damage', r: 3, n: 'Unique Weapon', s: 1, m: ['penetrating:5', 'removable:2'] });
+});
+
 // ---------------------------------------------------------------------------------------------
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -1314,10 +1388,21 @@ function lists(b: Block, abilities: number[], defenses: number[], skills: number
     modifierPowers,
     modifiers,
     modifierRanks,
-    gear: (b.gear ?? []).map((g) => (typeof g === 'string' ? g : g[0])),
-    gearSizeSteps: (b.gear ?? []).map((g) => (typeof g === 'string' ? 0 : g[1])),
-    gearToughness: (b.gear ?? []).map((g) => (typeof g === 'string' ? 0 : g[2])),
+    gear: (b.gear ?? []).map((g) => (typeof g === 'string' ? g : Array.isArray(g) ? g[0] : g.id)),
+    gearSizeSteps: (b.gear ?? []).map((g) => (Array.isArray(g) ? g[1] : 0)),
+    gearToughness: (b.gear ?? []).map((g) => (Array.isArray(g) ? g[2] : 0)),
+    gearNames: (b.gear ?? []).map((g) => (isDevice(g) ? g.name : '')),
+    gearPoints: (b.gear ?? []).map((g) => (isDevice(g) ? g.points : 0)),
+    gearProtection: (b.gear ?? []).map((g) => (isDevice(g) ? (g.protection ?? 0) : 0)),
+    gearRank: (b.gear ?? []).map((g) => (isDevice(g) ? (g.rank ?? 0) : 0)),
   };
+}
+
+/** A custom device (gear.custom-device, gear.custom-melee-weapon, gear.custom-ranged-weapon):
+ * its name, its points, its Protection and its effect rank, from the block's Equipment. */
+type Device = { id: string; name: string; points: number; protection?: number; rank?: number };
+function isDevice(g: unknown): g is Device {
+  return typeof g === 'object' && g !== null && !Array.isArray(g);
 }
 
 /** A block's equipment in equipment points: gear at its cost, a headquarters at its cost and
@@ -1325,6 +1410,10 @@ function lists(b: Block, abilities: number[], defenses: number[], skills: number
 function gearCost(b: Block) {
   let total = 0;
   for (const g of b.gear ?? []) {
+    if (isDevice(g)) {
+      total += g.points;
+      continue;
+    }
     const [id, steps, tough] = typeof g === 'string' ? [g, 0, 0] : g;
     const [folder, slug] = id.split('.');
     const item = parse(readFileSync(`${PACK}/content/${folder}/${slug}.yaml`, 'utf8'));

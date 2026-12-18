@@ -78,9 +78,38 @@ fields:
   modifierRanks: []
   gear:
     - gear.comm-link
+    - gear.custom-device
+    - gear.custom-device
+    - gear.custom-device
   gearSizeSteps:
     - 0
+    - 0
+    - 0
+    - 0
   gearToughness:
+    - 0
+    - 0
+    - 0
+    - 0
+  gearNames:
+    - ''
+    - Costume
+    - Grapple Gun (Movement 1, Swinging)
+    - 'Utility Belt (array: flash-bangs…)'
+  gearPoints:
+    - 0
+    - 2
+    - 2
+    - 12
+  gearProtection:
+    - 0
+    - 2
+    - 0
+    - 0
+  gearRank:
+    - 0
+    - 0
+    - 0
     - 0
   points: 150
   adjustment: 0

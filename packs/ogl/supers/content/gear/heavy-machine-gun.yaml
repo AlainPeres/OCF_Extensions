@@ -1,0 +1,11 @@
+id: gear.heavy-machine-gun
+type: gear
+fields:
+  category: ranged
+  kind: attack
+  range: ranged
+  resistance: toughness
+  effectRank: 6
+  critical: 20
+  multiattack: true
+  cost: 18

@@ -1,0 +1,5 @@
+id: gear.custom-device
+type: gear
+fields:
+  category: custom
+  cost: 0
