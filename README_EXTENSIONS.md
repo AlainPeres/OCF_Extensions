@@ -2831,7 +2831,7 @@ and tags. It lists the characters of `examples/characters/` that use `ogl-supers
 `extensions/`.
 
 - **Create** (`supers-create.html`): a new hero, then the guided, random or ready-made start (the
-  49 archetypes and their options, constructs and sample characters); each pause as a form (power level, abilities,
+  50 archetypes and their options, constructs and sample characters); each pause as a form (power level, abilities,
   defenses, skills, powers, advantages…), the recommended choice marked, "Recommended for the
   rest" taking it and every later one. The identity (name, real name, origin, motivation, the
   specialties of Close Combat, Ranged Combat and Expertise, complications, description) as fields.
@@ -2912,6 +2912,18 @@ at two degrees (until `mecha-turn-end`; 400 hits at rank 10 on the STAU: 128 unh
 the thrown one's points in the first's), and its other options are starts (Bow, Gun, Sword,
 Motorcycle): 49 starts finish.
 
+**Impervious and Penetrating, several targets, the whip.** Impervious Toughness
+(`defenses.impervious`: the highest Protection or Force Field on with the Impervious extra)
+ignores damage of a rank up to half of it, rounded up; a Penetrating attack is then resisted at
+its Penetrating rank (`resist-damage`'s `penetrating`; the attack gives it, a power's Penetrating
+or a custom device's `devicePenetrating`), and a Multiattack's DC increase (`dcIncrease`) doesn't
+pierce it (the Battlesuit, Impervious 11: damage 6 ignored, 6 with Penetrating 2 resisted at DC
+17, 7 at 22). Multiattack against several targets: one check each at −1 a target (`targets`;
+500 sword attacks: 23.4 for one target, 18.2 for five). The Weapon Master's sword has
+Penetrating 5, and its whip is a start too (`gear.custom-close-weapon`, Damage 4 not
+Strength-based, Multiattack): 50 starts finish. On Play: the attack's Multiattack targets, the
+damage's Multiattack DC increase and Penetrating, a custom weapon's Penetrating.
+
 ### Not yet modelled
 
 Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
@@ -2920,16 +2932,16 @@ the one power named as its array; the ready-made starts turn it off, their block
 arrays as a whole); the numbers of the other effects (senses, immunities…); delaying, readying,
 the initiative order and an Indirect attack's surprise (left to the table; a surprised target is
 "vulnerable" on the attack); Set-Up (a feint's or demoralizing's benefit passed to allies, noted);
-dragging a grabbed target; Multiattack against several targets or as covering fire (the single
-target's DC is applied); the advantages' effects beyond their points and the numbers above;
+dragging a grabbed target; a Multiattack's covering attack (cover for an ally); Impervious on
+other defenses than Toughness; the advantages' effects beyond their points and the numbers above;
 equipment's effects beyond the numbers above (the general items' Features, a weapon's Improved
 Grab or Reach, a scope's Improved Aim, stun ammo, a custom device's effects beyond its points,
-Protection, rank and Multiattack: a utility belt's array, a grapple gun's swinging, a sword's
-Penetrating), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
+Protection, rank, Multiattack and Penetrating: a utility belt's array, a grapple gun's swinging,
+a whip's Improved Grab, Hold and Trip and its Reach), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
 its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
 a mecha's powers beyond its main weapon (as `powers` points), morphing and composite mecha (the
 Combine rank shown), the weapons lock; the options that are only a choice of descriptor (the
-Energy Controller's energy), the Weapon Master's whip, the Gimmick option (a 10-point device of
+Energy Controller's energy), the Gimmick option (a 10-point device of
 powers the player picks); the Duplicator's and the Mob Boss's minions; the Craftsman (advantages
 outside the SRD) and the slime creature (defenses beyond its power level).
 
