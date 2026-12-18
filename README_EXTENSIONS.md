@@ -2937,6 +2937,24 @@ broken by another action (`mecha-break-lock`), +2 to the next attack with it, no
 was concealed. On Play: a weapon's laser sight and scope, a custom weapon's Improved Grab and
 Trip, a power's partial modifier and Area ranks, the lock's badges.
 
+**Impervious on other defenses, Immunity, Reach and Improved Hold.** An Enhanced Defense with the
+Impervious extra makes that defense Impervious (`defenses.imperviousDodge`, `…Fortitude`,
+`…Will`; on Toughness it joins `defenses.impervious`): an effect of a rank up to half of it has no
+effect, unless Penetrating (`resist-affliction`'s `penetrating`, and `resistance-check`'s `rank`
+and `penetrating`). Immunity says what it covers (`covers`, powers-import.mjs): all Fortitude or
+Will effects at 30 ranks, all Toughness effects at 80, entrapment at 5 (`immunity.*`); their
+resistance checks succeed by themselves (result `immune`), entrapment against grabs and escapes,
+and a narrower immunity (a descriptor) is ticked on the check (`immune`). The ready-made starts
+with Immunity to Fortitude effects (Construct, Robot, Undead…) have it. A close effect's or
+weapon's reach in feet (`reachFeet`: 5, and 5 a rank of Reach, `deviceReach` on a custom weapon);
+Improved Hold, the advantage or a weapon's (`grantsHold`), is in the grab's result
+(`improvedHold`) for the target's escape at −5. The whip has Reach 3 (20 feet) and Improved Hold.
+Tested on the engine (Impervious Will 10: rank 5 ignored, rank 5 with Penetrating 2 resisted at
+DC 12, rank 6 at DC 16; the Construct immune to Fortitude checks and Fortitude afflictions) and on
+Play in Edge (no JS error). On Play: the check row's effect rank, the hit's and the affliction's
+immune box and the affliction's Penetrating, the Impervious defenses and immunities beside the
+defenses, a custom weapon's Improved Hold and Reach, the reach of the attacks and powers.
+
 ### Not yet modelled
 
 The effects' own modifiers (entered as generic extras, flaws and flat points); an Alternate Effect's cost against an array priced as a whole (the check compares it with
@@ -2944,12 +2962,12 @@ the one power named as its array; the ready-made starts turn it off, their block
 arrays as a whole); the numbers of the other effects (senses, immunities…); delaying, readying,
 the initiative order and an Indirect attack's surprise (left to the table; a surprised target is
 "vulnerable" on the attack); Set-Up (a feint's or demoralizing's benefit passed to allies, noted);
-dragging a grabbed target; a Multiattack's covering attack (cover for an ally); Impervious on
-other defenses than Toughness; the advantages' effects beyond their points and the numbers above;
-equipment's effects beyond the numbers above (the general items' Features, a weapon's Reach,
-stun ammo's nonlethal damage (no rule in numbers), a custom device's effects beyond its points,
-Protection, rank, Multiattack, Penetrating, Improved Grab and Trip: a utility belt's array, a
-grapple gun's swinging, a whip's Improved Hold and Reach), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
+dragging a grabbed target; a Multiattack's covering attack (cover for an ally, whose degree the
+SRD doesn't give); the narrower immunities (a descriptor, an environment: ticked on the check)
+and immunity to critical hits (on the attacker's side); the advantages' effects beyond their
+points and the numbers above; equipment's effects beyond the numbers above (the general items'
+Features, stun ammo's nonlethal damage (no rule in numbers), a custom device's effects beyond its
+numbers: a utility belt's array, a grapple gun's swinging), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
 its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
 a mecha's powers beyond its main weapon (as `powers` points), morphing and composite mecha (the
 Combine rank shown); the options that are only a choice of descriptor (the
