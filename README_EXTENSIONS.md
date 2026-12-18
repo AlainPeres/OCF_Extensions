@@ -2650,6 +2650,36 @@ as ready starts, (6) the sheet. All six are done (the sheet: [below](#the-superh
   exhausted, incapacitated) unless a Victory Point is spent, and ends what lasted a turn.
 - **Victory Points** (`spend-victory`): improve a roll (a new d20, 1 to 10 counting 10 more),
   recover (dazed, fatigued or stunned removed, exhausted to fatigued), the other uses noted.
+- **Maneuvers** (`rules/maneuvers.yaml`, a seventh lot after the six, from Action & Adventure's
+  actions and maneuvers): `grab` (a close attack against Parry, then the target resists the
+  Strength, Dexterity with Grabbing Finesse, or a grab rank, with the better of its Strength and
+  Dodge: one degree of failure restrained, two or more bound; an improved hold adds the degrees;
+  Fast Grab skips the attack), `release`, `resist-grab` and `escape` on the grabbed hero's sheet
+  (the better of Athletics and Acrobatics against 10 + the grabber's rank, −5 against Improved
+  Hold); grabbing makes the hero hindered and, without Improved Grab or Grabbing Finesse,
+  vulnerable. `trip` (Parry −2, then an opposed Acrobatics or Athletics check; lost, the
+  defender trips back), `disarm` (−2, ranged −5, then damage against Strength; lost with a melee
+  weapon, disarmed back), `smash` (−5 against a held object) — Improved Trip, Disarm and Smash
+  remove the penalty and the counter. `demoralize` (Intimidation, or Deception with Taunt,
+  against Insight or Will: impaired, four degrees disabled), `feint` (Deception, Acrobatics or
+  the speed rank with Agile Feint, Intimidation with Startle: the target vulnerable), `defend`
+  then `defend-roll` for each attack (the active defense opposed, a roll of 10 or less counting
+  10 more, +2 with Improved Defense), `aid` (DC 10, +5 with Teamwork: the ally's +2 or +5),
+  `team-attack` (the main rank +2 or +5 by the others' degrees; an attack's outcome now gives its
+  degrees), `slam` (the better of the speed rank and unarmed damage + 1, +1 at full speed; half
+  of it to resist), `stand` (a free action at DC 20 Acrobatics, or with Instant Up) and `run`
+  (DC 15 Athletics: +1 ground speed for the round). Attacks take a target vulnerable (defense
+  halved) or defenseless (a finishing attack: a hit at close range is critical). Speed ranks
+  (`speed.ground`, `speed.flight`, `speed.swimming`): the Speed, Flight and Swimming powers on (a
+  walker's rank 0, swimming 2 less), −1 hindered, +1 running and with extra effort. The Play page
+  shows them, the attack's target, and the maneuvers as forms in their group. Tested in the engine on the Speedster (speeds 15 / — / 13):
+  a grab after a hit at rank 12 (bound, the hero hindered: ground 14, vulnerable, then not with
+  Improved Grab), released; grabbed at rank 30 (bound, Parry 0) then escaped; trips (Improved
+  Trip: no tripping back), disarms, smashes, demoralizing (four degrees: disabled), feints;
+  defending against a check of 35 (always hit, 80 % with Improved Defense, as expected); a team
+  attack (rank 8 → 13), a slam at full speed (rank 16, 8 to resist), running (ground 16, back to
+  15 at the next turn), a finishing attack; in Edge, grab, release, trip, feint, run and a
+  finishing attack from the Play page, without a script error.
 
 - **Equipment points** (`rules/equipment.yaml`): 5 a rank of the Equipment advantage
   (`equipment.points`), spent on gear, vehicles, headquarters and their features
@@ -2797,9 +2827,10 @@ APC and its control check (a crash), Character Points awarded.
 
 Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
 points); an Alternate Effect's cost against its primary's (not checked); Alternate Form; the
-numbers of the other effects (movement speeds, senses, immunities…); grabs, trips, disarms,
-smashes, feints and the other combat actions beyond the attack (resolved with the checks); team
-attacks; speed ranks (hindered and immobile, extra effort's speed);
+numbers of the other effects (burrowing and leaping, senses, immunities…); delaying, readying,
+the initiative order and an Indirect attack's surprise (left to the table; a surprised target is
+"vulnerable" on the attack); Set-Up (a feint's or demoralizing's benefit passed to allies, noted);
+dragging a grabbed target;
 the advantages' effects beyond their points and the numbers above; equipment's effects beyond
 the numbers above (the general items' Features, a weapon's Improved Grab or Reach, a scope's
 Improved Aim, stun ammo), a melee weapon's Strength limit, redlining a vehicle, the Durable,
