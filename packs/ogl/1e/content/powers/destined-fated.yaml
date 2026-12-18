@@ -4,3 +4,40 @@ fields:
   kind: bloodline
   option: 'options.bloodline-destined'
   minLevel: 3
+effects:
+  - {
+      target: saves.fort.total,
+      op: add,
+      value: '1 + floor((powers.level.bloodline - 3) / 4)',
+      when: 'powers.level.bloodline >= 3 && condition.flatfooted',
+    }
+  - {
+      target: saves.ref.total,
+      op: add,
+      value: '1 + floor((powers.level.bloodline - 3) / 4)',
+      when: 'powers.level.bloodline >= 3 && condition.flatfooted',
+    }
+  - {
+      target: saves.will.total,
+      op: add,
+      value: '1 + floor((powers.level.bloodline - 3) / 4)',
+      when: 'powers.level.bloodline >= 3 && condition.flatfooted',
+    }
+  - {
+      target: ac.total,
+      op: add,
+      value: '1 + floor((powers.level.bloodline - 3) / 4)',
+      when: 'powers.level.bloodline >= 3 && condition.flatfooted',
+    }
+  - {
+      target: ac.touch,
+      op: add,
+      value: '1 + floor((powers.level.bloodline - 3) / 4)',
+      when: 'powers.level.bloodline >= 3 && condition.flatfooted',
+    }
+  - {
+      target: ac.flatFooted,
+      op: add,
+      value: '1 + floor((powers.level.bloodline - 3) / 4)',
+      when: 'powers.level.bloodline >= 3 && condition.flatfooted',
+    }

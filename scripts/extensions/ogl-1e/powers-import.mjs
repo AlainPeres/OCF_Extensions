@@ -195,6 +195,15 @@ function classify(t) {
 const R = (e, rows) => rows.map(([lv, v]) => [lv, `resist.${e}`, 'atLeast', v]);
 const I = (lv, e) => [lv, `immune.${e}`, 'set', true];
 const PASSIVE = {
+  // Fated: + luck on saves and AC while flat-footed (surprised, unaware), +1 at 7th and every 4.
+  'Destined/Fated': [
+    'saves.fort.total',
+    'saves.ref.total',
+    'saves.will.total',
+    'ac.total',
+    'ac.touch',
+    'ac.flatFooted',
+  ].map((t) => [3, t, 'add', '1 + floor((L - 3) / 4)', 'condition.flatfooted']),
   'Air/Electricity Resistance': [
     ...R('electricity', [
       [6, 10],
@@ -356,8 +365,9 @@ const CHOOSE = {
 // Corrections to the text's reading.
 const FIX = {
   'Weather/Storm Burst': { scale: 'half' },
-  'Abyssal/Claws': { dice: undefined },
-  'Draconic/Claws': { dice: undefined, energy: undefined },
+  // Claws: 1d4 (1d3 Small), 1d6 from 7th level, + 1d6 (fire; the dragon's energy) from 11th.
+  'Abyssal/Claws': { dice: '1d4', scale: 'claws', energy: 'fire' },
+  'Draconic/Claws': { dice: '1d4', scale: 'claws', energy: 'chosen' },
   'Knowledge/Lore Keeper': { uses: 'at-will', scale: 'level' },
   'Sun/Nimbus of Light': { scale: 'level' },
   'Celestial/Heavenly Fire': { energy: 'divine' },

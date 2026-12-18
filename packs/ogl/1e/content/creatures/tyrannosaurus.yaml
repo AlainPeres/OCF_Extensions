@@ -53,6 +53,23 @@ fields:
     - natural-attacks.tail-4d6-secondary
   attackCounts:
     - 1
+  abilityKinds:
+    - swallow-whole
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 11
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - '2d8+11 Special qualities: powerful bite Environment: warm plains Organization: solitary,
+      pair, or herd (3-12'
 effects:
   - target: skills.perception.bonus
     op: add

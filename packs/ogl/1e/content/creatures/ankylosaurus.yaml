@@ -46,3 +46,19 @@ fields:
   ranksTotal: 10
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 19
+  abilityDcs:
+    - 32
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2d6+19, DC 32

@@ -47,3 +47,19 @@ fields:
     - natural-attacks.gore-2d6
   attackCounts:
     - 1
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 12
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - '2d6+12 Environment: temperate plains Organization: solitary, pair, or herd (3-30'

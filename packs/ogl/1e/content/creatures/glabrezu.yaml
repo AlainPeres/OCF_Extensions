@@ -63,6 +63,22 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - rend
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 15
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 pincers, 2d8+15
 effects:
   - target: skills.bluff.bonus
     op: add

@@ -53,3 +53,20 @@ fields:
   attackCounts:
     - 1
     - 2
+  regeneration: 5
+  abilityKinds:
+    - rend
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 7
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 claws, 1d6+7

@@ -62,3 +62,28 @@ fields:
     - 1
     - 4
     - 1
+  abilityKinds:
+    - constrict
+    - swallow-whole
+  abilityCounts:
+    - 1
+    - 3
+  abilitySides:
+    - 6
+    - 6
+  abilityBonuses:
+    - 10
+    - 10
+  abilityDcs:
+    - 0
+    - 0
+  abilitySaves:
+    - none
+    - none
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - tentacle, 1d6+10
+    - '3d6+10 damage Environment: temperate marsh Organization: solitary Treasure: standard
+      All-Around Vision (Ex'

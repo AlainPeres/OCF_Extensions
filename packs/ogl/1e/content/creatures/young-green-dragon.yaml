@@ -53,3 +53,19 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - acid
+  abilityNotes:
+    - 40-ft. cone, DC 17, 6d6 acid

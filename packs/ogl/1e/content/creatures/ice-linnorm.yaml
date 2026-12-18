@@ -64,6 +64,31 @@ fields:
     - 1
     - 2
     - 1
+  regeneration: 10
+  abilityKinds:
+    - constrict
+    - breath
+  abilityCounts:
+    - 3
+    - 0
+  abilitySides:
+    - 6
+    - 0
+  abilityBonuses:
+    - 21
+    - 0
+  abilityDcs:
+    - 0
+    - 0
+  abilitySaves:
+    - none
+    - ref
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - tail, 3d6+21
+    - Su
 effects:
   - target: skills.climb.bonus
     op: add

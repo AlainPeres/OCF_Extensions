@@ -304,6 +304,17 @@ actions:
       vsAligned: { type: boolean, default: false }
     results: [rolled, threat, hit, critical, miss, missed]
     steps:
+      # A natural attack's dice a step up or down (a giant or young creature, rules/monsters.yaml):
+      # its "count × 100 + sides" moved along the damage progression; −1: unchanged.
+      - id: dieStep
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dieKey: >-
+                item.natural == 'none' || creature.damageStep == 0
+                  || indexOf([102, 103, 104, 106, 108, 110, 112, 204, 206, 208, 306, 308, 406, 408, 606, 608, 806, 808, 1206, 1208], countOf(item.damageMedium) * 100 + floor(maxOf(item.damageMedium) / max(1, countOf(item.damageMedium)))) < 0 ? -1
+                  : (creature.damageStep > 0 ? [103, 104, 106, 108, 206, 208, 306, 206, 306, 308, 406, 408, 606, 608, 806, 808, 1206, 1208, 1206, 1208] : [101, 102, 103, 104, 106, 108, 110, 106, 110, 206, 206, 208, 306, 308, 406, 408, 606, 608, 806, 808])[indexOf([102, 103, 104, 106, 108, 110, 112, 204, 206, 208, 306, 308, 406, 408, 606, 608, 806, 808, 1206, 1208], countOf(item.damageMedium) * 100 + floor(maxOf(item.damageMedium) / max(1, countOf(item.damageMedium))))]
       - id: setup
         kind: branch
         cases:
@@ -349,8 +360,13 @@ actions:
                   : abilities.str.mod
               # A monk's unarmed strike: the monk's damage by level.
               # A natural attack: the creature's own dice, whatever its size.
+              # (A giant's or young creature's a step up or down: rules/monsters.yaml.)
               dice: >-
-                item.natural != 'none' ? item.damageMedium
+                item.natural != 'none' ? (flags.dieKey < 0 ? item.damageMedium
+                  : dieOf(flags.dieKey % 100 == 1 ? 1d1 : flags.dieKey % 100 == 2 ? 1d2
+                    : flags.dieKey % 100 == 3 ? 1d3 : flags.dieKey % 100 == 4 ? 1d4
+                    : flags.dieKey % 100 == 6 ? 1d6 : flags.dieKey % 100 == 8 ? 1d8
+                    : flags.dieKey % 100 == 10 ? 1d10 : 1d12, floor(flags.dieKey / 100)))
                   : item.id == @weapons.unarmed-strike && classes.monk.level > 0 ? monk.unarmedDamage
                   : creature.size == 'small' ? item.damageSmall : item.damageMedium
               # Weapon training: the best of the weapon's groups.
@@ -370,7 +386,10 @@ actions:
                   'group.spears' in item.tags ? weaponTraining.spears : 0,
                   'group.thrown' in item.tags ? weaponTraining.thrown : 0)
               # Smite evil: + Charisma to hit, + paladin level to damage.
-              smite: 'smite.active && classes.paladin.level > 0'
+              # (A celestial's smite evil or a fiendish creature's smite good: + its Hit Dice.)
+              smite: >-
+                smite.active && (classes.paladin.level > 0
+                  || creature.template in ['celestial', 'fiendish'])
       - id: feats
         kind: branch
         cases:
@@ -468,7 +487,7 @@ actions:
               damageMod: >-
                 flags.strength + flags.specialization + flags.powerDamage
                   + (flags.pointBlank ? 1 : 0) + params.damageBonus + flags.training
-                  + (flags.smite ? classes.paladin.level : 0) + self.enhancement
+                  + (flags.smite ? (classes.paladin.level > 0 ? classes.paladin.level : level.total) : 0) + self.enhancement
                   - (self.broken ? 2 : 0) - (self.material == 'silver' ? 1 : 0)
       - id: damage
         kind: roll

@@ -59,3 +59,19 @@ fields:
     - natural-attacks.slam-2d8
   attackCounts:
     - 2
+  abilityKinds:
+    - paralysis
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 19
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1d4 minutes, DC 19

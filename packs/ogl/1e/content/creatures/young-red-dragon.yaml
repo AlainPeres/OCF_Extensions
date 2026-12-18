@@ -69,3 +69,19 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 10
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 19
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 40-ft. cone, DC 19, 6d10 fire

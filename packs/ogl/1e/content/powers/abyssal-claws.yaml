@@ -6,3 +6,7 @@ fields:
   minLevel: 1
   uses: ability
   unit: rounds
+  dice: 1d4
+  scale: claws
+  energy: fire
+  hasDice: true

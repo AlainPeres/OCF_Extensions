@@ -59,7 +59,7 @@ contentTypes:
       # The dice's bonus, or the amount it grants: +1 per two class levels (at least 1), or per
       # level.
       # dice-level: as many dice as class levels (a breath weapon).
-      scale: { type: enum, values: [none, half, level, dice-level], default: none }
+      scale: { type: enum, values: [none, half, level, dice-level, claws], default: none }
       energy:
         type: enum
         values:
@@ -135,6 +135,7 @@ actions:
               spend: "item.unit == 'times' ? 1 : params.amount"
               plus: >-
                 item.scale == 'dice-level' ? 0
+                  : item.scale == 'claws' ? abilities.str.mod
                   : item.scale == 'half' ? max(1, floor(flags.level / 2))
                   : item.scale == 'level' ? flags.level : 0
               dc: 10 + floor(flags.level / 2) + flags.mod
@@ -165,7 +166,13 @@ actions:
             || steps.attack.band in ['threat', 'hit', 'rolled'])
         tags: [{ formula: "item.heal ? 'healing' : 'damage'" }]
         parts:
-          - dice: "item.scale == 'dice-level' ? dieOf(item.dice, flags.level) : item.dice"
+          - dice: >-
+              item.scale == 'dice-level' ? dieOf(item.dice, flags.level)
+                : item.scale == 'claws'
+                  ? (flags.level >= 7 ? 1d6 : creature.size == 'small' ? 1d3 : 1d4)
+                : item.dice
+          # The claws' energy from 11th level.
+          - { dice: 1d6, when: "item.scale == 'claws' && flags.level >= 11" }
           - { value: flags.plus, when: flags.plus > 0 }
       - id: spend
         kind: changes

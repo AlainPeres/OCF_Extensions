@@ -49,6 +49,22 @@ fields:
   ranksTotal: 6
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 2
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - tentacle, 1d4+2
 effects:
   - target: skills.escapeArtist.bonus
     op: add

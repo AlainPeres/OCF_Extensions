@@ -47,6 +47,22 @@ fields:
   ranksTotal: 9
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - distraction
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 11
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 11
 effects:
   - target: ac.armor
     op: add

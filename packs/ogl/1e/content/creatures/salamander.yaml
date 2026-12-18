@@ -67,6 +67,22 @@ fields:
   attackCounts:
     - 1
     - 1
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 4
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2d6+4 plus 1d6 fire
 effects:
   - target: proficiencies.weapons
     op: grant

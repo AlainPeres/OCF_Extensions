@@ -57,3 +57,4 @@ fields:
   attackCounts:
     - 1
     - 4
+  fastHealing: 5

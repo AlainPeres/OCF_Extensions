@@ -53,6 +53,22 @@ fields:
     - creature-weapons.greataxe-3d6
   attackCounts:
     - 1
+  abilityKinds:
+    - powerful-charge
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 6
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - gore +11, 2d6+6
 effects:
   - target: proficiencies.weapons
     op: grant

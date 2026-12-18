@@ -53,6 +53,22 @@ fields:
     - natural-attacks.claw-1d6
   attackCounts:
     - 2
+  abilityKinds:
+    - rend
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 6
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 claws, 1d6+6 plus 1d6 cold
 effects:
   - target: skills.climb.bonus
     op: add

@@ -60,6 +60,22 @@ fields:
     - 1
     - 1
     - 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - Su
 effects:
   - target: skills.fly.bonus
     op: add

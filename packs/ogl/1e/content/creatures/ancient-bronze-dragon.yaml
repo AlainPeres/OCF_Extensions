@@ -89,6 +89,22 @@ fields:
     - 1
     - 2
     - 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 12
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 23
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - electricity
+  abilityNotes:
+    - 100-ft. line, DC 23, 12d6 electricity
 effects:
   - target: skills.perception.bonus
     op: add

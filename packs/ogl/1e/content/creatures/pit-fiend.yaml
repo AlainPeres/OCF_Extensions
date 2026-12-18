@@ -92,6 +92,7 @@ fields:
     - 2
     - 1
     - 1
+  regeneration: 5
 effects:
   - target: skills.diplomacy.bonus
     op: add

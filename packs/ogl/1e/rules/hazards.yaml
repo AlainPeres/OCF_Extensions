@@ -77,6 +77,14 @@ contentTypes:
       drain: { type: dice, default: 2d4 }
       # Rounds it lasts (0: once): it goes off again each round.
       rounds: { type: integer, default: 0, min: 0 }
+      # The save against the effect after a hit (a meteor's −4).
+      hitSaveBonus: { type: integer, default: 0 }
+      # A second effect, its own save half, of the same energy (the other meteors' 18d6 fire).
+      hasOther: { type: boolean, default: false }
+      other: { type: dice, default: 1d6 }
+      # The creatures it summons (summon monster), and how many.
+      summons: { type: id, of: creature, optional: true }
+      summonCount: { type: integer, default: 0, min: 0 }
     computed:
       # Mechanical Trap Cost: 1,000 gp × CR (half with no reset, +50% automatic); a magic one's
       # costs its spells (left to the builder). Craft (traps) DC by CR, +5 proximity, +5 automatic.
@@ -240,7 +248,13 @@ actions:
         kind: action
         when: "steps.trap.item.saveFor != 'none' && flags.struck"
         use: saving-throw
-        params: { save: steps.trap.item.saveFor, dc: steps.trap.item.saveDc, against: "'traps'" }
+        params:
+          save: steps.trap.item.saveFor
+          dc: steps.trap.item.saveDc
+          against: "'traps'"
+          bonus: >-
+            steps.trap.item.hasAttack && (flags.h1 || flags.h2 || flags.h3 || flags.h4)
+              ? steps.trap.item.hitSaveBonus : 0
       - id: effect
         kind: roll
         when: steps.trap.item.hasEffect && flags.struck
@@ -255,6 +269,16 @@ actions:
             && has(steps.save) && steps.save.result == 'success'
         tags: [environment]
         parts: [{ dice: steps.trap.item.reduced }]
+      - id: otherSave
+        kind: action
+        when: "steps.trap.item.hasOther && steps.trap.item.saveFor != 'none'"
+        use: saving-throw
+        params: { save: steps.trap.item.saveFor, dc: steps.trap.item.saveDc, against: "'traps'" }
+      - id: otherRoll
+        kind: roll
+        when: steps.trap.item.hasOther
+        tags: [environment]
+        parts: [{ dice: steps.trap.item.other }]
       - id: amounts
         kind: branch
         cases:
@@ -283,7 +307,10 @@ actions:
           - when: true
             flags:
               energy: >-
-                steps.trap.item.leaveOne ? max(0, min(flags.energy, hp.current - 1)) : flags.energy
+                (steps.trap.item.leaveOne ? max(0, min(flags.energy, hp.current - 1)) : flags.energy)
+                  + (!has(steps.otherRoll) ? 0
+                    : has(steps.otherSave) && steps.otherSave.result == 'success'
+                      ? floor(steps.otherRoll.total / 2) : steps.otherRoll.total)
       # Struck by an attack: the weapon's damage (with a fall's); then the effect's, with its
       # energy (an energy trap without an effect: its attack's).
       - id: hurt
@@ -328,6 +355,8 @@ actions:
           poisoned: has(steps.poisonSave) && steps.poisonSave.result == 'contracted'
           negativeLevels: 'has(steps.drainRoll) ? steps.drainRoll.total : 0'
           rounds: steps.trap.item.rounds
+          summons: "has(steps.trap.item.summons) ? steps.trap.item.summons : ''"
+          summonCount: steps.trap.item.summonCount
 
   # Designing a Trap: the CR from the features (base 0 mechanical, 1 magic), the cost and the
   # Craft (traps) DC.

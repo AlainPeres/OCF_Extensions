@@ -60,3 +60,20 @@ fields:
   attackCounts:
     - 2
     - 1
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 13
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - '2d6+13 Special qualities: animate trees, double damage against objects, treespeech
+      Environment: any forest Organization:'

@@ -60,6 +60,7 @@ fields:
     - natural-attacks.shock-2d8
   attackCounts:
     - 1
+  fastHealing: 5
 effects:
   - target: ac.dodge
     op: add

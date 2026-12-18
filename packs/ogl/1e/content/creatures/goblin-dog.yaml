@@ -48,3 +48,4 @@ fields:
     - natural-attacks.bite-1d6
   attackCounts:
     - 1
+  fastHealing: 5

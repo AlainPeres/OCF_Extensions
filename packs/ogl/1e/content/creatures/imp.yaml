@@ -62,6 +62,7 @@ fields:
     - natural-attacks.sting-1d4
   attackCounts:
     - 1
+  fastHealing: 2
 effects:
   - target: skills.acrobatics.bonus
     op: add

@@ -64,6 +64,22 @@ fields:
   ranksTotal: 83
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - frightful-presence
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 20
+  abilitySaves:
+    - will
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 180 ft., DC 20
 effects:
   - target: ac.dodge
     op: add

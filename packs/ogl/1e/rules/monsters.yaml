@@ -1,0 +1,320 @@
+# Monsters (the bestiary's chapters 4 and 5): a creature sheet's simple template (advanced,
+# celestial, fiendish, giant, young: their rebuild rules), its racial Hit Dice added
+# (advance-creature: hit points, skill ranks, size, and the CR they are worth, Table 13), the size
+# changes of Table 14, its CR and XP after them; and the universal monster rules with numbers:
+# fast healing, regeneration, ferocity, and the special attacks read from its stat block
+# (monsters-import.mjs), each rolled with its DC (use-creature-ability).
+fields:
+  creature.template:
+    type: enum
+    values: [none, advanced, celestial, fiendish, giant, young]
+    input: true
+    default: none
+  # Size categories gained (or lost) by added Hit Dice, and those Hit Dice and the hit points they
+  # gave (advance-creature sets them).
+  creature.sizeSteps: { type: integer, input: true, default: 0, min: -4, max: 4 }
+  creature.addedHd: { type: integer, input: true, default: 0, min: 0 }
+  creature.addedHp: { type: integer, input: true, default: 0, min: 0 }
+  # The creature's own size's index (its item's), and the steps from it: the template's and the
+  # added Hit Dice's.
+  creature.baseIndex: { type: integer, formula: 4 }
+  creature.sizeShift:
+    type: integer
+    formula: >-
+      creature.sizeSteps
+        + (creature.template == 'giant' ? 1 : creature.template == 'young' ? -1 : 0)
+  # Table 14's ability and natural armor changes for the size steps of added Hit Dice.
+  creature.sizeStr:
+    {
+      type: integer,
+      formula: 'creature.sizeSteps == 1 ? [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 0)] : creature.sizeSteps == 2 ? [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 0)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 1)] : creature.sizeSteps == 3 ? [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 0)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 1)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 2)] : creature.sizeSteps == 4 ? [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 0)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 1)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 2)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][min(8, creature.baseIndex + 3)] : creature.sizeSteps == -1 ? -([0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 1)]) : creature.sizeSteps == -2 ? -([0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 1)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 2)]) : creature.sizeSteps == -3 ? -([0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 1)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 2)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 3)]) : creature.sizeSteps == -4 ? -([0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 1)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 2)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 3)] + [0, 2, 4, 4, 8, 8, 8, 8, 0][max(0, creature.baseIndex - 4)]) : 0',
+    }
+  creature.sizeDex:
+    {
+      type: integer,
+      formula: 'creature.sizeSteps == 1 ? [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 0)] : creature.sizeSteps == 2 ? [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 0)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 1)] : creature.sizeSteps == 3 ? [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 0)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 1)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 2)] : creature.sizeSteps == 4 ? [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 0)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 1)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 2)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][min(8, creature.baseIndex + 3)] : creature.sizeSteps == -1 ? -([-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 1)]) : creature.sizeSteps == -2 ? -([-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 1)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 2)]) : creature.sizeSteps == -3 ? -([-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 1)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 2)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 3)]) : creature.sizeSteps == -4 ? -([-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 1)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 2)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 3)] + [-2, -2, -2, -2, -2, -2, 0, 0, 0][max(0, creature.baseIndex - 4)]) : 0',
+    }
+  creature.sizeCon:
+    {
+      type: integer,
+      formula: 'creature.sizeSteps == 1 ? [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 0)] : creature.sizeSteps == 2 ? [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 0)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 1)] : creature.sizeSteps == 3 ? [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 0)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 1)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 2)] : creature.sizeSteps == 4 ? [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 0)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 1)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 2)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][min(8, creature.baseIndex + 3)] : creature.sizeSteps == -1 ? -([0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 1)]) : creature.sizeSteps == -2 ? -([0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 1)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 2)]) : creature.sizeSteps == -3 ? -([0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 1)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 2)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 3)]) : creature.sizeSteps == -4 ? -([0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 1)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 2)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 3)] + [0, 0, 0, 2, 4, 4, 4, 4, 0][max(0, creature.baseIndex - 4)]) : 0',
+    }
+  creature.sizeNatural:
+    {
+      type: integer,
+      formula: 'creature.sizeSteps == 1 ? [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 0)] : creature.sizeSteps == 2 ? [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 0)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 1)] : creature.sizeSteps == 3 ? [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 0)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 1)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 2)] : creature.sizeSteps == 4 ? [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 0)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 1)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 2)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][min(8, creature.baseIndex + 3)] : creature.sizeSteps == -1 ? -([0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 1)]) : creature.sizeSteps == -2 ? -([0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 1)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 2)]) : creature.sizeSteps == -3 ? -([0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 1)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 2)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 3)]) : creature.sizeSteps == -4 ? -([0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 1)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 2)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 3)] + [0, 0, 0, 0, 2, 3, 4, 5, 0][max(0, creature.baseIndex - 4)]) : 0',
+    }
+  # Natural attacks' damage dice, a step up (giant) or down (young).
+  creature.damageStep:
+    type: integer
+    formula: "creature.template == 'giant' ? 1 : creature.template == 'young' ? -1 : 0"
+  # The CR: the item's (as a number; its XP), the CR steps the added hit points are worth (Table
+  # 13: the hit points each step needs), the template's.
+  creature.crText: { type: string, formula: "''" }
+  creature.xpBase: { type: integer, formula: 0 }
+  creature.crBase:
+    type: decimal
+    formula: "indexOf(['1/8', '1/6', '1/4', '1/3', '1/2', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'], creature.crText) >= 0 ? [0.125, 0.166667, 0.25, 0.333333, 0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30][indexOf(['1/8', '1/6', '1/4', '1/3', '1/2', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'], creature.crText)] : 0"
+  creature.crFloor: { type: integer, formula: 'min(22, floor(creature.crBase))' }
+  creature.crFromHd:
+    {
+      type: integer,
+      formula: '([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 1)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 2)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 3)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 4)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 5)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 6)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 7)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0) + ([0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][min(30, creature.crFloor + 8)] - [0, 5, 10, 20, 30, 45, 60, 75, 90, 105, 120, 135, 150, 170, 190, 210, 230, 260, 290, 320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720, 760][creature.crFloor] <= creature.addedHp ? 1 : 0)',
+    }
+  creature.crTemplate:
+    type: integer
+    formula: >-
+      creature.template in ['advanced', 'giant'] ? 1
+        : creature.template == 'young' ? -1
+        : creature.template in ['celestial', 'fiendish'] && level.total >= 5 ? 1 : 0
+  creature.crChange: { type: integer, formula: 'creature.crFromHd + creature.crTemplate' }
+  # The new CR: the item's moved along the CRs (1/8 … 1/2, 1, 2 …) by the change; its XP (the
+  # item's when unchanged).
+  creature.crIndex:
+    type: integer
+    formula: "max(0, min(34, indexOf(['1/8', '1/6', '1/4', '1/3', '1/2', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'], creature.crText) + creature.crChange))"
+  creature.cr:
+    type: decimal
+    formula: 'creature.crChange == 0 ? creature.crBase : [0.125, 0.166667, 0.25, 0.333333, 0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30][creature.crIndex]'
+  creature.xp:
+    type: integer
+    formula: 'creature.crChange == 0 ? creature.xpBase : [50, 65, 100, 135, 200, 400, 600, 800, 1200, 1600, 2400, 3200, 4800, 6400, 9600, 12800, 19200, 25600, 38400, 51200, 76800, 102400, 153600, 204800, 307200, 409600, 614400, 819200, 1228800, 1638400, 2457600, 3276800, 4915200, 6553600, 9830400][creature.crIndex]'
+  # A celestial's or fiendish creature's defenses by Hit Dice (Tables 11 and 12).
+  creature.planarResist:
+    type: integer
+    formula: 'level.total >= 11 ? 15 : level.total >= 5 ? 10 : 5'
+  creature.planarDr:
+    type: integer
+    formula: 'level.total >= 11 ? 10 : level.total >= 5 ? 5 : 0'
+  # Universal monster rules: fast healing and regeneration a round (the item's), regeneration
+  # stopped this round (its weakness: fire, acid…), ferocity.
+  creature.fastHealing: { type: integer, formula: 0 }
+  creature.regeneration: { type: integer, formula: 0 }
+  creature.regenerationStopped: { type: boolean, input: true, default: false }
+  creature.ferocity: { type: boolean, formula: 'false' }
+
+effects:
+  # Templates: advanced (+4 to every ability score), giant (+4 Str and Con, −2 Dex), young (−4 Str
+  # and Con, +4 Dex); celestial and fiendish: darkvision, energy resistance and DR by Hit Dice, SR
+  # of the new CR + 5, smite 1/day.
+  - {
+      target: abilities.str.score,
+      op: add,
+      value: 4,
+      when: "creature.template in ['advanced', 'giant']",
+    }
+  - {
+      target: abilities.con.score,
+      op: add,
+      value: 4,
+      when: "creature.template in ['advanced', 'giant']",
+    }
+  - {
+      target: abilities.dex.score,
+      op: add,
+      value: 4,
+      when: "creature.template in ['advanced', 'young']",
+    }
+  - { target: abilities.int.score, op: add, value: 4, when: "creature.template == 'advanced'" }
+  - { target: abilities.wis.score, op: add, value: 4, when: "creature.template == 'advanced'" }
+  - { target: abilities.cha.score, op: add, value: 4, when: "creature.template == 'advanced'" }
+  - { target: abilities.dex.score, op: add, value: -2, when: "creature.template == 'giant'" }
+  - { target: abilities.str.score, op: add, value: -4, when: "creature.template == 'young'" }
+  - { target: abilities.con.score, op: add, value: -4, when: "creature.template == 'young'" }
+  - {
+      target: senses.vision,
+      op: set,
+      value: "'darkvision'",
+      when: "creature.template in ['celestial', 'fiendish']",
+    }
+  - {
+      target: resist.cold,
+      op: atLeast,
+      value: creature.planarResist,
+      when: "creature.template in ['celestial', 'fiendish']",
+    }
+  - {
+      target: resist.acid,
+      op: atLeast,
+      value: creature.planarResist,
+      when: "creature.template == 'celestial'",
+    }
+  - {
+      target: resist.electricity,
+      op: atLeast,
+      value: creature.planarResist,
+      when: "creature.template == 'celestial'",
+    }
+  - {
+      target: resist.fire,
+      op: atLeast,
+      value: creature.planarResist,
+      when: "creature.template == 'fiendish'",
+    }
+  - {
+      target: dr.value,
+      op: atLeast,
+      value: creature.planarDr,
+      when: "creature.template in ['celestial', 'fiendish']",
+    }
+  - {
+      target: sr.value,
+      op: atLeast,
+      value: 'floor(creature.cr) + 5',
+      when: "creature.template in ['celestial', 'fiendish']",
+    }
+  - {
+      target: daily.smite.max,
+      op: atLeast,
+      value: 1,
+      when: "creature.template in ['celestial', 'fiendish']",
+    }
+  # Table 14: the size steps of added Hit Dice.
+  - { target: abilities.str.score, op: add, value: creature.sizeStr, when: creature.sizeSteps != 0 }
+  - { target: abilities.dex.score, op: add, value: creature.sizeDex, when: creature.sizeSteps != 0 }
+  - { target: abilities.con.score, op: add, value: creature.sizeCon, when: creature.sizeSteps != 0 }
+  - { target: ac.natural, op: add, value: creature.sizeNatural, when: creature.sizeSteps != 0 }
+  # Ferocity: conscious below 0 hit points (staggered); regeneration: no death by hit points
+  # while it works.
+  - target: state.unconscious
+    op: set
+    value: 'hp.nonlethal > max(0, hp.current) || abilities.knockedOut'
+    when: creature.ferocity && hp.current < 0
+  - {
+      target: state.staggered,
+      op: set,
+      value: true,
+      when: creature.ferocity && hp.current < 0 && !state.dead,
+    }
+  - target: state.dead
+    op: set
+    value: 'false'
+    when: >-
+      creature.regeneration > 0 && !creature.regenerationStopped
+        && !(level.total > 0 && negative.total >= level.total)
+
+actions:
+  # Adding racial Hit Dice: the creature type's levels, its skill ranks (its type's + Int), the
+  # average hit points of its Hit Die, and the size categories it grows (Table 14). The feats and
+  # ability increases follow its Hit Dice; its CR follows the hit points added (Table 13).
+  - id: advance-creature
+    tags: [level-up]
+    available: creature.sheet && countCopies(copy.type == 'creature') > 0
+    params:
+      hitDice: { type: integer, default: 1, min: 1, max: 40 }
+      grow: { type: integer, default: 0, min: 0, max: 4 }
+    results: [advanced]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              type: 'indexOf([@creature-types.aberration, @creature-types.animal, @creature-types.construct, @creature-types.dragon, @creature-types.fey, @creature-types.humanoid, @creature-types.magical-beast, @creature-types.monstrous-humanoid, @creature-types.ooze, @creature-types.outsider, @creature-types.plant, @creature-types.undead, @creature-types.vermin], creature.ofType)'
+      - id: amounts
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              hp: 'flags.type < 0 ? params.hitDice * 4 : floor(params.hitDice * ([8, 8, 10, 12, 6, 8, 10, 10, 8, 10, 8, 8, 8][flags.type] + 1) / 2)'
+              ranks: 'params.hitDice * max(1, (flags.type < 0 ? 2 : [4, 2, 2, 6, 6, 2, 2, 4, 2, 6, 2, 4, 2][flags.type]) + abilities.int.mod)'
+      - id: grow
+        kind: changes
+        changes:
+          - type: adjustState
+            copies: { type: class, where: item.id == creature.ofType }
+            key: level
+            by: params.hitDice
+          - type: adjustState
+            copies: { type: class, where: item.id == creature.ofType }
+            key: ranks
+            by: flags.ranks
+          - { type: adjust, field: hp.base, by: flags.hp }
+          - { type: adjust, field: hp.current, by: 'flags.hp + params.hitDice * creature.conMod' }
+          - { type: adjust, field: creature.addedHd, by: params.hitDice }
+          - {
+              type: adjust,
+              field: creature.addedHp,
+              by: 'flags.hp + params.hitDice * creature.conMod',
+            }
+          - { type: adjust, field: creature.sizeSteps, by: params.grow }
+      - id: result
+        kind: outcome
+        result: "'advanced'"
+        data:
+          hitPoints: 'flags.hp + params.hitDice * creature.conMod'
+          ranks: flags.ranks
+
+  # A special attack of the creature's stat block (its place in the list): its dice, its DC (the
+  # stat block's, else 10 + half its Hit Dice + Con, Str for a trample, Cha for a frightful
+  # presence or gaze), its save and energy.
+  - id: use-creature-ability
+    tags: [combat]
+    params:
+      which: { type: integer, default: 0, min: 0, max: 15 }
+    results: [used, none]
+    steps:
+      - id: none
+        kind: outcome
+        when: params.which >= size(item.abilityKinds)
+        result: "'none'"
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              kind: item.abilityKinds[params.which]
+              count: item.abilityCounts[params.which]
+              sides: item.abilitySides[params.which]
+              bonus: item.abilityBonuses[params.which]
+              dc: >-
+                item.abilityDcs[params.which] > 0 ? item.abilityDcs[params.which]
+                  : 10 + floor(level.total / 2)
+                    + (item.abilityKinds[params.which] == 'trample' ? abilities.str.mod
+                      : item.abilityKinds[params.which] in ['frightful-presence', 'gaze']
+                        ? abilities.cha.mod : creature.conMod)
+      - id: roll
+        kind: roll
+        when: flags.count > 0 && flags.sides > 0
+        tags: [damage]
+        parts:
+          - dice: >-
+              dieOf(flags.sides == 2 ? 1d2 : flags.sides == 3 ? 1d3 : flags.sides == 4 ? 1d4
+                : flags.sides == 6 ? 1d6 : flags.sides == 8 ? 1d8 : flags.sides == 10 ? 1d10 : 1d12,
+                flags.count)
+          - { value: flags.bonus, when: flags.bonus != 0 }
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data:
+          kind: flags.kind
+          total: 'has(steps.roll) ? steps.roll.total : flags.count'
+          dc: "item.abilitySaves[params.which] == 'none' ? 0 : flags.dc"
+          save: item.abilitySaves[params.which]
+          energy: item.abilityEnergies[params.which]
+          note: item.abilityNotes[params.which]
+
+  # The start of the creature's turn: fast healing or regeneration heals; regeneration works again.
+  - id: creature-turn
+    tags: [health]
+    available: creature.fastHealing > 0 || creature.regeneration > 0
+    results: [healed]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              amount: >-
+                max(0, min(hp.max - hp.current,
+                  max(creature.fastHealing, creature.regenerationStopped ? 0 : creature.regeneration)))
+      - id: heal
+        kind: changes
+        changes:
+          - { type: adjust, field: hp.current, by: flags.amount }
+          - { type: adjust, field: hp.nonlethal, by: '-min(hp.nonlethal, flags.amount)' }
+          - { type: set, field: creature.regenerationStopped, value: false }
+      - id: result
+        kind: outcome
+        result: "'healed'"
+        data: { amount: flags.amount }

@@ -53,6 +53,23 @@ fields:
     - natural-attacks.claw-1d3
   attackCounts:
     - 2
+  fastHealing: 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 13
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 15-foot cone, effect based on type, Reflex DC 13 for half
 effects:
   - target: ac.dodge
     op: add

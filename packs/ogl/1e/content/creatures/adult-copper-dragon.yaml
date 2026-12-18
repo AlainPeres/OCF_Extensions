@@ -77,6 +77,22 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - frightful-presence
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 21
+  abilitySaves:
+    - will
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 180 ft., DC 21
 effects:
   - target: skills.craft.bonus
     op: add

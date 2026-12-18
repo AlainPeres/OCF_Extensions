@@ -53,3 +53,19 @@ fields:
     - natural-attacks.bite-1d8
   attackCounts:
     - 1
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - cold
+  abilityNotes:
+    - every 1d4 rounds, 15-ft. cone, 6d6 cold damage, Reflex half DC 17

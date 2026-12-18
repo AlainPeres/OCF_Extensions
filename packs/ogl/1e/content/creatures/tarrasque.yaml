@@ -70,6 +70,32 @@ fields:
     - 2
     - 1
     - 6
+  regeneration: 40
+  abilityKinds:
+    - frightful-presence
+    - swallow-whole
+  abilityCounts:
+    - 0
+    - 6
+  abilitySides:
+    - 0
+    - 6
+  abilityBonuses:
+    - 0
+    - 22
+  abilityDcs:
+    - 27
+    - 0
+  abilitySaves:
+    - will
+    - none
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - 300 ft., DC 27
+    - '6d6+22 plus 6d6 acid Special qualities: carapace, powerful leaper Environment: any
+      Organization: solitary Treasure: none'
 effects:
   - target: skills.perception.bonus
     op: add

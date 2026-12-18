@@ -86,6 +86,30 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+    - frightful-presence
+  abilityCounts:
+    - 20
+    - 0
+  abilitySides:
+    - 6
+    - 0
+  abilityBonuses:
+    - 0
+    - 0
+  abilityDcs:
+    - 28
+    - 27
+  abilitySaves:
+    - ref
+    - will
+  abilityEnergies:
+    - acid
+    - none
+  abilityNotes:
+    - 100-ft. line, DC 28, 20d6 acid
+    - 300 ft., DC 27
 effects:
   - target: skills.craft.bonus
     op: add

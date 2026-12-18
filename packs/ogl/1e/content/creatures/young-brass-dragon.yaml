@@ -66,3 +66,19 @@ fields:
     - 1
     - 2
     - 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 60-ft. line, DC 17, 6d4 fire

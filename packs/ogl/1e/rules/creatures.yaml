@@ -90,9 +90,43 @@ contentTypes:
       # one copy each, ready; how many of each (2 claws), in step.
       attacks: { type: list, of: weapon, default: [] }
       attackCounts: { type: list, of: integer, default: [] }
+      # Universal monster rules (rules/monsters.yaml, read by monsters-import.mjs): fast healing,
+      # regeneration, ferocity; its special attacks, in step: the kind, its dice (count, sides,
+      # bonus; an energy drain's levels as the count), DC (0: computed), save, energy, its words.
+      fastHealing: { type: integer, default: 0, min: 0 }
+      regeneration: { type: integer, default: 0, min: 0 }
+      ferocity: { type: boolean, default: false }
+      abilityKinds: { type: list, of: string, default: [] }
+      abilityCounts: { type: list, of: integer, default: [] }
+      abilitySides: { type: list, of: integer, default: [] }
+      abilityBonuses: { type: list, of: integer, default: [] }
+      abilityDcs: { type: list, of: integer, default: [] }
+      abilitySaves: { type: list, of: string, default: [] }
+      abilityEnergies: { type: list, of: string, default: [] }
+      abilityNotes: { type: list, of: string, default: [] }
+    actions:
+      - { use: use-creature-ability, available: size(item.abilityKinds) > 0 }
     effects:
-      - { target: creature.size, op: set, value: item.size }
+      # Its size, moved by a template or added Hit Dice (rules/monsters.yaml).
+      - target: creature.size
+        op: set
+        value: "['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'][max(0, min(8, indexOf(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'], item.size) + creature.sizeShift))]"
+      - {
+          target: creature.baseIndex,
+          op: set,
+          value: "indexOf(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'], item.size)",
+        }
+      - { target: creature.crText, op: set, value: item.cr }
+      - { target: creature.xpBase, op: set, value: item.xp }
+      - { target: creature.fastHealing, op: set, value: item.fastHealing }
+      - { target: creature.regeneration, op: set, value: item.regeneration }
+      - { target: creature.ferocity, op: set, value: item.ferocity }
       - { target: ac.natural, op: add, value: item.naturalArmor }
+      # The templates' natural armor: advanced +2, giant +3, young −2 (not below 0).
+      - target: ac.natural
+        op: add
+        value: "creature.template == 'advanced' ? 2 : creature.template == 'giant' ? 3 : -min(2, item.naturalArmor)"
+        when: "creature.template in ['advanced', 'giant', 'young']"
       - { target: speed.base, op: set, value: item.speed }
       - { target: creature.ofType, op: set, value: item.creatureType }
 

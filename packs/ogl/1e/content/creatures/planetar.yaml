@@ -80,6 +80,23 @@ fields:
   attackCounts:
     - 1
     - 1
+  regeneration: 10
+  abilityKinds:
+    - poison
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 21
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 21
 effects:
   - target: proficiencies.weapons
     op: grant

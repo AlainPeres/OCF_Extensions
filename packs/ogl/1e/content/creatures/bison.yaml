@@ -45,6 +45,22 @@ fields:
     - natural-attacks.gore-1d8
   attackCounts:
     - 1
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 9
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2d6+9, DC 17
 effects:
   - target: skills.perception.bonus
     op: add

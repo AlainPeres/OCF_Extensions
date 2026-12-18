@@ -80,6 +80,22 @@ fields:
     - 5
     - 1
     - 6
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 10
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - tail slap, 2d6+10 plus crushing coils
 effects:
   - target: proficiencies.weapons
     op: grant

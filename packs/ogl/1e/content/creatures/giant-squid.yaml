@@ -58,6 +58,22 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 4
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 10
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 4d6+10
 effects:
   - target: skills.perception.bonus
     op: add

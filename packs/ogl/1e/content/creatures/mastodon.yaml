@@ -55,6 +55,22 @@ fields:
   attackCounts:
     - 1
     - 1
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 18
+  abilityDcs:
+    - 29
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2d8+18, DC 29
 effects:
   - target: skills.perception.bonus
     op: add

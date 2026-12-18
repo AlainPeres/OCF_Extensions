@@ -83,3 +83,27 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+    - frightful-presence
+  abilityCounts:
+    - 20
+    - 0
+  abilitySides:
+    - 8
+    - 0
+  abilityBonuses:
+    - 0
+    - 0
+  abilityDcs:
+    - 29
+    - 27
+  abilitySaves:
+    - ref
+    - will
+  abilityEnergies:
+    - electricity
+    - none
+  abilityNotes:
+    - 120-ft. line, DC 29, 20d8 electricity
+    - 300 ft., DC 27

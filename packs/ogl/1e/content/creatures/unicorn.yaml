@@ -53,6 +53,30 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - powerful-charge
+    - poison
+  abilityCounts:
+    - 2
+    - 0
+  abilitySides:
+    - 8
+    - 0
+  abilityBonuses:
+    - 8
+    - 0
+  abilityDcs:
+    - 0
+    - 21
+  abilitySaves:
+    - none
+    - fort
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - gore, 2d8+8
+    - DC 21
 effects:
   - target: skills.stealth.bonus
     op: add

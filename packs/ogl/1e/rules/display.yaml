@@ -296,6 +296,39 @@ display:
     companion.devotion: { groups: [companion] }
     companion.multiattack: { groups: [companion] }
     companion.improvedEvasion: { groups: [companion] }
+    companion.featList: { groups: [companion] }
+    'companion.ranks.{companionSkill}': { groups: [companion] }
+    companion.trickList: { groups: [companion] }
+    companion.ranksSpent: { groups: [companion] }
+    companion.ranksTop: { hidden: true }
+    companion.tricksKnown: { groups: [companion] }
+    creature.template: { groups: [identity] }
+    creature.sizeSteps: { groups: [identity] }
+    creature.addedHd: { groups: [identity] }
+    creature.addedHp: { hidden: true }
+    creature.baseIndex: { hidden: true }
+    creature.sizeShift: { hidden: true }
+    creature.sizeStr: { hidden: true }
+    creature.sizeDex: { hidden: true }
+    creature.sizeCon: { hidden: true }
+    creature.sizeNatural: { hidden: true }
+    creature.damageStep: { hidden: true }
+    creature.crText: { hidden: true }
+    creature.xpBase: { hidden: true }
+    creature.crBase: { hidden: true }
+    creature.crFloor: { hidden: true }
+    creature.crFromHd: { hidden: true }
+    creature.crTemplate: { hidden: true }
+    creature.crChange: { hidden: true }
+    creature.crIndex: { hidden: true }
+    creature.cr: { groups: [identity] }
+    creature.xp: { groups: [identity] }
+    creature.planarResist: { hidden: true }
+    creature.planarDr: { hidden: true }
+    creature.fastHealing: { groups: [health] }
+    creature.regeneration: { groups: [health] }
+    creature.regenerationStopped: { groups: [health] }
+    creature.ferocity: { groups: [health] }
     'companion.{ability}.increase': { groups: [companion] }
     powers.level.domain: { groups: [magic] }
     powers.level.bloodline: { groups: [magic] }

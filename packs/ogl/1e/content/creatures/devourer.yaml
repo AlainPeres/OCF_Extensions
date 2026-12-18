@@ -71,6 +71,22 @@ fields:
     - natural-attacks.claw-1d8
   attackCounts:
     - 2
+  abilityKinds:
+    - energy-drain
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 20
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1 level, DC 20
 effects:
   - target: skills.fly.bonus
     op: add

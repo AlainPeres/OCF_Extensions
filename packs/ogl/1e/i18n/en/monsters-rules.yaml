@@ -1,0 +1,71 @@
+# Labels of the monster rules (rules/monsters.yaml), the companion's picks, the intelligent
+# item's powers and the traps' new fields.
+actions.advance-creature.name: Add racial Hit Dice
+actions.advance-creature.params.hitDice.name: Hit Dice added
+actions.advance-creature.params.grow.name: Size categories gained
+actions.advance-creature.results.advanced.name: Advanced
+actions.creature-turn.name: Start of turn (fast healing, regeneration)
+actions.creature-turn.results.healed.name: Healed
+actions.use-creature-ability.name: Special attack
+actions.use-creature-ability.params.which.name: Which (its place in the list, from 0)
+actions.use-creature-ability.results.used.name: Used
+actions.use-creature-ability.results.none.name: No such special attack
+actions.item-power.name: Use an item power
+actions.item-power.params.slot.name: Power (1 to 3)
+actions.item-power.results.used.name: Used
+actions.item-power.results.at-will.name: Used (at will)
+actions.item-power.results.none-left.name: No uses left today
+actions.item-power.results.no-power.name: Not a power with uses
+constraints.companion-feats: The animal companion has no more feats than it gains.
+constraints.companion-skill-ranks: The animal companion has no more skill ranks than it gains, none above its Hit Dice.
+constraints.companion-tricks: The animal companion knows no more tricks than its Intelligence and bonus tricks allow.
+fields.companion.featList.name: 'Companion: feats'
+fields.companion.ranks.acrobatics.name: 'Companion: Acrobatics ranks'
+fields.companion.ranks.climb.name: 'Companion: Climb ranks'
+fields.companion.ranks.escapeArtist.name: 'Companion: Escape Artist ranks'
+fields.companion.ranks.fly.name: 'Companion: Fly ranks'
+fields.companion.ranks.intimidate.name: 'Companion: Intimidate ranks'
+fields.companion.ranks.perception.name: 'Companion: Perception ranks'
+fields.companion.ranks.stealth.name: 'Companion: Stealth ranks'
+fields.companion.ranks.survival.name: 'Companion: Survival ranks'
+fields.companion.ranks.swim.name: 'Companion: Swim ranks'
+fields.companion.ranksSpent.name: 'Companion: skill ranks spent'
+fields.companion.trickList.name: 'Companion: tricks'
+fields.companion.tricksKnown.name: 'Companion: tricks it can know'
+fields.creature.template.name: Simple template
+fields.creature.template.values.none.name: None
+fields.creature.template.values.advanced.name: Advanced
+fields.creature.template.values.celestial.name: Celestial
+fields.creature.template.values.fiendish.name: Fiendish
+fields.creature.template.values.giant.name: Giant
+fields.creature.template.values.young.name: Young
+fields.creature.sizeSteps.name: Size categories from added Hit Dice
+fields.creature.addedHd.name: Racial Hit Dice added
+fields.creature.cr.name: CR
+fields.creature.xp.name: XP
+fields.creature.fastHealing.name: Fast healing
+fields.creature.regeneration.name: Regeneration
+fields.creature.regenerationStopped.name: Regeneration stopped this round
+fields.creature.ferocity.name: Ferocity
+types.creature.fields.fastHealing.name: Fast healing
+types.creature.fields.regeneration.name: Regeneration
+types.creature.fields.ferocity.name: Ferocity
+types.creature.fields.abilityKinds.name: Special attacks
+types.creature.fields.abilityCounts.name: Their dice (count)
+types.creature.fields.abilitySides.name: Their dice (sides)
+types.creature.fields.abilityBonuses.name: Their damage bonus
+types.creature.fields.abilityDcs.name: Their DC
+types.creature.fields.abilitySaves.name: Their save
+types.creature.fields.abilityEnergies.name: Their energy
+types.creature.fields.abilityNotes.name: As written
+types.trap.fields.hitSaveBonus.name: Save after a hit
+types.trap.fields.hasOther.name: A second effect
+types.trap.fields.other.name: Second effect
+types.trap.fields.summons.name: Summons
+types.trap.fields.summonCount.name: How many
+types.magicItem.state.power1Spell.name: Power 1's spell
+types.magicItem.state.power2Spell.name: Power 2's spell
+types.magicItem.state.power3Spell.name: Power 3's spell
+types.magicItem.state.power1Used.name: Power 1 used today
+types.magicItem.state.power2Used.name: Power 2 used today
+types.magicItem.state.power3Used.name: Power 3 used today

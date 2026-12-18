@@ -60,6 +60,22 @@ fields:
   ranksTotal: 27
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - Su
 effects:
   - target: ac.dodge
     op: add

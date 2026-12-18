@@ -65,6 +65,22 @@ fields:
     - natural-attacks.claw-2d6
   attackCounts:
     - 2
+  abilityKinds:
+    - rake
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 6
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 claws +17, 2d6+6
 effects:
   - target: skills.senseMotive.bonus
     op: add

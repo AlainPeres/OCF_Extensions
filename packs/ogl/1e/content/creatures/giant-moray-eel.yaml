@@ -57,6 +57,22 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  abilityKinds:
+    - whirlwind
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 14
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 14
 effects:
   - target: skills.escapeArtist.bonus
     op: add

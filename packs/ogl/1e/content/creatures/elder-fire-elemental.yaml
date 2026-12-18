@@ -66,3 +66,19 @@ fields:
     - natural-attacks.slam-2d8
   attackCounts:
     - 2
+  abilityKinds:
+    - burn
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 10
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 22
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 2d10, DC 22

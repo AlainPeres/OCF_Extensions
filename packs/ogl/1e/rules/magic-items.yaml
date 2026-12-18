@@ -170,6 +170,13 @@ contentTypes:
         default: none
       purposeActive: { type: boolean, default: false }
       dedicatedEgo: { type: integer, default: 0, min: 0, max: 2 }
+      # The spell each power casts (its name), and its uses today.
+      power1Spell: { type: string, default: '' }
+      power2Spell: { type: string, default: '' }
+      power3Spell: { type: string, default: '' }
+      power1Used: { type: integer, default: 0, min: 0 }
+      power2Used: { type: integer, default: 0, min: 0 }
+      power3Used: { type: integer, default: 0, min: 0 }
       opposed: { type: boolean, default: false }
     computed:
       # Item Ego: the Ego modifiers, plus the base item's value (Table: Item Ego).
@@ -222,6 +229,7 @@ contentTypes:
       - use: use-magic-item
       - use: set-item-bonus
       - use: item-conflict
+      - use: item-power
       - use: drop-item
 
 fields:
@@ -272,6 +280,59 @@ actions:
         kind: outcome
         result: "steps.save.result == 'success' ? 'wielder-dominant' : 'item-dominant'"
         data: { ego: self.ego }
+
+  # An intelligent item's power used (Table 16-30): its spell's uses a day (3/day, 1/day, at will),
+  # teleport 1/day; the save DC of its spells, 10 + the spell's level + the item's best mental
+  # modifier. Rest renews them.
+  - id: item-power
+    tags: [magic]
+    available: self.intelligent
+    params:
+      slot: { type: integer, default: 1, min: 1, max: 3 }
+    results: [used, at-will, none-left, no-power]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              power: '[self.power1, self.power2, self.power3][params.slot - 1]'
+              spell: '[self.power1Spell, self.power2Spell, self.power3Spell][params.slot - 1]'
+              used: '[self.power1Used, self.power2Used, self.power3Used][params.slot - 1]'
+      - id: limits
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              max: "[0, -1, 3, -1, 1, 0, 0, 1, 3, 0, -1, -1, 1, 1, 3, 3][indexOf(['none', 'cantrip-at-will', 'first-3-day', 'magic-aura', 'second-1-day', 'skill-5', 'limbs', 'third-1-day', 'second-3-day', 'skill-10', 'change-shape', 'fly', 'fourth-1-day', 'teleport', 'third-3-day', 'fourth-3-day'], flags.power)]"
+              level: "[0, 0, 1, 0, 2, 0, 0, 3, 2, 0, 0, 0, 4, 0, 3, 4][indexOf(['none', 'cantrip-at-will', 'first-3-day', 'magic-aura', 'second-1-day', 'skill-5', 'limbs', 'third-1-day', 'second-3-day', 'skill-10', 'change-shape', 'fly', 'fourth-1-day', 'teleport', 'third-3-day', 'fourth-3-day'], flags.power)]"
+      - id: none
+        kind: outcome
+        when: flags.max == 0
+        result: "'no-power'"
+      - id: empty
+        kind: outcome
+        when: flags.max > 0 && flags.used >= flags.max
+        result: "'none-left'"
+      - id: spend
+        kind: changes
+        when: flags.max > 0
+        changes:
+          - { type: adjustState, entry: self, key: power1Used, by: 1, when: params.slot == 1 }
+          - { type: adjustState, entry: self, key: power2Used, by: 1, when: params.slot == 2 }
+          - { type: adjustState, entry: self, key: power3Used, by: 1, when: params.slot == 3 }
+      - id: result
+        kind: outcome
+        result: "flags.max < 0 ? 'at-will' : 'used'"
+        data:
+          power: flags.power
+          spell: flags.spell
+          level: flags.level
+          dc: >-
+            10 + flags.level
+              + max(floor((self.itemInt - 10) / 2), floor((self.itemWis - 10) / 2),
+                floor((self.itemCha - 10) / 2))
+          left: 'flags.max < 0 ? 0 : flags.max - flags.used - 1'
 
   # A potion drunk, a scroll read (gone), a wand's charge spent; its spell, cast at the item's
   # caster level.

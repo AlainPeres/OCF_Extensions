@@ -132,6 +132,8 @@ creatures.planetar.name: Planetar
 creatures.planetar.description: |-
   Aura: protective aura
 
+  Healing: regeneration 10 (evil weapons and effects)
+
   DR: 10/evil
 
   Immune: acid, cold, petrification
@@ -1195,6 +1197,8 @@ creatures.nalfeshnee.description: |-
   Unholy Nimbus (Su) Three times per day as a free action a nalfeshnee can create a nimbus of unholy light, causing nauseating beams of writhing color to play around its body. One round later, the light bursts in a 60-foot radius. Any nondemon creature caught within this area must succeed on a DC 22 Will save or be dazed for 1d10 rounds as visions of madness hound it. The save DC is Charisma-based.
 creatures.quasit.name: Quasit
 creatures.quasit.description: |-
+  Healing: fast healing 2
+
   DR: 5/cold iron or good
 
   Immune: electricity, poison
@@ -1397,6 +1401,8 @@ creatures.horned-devil-cornugon.description: |-
 
   Aura: fear aura (5 ft., DC 23)
 
+  Healing: regeneration 5 (good weapons, good spells)
+
   DR: 10/good and silver
 
   Immune: fire, poison
@@ -1425,6 +1431,8 @@ creatures.ice-devil-gelugon.description: |-
 
   Aura: fear (10 ft., DC 22)
 
+  Healing: regeneration 5 (good weapons, good spells)
+
   DR: 10/good
 
   Immune: fire, cold, poison
@@ -1444,6 +1452,8 @@ creatures.ice-devil-gelugon.description: |-
   Slow (Su) A hit from an ice devil's tail or spear induces numbing cold. The opponent must succeed on a DC 23 Fortitude save or be affected as though by a slow spell for 1d6 rounds. This effect comes from the devil in the case of its weapon; it is not a quality possessed by the spear itself. The save DC is Constitution-based.
 creatures.imp.name: Imp
 creatures.imp.description: |-
+  Healing: fast healing 2
+
   DR: 5/good or silver
 
   Immune: fire, poison
@@ -1472,6 +1482,8 @@ natural-attacks.tail-slap-2d8-secondary.name: Tail slap (2d8, secondary)
 creatures.pit-fiend.name: Pit Fiend
 creatures.pit-fiend.description: |-
   Aura: fear (20 ft., DC 23)
+
+  Healing: regeneration 5 (good weapons, good spells)
 
   DR: 15/good and silver
 
@@ -3588,6 +3600,8 @@ creatures.huecuva.description: |-
   Treasure: Value 550 gp
 creatures.hydra.name: Hydra
 creatures.hydra.description: |-
+  Healing: fast healing 5
+
   Special attacks: pounce
 
   Special qualities: hydra traits, regenerate head
@@ -3730,6 +3744,8 @@ creatures.kyton.name: Kyton
 creatures.kyton.description: |-
   Wickedly barbed chains adorn this lean figure, and gaps in the bindings reveal deathly pale flesh etched with jagged scars.
 
+  Healing: regeneration 2 (good weapons and spells, silver weapons)
+
   DR: 5/silver or good
 
   Immune: cold
@@ -3841,6 +3857,8 @@ creatures.crag-linnorm.name: Crag Linnorm
 creatures.crag-linnorm.description: |-
   This immense, wingless dragon rears up on a serpentine body. Its triple tail and powerful talons swipe at the air.
 
+  Healing: regeneration 10 (cold iron)
+
   Defensive abilities: freedom of movement
 
   DR: 15/cold iron
@@ -3870,6 +3888,8 @@ creatures.ice-linnorm.name: Ice Linnorm
 creatures.ice-linnorm.description: |-
   A snake-like, dragon-headed monster of tremendous size rises up, drifts of snow and ice tumbling from its coiling flanks.
 
+  Healing: regeneration 10 (cold iron)
+
   Defensive abilities: freedom of movement
 
   DR: 15/cold iron
@@ -3896,6 +3916,8 @@ creatures.ice-linnorm.description: |-
 creatures.tarn-linnorm.name: Tarn Linnorm
 creatures.tarn-linnorm.description: |-
   This nightmarishly huge, snake-like dragon possesses two equally fearsome heads. Its twin jaws seethe with acid and poison.
+
+  Healing: regeneration 15 (cold iron)
 
   Defensive abilities: freedom of movement
 
@@ -4066,6 +4088,8 @@ creatures.medusa.description: |-
   Treasure: double (dagger, masterwork longbow with 20 arrows, other treasure)
 creatures.mephit.name: Mephit
 creatures.mephit.description: |-
+  Healing: fast healing 2
+
   DR: 5/magic
 
   Special attacks: breath weapon (15-foot cone, effect based on type, Reflex DC 13 for half)
@@ -4440,6 +4464,8 @@ creatures.ogre.description: |-
 creature-weapons.longbow-composite-2d6.name: Longbow, composite (2d6)
 creatures.ogre-mage.name: Ogre Mage
 creatures.ogre-mage.description: |-
+  Healing: regeneration 5 (fire or acid)
+
   SR: 19
 
   Spell-like abilities: (CL 9th) Constant— fly At will— darkness, invisibility 1/day— charm monster (DC 17), cone of cold (DC 18), gaseous form, deeper slumber (DC 16)
@@ -4523,6 +4549,8 @@ creatures.phoenix.description: |-
   This immense bird seems to be made of living flame. It spreads its wings and gives vent to a musical cry as it takes to the air.
 
   Aura: shroud of flame (20 ft., 4d6 fire, DC 25)
+
+  Healing: regeneration 10 (cold or evil)
 
   Defensive abilities: self-resurrection
 
@@ -4646,6 +4674,8 @@ creatures.remorhaz.description: |-
   Treasure: none,, pain.
 creatures.retriever.name: Retriever
 creatures.retriever.description: |-
+  Healing: fast healing 5
+
   Defensive abilities: construct traits
 
   Special attacks: eye rays (+16 ranged touch)
@@ -4951,6 +4981,8 @@ creatures.shoggoth.name: Shoggoth
 creatures.shoggoth.description: |-
   This immense mound of black slime thunders forward, eyes and mouths and even stranger things forming in its heaving bulk.
 
+  Healing: fast healing 10
+
   DR: 10/—
 
   Immune: blindness, charm effects, cold, deafness, ooze traits, sonic
@@ -5184,6 +5216,8 @@ creatures.tarrasque.description: |-
 
   Aura: frightful presence (300 ft., DC 27)
 
+  Healing: regeneration 40
+
   DR: 15/epic
 
   Immune: ability damage, acid, bleed, disease, energy drain, fire, mind-affecting effects, paralysis, permanent wounds, petrification, poison, polymorph
@@ -5305,6 +5339,8 @@ creatures.troll.name: Troll
 creatures.troll.description: |-
   This tall creature has rough, green hide. Its hands end in claws, and its bestial face has a hideous, tusked underbite.
 
+  Healing: regeneration 5 (acid or fire)
+
   Special attacks: rend (2 claws, 1d6+7)
 
   Environment: cold mountains
@@ -5338,6 +5374,8 @@ creatures.unicorn.description: |-
 creatures.vampire.name: Vampire
 creatures.vampire.description: |-
   This alluring, raven-haired beauty casually wipes a trickle of blood from a pale cheek, then smiles to reveal needle-sharp fangs.
+
+  Healing: fast healing 5
 
   Defensive abilities: channel resistance +4
 
@@ -5469,6 +5507,8 @@ creatures.wight.description: |-
 natural-attacks.shock-2d8.name: Shock (2d8)
 creatures.will-o-wisp.name: Will-o'-wisp
 creatures.will-o-wisp.description: |-
+  Healing: fast healing 5
+
   Defensive abilities: natural invisibility
 
   Immune: magic

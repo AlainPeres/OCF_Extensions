@@ -55,6 +55,22 @@ fields:
     - natural-attacks.bite-1d4
   attackCounts:
     - 1
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 4
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1d4+4
 effects:
   - target: skills.acrobatics.bonus
     op: add

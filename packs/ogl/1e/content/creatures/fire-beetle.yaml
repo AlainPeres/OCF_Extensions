@@ -45,6 +45,22 @@ fields:
     - natural-attacks.bite-2d8
   attackCounts:
     - 1
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 6
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1d6+6, DC 17
 effects:
   - target: skills.fly.bonus
     op: add

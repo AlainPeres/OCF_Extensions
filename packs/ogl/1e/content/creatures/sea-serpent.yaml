@@ -61,6 +61,31 @@ fields:
   attackCounts:
     - 1
     - 1
+  abilityKinds:
+    - constrict
+    - swallow-whole
+  abilityCounts:
+    - 3
+    - 4
+  abilitySides:
+    - 6
+    - 8
+  abilityBonuses:
+    - 18
+    - 18
+  abilityDcs:
+    - 0
+    - 0
+  abilitySaves:
+    - none
+    - none
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - 3d6+18
+    - '4d8+18 bludgeoning damage Environment: any ocean Organization: solitary Shadow Treasure: none
+      Capsize (Ex'
 effects:
   - target: ac.armor
     op: add

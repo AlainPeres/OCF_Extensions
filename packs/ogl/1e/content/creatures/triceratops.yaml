@@ -54,3 +54,27 @@ fields:
     - natural-attacks.gore-2d10
   attackCounts:
     - 1
+  abilityKinds:
+    - trample
+    - powerful-charge
+  abilityCounts:
+    - 1
+    - 4
+  abilitySides:
+    - 8
+    - 10
+  abilityBonuses:
+    - 12
+    - 16
+  abilityDcs:
+    - 25
+    - 0
+  abilitySaves:
+    - ref
+    - none
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - 1d8+12, DC 25
+    - gore, 4d10+16

@@ -61,6 +61,31 @@ fields:
     - 1
     - 2
     - 1
+  regeneration: 10
+  abilityKinds:
+    - constrict
+    - breath
+  abilityCounts:
+    - 2
+    - 0
+  abilitySides:
+    - 6
+    - 0
+  abilityBonuses:
+    - 18
+    - 0
+  abilityDcs:
+    - 0
+    - 0
+  abilitySaves:
+    - none
+    - ref
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - tail, 2d6+18
+    - Su
 effects:
   - target: skills.swim.bonus
     op: add

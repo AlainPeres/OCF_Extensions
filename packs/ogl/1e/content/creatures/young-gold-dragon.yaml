@@ -72,6 +72,22 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 10
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 20
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 80-ft. cone, DC 20, 6d10 fire
 effects:
   - target: skills.perception.bonus
     op: add

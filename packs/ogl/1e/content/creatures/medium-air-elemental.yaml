@@ -60,6 +60,22 @@ fields:
     - natural-attacks.slam-1d8
   attackCounts:
     - 2
+  abilityKinds:
+    - whirlwind
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 18
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 18
 effects:
   - target: skills.acrobatics.bonus
     op: add

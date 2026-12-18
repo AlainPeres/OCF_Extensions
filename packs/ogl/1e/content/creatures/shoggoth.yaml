@@ -41,6 +41,7 @@ fields:
   ranksTotal: 0
   attacks: []
   attackCounts: []
+  fastHealing: 10
 effects:
   - target: saves.fort.total
     op: add

@@ -69,6 +69,38 @@ fields:
     - natural-attacks.tongue-3d6
   attackCounts:
     - 4
+  abilityKinds:
+    - breath
+    - swallow-whole
+    - poison
+  abilityCounts:
+    - 14
+    - 2
+    - 0
+  abilitySides:
+    - 10
+    - 6
+    - 0
+  abilityBonuses:
+    - 0
+    - 10
+    - 0
+  abilityDcs:
+    - 27
+    - 0
+    - 19
+  abilitySaves:
+    - ref
+    - none
+    - fort
+  abilityEnergies:
+    - acid
+    - none
+    - none
+  abilityNotes:
+    - 50-ft. cone, 14d10 acid, Reflex DC 27 half, once every 1d4 rounds
+    - '2d6+10 plus 2d6 acid Spell-like abilities: (CL 20th'
+    - DC 19
 effects:
   - target: skills.knowledgeArcana.bonus
     op: add

@@ -49,6 +49,30 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+    - frightful-presence
+  abilityCounts:
+    - 12
+    - 0
+  abilitySides:
+    - 4
+    - 0
+  abilityBonuses:
+    - 0
+    - 0
+  abilityDcs:
+    - 21
+    - 17
+  abilitySaves:
+    - ref
+    - will
+  abilityEnergies:
+    - cold
+    - none
+  abilityNotes:
+    - 40-ft. cone, DC 21, 12d4 cold
+    - 180 ft., DC 17
 effects:
   - target: initiative.total
     op: add

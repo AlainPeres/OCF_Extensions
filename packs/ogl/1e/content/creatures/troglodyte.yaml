@@ -54,6 +54,22 @@ fields:
     - 1
     - 1
     - 1
+  abilityKinds:
+    - stench
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 13
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 30 ft., DC 13, 10 rounds
 effects:
   - target: proficiencies.weapons
     op: grant

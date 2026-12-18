@@ -60,6 +60,22 @@ fields:
     - natural-attacks.slam-1d4
   attackCounts:
     - 1
+  abilityKinds:
+    - burn
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 11
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 1d4, DC 11
 effects:
   - target: skills.acrobatics.bonus
     op: add

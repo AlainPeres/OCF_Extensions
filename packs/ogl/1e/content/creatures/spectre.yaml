@@ -56,6 +56,22 @@ fields:
     - natural-attacks.incorporeal-touch-1d8
   attackCounts:
     - 1
+  abilityKinds:
+    - energy-drain
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 16
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 levels, DC 16
 effects:
   - target: ac.dodge
     op: add

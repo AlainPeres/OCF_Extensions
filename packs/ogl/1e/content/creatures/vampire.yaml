@@ -75,6 +75,23 @@ fields:
     - natural-attacks.slam-1d4
   attackCounts:
     - 1
+  fastHealing: 5
+  abilityKinds:
+    - energy-drain
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 22
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 levels, DC 22
 effects:
   - target: ac.deflection
     op: add

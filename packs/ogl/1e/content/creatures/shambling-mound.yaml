@@ -54,3 +54,19 @@ fields:
     - natural-attacks.slam-2d6
   attackCounts:
     - 2
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 7
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2d6+7

@@ -55,6 +55,30 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - breath
+    - gaze
+  abilityCounts:
+    - 7
+    - 0
+  abilitySides:
+    - 6
+    - 0
+  abilityBonuses:
+    - 0
+    - 0
+  abilityDcs:
+    - 18
+    - 18
+  abilitySaves:
+    - ref
+    - fort
+  abilityEnergies:
+    - acid
+    - none
+  abilityNotes:
+    - 60-foot line of acid, 7d6 acid damage, Reflex DC 18 half
+    - DC 18, see Basilisk
 effects:
   - target: skills.stealth.bonus
     op: add

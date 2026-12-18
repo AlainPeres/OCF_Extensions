@@ -63,3 +63,19 @@ fields:
     - natural-attacks.slam-1d6-secondary
   attackCounts:
     - 1
+  abilityKinds:
+    - burn
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 14
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 1d6, DC 14

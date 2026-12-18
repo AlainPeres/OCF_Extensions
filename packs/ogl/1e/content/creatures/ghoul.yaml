@@ -54,3 +54,19 @@ fields:
     - natural-attacks.bite-1d6
   attackCounts:
     - 1
+  abilityKinds:
+    - paralysis
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 1
+  abilityDcs:
+    - 13
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1d4+1 rounds, DC 13, elves are immune to this effect

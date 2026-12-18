@@ -1264,6 +1264,18 @@ function describe(c) {
   };
   const statLines = [
     ['Aura', find('Aura', around(c.header, 700, headers), zone)],
+    // Fast healing or regeneration, on the hit points' line ("hp 63 (6d8+36); regeneration 5").
+    [
+      'Healing',
+      (() => {
+        const w = around(c.defense, 900, defenses);
+        return w
+          ? flat
+              .slice(w[0], w[1])
+              .match(/\b(fast healing \d+|regeneration \d+(?: \([^)]*\))?)/i)?.[1]
+          : undefined;
+      })(),
+    ],
     ['Defensive abilities', find('Defensive Abilities', around(c.defense, 900, defenses))],
     ['DR', find('DR', around(c.defense, 900, defenses))],
     ['Immune', find('Immune', around(c.defense, 900, defenses))],
@@ -1949,3 +1961,4 @@ if (argv.includes('--feat-labels')) {
     if (Math.abs(s.at - c.stats.at) < 6000)
       console.log('stats at', s.at - c.stats.at, creatures.find((x) => x.stats === s)?.name);
 }
+await import('./monsters-import.mjs');

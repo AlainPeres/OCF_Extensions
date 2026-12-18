@@ -499,6 +499,20 @@ actions:
           - { type: set, field: daily.wildShape.used, value: 0 }
           - { type: set, field: daily.ki.used, value: 0 }
           - { type: set, field: daily.stunningFist.used, value: 0 }
+          # An intelligent item's powers.
+          - type: setState
+            copies:
+              { type: magicItem, where: self.power1Used + self.power2Used + self.power3Used > 0 }
+            key: power1Used
+            value: 0
+          - type: setState
+            copies: { type: magicItem, where: self.power2Used > 0 }
+            key: power2Used
+            value: 0
+          - type: setState
+            copies: { type: magicItem, where: self.power3Used > 0 }
+            key: power3Used
+            value: 0
           - { type: set, field: rage.active, value: false }
           - { type: set, field: performance.courage, value: false }
           - { type: set, field: smite.active, value: false }

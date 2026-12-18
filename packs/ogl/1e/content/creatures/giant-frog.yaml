@@ -51,6 +51,23 @@ fields:
     - natural-attacks.bite-1d6
   attackCounts:
     - 1
+  abilityKinds:
+    - swallow-whole
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - '1d4 bludgeoning damage Environment: temperate or warm marshes and aquatic Organization:
+      solitary, pair, or army (3-8'
 effects:
   - target: skills.acrobatics.bonus
     op: add

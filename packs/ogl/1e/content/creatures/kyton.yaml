@@ -63,6 +63,7 @@ fields:
     - natural-attacks.chain-2d4
   attackCounts:
     - 4
+  regeneration: 2
 effects:
   - target: ac.armor
     op: add

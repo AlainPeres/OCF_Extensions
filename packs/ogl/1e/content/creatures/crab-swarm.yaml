@@ -45,6 +45,22 @@ fields:
   ranksTotal: 7
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - distraction
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 14
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 14
 effects:
   - target: skills.swim.bonus
     op: add

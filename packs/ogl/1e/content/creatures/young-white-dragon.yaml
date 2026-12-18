@@ -61,6 +61,22 @@ fields:
     - 1
     - 2
     - 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 16
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - cold
+  abilityNotes:
+    - 30-ft. cone, DC 16, 6d4 cold
 effects:
   - target: skills.swim.bonus
     op: add

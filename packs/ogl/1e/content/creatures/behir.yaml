@@ -54,6 +54,47 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  abilityKinds:
+    - constrict
+    - breath
+    - rake
+    - swallow-whole
+  abilityCounts:
+    - 2
+    - 7
+    - 1
+    - 2
+  abilitySides:
+    - 6
+    - 6
+    - 4
+    - 8
+  abilityBonuses:
+    - 9
+    - 0
+    - 6
+    - 9
+  abilityDcs:
+    - 0
+    - 20
+    - 0
+    - 0
+  abilitySaves:
+    - none
+    - ref
+    - none
+    - none
+  abilityEnergies:
+    - none
+    - electricity
+    - none
+    - none
+  abilityNotes:
+    - 2d6+9
+    - 20-foot line, 7d6 electricity damage, Reflex DC 20 for half
+    - 6 claws +14, 1d4+6
+    - '2d8+9 bludgeoning damage Environment: warm hills and deserts Organization: solitary or pair
+      Treasure: double Grab (Ex'
 effects:
   - target: skills.perception.bonus
     op: add

@@ -68,6 +68,7 @@ fields:
     - natural-attacks.talon-2d6
   attackCounts:
     - 2
+  regeneration: 10
 effects:
   - target: skills.fly.bonus
     op: add

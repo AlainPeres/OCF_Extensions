@@ -55,6 +55,22 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - rend
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 6
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 claws, 1d4+6
 effects:
   - target: skills.climb.bonus
     op: add

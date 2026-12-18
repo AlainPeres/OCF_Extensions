@@ -67,12 +67,13 @@ the creatures:
   cost of living); random height and weight; cursed items, artifacts and intelligent items
   (their powers from the tables); afflictions' onset; protection from alignments and fear;
   plant shape and elemental body IV; the granted powers of the domains, bloodlines and schools
-  (uses, attacks, dice, saves, resistances); the animal companion;
+  (uses, attacks, dice, saves, resistances); the animal companion and its picks; the monsters'
+  simple templates, added Hit Dice and CR, fast healing, regeneration, ferocity and special
+  attacks; an intelligent item's spell powers;
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
-Not yet modelled: more than one casting class a character; the granted powers with no number,
-Fated and the claws' dice; the animal companion's feats, skills and tricks, and the familiar as a
-creature of its own; the creatures' special abilities and spells (their text only), templates and
-monster advancement; a cursed item's or an artifact's effects, an intelligent item's spells;
-a magic trap's summoned monster; a universalist's opposition schools still picked; beyond 20th
-level, and what the game master decides at the table.
+Not yet modelled: more than one casting class a character; the granted powers with no number;
+the familiar as a creature of its own; the creatures' abilities without numbers and their spells
+(their text only), the acquired and inherited templates, class levels added to a creature; a
+cursed item's or an artifact's effects; a universalist's opposition schools still picked; beyond
+20th level, and what the game master decides at the table.

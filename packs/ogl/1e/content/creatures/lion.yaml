@@ -52,6 +52,30 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - breath
+    - rake
+  abilityCounts:
+    - 0
+    - 1
+  abilitySides:
+    - 0
+    - 4
+  abilityBonuses:
+    - 0
+    - 5
+  abilityDcs:
+    - 0
+    - 0
+  abilitySaves:
+    - ref
+    - none
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - Su
+    - 2 claws +7, 1d4+5
 effects:
   - target: skills.stealth.bonus
     op: add

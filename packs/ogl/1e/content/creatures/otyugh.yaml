@@ -52,3 +52,19 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 2
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - tentacle, 1d6+2

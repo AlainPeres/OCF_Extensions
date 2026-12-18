@@ -52,6 +52,22 @@ fields:
   attackCounts:
     - 1
     - 4
+  abilityKinds:
+    - rend
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 6
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 4 claws, 1d4+6
 effects:
   - target: cmb.total
     op: add

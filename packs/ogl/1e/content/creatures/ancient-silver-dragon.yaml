@@ -83,3 +83,27 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+    - frightful-presence
+  abilityCounts:
+    - 20
+    - 0
+  abilitySides:
+    - 8
+    - 0
+  abilityBonuses:
+    - 0
+    - 0
+  abilityDcs:
+    - 29
+    - 29
+  abilitySaves:
+    - ref
+    - will
+  abilityEnergies:
+    - cold
+    - none
+  abilityNotes:
+    - 60-ft. cone, DC 29, 20d8 cold
+    - 300 ft., DC 29

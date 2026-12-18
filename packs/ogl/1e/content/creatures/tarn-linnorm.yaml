@@ -68,6 +68,23 @@ fields:
     - 2
     - 2
     - 1
+  regeneration: 15
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 3
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 24
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - tail, 3d6+24
 effects:
   - target: skills.perception.bonus
     op: add

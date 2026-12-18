@@ -81,6 +81,7 @@ fields:
     - 1
     - 2
     - 1
+  regeneration: 5
 effects:
   - target: proficiencies.weapons
     op: grant

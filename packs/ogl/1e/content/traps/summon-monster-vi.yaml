@@ -7,3 +7,5 @@ fields:
   disableDc: 31
   trigger: 'proximity'
   reset: 'none'
+  summons: 'creatures.large-air-elemental'
+  summonCount: 1

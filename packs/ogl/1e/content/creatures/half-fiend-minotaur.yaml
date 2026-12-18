@@ -62,6 +62,22 @@ fields:
     - 1
     - 1
     - 1
+  abilityKinds:
+    - powerful-charge
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 9
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - gore +13, 2d6+9
 effects:
   - target: proficiencies.weapons
     op: grant

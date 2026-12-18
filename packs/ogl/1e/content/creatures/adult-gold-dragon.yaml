@@ -64,6 +64,22 @@ fields:
   ranksTotal: 140
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - frightful-presence
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 24
+  abilitySaves:
+    - will
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 180 ft., DC 24
 effects:
   - target: skills.perception.bonus
     op: add

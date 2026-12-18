@@ -58,6 +58,7 @@ fields:
   attackCounts:
     - 1
     - 1
+  ferocity: true
 effects:
   - target: proficiencies.weapons
     op: grant

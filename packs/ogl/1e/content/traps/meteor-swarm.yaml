@@ -17,3 +17,6 @@ fields:
   hasEffect: true
   effect: '6d6'
   energy: 'fire'
+  hitSaveBonus: -4
+  hasOther: true
+  other: '18d6'

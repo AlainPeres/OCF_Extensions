@@ -70,6 +70,22 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - stench
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 24
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 24, 10 rounds
 effects:
   - target: skills.climb.bonus
     op: add

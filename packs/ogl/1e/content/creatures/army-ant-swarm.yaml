@@ -46,6 +46,22 @@ fields:
   ranksTotal: 15
   attacks: []
   attackCounts: []
+  abilityKinds:
+    - distraction
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 15
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 15
 effects:
   - target: skills.climb.bonus
     op: add

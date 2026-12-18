@@ -6,6 +6,10 @@
 # - wild-shape: a daily use (class-features.yaml) for a polymorph form (buffs.yaml) of the
 #   druid's level: beast shape I at 4th, II and elemental body I at 6th, beast shape III's
 #   animals and elemental body II at 8th, elemental body III at 10th; for an hour a druid level.
+families:
+  companionSkill:
+    [acrobatics, climb, escapeArtist, fly, intimidate, perception, stealth, survival, swim]
+
 fields:
   familiar.kind:
     type: enum
@@ -168,6 +172,35 @@ fields:
   companion.devotion: { type: boolean, formula: companion.level >= 6 }
   companion.multiattack: { type: boolean, formula: companion.level >= 9 }
   companion.improvedEvasion: { type: boolean, formula: companion.level >= 15 }
+  # What the player picks for it: its feats, its skill ranks (an animal's skills), its tricks
+  # (Handle Animal: 3 for each point of Intelligence, plus its bonus tricks).
+  companion.featList: { type: set, of: feat, input: true, default: [] }
+  'companion.ranks.{companionSkill}': { type: integer, input: true, default: 0, min: 0, max: 20 }
+  companion.trickList:
+    type: set
+    of: string
+    input: true
+    default: []
+  companion.ranksSpent:
+    {
+      type: integer,
+      formula: 'companion.ranks.acrobatics + companion.ranks.climb + companion.ranks.escapeArtist + companion.ranks.fly + companion.ranks.intimidate + companion.ranks.perception + companion.ranks.stealth + companion.ranks.survival + companion.ranks.swim',
+    }
+  companion.ranksTop:
+    {
+      type: integer,
+      formula: 'max(companion.ranks.acrobatics, companion.ranks.climb, companion.ranks.escapeArtist, companion.ranks.fly, companion.ranks.intimidate, companion.ranks.perception, companion.ranks.stealth, companion.ranks.survival, companion.ranks.swim)',
+    }
+  companion.tricksKnown: { type: integer, formula: '3 * companion.int + companion.tricks' }
+
+constraints:
+  # No more feats, skill ranks or tricks than it has; no more ranks in a skill than its Hit Dice.
+  - id: companion-feats
+    check: size(companion.featList) <= companion.feats
+  - id: companion-skill-ranks
+    check: companion.ranksSpent <= companion.skills && companion.ranksTop <= companion.hd
+  - id: companion-tricks
+    check: size(companion.trickList) <= companion.tricksKnown
 
 effects:
   - target: skills.perception.bonus

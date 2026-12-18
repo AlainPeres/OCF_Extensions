@@ -71,6 +71,22 @@ fields:
     - weapons.greatsword
   attackCounts:
     - 1
+  abilityKinds:
+    - poison
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 19
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 19
 effects:
   - target: proficiencies.weapons
     op: grant

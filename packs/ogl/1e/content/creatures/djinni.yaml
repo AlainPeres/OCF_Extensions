@@ -56,6 +56,22 @@ fields:
   attackCounts:
     - 2
     - 1
+  abilityKinds:
+    - whirlwind
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 4
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1/10 minutes, 10-50 ft. tall, 1d8+4 damage, DC 17
 effects:
   - target: proficiencies.weapons
     op: grant

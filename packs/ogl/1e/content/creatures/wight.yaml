@@ -54,6 +54,22 @@ fields:
     - natural-attacks.slam-1d4
   attackCounts:
     - 1
+  abilityKinds:
+    - energy-drain
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 14
+  abilitySaves:
+    - fort
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1 level, DC 14
 effects:
   - target: skills.stealth.bonus
     op: add

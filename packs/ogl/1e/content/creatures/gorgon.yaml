@@ -49,6 +49,30 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - trample
+    - breath
+  abilityCounts:
+    - 2
+    - 0
+  abilitySides:
+    - 8
+    - 0
+  abilityBonuses:
+    - 10
+    - 0
+  abilityDcs:
+    - 21
+    - 21
+  abilitySaves:
+    - ref
+    - fort
+  abilityEnergies:
+    - none
+    - none
+  abilityNotes:
+    - 2d8+10, DC 21
+    - 60-foot cone, turn to stone, Fortitude DC 21 negates
 effects:
   - target: skills.perception.bonus
     op: add

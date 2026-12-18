@@ -55,3 +55,19 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - rake
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 3
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 claws +7, 1d4+3

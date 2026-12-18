@@ -49,6 +49,22 @@ fields:
     - natural-attacks.tentacle-1d4
   attackCounts:
     - 2
+  abilityKinds:
+    - constrict
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 4
+  abilityBonuses:
+    - 3
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 1d4+3
 effects:
   - target: skills.climb.bonus
     op: add

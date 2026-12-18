@@ -59,6 +59,22 @@ fields:
     - natural-attacks.tail-3d6-secondary
   attackCounts:
     - 1
+  abilityKinds:
+    - trample
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 19
+  abilityDcs:
+    - 32
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2d6+19, DC 32
 effects:
   - target: skills.stealth.bonus
     op: add

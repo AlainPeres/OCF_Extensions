@@ -56,3 +56,19 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 18
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 80-ft. line, DC 18, 6d6 2nd (7/day

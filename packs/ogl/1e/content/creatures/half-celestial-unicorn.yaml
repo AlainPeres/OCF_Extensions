@@ -60,6 +60,22 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - powerful-charge
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 12
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - gore, 2d8+12
 effects:
   - target: skills.acrobatics.bonus
     op: add

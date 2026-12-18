@@ -66,6 +66,22 @@ fields:
     - natural-attacks.slam-2d8
   attackCounts:
     - 2
+  abilityKinds:
+    - whirlwind
+  abilityCounts:
+    - 0
+  abilitySides:
+    - 0
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 27
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - DC 27
 effects:
   - target: skills.fly.bonus
     op: add

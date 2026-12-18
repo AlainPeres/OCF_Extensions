@@ -57,3 +57,20 @@ fields:
   attackCounts:
     - 1
     - 1
+  abilityKinds:
+    - swallow-whole
+  abilityCounts:
+    - 4
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 18
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - '4d8+18 bludgeoning damage Environment: any underground Organization: solitary Treasure:
+      incidental Poison (Ex'

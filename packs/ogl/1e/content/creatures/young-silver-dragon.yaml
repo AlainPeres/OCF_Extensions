@@ -74,6 +74,30 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+    - frightful-presence
+  abilityCounts:
+    - 12
+    - 0
+  abilitySides:
+    - 8
+    - 0
+  abilityBonuses:
+    - 0
+    - 0
+  abilityDcs:
+    - 23
+    - 23
+  abilitySaves:
+    - ref
+    - will
+  abilityEnergies:
+    - cold
+    - none
+  abilityNotes:
+    - 50-ft. cone, DC 23, 12d8 cold
+    - 180 ft., DC 23
 effects:
   - target: skills.acrobatics.bonus
     op: add

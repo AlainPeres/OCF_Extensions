@@ -60,6 +60,22 @@ fields:
     - natural-attacks.slam-2d6
   attackCounts:
     - 2
+  abilityKinds:
+    - burn
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 17
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 2d6, DC 17
 effects:
   - target: skills.acrobatics.bonus
     op: add

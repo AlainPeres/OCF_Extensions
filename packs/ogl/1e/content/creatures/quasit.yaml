@@ -62,6 +62,7 @@ fields:
   attackCounts:
     - 2
     - 1
+  fastHealing: 2
 effects:
   - target: skills.fly.bonus
     op: add

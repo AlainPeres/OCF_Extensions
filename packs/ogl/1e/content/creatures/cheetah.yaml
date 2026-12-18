@@ -55,6 +55,22 @@ fields:
   attackCounts:
     - 1
     - 2
+  abilityKinds:
+    - rake
+  abilityCounts:
+    - 1
+  abilitySides:
+    - 3
+  abilityBonuses:
+    - 3
+  abilityDcs:
+    - 0
+  abilitySaves:
+    - none
+  abilityEnergies:
+    - none
+  abilityNotes:
+    - 2 claws +6, 1d3+3
 effects:
   - target: skills.climb.bonus
     op: add

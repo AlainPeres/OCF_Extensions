@@ -470,6 +470,12 @@
         listed: () => listCharacters(),
       };
 
+      const TEMPLATES = ['none', 'advanced', 'celestial', 'fiendish', 'giant', 'young'];
+      // A CR as the bestiary writes it (0.5: "1/2").
+      const crText = (cr) =>
+        ({ 0.125: '1/8', 0.166667: '1/6', 0.25: '1/4', 0.333333: '1/3', 0.5: '1/2' })[Number(cr)] ??
+        String(cr);
+
       function render(v) {
         state = v;
         renderFreeGear(v);
@@ -498,13 +504,37 @@
           const line = (label, text) =>
             text ? `<div><span class="muted">${label}</span> ${esc(text)}</div>` : '';
           $('identity').innerHTML =
-            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(creature.label)} · CR ${esc(cf.cr)} (${esc(cf.xp)} XP) · ${esc(String(cf.alignment).replace('-', ' '))} ${esc(cf.size)} ${esc(it.typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''} · ${classText}</span>` +
+            `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${esc(creature.label)} · CR ${esc(crText(f['creature.cr']?.value ?? cf.cr))} (${esc(f['creature.xp']?.value ?? cf.xp)} XP) · ${esc(String(cf.alignment).replace('-', ' '))} ${esc(String(f['creature.size']?.value ?? cf.size).toLowerCase())} ${esc(it.typeName ?? '')}${cf.subtypes?.length ? ` (${esc(cf.subtypes.join(', '))})` : ''} · ${classText}</span>` +
             line('Speed', cf.speeds) +
             line('Space, reach', `${cf.space ?? ''}, ${cf.reach ?? ''}`) +
             line('Senses', cf.senses) +
             line('Languages', cf.languages) +
+            // Its simple template, racial Hit Dice added, fast healing or regeneration, and its
+            // special attacks (a click: rolled, with the DC).
+            `<div><span class="muted">Template</span> <select data-template>${TEMPLATES.map((t) => `<option ${String(f['creature.template']?.value ?? 'None').toLowerCase() === t ? 'selected' : ''}>${t}</option>`).join('')}</select> <button class="small" data-advance>Add Hit Dice…</button>${Number(f['creature.addedHd']?.value) > 0 ? ` <span class="muted">+${esc(f['creature.addedHd'].value)} HD</span>` : ''}${Number(f['creature.fastHealing']?.value) > 0 ? ` · fast healing ${esc(f['creature.fastHealing'].value)}` : ''}${Number(f['creature.regeneration']?.value) > 0 ? ` · regeneration ${esc(f['creature.regeneration'].value)}` : ''}${Number(f['creature.fastHealing']?.value) > 0 || Number(f['creature.regeneration']?.value) > 0 ? ` <button class="small" data-turn>Start of turn</button>` : ''}${String(f['creature.ferocity']?.value) === 'true' ? ' · ferocity' : ''}</div>` +
+            ((cf.abilityKinds ?? []).length
+              ? `<div><span class="muted">Special attacks</span> ${cf.abilityKinds.map((k, i) => `<button class="small" data-cab="${i}" title="${esc(cf.abilityNotes?.[i] ?? '')}">${esc(k.replace(/-/g, ' '))}</button>`).join(' ')}</div>`
+              : '') +
             // Its description (its stat block's text, ecology, special abilities), on demand.
             `<details id="creatureDesc" data-item="${esc(creature.item)}"><summary>Description</summary><div class="desc muted">…</div></details>`;
+          $('identity').querySelector('[data-template]').onchange = (e) =>
+            setField('creature.template', e.target.value);
+          $('identity').querySelector('[data-advance]').onclick = () => {
+            const hd = Number(prompt('Racial Hit Dice to add', '1'));
+            if (!hd) return;
+            const grow = Number(prompt('Size categories gained (0 to 4)', '0')) || 0;
+            run('advance-creature', { hitDice: hd, grow });
+          };
+          $('identity')
+            .querySelector('[data-turn]')
+            ?.addEventListener('click', () => run('creature-turn'));
+          $('identity')
+            .querySelectorAll('[data-cab]')
+            .forEach(
+              (b) =>
+                (b.onclick = () =>
+                  run('use-creature-ability', { which: Number(b.dataset.cab) }, creature.id)),
+            );
           const details = $('creatureDesc');
           details.ontoggle = async () => {
             if (!details.open || details.dataset.loaded) return;
@@ -945,19 +975,100 @@
                     ]
                       .filter((k) => String(cv(k)) === 'true')
                       .map((k) => `; ${k}`)
-                      .join('')}</p>`
+                      .join('')}</p>${companionPicks(v)}`
                   : '</p>'
               }`
             : '';
         $('companion')
           .querySelectorAll('[data-companion]')
           .forEach((sel) => (sel.onchange = () => setField('companion.animal', sel.value)));
+        // Its picks: feats (a list), ranks by skill, tricks.
+        const craw = (k) => v.character.values?.[`ogl-1e:companion.${k}`];
+        $('companion')
+          .querySelectorAll('[data-crank]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                setField(
+                  `companion.ranks.${el.dataset.crank}`,
+                  Math.max(0, Number(el.value) || 0),
+                )),
+          );
+        $('companion')
+          .querySelectorAll('[data-ctrick]')
+          .forEach(
+            (el) =>
+              (el.onchange = () => {
+                const set = new Set(craw('trickList') ?? []);
+                if (el.checked) set.add(el.dataset.ctrick);
+                else set.delete(el.dataset.ctrick);
+                setField('companion.trickList', [...set]);
+              }),
+          );
+        $('companion')
+          .querySelector('[data-cfeat]')
+          ?.addEventListener('change', (e) => {
+            const set = new Set(craw('featList') ?? []);
+            if (e.target.value) set.add(e.target.value);
+            setField('companion.featList', [...set]);
+          });
+        $('companion')
+          .querySelectorAll('[data-cfeatoff]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                setField(
+                  'companion.featList',
+                  (craw('featList') ?? []).filter((x) => x !== b.dataset.cfeatoff),
+                )),
+          );
         $('feats').innerHTML =
           copiesOf(v, 'feat')
             .map((c) => `<a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>`)
             .join(', ') || '<span class="muted">None.</span>';
         bindDescriptions();
       }
+      // The companion's picks: its feats, its skill ranks, its tricks (rules/companions.yaml).
+      const C_SKILLS = [
+        'acrobatics',
+        'climb',
+        'escapeArtist',
+        'fly',
+        'intimidate',
+        'perception',
+        'stealth',
+        'survival',
+        'swim',
+      ];
+      const C_TRICKS = [
+        'attack',
+        'come',
+        'defend',
+        'down',
+        'fetch',
+        'guard',
+        'heel',
+        'perform',
+        'seek',
+        'stay',
+        'track',
+        'work',
+      ];
+      function companionPicks(v) {
+        const raw = (k) => v.character.values?.[`ogl-1e:companion.${k}`];
+        const f = fieldsOf(v);
+        const feats = raw('featList') ?? [];
+        const tricks = new Set(raw('trickList') ?? []);
+        const all = Object.entries(DATA.items)
+          .filter(([, it]) => it.type === 'feat')
+          .sort((a, b) => a[1].name.localeCompare(b[1].name));
+        return (
+          `<p>Feats (${feats.length}/${esc(f['companion.feats']?.value ?? 0)}): ${feats.map((id) => `${esc(DATA.items[id]?.name ?? id)} <button class="small" data-cfeatoff="${esc(id)}">×</button>`).join(', ')} <select data-cfeat><option value="">add…</option>${all.map(([id, it]) => `<option value="${esc(id)}">${esc(it.name)}</option>`).join('')}</select></p>` +
+          `<p>Skill ranks (${esc(f['companion.ranksSpent']?.value ?? 0)}/${esc(f['companion.skills']?.value ?? 0)}): ${C_SKILLS.map((k) => `<label class="inline">${k} <input type="number" min="0" style="width:3.5em" data-crank="${k}" value="${esc(raw(`ranks.${k}`) ?? 0)}"></label>`).join(' ')}</p>` +
+          `<p>Tricks (${tricks.size}/${esc(f['companion.tricksKnown']?.value ?? 0)}): ${C_TRICKS.map((t) => `<label class="inline"><input type="checkbox" data-ctrick="${t}" ${tricks.has(t) ? 'checked' : ''}> ${t}</label>`).join(' ')}</p>`
+        );
+      }
+
       // A feature's, feat's or spell's description, on click.
       function bindDescriptions() {
         document.querySelectorAll('[data-desc]').forEach(
@@ -1188,8 +1299,11 @@
           ['powersPrice', 'num', 'Other powers: price'],
           ['purpose', 'bool', 'Special purpose'],
           ['power1', POWERS, 'Power'],
+          ['power1Spell', 'text', 'its spell'],
           ['power2', POWERS, 'Power'],
+          ['power2Spell', 'text', 'its spell'],
           ['power3', POWERS, 'Power'],
+          ['power3Spell', 'text', 'its spell'],
           [
             'dedicated',
             [
@@ -1218,7 +1332,19 @@
           const smart = String(stateOf(c, 'intelligent')) === 'true';
           cell.insertAdjacentHTML(
             'beforeend',
-            `${it.cursed ? ' <span class="badge bad">cursed</span>' : ''}${it.artifact && it.artifact !== 'none' ? ` <span class="badge">${esc(it.artifact)} artifact</span>` : ''}${smart ? ` <span class="badge">Ego ${esc(comp.ego ?? '')}${String(comp.clash) === 'true' ? ', clashes' : ''}</span>` : ''} <button class="small" data-mind="${esc(c.id)}">Mind…</button>${smart ? ` <button class="small" data-act="item-conflict" data-entry="${esc(c.id)}">Conflict</button>` : ''}`,
+            `${it.cursed ? ' <span class="badge bad">cursed</span>' : ''}${it.artifact && it.artifact !== 'none' ? ` <span class="badge">${esc(it.artifact)} artifact</span>` : ''}${smart ? ` <span class="badge">Ego ${esc(comp.ego ?? '')}${String(comp.clash) === 'true' ? ', clashes' : ''}</span>` : ''} <button class="small" data-mind="${esc(c.id)}">Mind…</button>${
+              smart
+                ? ` <button class="small" data-act="item-conflict" data-entry="${esc(c.id)}">Conflict</button>${[
+                    1, 2, 3,
+                  ]
+                    .filter((n) => (stateOf(c, `power${n}`) ?? 'none') !== 'none')
+                    .map(
+                      (n) =>
+                        ` <button class="small" data-act="item-power" data-entry="${esc(c.id)}" data-slot="${n}">${esc(stateOf(c, `power${n}Spell`) || stateOf(c, `power${n}`))}</button>`,
+                    )
+                    .join('')}`
+                : ''
+            }`,
           );
           if (mindOpen !== c.id) continue;
           const input = ([k, kind, label]) => {
@@ -1228,7 +1354,9 @@
                 ? `<input type="checkbox" data-mindkey="${k}" ${String(cur) === 'true' ? 'checked' : ''}>`
                 : kind === 'num'
                   ? `<input type="number" style="width:4.5em" data-mindkey="${k}" value="${esc(cur ?? '')}">`
-                  : `<select data-mindkey="${k}">${kind.map((x) => `<option ${String(cur) === String(x) ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+                  : kind === 'text'
+                    ? `<input style="width:9em" data-mindkey="${k}" value="${esc(cur ?? '')}">`
+                    : `<select data-mindkey="${k}">${kind.map((x) => `<option ${String(cur) === String(x) ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
             return `<label class="inline">${esc(label)} ${el}</label>`;
           };
           cell
@@ -1272,6 +1400,13 @@
         $('gear')
           .querySelectorAll('[data-act="item-conflict"]')
           .forEach((b) => (b.onclick = () => run('item-conflict', {}, b.dataset.entry)));
+        $('gear')
+          .querySelectorAll('[data-act="item-power"]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                run('item-power', { slot: Number(b.dataset.slot) }, b.dataset.entry)),
+          );
         $('gear')
           .querySelectorAll('[data-spellfor]')
           .forEach(

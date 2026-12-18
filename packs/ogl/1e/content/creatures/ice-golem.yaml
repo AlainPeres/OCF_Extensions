@@ -45,3 +45,19 @@ fields:
     - natural-attacks.slam-1d6
   attackCounts:
     - 2
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 3
+  abilitySides:
+    - 6
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 13
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - cold
+  abilityNotes:
+    - 20-ft. cone, 3d6 cold damage, Reflex DC 13 half, usable once every 1d4 rounds

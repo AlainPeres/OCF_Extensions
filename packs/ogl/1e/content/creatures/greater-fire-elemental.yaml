@@ -67,6 +67,22 @@ fields:
     - natural-attacks.slam-2d8
   attackCounts:
     - 2
+  abilityKinds:
+    - burn
+  abilityCounts:
+    - 2
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 20
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - fire
+  abilityNotes:
+    - 2d8, DC 20
 effects:
   - target: skills.acrobatics.bonus
     op: add

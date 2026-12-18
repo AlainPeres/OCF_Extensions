@@ -69,3 +69,19 @@ fields:
     - 2
     - 2
     - 1
+  abilityKinds:
+    - breath
+  abilityCounts:
+    - 6
+  abilitySides:
+    - 8
+  abilityBonuses:
+    - 0
+  abilityDcs:
+    - 18
+  abilitySaves:
+    - ref
+  abilityEnergies:
+    - electricity
+  abilityNotes:
+    - 80-ft. line, DC 18, 6d8 electricity

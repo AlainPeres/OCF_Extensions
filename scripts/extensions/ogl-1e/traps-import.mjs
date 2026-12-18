@@ -231,7 +231,16 @@ const TRAPS = [
   [
     'summon-monster-vi',
     'Summon monster VI trap',
-    { ...magic, cr: 7, p: 31, d: 31, trigger: 'proximity', reset: 'none' },
+    // Summons 1 Large elemental (the air one: the SRD names none).
+    {
+      ...magic,
+      cr: 7,
+      p: 31,
+      d: 31,
+      trigger: 'proximity',
+      reset: 'none',
+      summons: 'large-air-elemental',
+    },
   ],
   [
     'camouflaged-spiked-pit',
@@ -468,6 +477,9 @@ const TRAPS = [
       saveDc: 23,
       effect: '6d6',
       energy: 'fire',
+      // A hit: −4 on the save against its fire; the 3 other meteors' 18d6 fire, a save of its own.
+      hitSave: -4,
+      other: '18d6',
     },
   ],
   [
@@ -527,6 +539,9 @@ for (const [id, name, t] of TRAPS) {
   if (t.leaveOne) f.leaveOne = true;
   if (t.drain) Object.assign(f, { hasDrain: true, drain: t.drain });
   if (t.rounds) f.rounds = t.rounds;
+  if (t.hitSave) f.hitSaveBonus = t.hitSave;
+  if (t.other) Object.assign(f, { hasOther: true, other: t.other });
+  if (t.summons) Object.assign(f, { summons: `creatures.${t.summons}`, summonCount: 1 });
   const body = Object.entries(f)
     .map(([k, v]) => `  ${k}: ${yamlValue(v)}`)
     .join('\n');
