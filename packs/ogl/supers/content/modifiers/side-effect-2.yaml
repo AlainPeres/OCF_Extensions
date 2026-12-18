@@ -1,0 +1,8 @@
+id: modifiers.side-effect-2
+type: template
+appliesTo:
+  type: effect
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 2

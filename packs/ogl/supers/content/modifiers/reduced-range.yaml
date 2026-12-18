@@ -1,0 +1,11 @@
+id: modifiers.reduced-range
+type: template
+appliesTo:
+  type: effect
+  where: item.range == 'ranged' || item.range == 'perception'
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 1
+  range:
+    formula: "prior.range == 'perception' ? 'ranged' : 'close'"

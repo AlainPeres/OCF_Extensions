@@ -1,0 +1,10 @@
+id: effects.shapeshift
+type: effect
+fields:
+  kind: general
+  action: move
+  range: personal
+  duration: sustained
+  costMin: 8
+  costMax: 8
+  sample: true

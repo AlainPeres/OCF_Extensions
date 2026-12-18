@@ -1,0 +1,11 @@
+id: effects.dazzle
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: ranged
+  duration: instant
+  resistance: fortitude-or-will
+  costMin: 2
+  costMax: 2
+  sample: true

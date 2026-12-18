@@ -1,0 +1,8 @@
+id: modifiers.sense-dependent
+type: template
+appliesTo:
+  type: effect
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 1

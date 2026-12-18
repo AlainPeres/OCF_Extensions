@@ -1,0 +1,9 @@
+id: effects.variable
+type: effect
+fields:
+  kind: general
+  action: standard
+  range: personal
+  duration: sustained
+  costMin: 7
+  costMax: 7

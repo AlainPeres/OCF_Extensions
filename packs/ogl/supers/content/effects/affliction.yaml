@@ -1,0 +1,9 @@
+id: effects.affliction
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: close
+  duration: instant
+  resistance: fortitude-or-will
+  costMin: 1

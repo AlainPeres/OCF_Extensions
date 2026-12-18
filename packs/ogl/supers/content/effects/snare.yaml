@@ -1,0 +1,11 @@
+id: effects.snare
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: ranged
+  duration: instant
+  resistance: dodge
+  costMin: 3
+  costMax: 3
+  sample: true

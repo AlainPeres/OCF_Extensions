@@ -1,0 +1,10 @@
+id: effects.duplication
+type: effect
+fields:
+  kind: control
+  action: standard
+  range: close
+  duration: sustained
+  costMin: 3
+  costMax: 3
+  sample: true

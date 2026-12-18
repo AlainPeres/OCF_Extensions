@@ -1,0 +1,8 @@
+id: effects.leaping
+type: effect
+fields:
+  kind: movement
+  action: free
+  range: personal
+  duration: instant
+  costMin: 1

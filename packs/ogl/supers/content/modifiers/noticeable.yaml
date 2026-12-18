@@ -1,0 +1,8 @@
+id: modifiers.noticeable
+type: template
+appliesTo:
+  type: effect
+tags:
+  - flaw
+fields:
+  flat: prior.flat - 1

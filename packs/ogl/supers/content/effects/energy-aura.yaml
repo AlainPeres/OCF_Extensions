@@ -1,0 +1,11 @@
+id: effects.energy-aura
+type: effect
+fields:
+  kind: attack
+  action: reaction
+  range: close
+  duration: instant
+  resistance: toughness
+  costMin: 4
+  costMax: 4
+  sample: true

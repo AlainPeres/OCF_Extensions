@@ -1,0 +1,6 @@
+id: modifiers.affects-only-objects
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra

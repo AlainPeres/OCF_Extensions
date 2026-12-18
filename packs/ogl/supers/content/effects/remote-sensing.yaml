@@ -1,0 +1,9 @@
+id: effects.remote-sensing
+type: effect
+fields:
+  kind: sensory
+  action: free
+  range: rank
+  duration: sustained
+  costMin: 1
+  costMax: 5

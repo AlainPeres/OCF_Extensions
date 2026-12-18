@@ -1,0 +1,34 @@
+id: effects.growth
+type: effect
+fields:
+  kind: general
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 2
+  costMax: 2
+effects:
+  - target: abilities.str.rank
+    op: add
+    value: self.ranks
+    when: self.active
+  - target: abilities.sta.rank
+    op: add
+    value: self.ranks
+    when: self.active
+  - target: skills.intimidation.total
+    op: add
+    value: floor(self.ranks / 2)
+    when: self.active
+  - target: skills.stealth.total
+    op: add
+    value: -self.ranks
+    when: self.active
+  - target: defenses.dodge
+    op: add
+    value: -floor((self.ranks + 1) / 2)
+    when: self.active
+  - target: defenses.parry
+    op: add
+    value: -floor((self.ranks + 1) / 2)
+    when: self.active

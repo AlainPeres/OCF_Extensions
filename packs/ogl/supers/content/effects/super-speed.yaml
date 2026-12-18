@@ -1,0 +1,10 @@
+id: effects.super-speed
+type: effect
+fields:
+  kind: general
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 3
+  costMax: 3
+  sample: true

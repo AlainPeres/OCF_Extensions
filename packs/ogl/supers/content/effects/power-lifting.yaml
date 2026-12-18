@@ -1,0 +1,9 @@
+id: effects.power-lifting
+type: effect
+fields:
+  kind: general
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 1
+  sample: true

@@ -1,0 +1,13 @@
+id: modifiers.inaccurate
+type: template
+appliesTo:
+  type: effect
+  where: item.kind == 'attack'
+tags:
+  - flaw
+state:
+  inaccurate:
+    type: integer
+    default: 1
+    min: 1
+    max: 20

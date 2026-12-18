@@ -1,0 +1,14 @@
+id: effects.force-field
+type: effect
+fields:
+  kind: defense
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 1
+  sample: true
+effects:
+  - target: defenses.toughness
+    op: add
+    value: self.ranks
+    when: self.active

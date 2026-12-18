@@ -1,0 +1,9 @@
+id: effects.immortality
+type: effect
+fields:
+  kind: defense
+  action: none
+  range: personal
+  duration: permanent
+  costMin: 2
+  costMax: 2

@@ -1,0 +1,153 @@
+# Powers (Powers, Effects, Modifiers): a power is a copy of an effect (or of a sample power, an
+# effect with its usual modifiers) at a number of ranks, named and described by the player. Its
+# extras and flaws are templates applied to the copy (content/modifiers/): their fixed costs in
+# the template fields, a cost the player sets in the template's state key. The cost is in
+# rules/power-costs.yaml, generated with the effects by scripts/extensions/ogl_supers/
+# powers-import.mjs.
+#
+# A sustained, continuous or concentration power is on or off (`active`); its numbers on the
+# sheet count only while on. A permanent one is always on.
+contentTypes:
+  effect:
+    copies: { perItem: 20 }
+    fields:
+      kind:
+        {
+          type: enum,
+          values: [attack, control, defense, general, movement, sensory],
+          required: true,
+        }
+      action: { type: enum, values: [standard, move, free, reaction, none], required: true }
+      range: { type: enum, values: [personal, close, ranged, perception, rank], required: true }
+      duration:
+        {
+          type: enum,
+          values: [instant, concentration, sustained, continuous, permanent],
+          required: true,
+        }
+      # The resistance check against it, if any.
+      resistance:
+        type: enum
+        values: [none, dodge, fortitude, toughness, will, fortitude-or-will, strength, awareness]
+        default: none
+      # Its cost per rank: a range for an effect whose cost depends on what it does (Environment
+      # 1–2, Illusion and Remote Sensing 1–5, Transform 2–5, Invisibility 4 or 8 points).
+      costMin: { type: integer, default: 1, min: 0 }
+      costMax: { type: integer, default: 1, min: 0 }
+      # The most ranks (0: no maximum).
+      maxRanks: { type: integer, default: 0, min: 0 }
+      # A sample power (Sample Powers), not a base effect.
+      sample: { type: boolean, default: false }
+    state:
+      # The power's ranks: an attack starts at the power level, any other at half.
+      ranks:
+        type: integer
+        default: "item.maxRanks == 1 ? 1 : item.kind == 'attack' ? power.level : max(1, floor(power.level / 2))"
+        min: 1
+      costPerRank: { type: integer, default: item.costMin, min: item.costMin, max: item.costMax }
+      # Other extras and flaws, per rank (an effect's own, a partial modifier's share), and flat
+      # points (a flat modifier's, a reduced trait's).
+      extras: { type: integer, default: 0, min: 0 }
+      flaws: { type: integer, default: 0, min: 0 }
+      flat: { type: integer, default: 0 }
+      active: { type: boolean, default: true }
+      # Its name and descriptors (Descriptors), and the array it belongs to (its primary power's
+      # name, for an Alternate Effect).
+      name: { type: string, default: '' }
+      descriptors: { type: string, default: '' }
+      array: { type: string, default: '' }
+    computed:
+      # The rank the power acts at: a Strength-based Damage adds Strength.
+      rank:
+        type: integer
+        formula: 'self.ranks + (has(self.strengthBased) && self.strengthBased ? abilities.str.rank : 0)'
+      # The resistance check's DC: Damage's rank + 15, any other's + 10.
+      dc:
+        type: integer
+        formula: "item.resistance == 'none' ? 0 : self.rank + (item.resistance == 'toughness' ? 15 : 10)"
+      # The attack check's bonus (an attack that isn't perception range): close or ranged, +2 a
+      # rank of Accurate, −2 a rank of Inaccurate.
+      attackBonus:
+        type: integer
+        formula: >-
+          item.kind != 'attack' || item.range == 'perception' || item.range == 'personal' ? 0
+            : (item.range == 'close' ? max(attack.close, attack.closeSkill) : max(attack.ranged, attack.rangedSkill))
+              + 2 * (has(self.accurate) ? self.accurate : 0) - 2 * (has(self.inaccurate) ? self.inaccurate : 0)
+
+    actions:
+      - use: toggle-power
+      - use: effect-check
+
+# The modifiers' costs, summed over the templates a power has.
+templateFields:
+  perRank: { type: integer, default: 0 }
+  flat: { type: integer, default: 0 }
+
+constraints:
+  # Attack and effect (Power Level): an attack power's bonus + its rank at most twice the power
+  # level.
+  - id: power-attack-limit
+    check: limits.powers == 0
+    data: { limit: 2 * power.level }
+  # A power's ranks: at most its maximum (Invisibility has one).
+  - id: power-ranks
+    check: "countCopies(copy.type == 'effect' && copy.fields.maxRanks > 0 && copy.state.ranks > copy.fields.maxRanks) == 0"
+    data: {}
+
+actions:
+  # A sustained, continuous or concentration power turned on or off (a free action).
+  - id: toggle-power
+    tags: [power]
+    available: "item.duration != 'permanent' && item.duration != 'instant'"
+    results: [on, off]
+    steps:
+      - id: toggle
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: active, value: '!self.active' }
+      - id: result
+        kind: outcome
+        result: "self.active ? 'off' : 'on'"
+
+  # An effect check (Effect Checks): d20 + the power's rank against a DC, graded as any check.
+  - id: effect-check
+    tags: [power, check]
+    params:
+      dc: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+      routine: { type: boolean, default: false }
+    results: [rolled, success, failure]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: self.rank
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: 'has(params.dc) ? params.dc : 0'
+              natural: 'params.routine ? 0 : steps.check.faces[0]'
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                flags.natural == 20
+                  ? (floor((steps.check.total - flags.dc) / 5) + 1 > 0
+                    ? floor((steps.check.total - flags.dc) / 5) + 2
+                    : flags.dc - steps.check.total <= 5 ? 1 : -floor((flags.dc - steps.check.total - 1) / 5))
+                  : steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1
+                  : -(floor((flags.dc - steps.check.total - 1) / 5) + 1)
+      - id: result
+        kind: outcome
+        result: "!has(params.dc) ? 'rolled' : flags.degree > 0 ? 'success' : 'failure'"
+        data:
+          total: steps.check.total
+          degree: 'has(params.dc) ? flags.degree : 0'

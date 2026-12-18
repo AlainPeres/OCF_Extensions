@@ -1,0 +1,13 @@
+id: effects.protection
+type: effect
+fields:
+  kind: defense
+  action: none
+  range: personal
+  duration: permanent
+  costMin: 1
+effects:
+  - target: defenses.toughness
+    op: add
+    value: self.ranks
+    when: self.active

@@ -1,0 +1,8 @@
+id: modifiers.affects-others
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra
+fields:
+  perRank: prior.perRank + 1

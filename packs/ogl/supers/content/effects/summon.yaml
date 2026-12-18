@@ -1,0 +1,9 @@
+id: effects.summon
+type: effect
+fields:
+  kind: control
+  action: standard
+  range: close
+  duration: sustained
+  costMin: 2
+  costMax: 2

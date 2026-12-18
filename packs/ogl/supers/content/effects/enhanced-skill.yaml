@@ -1,0 +1,36 @@
+id: effects.enhanced-skill
+type: effect
+fields:
+  kind: general
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 0
+  costMax: 0
+state:
+  skill:
+    type: enum
+    values:
+      - acrobatics
+      - athletics
+      - close-combat
+      - deception
+      - expertise
+      - insight
+      - intimidation
+      - investigation
+      - perception
+      - persuasion
+      - ranged-combat
+      - sleight-of-hand
+      - stealth
+      - technology
+      - treatment
+      - vehicles
+    default: perception
+effects:
+  - target:
+      formula: "'skills.' + (self.skill == 'close-combat' ? 'closeCombat' : self.skill == 'ranged-combat' ? 'rangedCombat' : self.skill == 'sleight-of-hand' ? 'sleightOfHand' : self.skill) + '.total'"
+    op: add
+    value: self.ranks
+    when: self.active

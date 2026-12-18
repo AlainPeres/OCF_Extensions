@@ -1,0 +1,9 @@
+id: effects.healing
+type: effect
+fields:
+  kind: general
+  action: standard
+  range: close
+  duration: instant
+  costMin: 2
+  costMax: 2

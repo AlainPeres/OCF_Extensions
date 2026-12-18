@@ -1,0 +1,11 @@
+id: modifiers.increased-range
+type: template
+appliesTo:
+  type: effect
+  where: item.range == 'close' || item.range == 'ranged'
+tags:
+  - extra
+fields:
+  perRank: prior.perRank + 1
+  range:
+    formula: "prior.range == 'close' ? 'ranged' : 'perception'"

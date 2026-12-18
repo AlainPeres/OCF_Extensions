@@ -1,0 +1,9 @@
+id: effects.nullify
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: ranged
+  duration: instant
+  resistance: will
+  costMin: 1

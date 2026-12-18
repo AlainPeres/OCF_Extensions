@@ -1,0 +1,11 @@
+id: effects.element-control
+type: effect
+fields:
+  kind: control
+  action: standard
+  range: perception
+  duration: sustained
+  resistance: strength
+  costMin: 2
+  costMax: 2
+  sample: true

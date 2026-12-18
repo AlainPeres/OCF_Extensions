@@ -1,6 +1,6 @@
 # Character creation (Character Creation): the power level and its starting points, then the
-# abilities, defenses, skills and advantages bought with them. Powers come in a later lot: the
-# guided start leaves about a third of the points for them, the random one a tenth.
+# abilities, defenses, skills, powers and advantages bought with them. The guided start leaves
+# about a third of the points for the powers the player picks; the random one buys a few.
 creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-character, params: { random: true }, random: true }
@@ -66,6 +66,26 @@ actions:
         limit: max(0, 10 - field.value)
         random: params.random
         recommend: floor(power.level / 4)
+
+      # Powers (Powers): effects and sample powers, each at its usual ranks (an attack at the
+      # power level, another at half) and lowest cost, while the points last. The random start
+      # takes up to three at random; the guided one leaves them to the player, who names them,
+      # sets their ranks and adds extras and flaws on the sheet.
+      - id: powers
+        kind: choice
+        sheet: proposed
+        tags: [creation.powers]
+        random: params.random
+        repeat: { max: 'params.random ? 3 : 20' }
+        options:
+          content:
+            type: effect
+            where: >-
+              picks == 0 && points.remaining >= max(1, item.costMin * (item.maxRanks == 1 ? 1
+                : item.kind == 'attack' ? power.level : max(1, floor(power.level / 2))))
+        recommend: "params.random ? options[0] : '#done'"
+        changes:
+          - { type: addItem, entry: { item: picked.id } }
 
       # Advantages, 1 point a rank: the random start takes one a 15 points of the total, at
       # random; the guided one leaves them to the player.

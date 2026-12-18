@@ -6,13 +6,17 @@ tags:
   - combat
   - creation
   - creation.abilities
-  - creation.defenses
-  - creation.skills
   - creation.advantages
+  - creation.defenses
+  - creation.powers
+  - creation.skills
   - d20
   - defense
   - defense-ranks
+  - extra
+  - flaw
   - initiative
+  - power
   - resistance
   - skill
   - skill-ranks

@@ -1,0 +1,28 @@
+id: effects.enhanced-ability
+type: effect
+fields:
+  kind: general
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 2
+  costMax: 2
+state:
+  ability:
+    type: enum
+    values:
+      - str
+      - sta
+      - agl
+      - dex
+      - fgt
+      - int
+      - awe
+      - pre
+    default: str
+effects:
+  - target:
+      formula: "'abilities.' + self.ability + '.rank'"
+    op: add
+    value: self.ranks
+    when: self.active

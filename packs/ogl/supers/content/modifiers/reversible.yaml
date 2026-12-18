@@ -1,0 +1,8 @@
+id: modifiers.reversible
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra
+fields:
+  flat: prior.flat + 1

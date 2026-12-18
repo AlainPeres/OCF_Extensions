@@ -1,0 +1,10 @@
+id: effects.move-object
+type: effect
+fields:
+  kind: control
+  action: standard
+  range: ranged
+  duration: sustained
+  resistance: strength
+  costMin: 2
+  costMax: 2

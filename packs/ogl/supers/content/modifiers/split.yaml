@@ -1,0 +1,12 @@
+id: modifiers.split
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra
+state:
+  split:
+    type: integer
+    default: 1
+    min: 1
+    max: 20

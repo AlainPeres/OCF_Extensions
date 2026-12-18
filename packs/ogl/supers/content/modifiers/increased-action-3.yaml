@@ -1,0 +1,8 @@
+id: modifiers.increased-action-3
+type: template
+appliesTo:
+  type: effect
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 3

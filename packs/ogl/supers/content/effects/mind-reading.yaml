@@ -1,0 +1,10 @@
+id: effects.mind-reading
+type: effect
+fields:
+  kind: sensory
+  action: standard
+  range: perception
+  duration: sustained
+  resistance: will
+  costMin: 2
+  costMax: 2

@@ -1,0 +1,9 @@
+id: effects.communication
+type: effect
+fields:
+  kind: sensory
+  action: free
+  range: rank
+  duration: sustained
+  costMin: 4
+  costMax: 4

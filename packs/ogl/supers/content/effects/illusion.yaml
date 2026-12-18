@@ -1,0 +1,10 @@
+id: effects.illusion
+type: effect
+fields:
+  kind: control
+  action: standard
+  range: perception
+  duration: sustained
+  resistance: awareness
+  costMin: 1
+  costMax: 5

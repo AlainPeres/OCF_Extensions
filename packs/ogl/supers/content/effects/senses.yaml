@@ -1,0 +1,8 @@
+id: effects.senses
+type: effect
+fields:
+  kind: sensory
+  action: none
+  range: personal
+  duration: permanent
+  costMin: 1

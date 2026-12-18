@@ -1,0 +1,12 @@
+id: modifiers.removable
+type: template
+appliesTo:
+  type: effect
+tags:
+  - flaw
+state:
+  removable:
+    type: integer
+    default: 1
+    min: 1
+    max: 2

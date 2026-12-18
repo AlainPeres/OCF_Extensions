@@ -85,7 +85,7 @@ fields:
     formula: "sumCopies(copy.state.ranks, copy.type == 'advantage')"
   points.spent:
     type: integer
-    formula: points.abilities + points.defenses + points.skills + points.advantages
+    formula: points.abilities + points.defenses + points.skills + points.advantages + points.powers
   points.remaining: { type: integer, formula: points.total - points.spent }
 
   # Victory Points (Victory Points): 1 at the start of each session, earned in play.

@@ -1,0 +1,11 @@
+id: effects.invisibility
+type: effect
+fields:
+  kind: sensory
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 4
+  costMax: 8
+  sample: true
+  maxRanks: 1

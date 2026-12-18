@@ -1,0 +1,10 @@
+id: modifiers.sustained
+type: template
+appliesTo:
+  type: effect
+  where: item.duration == 'permanent'
+tags:
+  - extra
+fields:
+  duration:
+    formula: "'sustained'"

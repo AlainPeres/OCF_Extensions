@@ -6,7 +6,7 @@ Identity: this pack uses a generic name, and "Character Points" and "Victory Poi
 document itself does (`pack.yaml` and `LICENSE` hold the license, its section 15 and the Product
 Identity statement).
 
-The first lot holds the core of a hero:
+The first two lots hold the core of a hero and its powers:
 
 - the power level (6 to 15) and its starting points, 15 a level; points earned later;
 - 8 abilities from 0, 2 points a rank (down to −5, 2 points back a rank; an absent ability
@@ -16,12 +16,20 @@ The first lot holds the core of a hero:
 - 16 skills at 1 point for 2 ranks (Close Combat, Ranged Combat and Expertise with a free-text
   specialty), trained-only skills, Jack-of-All-Trades;
 - 74 advantages (their names, kind, ranks and maximum ranks), 1 point a rank;
-- the power level limits: skill modifiers, attack and effect, Dodge or Parry with Toughness,
-  Fortitude with Will, advantage ranks, and the points budget;
+- powers: 43 effects (Enhanced Trait split by the kind of trait) and 20 sample powers, with
+  their type, action, range, duration, resistance and cost per rank; 69 extras and flaws as
+  templates on a power; the power's cost (fractional costs below 1 a rank, flat modifiers,
+  Removable, Alternate Effects), its rank, resistance DC and attack bonus; Protection, Force
+  Field, Enhanced Trait, Growth and Shrinking on the sheet while on; a power turned on or off,
+  an effect check;
+- the power level limits: skill modifiers, attack and effect (attack powers included), Dodge or
+  Parry with Toughness, Fortitude with Will, advantage and power ranks, and the points budget;
 - checks: ability, skill, resistance, opposed and initiative, routine checks, degrees of success
   and failure (a natural 20 adds one);
-- creation, guided and random (`create-character`), Victory Points a session, points awarded.
+- creation, guided and random (`create-character`), with powers; Victory Points a session,
+  points awarded.
 
-Not yet modelled: powers, extras and flaws; combat, damage, conditions and extra effort;
-equipment, vehicles and headquarters; archetypes and NPCs; the advantages' effects beyond their
-numbers above.
+Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
+flat points), an Alternate Effect's cost against its primary's, Alternate Form; combat, damage,
+conditions and extra effort; equipment, vehicles and headquarters; archetypes and NPCs; the
+advantages' effects beyond their numbers above.

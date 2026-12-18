@@ -1,0 +1,8 @@
+id: effects.deflect
+type: effect
+fields:
+  kind: defense
+  action: standard
+  range: ranged
+  duration: instant
+  costMin: 1

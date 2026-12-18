@@ -1,0 +1,11 @@
+id: effects.sleep
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: ranged
+  duration: instant
+  resistance: fortitude
+  costMin: 2
+  costMax: 2
+  sample: true

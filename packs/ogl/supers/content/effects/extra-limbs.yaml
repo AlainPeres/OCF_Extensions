@@ -1,0 +1,8 @@
+id: effects.extra-limbs
+type: effect
+fields:
+  kind: general
+  action: none
+  range: personal
+  duration: permanent
+  costMin: 1

@@ -1,0 +1,9 @@
+id: effects.teleport
+type: effect
+fields:
+  kind: movement
+  action: move
+  range: rank
+  duration: instant
+  costMin: 2
+  costMax: 2

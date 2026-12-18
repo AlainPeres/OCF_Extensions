@@ -1,0 +1,8 @@
+id: effects.speed
+type: effect
+fields:
+  kind: movement
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 1

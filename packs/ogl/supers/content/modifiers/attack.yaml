@@ -1,0 +1,10 @@
+id: modifiers.attack
+type: template
+appliesTo:
+  type: effect
+  where: item.range == 'personal'
+tags:
+  - extra
+fields:
+  kind: attack
+  range: close

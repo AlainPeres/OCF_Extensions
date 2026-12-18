@@ -1,0 +1,11 @@
+id: effects.magic
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: ranged
+  duration: instant
+  resistance: toughness
+  costMin: 2
+  costMax: 2
+  sample: true

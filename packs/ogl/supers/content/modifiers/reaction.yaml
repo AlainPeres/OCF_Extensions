@@ -1,0 +1,10 @@
+id: modifiers.reaction
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra
+fields:
+  perRank: prior.perRank + 1
+  action:
+    formula: "'reaction'"

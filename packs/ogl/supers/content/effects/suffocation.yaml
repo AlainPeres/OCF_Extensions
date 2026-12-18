@@ -1,0 +1,11 @@
+id: effects.suffocation
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: ranged
+  duration: instant
+  resistance: fortitude
+  costMin: 4
+  costMax: 4
+  sample: true

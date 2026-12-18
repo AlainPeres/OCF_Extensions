@@ -1,0 +1,6 @@
+id: modifiers.alternate-resistance
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra

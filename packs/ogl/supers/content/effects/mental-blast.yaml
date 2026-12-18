@@ -1,0 +1,11 @@
+id: effects.mental-blast
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: perception
+  duration: instant
+  resistance: will
+  costMin: 4
+  costMax: 4
+  sample: true

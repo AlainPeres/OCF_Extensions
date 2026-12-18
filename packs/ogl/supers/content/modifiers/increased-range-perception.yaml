@@ -1,0 +1,11 @@
+id: modifiers.increased-range-perception
+type: template
+appliesTo:
+  type: effect
+  where: item.range == 'close'
+tags:
+  - extra
+fields:
+  perRank: prior.perRank + 2
+  range:
+    formula: "'perception'"

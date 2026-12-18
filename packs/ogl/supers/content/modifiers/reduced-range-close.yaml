@@ -1,0 +1,11 @@
+id: modifiers.reduced-range-close
+type: template
+appliesTo:
+  type: effect
+  where: item.range == 'perception'
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 2
+  range:
+    formula: "'close'"

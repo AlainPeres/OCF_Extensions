@@ -17,7 +17,7 @@ display:
         type: field
         where: >-
           item.id in [@power.level, @points.starting, @points.earned, @points.total, @points.abilities,
-            @points.defenses, @points.skills, @points.advantages, @points.spent, @points.remaining,
+            @points.defenses, @points.skills, @points.advantages, @points.powers, @points.spent, @points.remaining,
             @victory.points]
     - id: abilities
       kind: fields
@@ -45,6 +45,10 @@ display:
       kind: content
       priority: 5
       members: { type: advantage }
+    - id: powers
+      kind: content
+      priority: 6
+      members: { type: effect }
     - id: act-checks
       kind: actions
       priority: 20
@@ -53,6 +57,10 @@ display:
       kind: actions
       priority: 21
       members: { type: action, where: "'advancement' in item.tags" }
+    - id: act-powers
+      kind: actions
+      priority: 21
+      members: { type: action, where: "'power' in item.tags" }
     - id: act-creation
       kind: actions
       priority: 22
@@ -64,3 +72,7 @@ display:
     limits.skill: { hidden: true }
     limits.unarmed: { hidden: true }
     limits.advantageRanks: { hidden: true }
+    limits.powers: { hidden: true }
+    points.powersBase: { hidden: true }
+    points.powersAlternate: { hidden: true }
+    points.powersRemovable: { hidden: true }

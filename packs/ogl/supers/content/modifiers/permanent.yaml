@@ -1,0 +1,11 @@
+id: modifiers.permanent
+type: template
+appliesTo:
+  type: effect
+  where: item.duration == 'sustained' || item.duration == 'continuous'
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 1
+  duration:
+    formula: "'permanent'"

@@ -1,0 +1,13 @@
+id: effects.damage
+type: effect
+fields:
+  kind: attack
+  action: standard
+  range: close
+  duration: instant
+  resistance: toughness
+  costMin: 1
+state:
+  strengthBased:
+    type: boolean
+    default: false

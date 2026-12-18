@@ -1,0 +1,10 @@
+id: effects.energy-absorption
+type: effect
+fields:
+  kind: general
+  action: reaction
+  range: personal
+  duration: sustained
+  costMin: 1
+  costMax: 2
+  sample: true

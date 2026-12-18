@@ -1,0 +1,11 @@
+id: modifiers.increased-duration
+type: template
+appliesTo:
+  type: effect
+  where: item.duration == 'instant' || item.duration == 'sustained'
+tags:
+  - extra
+fields:
+  perRank: prior.perRank + 1
+  duration:
+    formula: "prior.duration == 'instant' ? 'concentration' : 'continuous'"

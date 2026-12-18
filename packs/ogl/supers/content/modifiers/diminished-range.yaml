@@ -1,0 +1,13 @@
+id: modifiers.diminished-range
+type: template
+appliesTo:
+  type: effect
+  where: item.range == 'ranged'
+tags:
+  - flaw
+state:
+  diminishedRange:
+    type: integer
+    default: 1
+    min: 1
+    max: 20

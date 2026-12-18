@@ -1,0 +1,11 @@
+id: modifiers.concentration
+type: template
+appliesTo:
+  type: effect
+  where: item.duration == 'sustained'
+tags:
+  - flaw
+fields:
+  perRank: prior.perRank - 1
+  duration:
+    formula: "'concentration'"

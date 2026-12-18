@@ -1,0 +1,6 @@
+id: modifiers.linked
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra

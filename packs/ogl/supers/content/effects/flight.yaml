@@ -1,0 +1,9 @@
+id: effects.flight
+type: effect
+fields:
+  kind: movement
+  action: free
+  range: personal
+  duration: sustained
+  costMin: 2
+  costMax: 2

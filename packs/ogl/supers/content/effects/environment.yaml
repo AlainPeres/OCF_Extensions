@@ -1,0 +1,9 @@
+id: effects.environment
+type: effect
+fields:
+  kind: control
+  action: standard
+  range: rank
+  duration: sustained
+  costMin: 1
+  costMax: 2

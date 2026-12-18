@@ -1,0 +1,12 @@
+id: modifiers.variable-descriptor
+type: template
+appliesTo:
+  type: effect
+tags:
+  - extra
+state:
+  variableDescriptor:
+    type: integer
+    default: 1
+    min: 1
+    max: 2

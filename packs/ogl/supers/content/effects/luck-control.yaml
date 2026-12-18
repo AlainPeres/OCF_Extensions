@@ -1,0 +1,9 @@
+id: effects.luck-control
+type: effect
+fields:
+  kind: control
+  action: reaction
+  range: perception
+  duration: instant
+  costMin: 3
+  costMax: 3
