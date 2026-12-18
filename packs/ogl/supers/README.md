@@ -34,7 +34,12 @@ characters:
   check (its cumulative penalty, dazed, staggered, incapacitated, dying, dead; minions) and the
   Affliction one (three conditions, ongoing effects shaken off); Recover, a minute of rest, the
   dying check; extra effort and its fatigue; Victory Points (improve a roll, recover, the others
-  noted);
+  noted); a vulnerable target (its defense halved) and a defenseless one (a finishing attack);
+- maneuvers: grab (restrained, bound, an improved hold), grabbed, escape and release; trip,
+  disarm and smash, with their counters; demoralize and feint; defend; aid and team attacks; a
+  slam; standing up and running; with Improved Grab, Grabbing Finesse, Fast Grab, Improved Hold,
+  Improved Trip, Improved Disarm, Improved Smash, Improved Defense, Teamwork, Taunt, Startle and
+  Agile Feint; speed ranks (ground, flight, swimming; hindered, running, extra effort);
 - equipment: 5 equipment points a rank of Equipment; 72 items of gear (general equipment,
   weapons, grenades and explosives, armor and shields), 32 vehicles, 17 headquarters and 42
   vehicle and headquarters features, with their costs, Alternate Equipment at 1 point; weapons
@@ -51,8 +56,7 @@ characters:
   listed, equipment is left to the Equipment advantage's points.
 
 Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
-flat points), an Alternate Effect's cost against its primary's, Alternate Form; grabs, trips,
-disarms and the other combat actions beyond the attack (resolved with the checks); the gear's
+flat points), an Alternate Effect's cost against its primary's, Alternate Form; delaying, readying and the initiative order (left to the table); the gear's
 and features' effects beyond their numbers, redlining, vehicle modifiers, chases; the
 archetypes' other options and the sample characters' gear; two sample characters (one with
 advantages outside the document, one with defenses beyond its power level); the advantages'

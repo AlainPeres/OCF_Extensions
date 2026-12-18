@@ -52,7 +52,7 @@ fields:
     type: boolean
     formula: >-
       conditions.vulnerable || conditions.blind || conditions.restrained || conditions.surprised
-        || combat.aiming || combat.grabbing
+        || combat.aiming || (combat.grabbing && !combat.grabSafe)
   status.stunned:
     type: boolean
     formula: >-
@@ -154,6 +154,7 @@ actions:
       aim: { type: boolean, default: false }
       charge: { type: boolean, default: false }
       targetProne: { type: boolean, default: false }
+      target: { type: enum, values: [normal, vulnerable, defenseless], default: normal }
       bonus: { type: integer, default: 0 }
     results: [hit, critical, miss, no-check]
     steps:
@@ -194,7 +195,12 @@ actions:
           - when: true
             flags:
               natural: 'params.routine ? 0 : steps.check.faces[0]'
-              dc: 10 + params.defense
+              # A vulnerable target's defense halved (rounded up), a defenseless one's 0 (a
+              # finishing attack: a hit at close range is a critical hit).
+              dc: >-
+                10 + (params.target == 'defenseless' ? 0
+                  : params.target == 'vulnerable' ? floor((params.defense + 1) / 2) : params.defense)
+              finishing: "params.target == 'defenseless' && !params.routine"
               shift: >-
                 params.maneuver == 'accurate' ? -params.trade
                   : params.maneuver == 'power' ? params.trade : 0
@@ -210,10 +216,12 @@ actions:
         kind: outcome
         result: >-
           flags.natural == 1 ? 'miss'
-            : flags.natural >= self.threat && steps.check.total >= flags.dc ? 'critical'
+            : (flags.natural >= self.threat || (flags.finishing && item.range == 'close'))
+              && steps.check.total >= flags.dc ? 'critical'
             : flags.natural == 20 || steps.check.total >= flags.dc ? 'hit' : 'miss'
         data:
           total: steps.check.total
+          degrees: 'steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1 : 0'
           dc: self.dc + flags.shift
           criticalDc: self.dc + flags.shift + 5
 
@@ -229,6 +237,7 @@ actions:
       aim: { type: boolean, default: false }
       charge: { type: boolean, default: false }
       targetProne: { type: boolean, default: false }
+      target: { type: enum, values: [normal, vulnerable, defenseless], default: normal }
       bonus: { type: integer, default: 0 }
     results: [hit, critical, miss]
     steps:
@@ -254,7 +263,12 @@ actions:
           - when: true
             flags:
               natural: 'params.routine ? 0 : steps.check.faces[0]'
-              dc: 10 + params.defense
+              # A vulnerable target's defense halved (rounded up), a defenseless one's 0 (a
+              # finishing attack: a hit at close range is a critical hit).
+              dc: >-
+                10 + (params.target == 'defenseless' ? 0
+                  : params.target == 'vulnerable' ? floor((params.defense + 1) / 2) : params.defense)
+              finishing: "params.target == 'defenseless' && !params.routine"
               rank: >-
                 abilities.str.rank + (params.maneuver == 'accurate' ? -params.trade
                   : params.maneuver == 'power' ? params.trade : 0)
@@ -270,10 +284,12 @@ actions:
         kind: outcome
         result: >-
           flags.natural == 1 ? 'miss'
-            : flags.natural >= attack.threat && steps.check.total >= flags.dc ? 'critical'
+            : (flags.natural >= attack.threat || flags.finishing) && steps.check.total >= flags.dc
+              ? 'critical'
             : flags.natural == 20 || steps.check.total >= flags.dc ? 'hit' : 'miss'
         data:
           total: steps.check.total
+          degrees: 'steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1 : 0'
           dc: flags.rank + 15
           criticalDc: flags.rank + 20
 
@@ -616,6 +632,8 @@ actions:
           - { type: set, field: effort.speed, value: 0 }
           - { type: set, field: combat.recovering, value: false }
           - { type: set, field: combat.defenseShift, value: 0 }
+          - { type: set, field: combat.defending, value: false }
+          - { type: set, field: movement.running, value: false }
       - id: result
         kind: outcome
         result: >-
@@ -635,6 +653,8 @@ actions:
           - { type: set, field: combat.defenseShift, value: 0 }
           - { type: set, field: combat.aiming, value: false }
           - { type: set, field: combat.grabbing, value: false }
+          - { type: set, field: combat.defending, value: false }
+          - { type: set, field: movement.running, value: false }
       - { id: result, kind: outcome, result: "'ended'" }
 
   # A Victory Point spent (Using Victory Points): improve a roll (a new d20, 1 to 10 counting 10

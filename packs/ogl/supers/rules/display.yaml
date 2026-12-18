@@ -59,7 +59,14 @@ display:
           item.id in [@defenses.dodgeActive, @defenses.parryActive, @defenses.dodgeClass,
             @defenses.parryClass, @attack.threat, @damage.penalty, @dying.failures,
             @combat.recovered, @combat.recovering, @combat.defenseShift, @combat.aiming,
-            @combat.grabbing, @effort.pending, @effort.strength, @effort.speed]
+            @combat.grabbing, @combat.defending, @movement.running, @effort.pending,
+            @effort.strength, @effort.speed]
+    - id: speed
+      kind: fields
+      priority: 7
+      members:
+        type: field
+        where: item.id in [@speed.ground, @speed.flight, @speed.swimming]
     - id: conditions
       kind: fields
       priority: 8
@@ -112,6 +119,10 @@ display:
           type: action,
           where: "'combat' in item.tags || 'recovery' in item.tags || 'victory' in item.tags",
         }
+    - id: act-maneuvers
+      kind: actions
+      priority: 20
+      members: { type: action, where: "'maneuver' in item.tags" }
     - id: act-creation
       kind: actions
       priority: 22
@@ -128,6 +139,9 @@ display:
     'abilities.{ability}.absent': { groups: [abilities] }
     'skills.{skill}.ability': { hidden: true }
     'skills.{skill}.trainedOnly': { hidden: true }
+    speed.adjust: { hidden: true }
+    speed.best: { hidden: true }
+    combat.grabSafe: { hidden: true }
     limits.skill: { hidden: true }
     limits.unarmed: { hidden: true }
     limits.advantageRanks: { hidden: true }

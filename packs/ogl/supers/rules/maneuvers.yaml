@@ -1,0 +1,620 @@
+# Combat actions and speed (Action & Adventure: Actions, Maneuvers; the movement effects): the
+# hero's speed ranks; grabbing and escaping, tripping, disarming, smashing, demoralizing, feinting,
+# defending, aiding, a team attack, a slam, standing up and running; the advantages that change
+# them (Improved Grab, Improved Trip, Taunt, Teamwork…).
+#
+# The attack check of a maneuver is a close attack (the better of the close attack bonus and
+# Close Combat), or the bonus given; a natural 20 always hits, a natural 1 always misses. An
+# opposed check's degrees count from the opponent's result, as a DC.
+
+fields:
+  # Speed ranks: ground (rank 0 unless Speed is higher), flight (0: none), swimming (Swimming −2,
+  # or ground −2 with an Athletics check). Hindered: −1; extra effort and running: +1.
+  speed.adjust:
+    type: integer
+    formula: 'effort.speed + (movement.running ? 1 : 0) - (status.hindered ? 1 : 0)'
+  speed.ground:
+    type: integer
+    formula: >-
+      max(0, maxCopies(copy.state.ranks, copy.item == @effects.speed && copy.state.active))
+        + speed.adjust
+  speed.flight:
+    type: integer
+    formula: >-
+      countCopies(copy.item == @effects.flight && copy.state.active) == 0 ? 0
+        : maxCopies(copy.state.ranks, copy.item == @effects.flight && copy.state.active)
+          + speed.adjust
+  speed.swimming:
+    type: integer
+    formula: >-
+      countCopies(copy.item == @effects.swimming && copy.state.active) == 0 ? speed.ground - 2
+        : maxCopies(copy.state.ranks, copy.item == @effects.swimming && copy.state.active) - 2
+          + speed.adjust
+  # The best of them: a charge's or a slam's.
+  speed.best: { type: integer, formula: 'max(speed.ground, speed.flight)' }
+
+  # This round: running (+1 ground speed), defending (Defend), a feint's or demoralizing's mark
+  # on the target is on the target's sheet (vulnerable, impaired, disabled).
+  movement.running: { type: boolean, input: true, default: false }
+  combat.defending: { type: boolean, input: true, default: false }
+
+  # Grabbing someone: vulnerable and hindered, unless Improved Grab or Grabbing Finesse spares the
+  # vulnerability (combat.yaml counts combat.grabbing; this its exception).
+  combat.grabSafe:
+    type: boolean
+    formula: >-
+      countCopies(copy.item == @advantages.improved-grab
+        || copy.item == @advantages.grabbing-finesse) > 0
+
+actions:
+  # Grab: a close attack against the target's Parry; on a hit the target resists your Strength
+  # (Grabbing Finesse: Dexterity; or a grabbing effect's rank) with the better of its Strength and
+  # Dodge, DC rank + 10. One degree of failure: restrained; two or more: bound. Improving a hold
+  # adds the degrees; a target that resists escapes. Fast Grab: the unarmed hit was the attack.
+  - id: grab
+    tags: [maneuver]
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      targetResistance: { type: integer, default: 0 }
+      rank: { type: integer, optional: true }
+      held: { type: enum, values: [none, restrained], default: none }
+      afterUnarmedHit: { type: boolean, default: false }
+      attackBonus: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [miss, escaped, restrained, bound]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rank: >-
+                has(params.rank) ? params.rank
+                  : countCopies(copy.item == @advantages.grabbing-finesse) > 0 ? abilities.dex.rank
+                  : abilities.str.rank
+              attackBonus: >-
+                has(params.attackBonus) ? params.attackBonus : max(attack.close, attack.closeSkill)
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        when: '!params.afterUnarmedHit'
+        parts:
+          - dice: 1d20
+          - value: flags.attackBonus
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: missed
+        kind: outcome
+        when: >-
+          !params.afterUnarmedHit && (steps.check.faces[0] == 1
+            || (steps.check.faces[0] != 20 && steps.check.total < 10 + params.defense))
+        result: "'miss'"
+        data:
+          total: steps.check.total
+      - id: resist
+        kind: roll
+        parts:
+          - dice: 1d20
+          - { value: params.targetResistance, when: params.targetResistance != 0 }
+      - id: degrees
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failures: >-
+                steps.resist.total >= flags.rank + 10 ? 0
+                  : floor((flags.rank + 10 - steps.resist.total - 1) / 5) + 1
+                    + (params.held == 'restrained' ? 1 : 0)
+      - id: hold
+        kind: changes
+        changes:
+          - { type: set, field: combat.grabbing, value: true, when: flags.failures > 0 }
+          - { type: set, field: combat.grabbing, value: false, when: flags.failures == 0 }
+      - id: result
+        kind: outcome
+        result: "flags.failures == 0 ? 'escaped' : flags.failures == 1 ? 'restrained' : 'bound'"
+        data:
+          resistance: steps.resist.total
+          dc: flags.rank + 10
+          degrees: flags.failures
+
+  # Letting go of a hold (a free action).
+  - id: release
+    tags: [maneuver]
+    available: combat.grabbing
+    results: [released]
+    steps:
+      - id: set
+        kind: changes
+        changes: [{ type: set, field: combat.grabbing, value: false }]
+      - { id: result, kind: outcome, result: "'released'" }
+
+  # Grabbed (the target's side): the better of Strength and Dodge against the grabber's rank + 10.
+  # One degree of failure: restrained (already restrained: bound); two or more: bound; a success
+  # breaks the hold.
+  - id: resist-grab
+    tags: [maneuver, resistance]
+    params:
+      rank: { type: integer, min: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [resisted, restrained, bound]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, resistance]
+        parts:
+          - dice: 1d20
+          - value: max(abilities.str.rank, defenses.dodge)
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: degrees
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failures: >-
+                steps.check.total >= params.rank + 10 ? 0
+                  : floor((params.rank + 10 - steps.check.total - 1) / 5) + 1
+                    + (conditions.restrained ? 1 : 0)
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: conditions.restrained, value: true, when: flags.failures == 1 }
+          - { type: set, field: conditions.restrained, value: false, when: flags.failures != 1 }
+          - { type: set, field: conditions.bound, value: true, when: flags.failures >= 2 }
+          - { type: set, field: conditions.bound, value: false, when: flags.failures == 0 }
+      - id: result
+        kind: outcome
+        result: "flags.failures == 0 ? 'resisted' : flags.failures == 1 ? 'restrained' : 'bound'"
+        data:
+          total: steps.check.total
+          dc: params.rank + 10
+
+  # Escape (a move action): the better of Athletics and Acrobatics against the routine check of
+  # the grabber's Strength or grab rank (10 + rank), −5 against Improved Hold.
+  - id: escape
+    tags: [maneuver]
+    available: conditions.restrained || conditions.bound
+    params:
+      rank: { type: integer, min: 0 }
+      improvedHold: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [escaped, held]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts:
+          - dice: 1d20
+          - value: max(skills.athletics.total, skills.acrobatics.total)
+          - { value: -5, when: params.improvedHold }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: free
+        kind: changes
+        when: steps.check.total >= params.rank + 10
+        changes:
+          - { type: set, field: conditions.restrained, value: false }
+          - { type: set, field: conditions.bound, value: false }
+      - id: result
+        kind: outcome
+        result: "steps.check.total >= params.rank + 10 ? 'escaped' : 'held'"
+        data:
+          total: steps.check.total
+          dc: params.rank + 10
+
+  # Trip: a close attack against Parry at −2 (none with Improved Trip); on a hit, an opposed check
+  # of the better of Acrobatics and Athletics against the defender's. Won: the defender is prone.
+  # Lost: the defender tries to trip you back (not against Improved Trip); lost again: you're prone.
+  - id: trip
+    tags: [maneuver]
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      opponent: { type: integer, default: 0 }
+      attackBonus: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [miss, tripped, failed, tripped-back]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              improved: countCopies(copy.item == @advantages.improved-trip) > 0
+              mine: max(skills.athletics.total, skills.acrobatics.total)
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - dice: 1d20
+          - value: 'has(params.attackBonus) ? params.attackBonus : max(attack.close, attack.closeSkill)'
+          - { value: -2, when: '!flags.improved' }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: missed
+        kind: outcome
+        when: >-
+          steps.check.faces[0] == 1
+            || (steps.check.faces[0] != 20 && steps.check.total < 10 + params.defense)
+        result: "'miss'"
+        data:
+          total: steps.check.total
+      - id: mine
+        kind: roll
+        parts: [{ dice: 1d20 }, { value: flags.mine }]
+      - id: theirs
+        kind: roll
+        parts: [{ dice: 1d20 }, { value: params.opponent, when: params.opponent != 0 }]
+      - id: won
+        kind: outcome
+        when: steps.mine.total > steps.theirs.total
+        result: "'tripped'"
+        data:
+          total: steps.mine.total
+          opponent: steps.theirs.total
+      # Their turn to trip you: their check against yours.
+      - id: back
+        kind: roll
+        when: '!flags.improved'
+        parts: [{ dice: 1d20 }, { value: params.opponent, when: params.opponent != 0 }]
+      - id: defend
+        kind: roll
+        when: '!flags.improved'
+        parts: [{ dice: 1d20 }, { value: flags.mine }]
+      - id: fall
+        kind: changes
+        when: '!flags.improved && steps.back.total > steps.defend.total'
+        changes: [{ type: set, field: conditions.prone, value: true }]
+      - id: result
+        kind: outcome
+        result: >-
+          !flags.improved && steps.back.total > steps.defend.total ? 'tripped-back' : 'failed'
+        data:
+          total: steps.mine.total
+          opponent: steps.theirs.total
+
+  # Disarm: an attack at −2 (ranged −5; none with Improved Disarm); on a hit, an opposed check of
+  # the attack's damage rank against the defender's Strength. Won: the item drops. Lost with a
+  # melee weapon (not with Improved Disarm): the defender tries to disarm you, their damage
+  # against your Strength.
+  - id: disarm
+    tags: [maneuver]
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      opponentStrength: { type: integer, default: 0 }
+      rank: { type: integer, optional: true }
+      ranged: { type: boolean, default: false }
+      meleeWeapon: { type: boolean, default: false }
+      opponentRank: { type: integer, default: 0 }
+      attackBonus: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [miss, disarmed, failed, disarmed-back]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              improved: countCopies(copy.item == @advantages.improved-disarm) > 0
+              rank: 'has(params.rank) ? params.rank : abilities.str.rank'
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - dice: 1d20
+          - value: >-
+              has(params.attackBonus) ? params.attackBonus
+                : params.ranged ? attack.ranged : max(attack.close, attack.closeSkill)
+          - { value: -5, when: '!flags.improved && params.ranged' }
+          - { value: -2, when: '!flags.improved && !params.ranged' }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: missed
+        kind: outcome
+        when: >-
+          steps.check.faces[0] == 1
+            || (steps.check.faces[0] != 20 && steps.check.total < 10 + params.defense)
+        result: "'miss'"
+        data:
+          total: steps.check.total
+      - id: mine
+        kind: roll
+        parts: [{ dice: 1d20 }, { value: flags.rank }]
+      - id: theirs
+        kind: roll
+        parts:
+          [{ dice: 1d20 }, { value: params.opponentStrength, when: params.opponentStrength != 0 }]
+      - id: won
+        kind: outcome
+        when: steps.mine.total > steps.theirs.total
+        result: "'disarmed'"
+        data:
+          total: steps.mine.total
+          opponent: steps.theirs.total
+      - id: back
+        kind: roll
+        when: '!flags.improved && params.meleeWeapon'
+        parts: [{ dice: 1d20 }, { value: params.opponentRank, when: params.opponentRank != 0 }]
+      - id: hold
+        kind: roll
+        when: '!flags.improved && params.meleeWeapon'
+        parts: [{ dice: 1d20 }, { value: abilities.str.rank }]
+      - id: result
+        kind: outcome
+        result: >-
+          !flags.improved && params.meleeWeapon && steps.back.total > steps.hold.total
+            ? 'disarmed-back' : 'failed'
+        data:
+          total: steps.mine.total
+          opponent: steps.theirs.total
+
+  # Smash: an attack against the holder's defense, −5 against a held object (none with Improved
+  # Smash); a hit damages the object (Damage an object, equipment.yaml).
+  - id: smash
+    tags: [maneuver]
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      held: { type: boolean, default: true }
+      ranged: { type: boolean, default: false }
+      attackBonus: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [hit, miss]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - dice: 1d20
+          - value: >-
+              has(params.attackBonus) ? params.attackBonus
+                : params.ranged ? attack.ranged : max(attack.close, attack.closeSkill)
+          - value: -5
+            when: params.held && countCopies(copy.item == @advantages.improved-smash) == 0
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          steps.check.faces[0] == 1 ? 'miss'
+            : steps.check.faces[0] == 20 || steps.check.total >= 10 + params.defense ? 'hit' : 'miss'
+        data:
+          total: steps.check.total
+
+  # Demoralize: Intimidation (Taunt: Deception) against the better of the target's Insight and
+  # Will. A success: the target is impaired (−2) until the end of your next round; four degrees or
+  # more: disabled (−5).
+  - id: demoralize
+    tags: [maneuver]
+    params:
+      taunt: { type: boolean, default: false }
+      opponent: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [failed, impaired, disabled]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts:
+          - dice: 1d20
+          - value: >-
+              params.taunt && countCopies(copy.item == @advantages.taunt) > 0
+                ? skills.deception.total : skills.intimidation.total
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: opposition
+        kind: roll
+        parts: [{ dice: 1d20 }, { value: params.opponent, when: params.opponent != 0 }]
+      - id: degrees
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degrees: >-
+                steps.check.total > steps.opposition.total
+                  ? floor((steps.check.total - steps.opposition.total) / 5) + 1 : 0
+      - id: result
+        kind: outcome
+        result: "flags.degrees == 0 ? 'failed' : flags.degrees >= 4 ? 'disabled' : 'impaired'"
+        data:
+          total: steps.check.total
+          opponent: steps.opposition.total
+          degrees: flags.degrees
+
+  # Feint: Deception (Agile Feint: Acrobatics or the speed rank; Startle: Intimidation) against
+  # the better of the target's Deception and Insight. A success: the target is vulnerable against
+  # your next attack until the end of your next round (Set-Up: an ally's).
+  - id: feint
+    tags: [maneuver]
+    params:
+      with: { type: enum, values: [deception, agile, startle], default: deception }
+      opponent: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [failed, vulnerable]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts:
+          - dice: 1d20
+          - value: >-
+              params.with == 'agile' && countCopies(copy.item == @advantages.agile-feint) > 0
+                ? max(skills.acrobatics.total, speed.best)
+                : params.with == 'startle' && countCopies(copy.item == @advantages.startle) > 0
+                  ? skills.intimidation.total : skills.deception.total
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: opposition
+        kind: roll
+        parts: [{ dice: 1d20 }, { value: params.opponent, when: params.opponent != 0 }]
+      - id: result
+        kind: outcome
+        result: "steps.check.total > steps.opposition.total ? 'vulnerable' : 'failed'"
+        data:
+          total: steps.check.total
+          opponent: steps.opposition.total
+
+  # Defend (a standard action): until the start of the next turn, each attack on you is opposed
+  # by an active defense check (a roll of 10 or less counts 10 more; +2 with Improved Defense).
+  - id: defend
+    tags: [maneuver]
+    results: [defending]
+    steps:
+      - id: set
+        kind: changes
+        changes: [{ type: set, field: combat.defending, value: true }]
+      - { id: result, kind: outcome, result: "'defending'" }
+  - id: defend-roll
+    tags: [maneuver]
+    available: combat.defending
+    params:
+      defense: { type: enum, values: [dodge, parry], default: parry }
+      attack: { type: integer, min: 0 }
+    results: [hit, missed]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check]
+        parts:
+          - dice: 1d20
+          - value: "params.defense == 'dodge' ? defenses.dodgeActive : defenses.parryActive"
+          - { value: 2, when: countCopies(copy.item == @advantages.improved-defense) > 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              total: 'steps.check.total + (steps.check.faces[0] <= 10 ? 10 : 0)'
+      - id: result
+        kind: outcome
+        result: "params.attack >= flags.total ? 'hit' : 'missed'"
+        data:
+          defense: flags.total
+
+  # Aid (a standard action): an attack check against DC 10 (+5 with Teamwork). A success: the ally
+  # gets +2 on an attack against the opponent or to defense against it, until the end of their
+  # next turn; three degrees or more: +5.
+  - id: aid
+    tags: [maneuver]
+    params:
+      ranged: { type: boolean, default: false }
+      attackBonus: { type: integer, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [failed, aided]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - dice: 1d20
+          - value: >-
+              has(params.attackBonus) ? params.attackBonus
+                : params.ranged ? attack.ranged : max(attack.close, attack.closeSkill)
+          - { value: 5, when: countCopies(copy.item == @advantages.teamwork) > 0 }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: degrees
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degrees: 'steps.check.total >= 10 ? floor((steps.check.total - 10) / 5) + 1 : 0'
+      - id: result
+        kind: outcome
+        result: "flags.degrees == 0 ? 'failed' : 'aided'"
+        data:
+          total: steps.check.total
+          allyBonus: 'flags.degrees >= 3 ? 5 : flags.degrees > 0 ? 2 : 0'
+
+  # A team attack: the main attack (the largest rank among those that hit) gets +2 to its rank
+  # for one degree of success among the others, +5 for three or more. The others' degrees: an
+  # attack's outcome, or one for an effect with no attack check.
+  - id: team-attack
+    tags: [maneuver]
+    params:
+      rank: { type: integer, min: 0 }
+      degrees: { type: integer, default: 0, min: 0 }
+    results: [combined]
+    steps:
+      - id: result
+        kind: outcome
+        result: "'combined'"
+        data:
+          rank: 'params.rank + (params.degrees >= 3 ? 5 : params.degrees > 0 ? 2 : 0)'
+          dc: 'params.rank + (params.degrees >= 3 ? 5 : params.degrees > 0 ? 2 : 0) + 15'
+
+  # A slam (a charge into the target): a close attack at −2; the damage rank the better of the
+  # speed rank and the unarmed damage + 1, +1 more after moving full speed. You resist half of
+  # it (Toughness against half the rank + 15).
+  - id: slam
+    tags: [maneuver]
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      speed: { type: integer, optional: true }
+      fullSpeed: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, critical, miss]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rank: >-
+                max(has(params.speed) ? params.speed : speed.best, damage.unarmed + 1)
+                  + (params.fullSpeed ? 1 : 0)
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - dice: 1d20
+          - value: max(attack.close, attack.closeSkill)
+          - value: -2
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          steps.check.faces[0] == 1 ? 'miss'
+            : steps.check.faces[0] >= attack.threat && steps.check.total >= 10 + params.defense
+              ? 'critical'
+            : steps.check.faces[0] == 20 || steps.check.total >= 10 + params.defense ? 'hit'
+            : 'miss'
+        data:
+          total: steps.check.total
+          rank: flags.rank
+          dc: flags.rank + 15
+          selfRank: floor(flags.rank / 2)
+
+  # Stand up: a move action; a free one with a DC 20 Acrobatics check, or with Instant Up.
+  - id: stand
+    tags: [maneuver]
+    available: conditions.prone
+    params:
+      free: { type: boolean, default: false }
+    results: [standing, still-prone]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        when: params.free && countCopies(copy.item == @advantages.instant-up) == 0
+        parts: [{ dice: 1d20 }, { value: skills.acrobatics.total }]
+      - id: up
+        kind: changes
+        when: >-
+          !params.free || countCopies(copy.item == @advantages.instant-up) > 0
+            || steps.check.total >= 20
+        changes: [{ type: set, field: conditions.prone, value: false }]
+      - id: result
+        kind: outcome
+        result: >-
+          !params.free || countCopies(copy.item == @advantages.instant-up) > 0
+            || steps.check.total >= 20 ? 'standing' : 'still-prone'
+
+  # Run: a DC 15 Athletics check (a free action); a success: +1 ground speed for the round.
+  - id: run
+    tags: [maneuver]
+    results: [running, failed]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts: [{ dice: 1d20 }, { value: skills.athletics.total }]
+      - id: fast
+        kind: changes
+        when: steps.check.total >= 15
+        changes: [{ type: set, field: movement.running, value: true }]
+      - id: result
+        kind: outcome
+        result: "steps.check.total >= 15 ? 'running' : 'failed'"
+        data:
+          total: steps.check.total

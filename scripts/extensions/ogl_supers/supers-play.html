@@ -309,6 +309,14 @@
             <label class="inline"><input type="checkbox" id="aAim" /> aimed</label>
             <label class="inline"><input type="checkbox" id="aCharge" /> charge</label>
             <label class="inline"><input type="checkbox" id="aProne" /> target prone</label>
+            <label class="inline"
+              >Target
+              <select id="aTarget">
+                <option value="normal">normal</option>
+                <option value="vulnerable">vulnerable (defense halved)</option>
+                <option value="defenseless">defenseless (finishing)</option>
+              </select></label
+            >
             <label class="inline"><input type="checkbox" id="aRoutine" /> routine</label>
           </div>
           <table id="attacks"></table>
@@ -564,6 +572,14 @@
           ...(Number(f['damage.penalty']?.value) > 0
             ? [`<span class="badge bad">Damage −${esc(f['damage.penalty'].value)}</span>`]
             : []),
+          ...[
+            ['combat.grabbing', 'Grabbing'],
+            ['combat.defending', 'Defending'],
+            ['movement.running', 'Running (+1 speed)'],
+            ['combat.aiming', 'Aiming'],
+          ]
+            .filter(([k]) => String(f[k]?.value) === 'true')
+            .map(([, l]) => `<span class="badge">${l}</span>`),
           ...(String(f['effort.pending']?.value) === 'true'
             ? ['<span class="badge">Extra effort: fatigue at the start of the turn</span>']
             : []),
@@ -586,6 +602,10 @@
           stat('Initiative', val('initiative')),
           stat('Close / ranged', `${val('attack.close')} / ${val('attack.ranged')}`),
           stat('Unarmed damage', val('damage.unarmed')),
+          stat(
+            'Speed (ground / flight / swim)',
+            `${val('speed.ground')} / ${Number(f['speed.flight']?.value) > 0 ? f['speed.flight'].value : '—'} / ${val('speed.swimming')}`,
+          ),
           stat('Victory Points', val('victory.points')),
         ].join('');
         $('defenses')
@@ -659,6 +679,7 @@
         aim: $('aAim').checked,
         charge: $('aCharge').checked,
         targetProne: $('aProne').checked,
+        target: $('aTarget').value,
         routine: $('aRoutine').checked,
         bonus: num('aBonus') ?? 0,
       });
