@@ -332,6 +332,10 @@
             <label class="inline"
               ><input type="checkbox" id="aMulti" /> Multiattack, single target</label
             >
+            <label class="inline"
+              >Multiattack targets
+              <input type="number" id="aTargets" min="1" value="1" style="width: 3em"
+            /></label>
           </div>
           <table id="attacks"></table>
           <h3>Hit</h3>
@@ -340,6 +344,14 @@
             <label class="inline"><input type="checkbox" id="dCrit" /> critical</label>
             <label class="inline"><input type="checkbox" id="dBallistic" /> ballistic</label>
             <label class="inline"><input type="checkbox" id="dMinion" /> minion</label>
+            <label class="inline"
+              >Multiattack DC +
+              <input type="number" id="dIncrease" min="0" value="0" style="width: 3em"
+            /></label>
+            <label class="inline"
+              >Penetrating
+              <input type="number" id="dPenetrating" min="0" value="0" style="width: 3em"
+            /></label>
             <button id="btnResist" class="primary">Resist damage</button>
           </div>
           <div class="row">
@@ -700,6 +712,7 @@
               cover: $('aCover').value,
               concealment: $('aConceal').value,
               multiattack: $('aMulti').checked,
+              targets: Math.max(1, num('aTargets') ?? 1),
             }
           : {}),
         aim: $('aAim').checked,
@@ -1041,7 +1054,7 @@
                         })
                         .join(
                           ' ',
-                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label>` : ''}`
+                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label> <label class="inline">Penetrating <input type="number" min="0" style="width:3em" data-snum="devicePenetrating" data-entry="${esc(c.id)}" value="${esc(st.devicePenetrating ?? 0)}"></label>` : ''}`
                     : '';
                 const wear =
                   type === 'gear' &&
@@ -1288,6 +1301,8 @@
           critical: $('dCrit').checked,
           ballistic: $('dBallistic').checked,
           minion: $('dMinion').checked,
+          dcIncrease: Math.max(0, num('dIncrease') ?? 0),
+          penetrating: Math.max(0, num('dPenetrating') ?? 0),
           bonus: num('kBonus') ?? 0,
         });
       $('btnAffliction').onclick = () =>

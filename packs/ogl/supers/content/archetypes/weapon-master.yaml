@@ -137,5 +137,8 @@ fields:
   gearMultiattack:
     - 1
     - 1
+  gearPenetrating:
+    - 0
+    - 0
   points: 150
   adjustment: 3

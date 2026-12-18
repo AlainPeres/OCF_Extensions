@@ -159,6 +159,8 @@ actions:
       # Multiattack against a single target (Multiattack): the resistance DC +2 at two degrees
       # of success, +5 at three or more; for a Multiattack power or weapon.
       multiattack: { type: boolean, default: false }
+      # Multiattack against several targets: one check per target, each at −1 a target.
+      targets: { type: integer, default: 1, min: 1 }
       bonus: { type: integer, default: 0 }
     results: [hit, critical, miss, no-check]
     steps:
@@ -192,6 +194,11 @@ actions:
           - value: "item.range == 'close' ? 5 : -5"
             when: params.targetProne
           - { value: -5, when: "conditions.prone && item.range == 'close'" }
+          - value: -params.targets
+            when: >-
+              params.targets > 1 && ((has(item.multiattack) && item.multiattack)
+                || (has(self.deviceMultiattack) && self.deviceMultiattack)
+                || @modifiers.multiattack in self.templates)
           - { value: params.bonus, when: params.bonus != 0 }
       - id: grade
         kind: branch
@@ -250,6 +257,12 @@ actions:
           criticalDc: >-
             self.dc + flags.shift + 5
               + (params.multiattack && flags.canMulti ? (flags.degrees >= 3 ? 5 : flags.degrees == 2 ? 2 : 0) : 0)
+          # Its Multiattack DC increase and Penetrating ranks, for the target's resist-damage.
+          dcIncrease: >-
+            params.multiattack && flags.canMulti ? (flags.degrees >= 3 ? 5 : flags.degrees == 2 ? 2 : 0) : 0
+          penetrating: >-
+            has(self.penetrating) ? self.penetrating
+              : has(self.devicePenetrating) ? self.devicePenetrating : 0
           # A weapon's burst: the other targets in the area resist its rank (DC rank + 15), a
           # Dodge check (DC 10 + rank) halving it.
           burstDc: 'has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 15 : 0'
@@ -345,9 +358,21 @@ actions:
       minion: { type: boolean, default: false }
       # A ballistic attack: armor limited to ballistic attacks adds (equipment.yaml).
       ballistic: { type: boolean, default: false }
+      # The attack's Multiattack DC increase (dcIncrease), and its Penetrating ranks: against
+      # Impervious Toughness, damage of a rank up to half of it is ignored, unless Penetrating
+      # (then resisted at the Penetrating rank). A volley doesn't pierce Impervious.
+      dcIncrease: { type: integer, default: 0, min: 0 }
+      penetrating: { type: integer, default: 0, min: 0 }
       bonus: { type: integer, default: 0 }
-    results: [unhurt, bruised, dazed, staggered, incapacitated, dying, dead]
+    results: [unhurt, bruised, dazed, staggered, incapacitated, dying, dead, ignored]
     steps:
+      - id: impervious
+        kind: outcome
+        when: >-
+          defenses.impervious > 0 && params.rank <= floor((defenses.impervious + 1) / 2)
+            && params.penetrating == 0
+        result: "'ignored'"
+        data: { impervious: defenses.impervious }
       - id: check
         kind: roll
         tags: [d20, check, resistance]
@@ -363,7 +388,10 @@ actions:
         cases:
           - when: true
             flags:
-              dc: 'params.rank + 15 + (params.critical ? 5 : 0)'
+              dc: >-
+                (defenses.impervious > 0 && params.rank <= floor((defenses.impervious + 1) / 2)
+                  ? min(params.rank, params.penetrating) : params.rank)
+                  + 15 + (params.critical ? 5 : 0) + params.dcIncrease
               natural: steps.check.faces[0]
       - id: degree
         kind: branch

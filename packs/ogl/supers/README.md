@@ -61,7 +61,7 @@ characters:
   points adjustment for what the block counts and the sheet doesn't; the archetypes' other
   options as starts of their own (Construct: Soldier, Undead Revenant, Wraith; Crime Fighter:
   Sentinel, Vehicle; Psychic: Mind Control; Warrior: Strong, Weapon; Weapon Master: Bow, Gun,
-  Sword, Motorcycle); the equipment and
+  Sword, Whip, Motorcycle); the equipment and
   headquarters a block lists, with the Equipment ranks they need, its own devices (a costume,
   a grapple gun, a utility belt, a signature weapon) as custom devices;
 - custom devices (`gear.custom-device`, `custom-melee-weapon`, `custom-ranged-weapon`): their
@@ -69,8 +69,9 @@ characters:
   GPS, flash goggles…) on skill and resistance checks, the highest only; a multi-tool for
   missing tools (−2, not −5); a weapon's burst (the light rocket launcher).
 - an Alternate Effect at most its primary's cost (checked for a hero built on the sheet), an
-  Alternate Form's powers assumed together, Multiattack against a single target, Burrowing and
-  Leaping ranks, a mecha dazed at two degrees of damage.
+  Alternate Form's powers assumed together, Multiattack against one or several targets,
+  Impervious Toughness and Penetrating, Burrowing and Leaping ranks, a mecha dazed at two degrees
+  of damage.
 
 Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
 flat points), an Alternate Effect's cost against an array priced as a whole; delaying, readying and the initiative order (left to the table); the gear's

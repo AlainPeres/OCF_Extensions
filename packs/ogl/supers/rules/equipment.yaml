@@ -86,6 +86,14 @@ fields:
       sumCopies(copy.state.ranks,
         copy.type == 'effect' && (copy.item == @effects.protection || copy.item == @effects.force-field)
           && copy.state.active)
+  # Impervious Toughness (Impervious): the highest of the Protection and Force Field powers on
+  # with the Impervious extra; damage of a rank up to half of it (rounded up) has no effect.
+  defenses.impervious:
+    type: integer
+    formula: >-
+      maxCopies(copy.state.ranks,
+        copy.type == 'effect' && (copy.item == @effects.protection || copy.item == @effects.force-field)
+          && copy.state.active && @modifiers.impervious in copy.templates)
 
 effects:
   - target: defenses.toughness
@@ -179,6 +187,8 @@ contentTypes:
       deviceProtection: { type: integer, default: 0, min: 0 }
       deviceRank: { type: integer, default: 0, min: 0 }
       deviceMultiattack: { type: boolean, default: false }
+      # Penetrating ranks (a sword's 5): against Impervious Toughness (resist-damage).
+      devicePenetrating: { type: integer, default: 0, min: 0 }
     computed:
       # Its wielder's Strength above its Toughness: it breaks when used.
       breaks:

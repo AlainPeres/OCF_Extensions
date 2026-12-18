@@ -181,3 +181,4 @@ display:
     equipment.facilities: { hidden: true }
     equipment.mecha: { hidden: true }
     defenses.protectionPowers: { hidden: true }
+    defenses.impervious: { hidden: true }

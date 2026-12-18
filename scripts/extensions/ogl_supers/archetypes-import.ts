@@ -1338,7 +1338,21 @@ variant('weapon-master', 'weapon-master-gun', 'Weapon Master (Gun)', (b) => {
   b.gear = [{ id: 'gear.custom-ranged-weapon', name: 'Gun', points: 15, rank: 5, multi: true }];
 });
 variant('weapon-master', 'weapon-master-sword', 'Weapon Master (Sword)', (b) => {
-  b.gear = [{ id: 'gear.custom-melee-weapon', name: 'Sword', points: 15, rank: 2, multi: true }];
+  b.gear = [
+    {
+      id: 'gear.custom-melee-weapon',
+      name: 'Sword',
+      points: 15,
+      rank: 2,
+      multi: true,
+      penetrating: 5,
+    },
+  ];
+});
+// The whip: Damage 4 (not Strength-based), Multiattack; its Improved Grab, Hold and Trip,
+// Reach 3 and Movement 1 (swinging) in its 15 points, noted.
+variant('weapon-master', 'weapon-master-whip', 'Weapon Master (Whip)', (b) => {
+  b.gear = [{ id: 'gear.custom-close-weapon', name: 'Whip', points: 15, rank: 4, multi: true }];
 });
 variant('weapon-master', 'weapon-master-motorcycle', 'Weapon Master (Motorcycle)', (b) => {
   b.gear = ['vehicles.motorcycle'];
@@ -1419,6 +1433,7 @@ function lists(b: Block, abilities: number[], defenses: number[], skills: number
     gearProtection: (b.gear ?? []).map((g) => (isDevice(g) ? (g.protection ?? 0) : 0)),
     gearRank: (b.gear ?? []).map((g) => (isDevice(g) ? (g.rank ?? 0) : 0)),
     gearMultiattack: (b.gear ?? []).map((g) => (isDevice(g) && g.multi ? 1 : 0)),
+    gearPenetrating: (b.gear ?? []).map((g) => (isDevice(g) ? (g.penetrating ?? 0) : 0)),
   };
 }
 
@@ -1431,6 +1446,7 @@ type Device = {
   protection?: number;
   rank?: number;
   multi?: true;
+  penetrating?: number;
 };
 function isDevice(g: unknown): g is Device {
   return typeof g === 'object' && g !== null && !Array.isArray(g);

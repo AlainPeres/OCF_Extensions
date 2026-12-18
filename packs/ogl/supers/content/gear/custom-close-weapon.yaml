@@ -1,0 +1,8 @@
+id: gear.custom-close-weapon
+type: gear
+fields:
+  category: custom
+  kind: attack
+  range: close
+  resistance: toughness
+  cost: 0

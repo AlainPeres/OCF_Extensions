@@ -127,5 +127,11 @@ fields:
     - 0
     - 0
     - 0
+  gearPenetrating:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
   points: 104
   adjustment: 0

@@ -171,6 +171,7 @@ const gear = [
     0,
     { kind: 'attack', range: 'ranged', resistance: 'toughness' },
   ],
+  ['Custom Close Weapon', 'custom', 0, { kind: 'attack', range: 'close', resistance: 'toughness' }],
   [
     'Custom Thrown Weapon',
     'custom',
