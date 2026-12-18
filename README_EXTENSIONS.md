@@ -2831,7 +2831,7 @@ and tags. It lists the characters of `examples/characters/` that use `ogl-supers
 `extensions/`.
 
 - **Create** (`supers-create.html`): a new hero, then the guided, random or ready-made start (the
-  37 archetypes, constructs and sample characters); each pause as a form (power level, abilities,
+  45 archetypes and their options, constructs and sample characters); each pause as a form (power level, abilities,
   defenses, skills, powers, advantages…), the recommended choice marked, "Recommended for the
   rest" taking it and every later one. The identity (name, real name, origin, motivation, the
   specialties of Close Combat, Ranged Combat and Expertise, complications, description) as fields.
@@ -2874,6 +2874,27 @@ defense power turned off (Dodge 15 → 4) and on, Flight added, the Equipment ad
 (15 points), a blaster pistol (10) and its attack, leather worn (Toughness 5 → 6) and not, an
 APC and its control check (a crash), Character Points awarded.
 
+**Custom devices, equipment bonuses, archetype options.** A block's own gear is a custom device
+(`gear.custom-device`, `custom-melee-weapon`, `custom-ranged-weapon`), its points
+(`devicePoints`), Protection (`deviceProtection`: a costume is armor) and effect rank
+(`deviceRank`) set on the copy, in the equipment points; the Crime Fighter's costume, grapple
+gun and utility belt (Toughness 8, as printed) and the Weapon Master's daggers (Strength-based
+Damage 2, 15 points). A gear item's equipment bonus (`checkBonus`) says what it's to
+(`bonusTo`: Perception for binoculars and the parabolic microphone, Stealth for camouflage,
+Expertise for the GPS, resistance checks for flash goggles); a skill or resistance check with
+`gearBonus` adds the highest that applies (bonuses don't stack); a multi-tool makes doing
+without tools −2, not −5. The Animal Marksman's heavy machine gun (Damage 6, Multiattack, 18
+points) and light rocket launcher (Damage 8, its burst Damage 5 on the others in the area:
+`burstRank`, the attack giving its DCs; 21 points) make its Equipment 11 exactly. The
+archetypes' options are starts of their own: Construct (Soldier, Undead Revenant, Wraith),
+Crime Fighter (Sentinel, Vehicle: Equipment 8 and a car), Psychic (Mind Control), Warrior
+(Strong, Weapon); the 45 starts finish (the three officers' and the minion's weapons past their
+power level, as printed). On Play: the check row's "equipment bonus" box; a custom device's
+name, points, Protection and rank; a power's settings (the array it's an alternate of, cost per
+rank, extras, flaws, flat points, descriptors and its effect's own: Strength-based, the trait
+of an Enhanced Trait). Driven in Edge without a script error: the daggers' rank 2 → 3 (DC 21),
+Crippling Strike made an alternate of Blocking, an extra rank, a Perception check with the box.
+
 ### Not yet modelled
 
 Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
@@ -2884,15 +2905,15 @@ the initiative order and an Indirect attack's surprise (left to the table; a sur
 dragging a grabbed target;
 the advantages' effects beyond their points and the numbers above; equipment's effects beyond
 the numbers above (the general items' Features, a weapon's Improved Grab or Reach, a scope's
-Improved Aim, stun ammo), the equipment bonus's stacking (the highest counts: noted), a chase's
+Improved Aim, stun ammo, a custom device's effects beyond its points, Protection and rank: a
+utility belt's array, a grapple gun's swinging, the daggers' Multiattack and throw), a chase's
 obstacles and the GM's other chase maneuvers, a feature's effect beyond its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
 a mecha's powers beyond its main weapon (as `powers` points), morphing and composite mecha (the
-Combine rank shown), the weapons lock, a mecha's dazed result; the archetypes' other options and
-stat changes, the custom devices of a block's equipment (a costume, a grapple gun, a utility
-belt, a weapon master's weapon) and the items the pack lacks (a heavy machine gun, a light
-rocket launcher), the Duplicator's and the Mob Boss's minions; the Craftsman (advantages
-outside the SRD) and the slime creature (defenses beyond its power level). On the sheet: a power's array and the stats of its effect (an Affliction's conditions,
-a Movement's kind…) are shown, not edited (the universal sheet edits any state).
+Combine rank shown), the weapons lock, a mecha's dazed result; the options that are only a
+choice of descriptor or of specialty (the Energy Controller's energy, the Weapon Master's other
+weapons: daggers are given), the Gimmick option (a 10-point device of powers); the Duplicator's
+and the Mob Boss's minions; the Craftsman (advantages outside the SRD) and the slime creature
+(defenses beyond its power level).
 
 ## The universal tools
 
