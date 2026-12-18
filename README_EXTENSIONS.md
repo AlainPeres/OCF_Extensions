@@ -2924,23 +2924,35 @@ Penetrating 5, and its whip is a start too (`gear.custom-close-weapon`, Damage 4
 Strength-based, Multiattack): 50 starts finish. On Play: the attack's Multiattack targets, the
 damage's Multiattack DC increase and Penetrating, a custom weapon's Penetrating.
 
+**Partial modifiers, Improved Aim, a weapon's grab and trip, the weapons lock.** A partial
+modifier is on some ranks only: an effect copy's `partialRanks` times `partialPerRank` (+ an
+extra, − a flaw) in its flat cost (powers-import.mjs), and a partial Area's ranks (`areaRanks`)
+the burst on the others around the target (Damage 7 with Area on 4 ranks: 7 + 4 points, DC 22,
+the others DC 19, Dodge 14). Improved Aim, the advantage or a weapon's targeting scope (`scope`,
+1 point), doubles aiming's bonus (the Animal Marksman's rifle: 22, aimed 24, with a scope 26). A
+weapon that grabs or trips (`grantsGrab`, `grantsTrip`, carried) gives Improved Grab (no longer
+vulnerable while grabbing) and Improved Trip: the whip has both. A mecha's weapons lock
+(`mecha-attack`'s `lock`): acquired by a check made in advance, the locked weapon hits when fired;
+broken by another action (`mecha-break-lock`), +2 to the next attack with it, none if the target
+was concealed. On Play: a weapon's laser sight and scope, a custom weapon's Improved Grab and
+Trip, a power's partial modifier and Area ranks, the lock's badges.
+
 ### Not yet modelled
 
-Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
-points); an Alternate Effect's cost against an array priced as a whole (the check compares it with
+The effects' own modifiers (entered as generic extras, flaws and flat points); an Alternate Effect's cost against an array priced as a whole (the check compares it with
 the one power named as its array; the ready-made starts turn it off, their blocks pricing some
 arrays as a whole); the numbers of the other effects (senses, immunities…); delaying, readying,
 the initiative order and an Indirect attack's surprise (left to the table; a surprised target is
 "vulnerable" on the attack); Set-Up (a feint's or demoralizing's benefit passed to allies, noted);
 dragging a grabbed target; a Multiattack's covering attack (cover for an ally); Impervious on
 other defenses than Toughness; the advantages' effects beyond their points and the numbers above;
-equipment's effects beyond the numbers above (the general items' Features, a weapon's Improved
-Grab or Reach, a scope's Improved Aim, stun ammo, a custom device's effects beyond its points,
-Protection, rank, Multiattack and Penetrating: a utility belt's array, a grapple gun's swinging,
-a whip's Improved Grab, Hold and Trip and its Reach), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
+equipment's effects beyond the numbers above (the general items' Features, a weapon's Reach,
+stun ammo's nonlethal damage (no rule in numbers), a custom device's effects beyond its points,
+Protection, rank, Multiattack, Penetrating, Improved Grab and Trip: a utility belt's array, a
+grapple gun's swinging, a whip's Improved Hold and Reach), a chase's obstacles and the GM's other chase maneuvers, a feature's effect beyond
 its DC or bonus, the installations' power level, devices borrowed or on hand for a Victory Point;
 a mecha's powers beyond its main weapon (as `powers` points), morphing and composite mecha (the
-Combine rank shown), the weapons lock; the options that are only a choice of descriptor (the
+Combine rank shown); the options that are only a choice of descriptor (the
 Energy Controller's energy), the Gimmick option (a 10-point device of
 powers the player picks); the Duplicator's and the Mob Boss's minions; the Craftsman (advantages
 outside the SRD) and the slime creature (defenses beyond its power level).
