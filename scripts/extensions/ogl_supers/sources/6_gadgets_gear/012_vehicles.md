@@ -1,6 +1,6 @@
 # Vehicles
 
-[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/transport.jpg)](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/transport-1.jpg "Click image to see original")   [![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/cc-by-sa-1.png)](http://creativecommons.org/licenses/by-sa/3.0/ "Shared by -AP- via OpenGameArt.org under terms of Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) (click graphic for complete license information.)")
+[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/transport.jpg)](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/transport-1.jpg 'Click image to see original') [![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/cc-by-sa-1.png)](http://creativecommons.org/licenses/by-sa/3.0/ 'Shared by -AP- via OpenGameArt.org under terms of Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) (click graphic for complete license information.)')
 
 Not every hero can fly (or teleport, or run at super-speed…). Sometimes heroes make use of other means to get around. Vehicles are used primarily for transportation, although they may come with additional capabilities—including weapons—making them useful in other situations as well.
 
@@ -12,72 +12,72 @@ The basic cost for a vehicle is its Speed, but other things, like the vehicle’
 
 TABLE: VEHICLE SIZE CATEGORIES
 
-| VEHICLE SIZE (RANK) | EXAMPLES | STRENGTH | TOUGHNESS | DEFENSE |
-| --- | --- | --- | --- | --- |
-| Awesome | Space transport | 20 | 15 | -12 |
-| Colossal | Passenger jet | 16 | 13 | -8 |
-| Gargantuan | Semi, yacht, fighter jet | 12 | 11 | -4 |
-| Huge | Stretch limo, SUV, tank | 8 | 9 | -2 |
-| Large | Car, small truck | 4 | 7 | -1 |
-| Medium | Motorcycle | 0 | 5 | 0 |
+| VEHICLE SIZE (RANK) | EXAMPLES                 | STRENGTH | TOUGHNESS | DEFENSE |
+| ------------------- | ------------------------ | -------- | --------- | ------- |
+| Awesome             | Space transport          | 20       | 15        | -12     |
+| Colossal            | Passenger jet            | 16       | 13        | -8      |
+| Gargantuan          | Semi, yacht, fighter jet | 12       | 11        | -4      |
+| Huge                | Stretch limo, SUV, tank  | 8        | 9         | -2      |
+| Large               | Car, small truck         | 4        | 7         | -1      |
+| Medium              | Motorcycle               | 0        | 5         | 0       |
 
 TABLE: VEHICLE TRAIT COSTS
 
-| TRAIT | COST |
-| --- | --- |
-| Size | 1 point per size category |
-| Strength | 1 point per +1 Strength |
-| Speed | movement effect cost |
-| Toughness | 1 point per +1 Toughness |
-| Defense | 1 point per +1 Defense |
-| Features | 1 point per feature |
-| Powers | Power cost (see [Advantages](https://www.d20herosrd.com/../5-advantages)) |
+| TRAIT     | COST                                                                      |
+| --------- | ------------------------------------------------------------------------- |
+| Size      | 1 point per size category                                                 |
+| Strength  | 1 point per +1 Strength                                                   |
+| Speed     | movement effect cost                                                      |
+| Toughness | 1 point per +1 Toughness                                                  |
+| Defense   | 1 point per +1 Defense                                                    |
+| Features  | 1 point per feature                                                       |
+| Powers    | Power cost (see [Advantages](https://www.d20herosrd.com/../5-advantages)) |
 
 TABLE: VEHICLES
 
-| LAND VEHICLES | | | | | | |
-| --- | --- | --- | --- | --- | --- | --- |
-| NAME | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
-| Motorcycle | M | 1 | 6 | 10 | 8 | 10 |
-| Car | L | 5 | 5 | 8 | 8 | 10 |
-| Police Cruiser | L | 6 | 6 | 8 | 9 | 11 |
-| Limousine | H | 8 | 5 | 6 | 9 | 6 |
-| Truck | H | 9 | 5 | 6 | 9 | 7 |
-| Armored Car | H | 8 | 5 | 6 | 12 | 8 |
-| Tank\* | H | 10 | 4 | 6 | 12 | 65 |
-| APC\* | H | 12 | 4 | 6 | 12 | 35 |
-| Bus | G | 12 | 5 | 4 | 11 | 8 |
-| Semi | G | 13 | 5 | 4 | 11 | 9 |
-| Train engine | H | 10 | 5 | 6 | 10 | 10 |
-| WATER VEHICLES | | | | | | |
-| NAME | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
-| Jet-Ski | M | 1 | 5 | 10 | 7 | 8 |
-| Speedboat | L | 6 | 6 | 8 | 7 | 8 |
-| Yacht | H | 10 | 5 | 6 | 9 | 9 |
-| Cutter\* | G | 13 | 5 | 4 | 12 | 27 |
-| Destroyer\* | C | 16 | 5 | 2 | 14 | 38 |
-| Cruise ship | A | 20 | 5 | 0 | 15 | 10 |
-| Battleship\* | A | 20 | 5 | 0 | 16 | 46 |
-| Submarine\* | C | 16 | 5 | 2 | 13 | 30\* |
-| AIR VEHICLES | | | | | | |
-| NAME | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
-| Helicopter | H | 8 | 7 | 6 | 9 | 16 |
-| Military copter\* | H | 8 | 8 | 6 | 11 | 45 |
-| Private Jet | G | 12 | 8 | 4 | 11 | 19 |
-| Jumbo jet | C | 16 | 7 | 2 | 13 | 18 |
-| Fighter Jet\* | H | 10 | 12 | 6 | 10 | 66 |
-| Bomber\* | C | 13 | 9 | 2 | 13 | 59 |
-| SPACE VEHICLES | | | | | | |
-| NAME | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
-| Space Shuttle\* | C | 16 | 12 | 2 | 13 | 28 |
-| Space Fighter\* | H | 10 | 14 | 6 | 11 | 56 |
-| Space Cruiser\* | C | 18 | 14 | 2 | 15 | 79 |
-| Space Battleship\* | A | 22 | 16 | 0 | 18 | 93 |
-| EXOTIC VEHICLES | | | | | | |
-| NAME | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
-| Dimension Hopper\* | H | 8 | \* | 6 | 9 | 8 |
-| Mole Machine\* | H | 11 | 4 | 6 | 12 | 10 |
-| Time Machine\* | H | 8 | \* | 6 | 9 | 8 |
+| LAND VEHICLES      |      |          |       |         |           |      |
+| ------------------ | ---- | -------- | ----- | ------- | --------- | ---- |
+| NAME               | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
+| Motorcycle         | M    | 1        | 6     | 10      | 8         | 10   |
+| Car                | L    | 5        | 5     | 8       | 8         | 10   |
+| Police Cruiser     | L    | 6        | 6     | 8       | 9         | 11   |
+| Limousine          | H    | 8        | 5     | 6       | 9         | 6    |
+| Truck              | H    | 9        | 5     | 6       | 9         | 7    |
+| Armored Car        | H    | 8        | 5     | 6       | 12        | 8    |
+| Tank\*             | H    | 10       | 4     | 6       | 12        | 65   |
+| APC\*              | H    | 12       | 4     | 6       | 12        | 35   |
+| Bus                | G    | 12       | 5     | 4       | 11        | 8    |
+| Semi               | G    | 13       | 5     | 4       | 11        | 9    |
+| Train engine       | H    | 10       | 5     | 6       | 10        | 10   |
+| WATER VEHICLES     |      |          |       |         |           |      |
+| NAME               | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
+| Jet-Ski            | M    | 1        | 5     | 10      | 7         | 8    |
+| Speedboat          | L    | 6        | 6     | 8       | 7         | 8    |
+| Yacht              | H    | 10       | 5     | 6       | 9         | 9    |
+| Cutter\*           | G    | 13       | 5     | 4       | 12        | 27   |
+| Destroyer\*        | C    | 16       | 5     | 2       | 14        | 38   |
+| Cruise ship        | A    | 20       | 5     | 0       | 15        | 10   |
+| Battleship\*       | A    | 20       | 5     | 0       | 16        | 46   |
+| Submarine\*        | C    | 16       | 5     | 2       | 13        | 30\* |
+| AIR VEHICLES       |      |          |       |         |           |      |
+| NAME               | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
+| Helicopter         | H    | 8        | 7     | 6       | 9         | 16   |
+| Military copter\*  | H    | 8        | 8     | 6       | 11        | 45   |
+| Private Jet        | G    | 12       | 8     | 4       | 11        | 19   |
+| Jumbo jet          | C    | 16       | 7     | 2       | 13        | 18   |
+| Fighter Jet\*      | H    | 10       | 12    | 6       | 10        | 66   |
+| Bomber\*           | C    | 13       | 9     | 2       | 13        | 59   |
+| SPACE VEHICLES     |      |          |       |         |           |      |
+| NAME               | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
+| Space Shuttle\*    | C    | 16       | 12    | 2       | 13        | 28   |
+| Space Fighter\*    | H    | 10       | 14    | 6       | 11        | 56   |
+| Space Cruiser\*    | C    | 18       | 14    | 2       | 15        | 79   |
+| Space Battleship\* | A    | 22       | 16    | 0       | 18        | 93   |
+| EXOTIC VEHICLES    |      |          |       |         |           |      |
+| NAME               | SIZE | STRENGTH | SPEED | DEFENSE | TOUGHNESS | COST |
+| Dimension Hopper\* | H    | 8        | \*    | 6       | 9         | 8    |
+| Mole Machine\*     | H    | 11       | 4     | 6       | 12        | 10   |
+| Time Machine\*     | H    | 8        | \*    | 6       | 9         | 8    |
 
 \* = See individual descriptions for more information.
 
@@ -174,6 +174,7 @@ Unlike most equipment, vehicles are not necessarily limited to power effects bas
   - **Manipulator**: The vehicle has Extra Limbs proportionate to its size and [Strength](https://www.d20herosrd.com/../3-abilities#TOC-STRENGTH-STR-), typically a “cargo arm” or similar manipulator.
   - **Self-Repair**: The Regeneration effect allows vehicles to recover from damage on their own, for a vehicle with autonomous repair systems or even biological systems capable of rapid healing.
   - **Tractor Beam**: A Move Object effect for grabbing and manipulating things at a distance. Some vehicles may have the Limited Direction flaw for a grappler only able to pull objects towards the vehicle.
+
 - **Weapons**: Vehicle weapons are based on various attack effects, particularly Damage with various modifiers. Vehicles, especially military vehicles, may mount versions of some of the weapons listed elsewhere.
 
 ### Vehicle Modifiers

@@ -23,97 +23,97 @@ Advantages are categorized as one of four types:
 
 TABLE: COMBAT ADVANTAGES
 
-| ADVANTAGE | EFFECT |
-| --- | --- |
-| [Accurate Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-ACCURATE-ATTACK) | Trade effect [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) for attack bonus. |
-| All-out Attack | Trade active defense for attack bonus. |
-| [Chokehold](001_index.md#TOC-CHOKEHOLD-COMBAT-) | Suffocate an opponent you have successfully grabbed. |
-| [Close Attack](001_index.md#TOC-CLOSE-ATTACK-COMBAT-RANKED-) | +1 bonus to close attack checks per rank. |
-| [Defensive Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DEFENSIVE-ATTACK) | Trade attack bonus for active defense bonus. |
-| [Defensive Roll](001_index.md#TOC-DEFENSIVE-ROLL-COMBAT-RANKED-) | +1 active defense bonus to [Toughness](https://www.d20herosrd.com/3-abilities#TOC-TOUGHNESS) per rank. |
-| [Evasion](001_index.md#TOC-EVASION-COMBAT-RANKED-2-) | Circumstance bonus to avoid area effects. |
-| [Fast Grab](001_index.md#TOC-FAST-GRAB-COMBAT-) | Make a free grab check after an unarmed attack. |
-| [Favored Environment](001_index.md#TOC-FAVORED-ENVIRONMENT-COMBAT-) | Circumstance bonus to attack or defense in an environment. |
-| [Grabbing Finesse](001_index.md#TOC-GRABBING-FINESSE-COMBAT-) | Substitute Dex for Str when making grab attacks. |
-| [Improved Aim](001_index.md#TOC-IMPROVED-AIM-COMBAT-) | Double circumstance bonuses for aiming. |
-| [Improved Critical](001_index.md#TOC-IMPROVED-CRITICAL-COMBAT-RANKED-) | +1 to critical threat range with an attack per rank. |
-| [Improved Defense](001_index.md#TOC-IMPROVED-DEFENSE-COMBAT-) | +2 bonus to active defense when you take the defend action. |
-| [Improved Disarm](001_index.md#TOC-IMPROVED-DISARM-COMBAT-) | No penalty for the disarm action. |
-| [Improved Grab](001_index.md#TOC-IMPROVED-GRAB-COMBAT-) | Make grab attacks with one arm. Not vulnerable while grabbing. |
-| [Improved Hold](001_index.md#TOC-IMPROVED-HOLD-COMBAT-) | –5 circumstance penalty to escape from your holds. |
-| [Improved Initiative](001_index.md#TOC-IMPROVED-INITIATIVE-COMBAT-RANKED-) | +4 bonus to initiative checks per rank. |
-| [Improved Smash](001_index.md#TOC-IMPROVED-SMASH-COMBAT-) | No penalty for the smash action. |
-| [Improved Trip](001_index.md#TOC-IMPROVED-TRIP-COMBAT-) | No penalty for the trip action. |
-| [Improvised Weapon](001_index.md#TOC-IMPROVISED-WEAPON-COMBAT-RANKED-) | Use Unarmed Combat skill with improvised weapons, +1 damage bonus. |
-| [Move](https://www.d20herosrd.com/8-action-adventure#TOC-MOVE-MOVE-ACTION)-by [Action](https://www.d20herosrd.com/#TOC-ACTION) | Move both before and after your standard action. |
-| [Power Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-POWER-ATTACK) | Trade attack bonus for effect bonus. |
-| [Precise Attack](001_index.md#TOC-PRECISE-ATTACK-COMBAT-RANKED-4-) | Ignore attack check penalties for either cover or concealment. |
-| [Prone Fighting](001_index.md#TOC-PRONE-FIGHTING-COMBAT-) | No penalties for fighting while prone. |
-| [Quick Draw](001_index.md#TOC-QUICK-DRAW-COMBAT-) | Draw a weapon as a free action. |
-| [Ranged Attack](001_index.md#TOC-RANGED-ATTACK-COMBAT-RANKED-) | +1 bonus to ranged attack checks per rank. |
-| [Redirect](001_index.md#TOC-REDIRECT-COMBAT-) | Use [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) to redirect a missed attack at another target. |
-| Set-up | Transfer the benefit of an interaction skill to an ally. |
-| [Takedown](001_index.md#TOC-TAKEDOWN-COMBAT-RANKED-2-) | Free extra attack when you incapacitate a minion. |
-| [Throwing Mastery](001_index.md#TOC-THROWING-MASTERY-COMBAT-RANKED-) | +1 damage bonus with thrown weapons per rank. |
-| [Uncanny Dodge](001_index.md#TOC-UNCANNY-DODGE-COMBAT-) | Not vulnerable when surprised or caught off-guard. |
-| [Weapon Bind](001_index.md#TOC-WEAPON-BIND-COMBAT-) | Free disarm attempt when you actively defend. |
-| [Weapon Break](001_index.md#TOC-WEAPON-BREAK-COMBAT-) | Free smash attack when you actively defend. |
+| ADVANTAGE                                                                                                                      | EFFECT                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| [Accurate Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-ACCURATE-ATTACK)                           | Trade effect [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) for attack bonus.                             |
+| All-out Attack                                                                                                                 | Trade active defense for attack bonus.                                                                            |
+| [Chokehold](001_index.md#TOC-CHOKEHOLD-COMBAT-)                                                                                | Suffocate an opponent you have successfully grabbed.                                                              |
+| [Close Attack](001_index.md#TOC-CLOSE-ATTACK-COMBAT-RANKED-)                                                                   | +1 bonus to close attack checks per rank.                                                                         |
+| [Defensive Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DEFENSIVE-ATTACK)                         | Trade attack bonus for active defense bonus.                                                                      |
+| [Defensive Roll](001_index.md#TOC-DEFENSIVE-ROLL-COMBAT-RANKED-)                                                               | +1 active defense bonus to [Toughness](https://www.d20herosrd.com/3-abilities#TOC-TOUGHNESS) per rank.            |
+| [Evasion](001_index.md#TOC-EVASION-COMBAT-RANKED-2-)                                                                           | Circumstance bonus to avoid area effects.                                                                         |
+| [Fast Grab](001_index.md#TOC-FAST-GRAB-COMBAT-)                                                                                | Make a free grab check after an unarmed attack.                                                                   |
+| [Favored Environment](001_index.md#TOC-FAVORED-ENVIRONMENT-COMBAT-)                                                            | Circumstance bonus to attack or defense in an environment.                                                        |
+| [Grabbing Finesse](001_index.md#TOC-GRABBING-FINESSE-COMBAT-)                                                                  | Substitute Dex for Str when making grab attacks.                                                                  |
+| [Improved Aim](001_index.md#TOC-IMPROVED-AIM-COMBAT-)                                                                          | Double circumstance bonuses for aiming.                                                                           |
+| [Improved Critical](001_index.md#TOC-IMPROVED-CRITICAL-COMBAT-RANKED-)                                                         | +1 to critical threat range with an attack per rank.                                                              |
+| [Improved Defense](001_index.md#TOC-IMPROVED-DEFENSE-COMBAT-)                                                                  | +2 bonus to active defense when you take the defend action.                                                       |
+| [Improved Disarm](001_index.md#TOC-IMPROVED-DISARM-COMBAT-)                                                                    | No penalty for the disarm action.                                                                                 |
+| [Improved Grab](001_index.md#TOC-IMPROVED-GRAB-COMBAT-)                                                                        | Make grab attacks with one arm. Not vulnerable while grabbing.                                                    |
+| [Improved Hold](001_index.md#TOC-IMPROVED-HOLD-COMBAT-)                                                                        | –5 circumstance penalty to escape from your holds.                                                                |
+| [Improved Initiative](001_index.md#TOC-IMPROVED-INITIATIVE-COMBAT-RANKED-)                                                     | +4 bonus to initiative checks per rank.                                                                           |
+| [Improved Smash](001_index.md#TOC-IMPROVED-SMASH-COMBAT-)                                                                      | No penalty for the smash action.                                                                                  |
+| [Improved Trip](001_index.md#TOC-IMPROVED-TRIP-COMBAT-)                                                                        | No penalty for the trip action.                                                                                   |
+| [Improvised Weapon](001_index.md#TOC-IMPROVISED-WEAPON-COMBAT-RANKED-)                                                         | Use Unarmed Combat skill with improvised weapons, +1 damage bonus.                                                |
+| [Move](https://www.d20herosrd.com/8-action-adventure#TOC-MOVE-MOVE-ACTION)-by [Action](https://www.d20herosrd.com/#TOC-ACTION) | Move both before and after your standard action.                                                                  |
+| [Power Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-POWER-ATTACK)                                 | Trade attack bonus for effect bonus.                                                                              |
+| [Precise Attack](001_index.md#TOC-PRECISE-ATTACK-COMBAT-RANKED-4-)                                                             | Ignore attack check penalties for either cover or concealment.                                                    |
+| [Prone Fighting](001_index.md#TOC-PRONE-FIGHTING-COMBAT-)                                                                      | No penalties for fighting while prone.                                                                            |
+| [Quick Draw](001_index.md#TOC-QUICK-DRAW-COMBAT-)                                                                              | Draw a weapon as a free action.                                                                                   |
+| [Ranged Attack](001_index.md#TOC-RANGED-ATTACK-COMBAT-RANKED-)                                                                 | +1 bonus to ranged attack checks per rank.                                                                        |
+| [Redirect](001_index.md#TOC-REDIRECT-COMBAT-)                                                                                  | Use [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) to redirect a missed attack at another target. |
+| Set-up                                                                                                                         | Transfer the benefit of an interaction skill to an ally.                                                          |
+| [Takedown](001_index.md#TOC-TAKEDOWN-COMBAT-RANKED-2-)                                                                         | Free extra attack when you incapacitate a minion.                                                                 |
+| [Throwing Mastery](001_index.md#TOC-THROWING-MASTERY-COMBAT-RANKED-)                                                           | +1 damage bonus with thrown weapons per rank.                                                                     |
+| [Uncanny Dodge](001_index.md#TOC-UNCANNY-DODGE-COMBAT-)                                                                        | Not vulnerable when surprised or caught off-guard.                                                                |
+| [Weapon Bind](001_index.md#TOC-WEAPON-BIND-COMBAT-)                                                                            | Free disarm attempt when you actively defend.                                                                     |
+| [Weapon Break](001_index.md#TOC-WEAPON-BREAK-COMBAT-)                                                                          | Free smash attack when you actively defend.                                                                       |
 
 TABLE: FORTUNE ADVANTAGES
 
-| ADVANTAGE | EFFECT |
-| --- | --- |
-| Beginner’s Luck | Spend a Victory point to gain 5 temporary ranks in a skill. |
-| [Inspire](001_index.md#TOC-INSPIRE-FORTUNE-RANKED-5-) | Spend a Victory point to grant allies a +1 circumstance bonus per rank. |
-| [Leadership](001_index.md#TOC-LEADERSHIP-FORTUNE-) | Spend a Victory point to remove a condition from an ally. |
-| [Luck](001_index.md#TOC-LUCK-FORTUNE-RANKED-1-2-PL-) | Re-roll a die roll once per rank. |
-| [Seize Initiative](001_index.md#TOC-SEIZE-INITIATIVE-FORTUNE-) | Spend a Victory point to go first in the initiative order. |
-| [Ultimate Effort](001_index.md#TOC-ULTIMATE-EFFORT-FORTUNE-) | Spend a Victory point to get an effective 20 on a specific check |
+| ADVANTAGE                                                      | EFFECT                                                                  |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Beginner’s Luck                                                | Spend a Victory point to gain 5 temporary ranks in a skill.             |
+| [Inspire](001_index.md#TOC-INSPIRE-FORTUNE-RANKED-5-)          | Spend a Victory point to grant allies a +1 circumstance bonus per rank. |
+| [Leadership](001_index.md#TOC-LEADERSHIP-FORTUNE-)             | Spend a Victory point to remove a condition from an ally.               |
+| [Luck](001_index.md#TOC-LUCK-FORTUNE-RANKED-1-2-PL-)           | Re-roll a die roll once per rank.                                       |
+| [Seize Initiative](001_index.md#TOC-SEIZE-INITIATIVE-FORTUNE-) | Spend a Victory point to go first in the initiative order.              |
+| [Ultimate Effort](001_index.md#TOC-ULTIMATE-EFFORT-FORTUNE-)   | Spend a Victory point to get an effective 20 on a specific check        |
 
 TABLE: GENERAL ADVANTAGES
 
-| ADVANTAGE | EFFECT |
-| --- | --- |
-| [Assessment](001_index.md#TOC-ASSESSMENT-GENERAL-) | Use [Insight](https://www.d20herosrd.com/4-skills#TOC-INSIGHT) to learn an opponent’s combat capabilities. |
-| [Benefit](001_index.md#TOC-BENEFIT-GENERAL-RANKED-) | Gain a significant prerequisite or fringe benefit. |
-| [Diehard](001_index.md#TOC-DIEHARD-GENERAL-) | Automatically stabilize when dying. |
-| [Eidetic Memory](001_index.md#TOC-EIDETIC-MEMORY-GENERAL-) | Total recall, +5 circumstance bonus to remember things. |
-| [Equipment](001_index.md#TOC-EQUIPMENT-GENERAL-RANKED-) | 5 points of equipment per rank. |
-| [Extraordinary Effort](001_index.md#TOC-EXTRAORDINARY-EFFORT-GENERAL-) | Gain two benefits when using extra effort. |
-| [Fearless](001_index.md#TOC-FEARLESS-GENERAL-) | Immune to fear effects. |
-| [Great Endurance](001_index.md#TOC-GREAT-ENDURANCE-GENERAL-) | +5 on checks involving endurance. |
-| [Instant Up](001_index.md#TOC-INSTANT-UP-GENERAL-) | [Stand](https://www.d20herosrd.com/8-action-adventure#TOC-STAND-MOVE-ACTION) from prone as a free action. |
-| [Interpose](001_index.md#TOC-INTERPOSE-GENERAL-) | Take an attack meant for an ally. |
-| [Minion](001_index.md#TOC-MINION-GENERAL-RANKED-) | Gain a follower or minion with (15 x rank) Character points. |
-| [Second Chance](001_index.md#TOC-SECOND-CHANCE-GENERAL-RANKED-) | Re-roll a failed check against a hazard once. |
-| [Sidekick](001_index.md#TOC-SIDEKICK-GENERAL-RANKED-) | Gain a sidekick with (5 x rank) Character points. |
-| [Teamwork](001_index.md#TOC-TEAMWORK-GENERAL-) | +5 bonus to support team checks. |
-| [Trance](001_index.md#TOC-TRANCE-GENERAL-) | Go into a deathlike trance that slows bodily functions. |
+| ADVANTAGE                                                              | EFFECT                                                                                                     |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [Assessment](001_index.md#TOC-ASSESSMENT-GENERAL-)                     | Use [Insight](https://www.d20herosrd.com/4-skills#TOC-INSIGHT) to learn an opponent’s combat capabilities. |
+| [Benefit](001_index.md#TOC-BENEFIT-GENERAL-RANKED-)                    | Gain a significant prerequisite or fringe benefit.                                                         |
+| [Diehard](001_index.md#TOC-DIEHARD-GENERAL-)                           | Automatically stabilize when dying.                                                                        |
+| [Eidetic Memory](001_index.md#TOC-EIDETIC-MEMORY-GENERAL-)             | Total recall, +5 circumstance bonus to remember things.                                                    |
+| [Equipment](001_index.md#TOC-EQUIPMENT-GENERAL-RANKED-)                | 5 points of equipment per rank.                                                                            |
+| [Extraordinary Effort](001_index.md#TOC-EXTRAORDINARY-EFFORT-GENERAL-) | Gain two benefits when using extra effort.                                                                 |
+| [Fearless](001_index.md#TOC-FEARLESS-GENERAL-)                         | Immune to fear effects.                                                                                    |
+| [Great Endurance](001_index.md#TOC-GREAT-ENDURANCE-GENERAL-)           | +5 on checks involving endurance.                                                                          |
+| [Instant Up](001_index.md#TOC-INSTANT-UP-GENERAL-)                     | [Stand](https://www.d20herosrd.com/8-action-adventure#TOC-STAND-MOVE-ACTION) from prone as a free action.  |
+| [Interpose](001_index.md#TOC-INTERPOSE-GENERAL-)                       | Take an attack meant for an ally.                                                                          |
+| [Minion](001_index.md#TOC-MINION-GENERAL-RANKED-)                      | Gain a follower or minion with (15 x rank) Character points.                                               |
+| [Second Chance](001_index.md#TOC-SECOND-CHANCE-GENERAL-RANKED-)        | Re-roll a failed check against a hazard once.                                                              |
+| [Sidekick](001_index.md#TOC-SIDEKICK-GENERAL-RANKED-)                  | Gain a sidekick with (5 x rank) Character points.                                                          |
+| [Teamwork](001_index.md#TOC-TEAMWORK-GENERAL-)                         | +5 bonus to support team checks.                                                                           |
+| [Trance](001_index.md#TOC-TRANCE-GENERAL-)                             | Go into a deathlike trance that slows bodily functions.                                                    |
 
 TABLE: SKILL ADVANTAGES
 
-| ADVANTAGE | EFFECT |
-| --- | --- |
-| [Agile Feint](001_index.md#TOC-AGILE-FEINT-SKILL-) | [Feint](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-FEINT) using [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility) skill or movement speed. |
-| [Animal Empathy](001_index.md#TOC-ANIMAL-EMPATHY-SKILL-) | Use interaction skills normally with animals. |
-| [Artificer](001_index.md#TOC-ARTIFICER-SKILL-) | Use [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE): [Magic](https://www.d20herosrd.com/6-powers/effects/sample-powers/magic) to create temporary magical devices. |
-| [Attractive](001_index.md#TOC-ATTRACTIVE-SKILL-RANKED-2-) | Circumstance bonus to interaction based on your looks. |
-| [Connected](001_index.md#TOC-CONNECTED-SKILL-) | Call in assistance or favors with a [Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) check. |
-| [Contacts](001_index.md#TOC-CONTACTS-SKILL-) | Make an initial [Investigation](https://www.d20herosrd.com/4-skills#TOC-INVESTIGATION) check in one minute. |
-| [Daze](001_index.md#TOC-DAZE-SKILL-RANKED-2-) | Use [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) or [Intimidation](https://www.d20herosrd.com/4-skills#TOC-INTIMIDATION) to daze an opponent. |
-| [Fascinate](001_index.md#TOC-FASCINATE-SKILL-RANKED-) | Use an interaction skill to entrance others. |
-| [Favored Foe](001_index.md#TOC-FAVORED-FOE-SKILL-) | Circumstance bonus to checks against a type of opponent. |
-| Hide in Plain Sight | Hide while observed without need for a diversion. |
-| [Improvised Tools](001_index.md#TOC-IMPROVISED-TOOLS-SKILL-) | No penalty for using skills without tools. |
-| [Inventor](001_index.md#TOC-INVENTOR-SKILL-) | Use [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) to create temporary devices. |
-| Jack-of-all-trades | Use any skill untrained. |
-| [Languages](001_index.md#TOC-LANGUAGES-SKILL-RANKED-) | Speak and understand additional languages. |
-| [Ritualist](001_index.md#TOC-RITUALIST-SKILL-) | Use [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE): [Magic](https://www.d20herosrd.com/6-powers/effects/sample-powers/magic) to create and perform rituals. |
-| [Skill Mastery](001_index.md#TOC-SKILL-MASTERY-SKILL-) | Make routine checks with one skill under any conditions. |
-| [Startle](001_index.md#TOC-STARTLE-SKILL-) | Use [Intimidation](https://www.d20herosrd.com/4-skills#TOC-INTIMIDATION) to feint in combat. |
-| [Taunt](001_index.md#TOC-TAUNT-SKILL-) | Use [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) to demoralize in combat. |
-| [Tracking](001_index.md#TOC-TRACKING-SKILL-) | Use [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) to follow tracks. |
-| Well-informed | Immediate [Investigation](https://www.d20herosrd.com/4-skills#TOC-INVESTIGATION) or [Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) check to know something. |
+| ADVANTAGE                                                    | EFFECT                                                                                                                                                                                   |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Agile Feint](001_index.md#TOC-AGILE-FEINT-SKILL-)           | [Feint](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-FEINT) using [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility) skill or movement speed. |
+| [Animal Empathy](001_index.md#TOC-ANIMAL-EMPATHY-SKILL-)     | Use interaction skills normally with animals.                                                                                                                                            |
+| [Artificer](001_index.md#TOC-ARTIFICER-SKILL-)               | Use [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE): [Magic](https://www.d20herosrd.com/6-powers/effects/sample-powers/magic) to create temporary magical devices.        |
+| [Attractive](001_index.md#TOC-ATTRACTIVE-SKILL-RANKED-2-)    | Circumstance bonus to interaction based on your looks.                                                                                                                                   |
+| [Connected](001_index.md#TOC-CONNECTED-SKILL-)               | Call in assistance or favors with a [Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) check.                                                                              |
+| [Contacts](001_index.md#TOC-CONTACTS-SKILL-)                 | Make an initial [Investigation](https://www.d20herosrd.com/4-skills#TOC-INVESTIGATION) check in one minute.                                                                              |
+| [Daze](001_index.md#TOC-DAZE-SKILL-RANKED-2-)                | Use [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) or [Intimidation](https://www.d20herosrd.com/4-skills#TOC-INTIMIDATION) to daze an opponent.                          |
+| [Fascinate](001_index.md#TOC-FASCINATE-SKILL-RANKED-)        | Use an interaction skill to entrance others.                                                                                                                                             |
+| [Favored Foe](001_index.md#TOC-FAVORED-FOE-SKILL-)           | Circumstance bonus to checks against a type of opponent.                                                                                                                                 |
+| Hide in Plain Sight                                          | Hide while observed without need for a diversion.                                                                                                                                        |
+| [Improvised Tools](001_index.md#TOC-IMPROVISED-TOOLS-SKILL-) | No penalty for using skills without tools.                                                                                                                                               |
+| [Inventor](001_index.md#TOC-INVENTOR-SKILL-)                 | Use [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) to create temporary devices.                                                                                        |
+| Jack-of-all-trades                                           | Use any skill untrained.                                                                                                                                                                 |
+| [Languages](001_index.md#TOC-LANGUAGES-SKILL-RANKED-)        | Speak and understand additional languages.                                                                                                                                               |
+| [Ritualist](001_index.md#TOC-RITUALIST-SKILL-)               | Use [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE): [Magic](https://www.d20herosrd.com/6-powers/effects/sample-powers/magic) to create and perform rituals.              |
+| [Skill Mastery](001_index.md#TOC-SKILL-MASTERY-SKILL-)       | Make routine checks with one skill under any conditions.                                                                                                                                 |
+| [Startle](001_index.md#TOC-STARTLE-SKILL-)                   | Use [Intimidation](https://www.d20herosrd.com/4-skills#TOC-INTIMIDATION) to feint in combat.                                                                                             |
+| [Taunt](001_index.md#TOC-TAUNT-SKILL-)                       | Use [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) to demoralize in combat.                                                                                              |
+| [Tracking](001_index.md#TOC-TRACKING-SKILL-)                 | Use [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) to follow tracks.                                                                                                   |
+| Well-informed                                                | Immediate [Investigation](https://www.d20herosrd.com/4-skills#TOC-INVESTIGATION) or [Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) check to know something.            |
 
 ## ADVANTAGE DESCRIPTIONS
 

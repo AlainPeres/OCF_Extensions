@@ -59,20 +59,20 @@ The Toughness ranks of some common materials are shown on the
 
 TABLE: MATERIAL TOUGHNESS
 
-| MATERIAL | TOUGHNESS |
-| --- | --- |
-| Paper | 0 |
-| Soil | 0 |
-| Glass | 1 |
-| Ice | 1 |
-| Rope | 1 |
-| Wood | 3 |
-| Stone | 5 |
-| Iron | 7 |
-| Reinforced Concrete | 8 |
-| Steel | 9 |
-| Titanium | 15 |
-| Super-alloys | 20+ |
+| MATERIAL            | TOUGHNESS |
+| ------------------- | --------- |
+| Paper               | 0         |
+| Soil                | 0         |
+| Glass               | 1         |
+| Ice                 | 1         |
+| Rope                | 1         |
+| Wood                | 3         |
+| Stone               | 5         |
+| Iron                | 7         |
+| Reinforced Concrete | 8         |
+| Steel               | 9         |
+| Titanium            | 15        |
+| Super-alloys        | 20+       |
 
 ### RECOVERY
 

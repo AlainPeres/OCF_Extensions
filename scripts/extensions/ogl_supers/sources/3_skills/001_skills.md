@@ -68,24 +68,24 @@ This section describes the skills available to characters, including their commo
 
 TABLE: SKILLS
 
-| SKILL | ABILITY | UNTRAINED? | ACTION |
-| --- | --- | --- | --- |
-| [Acrobatics](001_index.md#TOC-ACROBATICS-Agility) | Agl | No | move or free |
-| [Athletics](001_index.md#TOC-ATHLETICS) | Str | Yes | move |
-| [Close Combat](001_index.md#TOC-CLOSE-COMBAT) | Fgt | Yes | standard |
-| [Deception](001_index.md#TOC-DECEPTION) | Pre | Yes | standard |
-| [Expertise](001_index.md#TOC-EXPERTISE) | Int | No\* | — |
-| [Insight](001_index.md#TOC-INSIGHT) | Awe | Yes | free |
-| [Intimidation](001_index.md#TOC-INTIMIDATION) | Pre | Yes | standard |
-| [Investigation](001_index.md#TOC-INVESTIGATION) | Int | No | — |
-| [Perception](001_index.md#TOC-PERCEPTION) | Awe | Yes | free |
-| [Persuasion](001_index.md#TOC-PERSUASION) | Pre | Yes | — |
-| [Ranged Combat](001_index.md#TOC-RANGED-COMBAT) | Dex | Yes | standard |
-| [Sleight of Hand](001_index.md#TOC-SLEIGHT-OF-HAND) | Dex | No | standard |
-| [Stealth](001_index.md#TOC-STEALTH) | Agl | Yes | move |
-| [Technology](001_index.md#TOC-TECHNOLOGY) | Int | No | standard |
-| [Treatment](001_index.md#TOC-TREATMENT) | Int | No | standard |
-| [Vehicles](001_index.md#TOC-VEHICLES) | Dex | No | move |
+| SKILL                                               | ABILITY | UNTRAINED? | ACTION       |
+| --------------------------------------------------- | ------- | ---------- | ------------ |
+| [Acrobatics](001_index.md#TOC-ACROBATICS-Agility)   | Agl     | No         | move or free |
+| [Athletics](001_index.md#TOC-ATHLETICS)             | Str     | Yes        | move         |
+| [Close Combat](001_index.md#TOC-CLOSE-COMBAT)       | Fgt     | Yes        | standard     |
+| [Deception](001_index.md#TOC-DECEPTION)             | Pre     | Yes        | standard     |
+| [Expertise](001_index.md#TOC-EXPERTISE)             | Int     | No\*       | —            |
+| [Insight](001_index.md#TOC-INSIGHT)                 | Awe     | Yes        | free         |
+| [Intimidation](001_index.md#TOC-INTIMIDATION)       | Pre     | Yes        | standard     |
+| [Investigation](001_index.md#TOC-INVESTIGATION)     | Int     | No         | —            |
+| [Perception](001_index.md#TOC-PERCEPTION)           | Awe     | Yes        | free         |
+| [Persuasion](001_index.md#TOC-PERSUASION)           | Pre     | Yes        | —            |
+| [Ranged Combat](001_index.md#TOC-RANGED-COMBAT)     | Dex     | Yes        | standard     |
+| [Sleight of Hand](001_index.md#TOC-SLEIGHT-OF-HAND) | Dex     | No         | standard     |
+| [Stealth](001_index.md#TOC-STEALTH)                 | Agl     | Yes        | move         |
+| [Technology](001_index.md#TOC-TECHNOLOGY)           | Int     | No         | standard     |
+| [Treatment](001_index.md#TOC-TREATMENT)             | Int     | No         | standard     |
+| [Vehicles](001_index.md#TOC-VEHICLES)               | Dex     | No         | move         |
 
 A “—” entry in the **[Action](https://www.d20herosrd.com/#TOC-ACTION)** column means using the skill typically takes longer than a standard action. See the skill description for details.
 
@@ -135,12 +135,12 @@ Trained Only
 
 TABLE: ACROBATICS DIFFICULTIES
 
-| DC | TASK |
-| --- | --- |
-| 5 | Lessen damage from a fall (–1 per degree) |
-| 15 | Acrobatic maneuver |
-| 20 | Move from prone to standing as a free action |
-| 30 | Contort to fit through a tight space |
+| DC  | TASK                                         |
+| --- | -------------------------------------------- |
+| 5   | Lessen damage from a fall (–1 per degree)    |
+| 15  | Acrobatic maneuver                           |
+| 20  | Move from prone to standing as a free action |
+| 30  | Contort to fit through a tight space         |
 
 Use Acrobatics to flip, dive, roll, tumble, and perform other acrobatic maneuvers, as well as keeping your balance under difficult circumstances.
 
@@ -148,21 +148,21 @@ Use Acrobatics to flip, dive, roll, tumble, and perform other acrobatic maneuver
 
 TABLE: BALANCING DIFFICULTIES
 
-| DC | EXAMPLE SURFACE |
-| --- | --- |
-| 0 | A yard or more wide |
-| 5 | Wide ledge (1-3 ft.) |
-| 10 | Narrow ledge (less than 1 ft.) |
-| 15 | Balance beam |
-| 20 | Tightrope |
-| CIRCUMSTANCE MODIFIERS | |
-| --- | --- |
-| +2 | Surface slightly slippery |
-| +5 | Surface very slippery |
-| +2 | Surface slightly uneven |
-| +5 | Surface very uneven or angled |
-| +5 | Move at your normal speed rank |
-| +5 | Not vulnerable while balancing |
+| DC                     | EXAMPLE SURFACE                |
+| ---------------------- | ------------------------------ |
+| 0                      | A yard or more wide            |
+| 5                      | Wide ledge (1-3 ft.)           |
+| 10                     | Narrow ledge (less than 1 ft.) |
+| 15                     | Balance beam                   |
+| 20                     | Tightrope                      |
+| CIRCUMSTANCE MODIFIERS |                                |
+| ---                    | ---                            |
+| +2                     | Surface slightly slippery      |
+| +5                     | Surface very slippery          |
+| +2                     | Surface slightly uneven        |
+| +5                     | Surface very uneven or angled  |
+| +5                     | Move at your normal speed rank |
+| +5                     | Not vulnerable while balancing |
 
 You can keep your balance and move along a precarious surface at your ground speed minus 1 rank with a successful Acrobatics check against the surface’s DC. A degree of failure indicates you spend your move action just maintaining your balance and do not actually move, while two or more degrees of failure means you lose your balance and fall.
 
@@ -192,22 +192,22 @@ Use Athletics for physical feats like climbing, jumping, riding animal mounts, a
 
 TABLE: CLIMBING DIFFICULTIES
 
-| DC | EXAMPLE SURFACE |
-| --- | --- |
-| 0 | A ladder |
-| 5 | A knotted rope |
-| 10 | A rope |
-| 15 | An uneven surface, like a rock-face |
-| 20 | A rough surface, like a brick wall |
-| CIRCUMSTANCE MODIFIERS | |
-| --- | --- |
-| -10 | An air duct, chimney, or other area where you can brace against two opposite walls |
-| -5 | A corner where you can brace against perpendicular walls |
-| -5 | Climb of less than 10 feet total |
-| +2 | Surface slightly slippery |
-| +5 | Surface very slippery |
-| +5 | +1 speed rank (up to your full speed) |
-| +5 | Not vulnerable while climbing |
+| DC                     | EXAMPLE SURFACE                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| 0                      | A ladder                                                                           |
+| 5                      | A knotted rope                                                                     |
+| 10                     | A rope                                                                             |
+| 15                     | An uneven surface, like a rock-face                                                |
+| 20                     | A rough surface, like a brick wall                                                 |
+| CIRCUMSTANCE MODIFIERS |                                                                                    |
+| ---                    | ---                                                                                |
+| -10                    | An air duct, chimney, or other area where you can brace against two opposite walls |
+| -5                     | A corner where you can brace against perpendicular walls                           |
+| -5                     | Climb of less than 10 feet total                                                   |
+| +2                     | Surface slightly slippery                                                          |
+| +5                     | Surface very slippery                                                              |
+| +5                     | +1 speed rank (up to your full speed)                                              |
+| +5                     | Not vulnerable while climbing                                                      |
 
 With a successful [Athletics](001_index.md#TOC-ATHLETICS) check, you can climb along a slope, wall, or other steep incline at your ground speed rank minus 2 as a move action. A perfectly smooth, flat, vertical surface can’t be climbed without the Wall-crawling effect of Movement (see [Powers](https://www.d20herosrd.com/6-powers)).
 
@@ -225,11 +225,11 @@ A fall inflicts damage rank 4 plus twice the distance rank fallen, to a maximum 
 
 TABLE: JUMPING DISTANCE
 
-| TYPE OF JUMP | DISTANCE (IN FEET) |
-| --- | --- |
-| [Running](001_index.md#TOC-RUNNING) Long-Jump | [Athletics](001_index.md#TOC-ATHLETICS) check result |
-| [Standing](001_index.md#TOC-STANDING) Long-Jump | [Athletics](001_index.md#TOC-ATHLETICS) check result, divided by 2 |
-| [Running](001_index.md#TOC-RUNNING) Vertical Jump | [Athletics](001_index.md#TOC-ATHLETICS) check result, divided by 5 |
+| TYPE OF JUMP                                        | DISTANCE (IN FEET)                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------- |
+| [Running](001_index.md#TOC-RUNNING) Long-Jump       | [Athletics](001_index.md#TOC-ATHLETICS) check result                |
+| [Standing](001_index.md#TOC-STANDING) Long-Jump     | [Athletics](001_index.md#TOC-ATHLETICS) check result, divided by 2  |
+| [Running](001_index.md#TOC-RUNNING) Vertical Jump   | [Athletics](001_index.md#TOC-ATHLETICS) check result, divided by 5  |
 | [Standing](001_index.md#TOC-STANDING) Vertical Jump | [Athletics](001_index.md#TOC-ATHLETICS) check result, divided by 10 |
 
 ### Super Jumping
@@ -250,12 +250,12 @@ A successful DC 10 [Athletics](001_index.md#TOC-ATHLETICS) check allows you to s
 
 TABLE: SWIMMING DIFFICULTIES
 
-| DC | MODIFIERS |
-| --- | --- |
-| +5 | Rescuing another character who cannot swim |
-| +5 | Rough or choppy water |
-| +5 | +1 speed rank (up to your full ground speed) |
-| +10 | Stormy or turbulent water |
+| DC  | MODIFIERS                                    |
+| --- | -------------------------------------------- |
+| +5  | Rescuing another character who cannot swim   |
+| +5  | Rough or choppy water                        |
+| +5  | +1 speed rank (up to your full ground speed) |
+| +10 | Stormy or turbulent water                    |
 
 ## CLOSE COMBAT
 
@@ -279,13 +279,13 @@ The bonus from a [Close Combat](001_index.md#TOC-CLOSE-COMBAT) skill applies onl
 
 TABLE: DECEPTION MODIFIERS
 
-| RESISTANCE | CIRCUMSTANCE MODIFIER |
-| --- | --- |
-| The target wants to believe you. | –5 |
-| The deception is believable and doesn’t affect the target much either way. | +0 |
-| The deception is a little hard to believe or puts the target at some kind of risk. | +5 |
-| The deception is difficult to believe or entails a serious risk. | +10 |
-| The deception is way out there, almost too incredible to consider. | +20 |
+| RESISTANCE                                                                         | CIRCUMSTANCE MODIFIER |
+| ---------------------------------------------------------------------------------- | --------------------- |
+| The target wants to believe you.                                                   | –5                    |
+| The deception is believable and doesn’t affect the target much either way.         | +0                    |
+| The deception is a little hard to believe or puts the target at some kind of risk. | +5                    |
+| The deception is difficult to believe or entails a serious risk.                   | +10                   |
+| The deception is way out there, almost too incredible to consider.                 | +20                   |
 
 ### BLUFFING
 
@@ -313,11 +313,11 @@ You can use [Deception](001_index.md#TOC-DECEPTION) to send covert messages usin
 
 TABLE: INNUENDO DIFFICULTIES
 
-| DC | TASK |
-| --- | --- |
-| 10 | Basic message |
-| 15 | Complex message |
-| 20 | Message containing new or detailed information |
+| DC  | TASK                                           |
+| --- | ---------------------------------------------- |
+| 10  | Basic message                                  |
+| 15  | Complex message                                |
+| 20  | Message containing new or detailed information |
 
 Anyone listening in on your innuendo can attempt a insight check against the message DC. If successful, the eavesdropper notices a message hidden in your conversation. If the eavesdropper gets at least two degrees of success, he also understands the message. Whether trying to send or pick up on a message, more than one degree of failure on the check means the receiver misinterprets the message in some fashion.
 
@@ -429,10 +429,10 @@ You can search an area for clues, hidden items, traps, and other details. [Perce
 
 TABLE: SEARCH DIFFICULTIES
 
-| DC | SAMPLE SEARCH |
-| --- | --- |
-| 10 | Ransack an area to find a certain object. |
-| 20 | Notice a secret compartment, simple trap, or an obscure clue. |
+| DC  | SAMPLE SEARCH                                                                |
+| --- | ---------------------------------------------------------------------------- |
+| 10  | Ransack an area to find a certain object.                                    |
+| 20  | Notice a secret compartment, simple trap, or an obscure clue.                |
 | 25+ | Find a well-hidden secret compartment or trap, or an extremely obscure clue. |
 
 To determine how long it takes to search a given area, take the total area measurement (in square feet, yards, or miles), find the time measurement for that distance, and add 2. So searching 60 square feet (roughly an 8 ft. by 8 ft. room) takes the time rank of 60 feet (rank 1), plus 2, or 1 minute (time rank 3). Searching a square mile takes the time rank of 1 mile (rank 8), plus 2, or two hours (time rank 10).
@@ -451,16 +451,16 @@ The base DC 15, modified by the time elapsed since the evidence was left, and wh
 
 ### EVIDENCE DIFFICULTIES
 
-| DC | TASK |
-| --- | --- |
-| 15 | [Analyze Evidence](001_index.md#TOC-ANALYZE-EVIDENCE) |
-| 15 | [Gather Evidence](001_index.md#TOC-GATHER-EVIDENCE) |
-| MODIFIERS | |
-| --- | --- |
-| +2 | Every day since event (max modifier +10) |
-| +5 | Crime scene is outdoors |
-| +2 | Crime scene disturbed |
-| +5 | Crime scene highly disturbed |
+| DC        | TASK                                                  |
+| --------- | ----------------------------------------------------- |
+| 15        | [Analyze Evidence](001_index.md#TOC-ANALYZE-EVIDENCE) |
+| 15        | [Gather Evidence](001_index.md#TOC-GATHER-EVIDENCE)   |
+| MODIFIERS |                                                       |
+| ---       | ---                                                   |
+| +2        | Every day since event (max modifier +10)              |
+| +5        | Crime scene is outdoors                               |
+| +2        | Crime scene disturbed                                 |
+| +5        | Crime scene highly disturbed                          |
 
 ### GATHER INFORMATION
 
@@ -471,11 +471,11 @@ By succeeding at a DC 10 [Investigation](001_index.md#TOC-INVESTIGATION) check t
 TABLE: GATHER INFORMATION RESULTS
 
 | DEGREE OF SUCCESS | TYPE OF INFORMATION |
-| --- | --- |
-| One | General |
-| Two | Specific |
-| Three | Restricted |
-| Four | Protected |
+| ----------------- | ------------------- |
+| One               | General             |
+| Two               | Specific            |
+| Three             | Restricted          |
+| Four              | Protected           |
 
 General information concerns local happenings, rumors, gossip, and the like.
 
@@ -533,13 +533,13 @@ You can improve others’ attitudes with a DC 15 [Persuasion](001_index.md#TOC-P
 
 TABLE: ATTITUDES
 
-| ATTITUDE | EFFECT |
-| --- | --- |
-| Hostile | Will take risks to attack or interfere with you. |
+| ATTITUDE    | EFFECT                                                |
+| ----------- | ----------------------------------------------------- |
+| Hostile     | Will take risks to attack or interfere with you.      |
 | Unfavorable | Will insult, mislead, or otherwise cause you trouble. |
-| Indifferent | Acts as socially expected towards you. |
-| Favorable | Will chat, advise, and offer limited help. |
-| Helpful | Will take risks to help or protect you. |
+| Indifferent | Acts as socially expected towards you.                |
+| Favorable   | Will chat, advise, and offer limited help.            |
+| Helpful     | Will take risks to help or protect you.               |
 
 Persuading someone is at least a standard action, usually quite a bit longer. The GM decides if you can persuade at all once a conflict has broken out! Even if the initial check succeeds, the other character can only be persuaded so far; you can try again in the same scene, but you check against the subject’s initial attitude, and may end up worsening it rather than improving it!
 
@@ -579,12 +579,12 @@ You can also make a Sleight of Hand check to plant a small object on someone, sl
 
 TABLE: ESCAPING DIFFICULTIES
 
-| DC | SAMPLE RESTRAINT |
-| --- | --- |
-| 15 | Ropes |
-| 20 | Handcuffs |
-| 25 | Straightjacket |
-| 15+rank | Power Effect |
+| DC      | SAMPLE RESTRAINT |
+| ------- | ---------------- |
+| 15      | Ropes            |
+| 20      | Handcuffs        |
+| 25      | Straightjacket   |
+| 15+rank | Power Effect     |
 
 Escaping from a grab is an [Acrobatics](001_index.md#TOC-ACROBATICS-Agility) or [Athletics](001_index.md#TOC-ATHLETICS) check. See **[Grab](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-GRAB-STANDARD-ACTION)** in **Conflict** and **[Contorting](001_index.md#TOC-CONTORTING)**, previously, for details.
 
@@ -632,12 +632,12 @@ The difficulty and time required to make an item depends on its complexity, as s
 
 TABLE: BUILDING ITEMS
 
-| DC | COMPLEXITY | TIME RANK | EXAMPLES |
-| --- | --- | --- | --- |
-| 15 | Simple | 10 (2 hours) | electronic timer or detonator, tripwire trap |
-| 20 | Moderate | 12 (8 hours) | radio direction finder, lock, engine component |
-| 25 | Complex | 14 (24 hours) | cell phone, combustion engine |
-| 30 | Advanced | 16 (4 days) | computer, vehicle |
+| DC  | COMPLEXITY | TIME RANK     | EXAMPLES                                       |
+| --- | ---------- | ------------- | ---------------------------------------------- |
+| 15  | Simple     | 10 (2 hours)  | electronic timer or detonator, tripwire trap   |
+| 20  | Moderate   | 12 (8 hours)  | radio direction finder, lock, engine component |
+| 25  | Complex    | 14 (24 hours) | cell phone, combustion engine                  |
+| 30  | Advanced   | 16 (4 days)   | computer, vehicle                              |
 
 ### REPAIRING
 
@@ -667,18 +667,18 @@ You can use [Technology](001_index.md#TOC-TECHNOLOGY) to disarm or sabotage vari
 
 TABLE: SECURITY LEVELS
 
-| DC | SECURITY EXAMPLE |
-| --- | --- |
-| 10 | Simple lock or home alarm system |
-| 15 | Quality lock or home alarm system |
-| 20 | Business and corporate security |
-| 25 | High security: branch bank vault, museum |
-| 30 | Very high security: bank headquarters vault, medium prison |
-| 35 | Maximum security: highly secure prison |
-| 40 | Super-max security: super-prison |
-| MODIFIERS | |
-| --- | --- |
-| +5 | Preventing your tampering from being noticed. |
+| DC        | SECURITY EXAMPLE                                           |
+| --------- | ---------------------------------------------------------- |
+| 10        | Simple lock or home alarm system                           |
+| 15        | Quality lock or home alarm system                          |
+| 20        | Business and corporate security                            |
+| 25        | High security: branch bank vault, museum                   |
+| 30        | Very high security: bank headquarters vault, medium prison |
+| 35        | Maximum security: highly secure prison                     |
+| 40        | Super-max security: super-prison                           |
+| MODIFIERS |                                                            |
+| ---       | ---                                                        |
+| +5        | Preventing your tampering from being noticed.              |
 
 Failure on your skill check means nothing happens, but you can keep trying. More than one degree of failure sets off the security or trap, if it is possible to do so.
 
@@ -690,13 +690,13 @@ You’re trained in treating injuries and ailments. The check DC and effect of [
 
 TABLE: TREATMENT DIFFICULTIES
 
-| DC | TASK |
-| --- | --- |
-| 10 | Diagnose injuries and ailments. |
-| 15 | Provide long-term care. |
-| 15 | [Revive](001_index.md#TOC-REVIVE) dazed or stunned characters. |
-| 15 | [Stabilize](001_index.md#TOC-STABILIZE) dying character. |
-| 15 | Treat diseases or poisons. |
+| DC  | TASK                                                           |
+| --- | -------------------------------------------------------------- |
+| 10  | Diagnose injuries and ailments.                                |
+| 15  | Provide long-term care.                                        |
+| 15  | [Revive](001_index.md#TOC-REVIVE) dazed or stunned characters. |
+| 15  | [Stabilize](001_index.md#TOC-STABILIZE) dying character.       |
+| 15  | Treat diseases or poisons.                                     |
 
 If you do not have the appropriate medical equipment and supplies, you take a –5 circumstance penalty on your check. If your subject has a particularly unusual biology (an alien, for example) you may also suffer a circumstance penalty.
 
@@ -734,12 +734,12 @@ You can also make Vehicle checks to perform various maneuvers with a vehicle:
 
 TABLE: VEHICLES DIFFICULTIES
 
-| DC | MANEUVER |
-| --- | --- |
-| 5 | Easy (low-speed turn) |
-| 10 | Average (sudden reverse, dodging obstacles) |
-| 15 | Difficult (tight turns) |
-| 20 | Challenging (bootlegger reverse, loop, barrel roll) |
-| 25 | Formidable (high-speed maneuvers, jumping or flying around obstacles) |
+| DC  | MANEUVER                                                              |
+| --- | --------------------------------------------------------------------- |
+| 5   | Easy (low-speed turn)                                                 |
+| 10  | Average (sudden reverse, dodging obstacles)                           |
+| 15  | Difficult (tight turns)                                               |
+| 20  | Challenging (bootlegger reverse, loop, barrel roll)                   |
+| 25  | Formidable (high-speed maneuvers, jumping or flying around obstacles) |
 
 Note that the [Vehicles](001_index.md#TOC-VEHICLES) skill does not cover riding animal mounts. For that, use the [Expertise](001_index.md#TOC-EXPERTISE): Riding skill, based on [Agility](https://www.d20herosrd.com/3-abilities#TOC-AGILITY-AGL-), with the same guidelines as given for [Vehicles](001_index.md#TOC-VEHICLES) skill checks. At the [Gamemaster’s](https://www.d20herosrd.com/#TOC-GAMEMASTERS) discretion, skills like [Athletics](001_index.md#TOC-ATHLETICS) can serve for riding mounts (perhaps with a circumstance penalty), especially if riding is a fairly uncommon skill, as it is in the modern world.

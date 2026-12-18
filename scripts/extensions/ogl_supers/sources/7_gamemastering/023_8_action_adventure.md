@@ -144,14 +144,14 @@ Catching a falling person or object requires a [Dexterity](https://www.d20herosr
 
 TABLE: SAMPLE FIRE RANKS
 
-| RANK | FIRE EXAMPLE |
-| --- | --- |
-| 1 | Torch |
-| 2 | Campfire |
-| 4 | Blowtorch |
-| 6 | Flame thrower |
-| 8 | Burning jet fuel, napalm |
-| 10+ | Chemical accelerants and fire powers |
+| RANK | FIRE EXAMPLE                         |
+| ---- | ------------------------------------ |
+| 1    | Torch                                |
+| 2    | Campfire                             |
+| 4    | Blowtorch                            |
+| 6    | Flame thrower                        |
+| 8    | Burning jet fuel, napalm             |
+| 10+  | Chemical accelerants and fire powers |
 
 ### POISON
 
@@ -161,20 +161,20 @@ Heroes with Immunity to [Poison](023_8_action_adventure.md#TOC-POISON) are compl
 
 TABLE: SAMPLE POISON RANKS
 
-| RANK | SAMPLE POISON |
-| --- | --- |
-| 1 | **Food poisoning**: Affliction conditions typically include impaired and disabled, perhaps also dazed and stunned for especially severe nausea. |
-| 2 | **Alcohol**: Impaired and disabled are the most common conditions, perhaps dazed and stunned for severe drunkenness, as for food poisoning. |
-| 3 | **Pesticides**: Common Affliction conditions include impaired and disabled, although a large enough dose or repeated exposure can also Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-), even leading to death. |
-| 4 | **Chloroform**: Affliction with dazed, stunned, and incapacitated effects. |
-| 7 | **Cobra venom**: Typically a Weaken effect against [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-), [Agility](https://www.d20herosrd.com/3-abilities#TOC-AGILITY-AGL-), or [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-) (sometimes more than one), with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-) potentially lethal, if the victim’s [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-) drops below –5. |
-| 8 | **Mustard gas**: Affliction with impaired, disabled, and incapacitated effects, linked with a [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect resisted by [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE). |
-| 9 | **Poisonous mushrooms**: Typically a [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE) [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect. Side-effects might include conditions like dazed, impaired, or hindered. |
-| 11 | **Chlorine gas**: Affliction with dazed, stunned, and incapacitated effects, linked with a [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect resisted by [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE). |
-| 13 | **Curare**: Affliction with dazed and hindered, stunned and immobilized, and incapacitated effects, linked with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-), as the poison can potentially stop the target’s heart. |
-| 14 | **Cyanide**: [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE) [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect. |
-| 15 | **Nerve gas**: Affliction with dazed and impaired, stunned and disabled, and incapacitated effects, linked with [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE) [Damage](023_8_action_adventure.md#TOC-DAMAGE). |
-| 16+ | **[Alien](https://www.d20herosrd.com/character-creation#TOC-ALIEN), supernatural, or super-science toxins** |
+| RANK | SAMPLE POISON                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Food poisoning**: Affliction conditions typically include impaired and disabled, perhaps also dazed and stunned for especially severe nausea.                                                                                                                                                                                                                                                                                                                                                     |
+| 2    | **Alcohol**: Impaired and disabled are the most common conditions, perhaps dazed and stunned for severe drunkenness, as for food poisoning.                                                                                                                                                                                                                                                                                                                                                         |
+| 3    | **Pesticides**: Common Affliction conditions include impaired and disabled, although a large enough dose or repeated exposure can also Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-), even leading to death.                                                                                                                                                                                                                                                            |
+| 4    | **Chloroform**: Affliction with dazed, stunned, and incapacitated effects.                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 7    | **Cobra venom**: Typically a Weaken effect against [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-), [Agility](https://www.d20herosrd.com/3-abilities#TOC-AGILITY-AGL-), or [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-) (sometimes more than one), with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-) potentially lethal, if the victim’s [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-) drops below –5. |
+| 8    | **Mustard gas**: Affliction with impaired, disabled, and incapacitated effects, linked with a [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect resisted by [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE).                                                                                                                                                                                                                                                                  |
+| 9    | **Poisonous mushrooms**: Typically a [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE) [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect. Side-effects might include conditions like dazed, impaired, or hindered.                                                                                                                                                                                                                                                              |
+| 11   | **Chlorine gas**: Affliction with dazed, stunned, and incapacitated effects, linked with a [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect resisted by [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE).                                                                                                                                                                                                                                                                     |
+| 13   | **Curare**: Affliction with dazed and hindered, stunned and immobilized, and incapacitated effects, linked with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-), as the poison can potentially stop the target’s heart.                                                                                                                                                                                                                                                   |
+| 14   | **Cyanide**: [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE) [Damage](023_8_action_adventure.md#TOC-DAMAGE) effect.                                                                                                                                                                                                                                                                                                                                                               |
+| 15   | **Nerve gas**: Affliction with dazed and impaired, stunned and disabled, and incapacitated effects, linked with [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE) [Damage](023_8_action_adventure.md#TOC-DAMAGE).                                                                                                                                                                                                                                                                   |
+| 16+  | **[Alien](https://www.d20herosrd.com/character-creation#TOC-ALIEN), supernatural, or super-science toxins**                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ### DISEASE
 
@@ -184,19 +184,19 @@ Heroes with Immunity to [Disease](023_8_action_adventure.md#TOC-DISEASE) are com
 
 TABLE: SAMPLE DISEASE RANKS
 
-| RANK | SAMPLE DISEASE |
-| --- | --- |
-| 1-2 | **Common colds**: Usually nothing more than an impaired condition. |
-| 3-5 | **Influenza (including bird flu, swine flu, etc.)**: Affliction with impaired, disabled, and incapacitated. |
-| 4 | **Malaria**: Affliction with impaired, disabled, and incapacitated. |
-| 6 | **Typhoid**: Affliction with dazed, stunned, and incapacitated. |
-| 7 | **Rabies**: Affliction with impaired, compelled (paranoid and violent behavior), and incapacitated. |
-| 8 | **Leprosy**: Affliction with impaired, disabled, and incapacitated. |
-| 10 | **AIDS**: Weaken [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE), leading to other opportunistic infections. |
-| 11 | **Smallpox**: Affliction with hindered and impaired, disabled, and incapacitated linked with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-). |
-| 12-14 | **Bubonic plague**: Affliction with dazed and hindered, stunned and immobilized, linked with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-). |
-| 15 | **Ebola virus**: Affliction with dazed, hindered, and impaired; stunned, immobilized, and disabled; and incapacitated, linked with Weaken [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-) and [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-). |
-| 16+ | **Engineered super-viruses** |
+| RANK  | SAMPLE DISEASE                                                                                                                                                                                                                                                                         |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1-2   | **Common colds**: Usually nothing more than an impaired condition.                                                                                                                                                                                                                     |
+| 3-5   | **Influenza (including bird flu, swine flu, etc.)**: Affliction with impaired, disabled, and incapacitated.                                                                                                                                                                            |
+| 4     | **Malaria**: Affliction with impaired, disabled, and incapacitated.                                                                                                                                                                                                                    |
+| 6     | **Typhoid**: Affliction with dazed, stunned, and incapacitated.                                                                                                                                                                                                                        |
+| 7     | **Rabies**: Affliction with impaired, compelled (paranoid and violent behavior), and incapacitated.                                                                                                                                                                                    |
+| 8     | **Leprosy**: Affliction with impaired, disabled, and incapacitated.                                                                                                                                                                                                                    |
+| 10    | **AIDS**: Weaken [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE), leading to other opportunistic infections.                                                                                                                                                         |
+| 11    | **Smallpox**: Affliction with hindered and impaired, disabled, and incapacitated linked with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-).                                                                                                                |
+| 12-14 | **Bubonic plague**: Affliction with dazed and hindered, stunned and immobilized, linked with Weaken [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-).                                                                                                                |
+| 15    | **Ebola virus**: Affliction with dazed, hindered, and impaired; stunned, immobilized, and disabled; and incapacitated, linked with Weaken [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-) and [Stamina](https://www.d20herosrd.com/3-abilities#TOC-STAMINA-STA-). |
+| 16+   | **Engineered super-viruses**                                                                                                                                                                                                                                                           |
 
 ### RADIATION
 
@@ -206,14 +206,14 @@ Otherwise the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) can trea
 
 TABLE: SAMPLE RADIATION RANKS
 
-| RANK | RADIATION EXAMPLE |
-| --- | --- |
-| 1 | Lingering irradiation |
-| 2-5 | Nuclear fallout |
-| 4 | Exposure to radioactive materials |
-| 6 | Stellar radiation (deep space) |
-| 7 | Nuclear reactor |
-| 8 | Nuclear blast |
+| RANK | RADIATION EXAMPLE                 |
+| ---- | --------------------------------- |
+| 1    | Lingering irradiation             |
+| 2-5  | Nuclear fallout                   |
+| 4    | Exposure to radioactive materials |
+| 6    | Stellar radiation (deep space)    |
+| 7    | Nuclear reactor                   |
+| 8    | Nuclear blast                     |
 
 ### VACUUM
 
@@ -299,20 +299,20 @@ The [Toughness](https://www.d20herosrd.com/3-abilities#TOC-TOUGHNESS) ranks of s
 
 TABLE: MATERIAL TOUGHNESS
 
-| MATERIAL | TOUGHNESS |
-| --- | --- |
-| Paper | 0 |
-| Soil | 0 |
-| Glass | 1 |
-| Ice | 1 |
-| Rope | 1 |
-| Wood | 3 |
-| Stone | 5 |
-| Iron | 7 |
-| Reinforced Concrete | 8 |
-| Steel | 9 |
-| Titanium | 15 |
-| Super-alloys | 20+ |
+| MATERIAL            | TOUGHNESS |
+| ------------------- | --------- |
+| Paper               | 0         |
+| Soil                | 0         |
+| Glass               | 1         |
+| Ice                 | 1         |
+| Rope                | 1         |
+| Wood                | 3         |
+| Stone               | 5         |
+| Iron                | 7         |
+| Reinforced Concrete | 8         |
+| Steel               | 9         |
+| Titanium            | 15        |
+| Super-alloys        | 20+       |
 
 ### RECOVERY
 

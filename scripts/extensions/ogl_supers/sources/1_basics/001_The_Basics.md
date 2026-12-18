@@ -21,7 +21,7 @@ Here’s what you need to start playing this game:
 - This website, which contains all of the rules necessary to create a hero and play the game.
 - A character sheet (available on the [Hero Resources page](https://www.d20herosrd.com/hero-resources) or via [www.mutantsandmasterminds.com](http://www.mutantsandmasterminds.com).)
 - A pencil and some paper.
-- At least one twenty-sided die (which looks like ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.") and is available from any game or hobby retailer. You may want to have one die for each player, or you can share dice.
+- At least one twenty-sided die (which looks like ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.') and is available from any game or hobby retailer. You may want to have one die for each player, or you can share dice.
 - Optionally, you may wish to have printed copies of the many **Mutants & Masterminds** books available from [Green Ronin Publishing](http://www.greenronin.com) (but they are not required in order to play or run a game.)
 
 ### THE DIE
@@ -62,7 +62,7 @@ This simple mechanic is used for nearly everything in the game, with variations 
 
 Just remember…
 
-**d20 ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.") + modifiers vs. difficulty class**
+**d20 ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.') + modifiers vs. difficulty class**
 
 …and you understand how to play most of the game!
 
@@ -76,7 +76,7 @@ If you’re going to be the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMAS
 
 The other players in a game create heroes, the main characters of their own adventures, like an ongoing comic book or animated series. As a player, you create your hero following these guidelines and the guidance of your [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS). There are several components to creating a hero, described in detail in the linked pages, and outlined briefly below.
 
-[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/SiroccoLoRes.jpg)](http://stornart.com/images/artfiles/SiroccoLoRes.jpg "Image used by permission from artist.")
+[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/SiroccoLoRes.jpg)](http://stornart.com/images/artfiles/SiroccoLoRes.jpg 'Image used by permission from artist.')
 
 ### ABILITIES
 
@@ -132,7 +132,7 @@ Also like a comic book, a game consists of a series of interrelated **scenes**. 
 
 Your hero stands perched on the rooftop, looking down through the skylight. In the abandoned warehouse below, the villain throws the switch that begins lowering your hero’s friends into the vat of boiling acid! You turn to the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) and say:
 
-*“I leap down, smashing through the skylight, swing over to the catwalk, kick the bad guy out of the way, then flip the switch to stop the lowering mechanism!”*
+_“I leap down, smashing through the skylight, swing over to the catwalk, kick the bad guy out of the way, then flip the switch to stop the lowering mechanism!”_
 
 **How exactly do you do that in the game?**
 
@@ -142,21 +142,21 @@ Make a check by rolling the die, adding the appropriate rank, and comparing the 
 
 [Check](https://www.d20herosrd.com/#TOC-CHECKS) = d20
 
-![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.")
+![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.')
 
-+ ability vs. difficulty class
+- ability vs. difficulty class
 
 So in the previous example, how many checks are there? Let’s break things down and look at what the hero is doing:
 
-*“…leap down …”* [Jumping](https://www.d20herosrd.com/4-skills#TOC-JUMPING) down is literally as easy as falling off a log, so there’s no need for a check here.
+_“…leap down …”_ [Jumping](https://www.d20herosrd.com/4-skills#TOC-JUMPING) down is literally as easy as falling off a log, so there’s no need for a check here.
 
-*“… smashing through the skylight …”* Breaking something can require a check, but in this case—a body hurling through Plexiglas—the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) does not see a point in making one, so this is automatic, too. This is one of the ways the [Gamemaster’s](https://www.d20herosrd.com/#TOC-GAMEMASTERS) judgment and intervention is important in the flow of the game.
+_“… smashing through the skylight …”_ Breaking something can require a check, but in this case—a body hurling through Plexiglas—the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) does not see a point in making one, so this is automatic, too. This is one of the ways the [Gamemaster’s](https://www.d20herosrd.com/#TOC-GAMEMASTERS) judgment and intervention is important in the flow of the game.
 
-*“…swing over to the catwalk …”* This part of the action is a bit of a judgment call. If your hero has the Swinging movement effect (see [Powers](https://www.d20herosrd.com/6-powers)), then this is automatic. Otherwise, it might call for an [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility) skill check to pull it off; even then, if your hero is good enough at [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility), the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) might call this a routine check and waive the need for a roll (see **[Routine Checks](https://www.d20herosrd.com/#TOC-ROUTINE-CHECKS)**).
+_“…swing over to the catwalk …”_ This part of the action is a bit of a judgment call. If your hero has the Swinging movement effect (see [Powers](https://www.d20herosrd.com/6-powers)), then this is automatic. Otherwise, it might call for an [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility) skill check to pull it off; even then, if your hero is good enough at [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility), the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) might call this a routine check and waive the need for a roll (see **[Routine Checks](https://www.d20herosrd.com/#TOC-ROUTINE-CHECKS)**).
 
-*“…kick the bad guy out of the way …”* Here’s the real crux of the hero’s action. You want to hit the villain who, naturally, wants to avoid being hit. This calls for a check of your hero’s [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) ability (which Measures the ability to hit things close-up). If you decided to have your hero shoot or throw something at the villain that would be a check of [Dexterity](https://www.d20herosrd.com/3-abilities#TOC-DEXTERITY-DEX-) instead.
+_“…kick the bad guy out of the way …”_ Here’s the real crux of the hero’s action. You want to hit the villain who, naturally, wants to avoid being hit. This calls for a check of your hero’s [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) ability (which Measures the ability to hit things close-up). If you decided to have your hero shoot or throw something at the villain that would be a check of [Dexterity](https://www.d20herosrd.com/3-abilities#TOC-DEXTERITY-DEX-) instead.
 
-*“…flip the switch back up …”* Assuming the bad guy is out of the way, this is easy, no check required. If the hero’s attempt to hit the villain fails, then the hero still has to get past him in order to do this at all. So it all depends on the outcome of the [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) check against the bad guy. If the mechanism was especially complex, the [GM](https://www.d20herosrd.com/#TOC-GAMEMASTERS) might ask for a check here, such as using the [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) skill to figure out how it works.
+_“…flip the switch back up …”_ Assuming the bad guy is out of the way, this is easy, no check required. If the hero’s attempt to hit the villain fails, then the hero still has to get past him in order to do this at all. So it all depends on the outcome of the [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) check against the bad guy. If the mechanism was especially complex, the [GM](https://www.d20herosrd.com/#TOC-GAMEMASTERS) might ask for a check here, such as using the [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) skill to figure out how it works.
 
 As you can see, once you break it down, checks are actually fairly simple. All the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) has to say in response to the player’s declaration is: “Okay, roll a [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) check to hit the villain,” letting the rest of the description stand as what happens. Whether or not the hero is successful in stopping the trap depends on the outcome of the attack against the bad guy.
 
@@ -188,30 +188,30 @@ If a character’s routine check result is not up to a task, the player still ha
 
 ### DIFFICULTY CLASSES
 
-| DIFFICULTY ([DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)) | EXAMPLE (SKILL USED) |
-| --- | --- |
-| Very easy (0) | Notice something in plain sight ([Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION)) |
-| Easy (5) | Climb a knotted rope ([Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS)) |
-| Average (10) | Hear an approaching security guard ([Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION)) |
-| Tough (15) | [Disarm](https://www.d20herosrd.com/8-action-adventure#TOC-DISARM-STANDARD-ACTION) an explosive ([Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY)) |
-| Challenging (20) | [Swim](https://www.d20herosrd.com/4-skills#TOC-SWIMMING) against a strong current ([Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS)) |
-| Formidable (25) | Climb a wet, slippery rock-face ([Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS)) |
-| Heroic (30) | Overcome a sophisticated security system ([Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY)) |
-| Super-heroic (35) | Convinces the guards, even though you’re not wearing an ID badge and aren’t on their list, they should let you into the building ([Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION)) |
-| Nigh-impossible (40) | Track a trained commando through the jungle on a moonless night after 12 days of rainfall ([Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION)) |
+| DIFFICULTY ([DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)) | EXAMPLE (SKILL USED)                                                                                                                                                                              |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Very easy (0)                                                       | Notice something in plain sight ([Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION))                                                                                                |
+| Easy (5)                                                            | Climb a knotted rope ([Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS))                                                                                                             |
+| Average (10)                                                        | Hear an approaching security guard ([Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION))                                                                                             |
+| Tough (15)                                                          | [Disarm](https://www.d20herosrd.com/8-action-adventure#TOC-DISARM-STANDARD-ACTION) an explosive ([Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY))                                |
+| Challenging (20)                                                    | [Swim](https://www.d20herosrd.com/4-skills#TOC-SWIMMING) against a strong current ([Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS))                                                |
+| Formidable (25)                                                     | Climb a wet, slippery rock-face ([Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS))                                                                                                  |
+| Heroic (30)                                                         | Overcome a sophisticated security system ([Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY))                                                                                       |
+| Super-heroic (35)                                                   | Convinces the guards, even though you’re not wearing an ID badge and aren’t on their list, they should let you into the building ([Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION)) |
+| Nigh-impossible (40)                                                | Track a trained commando through the jungle on a moonless night after 12 days of rainfall ([Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION))                                      |
 
 ### CHECK EXAMPLES
 
-| TASK | CHECK USING.. |
-| --- | --- |
-| Sock a villain in the jaw | [Close Combat](https://www.d20herosrd.com/4-skills#TOC-CLOSE-COMBAT) skill (or [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-)) |
-| Climb the outside of a building | [Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS) skill (or [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-)) |
-| Do a triple-back flip | [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility) skill (or [Agility](https://www.d20herosrd.com/3-abilities#TOC-AGILITY-AGL-)) |
-| Find clues at a crime scene | [Investigation](https://www.d20herosrd.com/4-skills#TOC-INVESTIGATION) skill (or [Intellect](https://www.d20herosrd.com/3-abilities#TOC-INTELLECT-INT-)) |
-| Notice a ninja sneaking up on you | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) skill (or [Awareness](https://www.d20herosrd.com/3-abilities#TOC-AWARENESS-AWE-)) |
-| Recall a particular fact | [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE) skill (or [Intellect](https://www.d20herosrd.com/3-abilities#TOC-INTELLECT-INT-)) |
-| Fix a broken device | [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) skill |
-| Convince someone of something | [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) skill ([Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) skill, if it’s true, or [Presence](https://www.d20herosrd.com/3-abilities#TOC-PRESENCE-PRE-)) |
+| TASK                              | CHECK USING..                                                                                                                                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sock a villain in the jaw         | [Close Combat](https://www.d20herosrd.com/4-skills#TOC-CLOSE-COMBAT) skill (or [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-))                                                                                 |
+| Climb the outside of a building   | [Athletics](https://www.d20herosrd.com/4-skills#TOC-ATHLETICS) skill (or [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-))                                                                                       |
+| Do a triple-back flip             | [Acrobatics](https://www.d20herosrd.com/4-skills#TOC-ACROBATICS-Agility) skill (or [Agility](https://www.d20herosrd.com/3-abilities#TOC-AGILITY-AGL-))                                                                               |
+| Find clues at a crime scene       | [Investigation](https://www.d20herosrd.com/4-skills#TOC-INVESTIGATION) skill (or [Intellect](https://www.d20herosrd.com/3-abilities#TOC-INTELLECT-INT-))                                                                             |
+| Notice a ninja sneaking up on you | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) skill (or [Awareness](https://www.d20herosrd.com/3-abilities#TOC-AWARENESS-AWE-))                                                                                   |
+| Recall a particular fact          | [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE) skill (or [Intellect](https://www.d20herosrd.com/3-abilities#TOC-INTELLECT-INT-))                                                                                     |
+| Fix a broken device               | [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) skill                                                                                                                                                               |
+| Convince someone of something     | [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) skill ([Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) skill, if it’s true, or [Presence](https://www.d20herosrd.com/3-abilities#TOC-PRESENCE-PRE-)) |
 
 ### OPPOSED CHECKS
 
@@ -255,28 +255,28 @@ Specific types of graded checks—notably skill and resistance checks—give spe
 
 TABLE: OPPOSED CHECK EXAMPLES
 
-| TASK | SKILL | OPPOSED BY |
-| --- | --- | --- |
-| Sneak up on someone | [Stealth](https://www.d20herosrd.com/4-skills#TOC-STEALTH) | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) |
-| Con someone | [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) | [Insight](https://www.d20herosrd.com/4-skills#TOC-INSIGHT) |
-| Win a car race | [Vehicles](https://www.d20herosrd.com/4-skills#TOC-VEHICLES) | [Vehicles](https://www.d20herosrd.com/4-skills#TOC-VEHICLES) |
-| Pretend to be someone else | [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION) | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) |
+| TASK                                                                            | SKILL                                                                      | OPPOSED BY                                                       |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Sneak up on someone                                                             | [Stealth](https://www.d20herosrd.com/4-skills#TOC-STEALTH)                 | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) |
+| Con someone                                                                     | [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION)             | [Insight](https://www.d20herosrd.com/4-skills#TOC-INSIGHT)       |
+| Win a car race                                                                  | [Vehicles](https://www.d20herosrd.com/4-skills#TOC-VEHICLES)               | [Vehicles](https://www.d20herosrd.com/4-skills#TOC-VEHICLES)     |
+| Pretend to be someone else                                                      | [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION)             | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) |
 | [Steal](https://www.d20herosrd.com/4-skills#TOC-STEALING) a key chain unnoticed | [Sleight of Hand](https://www.d20herosrd.com/4-skills#TOC-SLEIGHT-OF-HAND) | [Perception](https://www.d20herosrd.com/4-skills#TOC-PERCEPTION) |
-| Win a trivia contest | [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE) | [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE) |
-| Break computer security | [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) | [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) |
+| Win a trivia contest                                                            | [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE)             | [Expertise](https://www.d20herosrd.com/4-skills#TOC-EXPERTISE)   |
+| Break computer security                                                         | [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY)           | [Technology](https://www.d20herosrd.com/4-skills#TOC-TECHNOLOGY) |
 
 TABLE: DEGREES OF SUCCESS AND FAILURE
 
-| CHECK RESULT EQUAL OR GREATER THAN | DEGREE | EQUAL OR GREATER THAN … ([DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) 20) |
-| --- | --- | --- |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)+15 | Four (Success) | 35 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)+10 | Three (Success) | 30 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)+5 | Two (Success) | 25 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) | One (Success) | 20 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–5 | One (Failure) | 15 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–10 | Two (Failure) | 10 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–15 | Three (Failure) | 5 |
-| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–20 | Four (Failure) | 0 |
+| CHECK RESULT EQUAL OR GREATER THAN                        | DEGREE          | EQUAL OR GREATER THAN … ([DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) 20) |
+| --------------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------- |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)+15 | Four (Success)  | 35                                                                                  |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)+10 | Three (Success) | 30                                                                                  |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)+5  | Two (Success)   | 25                                                                                  |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)    | One (Success)   | 20                                                                                  |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–5  | One (Failure)   | 15                                                                                  |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–10 | Two (Failure)   | 10                                                                                  |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–15 | Three (Failure) | 5                                                                                   |
+| [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS)–20 | Four (Failure)  | 0                                                                                   |
 
 ### CIRCUMSTANCE MODIFIERS
 
@@ -318,13 +318,13 @@ Team Check = +2 circumstance bonus for one total degree of success
 
 ### ATTACK CHECKS
 
-An **attack check** determines whether or not you hit an opponent in combat with an attack. It is a d20 ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.") roll plus your bonus with that particular attack, usually based off of [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) or [Dexterity](https://www.d20herosrd.com/3-abilities#TOC-DEXTERITY-DEX-) and appropriate modifiers, like the Close and [Ranged Combat](https://www.d20herosrd.com/4-skills#TOC-RANGED-COMBAT) skills. The difficulty is your target’s defense class: [Parry](https://www.d20herosrd.com/3-abilities#TOC-PARRY) for close attacks, [Dodge](https://www.d20herosrd.com/3-abilities#TOC-DODGE) for ranged attacks. Certain attacks may target other defenses. If you equal or exceed your target’s defense class result, your attack hits. Otherwise, you miss.
+An **attack check** determines whether or not you hit an opponent in combat with an attack. It is a d20 ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.') roll plus your bonus with that particular attack, usually based off of [Fighting](https://www.d20herosrd.com/3-abilities#TOC-FIGHTING-FGT-) or [Dexterity](https://www.d20herosrd.com/3-abilities#TOC-DEXTERITY-DEX-) and appropriate modifiers, like the Close and [Ranged Combat](https://www.d20herosrd.com/4-skills#TOC-RANGED-COMBAT) skills. The difficulty is your target’s defense class: [Parry](https://www.d20herosrd.com/3-abilities#TOC-PARRY) for close attacks, [Dodge](https://www.d20herosrd.com/3-abilities#TOC-DODGE) for ranged attacks. Certain attacks may target other defenses. If you equal or exceed your target’s defense class result, your attack hits. Otherwise, you miss.
 
 [Attack Check](https://www.d20herosrd.com/#TOC-ATTACK-CHECKS) = d20
 
-![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.")
+![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.')
 
-+ attack bonus + modifiers vs. defense class
+- attack bonus + modifiers vs. defense class
 
 A natural 20 on an attack check (where the die comes up 20) always hits and may be a **critical hit** (see **[Critical Hits](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-CRITICAL-HITS)** in [Action & Adventure](https://www.d20herosrd.com/9-gamemastering/8-action-adventure) for further information). A natural 1 on an attack check (where the die comes up 1) always misses, regardless of the check total. This differs from normal checks and reflects the variable and unpredictable nature of combat.
 
@@ -332,13 +332,13 @@ A natural 20 on an attack check (where the die comes up 20) always hits and may 
 
 A **resistance check** is an attempt to resist different effects, ranging from damage and injury to traps, poisons, and various power effects. A resistance check is a d20
 
-![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.")
+![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.')
 
 roll + the appropriate defense (typically [Dodge](https://www.d20herosrd.com/3-abilities#TOC-DODGE), [Fortitude](https://www.d20herosrd.com/3-abilities#TOC-FORTITUDE), [Toughness](https://www.d20herosrd.com/3-abilities#TOC-TOUGHNESS), or [Will](https://www.d20herosrd.com/3-abilities#TOC-WILL)).
 
 Resistance Check = d20
 
-![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png "This is a d20.") + defense bonus + modifiers vs. hazard’s [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) (generally 10 + rank)
+![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/d20.png 'This is a d20.') + defense bonus + modifiers vs. hazard’s [DC](https://www.d20herosrd.com/#TOC-DIFFICULTY-CLASS) (generally 10 + rank)
 
 The difficulty class is based on the strength of the hazard, such as the rank of an effect or the strength of a disease or poison, typically that value plus 10 (like a routine check). Resistance checks may be graded, with different results at different degrees.
 

@@ -1,6 +1,6 @@
 # Sample Powers
 
-This page provides examples of some of the most common powers found amongst superhero characters to give you both a ‘menu’ of premade powers to choose from as well as an idea of the sort of powers you can make when creating your own heroes and villains. Sample powers are presented on Table: Power Effects in *italics*.
+This page provides examples of some of the most common powers found amongst superhero characters to give you both a ‘menu’ of premade powers to choose from as well as an idea of the sort of powers you can make when creating your own heroes and villains. Sample powers are presented on Table: Power Effects in _italics_.
 
 **Subpages**
 

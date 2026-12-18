@@ -13,12 +13,12 @@ You can read another character’s mind. To use Mind Reading, make an opposed ef
 
 TABLE: MIND READING RESISTANCE CHECK
 
-| SUCCESS | DEGREE OF CONTACT |
-| --- | --- |
-| 1 | **Surface thoughts**: You can read what the target is presently thinking. Mind Reading transcends language; you comprehend the target’s thoughts whether or not you share a common language. |
-| 2 | **Personal thoughts**: You can probe deeper into the target’s mind for information. You can essentially ask any one question and receive the answer from the target’s mind. If the target doesn’t know the answer, then you know that as well. |
-| 3 | **Memory**: You can read the subject’s memories and recollections. This allows you to perceive them exactly as the target recalls them, one memory per round. |
-| 4 | **Subconscious**: You can read memories from the target’s subconscious, things even the target does not consciously know. This might mean repressed or hidden memories, deep-seated psychological traumas, or even other personalities. |
+| SUCCESS | DEGREE OF CONTACT                                                                                                                                                                                                                              |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | **Surface thoughts**: You can read what the target is presently thinking. Mind Reading transcends language; you comprehend the target’s thoughts whether or not you share a common language.                                                   |
+| 2       | **Personal thoughts**: You can probe deeper into the target’s mind for information. You can essentially ask any one question and receive the answer from the target’s mind. If the target doesn’t know the answer, then you know that as well. |
+| 3       | **Memory**: You can read the subject’s memories and recollections. This allows you to perceive them exactly as the target recalls them, one memory per round.                                                                                  |
+| 4       | **Subconscious**: You can read memories from the target’s subconscious, things even the target does not consciously know. This might mean repressed or hidden memories, deep-seated psychological traumas, or even other personalities.        |
 
 If you lose the opposed check, you cannot read the target’s mind. With two or more degrees of failure, any renewed attempt in that scene requires extra effort (see
 **Extra Effort**). If you desire a greater degree of contact, you must take another standard action and make a new opposed check.

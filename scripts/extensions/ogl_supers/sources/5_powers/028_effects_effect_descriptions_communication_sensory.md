@@ -30,13 +30,13 @@ Your rank determines you maximum Communication range:
 
 TABLE: COMMUNICATION RANGE
 
-| RANK | DISTANCE |
-| --- | --- |
-| 1 | Close range (within 100 feet) |
-| 2 | Short range (within 1 mile) |
-| 3 | Long range (statewide or across a small nation) |
-| 4 | Worldwide (anywhere on Earth (or a similar-sized planet)) |
-| 5 | Unlimited (effectively anywhere) |
+| RANK | DISTANCE                                                  |
+| ---- | --------------------------------------------------------- |
+| 1    | Close range (within 100 feet)                             |
+| 2    | Short range (within 1 mile)                               |
+| 3    | Long range (statewide or across a small nation)           |
+| 4    | Worldwide (anywhere on Earth (or a similar-sized planet)) |
+| 5    | Unlimited (effectively anywhere)                          |
 
 Communication is instantaneous with any subject within your range.
 

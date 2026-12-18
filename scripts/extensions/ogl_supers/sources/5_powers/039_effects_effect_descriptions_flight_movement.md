@@ -9,7 +9,7 @@ FLIGHT (MOVEMENT)
 **Duration**: Sustained •
 **Cost**: 2 points per rank
 
-[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/Flight.jpg)](http://stornart.com/images/artfiles/Flight.jpg "Image used by permission from artist.")
+[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/Flight.jpg)](http://stornart.com/images/artfiles/Flight.jpg 'Image used by permission from artist.')
 
 You can fly through the air, including hovering in place. You have a flight speed rank equal to your effect rank.
 

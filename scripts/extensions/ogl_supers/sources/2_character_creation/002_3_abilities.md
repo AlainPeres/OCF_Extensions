@@ -12,9 +12,9 @@ The ability rank is added to, or subtracted from, die rolls when your character 
 
 You choose your hero’s ability ranks by spending character points on them. Increasing an ability rank by 1 costs 2 character points, so putting two points into [Strength](https://www.d20herosrd.com/3-abilities#TOC-STRENGTH-STR-), for example, raises it from 0 to 1. Remember a rank of 0 is average, 2 is a fair amount of talent or natural ability, 3 is exceptional, 4 extraordinary, and so forth. (See **Table: Ability Benchmarks**.)
 
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TABLE: ABILITY BENCHMARKS  | RANK | DESCRIPTION | | --- | --- | | -5 | Completely inept or disabled | | -4 | Weak; infant | | -3 | Younger child | | -2 | Child, elderly, impaired | | -1 | Below average; teenager | | 0 | Average adult | | 1 | Above average | | 2 | Well above average | | 3 | Gifted | | 4 | Highly gifted | | 5 | Best in a nation | | 6 | One of the best in the world | | 7 | Best ever; peak of human achievement | | 8 | Low superhuman | | 10 | Moderate superhuman | | 13 | High superhuman | | 15 | Very high superhuman | | 20 | Cosmic | | Beyond Human  Although a rank of 7 is defined as “the peak of human achievement” in an ability on **Table: Ability Benchmarks**, a character with an ability rank greater than 7 isn’t necessarily “non-human,” merely superhuman in comparison to ordinary people. Many “normal human” characters in the comics have truly superhuman abilities, particularly mental abilities. A character can have a superhuman ability rank without necessarily being anything other than an amazingly talented, well-trained human being. The limits of what “normal” people can accomplish is up to the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) and depends very much on the style of the game. |
+|                           |      |             |     |     |     |     |     |                              |     |     |              |     |     |               |     |     |                          |     |     |                         |     |     |               |     |     |               |     |     |                    |     |     |        |     |     |               |     |     |                  |     |
+| ------------------------- | ---- | ----------- | --- | --- | --- | --- | --- | ---------------------------- | --- | --- | ------------ | --- | --- | ------------- | --- | --- | ------------------------ | --- | --- | ----------------------- | --- | --- | ------------- | --- | --- | ------------- | --- | --- | ------------------ | --- | --- | ------ | --- | --- | ------------- | --- | --- | ---------------- | --- |
+| TABLE: ABILITY BENCHMARKS | RANK | DESCRIPTION |     | --- | --- |     | -5  | Completely inept or disabled |     | -4  | Weak; infant |     | -3  | Younger child |     | -2  | Child, elderly, impaired |     | -1  | Below average; teenager |     | 0   | Average adult |     | 1   | Above average |     | 2   | Well above average |     | 3   | Gifted |     | 4   | Highly gifted |     | 5   | Best in a nation |     | 6   | One of the best in the world |     | 7   | Best ever; peak of human achievement |     | 8   | Low superhuman |     | 10  | Moderate superhuman |     | 13  | High superhuman |     | 15  | Very high superhuman |     | 20  | Cosmic |     | Beyond Human Although a rank of 7 is defined as “the peak of human achievement” in an ability on **Table: Ability Benchmarks**, a character with an ability rank greater than 7 isn’t necessarily “non-human,” merely superhuman in comparison to ordinary people. Many “normal human” characters in the comics have truly superhuman abilities, particularly mental abilities. A character can have a superhuman ability rank without necessarily being anything other than an amazingly talented, well-trained human being. The limits of what “normal” people can accomplish is up to the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) and depends very much on the style of the game. |
 
 ### REDUCING ABILITIES
 
@@ -96,13 +96,13 @@ Presence is force of personality, persuasiveness, leadership ability and (to a l
 - [Deception](https://www.d20herosrd.com/4-skills#TOC-DECEPTION), [Intimidation](https://www.d20herosrd.com/4-skills#TOC-INTIMIDATION), and [Persuasion](https://www.d20herosrd.com/4-skills#TOC-PERSUASION) skill checks.
 - Presence checks to influence others through force of personality when a specific skill doesn’t apply.
 
-|  |  |
-| --- | --- |
-|  | Related Products in the Open Gaming Store! |
+|     |                                            |
+| --- | ------------------------------------------ |
+|     | Related Products in the Open Gaming Store! |
 
-|  |  |  |  |
+|     |     |     |     |
 | --- | --- | --- | --- |
-|  |  |  |  |
+|     |     |     |     |
 
 ENHANCED ABILITIES
 

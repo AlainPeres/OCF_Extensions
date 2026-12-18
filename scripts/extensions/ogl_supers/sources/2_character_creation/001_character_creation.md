@@ -1,6 +1,6 @@
 # Character Creation
 
- ![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/banner-power.png)
+![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/banner-power.png)
 
 You might want to start with [a character sheet](https://www.d20herosrd.com/hero-resources/MnM3_charsheet_color.pdf?attredirects=0).
 
@@ -22,7 +22,7 @@ Designing a hero from scratch follows a series of simple steps. You’ll need a 
 
 ### 1. CONCEPT
 
- [![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/FirewingLoRes.jpg)](http://stornart.com/images/artfiles/FirewingLoRes.jpg "Image used by permission from artist.")
+[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/FirewingLoRes.jpg)](http://stornart.com/images/artfiles/FirewingLoRes.jpg 'Image used by permission from artist.')
 
 Before you get started, consider what sort of hero you want to create. What are the hero’s basic abilities? What are the hero’s powers? What’s the hero’s origin? You may want to take a look at some [**archetypes**](004_archetypes.md) for ideas of the different types of heroes you can create. You also can draw inspiration from your favorite characters from comic books, television, or movies. Take a look through **[Advantages](001_index.md#TOC-6.-ADVANTAGES)** and see if any of the powers there inspire a character idea. You may want to jot down a few notes about the sort of hero you’d prefer to play, which will help guide you through the rest of the character design process.
 
@@ -120,38 +120,38 @@ Heroes at this level are among the most powerful beings of the universe. They ar
 
 TABLE: STARTING CHARACTER POINTS
 
-| [POWER LEVEL](https://www.d20herosrd.com/2-secret-origins#TOC-POWER-LEVEL) | CP |
-| --- | --- |
-| 1 | 15 |
-| 2 | 30 |
-| 3 | 45 |
-| 4 | 60 |
-| 5 | 75 |
-| 6 | 90 |
-| 7 | 105 |
-| 8 | 120 |
-| 9 | 135 |
-| 10 | 150 |
-| 11 | 165 |
-| 12 | 180 |
-| 13 | 195 |
-| 14 | 210 |
-| 15 | 225 |
-| 16 | 240 |
-| 17 | 255 |
-| 18 | 270 |
-| 19 | 285 |
-| 20 | 300 |
+| [POWER LEVEL](https://www.d20herosrd.com/2-secret-origins#TOC-POWER-LEVEL) | CP  |
+| -------------------------------------------------------------------------- | --- |
+| 1                                                                          | 15  |
+| 2                                                                          | 30  |
+| 3                                                                          | 45  |
+| 4                                                                          | 60  |
+| 5                                                                          | 75  |
+| 6                                                                          | 90  |
+| 7                                                                          | 105 |
+| 8                                                                          | 120 |
+| 9                                                                          | 135 |
+| 10                                                                         | 150 |
+| 11                                                                         | 165 |
+| 12                                                                         | 180 |
+| 13                                                                         | 195 |
+| 14                                                                         | 210 |
+| 15                                                                         | 225 |
+| 16                                                                         | 240 |
+| 17                                                                         | 255 |
+| 18                                                                         | 270 |
+| 19                                                                         | 285 |
+| 20                                                                         | 300 |
 
 TABLE: BASIC TRAIT COSTS
 
-| TRAIT | COST IN CHARACTER POINTS |
-| --- | --- |
-| Ability | 2 per ability rank |
-| Defense | 1 per defense rank |
-| Skill | 1 per 2 skill ranks |
-| [Advantage](https://www.d20herosrd.com/#TOC-ADVANTAGES) | 1 per advantage or advantage rank |
-| [Power](https://www.d20herosrd.com/#TOC-POWER) | ((base effect cost + extras – flaws) x rank) + flat modifiers |
+| TRAIT                                                   | COST IN CHARACTER POINTS                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| Ability                                                 | 2 per ability rank                                            |
+| Defense                                                 | 1 per defense rank                                            |
+| Skill                                                   | 1 per 2 skill ranks                                           |
+| [Advantage](https://www.d20herosrd.com/#TOC-ADVANTAGES) | 1 per advantage or advantage rank                             |
+| [Power](https://www.d20herosrd.com/#TOC-POWER)          | ((base effect cost + extras – flaws) x rank) + flat modifiers |
 
 Power level is a value set by the [Gamemaster](https://www.d20herosrd.com/#TOC-GAMEMASTERS) for the series as a whole. It places certain limits on where and how players can spend Character points when creating or improving their heroes. Power level imposes the following limits:
 

@@ -204,7 +204,7 @@ Unlike devices, you do not have the choice of suffering the strain of extra effo
 
 GENERAL EQUIPMENT
 
-[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/AgentLoRes.jpg)](http://stornart.com/images/artfiles/AgentLoRes.jpg "Image used by permission from artist.")
+[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/AgentLoRes.jpg)](http://stornart.com/images/artfiles/AgentLoRes.jpg 'Image used by permission from artist.')
 
 Most items of general equipment provide Features or other comparatively minor effects. Each of the following items is a rank 1 [Feature](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/feature-general), costing 1 point, unless specified otherwise.
 
@@ -290,28 +290,28 @@ Melee weapons are hand-held close combat weapons. They typically have a Strength
 
 TABLE: MELEE WEAPONS
 
-| SIMPLE WEAPONS | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Brass Knuckles | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 1, bludgeoning | 20 | 1 |
-| Club | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 2, bludgeoning | 20 | 2 |
-| Knife | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 1, piercing | 19-20 | 2 |
-| Pepper Spray | Close Visual [Dazzle](https://www.d20herosrd.com/6-powers/effects/sample-powers/dazzle) 4, chemical | 20 | 2 |
-| Stun Gun | [Affliction](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/affliction-attack) 5, electrical | 20 | 5 |
-| ARCHAIC WEAPONS | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Battleaxe | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, slashing | 20 | 3 |
-| Sword | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, slashing | 19-20 | 4 |
-| Spear | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, piercing | 19-20 | 4 |
-| Warhammer | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, bludgeoning | 20 | 3 |
-| EXOTIC WEAPONS | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Chain | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 2, [Improved Grab](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-GRAB-COMBAT-), [Improved Trip](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-TRIP-COMBAT-), Reach 2 | 20 | 6 |
-| Chainsaw | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 6, slashing | 20 | 6 |
-| Nunchaku | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 2, bludgeoning | 19-20 | 3 |
-| Whip | [Improved Grab](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-GRAB-COMBAT-), [Improved Trip](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-TRIP-COMBAT-), Reach 3 | 20 | 5 |
+| SIMPLE WEAPONS  |                                                                                                                                                                                                                                                                            |          |      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| WEAPON          | EFFECT                                                                                                                                                                                                                                                                     | CRITICAL | COST |
+| Brass Knuckles  | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 1, bludgeoning                                                                                                                                                                     | 20       | 1    |
+| Club            | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 2, bludgeoning                                                                                                                                                                     | 20       | 2    |
+| Knife           | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 1, piercing                                                                                                                                                                        | 19-20    | 2    |
+| Pepper Spray    | Close Visual [Dazzle](https://www.d20herosrd.com/6-powers/effects/sample-powers/dazzle) 4, chemical                                                                                                                                                                        | 20       | 2    |
+| Stun Gun        | [Affliction](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/affliction-attack) 5, electrical                                                                                                                                                              | 20       | 5    |
+| ARCHAIC WEAPONS |                                                                                                                                                                                                                                                                            |          |      |
+| ---             | ---                                                                                                                                                                                                                                                                        | ---      | ---  |
+| WEAPON          | EFFECT                                                                                                                                                                                                                                                                     | CRITICAL | COST |
+| Battleaxe       | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, slashing                                                                                                                                                                        | 20       | 3    |
+| Sword           | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, slashing                                                                                                                                                                        | 19-20    | 4    |
+| Spear           | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, piercing                                                                                                                                                                        | 19-20    | 4    |
+| Warhammer       | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 3, bludgeoning                                                                                                                                                                     | 20       | 3    |
+| EXOTIC WEAPONS  |                                                                                                                                                                                                                                                                            |          |      |
+| ---             | ---                                                                                                                                                                                                                                                                        | ---      | ---  |
+| WEAPON          | EFFECT                                                                                                                                                                                                                                                                     | CRITICAL | COST |
+| Chain           | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 2, [Improved Grab](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-GRAB-COMBAT-), [Improved Trip](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-TRIP-COMBAT-), Reach 2 | 20       | 6    |
+| Chainsaw        | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 6, slashing                                                                                                                                                                        | 20       | 6    |
+| Nunchaku        | [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 2, bludgeoning                                                                                                                                                                     | 19-20    | 3    |
+| Whip            | [Improved Grab](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-GRAB-COMBAT-), [Improved Trip](https://www.d20herosrd.com/5-advantages#TOC-IMPROVED-TRIP-COMBAT-), Reach 3                                                                                            | 20       | 5    |
 
 ### SIMPLE MELEE WEAPONS
 
@@ -343,38 +343,38 @@ Like melee weapons, ranged weapons have category, effect, critical, and cost tra
 
 TABLE: RANGED WEAPONS
 
-| PROJECTILE WEAPONS | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Holdout pistol | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 2 | 20 | 4 |
-| [Light](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-LIGHT-AND-DARKNESS) pistol | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3 | 20 | 6 |
-| Heavy pistol | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 4 | 20 | 8 |
-| Machine pistol | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3 | 20 | 9 |
-| Submachine gun | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 4 | 20 | 12 |
-| Shotgun | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5\* | 20 | 10 |
-| Assault rifle | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5 | 20 | 15 |
-| Sniper rifle | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5 | 19-20 | 11 |
-| Bow | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3 | 20 | 6 |
-| Crossbow | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3 | 19-20 | 7 |
-| ENERGY WEAPONS | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Blaster pistol | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5 | 20 | 10 |
-| Blaster rifle | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 8 | 20 | 16 |
-| Taser | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Affliction](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/affliction-attack) 5\* | 20 | 10 |
-| HEAVY WEAPONS | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Flamethrower | Cone or Line Area [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 6 | — | 13 |
-| Grenade launcher | Burst Area [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5 | — | 15 |
-| Rocket launcher | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 10, Burst Area 7 | 20 | 27 |
-| THROWN [WEAPONS](001_index.md#TOC-WEAPONS) | | | |
-| --- | --- | --- | --- |
-| WEAPON | EFFECT | CRITICAL | COST |
-| Bolos | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Snare](https://www.d20herosrd.com/6-powers/effects/sample-powers/snare) 3 | 20 | 6 |
-| Boomerang | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 1 | 20 | 2 |
-| Javelin | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 2 | 20 | 4 |
-| Shuriken | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 1 | 20 | 3 |
+| PROJECTILE WEAPONS                                                                                   |                                                                                                                                                                                                                |          |      |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| WEAPON                                                                                               | EFFECT                                                                                                                                                                                                         | CRITICAL | COST |
+| Holdout pistol                                                                                       | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 2                | 20       | 4    |
+| [Light](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-LIGHT-AND-DARKNESS) pistol | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3                | 20       | 6    |
+| Heavy pistol                                                                                         | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 4                | 20       | 8    |
+| Machine pistol                                                                                       | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3    | 20       | 9    |
+| Submachine gun                                                                                       | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 4    | 20       | 12   |
+| Shotgun                                                                                              | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5\*              | 20       | 10   |
+| Assault rifle                                                                                        | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5    | 20       | 15   |
+| Sniper rifle                                                                                         | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5                | 19-20    | 11   |
+| Bow                                                                                                  | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3                | 20       | 6    |
+| Crossbow                                                                                             | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 3                | 19-20    | 7    |
+| ENERGY WEAPONS                                                                                       |                                                                                                                                                                                                                |          |      |
+| ---                                                                                                  | ---                                                                                                                                                                                                            | ---      | ---  |
+| WEAPON                                                                                               | EFFECT                                                                                                                                                                                                         | CRITICAL | COST |
+| Blaster pistol                                                                                       | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5                | 20       | 10   |
+| Blaster rifle                                                                                        | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 8                | 20       | 16   |
+| Taser                                                                                                | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Affliction](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/affliction-attack) 5\* | 20       | 10   |
+| HEAVY WEAPONS                                                                                        |                                                                                                                                                                                                                |          |      |
+| ---                                                                                                  | ---                                                                                                                                                                                                            | ---      | ---  |
+| WEAPON                                                                                               | EFFECT                                                                                                                                                                                                         | CRITICAL | COST |
+| Flamethrower                                                                                         | Cone or Line Area [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 6                                                                                                         | —        | 13   |
+| Grenade launcher                                                                                     | Burst Area [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 5     | —        | 15   |
+| Rocket launcher                                                                                      | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 10, Burst Area 7 | 20       | 27   |
+| THROWN [WEAPONS](001_index.md#TOC-WEAPONS)                                                           |                                                                                                                                                                                                                |          |      |
+| ---                                                                                                  | ---                                                                                                                                                                                                            | ---      | ---  |
+| WEAPON                                                                                               | EFFECT                                                                                                                                                                                                         | CRITICAL | COST |
+| Bolos                                                                                                | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Snare](https://www.d20herosrd.com/6-powers/effects/sample-powers/snare) 3                          | 20       | 6    |
+| Boomerang                                                                                            | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 1                | 20       | 2    |
+| Javelin                                                                                              | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 2                | 20       | 4    |
+| Shuriken                                                                                             | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Multiattack [Damage](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-DAMAGE) 1    | 20       | 3    |
 
 \* = See individual descriptions for more information.
 
@@ -423,19 +423,19 @@ The following accessories can be added to the projectile weapons in this section
 
 TABLE: [GRENADES AND EXPLOSIVES](001_index.md#TOC-GRENADES-AND-EXPLOSIVES)
 
-| GRENADES | | | |
-| --- | --- | --- | --- |
-| ITEM | EFFECT | CRITICAL | COST |
-| Fragmentation | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 5 | 15 | 15 |
-| Smoke | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Cloud Area [Concealment](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-CONCEALMENT) [Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-ATTACK-STANDARD-ACTION) 4 | 14 | 12 |
-| Flash-bang | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Dazzle](https://www.d20herosrd.com/6-powers/effects/sample-powers/dazzle) 4 | 14 | 16 |
-| [Sleep](https://www.d20herosrd.com/6-powers/effects/sample-powers/sleep) gas | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Cloud Area [Sleep](https://www.d20herosrd.com/6-powers/effects/sample-powers/sleep) 4\* | 14 | 12 |
-| Tear gas | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Cloud Area [Affliction](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/affliction-attack) 4\* | 14 | 16 |
-| EXPLOSIVES | | | |
-| --- | --- | --- | --- |
-| ITEM | EFFECT | CRITICAL | COST |
-| Dynamite | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 5 | 15 | 15 |
-| Plastic explosive | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 10 | 20 | 30 |
+| GRENADES                                                                     |                                                                                                                                                                                                                                                                                                                         |          |      |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| ITEM                                                                         | EFFECT                                                                                                                                                                                                                                                                                                                  | CRITICAL | COST |
+| Fragmentation                                                                | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 5                                                                                                         | 15       | 15   |
+| Smoke                                                                        | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Cloud Area [Concealment](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-CONCEALMENT) [Attack](https://www.d20herosrd.com/9-gamemastering/8-action-adventure#TOC-ATTACK-STANDARD-ACTION) 4 | 14       | 12   |
+| Flash-bang                                                                   | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Dazzle](https://www.d20herosrd.com/6-powers/effects/sample-powers/dazzle) 4                                                                                                                      | 14       | 16   |
+| [Sleep](https://www.d20herosrd.com/6-powers/effects/sample-powers/sleep) gas | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Cloud Area [Sleep](https://www.d20herosrd.com/6-powers/effects/sample-powers/sleep) 4\*                                                                                                                      | 14       | 12   |
+| Tear gas                                                                     | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Cloud Area [Affliction](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/affliction-attack) 4\*                                                                                               | 14       | 16   |
+| EXPLOSIVES                                                                   |                                                                                                                                                                                                                                                                                                                         |          |      |
+| ---                                                                          | ---                                                                                                                                                                                                                                                                                                                     | ---      | ---  |
+| ITEM                                                                         | EFFECT                                                                                                                                                                                                                                                                                                                  | CRITICAL | COST |
+| Dynamite                                                                     | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 5                                                                                                         | 15       | 15   |
+| Plastic explosive                                                            | [Ranged](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/senses-sensory#TOC-RANGED-1-RANK) Burst Area [Damage](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/damage-attack) 10                                                                                                        | 20       | 30   |
 
 \* = See individual descriptions for more information.
 
@@ -465,24 +465,24 @@ Armor has the following traits:
 
 TABLE: ARMOR
 
-| ARCHAIC ARMOR | | | |
-| --- | --- | --- | --- |
-| ARMOR | EFFECT | COST |
-| Leather | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 1 | 1 |
-| Chain-mail | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 3 | 3 |
-| Plate-mail | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 5 | 5 |
-| Full-plate | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 6 | 6 |
-| MODERN ARMOR | | | |
-| --- | --- | --- | --- |
-| ARMOR | EFFECT | COST |
-| Undercover shirt | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 2, Limited to Ballistic, Subtle | 2 |
-| Bulletproof vest | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 4, Limited to Ballistic, Subtle | 3 |
-| SHIELDS | | | |
-| --- | --- | --- | --- |
-| ITEM | EFFECT | COST |
-| Small shield | +1 [Active Defenses](https://www.d20herosrd.com/3-abilities#TOC-ACTIVE-DEFENSES) | 2 |
-| Medium shield | +2 [Active Defenses](https://www.d20herosrd.com/3-abilities#TOC-ACTIVE-DEFENSES) | 4 |
-| Large shield | +3 [Active Defenses](https://www.d20herosrd.com/3-abilities#TOC-ACTIVE-DEFENSES) | 6 |
+| ARCHAIC ARMOR    |                                                                                                                                  |      |     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---- | --- |
+| ARMOR            | EFFECT                                                                                                                           | COST |
+| Leather          | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 1                               | 1    |
+| Chain-mail       | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 3                               | 3    |
+| Plate-mail       | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 5                               | 5    |
+| Full-plate       | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 6                               | 6    |
+| MODERN ARMOR     |                                                                                                                                  |      |     |
+| ---              | ---                                                                                                                              | ---  | --- |
+| ARMOR            | EFFECT                                                                                                                           | COST |
+| Undercover shirt | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 2, Limited to Ballistic, Subtle | 2    |
+| Bulletproof vest | [Protection](https://www.d20herosrd.com/6-powers/effects/effect-descriptions/protection-defense) 4, Limited to Ballistic, Subtle | 3    |
+| SHIELDS          |                                                                                                                                  |      |     |
+| ---              | ---                                                                                                                              | ---  | --- |
+| ITEM             | EFFECT                                                                                                                           | COST |
+| Small shield     | +1 [Active Defenses](https://www.d20herosrd.com/3-abilities#TOC-ACTIVE-DEFENSES)                                                 | 2    |
+| Medium shield    | +2 [Active Defenses](https://www.d20herosrd.com/3-abilities#TOC-ACTIVE-DEFENSES)                                                 | 4    |
+| Large shield     | +3 [Active Defenses](https://www.d20herosrd.com/3-abilities#TOC-ACTIVE-DEFENSES)                                                 | 6    |
 
 ### ARCHAIC ARMOR
 

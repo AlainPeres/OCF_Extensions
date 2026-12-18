@@ -9,7 +9,7 @@ LUCK CONTROL (CONTROL)
 **Duration**: Instant •
 **Cost**: 3 points per rank
 
-[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/GeorgeLores.jpg)](http://stornart.com/images/artfiles/GeorgeLores.jpg "Image used by permission from artist.")
+[![](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/GeorgeLores.jpg)](http://stornart.com/images/artfiles/GeorgeLores.jpg 'Image used by permission from artist.')
 
 You can use victory points or ranks of Luck to affect others in various ways (see
 **victory points**). For each rank you have in this effect, choose one of the following capabilities:

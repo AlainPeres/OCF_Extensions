@@ -3,7 +3,7 @@
 ### OPEN GAME LICENSE Version 1.0a
 
 [![Creative Commons License](https://www.d20herosrd.com/wp-content/uploads/sites/7/2016/11/88x31-2.png)](http://creativecommons.org/licenses/by-sa/3.0/)
- This work is licensed under a [Creative Commons Attribution-ShareAlike 3.0 Unported License](http://creativecommons.org/licenses/by-sa/3.0/).
+This work is licensed under a [Creative Commons Attribution-ShareAlike 3.0 Unported License](http://creativecommons.org/licenses/by-sa/3.0/).
 
 The following text is the property of Wizards of the Coast, Inc. and is Copyright 2000 Wizards of the Coast, Inc (“Wizards”). All Rights Reserved.
 

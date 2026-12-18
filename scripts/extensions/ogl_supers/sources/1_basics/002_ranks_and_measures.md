@@ -26,45 +26,45 @@ As another example, the distance rank a hero can throw something equals the hero
 
 ### MEASUREMENTS TABLE
 
-| RANK | MASS | TIME | DISTANCE | VOLUME |
-| --- | --- | --- | --- | --- |
-| –5 | 1.5 lb. | 1/8 second | 6 inches | 1/32 cft. |
-| –4 | 3 lbs. | 1/4 second | 1 foot | 1/16 cft. |
-| –3 | 6 lbs. | 1/2 second | 3 feet | 1/8 cft. |
-| –2 | 12 lbs. | 1 second | 6 feet | 1/4 cft. |
-| –1 | 25 lbs. | 3 seconds | 15 feet | 1/2 cft. |
-| 0 | 50 lbs. | 6 seconds | 30 feet | 1 cft. |
-| 1 | 100 lbs. | 12 seconds | 60 feet | 2 cft. |
-| 2 | 200 lbs. | 30 seconds | 120 feet | 4 cft. |
-| 3 | 400 lbs. | 1 minute | 250 feet | 8 cft. |
-| 4 | 800 lbs. | 2 minutes | 500 feet | 15 cft. |
-| 5 | 1,600 lbs. | 4 minutes | 900 feet | 30 cft. |
-| 6 | 3,200 lbs. | 8 minutes | 1,800 feet | 60 cft. |
-| 7 | 3 tons | 15 minutes | 1/2 mile | 125 cft. |
-| 8 | 6 tons | 30 minutes | 1 mile | 250 cft. |
-| 9 | 12 tons | 1 hour | 2 miles | 500 cft. |
-| 10 | 25 tons | 2 hours | 4 miles | 1,000 cft. |
-| 11 | 50 tons | 4 hours | 8 miles | 2,000 cft. |
-| 12 | 100 tons | 8 hours | 16 miles | 4,000 cft. |
-| 13 | 200 tons | 16 hours | 30 miles | 8,000 cft. |
-| 14 | 400 tons | 1 day | 60 miles | 15,000 cft. |
-| 15 | 800 tons | 2 days | 120 miles | 32,000 cft. |
-| 16 | 1,600 tons | 4 days | 250 miles | 65,000 cft. |
-| 17 | 3.2 ktons | 1 week | 500 miles | 125,000 cft. |
-| 18 | 6 ktons | 2 weeks | 1,000 miles | 250,000 cft. |
-| 19 | 12 ktons | 1 month | 2,000 miles | 500,000 cft. |
-| 20 | 25 ktons | 2 months | 4,000 miles | 1 million cft. |
-| 21 | 50 ktons | 4 months | 8,000 miles | 2 million cft. |
-| 22 | 100 ktons | 8 months | 16,000 miles | 4 million cft. |
-| 23 | 200 ktons | 1.5 years | 32,000 miles | 8 million cft. |
-| 24 | 400 ktons | 3 years | 64,000 miles | 15 million cft. |
-| 25 | 800 ktons | 6 years | 125,000 miles | 32 million cft. |
-| 26 | 1,600 ktons | 12 years | 250,000 miles | 65 million cft. |
-| 27 | 3,200 ktons | 25 years | 500,000 miles | 125 million cft. |
-| 28 | 6,400 ktons | 50 years | 1 million miles | 250 million cft. |
-| 29 | 12,500 ktons | 100 years | 2 million miles | 500 million cft. |
-| 30 | 25,000 ktons | 200 years | 4 million miles | 1 billion cft. |
-| +1 | x2 | x2 | x2 | x2 |
+| RANK | MASS         | TIME       | DISTANCE        | VOLUME           |
+| ---- | ------------ | ---------- | --------------- | ---------------- |
+| –5   | 1.5 lb.      | 1/8 second | 6 inches        | 1/32 cft.        |
+| –4   | 3 lbs.       | 1/4 second | 1 foot          | 1/16 cft.        |
+| –3   | 6 lbs.       | 1/2 second | 3 feet          | 1/8 cft.         |
+| –2   | 12 lbs.      | 1 second   | 6 feet          | 1/4 cft.         |
+| –1   | 25 lbs.      | 3 seconds  | 15 feet         | 1/2 cft.         |
+| 0    | 50 lbs.      | 6 seconds  | 30 feet         | 1 cft.           |
+| 1    | 100 lbs.     | 12 seconds | 60 feet         | 2 cft.           |
+| 2    | 200 lbs.     | 30 seconds | 120 feet        | 4 cft.           |
+| 3    | 400 lbs.     | 1 minute   | 250 feet        | 8 cft.           |
+| 4    | 800 lbs.     | 2 minutes  | 500 feet        | 15 cft.          |
+| 5    | 1,600 lbs.   | 4 minutes  | 900 feet        | 30 cft.          |
+| 6    | 3,200 lbs.   | 8 minutes  | 1,800 feet      | 60 cft.          |
+| 7    | 3 tons       | 15 minutes | 1/2 mile        | 125 cft.         |
+| 8    | 6 tons       | 30 minutes | 1 mile          | 250 cft.         |
+| 9    | 12 tons      | 1 hour     | 2 miles         | 500 cft.         |
+| 10   | 25 tons      | 2 hours    | 4 miles         | 1,000 cft.       |
+| 11   | 50 tons      | 4 hours    | 8 miles         | 2,000 cft.       |
+| 12   | 100 tons     | 8 hours    | 16 miles        | 4,000 cft.       |
+| 13   | 200 tons     | 16 hours   | 30 miles        | 8,000 cft.       |
+| 14   | 400 tons     | 1 day      | 60 miles        | 15,000 cft.      |
+| 15   | 800 tons     | 2 days     | 120 miles       | 32,000 cft.      |
+| 16   | 1,600 tons   | 4 days     | 250 miles       | 65,000 cft.      |
+| 17   | 3.2 ktons    | 1 week     | 500 miles       | 125,000 cft.     |
+| 18   | 6 ktons      | 2 weeks    | 1,000 miles     | 250,000 cft.     |
+| 19   | 12 ktons     | 1 month    | 2,000 miles     | 500,000 cft.     |
+| 20   | 25 ktons     | 2 months   | 4,000 miles     | 1 million cft.   |
+| 21   | 50 ktons     | 4 months   | 8,000 miles     | 2 million cft.   |
+| 22   | 100 ktons    | 8 months   | 16,000 miles    | 4 million cft.   |
+| 23   | 200 ktons    | 1.5 years  | 32,000 miles    | 8 million cft.   |
+| 24   | 400 ktons    | 3 years    | 64,000 miles    | 15 million cft.  |
+| 25   | 800 ktons    | 6 years    | 125,000 miles   | 32 million cft.  |
+| 26   | 1,600 ktons  | 12 years   | 250,000 miles   | 65 million cft.  |
+| 27   | 3,200 ktons  | 25 years   | 500,000 miles   | 125 million cft. |
+| 28   | 6,400 ktons  | 50 years   | 1 million miles | 250 million cft. |
+| 29   | 12,500 ktons | 100 years  | 2 million miles | 500 million cft. |
+| 30   | 25,000 ktons | 200 years  | 4 million miles | 1 billion cft.   |
+| +1   | x2           | x2         | x2              | x2               |
 
 ### Things to Know About Measurements
 
