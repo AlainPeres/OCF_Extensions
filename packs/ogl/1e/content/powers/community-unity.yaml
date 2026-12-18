@@ -1,0 +1,8 @@
+id: powers.community-unity
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-community'
+  minLevel: 8
+  uses: per-four
+  usesFrom: 8

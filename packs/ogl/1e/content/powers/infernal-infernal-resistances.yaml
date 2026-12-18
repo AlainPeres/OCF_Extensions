@@ -1,0 +1,15 @@
+id: powers.infernal-infernal-resistances
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-infernal'
+  minLevel: 3
+effects:
+  - { target: resist.fire, op: atLeast, value: 5, when: 'powers.level.bloodline >= 3' }
+  - { target: resist.fire, op: atLeast, value: 10, when: 'powers.level.bloodline >= 9' }
+  - {
+      target: saves.vs.poison,
+      op: add,
+      value: 'powers.level.bloodline >= 9 ? 4 : 2',
+      when: 'powers.level.bloodline >= 3',
+    }

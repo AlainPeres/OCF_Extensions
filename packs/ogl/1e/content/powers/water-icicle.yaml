@@ -1,0 +1,11 @@
+id: powers.water-icicle
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-water'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: cold
+  scale: half
+  hasDice: true

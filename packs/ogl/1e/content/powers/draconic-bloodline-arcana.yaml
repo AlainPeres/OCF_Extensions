@@ -1,0 +1,5 @@
+id: powers.draconic-bloodline-arcana
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-draconic'

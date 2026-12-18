@@ -1,0 +1,12 @@
+id: powers.plant-bramble-armor
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-plant'
+  minLevel: 6
+  uses: level
+  unit: rounds
+  dice: 1d6
+  energy: piercing
+  scale: half
+  hasDice: true

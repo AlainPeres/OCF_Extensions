@@ -1,0 +1,5 @@
+id: powers.evocation-intense-spells
+type: power
+fields:
+  kind: school
+  option: 'options.school-evocation'

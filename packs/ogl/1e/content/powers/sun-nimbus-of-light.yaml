@@ -1,0 +1,9 @@
+id: powers.sun-nimbus-of-light
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-sun'
+  minLevel: 8
+  uses: level
+  unit: rounds
+  scale: level

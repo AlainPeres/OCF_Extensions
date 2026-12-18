@@ -1,0 +1,24 @@
+id: powers.enchantment-enchanting-smile
+type: power
+fields:
+  kind: school
+  option: 'options.school-enchantment'
+effects:
+  - {
+      target: skills.bluff.bonus,
+      op: add,
+      value: 'min(6, 2 + floor(powers.level.school / 5))',
+      when: 'powers.level.school >= 1',
+    }
+  - {
+      target: skills.diplomacy.bonus,
+      op: add,
+      value: 'min(6, 2 + floor(powers.level.school / 5))',
+      when: 'powers.level.school >= 1',
+    }
+  - {
+      target: skills.intimidate.bonus,
+      op: add,
+      value: 'min(6, 2 + floor(powers.level.school / 5))',
+      when: 'powers.level.school >= 1',
+    }

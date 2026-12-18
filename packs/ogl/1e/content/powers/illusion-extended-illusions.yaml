@@ -1,0 +1,5 @@
+id: powers.illusion-extended-illusions
+type: power
+fields:
+  kind: school
+  option: 'options.school-illusion'

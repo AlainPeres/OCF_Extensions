@@ -1,0 +1,12 @@
+id: powers.celestial-heavenly-fire
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-celestial'
+  minLevel: 1
+  uses: ability
+  attack: ranged-touch
+  dice: 1d4
+  scale: half
+  energy: divine
+  hasDice: true

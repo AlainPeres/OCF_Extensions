@@ -1,0 +1,7 @@
+id: powers.glory-touch-of-glory
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-glory'
+  uses: ability
+  scale: level

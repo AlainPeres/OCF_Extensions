@@ -1,0 +1,8 @@
+id: powers.evil-scythe-of-evil
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-evil'
+  minLevel: 8
+  uses: per-four
+  usesFrom: 8

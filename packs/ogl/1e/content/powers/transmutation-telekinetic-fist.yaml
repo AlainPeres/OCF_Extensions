@@ -1,0 +1,11 @@
+id: powers.transmutation-telekinetic-fist
+type: power
+fields:
+  kind: school
+  option: 'options.school-transmutation'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d4
+  energy: bludgeoning
+  scale: half
+  hasDice: true

@@ -1,0 +1,8 @@
+id: powers.infernal-corrupting-touch
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-infernal'
+  minLevel: 1
+  uses: ability
+  attack: melee-touch

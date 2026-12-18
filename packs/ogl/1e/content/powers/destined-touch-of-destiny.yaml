@@ -1,0 +1,8 @@
+id: powers.destined-touch-of-destiny
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-destined'
+  minLevel: 1
+  uses: ability
+  scale: half

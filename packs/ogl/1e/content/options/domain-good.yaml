@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.good-touch-of-good }
+  - { item: powers.good-holy-lance }

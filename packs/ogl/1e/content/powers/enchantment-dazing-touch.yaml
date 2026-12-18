@@ -1,0 +1,7 @@
+id: powers.enchantment-dazing-touch
+type: power
+fields:
+  kind: school
+  option: 'options.school-enchantment'
+  uses: ability
+  attack: melee-touch

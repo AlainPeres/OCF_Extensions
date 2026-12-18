@@ -1,0 +1,8 @@
+id: powers.fey-fleeting-glance
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-fey'
+  minLevel: 9
+  uses: level
+  unit: rounds

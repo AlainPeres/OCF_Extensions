@@ -1,0 +1,12 @@
+id: powers.protection-protective-faith
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-protection'
+effects:
+  - {
+      target: saves.resistance,
+      op: atLeast,
+      value: '1 + floor(powers.level.domain / 5)',
+      when: 'powers.level.domain >= 1',
+    }

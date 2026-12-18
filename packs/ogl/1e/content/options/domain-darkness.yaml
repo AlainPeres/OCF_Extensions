@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.darkness-touch-of-darkness }
+  - { item: powers.darkness-eyes-of-darkness }

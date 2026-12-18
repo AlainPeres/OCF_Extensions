@@ -1,0 +1,6 @@
+id: powers.magic-hand-of-the-acolyte
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-magic'
+  uses: ability

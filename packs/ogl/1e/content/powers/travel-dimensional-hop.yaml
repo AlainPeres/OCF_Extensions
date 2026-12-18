@@ -1,0 +1,9 @@
+id: powers.travel-dimensional-hop
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-travel'
+  minLevel: 8
+  uses: level
+  unit: feet
+  perLevel: 10

@@ -31,6 +31,7 @@ function sheetData() {
     'creature',
     'buff',
     'affliction',
+    'power',
   ];
   for (const [id, it] of Object.entries(R.content) as [string, Any][])
     if (TYPES.includes(local(it.type)))
@@ -53,7 +54,13 @@ function sheetData() {
       .filter((g: Any) => local(R.content[g.item]?.type ?? '') === 'feature')
       .map((g: Any) => ({ ...g, name: L.text.content(g.item) }));
   }
-  return { pack: PACK, items, features };
+  // Each domain's, bloodline's and school's granted powers.
+  const powers: Record<string, string[]> = {};
+  for (const [id, it] of Object.entries(R.content) as [string, Any][])
+    if (local(it.type) === 'classOption')
+      for (const g of it.grants ?? [])
+        if (local(R.content[g.item]?.type ?? '') === 'power') (powers[id] ??= []).push(g.item);
+  return { pack: PACK, items, features, powers };
 }
 
 let cached: Any;

@@ -1,0 +1,11 @@
+id: powers.conjuration-acid-dart
+type: power
+fields:
+  kind: school
+  option: 'options.school-conjuration'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: acid
+  scale: half
+  hasDice: true

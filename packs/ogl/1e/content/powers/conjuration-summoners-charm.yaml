@@ -1,0 +1,5 @@
+id: powers.conjuration-summoners-charm
+type: power
+fields:
+  kind: school
+  option: 'options.school-conjuration'

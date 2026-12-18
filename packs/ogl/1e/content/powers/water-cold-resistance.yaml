@@ -1,0 +1,10 @@
+id: powers.water-cold-resistance
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-water'
+  minLevel: 6
+effects:
+  - { target: resist.cold, op: atLeast, value: 10, when: 'powers.level.domain >= 6' }
+  - { target: resist.cold, op: atLeast, value: 20, when: 'powers.level.domain >= 12' }
+  - { target: immune.cold, op: set, value: true, when: 'powers.level.domain >= 20' }

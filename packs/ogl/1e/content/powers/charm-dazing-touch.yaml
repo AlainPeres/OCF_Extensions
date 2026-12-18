@@ -1,0 +1,7 @@
+id: powers.charm-dazing-touch
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-charm'
+  uses: ability
+  attack: melee-touch

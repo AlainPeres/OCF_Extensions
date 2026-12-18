@@ -1,0 +1,12 @@
+id: powers.divination-forewarned
+type: power
+fields:
+  kind: school
+  option: 'options.school-divination'
+effects:
+  - {
+      target: initiative.total,
+      op: add,
+      value: 'max(1, floor(powers.level.school / 2))',
+      when: 'powers.level.school >= 1',
+    }

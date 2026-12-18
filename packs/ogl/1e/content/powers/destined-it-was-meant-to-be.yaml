@@ -1,0 +1,7 @@
+id: powers.destined-it-was-meant-to-be
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-destined'
+  minLevel: 9
+  uses: breath

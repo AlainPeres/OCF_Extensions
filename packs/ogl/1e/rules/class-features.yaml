@@ -519,6 +519,12 @@ actions:
             copies: { type: spell }
             key: metaCast
             value: 0
+          # The granted powers' daily uses.
+          - type: setState
+            when: countGrants(grant.type == 'power' && grant.state.used > 0) > 0
+            grants: { where: self.used > 0 }
+            key: used
+            value: 0
           - type: adjust
             field: abilities.str.damage
             by: -min(1, abilities.str.damage)

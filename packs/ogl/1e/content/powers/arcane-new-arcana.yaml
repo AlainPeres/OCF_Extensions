@@ -1,0 +1,6 @@
+id: powers.arcane-new-arcana
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-arcane'
+  minLevel: 9

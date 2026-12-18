@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.protection-resistant-touch }
+  - { item: powers.protection-aura-of-protection }
+  - { item: powers.protection-protective-faith }

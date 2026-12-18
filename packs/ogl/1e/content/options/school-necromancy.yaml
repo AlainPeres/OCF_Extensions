@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.necromancy-power-over-undead }
+  - { item: powers.necromancy-grave-touch }
+  - { item: powers.necromancy-life-sight }

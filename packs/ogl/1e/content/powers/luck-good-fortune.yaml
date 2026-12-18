@@ -1,0 +1,7 @@
+id: powers.luck-good-fortune
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-luck'
+  minLevel: 6
+  uses: once

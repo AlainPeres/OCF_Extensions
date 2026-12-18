@@ -1,0 +1,6 @@
+id: powers.draconic-wings
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-draconic'
+  minLevel: 15

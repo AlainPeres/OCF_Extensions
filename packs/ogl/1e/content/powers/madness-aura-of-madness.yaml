@@ -1,0 +1,9 @@
+id: powers.madness-aura-of-madness
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-madness'
+  minLevel: 8
+  uses: level
+  unit: rounds
+  save: will

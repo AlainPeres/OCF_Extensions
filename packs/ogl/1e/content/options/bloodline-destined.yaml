@@ -7,3 +7,10 @@ effects:
   - target: skills.knowledgeHistory.classSkill
     op: set
     value: true
+grants:
+  - { item: powers.destined-bloodline-arcana }
+  - { item: powers.destined-touch-of-destiny }
+  - { item: powers.destined-fated }
+  - { item: powers.destined-it-was-meant-to-be }
+  - { item: powers.destined-within-reach }
+  - { item: powers.destined-destiny-realized }

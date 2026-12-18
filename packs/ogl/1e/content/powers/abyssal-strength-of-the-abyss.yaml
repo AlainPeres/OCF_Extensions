@@ -1,0 +1,13 @@
+id: powers.abyssal-strength-of-the-abyss
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-abyssal'
+  minLevel: 9
+effects:
+  - {
+      target: abilities.str.score,
+      op: add,
+      value: 'powers.level.bloodline >= 17 ? 6 : powers.level.bloodline >= 13 ? 4 : 2',
+      when: 'powers.level.bloodline >= 9',
+    }

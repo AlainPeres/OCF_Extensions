@@ -1,0 +1,8 @@
+id: powers.repose-ward-against-death
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-repose'
+  minLevel: 8
+  uses: level
+  unit: rounds

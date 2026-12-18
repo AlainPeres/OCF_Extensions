@@ -1,0 +1,6 @@
+id: powers.arcane-arcane-bond
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-arcane'
+  minLevel: 1

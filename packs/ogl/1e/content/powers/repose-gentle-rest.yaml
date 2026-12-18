@@ -1,0 +1,7 @@
+id: powers.repose-gentle-rest
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-repose'
+  uses: ability
+  attack: melee-touch

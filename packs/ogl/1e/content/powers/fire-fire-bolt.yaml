@@ -1,0 +1,11 @@
+id: powers.fire-fire-bolt
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-fire'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: fire
+  scale: half
+  hasDice: true

@@ -1,0 +1,9 @@
+id: powers.trickery-deceiver
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-trickery'
+effects:
+  - { target: skills.bluff.classSkill, op: set, value: true, when: 'powers.level.domain >= 1' }
+  - { target: skills.disguise.classSkill, op: set, value: true, when: 'powers.level.domain >= 1' }
+  - { target: skills.stealth.classSkill, op: set, value: true, when: 'powers.level.domain >= 1' }

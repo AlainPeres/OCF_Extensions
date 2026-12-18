@@ -1,0 +1,9 @@
+id: powers.draconic-claws
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-draconic'
+  minLevel: 1
+  uses: ability
+  unit: rounds
+  choose: energy

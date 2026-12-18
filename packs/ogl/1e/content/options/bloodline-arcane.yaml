@@ -7,3 +7,10 @@ effects:
   - target: skills.knowledgeArcana.classSkill
     op: set
     value: true
+grants:
+  - { item: powers.arcane-bloodline-arcana }
+  - { item: powers.arcane-arcane-bond }
+  - { item: powers.arcane-metamagic-adept }
+  - { item: powers.arcane-new-arcana }
+  - { item: powers.arcane-school-power }
+  - { item: powers.arcane-arcane-apotheosis }

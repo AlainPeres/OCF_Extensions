@@ -1,0 +1,9 @@
+id: powers.abjuration-energy-absorption
+type: power
+fields:
+  kind: school
+  option: 'options.school-abjuration'
+  minLevel: 6
+  uses: level
+  unit: points
+  perLevel: 3

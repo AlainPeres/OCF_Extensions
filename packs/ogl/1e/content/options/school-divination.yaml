@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.divination-forewarned }
+  - { item: powers.divination-diviners-fortune }
+  - { item: powers.divination-scrying-adept }

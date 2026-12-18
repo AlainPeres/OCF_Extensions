@@ -1,0 +1,8 @@
+id: powers.undead-grave-touch
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-undead'
+  minLevel: 1
+  uses: ability
+  attack: melee-touch

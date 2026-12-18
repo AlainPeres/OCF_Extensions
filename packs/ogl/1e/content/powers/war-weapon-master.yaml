@@ -1,0 +1,8 @@
+id: powers.war-weapon-master
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-war'
+  minLevel: 8
+  uses: level
+  unit: rounds

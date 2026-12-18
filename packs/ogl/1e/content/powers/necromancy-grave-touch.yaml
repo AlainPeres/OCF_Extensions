@@ -1,0 +1,7 @@
+id: powers.necromancy-grave-touch
+type: power
+fields:
+  kind: school
+  option: 'options.school-necromancy'
+  uses: ability
+  attack: melee-touch

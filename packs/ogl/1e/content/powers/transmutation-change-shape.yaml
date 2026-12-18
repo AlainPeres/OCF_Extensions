@@ -1,0 +1,8 @@
+id: powers.transmutation-change-shape
+type: power
+fields:
+  kind: school
+  option: 'options.school-transmutation'
+  minLevel: 8
+  uses: level
+  unit: rounds

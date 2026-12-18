@@ -66,9 +66,10 @@ the creatures:
   (Ride, the lance's charge); the gamemaster's tables (encounters, treasure, wealth, NPC gear,
   cost of living); random height and weight; cursed items, artifacts and intelligent items
   (their powers from the tables); afflictions' onset; protection from alignments and fear;
-  plant shape and elemental body IV;
+  plant shape and elemental body IV; the granted powers of the domains, bloodlines and schools
+  (uses, attacks, dice, saves, resistances); the animal companion;
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
-Not yet modelled: more than one casting class a character, the powers of domains, bloodlines and
-schools, animal companions, flurry of blows, a cursed item's or an artifact's effects; the
+Not yet modelled: more than one casting class a character, the powers with no number, the animal
+companion's feats and skills, flurry of blows, a cursed item's or an artifact's effects; the
 creatures' special abilities and spells (their text only), templates and monster advancement.

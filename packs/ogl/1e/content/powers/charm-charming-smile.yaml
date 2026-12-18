@@ -1,0 +1,9 @@
+id: powers.charm-charming-smile
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-charm'
+  minLevel: 8
+  save: will
+  uses: level
+  unit: rounds

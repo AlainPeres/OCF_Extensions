@@ -1,0 +1,5 @@
+id: powers.elemental-bloodline-arcana
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-elemental'

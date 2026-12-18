@@ -1,0 +1,6 @@
+id: powers.healing-healers-blessing
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-healing'
+  minLevel: 6

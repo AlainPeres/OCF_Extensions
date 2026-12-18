@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.artifice-artificers-touch }
+  - { item: powers.artifice-dancing-weapons }

@@ -1,0 +1,7 @@
+id: powers.illusion-blinding-ray
+type: power
+fields:
+  kind: school
+  option: 'options.school-illusion'
+  uses: ability
+  attack: ranged-touch

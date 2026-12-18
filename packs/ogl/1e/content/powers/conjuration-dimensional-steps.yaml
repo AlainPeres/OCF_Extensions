@@ -1,0 +1,9 @@
+id: powers.conjuration-dimensional-steps
+type: power
+fields:
+  kind: school
+  option: 'options.school-conjuration'
+  minLevel: 8
+  uses: level
+  unit: feet
+  perLevel: 30

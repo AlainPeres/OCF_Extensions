@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.universalist-hand-of-the-apprentice }
+  - { item: powers.universalist-metamagic-mastery }

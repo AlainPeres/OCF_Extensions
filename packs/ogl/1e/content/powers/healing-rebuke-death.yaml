@@ -1,0 +1,10 @@
+id: powers.healing-rebuke-death
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-healing'
+  uses: ability
+  dice: 1d4
+  scale: half
+  heal: true
+  hasDice: true

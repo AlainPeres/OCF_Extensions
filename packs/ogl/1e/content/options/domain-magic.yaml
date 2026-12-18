@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.magic-hand-of-the-acolyte }
+  - { item: powers.magic-dispelling-touch }

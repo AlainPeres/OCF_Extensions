@@ -1,0 +1,66 @@
+id: powers.knowledge-scholar
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-knowledge'
+effects:
+  - {
+      target: skills.knowledgeArcana.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeDungeoneering.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeEngineering.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeGeography.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeHistory.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeLocal.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeNature.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeNobility.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgePlanes.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }
+  - {
+      target: skills.knowledgeReligion.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }

@@ -1,0 +1,13 @@
+id: powers.aberrant-alien-resistance
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-aberrant'
+  minLevel: 15
+effects:
+  - {
+      target: sr.value,
+      op: atLeast,
+      value: 'powers.level.bloodline + 10',
+      when: 'powers.level.bloodline >= 15',
+    }

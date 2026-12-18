@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.conjuration-summoners-charm }
+  - { item: powers.conjuration-acid-dart }
+  - { item: powers.conjuration-dimensional-steps }

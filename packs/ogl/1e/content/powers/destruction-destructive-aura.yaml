@@ -1,0 +1,8 @@
+id: powers.destruction-destructive-aura
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-destruction'
+  minLevel: 8
+  uses: level
+  unit: rounds

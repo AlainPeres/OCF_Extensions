@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.enchantment-enchanting-smile }
+  - { item: powers.enchantment-dazing-touch }
+  - { item: powers.enchantment-aura-of-despair }

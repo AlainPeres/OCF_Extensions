@@ -1,0 +1,10 @@
+id: powers.artifice-artificers-touch
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-artifice'
+  uses: ability
+  attack: melee-touch
+  dice: 1d6
+  scale: half
+  hasDice: true

@@ -1,0 +1,11 @@
+id: powers.community-calming-touch
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-community'
+  uses: ability
+  dice: 1d6
+  energy: nonlethal
+  scale: level
+  heal: true
+  hasDice: true

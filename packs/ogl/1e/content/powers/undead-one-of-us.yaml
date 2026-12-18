@@ -1,0 +1,9 @@
+id: powers.undead-one-of-us
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-undead'
+  minLevel: 20
+effects:
+  - { target: immune.cold, op: set, value: true, when: 'powers.level.bloodline >= 20' }
+  - { target: dr.value, op: atLeast, value: 5, when: 'powers.level.bloodline >= 20' }

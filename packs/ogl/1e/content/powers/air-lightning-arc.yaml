@@ -1,0 +1,11 @@
+id: powers.air-lightning-arc
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-air'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: electricity
+  scale: half
+  hasDice: true

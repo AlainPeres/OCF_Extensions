@@ -1,0 +1,38 @@
+id: powers.elemental-elemental-body
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-elemental'
+  minLevel: 20
+  choose: energy
+effects:
+  - {
+      target: immune.acid,
+      op: set,
+      value: true,
+      when: "powers.level.bloodline >= 20 && self.energyPick == 'acid'",
+    }
+  - {
+      target: immune.cold,
+      op: set,
+      value: true,
+      when: "powers.level.bloodline >= 20 && self.energyPick == 'cold'",
+    }
+  - {
+      target: immune.electricity,
+      op: set,
+      value: true,
+      when: "powers.level.bloodline >= 20 && self.energyPick == 'electricity'",
+    }
+  - {
+      target: immune.fire,
+      op: set,
+      value: true,
+      when: "powers.level.bloodline >= 20 && self.energyPick == 'fire'",
+    }
+  - {
+      target: immune.sonic,
+      op: set,
+      value: true,
+      when: "powers.level.bloodline >= 20 && self.energyPick == 'sonic'",
+    }

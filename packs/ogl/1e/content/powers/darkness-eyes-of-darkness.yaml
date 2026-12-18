@@ -1,0 +1,8 @@
+id: powers.darkness-eyes-of-darkness
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-darkness'
+  minLevel: 8
+  uses: half-level
+  unit: rounds

@@ -1,0 +1,6 @@
+id: powers.law-touch-of-law
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-law'
+  uses: ability

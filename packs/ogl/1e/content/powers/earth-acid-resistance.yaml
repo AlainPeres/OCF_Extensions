@@ -1,0 +1,10 @@
+id: powers.earth-acid-resistance
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-earth'
+  minLevel: 6
+effects:
+  - { target: resist.acid, op: atLeast, value: 10, when: 'powers.level.domain >= 6' }
+  - { target: resist.acid, op: atLeast, value: 20, when: 'powers.level.domain >= 12' }
+  - { target: immune.acid, op: set, value: true, when: 'powers.level.domain >= 20' }

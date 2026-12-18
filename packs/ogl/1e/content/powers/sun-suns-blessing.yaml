@@ -1,0 +1,5 @@
+id: powers.sun-suns-blessing
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-sun'

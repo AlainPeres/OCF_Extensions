@@ -1,0 +1,12 @@
+id: powers.aberrant-acidic-ray
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-aberrant'
+  minLevel: 1
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: acid
+  scale: half
+  hasDice: true

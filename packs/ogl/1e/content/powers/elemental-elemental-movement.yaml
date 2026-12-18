@@ -1,0 +1,6 @@
+id: powers.elemental-elemental-movement
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-elemental'
+  minLevel: 15

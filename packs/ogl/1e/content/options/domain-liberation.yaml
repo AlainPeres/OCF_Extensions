@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.liberation-liberation }
+  - { item: powers.liberation-freedoms-call }

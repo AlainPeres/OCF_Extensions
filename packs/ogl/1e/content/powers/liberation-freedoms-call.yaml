@@ -1,0 +1,8 @@
+id: powers.liberation-freedoms-call
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-liberation'
+  minLevel: 8
+  uses: level
+  unit: rounds

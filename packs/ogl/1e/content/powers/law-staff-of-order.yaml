@@ -1,0 +1,8 @@
+id: powers.law-staff-of-order
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-law'
+  minLevel: 8
+  uses: per-four
+  usesFrom: 8

@@ -1,0 +1,5 @@
+id: powers.destined-bloodline-arcana
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-destined'

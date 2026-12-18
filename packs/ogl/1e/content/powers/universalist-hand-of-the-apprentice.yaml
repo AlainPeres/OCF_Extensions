@@ -1,0 +1,6 @@
+id: powers.universalist-hand-of-the-apprentice
+type: power
+fields:
+  kind: school
+  option: 'options.school-universalist'
+  uses: ability

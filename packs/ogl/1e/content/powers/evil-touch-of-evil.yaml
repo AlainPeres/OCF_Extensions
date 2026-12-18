@@ -1,0 +1,7 @@
+id: powers.evil-touch-of-evil
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-evil'
+  uses: ability
+  attack: melee-touch

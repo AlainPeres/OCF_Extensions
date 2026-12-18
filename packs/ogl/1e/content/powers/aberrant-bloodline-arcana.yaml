@@ -1,0 +1,5 @@
+id: powers.aberrant-bloodline-arcana
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-aberrant'

@@ -3,3 +3,10 @@ type: classOption
 fields:
   kind: bloodline
   minLevel: 0
+grants:
+  - { item: powers.celestial-bloodline-arcana }
+  - { item: powers.celestial-heavenly-fire }
+  - { item: powers.celestial-celestial-resistances }
+  - { item: powers.celestial-wings-of-heaven }
+  - { item: powers.celestial-conviction }
+  - { item: powers.celestial-ascension }

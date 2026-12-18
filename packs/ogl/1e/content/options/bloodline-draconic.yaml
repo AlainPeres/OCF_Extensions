@@ -7,3 +7,10 @@ effects:
   - target: skills.perception.classSkill
     op: set
     value: true
+grants:
+  - { item: powers.draconic-bloodline-arcana }
+  - { item: powers.draconic-claws }
+  - { item: powers.draconic-dragon-resistances }
+  - { item: powers.draconic-breath-weapon }
+  - { item: powers.draconic-wings }
+  - { item: powers.draconic-power-of-wyrms }

@@ -1,0 +1,6 @@
+id: powers.destined-fated
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-destined'
+  minLevel: 3

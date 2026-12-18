@@ -1,0 +1,6 @@
+id: powers.divination-scrying-adept
+type: power
+fields:
+  kind: school
+  option: 'options.school-divination'
+  minLevel: 8

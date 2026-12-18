@@ -1,0 +1,7 @@
+id: powers.chaos-touch-of-chaos
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-chaos'
+  uses: ability
+  attack: melee-touch

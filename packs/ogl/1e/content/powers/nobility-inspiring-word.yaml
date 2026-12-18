@@ -1,0 +1,7 @@
+id: powers.nobility-inspiring-word
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-nobility'
+  uses: ability
+  scale: half

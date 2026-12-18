@@ -1,0 +1,10 @@
+id: powers.weather-lightning-lord
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-weather'
+  minLevel: 8
+  uses: level
+  dice: 3d6
+  energy: electricity
+  hasDice: true

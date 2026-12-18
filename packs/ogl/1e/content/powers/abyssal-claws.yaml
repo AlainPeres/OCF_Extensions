@@ -1,0 +1,8 @@
+id: powers.abyssal-claws
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-abyssal'
+  minLevel: 1
+  uses: ability
+  unit: rounds

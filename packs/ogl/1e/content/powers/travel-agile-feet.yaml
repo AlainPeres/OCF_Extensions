@@ -1,0 +1,6 @@
+id: powers.travel-agile-feet
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-travel'
+  uses: ability

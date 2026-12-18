@@ -1,0 +1,8 @@
+id: powers.plant-wooden-fist
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-plant'
+  uses: ability
+  unit: rounds
+  scale: half

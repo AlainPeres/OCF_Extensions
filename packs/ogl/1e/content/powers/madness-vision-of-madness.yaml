@@ -1,0 +1,8 @@
+id: powers.madness-vision-of-madness
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-madness'
+  uses: ability
+  attack: melee-touch
+  scale: half

@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.illusion-extended-illusions }
+  - { item: powers.illusion-blinding-ray }
+  - { item: powers.illusion-invisibility-field }

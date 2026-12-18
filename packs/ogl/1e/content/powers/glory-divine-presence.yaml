@@ -1,0 +1,9 @@
+id: powers.glory-divine-presence
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-glory'
+  minLevel: 8
+  uses: level
+  unit: rounds
+  save: will

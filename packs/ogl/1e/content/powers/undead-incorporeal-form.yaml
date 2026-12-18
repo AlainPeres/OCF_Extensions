@@ -1,0 +1,7 @@
+id: powers.undead-incorporeal-form
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-undead'
+  minLevel: 15
+  uses: once

@@ -1,0 +1,7 @@
+id: powers.strength-strength-surge
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-strength'
+  uses: ability
+  scale: half

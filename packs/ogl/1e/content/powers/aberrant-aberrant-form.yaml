@@ -1,0 +1,8 @@
+id: powers.aberrant-aberrant-form
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-aberrant'
+  minLevel: 20
+effects:
+  - { target: dr.value, op: atLeast, value: 5, when: 'powers.level.bloodline >= 20' }

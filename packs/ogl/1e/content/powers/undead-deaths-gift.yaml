@@ -1,0 +1,9 @@
+id: powers.undead-deaths-gift
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-undead'
+  minLevel: 3
+effects:
+  - { target: resist.cold, op: atLeast, value: 5, when: 'powers.level.bloodline >= 3' }
+  - { target: resist.cold, op: atLeast, value: 10, when: 'powers.level.bloodline >= 9' }

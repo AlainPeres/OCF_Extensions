@@ -1,0 +1,6 @@
+id: powers.trickery-masters-illusion
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-trickery'
+  minLevel: 8

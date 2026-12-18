@@ -1,0 +1,11 @@
+id: powers.earth-acid-dart
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-earth'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: acid
+  scale: half
+  hasDice: true

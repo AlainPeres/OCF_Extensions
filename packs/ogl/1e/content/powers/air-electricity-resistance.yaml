@@ -1,0 +1,10 @@
+id: powers.air-electricity-resistance
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-air'
+  minLevel: 6
+effects:
+  - { target: resist.electricity, op: atLeast, value: 10, when: 'powers.level.domain >= 6' }
+  - { target: resist.electricity, op: atLeast, value: 20, when: 'powers.level.domain >= 12' }
+  - { target: immune.electricity, op: set, value: true, when: 'powers.level.domain >= 20' }

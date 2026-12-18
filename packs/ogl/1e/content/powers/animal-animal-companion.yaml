@@ -1,0 +1,13 @@
+id: powers.animal-animal-companion
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-animal'
+  minLevel: 4
+effects:
+  - {
+      target: companion.fromDomain,
+      op: add,
+      value: 'powers.level.domain - 3',
+      when: 'powers.level.domain >= 4',
+    }

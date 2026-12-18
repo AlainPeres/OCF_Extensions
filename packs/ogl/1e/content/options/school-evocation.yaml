@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.evocation-intense-spells }
+  - { item: powers.evocation-force-missile }
+  - { item: powers.evocation-elemental-wall }

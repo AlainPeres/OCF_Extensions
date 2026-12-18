@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: school
   minLevel: 0
+grants:
+  - { item: powers.abjuration-resistance }
+  - { item: powers.abjuration-protective-ward }
+  - { item: powers.abjuration-energy-absorption }

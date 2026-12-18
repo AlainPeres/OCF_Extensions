@@ -1,0 +1,9 @@
+id: powers.magic-dispelling-touch
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-magic'
+  minLevel: 8
+  uses: per-four
+  usesFrom: 8
+  attack: melee-touch

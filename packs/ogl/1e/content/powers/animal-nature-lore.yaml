@@ -1,0 +1,12 @@
+id: powers.animal-nature-lore
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-animal'
+effects:
+  - {
+      target: skills.knowledgeNature.classSkill,
+      op: set,
+      value: true,
+      when: 'powers.level.domain >= 1',
+    }

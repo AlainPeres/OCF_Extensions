@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.war-battle-rage }
+  - { item: powers.war-weapon-master }

@@ -1,0 +1,25 @@
+id: powers.transmutation-physical-enhancement
+type: power
+fields:
+  kind: school
+  option: 'options.school-transmutation'
+  choose: ability
+effects:
+  - {
+      target: abilities.str.enhancement,
+      op: atLeast,
+      value: 'min(5, 1 + floor(powers.level.school / 5))',
+      when: "powers.level.school >= 1 && self.abilityPick == 'str'",
+    }
+  - {
+      target: abilities.dex.enhancement,
+      op: atLeast,
+      value: 'min(5, 1 + floor(powers.level.school / 5))',
+      when: "powers.level.school >= 1 && self.abilityPick == 'dex'",
+    }
+  - {
+      target: abilities.con.enhancement,
+      op: atLeast,
+      value: 'min(5, 1 + floor(powers.level.school / 5))',
+      when: "powers.level.school >= 1 && self.abilityPick == 'con'",
+    }

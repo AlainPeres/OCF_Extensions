@@ -1,0 +1,6 @@
+id: powers.necromancy-power-over-undead
+type: power
+fields:
+  kind: school
+  option: 'options.school-necromancy'
+  uses: ability

@@ -1,0 +1,12 @@
+id: powers.celestial-ascension
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-celestial'
+  minLevel: 20
+effects:
+  - { target: immune.acid, op: set, value: true, when: 'powers.level.bloodline >= 20' }
+  - { target: immune.cold, op: set, value: true, when: 'powers.level.bloodline >= 20' }
+  - { target: resist.electricity, op: atLeast, value: 10, when: 'powers.level.bloodline >= 20' }
+  - { target: resist.fire, op: atLeast, value: 10, when: 'powers.level.bloodline >= 20' }
+  - { target: saves.vs.poison, op: add, value: 4, when: 'powers.level.bloodline >= 20' }

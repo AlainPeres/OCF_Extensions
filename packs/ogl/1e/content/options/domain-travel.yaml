@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.travel-agile-feet }
+  - { item: powers.travel-dimensional-hop }

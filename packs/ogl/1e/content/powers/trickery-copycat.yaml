@@ -1,0 +1,6 @@
+id: powers.trickery-copycat
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-trickery'
+  uses: ability

@@ -1,0 +1,6 @@
+id: powers.nobility-leadership
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-nobility'
+  minLevel: 8

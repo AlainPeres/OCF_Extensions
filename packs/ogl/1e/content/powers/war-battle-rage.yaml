@@ -1,0 +1,7 @@
+id: powers.war-battle-rage
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-war'
+  uses: ability
+  scale: half

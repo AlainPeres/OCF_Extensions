@@ -1,0 +1,8 @@
+id: powers.enchantment-aura-of-despair
+type: power
+fields:
+  kind: school
+  option: 'options.school-enchantment'
+  minLevel: 8
+  uses: level
+  unit: rounds

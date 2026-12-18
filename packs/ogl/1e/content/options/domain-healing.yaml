@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.healing-rebuke-death }
+  - { item: powers.healing-healers-blessing }

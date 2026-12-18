@@ -1,0 +1,222 @@
+# The granted powers of domains, bloodlines and arcane schools (chapter 3): `power` content
+# (content/powers, scripts/extensions/ogl-1e/powers-import.mjs), granted by the option that holds
+# it (a domain, a bloodline, a school). A power works from its level on, at the level of the
+# class that picked it (a domain: cleric or druid; a bloodline: sorcerer; a school: wizard), with
+# that class's ability (Wisdom, Charisma, Intelligence).
+# - Its uses a day: at will, 3 + the ability modifier, the class level (or half, or 3 + it), once
+#   at a level and once more every four (or two) levels beyond, or once; in rounds, minutes or
+#   feet when the SRD counts them so. Rest renews them.
+# - use-power, on a power: its touch attack (melee or ranged, or none: it strikes), its dice and
+#   their bonus (+1 per two class levels, or per level), healing or damage and its energy, its save
+#   DC (10 + half the class level + the ability modifier), an amount (a bonus it grants: half the
+#   class level, or the level), and one use (or as many rounds or minutes as said).
+# - Its passive effects (resistances, immunities, bonuses) are its item's, from its level on; a
+#   draconic or elemental bloodline's energy, an abjurer's resistance and a transmuter's ability
+#   are the power's state (chosen on the sheet).
+fields:
+  powers.level.domain:
+    type: integer
+    formula: 'max(classes.cleric.level, classes.druid.level)'
+  powers.level.bloodline: { type: integer, formula: classes.sorcerer.level }
+  powers.level.school: { type: integer, formula: classes.wizard.level }
+  powers.mod.domain: { type: integer, formula: abilities.wis.mod }
+  powers.mod.bloodline: { type: integer, formula: abilities.cha.mod }
+  powers.mod.school: { type: integer, formula: abilities.int.mod }
+
+contentTypes:
+  power:
+    grantOnly: true
+    copies: { max: 0 }
+    fields:
+      kind: { type: enum, values: [domain, bloodline, school], required: true }
+      # The domain, bloodline or school granting it.
+      option: { type: id, of: classOption, required: true }
+      minLevel: { type: integer, default: 1, min: 1 }
+      uses:
+        type: enum
+        values:
+          [
+            passive,
+            at-will,
+            ability,
+            level,
+            half-level,
+            level-plus-3,
+            per-four,
+            per-two,
+            once,
+            breath,
+          ]
+        default: passive
+      # The level of the first use (per-four, per-two).
+      usesFrom: { type: integer, default: 0 }
+      unit: { type: enum, values: [times, rounds, minutes, feet, points], default: times }
+      # Feet or points a class level (a teleport's 30 feet, an absorption's 3 points).
+      perLevel: { type: integer, default: 1, min: 1 }
+      attack: { type: enum, values: [none, melee-touch, ranged-touch, auto], default: none }
+      hasDice: { type: boolean, default: false }
+      dice: { type: dice, default: 1d6 }
+      # The dice's bonus, or the amount it grants: +1 per two class levels (at least 1), or per
+      # level.
+      # dice-level: as many dice as class levels (a breath weapon).
+      scale: { type: enum, values: [none, half, level, dice-level], default: none }
+      energy:
+        type: enum
+        values:
+          [
+            none,
+            acid,
+            cold,
+            electricity,
+            fire,
+            sonic,
+            force,
+            bludgeoning,
+            piercing,
+            slashing,
+            divine,
+            nonlethal,
+            positive,
+            negative,
+            chosen,
+          ]
+        default: none
+      heal: { type: boolean, default: false }
+      save: { type: enum, values: [none, fort, ref, will], default: none }
+      # What the character chooses for it: an energy (a draconic or elemental bloodline, an
+      # abjurer's resistance) or a physical ability (a transmuter's).
+      choose: { type: enum, values: [none, energy, ability], default: none }
+    state:
+      used: { type: integer, default: 0, min: 0 }
+      energyPick: { type: enum, values: [acid, cold, electricity, fire, sonic], default: fire }
+      abilityPick: { type: enum, values: [str, dex, con], default: str }
+    actions:
+      - use: use-power
+        available: item.uses != 'passive'
+      - use: choose-power
+        available: item.choose != 'none'
+
+actions:
+  - id: use-power
+    tags: [class, magic]
+    params:
+      # Rounds or minutes spent (powers counted so), else 1.
+      amount: { type: integer, default: 1, min: 1 }
+      ac: { type: integer, default: -1, min: -1 }
+      bonus: { type: integer, default: 0 }
+    results: [hit, missed, used, too-low, none-left]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                item.kind == 'domain' ? powers.level.domain
+                  : item.kind == 'bloodline' ? powers.level.bloodline : powers.level.school
+              mod: >-
+                item.kind == 'domain' ? powers.mod.domain
+                  : item.kind == 'bloodline' ? powers.mod.bloodline : powers.mod.school
+      - id: limits
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              max: >-
+                item.uses == 'ability' ? max(1, 3 + flags.mod)
+                  : item.uses == 'level' ? flags.level * item.perLevel
+                  : item.uses == 'half-level' ? max(1, floor(flags.level / 2))
+                  : item.uses == 'level-plus-3' ? 3 + flags.level
+                  : item.uses == 'per-four' ? (flags.level >= item.usesFrom ? 1 + floor((flags.level - item.usesFrom) / 4) : 0)
+                  : item.uses == 'per-two' ? (flags.level >= item.usesFrom ? 1 + floor((flags.level - item.usesFrom) / 2) : 0)
+                  : item.uses == 'once' ? 1
+                  : item.uses == 'breath' ? (flags.level >= 20 ? 3 : flags.level >= 17 ? 2 : flags.level >= 9 ? 1 : 0)
+                  : 0
+              spend: "item.unit == 'times' ? 1 : params.amount"
+              plus: >-
+                item.scale == 'dice-level' ? 0
+                  : item.scale == 'half' ? max(1, floor(flags.level / 2))
+                  : item.scale == 'level' ? flags.level : 0
+              dc: 10 + floor(flags.level / 2) + flags.mod
+              ac: params.ac
+              threat: 20
+      - id: low
+        kind: outcome
+        when: flags.level < item.minLevel
+        result: "'too-low'"
+      - id: empty
+        kind: outcome
+        when: "item.uses != 'at-will' && self.used + flags.spend > flags.max"
+        result: "'none-left'"
+        data: { max: flags.max, used: self.used }
+      - id: attack
+        kind: roll
+        when: "item.attack in ['melee-touch', 'ranged-touch']"
+        tags: [d20, { formula: "item.attack == 'ranged-touch' ? 'attack.ranged' : 'attack.melee'" }]
+        bands: attack
+        parts:
+          - dice: 1d20
+          - field: "item.attack == 'ranged-touch' ? 'attack.ranged' : 'attack.melee'"
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: effect
+        kind: roll
+        when: >-
+          item.hasDice && (!(item.attack in ['melee-touch', 'ranged-touch'])
+            || steps.attack.band in ['threat', 'hit', 'rolled'])
+        tags: [{ formula: "item.heal ? 'healing' : 'damage'" }]
+        parts:
+          - dice: "item.scale == 'dice-level' ? dieOf(item.dice, flags.level) : item.dice"
+          - { value: flags.plus, when: flags.plus > 0 }
+      - id: spend
+        kind: changes
+        changes:
+          - {
+              type: adjustState,
+              when: "item.uses != 'at-will'",
+              grant: self,
+              key: used,
+              by: flags.spend,
+            }
+      - id: result
+        kind: outcome
+        result: >-
+          item.attack in ['melee-touch', 'ranged-touch']
+            ? (steps.attack.band in ['threat', 'hit', 'rolled'] ? 'hit' : 'missed') : 'used'
+        data:
+          total: 'item.hasDice && has(steps.effect.total) ? steps.effect.total : 0'
+          amount: flags.plus
+          energy: "item.energy == 'chosen' ? self.energyPick : item.energy"
+          heal: item.heal
+          dc: "item.save != 'none' ? flags.dc : 0"
+          save: item.save
+          left: "item.uses == 'at-will' ? -1 : flags.max - self.used - flags.spend"
+
+  # The energy or ability a power is for (a draconic or elemental bloodline's energy, an
+  # abjurer's resistance chosen when preparing spells, a transmuter's ability).
+  - id: choose-power
+    tags: [class, magic]
+    params:
+      energy: { type: enum, values: [acid, cold, electricity, fire, sonic], default: fire }
+      ability: { type: enum, values: [str, dex, con], default: str }
+    results: [chosen]
+    steps:
+      # Every power of the same domain, bloodline or school takes it (a bloodline has one energy).
+      - id: option
+        kind: branch
+        cases:
+          - when: true
+            flags: { option: item.option, choose: item.choose }
+      - id: set
+        kind: changes
+        changes:
+          - type: setState
+            when: "flags.choose == 'energy'"
+            grants: { where: "item.option == flags.option && item.choose == 'energy'" }
+            key: energyPick
+            value: params.energy
+          - type: setState
+            when: "flags.choose == 'ability'"
+            grants: { where: "item.option == flags.option && item.choose == 'ability'" }
+            key: abilityPick
+            value: params.ability
+      - { id: result, kind: outcome, result: "'chosen'" }

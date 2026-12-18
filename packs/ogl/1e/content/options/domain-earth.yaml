@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.earth-acid-dart }
+  - { item: powers.earth-acid-resistance }

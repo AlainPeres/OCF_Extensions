@@ -1,0 +1,8 @@
+id: powers.good-holy-lance
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-good'
+  minLevel: 8
+  uses: per-four
+  usesFrom: 8

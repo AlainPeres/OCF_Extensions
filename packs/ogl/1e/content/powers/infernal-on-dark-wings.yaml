@@ -1,0 +1,6 @@
+id: powers.infernal-on-dark-wings
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-infernal'
+  minLevel: 15

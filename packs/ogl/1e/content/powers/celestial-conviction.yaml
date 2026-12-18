@@ -1,0 +1,7 @@
+id: powers.celestial-conviction
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-celestial'
+  minLevel: 15
+  uses: once

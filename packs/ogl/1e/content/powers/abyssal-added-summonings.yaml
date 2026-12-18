@@ -1,0 +1,6 @@
+id: powers.abyssal-added-summonings
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-abyssal'
+  minLevel: 15

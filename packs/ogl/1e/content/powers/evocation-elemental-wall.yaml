@@ -1,0 +1,8 @@
+id: powers.evocation-elemental-wall
+type: power
+fields:
+  kind: school
+  option: 'options.school-evocation'
+  minLevel: 8
+  uses: level
+  unit: rounds

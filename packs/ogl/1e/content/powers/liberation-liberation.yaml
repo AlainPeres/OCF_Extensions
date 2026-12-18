@@ -1,0 +1,7 @@
+id: powers.liberation-liberation
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-liberation'
+  uses: level
+  unit: rounds

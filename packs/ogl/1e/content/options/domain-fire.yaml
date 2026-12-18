@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.fire-fire-bolt }
+  - { item: powers.fire-fire-resistance }

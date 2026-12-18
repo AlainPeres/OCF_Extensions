@@ -1,0 +1,8 @@
+id: powers.protection-aura-of-protection
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-protection'
+  minLevel: 8
+  uses: level
+  unit: rounds

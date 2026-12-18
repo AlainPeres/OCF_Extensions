@@ -1,0 +1,38 @@
+id: powers.elemental-elemental-resistance
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-elemental'
+  minLevel: 3
+  choose: energy
+effects:
+  - {
+      target: resist.acid,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 20 : 10',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'acid'",
+    }
+  - {
+      target: resist.cold,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 20 : 10',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'cold'",
+    }
+  - {
+      target: resist.electricity,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 20 : 10',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'electricity'",
+    }
+  - {
+      target: resist.fire,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 20 : 10',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'fire'",
+    }
+  - {
+      target: resist.sonic,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 20 : 10',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'sonic'",
+    }

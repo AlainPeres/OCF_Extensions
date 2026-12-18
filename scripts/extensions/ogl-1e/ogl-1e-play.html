@@ -318,6 +318,8 @@
             <summary>Class features</summary>
             <div id="features"></div>
           </details>
+          <table id="powers"></table>
+          <div id="companion"></div>
           <details>
             <summary>Feats</summary>
             <div id="feats"></div>
@@ -392,7 +394,7 @@
       const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
       let state = null;
       let mindOpen = null; // the magic item whose mind the gear table edits
-      let DATA = { items: {}, features: {} };
+      let DATA = { items: {}, features: {}, powers: {} };
       const history = [];
 
       async function api(path, body) {
@@ -423,11 +425,12 @@
         }
       }
       // An action of the rules or of a copy (entry), its choices the player's (it pauses then).
-      const run = (action, params = {}, entry, answers) =>
+      const run = (action, params = {}, entry, answers, source) =>
         call('/api/run', {
           sid: state.sid,
           action: P(action),
           ...(entry ? { entry } : {}),
+          ...(source ? { source } : {}),
           params,
           situational: situation(),
           auto: false,
@@ -787,6 +790,168 @@
             return `<p><b>${esc(c.label)} ${lvl}</b>: ${list.map((x) => `<a href="#" data-desc="${esc(x.item)}">${esc(x.name)}</a>`).join(', ') || '—'}</p>`;
           })
           .join('');
+        // The granted powers of the domains, bloodline or school picked: their uses left today
+        // (the class level and ability of their kind), Use and, for some, Choose.
+        const PW = [];
+        for (const c of classes)
+          for (const picks of Object.values(raw(c.id)?.choices ?? {}))
+            for (const pick of Array.isArray(picks) ? picks : [])
+              for (const pw of DATA.powers[pick.option] ?? [])
+                PW.push({
+                  entry: c.id,
+                  id: pw,
+                  it: item(pw),
+                  used: Number(pick.grants?.[pw]?.state?.used ?? 0),
+                  pick: pick.grants?.[pw]?.state ?? {},
+                });
+        const fv = (k) => Number(f[k]?.value ?? 0);
+        const usesMax = (x, lv, mod) => {
+          const u = x.uses;
+          return u === 'ability'
+            ? Math.max(1, 3 + mod)
+            : u === 'level'
+              ? lv * (x.perLevel ?? 1)
+              : u === 'half-level'
+                ? Math.max(1, Math.floor(lv / 2))
+                : u === 'level-plus-3'
+                  ? 3 + lv
+                  : u === 'per-four'
+                    ? lv >= x.usesFrom
+                      ? 1 + Math.floor((lv - x.usesFrom) / 4)
+                      : 0
+                    : u === 'per-two'
+                      ? lv >= x.usesFrom
+                        ? 1 + Math.floor((lv - x.usesFrom) / 2)
+                        : 0
+                      : u === 'once'
+                        ? 1
+                        : u === 'breath'
+                          ? lv >= 20
+                            ? 3
+                            : lv >= 17
+                              ? 2
+                              : lv >= 9
+                                ? 1
+                                : 0
+                          : 0;
+        };
+        $('powers').innerHTML = PW.length
+          ? `<tr><th>Granted power</th><th>From</th><th>Uses today</th><th></th></tr>${PW.map(
+              (p, i) => {
+                const x = p.it.fields;
+                const lv = fv(`powers.level.${x.kind}`);
+                const mod = fv(`powers.mod.${x.kind}`);
+                const on = lv >= (x.minLevel ?? 1);
+                const uses = x.uses ?? 'passive';
+                const unit = x.unit && x.unit !== 'times' ? ` ${x.unit}` : '';
+                const left =
+                  uses === 'passive'
+                    ? '—'
+                    : uses === 'at-will'
+                      ? 'at will'
+                      : `${Math.max(0, usesMax(x, lv, mod) - p.used)}/${usesMax(x, lv, mod)}${unit}`;
+                const chosen =
+                  x.choose === 'energy'
+                    ? ` <span class="badge">${esc(p.pick.energyPick ?? 'fire')}</span>`
+                    : x.choose === 'ability'
+                      ? ` <span class="badge">${esc(p.pick.abilityPick ?? 'str')}</span>`
+                      : '';
+                return `<tr class="${on ? '' : 'muted'}"><td><a href="#" data-desc="${esc(p.id)}">${esc(p.it.name)}</a>${chosen}</td><td>${esc(x.kind)} ${esc(x.minLevel ?? 1)}</td><td>${esc(left)}</td><td>${on && uses !== 'passive' ? `<button class="small" data-power="${i}">Use</button>` : ''}${x.choose && x.choose !== 'none' ? ` <button class="small" data-choose="${i}">Choose…</button>` : ''}</td></tr>`;
+              },
+            ).join('')}`
+          : '';
+        $('powers')
+          .querySelectorAll('[data-power]')
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                const p = PW[Number(b.dataset.power)];
+                const x = p.it.fields;
+                const params = {};
+                if (x.attack === 'melee-touch' || x.attack === 'ranged-touch') {
+                  const ac = prompt('Target touch AC (blank: roll only)', '');
+                  if (ac === null) return;
+                  if (ac !== '') params.ac = Math.trunc(Number(ac));
+                }
+                if (x.unit && x.unit !== 'times') {
+                  const n = prompt(`How many ${x.unit}?`, '1');
+                  if (n === null) return;
+                  params.amount = Math.max(1, Math.trunc(Number(n)) || 1);
+                }
+                run('use-power', params, p.entry, undefined, p.id);
+              }),
+          );
+        $('powers')
+          .querySelectorAll('[data-choose]')
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                const p = PW[Number(b.dataset.choose)];
+                const energy = p.it.fields.choose === 'energy';
+                const pick = prompt(
+                  energy
+                    ? 'Energy: acid, cold, electricity, fire or sonic'
+                    : 'Ability: str, dex or con',
+                  energy ? (p.pick.energyPick ?? 'fire') : (p.pick.abilityPick ?? 'str'),
+                );
+                if (!pick) return;
+                run(
+                  'choose-power',
+                  energy ? { energy: pick.trim() } : { ability: pick.trim() },
+                  p.entry,
+                  undefined,
+                  p.id,
+                );
+              }),
+          );
+        // The animal companion: its kind (a druid, a ranger from 4th, the Animal domain), and
+        // what the rules compute for it.
+        const cv = (k) => f[`companion.${k}`]?.value;
+        const ANIMALS = [
+          'none',
+          'ape',
+          'badger',
+          'bear',
+          'bird',
+          'boar',
+          'camel',
+          'cat-big',
+          'cat-small',
+          'crocodile',
+          'dinosaur',
+          'dog',
+          'horse',
+          'pony',
+          'shark',
+          'snake-constrictor',
+          'snake-viper',
+          'wolf',
+        ];
+        const entitled =
+          fv('classes.druid.level') > 0 ||
+          fv('classes.ranger.level') >= 4 ||
+          PW.some((p) => p.id.endsWith('animal-animal-companion'));
+        // The view gives the enum's label, so the kind is read from its index (0 is none).
+        const kind = ANIMALS[Number(cv('index')) || 0] ?? 'none';
+        $('companion').innerHTML =
+          entitled || kind !== 'none'
+            ? `<p><b>Animal companion</b> <select data-companion>${ANIMALS.map((a) => `<option ${a === kind ? 'selected' : ''}>${a}</option>`).join('')}</select>${
+                kind !== 'none'
+                  ? ` <span class="muted">level ${esc(cv('level'))}${String(cv('advanced')) === 'true' ? ', advanced' : ''}</span></p><p>HD ${esc(cv('hd'))}, hp ${esc(cv('hp'))}, AC ${esc(cv('ac'))}, Fort +${esc(cv('fort'))}, Ref +${esc(cv('ref'))}, Will +${esc(cv('will'))}; melee +${esc(cv('attack'))} (${esc(cv('attacks'))}); CMD ${esc(cv('cmd'))}; speed ${esc(cv('speed'))}</p><p class="muted">Str ${esc(cv('str'))}, Dex ${esc(cv('dex'))}, Con ${esc(cv('con'))}, Int ${esc(cv('int'))}, Wis ${esc(cv('wis'))}, Cha ${esc(cv('cha'))}; skills ${esc(cv('skills'))}, feats ${esc(cv('feats'))}, bonus tricks ${esc(cv('tricks'))}, +1s to place ${esc(cv('increases'))}${[
+                      'evasion',
+                      'devotion',
+                      'multiattack',
+                      'improvedEvasion',
+                    ]
+                      .filter((k) => String(cv(k)) === 'true')
+                      .map((k) => `; ${k}`)
+                      .join('')}</p>`
+                  : '</p>'
+              }`
+            : '';
+        $('companion')
+          .querySelectorAll('[data-companion]')
+          .forEach((sel) => (sel.onchange = () => setField('companion.animal', sel.value)));
         $('feats').innerHTML =
           copiesOf(v, 'feat')
             .map((c) => `<a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>`)

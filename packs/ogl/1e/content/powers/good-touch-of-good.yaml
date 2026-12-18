@@ -1,0 +1,7 @@
+id: powers.good-touch-of-good
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-good'
+  uses: ability
+  scale: half

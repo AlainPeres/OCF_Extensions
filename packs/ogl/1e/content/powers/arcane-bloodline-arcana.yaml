@@ -1,0 +1,5 @@
+id: powers.arcane-bloodline-arcana
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-arcane'

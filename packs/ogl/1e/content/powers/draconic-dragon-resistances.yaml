@@ -1,0 +1,44 @@
+id: powers.draconic-dragon-resistances
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-draconic'
+  minLevel: 3
+  choose: energy
+effects:
+  - {
+      target: resist.acid,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 10 : 5',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'acid'",
+    }
+  - {
+      target: resist.cold,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 10 : 5',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'cold'",
+    }
+  - {
+      target: resist.electricity,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 10 : 5',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'electricity'",
+    }
+  - {
+      target: resist.fire,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 10 : 5',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'fire'",
+    }
+  - {
+      target: resist.sonic,
+      op: atLeast,
+      value: 'powers.level.bloodline >= 9 ? 10 : 5',
+      when: "powers.level.bloodline >= 3 && self.energyPick == 'sonic'",
+    }
+  - {
+      target: ac.natural,
+      op: add,
+      value: 'powers.level.bloodline >= 15 ? 4 : powers.level.bloodline >= 9 ? 2 : 1',
+      when: 'powers.level.bloodline >= 3',
+    }

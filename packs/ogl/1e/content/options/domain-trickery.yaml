@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.trickery-copycat }
+  - { item: powers.trickery-masters-illusion }
+  - { item: powers.trickery-deceiver }

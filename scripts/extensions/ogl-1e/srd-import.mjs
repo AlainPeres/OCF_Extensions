@@ -3620,3 +3620,6 @@ console.log(
   `${skills.length} skills, ${languages.length} languages, ${races.length} races, ${classes.length} classes, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear, ${feats.length} feats, ${features.length} class features, ${options.length} class options, ${spells.length} spells, ${magicItems.length} magic items`,
 );
 if (report.length) console.log(report.join('\n'));
+// The options' granted powers (domains, bloodlines, schools): their own import, on the options
+// just written.
+await import('./powers-import.mjs');

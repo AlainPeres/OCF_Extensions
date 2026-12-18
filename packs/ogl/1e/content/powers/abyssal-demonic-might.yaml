@@ -1,0 +1,11 @@
+id: powers.abyssal-demonic-might
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-abyssal'
+  minLevel: 20
+effects:
+  - { target: immune.electricity, op: set, value: true, when: 'powers.level.bloodline >= 20' }
+  - { target: resist.acid, op: atLeast, value: 10, when: 'powers.level.bloodline >= 20' }
+  - { target: resist.cold, op: atLeast, value: 10, when: 'powers.level.bloodline >= 20' }
+  - { target: resist.fire, op: atLeast, value: 10, when: 'powers.level.bloodline >= 20' }

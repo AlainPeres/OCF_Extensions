@@ -1,0 +1,8 @@
+id: powers.knowledge-remote-viewing
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-knowledge'
+  minLevel: 6
+  uses: level
+  unit: rounds

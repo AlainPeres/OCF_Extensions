@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.animal-speak-with-animals }
+  - { item: powers.animal-animal-companion }
+  - { item: powers.animal-nature-lore }

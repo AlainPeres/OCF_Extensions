@@ -1,0 +1,8 @@
+id: powers.illusion-invisibility-field
+type: power
+fields:
+  kind: school
+  option: 'options.school-illusion'
+  minLevel: 8
+  uses: level
+  unit: rounds

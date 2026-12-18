@@ -1,0 +1,10 @@
+id: powers.evocation-force-missile
+type: power
+fields:
+  kind: school
+  option: 'options.school-evocation'
+  uses: ability
+  attack: auto
+  dice: 1d4
+  scale: half
+  hasDice: true

@@ -1,0 +1,11 @@
+id: powers.weather-storm-burst
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-weather'
+  uses: ability
+  attack: ranged-touch
+  dice: 1d6
+  energy: nonlethal
+  scale: half
+  hasDice: true

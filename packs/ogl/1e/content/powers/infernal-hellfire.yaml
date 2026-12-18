@@ -1,0 +1,12 @@
+id: powers.infernal-hellfire
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-infernal'
+  minLevel: 9
+  uses: breath
+  dice: 1d6
+  scale: dice-level
+  energy: fire
+  save: ref
+  hasDice: true

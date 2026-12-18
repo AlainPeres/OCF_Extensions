@@ -1,0 +1,7 @@
+id: powers.fey-soul-of-the-fey
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-fey'
+  minLevel: 20
+  uses: once

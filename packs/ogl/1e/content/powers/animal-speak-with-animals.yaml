@@ -1,0 +1,7 @@
+id: powers.animal-speak-with-animals
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-animal'
+  uses: level-plus-3
+  unit: rounds

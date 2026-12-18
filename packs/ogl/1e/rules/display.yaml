@@ -27,6 +27,9 @@ display:
     - id: conditions
       kind: fields
       priority: 3
+    - id: companion
+      kind: fields
+      priority: 12
     - id: defense
       kind: fields
       priority: 4
@@ -261,6 +264,45 @@ display:
     wealth.expected: { groups: [equipment] }
     living.lifestyle: { groups: [equipment] }
     env.buried: { groups: [conditions] }
+    companion.animal: { groups: [companion] }
+    companion.fromDomain: { hidden: true }
+    companion.index: { hidden: true }
+    companion.level: { groups: [companion] }
+    companion.advanced: { groups: [companion] }
+    companion.hd: { groups: [companion] }
+    companion.bab: { groups: [companion] }
+    companion.skills: { groups: [companion] }
+    companion.feats: { groups: [companion] }
+    companion.tricks: { groups: [companion] }
+    companion.increases: { groups: [companion] }
+    companion.sizeIndex: { hidden: true }
+    companion.sizeMod: { groups: [companion] }
+    companion.str: { groups: [companion] }
+    companion.dex: { groups: [companion] }
+    companion.con: { groups: [companion] }
+    companion.int: { groups: [companion] }
+    companion.wis: { groups: [companion] }
+    companion.cha: { groups: [companion] }
+    companion.hp: { groups: [companion] }
+    companion.ac: { groups: [companion] }
+    companion.fort: { groups: [companion] }
+    companion.ref: { groups: [companion] }
+    companion.will: { groups: [companion] }
+    companion.attack: { groups: [companion] }
+    companion.cmd: { groups: [companion] }
+    companion.attacks: { groups: [companion] }
+    companion.speed: { groups: [companion] }
+    companion.evasion: { groups: [companion] }
+    companion.devotion: { groups: [companion] }
+    companion.multiattack: { groups: [companion] }
+    companion.improvedEvasion: { groups: [companion] }
+    'companion.{ability}.increase': { groups: [companion] }
+    powers.level.domain: { groups: [magic] }
+    powers.level.bloodline: { groups: [magic] }
+    powers.level.school: { groups: [magic] }
+    powers.mod.domain: { groups: [magic] }
+    powers.mod.bloodline: { groups: [magic] }
+    powers.mod.school: { groups: [magic] }
     bonus.vsFear.morale: { groups: [conditions] }
     immune.fear: { groups: [conditions] }
     protection.evil: { groups: [conditions] }

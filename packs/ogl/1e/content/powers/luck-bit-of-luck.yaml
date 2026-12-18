@@ -1,0 +1,6 @@
+id: powers.luck-bit-of-luck
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-luck'
+  uses: ability

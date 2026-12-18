@@ -1,0 +1,9 @@
+id: powers.rune-blast-rune
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-rune'
+  uses: ability
+  dice: 1d6
+  scale: half
+  hasDice: true

@@ -1,0 +1,7 @@
+id: powers.destruction-destructive-smite
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-destruction'
+  uses: ability
+  scale: half

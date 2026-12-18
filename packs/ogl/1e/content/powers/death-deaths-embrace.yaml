@@ -1,0 +1,6 @@
+id: powers.death-deaths-embrace
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-death'
+  minLevel: 8

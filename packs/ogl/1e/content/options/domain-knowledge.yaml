@@ -3,3 +3,7 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.knowledge-lore-keeper }
+  - { item: powers.knowledge-remote-viewing }
+  - { item: powers.knowledge-scholar }

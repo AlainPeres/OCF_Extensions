@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.plant-wooden-fist }
+  - { item: powers.plant-bramble-armor }

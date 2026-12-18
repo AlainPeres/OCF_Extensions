@@ -1,0 +1,67 @@
+id: powers.abjuration-resistance
+type: power
+fields:
+  kind: school
+  option: 'options.school-abjuration'
+  choose: energy
+effects:
+  - {
+      target: resist.acid,
+      op: atLeast,
+      value: 'powers.level.school >= 11 ? 10 : 5',
+      when: "powers.level.school >= 1 && self.energyPick == 'acid' && powers.level.school < 20",
+    }
+  - {
+      target: immune.acid,
+      op: set,
+      value: true,
+      when: "powers.level.school >= 20 && self.energyPick == 'acid'",
+    }
+  - {
+      target: resist.cold,
+      op: atLeast,
+      value: 'powers.level.school >= 11 ? 10 : 5',
+      when: "powers.level.school >= 1 && self.energyPick == 'cold' && powers.level.school < 20",
+    }
+  - {
+      target: immune.cold,
+      op: set,
+      value: true,
+      when: "powers.level.school >= 20 && self.energyPick == 'cold'",
+    }
+  - {
+      target: resist.electricity,
+      op: atLeast,
+      value: 'powers.level.school >= 11 ? 10 : 5',
+      when: "powers.level.school >= 1 && self.energyPick == 'electricity' && powers.level.school < 20",
+    }
+  - {
+      target: immune.electricity,
+      op: set,
+      value: true,
+      when: "powers.level.school >= 20 && self.energyPick == 'electricity'",
+    }
+  - {
+      target: resist.fire,
+      op: atLeast,
+      value: 'powers.level.school >= 11 ? 10 : 5',
+      when: "powers.level.school >= 1 && self.energyPick == 'fire' && powers.level.school < 20",
+    }
+  - {
+      target: immune.fire,
+      op: set,
+      value: true,
+      when: "powers.level.school >= 20 && self.energyPick == 'fire'",
+    }
+  - {
+      target: resist.sonic,
+      op: atLeast,
+      value: 'powers.level.school >= 11 ? 10 : 5',
+      when: "powers.level.school >= 1 && self.energyPick == 'sonic' && powers.level.school < 20",
+    }
+  - {
+      target: immune.sonic,
+      op: set,
+      value: true,
+      when: "powers.level.school >= 20 && self.energyPick == 'sonic'",
+    }

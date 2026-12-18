@@ -1,0 +1,8 @@
+id: powers.knowledge-lore-keeper
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-knowledge'
+  attack: melee-touch
+  uses: at-will
+  scale: level

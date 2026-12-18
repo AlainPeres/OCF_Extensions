@@ -7,3 +7,10 @@ effects:
   - target: skills.knowledgeDungeoneering.classSkill
     op: set
     value: true
+grants:
+  - { item: powers.aberrant-bloodline-arcana }
+  - { item: powers.aberrant-acidic-ray }
+  - { item: powers.aberrant-long-limbs }
+  - { item: powers.aberrant-unusual-anatomy }
+  - { item: powers.aberrant-alien-resistance }
+  - { item: powers.aberrant-aberrant-form }

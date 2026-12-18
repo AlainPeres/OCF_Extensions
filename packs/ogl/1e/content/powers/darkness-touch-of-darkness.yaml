@@ -1,0 +1,7 @@
+id: powers.darkness-touch-of-darkness
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-darkness'
+  uses: ability
+  attack: melee-touch

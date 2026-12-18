@@ -3,3 +3,6 @@ type: classOption
 fields:
   kind: domain
   minLevel: 0
+grants:
+  - { item: powers.weather-storm-burst }
+  - { item: powers.weather-lightning-lord }

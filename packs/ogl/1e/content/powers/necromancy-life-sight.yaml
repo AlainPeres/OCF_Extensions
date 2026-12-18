@@ -1,0 +1,8 @@
+id: powers.necromancy-life-sight
+type: power
+fields:
+  kind: school
+  option: 'options.school-necromancy'
+  minLevel: 8
+  uses: level
+  unit: rounds

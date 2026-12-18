@@ -1,0 +1,7 @@
+id: powers.divination-diviners-fortune
+type: power
+fields:
+  kind: school
+  option: 'options.school-divination'
+  uses: ability
+  scale: half

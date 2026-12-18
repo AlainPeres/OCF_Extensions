@@ -1,0 +1,7 @@
+id: powers.abjuration-protective-ward
+type: power
+fields:
+  kind: school
+  option: 'options.school-abjuration'
+  uses: ability
+  scale: none

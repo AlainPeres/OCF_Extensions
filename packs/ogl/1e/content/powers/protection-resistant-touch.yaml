@@ -1,0 +1,6 @@
+id: powers.protection-resistant-touch
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-protection'
+  uses: ability

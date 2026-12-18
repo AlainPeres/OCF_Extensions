@@ -1,0 +1,7 @@
+id: powers.destined-destiny-realized
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-destined'
+  minLevel: 20
+  uses: once

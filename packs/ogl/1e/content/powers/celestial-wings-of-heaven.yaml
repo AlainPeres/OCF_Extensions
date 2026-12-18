@@ -1,0 +1,8 @@
+id: powers.celestial-wings-of-heaven
+type: power
+fields:
+  kind: bloodline
+  option: 'options.bloodline-celestial'
+  minLevel: 9
+  uses: level
+  unit: minutes

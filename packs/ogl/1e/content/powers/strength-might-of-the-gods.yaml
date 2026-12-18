@@ -1,0 +1,9 @@
+id: powers.strength-might-of-the-gods
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-strength'
+  minLevel: 8
+  uses: level
+  unit: rounds
+  scale: level

@@ -1,0 +1,6 @@
+id: powers.rune-spell-rune
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-rune'
+  minLevel: 8

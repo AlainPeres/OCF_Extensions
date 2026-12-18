@@ -1,0 +1,9 @@
+id: powers.death-bleeding-touch
+type: power
+fields:
+  kind: domain
+  option: 'options.domain-death'
+  uses: ability
+  attack: melee-touch
+  dice: 1d6
+  hasDice: true
