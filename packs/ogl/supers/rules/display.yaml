@@ -49,6 +49,20 @@ display:
       kind: content
       priority: 6
       members: { type: effect }
+    - id: combat
+      kind: fields
+      priority: 7
+      members:
+        type: field
+        where: >-
+          item.id in [@defenses.dodgeActive, @defenses.parryActive, @defenses.dodgeClass,
+            @defenses.parryClass, @attack.threat, @damage.penalty, @dying.failures,
+            @combat.recovered, @combat.recovering, @combat.defenseShift, @combat.aiming,
+            @combat.grabbing, @effort.pending, @effort.strength, @effort.speed]
+    - id: conditions
+      kind: fields
+      priority: 8
+      members: { type: field, where: "'condition' in item.tags" }
     - id: act-checks
       kind: actions
       priority: 20
@@ -61,6 +75,14 @@ display:
       kind: actions
       priority: 21
       members: { type: action, where: "'power' in item.tags" }
+    - id: act-combat
+      kind: actions
+      priority: 19
+      members:
+        {
+          type: action,
+          where: "'combat' in item.tags || 'recovery' in item.tags || 'victory' in item.tags",
+        }
     - id: act-creation
       kind: actions
       priority: 22
@@ -73,6 +95,16 @@ display:
     limits.unarmed: { hidden: true }
     limits.advantageRanks: { hidden: true }
     limits.powers: { hidden: true }
+    status.defenseless: { hidden: true }
+    status.vulnerable: { hidden: true }
+    status.stunned: { hidden: true }
+    status.dazed: { hidden: true }
+    status.hindered: { hidden: true }
+    status.immobile: { hidden: true }
+    status.impaired: { hidden: true }
+    status.disabled: { hidden: true }
+    status.unaware: { hidden: true }
+    status.checkPenalty: { hidden: true }
     points.powersBase: { hidden: true }
     points.powersAlternate: { hidden: true }
     points.powersRemovable: { hidden: true }

@@ -1,0 +1,722 @@
+# Combat (Action & Adventure, Conditions, Extra Effort, Victory Points): the hero's conditions,
+# attacks with a power or unarmed, the Damage and Affliction resistance checks, recovery, the
+# dying check, extra effort and its fatigue, and the uses of Victory Points.
+#
+# Conditions are flags on the sheet. The combined ones (staggered, incapacitated…) count as the
+# basic ones they hold (`status.*`): defenseless and vulnerable lower the active defenses,
+# impaired (−2) and disabled (−5) every check, hindered and immobile the speed.
+families:
+  condition:
+    [
+      compelled,
+      controlled,
+      dazed,
+      debilitated,
+      defenseless,
+      disabled,
+      fatigued,
+      hindered,
+      immobile,
+      impaired,
+      stunned,
+      transformed,
+      unaware,
+      vulnerable,
+      weakened,
+      asleep,
+      blind,
+      bound,
+      deaf,
+      dying,
+      entranced,
+      exhausted,
+      incapacitated,
+      paralyzed,
+      prone,
+      restrained,
+      staggered,
+      surprised,
+      dead,
+    ]
+
+fields:
+  'conditions.{condition}': { type: boolean, input: true, default: false, tags: [condition] }
+
+  # The basic conditions the hero has, alone or within a combined one.
+  status.defenseless:
+    type: boolean
+    formula: >-
+      conditions.defenseless || conditions.asleep || conditions.bound || conditions.dying
+        || conditions.incapacitated || conditions.paralyzed || conditions.dead
+  status.vulnerable:
+    type: boolean
+    formula: >-
+      conditions.vulnerable || conditions.blind || conditions.restrained || conditions.surprised
+        || combat.aiming || combat.grabbing
+  status.stunned:
+    type: boolean
+    formula: >-
+      conditions.stunned || conditions.asleep || conditions.entranced || conditions.incapacitated
+        || conditions.surprised || conditions.dying || conditions.dead
+  status.dazed: { type: boolean, formula: conditions.dazed || conditions.staggered }
+  status.hindered:
+    type: boolean
+    formula: >-
+      conditions.hindered || conditions.fatigued || conditions.exhausted || conditions.blind
+        || conditions.prone || conditions.restrained || conditions.staggered || combat.grabbing
+  status.immobile:
+    type: boolean
+    formula: conditions.immobile || conditions.bound || conditions.paralyzed
+  status.impaired:
+    type: boolean
+    formula: conditions.impaired || conditions.bound || conditions.exhausted
+  status.disabled: { type: boolean, formula: conditions.disabled }
+  status.unaware:
+    type: boolean
+    formula: conditions.unaware || conditions.asleep || conditions.incapacitated || conditions.dying
+  # The penalty on every check: −5 disabled, −2 impaired.
+  status.checkPenalty:
+    type: integer
+    formula: 'status.disabled ? -5 : status.impaired ? -2 : 0'
+
+  # Toughness checks against damage: −1 a failure, until recovered.
+  damage.penalty: { type: integer, input: true, default: 0, min: 0 }
+  # Degrees of failure on dying checks (three: dead).
+  dying.failures: { type: integer, input: true, default: 0, min: 0 }
+
+  # This conflict and this turn: recovered once (Recover), its +2 to active defenses, the active
+  # defenses' shift from a maneuver (All-Out −, Defensive +), aiming, grabbing.
+  combat.recovered: { type: boolean, input: true, default: false }
+  combat.recovering: { type: boolean, input: true, default: false }
+  combat.defenseShift: { type: integer, input: true, default: 0, min: -5, max: 5 }
+  combat.aiming: { type: boolean, input: true, default: false }
+  combat.grabbing: { type: boolean, input: true, default: false }
+
+  # Active defenses against an attack: defenseless 0, vulnerable halved (rounded up), with
+  # Recover's +2 and a maneuver's shift; the defense class, 10 more.
+  defenses.dodgeActive:
+    type: integer
+    formula: >-
+      status.defenseless ? 0
+        : max(0, (status.vulnerable ? floor((defenses.dodge + 1) / 2) : defenses.dodge)
+          + (combat.recovering ? 2 : 0) + combat.defenseShift)
+  defenses.parryActive:
+    type: integer
+    formula: >-
+      status.defenseless ? 0
+        : max(0, (status.vulnerable ? floor((defenses.parry + 1) / 2) : defenses.parry)
+          + (combat.recovering ? 2 : 0) + combat.defenseShift)
+  defenses.dodgeClass: { type: integer, formula: 10 + defenses.dodgeActive }
+  defenses.parryClass: { type: integer, formula: 10 + defenses.parryActive }
+
+  # Improved Critical: a threat on a natural 20 less its ranks.
+  attack.threat:
+    type: integer
+    formula: 'max(1, 20 - sumCopies(copy.state.ranks, copy.item == @advantages.improved-critical))'
+
+  # Extra effort this turn: fatigue to come at the start of the next turn, unless a Victory Point
+  # is spent; +1 Strength or speed until then (+1 rank to a power, +2 to a check: the bonus of
+  # that roll).
+  effort.pending: { type: boolean, input: true, default: false }
+  effort.strength: { type: integer, input: true, default: 0, min: 0, max: 1 }
+  effort.speed: { type: integer, input: true, default: 0, min: 0, max: 1 }
+
+effects:
+  # Impaired and disabled: −2 or −5 on every check.
+  - id: condition-penalty
+    target: { rolls: [check] }
+    op: add
+    value: status.checkPenalty
+    when: status.checkPenalty != 0
+  # Extra effort: +1 Strength until the next turn.
+  - id: effort-strength
+    target: abilities.str.rank
+    op: add
+    value: effort.strength
+
+actions:
+  # An attack with a power (Attack): d20 + its attack bonus against the target's defense class.
+  # A natural 20 always hits, a natural 1 always misses; a threat (natural 20, or less with
+  # Improved Critical) that also beats the defense class is a critical hit (+5 to the effect's
+  # DC, or an added or alternate effect). A perception power hits with no check.
+  - id: attack
+    tags: [combat, attack]
+    available: "item.kind == 'attack'"
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      routine: { type: boolean, default: false }
+      maneuver: { type: enum, values: [none, accurate, all-out, defensive, power], default: none }
+      trade: { type: integer, default: 2, min: 1, max: 2 }
+      range: { type: enum, values: [short, medium, long], default: short }
+      cover: { type: enum, values: [none, partial, total], default: none }
+      concealment: { type: enum, values: [none, partial, total], default: none }
+      aim: { type: boolean, default: false }
+      charge: { type: boolean, default: false }
+      targetProne: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, critical, miss, no-check]
+    steps:
+      - id: perception
+        kind: outcome
+        when: "item.range == 'perception' || item.range == 'personal'"
+        result: "'no-check'"
+        data:
+          dc: self.dc
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: self.attackBonus
+          - value: >-
+              params.maneuver == 'accurate' || params.maneuver == 'all-out' ? params.trade
+                : params.maneuver == 'defensive' || params.maneuver == 'power' ? -params.trade : 0
+            when: params.maneuver != 'none'
+          - value: "params.range == 'medium' ? -2 : -5"
+            when: "item.range == 'ranged' && params.range != 'short'"
+          - value: "params.cover == 'partial' ? -2 : -5"
+            when: "params.cover != 'none'"
+          - value: "params.concealment == 'partial' ? -2 : -5"
+            when: "params.concealment != 'none'"
+          - value: "item.range == 'close' ? 5 : 2"
+            when: params.aim
+          - { value: -2, when: params.charge }
+          - value: "item.range == 'close' ? 5 : -5"
+            when: params.targetProne
+          - { value: -5, when: "conditions.prone && item.range == 'close'" }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              natural: 'params.routine ? 0 : steps.check.faces[0]'
+              dc: 10 + params.defense
+              shift: >-
+                params.maneuver == 'accurate' ? -params.trade
+                  : params.maneuver == 'power' ? params.trade : 0
+      - id: turn
+        kind: changes
+        changes:
+          - type: set
+            field: combat.defenseShift
+            value: "params.maneuver == 'all-out' ? -params.trade : params.trade"
+            when: "params.maneuver == 'all-out' || params.maneuver == 'defensive'"
+          - { type: set, field: combat.aiming, value: false, when: combat.aiming }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.natural == 1 ? 'miss'
+            : flags.natural >= attack.threat && steps.check.total >= flags.dc ? 'critical'
+            : flags.natural == 20 || steps.check.total >= flags.dc ? 'hit' : 'miss'
+        data:
+          total: steps.check.total
+          dc: self.dc + flags.shift
+          criticalDc: self.dc + flags.shift + 5
+
+  # An unarmed attack: the better of Fighting and Close Combat (unarmed) against Parry, Strength
+  # damage (DC Strength + 15).
+  - id: unarmed-attack
+    tags: [combat, attack]
+    params:
+      defense: { type: integer, default: 10, min: 0 }
+      routine: { type: boolean, default: false }
+      maneuver: { type: enum, values: [none, accurate, all-out, defensive, power], default: none }
+      trade: { type: integer, default: 2, min: 1, max: 2 }
+      aim: { type: boolean, default: false }
+      charge: { type: boolean, default: false }
+      targetProne: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, critical, miss]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: max(attack.close, attack.closeSkill)
+          - value: >-
+              params.maneuver == 'accurate' || params.maneuver == 'all-out' ? params.trade
+                : params.maneuver == 'defensive' || params.maneuver == 'power' ? -params.trade : 0
+            when: params.maneuver != 'none'
+          - { value: 5, when: params.aim }
+          - { value: -2, when: params.charge }
+          - { value: 5, when: params.targetProne }
+          - { value: -5, when: conditions.prone }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              natural: 'params.routine ? 0 : steps.check.faces[0]'
+              dc: 10 + params.defense
+              rank: >-
+                abilities.str.rank + (params.maneuver == 'accurate' ? -params.trade
+                  : params.maneuver == 'power' ? params.trade : 0)
+      - id: turn
+        kind: changes
+        changes:
+          - type: set
+            field: combat.defenseShift
+            value: "params.maneuver == 'all-out' ? -params.trade : params.trade"
+            when: "params.maneuver == 'all-out' || params.maneuver == 'defensive'"
+          - { type: set, field: combat.aiming, value: false, when: combat.aiming }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.natural == 1 ? 'miss'
+            : flags.natural >= attack.threat && steps.check.total >= flags.dc ? 'critical'
+            : flags.natural == 20 || steps.check.total >= flags.dc ? 'hit' : 'miss'
+        data:
+          total: steps.check.total
+          dc: flags.rank + 15
+          criticalDc: flags.rank + 20
+
+  # Aim (a standard action): the next attack gets +5 (close) or +2 (ranged); vulnerable meanwhile.
+  - id: aim
+    tags: [combat]
+    results: [aiming]
+    steps:
+      - id: set
+        kind: changes
+        changes: [{ type: set, field: combat.aiming, value: true }]
+      - { id: result, kind: outcome, result: "'aiming'" }
+
+  # The Damage resistance check: Toughness − the damage penalty against the rank + 15 (+5 for a
+  # critical hit). One degree of failure: −1 to further checks; two: dazed; three: staggered
+  # (staggered again: incapacitated); four: incapacitated. Incapacitated already: dying; dying
+  # already: dead. A minion failing takes the worst.
+  - id: resist-damage
+    tags: [combat, resistance]
+    params:
+      rank: { type: integer, min: 0 }
+      critical: { type: boolean, default: false }
+      minion: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [unhurt, bruised, dazed, staggered, incapacitated, dying, dead]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, resistance]
+        parts:
+          - dice: 1d20
+          - value: defenses.toughness
+          - { value: -damage.penalty, when: damage.penalty > 0 }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: 'params.rank + 15 + (params.critical ? 5 : 0)'
+              natural: steps.check.faces[0]
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failed: >-
+                flags.natural == 20 ? 0
+                  : steps.check.total >= flags.dc ? 0
+                  : min(4, floor((flags.dc - steps.check.total - 1) / 5) + 1)
+      - id: worst
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                flags.failed == 0 ? 0
+                  : conditions.dying || conditions.dead ? 6
+                  : conditions.incapacitated ? 5
+                  : params.minion || flags.failed == 4 || (flags.failed == 3 && conditions.staggered) ? 4
+                  : flags.failed
+      - id: apply
+        kind: changes
+        changes:
+          - { type: adjust, field: damage.penalty, by: 1, when: flags.level > 0 }
+          - { type: set, field: conditions.dazed, value: true, when: flags.level == 2 }
+          - { type: set, field: conditions.staggered, value: true, when: flags.level == 3 }
+          - { type: set, field: conditions.incapacitated, value: true, when: flags.level == 4 }
+          - { type: set, field: conditions.prone, value: true, when: flags.level == 4 }
+          - { type: set, field: conditions.dying, value: true, when: flags.level == 5 }
+          - { type: set, field: conditions.dead, value: true, when: flags.level == 6 }
+      - id: result
+        kind: outcome
+        result: >-
+          ['unhurt', 'bruised', 'dazed', 'staggered', 'incapacitated', 'dying', 'dead'][flags.level]
+        data:
+          total: steps.check.total
+          dc: flags.dc
+          penalty: 'damage.penalty + (flags.level > 0 ? 1 : 0)'
+
+  # Another effect resisted (Affliction, Dazzle, Snare…): the defense against the rank + 10 (+5
+  # critical). One, two and three degrees of failure give the first, second and third condition
+  # the attacker names (each degree the earlier ones). An ongoing effect resisted again at the
+  # end of the turn: a success removes the conditions named.
+  - id: resist-affliction
+    tags: [combat, resistance]
+    params:
+      defense: { type: enum, values: [dodge, fortitude, will], default: fortitude }
+      rank: { type: integer, min: 0 }
+      critical: { type: boolean, default: false }
+      first: { type: id, of: field, where: "'condition' in item.tags" }
+      second: { type: id, of: field, where: "'condition' in item.tags", optional: true }
+      third: { type: id, of: field, where: "'condition' in item.tags", optional: true }
+      ongoing: { type: boolean, default: false }
+      minion: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [resisted, first, second, third, shaken-off, still-affected]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, resistance]
+        parts:
+          - dice: 1d20
+          - value: >-
+              params.defense == 'dodge' ? defenses.dodge
+                : params.defense == 'fortitude' ? defenses.fortitude : defenses.will
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: 'params.rank + 10 + (params.critical ? 5 : 0)'
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              failed: >-
+                steps.check.faces[0] == 20 || steps.check.total >= flags.dc ? 0
+                  : params.minion ? 3
+                  : min(3, floor((flags.dc - steps.check.total - 1) / 5) + 1)
+      - id: shake
+        kind: changes
+        when: params.ongoing
+        changes:
+          - {
+              type: set,
+              field: { formula: params.first.id },
+              value: false,
+              when: flags.failed == 0,
+            }
+          - type: set
+            field: { formula: params.second.id }
+            value: false
+            when: flags.failed == 0 && has(params.second)
+          - type: set
+            field: { formula: params.third.id }
+            value: false
+            when: flags.failed == 0 && has(params.third)
+      - id: ongoing
+        kind: outcome
+        when: params.ongoing
+        result: "flags.failed == 0 ? 'shaken-off' : 'still-affected'"
+        data: { total: steps.check.total, dc: flags.dc }
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: { formula: params.first.id }, value: true, when: flags.failed >= 1 }
+          - type: set
+            field: { formula: params.second.id }
+            value: true
+            when: flags.failed >= 2 && has(params.second)
+          - type: set
+            field: { formula: params.third.id }
+            value: true
+            when: flags.failed >= 3 && has(params.third)
+      - id: result
+        kind: outcome
+        result: "['resisted', 'first', 'second', 'third'][flags.failed]"
+        data: { total: steps.check.total, dc: flags.dc, degrees: flags.failed }
+
+  # Recover (a standard action, once a conflict): the worst damage or fatigue condition goes
+  # (incapacitated, staggered, dazed, then a −1 of the damage penalty; exhausted to fatigued,
+  # fatigued), and +2 to active defenses until the next turn.
+  - id: recover
+    tags: [combat, recovery]
+    available: '!combat.recovered'
+    results: [recovered]
+    steps:
+      - id: remove
+        kind: changes
+        changes:
+          - { type: set, field: combat.recovered, value: true }
+          - { type: set, field: combat.recovering, value: true }
+      - id: worst
+        kind: action
+        use: recover-condition
+      - id: result
+        kind: outcome
+        result: "'recovered'"
+
+  # A minute of rest: one damage or fatigue condition removed, the worst first.
+  - id: recover-condition
+    tags: [recovery]
+    results: [recovered, nothing]
+    steps:
+      - id: remove
+        kind: changes
+        changes:
+          - {
+              type: set,
+              field: conditions.incapacitated,
+              value: false,
+              when: conditions.incapacitated,
+            }
+          - type: set
+            field: conditions.staggered
+            value: false
+            when: '!conditions.incapacitated && conditions.staggered'
+          - type: set
+            field: conditions.exhausted
+            value: false
+            when: '!conditions.incapacitated && !conditions.staggered && conditions.exhausted'
+          - type: set
+            field: conditions.fatigued
+            value: true
+            when: '!conditions.incapacitated && !conditions.staggered && conditions.exhausted'
+          - type: set
+            field: conditions.fatigued
+            value: false
+            when: '!conditions.incapacitated && !conditions.staggered && !conditions.exhausted && conditions.fatigued'
+          - type: set
+            field: conditions.dazed
+            value: false
+            when: >-
+              !conditions.incapacitated && !conditions.staggered && !conditions.exhausted
+                && !conditions.fatigued && conditions.dazed
+          - type: adjust
+            field: damage.penalty
+            by: -1
+            when: >-
+              !conditions.incapacitated && !conditions.staggered && !conditions.exhausted
+                && !conditions.fatigued && !conditions.dazed && damage.penalty > 0
+      - id: result
+        kind: outcome
+        result: >-
+          conditions.incapacitated || conditions.staggered || conditions.exhausted
+            || conditions.fatigued || conditions.dazed || damage.penalty > 0 ? 'recovered' : 'nothing'
+
+  # The dying check (Fortitude DC 15) on gaining the condition and each turn after: two degrees
+  # of success stabilize; three degrees of failure in all, dead.
+  - id: dying-check
+    tags: [combat, resistance]
+    available: conditions.dying
+    results: [stable, still-dying, dead]
+    steps:
+      - id: check
+        kind: roll
+        tags: [d20, check, resistance]
+        parts:
+          - dice: 1d20
+          - value: defenses.fortitude
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                steps.check.total >= 15 ? floor((steps.check.total - 15) / 5) + 1
+                  : -(floor((15 - steps.check.total - 1) / 5) + 1)
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: conditions.dying, value: false, when: flags.degree >= 2 }
+          - { type: set, field: dying.failures, value: 0, when: flags.degree >= 2 }
+          - type: adjust
+            field: dying.failures
+            by: -flags.degree
+            when: flags.degree < 0
+          - type: set
+            field: conditions.dead
+            value: true
+            when: flags.degree < 0 && dying.failures - flags.degree >= 3
+      - id: result
+        kind: outcome
+        result: >-
+          flags.degree >= 2 ? 'stable'
+            : flags.degree < 0 && dying.failures - flags.degree >= 3 ? 'dead' : 'still-dying'
+        data:
+          {
+            total: steps.check.total,
+            failures: 'flags.degree >= 2 ? 0 : dying.failures - min(0, flags.degree)',
+          }
+
+  # Extra effort (a free action, once a turn): one benefit; at the start of the next turn the
+  # hero is fatigued (exhausted if fatigued, incapacitated if exhausted) unless a Victory Point
+  # is spent then.
+  - id: extra-effort
+    tags: [combat, effort]
+    available: '!effort.pending'
+    params:
+      benefit:
+        type: enum
+        values: [action, bonus, power, power-stunt, resistance, retry, speed, strength]
+    results: [used]
+    steps:
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: effort.pending, value: true }
+          - { type: set, field: effort.strength, value: 1, when: "params.benefit == 'strength'" }
+          - { type: set, field: effort.speed, value: 1, when: "params.benefit == 'speed'" }
+      - id: result
+        kind: outcome
+        result: "'used'"
+        data:
+          bonus: "params.benefit == 'bonus' ? 2 : 0"
+
+  # The start of the hero's turn: extra effort's fatigue (or a Victory Point to avoid it), and
+  # the end of what lasted until then (Recover's bonus, a maneuver's defenses, extra effort's
+  # Strength and speed).
+  - id: start-turn
+    tags: [combat]
+    params:
+      spendVictory: { type: boolean, default: false }
+    results: [started, fatigued, exhausted, incapacitated]
+    steps:
+      - id: fatigue
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              tire: effort.pending && !(params.spendVictory && victory.points >= 1)
+      - id: apply
+        kind: changes
+        changes:
+          - type: adjust
+            field: victory.points
+            by: -1
+            when: effort.pending && params.spendVictory && victory.points >= 1
+          - type: set
+            field: conditions.incapacitated
+            value: true
+            when: flags.tire && conditions.exhausted
+          - type: set
+            field: conditions.exhausted
+            value: true
+            when: flags.tire && !conditions.exhausted && conditions.fatigued
+          - type: set
+            field: conditions.fatigued
+            value: true
+            when: flags.tire && !conditions.exhausted && !conditions.fatigued
+          - { type: set, field: effort.pending, value: false }
+          - { type: set, field: effort.strength, value: 0 }
+          - { type: set, field: effort.speed, value: 0 }
+          - { type: set, field: combat.recovering, value: false }
+          - { type: set, field: combat.defenseShift, value: 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          !flags.tire ? 'started'
+            : conditions.exhausted ? 'incapacitated' : conditions.fatigued ? 'exhausted' : 'fatigued'
+
+  # The end of a conflict: Recover can be used again, the turn's bonuses end.
+  - id: end-conflict
+    tags: [combat]
+    results: [ended]
+    steps:
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: combat.recovered, value: false }
+          - { type: set, field: combat.recovering, value: false }
+          - { type: set, field: combat.defenseShift, value: 0 }
+          - { type: set, field: combat.aiming, value: false }
+          - { type: set, field: combat.grabbing, value: false }
+      - { id: result, kind: outcome, result: "'ended'" }
+
+  # A Victory Point spent (Using Victory Points): improve a roll (a new d20, 1 to 10 counting 10
+  # more), recover (dazed, fatigued or stunned removed; exhausted to fatigued), or a heroic
+  # feat, an edit of the scene, an inspiration or an instant counter, told at the table.
+  - id: spend-victory
+    tags: [victory]
+    available: victory.points >= 1
+    params:
+      use:
+        type: enum
+        values: [improve-roll, recover, heroic-feat, edit-scene, inspiration, instant-counter]
+      recover: { type: enum, values: [dazed, fatigued, stunned, exhausted], optional: true }
+    results: [spent, rerolled]
+    steps:
+      - id: reroll
+        kind: roll
+        tags: [d20, reroll]
+        when: "params.use == 'improve-roll'"
+        parts:
+          - dice: 1d20
+      - id: apply
+        kind: changes
+        changes:
+          - { type: adjust, field: victory.points, by: -1 }
+          - type: set
+            field: conditions.dazed
+            value: false
+            when: "params.use == 'recover' && has(params.recover) && params.recover == 'dazed'"
+          - type: set
+            field: conditions.fatigued
+            value: false
+            when: "params.use == 'recover' && has(params.recover) && params.recover == 'fatigued'"
+          - type: set
+            field: conditions.stunned
+            value: false
+            when: "params.use == 'recover' && has(params.recover) && params.recover == 'stunned'"
+          - type: set
+            field: conditions.exhausted
+            value: false
+            when: "params.use == 'recover' && has(params.recover) && params.recover == 'exhausted'"
+          - type: set
+            field: conditions.fatigued
+            value: true
+            when: "params.use == 'recover' && has(params.recover) && params.recover == 'exhausted'"
+      - id: result
+        kind: outcome
+        result: "params.use == 'improve-roll' ? 'rerolled' : 'spent'"
+        data:
+          die: "params.use == 'improve-roll' ? (steps.reroll.total <= 10 ? steps.reroll.total + 10 : steps.reroll.total) : 0"
+          left: victory.points - 1
+
+  # Every condition cleared (the end of an adventure, the Gamemaster's call).
+  - id: clear-conditions
+    tags: [combat]
+    results: [cleared]
+    steps:
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: damage.penalty, value: 0 }
+          - { type: set, field: dying.failures, value: 0 }
+          - { type: set, field: conditions.compelled, value: false }
+          - { type: set, field: conditions.controlled, value: false }
+          - { type: set, field: conditions.dazed, value: false }
+          - { type: set, field: conditions.debilitated, value: false }
+          - { type: set, field: conditions.defenseless, value: false }
+          - { type: set, field: conditions.disabled, value: false }
+          - { type: set, field: conditions.fatigued, value: false }
+          - { type: set, field: conditions.hindered, value: false }
+          - { type: set, field: conditions.immobile, value: false }
+          - { type: set, field: conditions.impaired, value: false }
+          - { type: set, field: conditions.stunned, value: false }
+          - { type: set, field: conditions.transformed, value: false }
+          - { type: set, field: conditions.unaware, value: false }
+          - { type: set, field: conditions.vulnerable, value: false }
+          - { type: set, field: conditions.weakened, value: false }
+          - { type: set, field: conditions.asleep, value: false }
+          - { type: set, field: conditions.blind, value: false }
+          - { type: set, field: conditions.bound, value: false }
+          - { type: set, field: conditions.deaf, value: false }
+          - { type: set, field: conditions.dying, value: false }
+          - { type: set, field: conditions.entranced, value: false }
+          - { type: set, field: conditions.exhausted, value: false }
+          - { type: set, field: conditions.incapacitated, value: false }
+          - { type: set, field: conditions.paralyzed, value: false }
+          - { type: set, field: conditions.prone, value: false }
+          - { type: set, field: conditions.restrained, value: false }
+          - { type: set, field: conditions.staggered, value: false }
+          - { type: set, field: conditions.surprised, value: false }
+      - { id: result, kind: outcome, result: "'cleared'" }

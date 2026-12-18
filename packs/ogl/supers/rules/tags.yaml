@@ -2,8 +2,10 @@ tags:
   - ability
   - ability-base
   - advancement
+  - attack
   - check
   - combat
+  - condition
   - creation
   - creation.abilities
   - creation.advantages
@@ -13,10 +15,14 @@ tags:
   - d20
   - defense
   - defense-ranks
+  - effort
   - extra
   - flaw
   - initiative
   - power
+  - recovery
+  - reroll
   - resistance
   - skill
   - skill-ranks
+  - victory
