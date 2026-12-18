@@ -2935,6 +2935,10 @@ There is no "Improve" mode: OCF has no common mark for a pack's advancement acti
 D100 heroic and a few others tag them `advancement`, Fate `milestone`, others nothing), so they stay
 in Play, under the group each pack gives them.
 
+An answer that doesn't fit a pause (an allocation over its budget or past a field's limit) leaves
+the pause as it was: the page shows the engine's reason and asks again, and the action isn't
+lost.
+
 Limits of the universal tools:
 
 - Handoff pauses (another character's turn in an action) aren't answered.
