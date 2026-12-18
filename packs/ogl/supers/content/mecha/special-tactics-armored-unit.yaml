@@ -1,0 +1,18 @@
+id: mecha.special-tactics-armored-unit
+type: mecha
+fields:
+  size: large
+  str: 8
+  agl: 0
+  dex: 2
+  fgt: 4
+  awe: 0
+  speed: 0
+  flight: 0
+  dodge: 6
+  parry: 6
+  toughness: 10
+  weaponRank: 8
+  weaponRange: ranged
+  weaponArea: false
+  cost: 86

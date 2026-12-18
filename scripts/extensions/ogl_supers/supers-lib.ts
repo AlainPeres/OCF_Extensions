@@ -19,6 +19,7 @@ const TYPES = [
   'vehicle',
   'installation',
   'facility',
+  'mecha',
   'archetype',
 ];
 

@@ -1,7 +1,7 @@
 {
   "name": "@opencharacter/ogl-supers",
   "version": "0.1.0",
-  "description": "Open Character Format model of a third edition superhero d20 game (its OGL System Reference Document): power level, abilities, defenses, skills, advantages, powers with their extras and flaws, combat and conditions, equipment, vehicles and headquarters, the points budget and its limits, checks, creation and ready-made archetypes, constructs and sample characters.",
+  "description": "Open Character Format model of a third edition superhero d20 game (its OGL System Reference Document): power level, abilities, defenses, skills, advantages, powers with their extras and flaws, combat and conditions, equipment, vehicles, headquarters and mecha, the points budget and its limits, checks, creation and ready-made archetypes, constructs and sample characters.",
   "keywords": [
     "character-sheet",
     "content-pack",

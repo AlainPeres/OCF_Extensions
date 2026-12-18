@@ -1,0 +1,18 @@
+id: mecha.kerberos
+type: mecha
+fields:
+  size: gargantuan
+  str: 14
+  agl: 5
+  dex: 5
+  fgt: 6
+  awe: 3
+  speed: 1
+  flight: 6
+  dodge: 6
+  parry: 6
+  toughness: 16
+  weaponRank: 0
+  weaponRange: close
+  weaponArea: false
+  cost: 140

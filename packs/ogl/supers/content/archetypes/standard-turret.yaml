@@ -135,5 +135,8 @@ fields:
     - 2
     - 0
     - 0
+  gear: []
+  gearSizeSteps: []
+  gearToughness: []
   points: 60
   adjustment: 13

@@ -56,7 +56,9 @@ fields:
     formula: "sumCopies(copy.state.free ? 0 : copy.state.ranks, copy.type == 'facility')"
   equipment.spent:
     type: integer
-    formula: equipment.gear + equipment.vehicles + equipment.installations + equipment.facilities
+    formula: >-
+      equipment.gear + equipment.vehicles + equipment.installations + equipment.facilities
+        + equipment.mecha
   equipment.remaining: { type: integer, formula: equipment.points - equipment.spent }
 
   # Armor (Armor): equipment bonuses don't stack, only the highest applies, Protection powers
@@ -447,13 +449,13 @@ actions:
           - when: true
             flags:
               # 1 damaged, 2 disabled, 3 destroyed, 4 staggered. A Durable vehicle takes damage as
-              # a character does: staggered at three degrees (−1 speed, still working), disabled
+              # a character does (a mecha too): staggered at three degrees (−1 speed, still working), disabled
               # once incapacitated, destroyed when it would be dying. A Minion one: destroyed by
               # any failure.
               level: >-
                 flags.failed == 0 ? 0
                   : has(self.modifier) && self.modifier == 'minion' ? 3
-                  : has(self.modifier) && self.modifier == 'durable'
+                  : (has(self.modifier) && self.modifier == 'durable') || (has(self.mecha) && self.mecha)
                     ? (self.disabled ? 3
                       : flags.failed >= 4 || (flags.failed == 3 && self.staggered) ? 2
                       : flags.failed == 3 ? 4 : 1)
@@ -512,9 +514,12 @@ actions:
         cases:
           - when: true
             flags:
+              # A mecha (Repairing Damage): DC 15 a Toughness penalty, DC 25 staggered or worse.
               dc: >-
-                (params.complexity == 'simple' ? 15 : params.complexity == 'moderate' ? 20
-                  : params.complexity == 'complex' ? 25 : 30) - 5 - (params.juryRig ? 5 : 0)
+                has(self.mecha) && self.mecha && !params.juryRig
+                  ? (self.staggered || self.disabled ? 25 : 15)
+                  : (params.complexity == 'simple' ? 15 : params.complexity == 'moderate' ? 20
+                    : params.complexity == 'complex' ? 25 : 30) - 5 - (params.juryRig ? 5 : 0)
       - id: apply
         kind: changes
         changes:
@@ -635,7 +640,6 @@ actions:
               ? item.speed + self.extraSpeed + 1 - (self.strain == 1 ? 1 : 0) - (self.staggered ? 1 : 0) : 0
           bonus: "params.benefit == 'check' ? 2 : 0"
 
-
   # Summonable (Vehicle Modifiers): the vehicle called to the hero's side (a standard action) or
   # sent away (a free one); restored on its return with the +2 modifier.
   - id: summon-vehicle
@@ -670,4 +674,3 @@ actions:
       - id: result
         kind: outcome
         result: "self.away ? 'summoned' : 'dismissed'"
-

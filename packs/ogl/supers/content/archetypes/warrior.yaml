@@ -143,5 +143,8 @@ fields:
     - modifiers.limited
   modifierRanks:
     - 0
+  gear: []
+  gearSizeSteps: []
+  gearToughness: []
   points: 150
   adjustment: 0

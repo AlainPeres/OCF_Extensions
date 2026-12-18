@@ -1,0 +1,18 @@
+id: mecha.titan-v
+type: mecha
+fields:
+  size: colossal
+  str: 16
+  agl: 2
+  dex: 4
+  fgt: 4
+  awe: 1
+  speed: 2
+  flight: 0
+  dodge: 4
+  parry: 4
+  toughness: 16
+  weaponRank: 13
+  weaponRange: ranged
+  weaponArea: false
+  cost: 135

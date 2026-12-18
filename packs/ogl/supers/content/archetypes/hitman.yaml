@@ -46,6 +46,7 @@ fields:
     - advantages.improved-aim
     - advantages.improved-initiative
     - advantages.precise-attack
+    - advantages.equipment
   advantageRanks:
     - 1
     - 1
@@ -54,7 +55,9 @@ fields:
     - 1
     - 2
     - 1
+    - 5
   advantageSpecialties:
+    - ''
     - ''
     - ''
     - ''
@@ -76,5 +79,23 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
-  points: 99
+  gear:
+    - gear.binoculars
+    - gear.knife
+    - gear.machine-pistol
+    - gear.comm-link
+    - gear.sniper-rifle
+  gearSizeSteps:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  gearToughness:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 104
   adjustment: 0

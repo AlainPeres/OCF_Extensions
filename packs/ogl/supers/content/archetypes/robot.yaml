@@ -80,5 +80,8 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
+  gear: []
+  gearSizeSteps: []
+  gearToughness: []
   points: 25
   adjustment: 0

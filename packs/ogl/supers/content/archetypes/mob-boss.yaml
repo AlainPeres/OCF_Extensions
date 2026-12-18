@@ -49,6 +49,7 @@ fields:
     - advantages.improved-aim
     - advantages.improved-initiative
     - advantages.minion
+    - advantages.equipment
   advantageRanks:
     - 1
     - 2
@@ -60,6 +61,7 @@ fields:
     - 1
     - 3
     - 4
+    - 8
   advantageSpecialties:
     - 'Wealth: multimillionaire'
     - ''
@@ -71,6 +73,7 @@ fields:
     - ''
     - ''
     - Criminal Minion
+    - ''
   powers: []
   powerRanks: []
   powerCost: []
@@ -85,5 +88,50 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
-  points: 103
+  gear:
+    - gear.assault-rifle
+    - gear.brass-knuckles
+    - gear.bulletproof-vest
+    - gear.heavy-pistol
+    - installations.house
+    - facilities.concealed
+    - facilities.security-system
+    - facilities.computer
+    - facilities.fire-prevention-system
+    - facilities.garage
+    - facilities.gym
+    - facilities.library
+    - facilities.living-space
+    - facilities.power-system
+  gearSizeSteps:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  gearToughness:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 2
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 111
   adjustment: 0

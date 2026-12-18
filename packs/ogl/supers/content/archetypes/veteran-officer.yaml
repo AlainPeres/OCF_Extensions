@@ -47,6 +47,7 @@ fields:
     - advantages.fearless
     - advantages.improved-aim
     - advantages.improved-initiative
+    - advantages.equipment
   advantageRanks:
     - 1
     - 1
@@ -56,9 +57,11 @@ fields:
     - 1
     - 1
     - 2
+    - 5
   advantageSpecialties:
     - ''
     - Police clearance
+    - ''
     - ''
     - ''
     - ''
@@ -79,5 +82,29 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
-  points: 84
+  gear:
+    - gear.bulletproof-vest
+    - gear.cell-phone
+    - gear.comm-link
+    - gear.heavy-pistol
+    - gear.handcuffs
+    - gear.restraints
+    - gear.shotgun
+  gearSizeSteps:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  gearToughness:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  points: 89
   adjustment: 0

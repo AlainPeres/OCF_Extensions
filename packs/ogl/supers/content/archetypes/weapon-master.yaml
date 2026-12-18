@@ -113,5 +113,8 @@ fields:
   modifierRanks:
     - 2
     - 2
+  gear: []
+  gearSizeSteps: []
+  gearToughness: []
   points: 150
   adjustment: 3

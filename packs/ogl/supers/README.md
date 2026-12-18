@@ -50,17 +50,22 @@ characters:
   Summonable modifiers, redlining; a melee weapon breaking under too much Strength; tools for
   skill checks;
 - chases and races: successes and failures tallied, the speed gap's bonus, vehicle chases;
+- mecha: bought with equipment points, the pilot's ranks with the mecha's abilities for checks
+  and attacks, stress from extra effort, damage as a character's, repairs; the three sample
+  mecha;
 - creation, guided and random (`create-character`), with powers; Victory Points a session,
   points awarded;
 - ready-made characters (`create-from-archetype`): the 15 archetypes, 3 constructs and 19 of
   the Gamemaster's sample characters (under generic role names), each a stat block the start
   copies onto the sheet (bought ranks, advantages, powers with their extras and flaws), with a
   points adjustment for what the block counts and the sheet doesn't; options take the first
-  listed, equipment is left to the Equipment advantage's points.
+  listed; the equipment and headquarters a block lists, when the pack has them, with the
+  Equipment ranks they need.
 
 Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
 flat points), an Alternate Effect's cost against its primary's, Alternate Form; delaying, readying and the initiative order (left to the table); the gear's
 and features' effects beyond their numbers, a chase's obstacles; the
-archetypes' other options and the sample characters' gear; two sample characters (one with
+archetypes' other options and the custom devices of their equipment; a mecha's powers beyond its
+main weapon, morphing and composite mecha; two sample characters (one with
 advantages outside the document, one with defenses beyond its power level); the advantages'
 effects beyond their numbers above.

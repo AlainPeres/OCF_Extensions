@@ -73,5 +73,32 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
+  gear:
+    - gear.cell-phone
+    - gear.comm-link
+    - gear.flashlight
+    - gear.handcuffs
+    - gear.restraints
+    - gear.club
+    - gear.light-pistol
+    - gear.bulletproof-vest
+  gearSizeSteps:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  gearToughness:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
   points: 71
   adjustment: 0

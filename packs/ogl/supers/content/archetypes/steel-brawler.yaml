@@ -45,6 +45,7 @@ fields:
     - advantages.startle
     - advantages.uncanny-dodge
     - advantages.well-informed
+    - advantages.equipment
   advantageRanks:
     - 1
     - 1
@@ -52,7 +53,9 @@ fields:
     - 1
     - 1
     - 1
+    - 1
   advantageSpecialties:
+    - ''
     - ''
     - ''
     - ''
@@ -120,5 +123,20 @@ fields:
     - modifiers.activation
   modifierRanks:
     - 1
-  points: 126
+  gear:
+    - installations.warehouse
+    - facilities.security-system
+    - gear.cell-phone
+    - gear.comm-link
+  gearSizeSteps:
+    - 0
+    - 0
+    - 0
+    - 0
+  gearToughness:
+    - 2
+    - 0
+    - 0
+    - 0
+  points: 127
   adjustment: 8

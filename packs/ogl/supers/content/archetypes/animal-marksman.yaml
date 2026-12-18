@@ -212,5 +212,11 @@ fields:
   modifierRanks:
     - 0
     - 0
+  gear:
+    - gear.blaster-rifle
+  gearSizeSteps:
+    - 0
+  gearToughness:
+    - 0
   points: 150
   adjustment: 10

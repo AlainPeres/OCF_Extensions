@@ -76,5 +76,11 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
+  gear:
+    - gear.comm-link
+  gearSizeSteps:
+    - 0
+  gearToughness:
+    - 0
   points: 150
   adjustment: 0

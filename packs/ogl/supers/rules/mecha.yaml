@@ -1,0 +1,199 @@
+# Mecha (Gadgets & Gear: Mecha): giant robots, bought with equipment points as vehicles are (a
+# mecha's point total in equipment points: its Equipment ranks are that total / 5, rounded up).
+# A mecha has its own Strength, Agility, Dexterity, Fighting and Awareness, Dodge, Parry and
+# Toughness; its pilot's skill ranks go with the mecha's abilities. It takes damage as a
+# character does (staggered, then out of action, then destroyed), suffers stress instead of
+# fatigue when it uses extra effort (impaired, disabled and hindered, immobilized), and is
+# repaired: DC 15 a Toughness penalty, DC 25 staggered; a destroyed one can't be.
+
+fields:
+  equipment.mecha:
+    type: integer
+    formula: "sumCopies(copy.state.alternate ? 1 : copy.fields.cost + copy.state.powers, copy.type == 'mecha')"
+
+contentTypes:
+  mecha:
+    copies: { perItem: 10 }
+    fields:
+      size:
+        { type: enum, values: [medium, large, huge, gargantuan, colossal, awesome], required: true }
+      str: { type: integer, default: 0 }
+      agl: { type: integer, default: 0 }
+      dex: { type: integer, default: 0 }
+      fgt: { type: integer, default: 0 }
+      awe: { type: integer, default: 0 }
+      # Ground speed rank (0 + its size), flight's (0: none).
+      speed: { type: integer, default: 0, min: 0 }
+      flight: { type: integer, default: 0, min: 0 }
+      dodge: { type: integer, default: 0 }
+      parry: { type: integer, default: 0 }
+      toughness: { type: integer, default: 0, min: 0 }
+      # Its main weapon: its rank (0: none), close or ranged, an area or not.
+      weaponRank: { type: integer, default: 0, min: 0 }
+      weaponRange: { type: enum, values: [close, ranged], default: ranged }
+      weaponArea: { type: boolean, default: false }
+      # Its point total, in equipment points.
+      cost: { type: integer, required: true, min: 0 }
+    state:
+      alternate: { type: boolean, default: false }
+      # Points added on the sheet (more powers, features), in equipment points.
+      powers: { type: integer, default: 0, min: 0 }
+      # A minion mecha (large battles): out with any failed Toughness check.
+      modifier: { type: enum, values: [none, minion], default: none }
+      damage: { type: integer, default: 0, min: 0 }
+      staggered: { type: boolean, default: false }
+      disabled: { type: boolean, default: false }
+      destroyed: { type: boolean, default: false }
+      # Stress (extra effort): 1 impaired (−2 to its checks), 2 disabled (−5, −1 speed rank), 3
+      # immobilized; until maintenance (a repair).
+      strain: { type: integer, default: 0, min: 0, max: 3 }
+      name: { type: string, default: '' }
+    computed:
+      # Takes damage as a character does (object-damage), repaired at DC 15 or 25 (repair).
+      mecha: { type: boolean, formula: 'true' }
+      strainPenalty: { type: integer, formula: 'self.strain >= 2 ? 5 : self.strain == 1 ? 2 : 0' }
+      speedNow:
+        type: integer
+        formula: >-
+          self.strain >= 3 || self.disabled || self.destroyed ? 0
+            : max(0, item.speed - (self.strain == 2 ? 1 : 0) - (self.staggered ? 1 : 0))
+      totalToughness: { type: integer, formula: item.toughness }
+      cost: { type: integer, formula: 'self.alternate ? 1 : item.cost + self.powers' }
+      # The Equipment ranks it needs, and a composite mecha's Combine (Summon) rank.
+      equipmentRanks: { type: integer, formula: 'ceil((item.cost + self.powers) / 5)' }
+      combineRanks: { type: integer, formula: 'ceil((item.cost + self.powers) / 15)' }
+    actions:
+      - use: mecha-check
+      - use: mecha-attack
+      - use: mecha-effort
+      - use: object-damage
+      - use: repair
+
+actions:
+  # Piloting (Mecha in Action): the pilot's skill ranks with the mecha's ability — Vehicles with
+  # its Dexterity (trained only), Acrobatics or Stealth with its Agility, Athletics with its
+  # Strength, Perception with its Awareness. Vehicles may stand for an Agility or Strength
+  # skill. Damage and stress weigh on every check.
+  - id: mecha-check
+    tags: [mecha, check]
+    available: '!self.destroyed && !self.disabled && self.strain < 3'
+    params:
+      skill:
+        {
+          type: enum,
+          values: [vehicles, acrobatics, athletics, stealth, perception],
+          default: vehicles,
+        }
+      byVehicles: { type: boolean, default: false }
+      dc: { type: integer, default: 15, min: 0 }
+      routine: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [succeeded, failed, untrained]
+    steps:
+      - id: untrained
+        kind: outcome
+        when: "(params.skill == 'vehicles' || params.byVehicles) && skills.vehicles.ranks == 0"
+        result: "'untrained'"
+      - id: check
+        kind: roll
+        tags: [d20, check]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: >-
+              params.skill == 'vehicles' || params.byVehicles ? skills.vehicles.ranks
+                : params.skill == 'acrobatics' ? skills.acrobatics.ranks
+                : params.skill == 'athletics' ? skills.athletics.ranks
+                : params.skill == 'stealth' ? skills.stealth.ranks : skills.perception.ranks
+          - value: >-
+              params.skill == 'vehicles' ? item.dex
+                : params.skill in ['acrobatics', 'stealth'] ? item.agl
+                : params.skill == 'athletics' ? item.str : item.awe
+          - { value: -self.damage, when: self.damage > 0 }
+          - { value: -self.strainPenalty, when: self.strainPenalty > 0 }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: result
+        kind: outcome
+        result: "steps.check.total >= params.dc ? 'succeeded' : 'failed'"
+        data:
+          total: steps.check.total
+          degree: >-
+            steps.check.total >= params.dc ? floor((steps.check.total - params.dc) / 5) + 1
+              : -(floor((params.dc - steps.check.total - 1) / 5) + 1)
+
+  # A mecha's attack (Mecha Combat Skills): its Fighting (close) or Dexterity (ranged), the
+  # pilot's Close or Ranged Attack advantage ranks and the pilot's Close or Ranged Combat
+  # (Mecha Weapons) ranks — or another count of ranks the GM allows. An unarmed strike is its
+  # Strength rank; an area weapon needs no attack check (Dodge DC rank + 10).
+  - id: mecha-attack
+    tags: [mecha, combat, attack]
+    available: '!self.destroyed && !self.disabled && self.strain < 3'
+    params:
+      weapon: { type: enum, values: [weapon, unarmed], default: weapon }
+      # −1: the pilot's Close Combat or Ranged Combat ranks.
+      skillRanks: { type: integer, default: -1, min: -1 }
+      defense: { type: integer, default: 10, min: 0 }
+      routine: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, critical, miss, no-check]
+    steps:
+      - id: kind
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ranged: "params.weapon == 'weapon' && item.weaponRange == 'ranged'"
+              rank: "params.weapon == 'weapon' && item.weaponRank > 0 ? item.weaponRank : item.str"
+      - id: area
+        kind: outcome
+        when: "params.weapon == 'weapon' && item.weaponArea"
+        result: "'no-check'"
+        data:
+          rank: item.weaponRank
+          dodgeDc: item.weaponRank + 10
+          dc: item.weaponRank + 15
+      - id: check
+        kind: roll
+        tags: [d20, check, attack]
+        parts:
+          - { dice: 1d20, when: '!params.routine' }
+          - { value: 10, when: params.routine }
+          - value: 'flags.ranged ? item.dex : item.fgt'
+          - value: 'flags.ranged ? attack.ranged - abilities.dex.rank : attack.close - abilities.fgt.rank'
+          - value: >-
+              params.skillRanks >= 0 ? params.skillRanks
+                : flags.ranged ? skills.rangedCombat.ranks : skills.closeCombat.ranks
+          - { value: -self.damage, when: self.damage > 0 }
+          - { value: -self.strainPenalty, when: self.strainPenalty > 0 }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          !params.routine && steps.check.faces[0] == 1 ? 'miss'
+            : !params.routine && steps.check.faces[0] == 20 ? 'critical'
+            : steps.check.total >= 10 + params.defense ? 'hit' : 'miss'
+        data:
+          total: steps.check.total
+          rank: flags.rank
+          dc: flags.rank + 15
+          criticalDc: flags.rank + 20
+
+  # Extra effort (Mecha Stress and Damage): a mecha has no fatigue; each use stresses it a step
+  # further (impaired, disabled, immobilized) until it is repaired.
+  - id: mecha-effort
+    tags: [mecha]
+    available: '!self.destroyed && !self.disabled && self.strain < 3'
+    params:
+      benefit: { type: enum, values: [check, strength, speed, other], default: check }
+    results: [impaired, disabled, immobilized]
+    steps:
+      - id: strain
+        kind: changes
+        changes: [{ type: setState, entry: self, key: strain, value: self.strain + 1 }]
+      - id: result
+        kind: outcome
+        result: "self.strain == 0 ? 'impaired' : self.strain == 1 ? 'disabled' : 'immobilized'"
+        data:
+          bonus: "params.benefit == 'check' ? 2 : 0"
+          strength: "params.benefit == 'strength' ? item.str + 1 : 0"
+          speed: "params.benefit == 'speed' && self.strain < 2 ? item.speed + 1 - (self.strain == 1 ? 1 : 0) : 0"

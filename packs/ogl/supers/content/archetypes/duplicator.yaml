@@ -47,6 +47,7 @@ fields:
     - advantages.quick-draw
     - advantages.ranged-attack
     - advantages.teamwork
+    - advantages.equipment
   advantageRanks:
     - 3
     - 4
@@ -56,7 +57,9 @@ fields:
     - 1
     - 3
     - 1
+    - 2
   advantageSpecialties:
+    - ''
     - ''
     - ''
     - ''
@@ -90,5 +93,14 @@ fields:
   modifierPowers: []
   modifiers: []
   modifierRanks: []
-  points: 94
+  gear:
+    - gear.brass-knuckles
+    - gear.heavy-pistol
+  gearSizeSteps:
+    - 0
+    - 0
+  gearToughness:
+    - 0
+    - 0
+  points: 96
   adjustment: 0

@@ -443,6 +443,7 @@
               <option value="vehicle">a vehicle</option>
               <option value="installation">a headquarters</option>
               <option value="facility">a feature</option>
+              <option value="mecha">a mecha</option>
             </select>
             <select id="acqItem" style="max-width: 220px"></select>
             <button id="btnAcquire">Add</button>
@@ -899,7 +900,7 @@
       }
 
       // The equipment: its points, each item with its actions (attack above), worn or not.
-      const GEAR_TYPES = ['gear', 'vehicle', 'installation', 'facility'];
+      const GEAR_TYPES = ['gear', 'vehicle', 'installation', 'facility', 'mecha'];
       const OWN_ENTRY_ACTIONS = ['attack', 'toggle-power', 'effect-check'];
       function renderGear(v, f) {
         $('equipPoints').textContent =
@@ -937,22 +938,31 @@
                     ? ` <span class="badge bad">damaged ${esc(st.damage)}</span>`
                     : '') +
                   (st.broken ? ' <span class="badge bad">broken</span>' : '') +
-                  (computed(c, 'breaks') && !st.broken
+                  (String(computed(c, 'breaks')) === 'true' && !st.broken
                     ? ' <span class="badge">breaks on a hit (Strength above its Toughness)</span>'
                     : '') +
                   (st.staggered ? ' <span class="badge bad">staggered</span>' : '') +
                   (Number(st.strain) > 0
-                    ? ` <span class="badge bad">${['', 'impaired', 'disabled', 'immobilized'][Math.min(3, Number(st.strain))]} (redlined)</span>`
+                    ? ` <span class="badge bad">${['', 'impaired', 'disabled', 'immobilized'][Math.min(3, Number(st.strain))]} (${type === 'mecha' ? 'stress' : 'redlined'})</span>`
                     : '') +
                   (st.away ? ' <span class="badge">away</span>' : '') +
                   (type === 'vehicle'
                     ? ` <span class="muted">speed ${esc(computed(c, 'speedNow'))}</span>`
+                    : '') +
+                  // A mecha: its stat line, the Equipment ranks it needs.
+                  (type === 'mecha'
+                    ? (() => {
+                        const m = item(c.item).fields;
+                        return ` <span class="muted">STR ${m.str} AGL ${m.agl} DEX ${m.dex} FGT ${m.fgt} AWE ${m.awe} · Dodge ${m.dodge} Parry ${m.parry} Toughness ${m.toughness}${Number(st.damage) > 0 ? ` (−${st.damage})` : ''} · speed ${esc(computed(c, 'speedNow'))}${m.flight ? `, flight ${m.flight}` : ''}${m.weaponRank ? ` · weapon ${m.weaponRange} ${m.weaponRank}${m.weaponArea ? ' area' : ''}` : ''} · Equipment ${esc(computed(c, 'equipmentRanks'))}</span>`;
+                      })()
                     : '');
                 // A vehicle: its share with the team and its modifier.
                 const veh =
                   type === 'vehicle'
                     ? `<label class="inline">share <input type="number" min="0" style="width:3em" data-share="${esc(c.id)}" value="${esc(st.share ?? 0)}"></label> <select data-modifier="${esc(c.id)}">${['none', 'durable', 'minion', 'summonable', 'summonable-restored'].map((m) => `<option ${(st.modifier ?? 'none') === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`
-                    : '';
+                    : type === 'mecha'
+                      ? `<select data-modifier="${esc(c.id)}">${['none', 'minion'].map((m) => `<option ${(st.modifier ?? 'none') === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`
+                      : '';
                 return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${wear}${veh} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
               })
               .join('')

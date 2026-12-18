@@ -98,6 +98,10 @@ display:
       kind: content
       priority: 11
       members: { type: vehicle }
+    - id: mecha
+      kind: content
+      priority: 11
+      members: { type: mecha }
     - id: installations
       kind: content
       priority: 12
@@ -142,10 +146,10 @@ display:
       kind: actions
       priority: 23
       members:
-        {
-          type: action,
-          where: "'equipment' in item.tags || 'vehicle' in item.tags || 'repair' in item.tags",
-        }
+        type: action
+        where: >-
+          'equipment' in item.tags || 'vehicle' in item.tags || 'mecha' in item.tags
+            || 'repair' in item.tags
   fields:
     'abilities.{ability}.absent': { groups: [abilities] }
     'skills.{skill}.ability': { hidden: true }
@@ -174,4 +178,5 @@ display:
     equipment.vehicles: { hidden: true }
     equipment.installations: { hidden: true }
     equipment.facilities: { hidden: true }
+    equipment.mecha: { hidden: true }
     defenses.protectionPowers: { hidden: true }

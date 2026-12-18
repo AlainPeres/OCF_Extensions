@@ -49,6 +49,10 @@ contentTypes:
       modifierPowers: { type: list, of: integer, default: [] }
       modifiers: { type: list, of: string, default: [] }
       modifierRanks: { type: list, of: integer, default: [] }
+      # Its equipment (content IDs), a headquarters' size steps and extra Toughness.
+      gear: { type: list, of: string, default: [] }
+      gearSizeSteps: { type: list, of: integer, default: [] }
+      gearToughness: { type: list, of: integer, default: [] }
 
 fields:
   # Points the sheet doesn't count but the hero's build does (a ready-made character's
@@ -249,6 +253,30 @@ actions:
         sheet: proposed
         changes:
           - { type: finishCreation }
+      # Its equipment: gear, a headquarters (its size and Toughness) and its features, after
+      # creation: a sample character's weapon may go past its power level's limits, as its
+      # block's does (a rules issue on the sheet, not an unfinished start).
+      - id: gear
+        kind: changes
+        changes:
+          - type: addItem
+            forEach: steps.archetype.item.gear
+            entry: { item: x }
+      - id: gearTraits
+        kind: changes
+        changes:
+          - type: setState
+            forEach: steps.gear.added
+            when: 'steps.archetype.item.gearSizeSteps[i] != 0'
+            entry: { formula: x }
+            key: sizeSteps
+            value: 'steps.archetype.item.gearSizeSteps[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: 'steps.archetype.item.gearToughness[i] != 0'
+            entry: { formula: x }
+            key: extraToughness
+            value: 'steps.archetype.item.gearToughness[i]'
       - id: result
         kind: outcome
         result: "'created'"

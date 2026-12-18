@@ -10,9 +10,11 @@
 // (Enhanced Strength, Growth…), a defense's bought ranks its printed value less the ability and
 // the powers, a sample character's skill ranks its printed bonus less the ability. Where the
 // block counts points the sheet doesn't, the difference is the archetype's `adjustment`.
-// Options: the first listed. Equipment: left to the Equipment advantage's points. The
-// Craftsman (advantages outside the SRD) and the slime creature (defenses beyond its power
-// level) are left out.
+// Options: the first listed. Equipment: the items of the block's Equipment line that the pack
+// has (content/gear/, installations/, facilities/; a custom device, such as a costume or a
+// utility belt, is left out), with the Equipment ranks they need added when the block has
+// fewer (and the block's point total raised by as many). The Craftsman (advantages outside the
+// SRD) and the slime creature (defenses beyond its power level) are left out.
 //
 // node --import tsx --conditions @opencharacter/source scripts/extensions/ogl_supers/archetypes-import.ts
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -75,6 +77,8 @@ interface Block {
   ex?: string;
   adv: Array<[string, number?, string?]>;
   pw: P[];
+  /** Equipment: content IDs, or [ID, size steps, extra Toughness] for a headquarters. */
+  gear?: Array<string | [string, number, number]>;
 }
 
 const alt = (e: string, r: number, n: string, array: string, more: Partial<P> = {}): P => ({
@@ -137,6 +141,7 @@ const BLOCKS: Block[] = [
     id: 'crime-fighter',
     name: 'Crime Fighter',
     cat: 'archetype',
+    gear: ['gear.comm-link'],
     level: 10,
     points: 150,
     ab: { str: 3, agl: 6, fgt: 12, awe: 4, sta: 3, dex: 6, int: 4, pre: 4 },
@@ -694,6 +699,12 @@ const BLOCKS: Block[] = [
     id: 'steel-brawler',
     name: 'Steel Brawler',
     cat: 'npc',
+    gear: [
+      ['installations.warehouse', 0, 2],
+      'facilities.security-system',
+      'gear.cell-phone',
+      'gear.comm-link',
+    ],
     level: 9,
     points: 126,
     ab: { str: 5, agl: 3, fgt: 4, awe: 3, sta: 5, dex: 2, int: 3, pre: 0 },
@@ -730,6 +741,7 @@ const BLOCKS: Block[] = [
     id: 'criminal-minion',
     name: 'Criminal Minion',
     cat: 'npc',
+    gear: ['gear.cell-phone', 'gear.multi-tool', 'gear.machine-pistol', 'gear.knife'],
     level: 4,
     ab: { str: 2, agl: 2, fgt: 3, awe: 0, sta: 2, dex: 3, int: -1, pre: 1 },
     def: [4, 4, 3, 2],
@@ -803,6 +815,7 @@ const BLOCKS: Block[] = [
     id: 'duplicator',
     name: 'Duplicator',
     cat: 'npc',
+    gear: ['gear.brass-knuckles', 'gear.heavy-pistol'],
     level: 7,
     ab: { str: 2, agl: 3, fgt: 3, awe: 1, sta: 2, dex: 3, int: 1, pre: 1 },
     def: [7, 6, 4, 4],
@@ -896,6 +909,13 @@ const BLOCKS: Block[] = [
     id: 'hitman',
     name: 'Hitman',
     cat: 'npc',
+    gear: [
+      'gear.binoculars',
+      'gear.knife',
+      'gear.machine-pistol',
+      'gear.comm-link',
+      'gear.sniper-rifle',
+    ],
     level: 7,
     ab: { str: 2, agl: 4, fgt: 4, awe: 3, sta: 4, dex: 4, int: 2, pre: 1 },
     def: [8, 8, 5, 5],
@@ -963,6 +983,22 @@ const BLOCKS: Block[] = [
     id: 'mob-boss',
     name: 'Mob Boss',
     cat: 'npc',
+    gear: [
+      'gear.assault-rifle',
+      'gear.brass-knuckles',
+      'gear.bulletproof-vest',
+      'gear.heavy-pistol',
+      ['installations.house', 3, 2],
+      'facilities.concealed',
+      'facilities.security-system',
+      'facilities.computer',
+      'facilities.fire-prevention-system',
+      'facilities.garage',
+      'facilities.gym',
+      'facilities.library',
+      'facilities.living-space',
+      'facilities.power-system',
+    ],
     level: 8,
     ab: { str: 1, agl: 2, fgt: 4, awe: 3, sta: 2, dex: 4, int: 5, pre: 3 },
     def: [7, 7, 4, 6],
@@ -998,6 +1034,16 @@ const BLOCKS: Block[] = [
     id: 'police-officer',
     name: 'Police Officer',
     cat: 'npc',
+    gear: [
+      'gear.cell-phone',
+      'gear.comm-link',
+      'gear.flashlight',
+      'gear.handcuffs',
+      'gear.restraints',
+      'gear.club',
+      'gear.light-pistol',
+      'gear.bulletproof-vest',
+    ],
     level: 5,
     ab: { str: 2, agl: 2, fgt: 3, awe: 1, sta: 2, dex: 3, int: 0, pre: 1 },
     def: [5, 5, 3, 3],
@@ -1031,6 +1077,15 @@ const BLOCKS: Block[] = [
     id: 'veteran-officer',
     name: 'Veteran Officer',
     cat: 'npc',
+    gear: [
+      'gear.bulletproof-vest',
+      'gear.cell-phone',
+      'gear.comm-link',
+      'gear.heavy-pistol',
+      'gear.handcuffs',
+      'gear.restraints',
+      'gear.shotgun',
+    ],
     level: 6,
     ab: { str: 3, agl: 3, fgt: 3, awe: 1, sta: 2, dex: 3, int: 1, pre: 2 },
     def: [6, 6, 4, 2],
@@ -1068,6 +1123,7 @@ const BLOCKS: Block[] = [
     id: 'animal-marksman',
     name: 'Animal Marksman',
     cat: 'npc',
+    gear: ['gear.blaster-rifle'],
     level: 10,
     points: 150,
     ab: { str: 0, agl: 6, fgt: 4, awe: 2, sta: 3, dex: 6, int: 4, pre: 3 },
@@ -1258,7 +1314,28 @@ function lists(b: Block, abilities: number[], defenses: number[], skills: number
     modifierPowers,
     modifiers,
     modifierRanks,
+    gear: (b.gear ?? []).map((g) => (typeof g === 'string' ? g : g[0])),
+    gearSizeSteps: (b.gear ?? []).map((g) => (typeof g === 'string' ? 0 : g[1])),
+    gearToughness: (b.gear ?? []).map((g) => (typeof g === 'string' ? 0 : g[2])),
   };
+}
+
+/** A block's equipment in equipment points: gear at its cost, a headquarters at its cost and
+ * size steps (+1 a point of Toughness for 2), a feature at 1 (one rank). */
+function gearCost(b: Block) {
+  let total = 0;
+  for (const g of b.gear ?? []) {
+    const [id, steps, tough] = typeof g === 'string' ? [g, 0, 0] : g;
+    const [folder, slug] = id.split('.');
+    const item = parse(readFileSync(`${PACK}/content/${folder}/${slug}.yaml`, 'utf8'));
+    total +=
+      folder === 'facilities'
+        ? 1
+        : folder === 'installations'
+          ? Math.max(0, item.fields.cost + steps + Math.ceil(tough / 2))
+          : item.fields.cost;
+  }
+  return total;
 }
 
 /** A sheet built straight from the lists (as the start builds it), for the derivation. */
@@ -1329,6 +1406,16 @@ const content: Array<{ b: Block; fields: Any }> = [];
 let failures = 0;
 
 for (const b of BLOCKS) {
+  // 0. The equipment's Equipment ranks: added when the block has fewer, its total raised.
+  const need = Math.ceil(gearCost(b) / 5);
+  const eq = b.adv.find(([id]) => id === 'equipment');
+  const had = eq ? (eq[1] ?? 1) : 0;
+  if (need > had) {
+    if (eq) eq[1] = need;
+    else b.adv.push(['equipment', need]);
+    if (b.points !== undefined) b.points += need - had;
+    console.log(`${b.id}: Equipment ${had} → ${need} for its gear`);
+  }
   // 1. The abilities: printed less what the powers add.
   let L = lists(b, ZERO(8), ZERO(4), ZERO(16));
   let c = computeFor(sheet(b, L, 0, 0)).values;
@@ -1405,7 +1492,7 @@ for (const { b } of content) {
     answers: [{ option: Q(`archetypes.${b.id}`) }],
   });
   const res: Any = r.result;
-  if (res.status !== 'finished' || res.applyErrors) {
+  if (res.status !== 'finished' || res.applyErrors || res.errors?.length) {
     failures++;
     console.log(
       `  ${b.id}: ${res.status}`,
@@ -1431,8 +1518,10 @@ for (const { b } of content) {
     ...(diff.length ? [`defenses ${diff.join(' ')}`] : []),
     ...(s.issues.length ? [`issues ${JSON.stringify(s.issues).slice(0, 300)}`] : []),
   ];
-  if (v['points.remaining'] !== 0 || s.issues.length || r.character.creating || diff.length)
-    failures++;
+  // A rules issue only from its gear (a sample character's weapon past the limits) is the
+  // block's own, not a failure.
+  const own = s.issues.every((i: Any) => /gear-attack-limit/.test(JSON.stringify(i)));
+  if (v['points.remaining'] !== 0 || !own || r.character.creating || diff.length) failures++;
   console.log(`  ${b.id}: ${msg.join('; ')}`);
 }
 console.log(failures ? `${failures} failing` : 'all starts finish');
