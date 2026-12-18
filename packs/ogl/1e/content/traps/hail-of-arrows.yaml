@@ -1,0 +1,13 @@
+id: traps.hail-of-arrows
+type: trap
+fields:
+  cr: 9
+  kind: 'mechanical'
+  perceptionDc: 25
+  disableDc: 25
+  trigger: 'visual'
+  reset: 'repair'
+  hasAttack: true
+  attack: 20
+  hitDamage: true
+  damage: '6d6'

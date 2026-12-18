@@ -461,7 +461,10 @@ actions:
         cases:
           - when: true
             flags:
-              times: "flags.result == 'critical' ? (self.broken ? 2 : item.multiplier) : 1"
+              # A lance on a mounted charge: double damage (×3 critical: ×4).
+              times: >-
+                (flags.result == 'critical' ? (self.broken ? 2 : item.multiplier) : 1)
+                  + (item.id == @weapons.lance && situational.charging && mounted.riding ? 1 : 0)
               damageMod: >-
                 flags.strength + flags.specialization + flags.powerDamage
                   + (flags.pointBlank ? 1 : 0) + params.damageBonus + flags.training

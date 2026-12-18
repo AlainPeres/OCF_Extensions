@@ -1,0 +1,14 @@
+id: traps.poisoned-dart
+type: trap
+fields:
+  cr: 1
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'touch'
+  reset: 'none'
+  hasAttack: true
+  attack: 10
+  hitDamage: true
+  damage: '1d3'
+  poison: 'afflictions.greenblood-oil'

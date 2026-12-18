@@ -1,0 +1,11 @@
+id: magic-items.gauntlets-of-fumbling
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: hands
+  price: 0
+  weight: 2
+  casterLevel: 7
+  cursed: true

@@ -1,0 +1,11 @@
+id: magic-items.necklace-of-strangulation
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 0
+  weight: 0
+  casterLevel: 18
+  cursed: true

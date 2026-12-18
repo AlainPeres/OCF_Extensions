@@ -1,0 +1,11 @@
+id: magic-items.scarab-of-death
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 0
+  weight: 0
+  casterLevel: 19
+  cursed: true

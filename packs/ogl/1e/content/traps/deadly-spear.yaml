@@ -1,0 +1,14 @@
+id: traps.deadly-spear
+type: trap
+fields:
+  cr: 18
+  kind: 'mechanical'
+  perceptionDc: 30
+  disableDc: 30
+  trigger: 'visual'
+  reset: 'manual'
+  hasAttack: true
+  attack: 20
+  hitDamage: true
+  damage: '1d8+6'
+  poison: 'afflictions.black-lotus-extract'

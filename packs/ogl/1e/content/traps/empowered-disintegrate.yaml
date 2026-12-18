@@ -1,0 +1,19 @@
+id: traps.empowered-disintegrate
+type: trap
+fields:
+  cr: 16
+  kind: 'magic'
+  perceptionDc: 33
+  disableDc: 33
+  trigger: 'visual'
+  reset: 'none'
+  hasAttack: true
+  attack: 9
+  touch: true
+  saveFor: 'fort'
+  saveDc: 19
+  saveMode: 'reduces'
+  hasEffect: true
+  effect: '30d6'
+  reduced: '5d6'
+  empowered: true

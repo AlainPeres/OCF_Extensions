@@ -1,0 +1,11 @@
+id: magic-items.sword-2-cursed
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 0
+  weight: 4
+  casterLevel: 15
+  cursed: true

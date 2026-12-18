@@ -1,0 +1,16 @@
+id: traps.harm
+type: trap
+fields:
+  cr: 14
+  kind: 'magic'
+  perceptionDc: 31
+  disableDc: 31
+  trigger: 'touch'
+  reset: 'none'
+  hasAttack: true
+  attack: 6
+  touch: true
+  saveFor: 'will'
+  saveDc: 19
+  hasEffect: true
+  fixed: 130

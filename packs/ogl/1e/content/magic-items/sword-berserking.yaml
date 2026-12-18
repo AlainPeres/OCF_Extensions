@@ -1,0 +1,11 @@
+id: magic-items.sword-berserking
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 0
+  weight: 12
+  casterLevel: 8
+  cursed: true

@@ -1,0 +1,11 @@
+id: magic-items.amulet-of-inescapable-location
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: neck
+  price: 0
+  weight: 0.5
+  casterLevel: 10
+  cursed: true

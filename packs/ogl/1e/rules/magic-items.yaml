@@ -41,13 +41,94 @@ contentTypes:
       # A bonus that comes in steps (+1 to +5, +2/+4/+6): its lowest and highest.
       bonusMin: { type: integer, default: 0 }
       bonusMax: { type: integer, default: 0 }
+      # A specific cursed item (Specific Cursed Items), an artifact (minor or major).
+      cursed: { type: boolean, default: false }
+      artifact: { type: enum, values: [none, minor, major], default: none }
     state:
       bonus: { type: integer, default: 1, min: 0, max: 8 }
       # A wand's charges.
       charges: { type: integer, default: 50, min: 0, max: 50 }
+      # Intelligent Items: a permanent item may be intelligent. Its alignment, its mental scores
+      # (10 to 20), its senses and communication, its powers' Ego (+1 or +2 each, Table 16-30,
+      # and their price), a special purpose (+2 Ego), its dedicated power's Ego (+1 or +2), and a
+      # purpose the wielder goes against (+4 until the wielder cooperates).
+      intelligent: { type: boolean, default: false }
+      itemAlignment:
+        type: enum
+        values:
+          [
+            lawful-good,
+            neutral-good,
+            chaotic-good,
+            lawful-neutral,
+            neutral,
+            chaotic-neutral,
+            lawful-evil,
+            neutral-evil,
+            chaotic-evil,
+          ]
+        default: neutral
+      itemInt: { type: integer, default: 10, min: 10, max: 20 }
+      itemWis: { type: integer, default: 10, min: 10, max: 20 }
+      itemCha: { type: integer, default: 10, min: 10, max: 20 }
+      communication: { type: enum, values: [empathy, speech, telepathy], default: empathy }
+      senses: { type: integer, default: 30, min: 30, max: 120 }
+      darkvision: { type: boolean, default: false }
+      blindsense: { type: boolean, default: false }
+      readLanguages: { type: boolean, default: false }
+      readMagic: { type: boolean, default: false }
+      powersEgo: { type: integer, default: 0, min: 0 }
+      powersPrice: { type: integer, default: 0, min: 0 }
+      purpose: { type: boolean, default: false }
+      dedicatedEgo: { type: integer, default: 0, min: 0, max: 2 }
+      opposed: { type: boolean, default: false }
+    computed:
+      # Item Ego: the Ego modifiers, plus the base item's value (Table: Item Ego).
+      ego:
+        type: integer
+        formula: >-
+          !self.intelligent ? 0
+            : floor((self.itemInt - 10) / 2) + floor((self.itemWis - 10) / 2)
+              + floor((self.itemCha - 10) / 2)
+              + (self.communication == 'telepathy' ? 1 : 0) + (self.blindsense ? 1 : 0)
+              + (self.readLanguages ? 1 : 0) + (self.readMagic ? 1 : 0) + self.powersEgo
+              + (self.purpose ? 2 : 0) + self.dedicatedEgo + (self.opposed ? 4 : 0)
+              + (item.price <= 1000 ? 0 : item.price <= 5000 ? 1 : item.price <= 10000 ? 2
+                : item.price <= 20000 ? 3 : item.price <= 50000 ? 4 : item.price <= 100000 ? 6
+                : item.price <= 200000 ? 8 : 12)
+      # The price intelligence adds: 500 gp, the scores, senses and communication, the powers.
+      intelligencePrice:
+        type: integer
+        formula: >-
+          !self.intelligent ? 0
+            : 500 + [0, 200, 500, 700, 1000, 1400, 2000, 2800, 4000, 5200, 8000][self.itemInt - 10]
+              + [0, 200, 500, 700, 1000, 1400, 2000, 2800, 4000, 5200, 8000][self.itemWis - 10]
+              + [0, 200, 500, 700, 1000, 1400, 2000, 2800, 4000, 5200, 8000][self.itemCha - 10]
+              + (self.communication == 'speech' ? 500 : self.communication == 'telepathy' ? 1000 : 0)
+              + (self.senses >= 120 ? 1000 : self.senses >= 60 ? 500 : 0)
+              + (self.darkvision ? 500 : 0) + (self.blindsense ? 5000 : 0)
+              + (self.readLanguages ? 1000 : 0) + (self.readMagic ? 2000 : 0) + self.powersPrice
+      # Its languages: Common and one a point of Intelligence bonus.
+      languages:
+        { type: integer, formula: '!self.intelligent ? 0 : 1 + floor((self.itemInt - 10) / 2)' }
+      # A wielder whose alignment doesn't match: one negative level while holding it (the
+      # starred alignments also take the wielders of their non-neutral part).
+      clash:
+        type: boolean
+        formula: >-
+          self.intelligent && self.equipped && !(self.itemAlignment == identity.alignment
+            || (self.itemAlignment == 'chaotic-neutral'
+              && identity.alignment in ['chaotic-good', 'chaotic-neutral', 'chaotic-evil'])
+            || (self.itemAlignment == 'neutral-evil'
+              && identity.alignment in ['lawful-evil', 'neutral-evil', 'chaotic-evil'])
+            || (self.itemAlignment == 'lawful-neutral'
+              && identity.alignment in ['lawful-good', 'lawful-neutral', 'lawful-evil'])
+            || (self.itemAlignment == 'neutral-good'
+              && identity.alignment in ['lawful-good', 'neutral-good', 'chaotic-good']))
     actions:
       - use: use-magic-item
       - use: set-item-bonus
+      - use: item-conflict
       - use: drop-item
 
 fields:
@@ -70,6 +151,22 @@ constraints:
         && items.worn.ring <= 2 && items.worn.shoulders <= 1 && items.worn.wrist <= 1
 
 actions:
+  # Items against Characters: a personality conflict, a Will save against the item's Ego; failed,
+  # the item is dominant for a day (or until a crisis).
+  - id: item-conflict
+    tags: [magic, save]
+    available: self.intelligent
+    results: [wielder-dominant, item-dominant]
+    steps:
+      - id: save
+        kind: action
+        use: saving-throw
+        params: { save: "'will'", dc: self.ego }
+      - id: result
+        kind: outcome
+        result: "steps.save.result == 'success' ? 'wielder-dominant' : 'item-dominant'"
+        data: { ego: self.ego }
+
   # A potion drunk, a scroll read (gone), a wand's charge spent; its spell, cast at the item's
   # caster level.
   - id: use-magic-item

@@ -1,0 +1,19 @@
+id: traps.meteor-swarm
+type: trap
+fields:
+  cr: 19
+  kind: 'magic'
+  perceptionDc: 34
+  disableDc: 34
+  trigger: 'visual'
+  reset: 'none'
+  hasAttack: true
+  attack: 9
+  hitDamage: true
+  damage: '2d6'
+  touch: true
+  saveFor: 'ref'
+  saveDc: 23
+  hasEffect: true
+  effect: '6d6'
+  energy: 'fire'

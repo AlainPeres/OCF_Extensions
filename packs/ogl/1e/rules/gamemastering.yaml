@@ -1,0 +1,226 @@
+# Gamemastering (chapter 12), NPC gear (chapter 15) and random height and weight (chapter 7).
+# - design-encounter: the APL (the average level, +1 with six or more characters, −1 with three
+#   or fewer), the encounter's CR by difficulty (Table 12-1: APL −1 to +3), its XP budget (Table
+#   12-3), and the CR of a group of identical creatures (Table 12-2).
+# - encounter-treasure: the treasure per encounter by APL and progression (Table 12-5), ×3 for an
+#   NPC encounter, and shifted a level up or down by its difficulty.
+# - wealth.expected: the character's wealth by level (Table 12-4); npc-gear: an NPC's gear value
+#   and its split (Table 15-4, basic or heroic).
+# - living.lifestyle and pay-living: the cost of living each month (destitute 0, poor 3, average
+#   10, wealthy 100, extravagant 1,000 gp); short of gold, the first bracket the character affords.
+# - height-weight: Table 7-3 Random Height and Weight, by race and gender.
+fields:
+  wealth.expected:
+    type: integer
+    formula: >-
+      level.total < 2 ? 0
+        : [1000, 3000, 6000, 10500, 16000, 23500, 33000, 46000, 62000, 82000, 108000, 140000,
+          185000, 240000, 315000, 410000, 530000, 685000, 880000][min(20, level.total) - 2]
+  living.lifestyle:
+    type: enum
+    values: [destitute, poor, average, wealthy, extravagant]
+    input: true
+    default: average
+
+actions:
+  - id: design-encounter
+    tags: [gamemaster]
+    params:
+      partyLevels: { type: integer, default: 4, min: 1 }
+      characters: { type: integer, default: 4, min: 1 }
+      difficulty: { type: enum, values: [easy, average, challenging, hard, epic], default: average }
+      # A group of identical creatures: their CR, their number.
+      creatureCr: { type: integer, default: 0, min: 0, max: 30 }
+      creatures: { type: integer, default: 1, min: 1 }
+    results: [designed]
+    steps:
+      - id: apl
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              apl: >-
+                max(1, floor(params.partyLevels / params.characters + 0.5)
+                  + (params.characters >= 6 ? 1 : params.characters <= 3 ? -1 : 0))
+      - id: cr
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cr: >-
+                max(1, flags.apl + indexOf(['easy', 'average', 'challenging', 'hard', 'epic'],
+                  params.difficulty) - 1)
+              group: >-
+                params.creatureCr == 0 ? 0
+                  : params.creatureCr + (params.creatures >= 16 ? 8 : params.creatures >= 12 ? 7
+                    : params.creatures >= 8 ? 6 : params.creatures >= 6 ? 5 : params.creatures >= 4 ? 4
+                    : params.creatures >= 3 ? 3 : params.creatures >= 2 ? 2 : 0)
+      - id: result
+        kind: outcome
+        result: "'designed'"
+        data:
+          apl: flags.apl
+          cr: flags.cr
+          budget: >-
+            [400, 600, 800, 1200, 1600, 2400, 3200, 4800, 6400, 9600, 12800, 19200, 25600, 38400,
+              51200, 76800, 102400, 153600, 204800, 307200, 409600, 614400, 819200, 1228800,
+              1638400][min(25, flags.cr) - 1]
+          groupCr: flags.group
+
+  - id: encounter-treasure
+    tags: [gamemaster, wealth]
+    params:
+      apl: { type: integer, default: 1, min: 1, max: 20 }
+      pace: { type: enum, values: [slow, medium, fast], default: medium }
+      # Harder encounters give the next level's treasure, easier ones the level below.
+      shift: { type: integer, default: 0, min: -1, max: 1 }
+      npc: { type: boolean, default: false }
+    results: [treasure]
+    steps:
+      - id: level
+        kind: branch
+        cases:
+          - when: true
+            flags: { i: 'max(0, min(19, params.apl - 1 + params.shift))' }
+      - id: value
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              gp: >-
+                params.pace == 'slow'
+                  ? [170, 350, 550, 750, 1000, 1350, 1750, 2200, 2850, 3650, 4650, 6000, 7750, 10000,
+                    13000, 16500, 22000, 28000, 35000, 44000][flags.i]
+                : params.pace == 'medium'
+                  ? [260, 550, 800, 1150, 1550, 2000, 2600, 3350, 4250, 5450, 7000, 9000, 11600, 15000,
+                    19500, 25000, 32000, 41000, 53000, 67000][flags.i]
+                : [400, 800, 1200, 1700, 2300, 3000, 3900, 5000, 6400, 8200, 10500, 13500, 17500, 22000,
+                  29000, 38000, 48000, 62000, 79000, 100000][flags.i]
+      - id: result
+        kind: outcome
+        result: "'treasure'"
+        data: { gp: 'params.npc ? 3 * flags.gp : flags.gp' }
+
+  - id: npc-gear
+    tags: [gamemaster, wealth]
+    params:
+      level: { type: integer, default: 1, min: 1, max: 20 }
+      heroic: { type: boolean, default: false }
+    results: [gear]
+    steps:
+      - id: row
+        kind: branch
+        cases:
+          - when: true
+            flags: { i: 'params.heroic ? params.level : params.level - 1' }
+      - id: result
+        kind: outcome
+        result: "'gear'"
+        data:
+          total: >-
+            [260, 390, 780, 1650, 2400, 3450, 4650, 6000, 7800, 10050, 12750, 16350, 21000, 27000,
+              34800, 45000, 58500, 75000, 96000, 123000, 159000][flags.i]
+          weapons: >-
+            [50, 100, 350, 650, 900, 1400, 2350, 2700, 3000, 3500, 4000, 6000, 8500, 9000, 12000,
+              17000, 19000, 24000, 30000, 40000, 55000][flags.i]
+          protection: >-
+            [130, 150, 200, 800, 1000, 1400, 1650, 2000, 2500, 3000, 4000, 4500, 5500, 8000, 10500,
+              13500, 18000, 23000, 28000, 35000, 40000][flags.i]
+          magic: >-
+            [0, 0, 0, 0, 0, 0, 0, 500, 1000, 2000, 3000, 4000, 5000, 7000, 9000, 11000, 16000, 20000,
+              28000, 35000, 44000][flags.i]
+          limitedUse: >-
+            [40, 40, 80, 100, 300, 450, 450, 600, 800, 1050, 1250, 1350, 1500, 2500, 2800, 3000, 4000,
+              6500, 8000, 11000, 18000][flags.i]
+          gear: >-
+            [40, 100, 150, 200, 200, 200, 200, 200, 500, 500, 500, 500, 500, 500, 500, 500, 1500, 1500,
+              2000, 2000, 2000][flags.i]
+
+  # A month's cost of living: the bracket asked for, or the first one the character affords.
+  - id: pay-living
+    tags: [gear, wealth]
+    results: [paid, dropped]
+    steps:
+      - id: cost
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              wanted: >-
+                [0, 3, 10, 100, 1000][indexOf(['destitute', 'poor', 'average', 'wealthy',
+                  'extravagant'], living.lifestyle)]
+      - id: afford
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              paid: >-
+                money.gp >= flags.wanted ? flags.wanted
+                  : money.gp >= 100 && flags.wanted > 100 ? 100
+                  : money.gp >= 10 && flags.wanted > 10 ? 10
+                  : money.gp >= 3 && flags.wanted > 3 ? 3 : 0
+      - id: pay
+        kind: changes
+        changes:
+          - { type: adjust, field: money.gp, by: -flags.paid }
+          - type: set
+            field: living.lifestyle
+            value: >-
+              ['destitute', 'poor', 'average', 'wealthy', 'extravagant'][indexOf([0, 3, 10, 100, 1000],
+                flags.paid)]
+            when: flags.paid < flags.wanted
+      - id: result
+        kind: outcome
+        result: "flags.paid < flags.wanted ? 'dropped' : 'paid'"
+        data: { gp: flags.paid }
+
+  # Table 7-3: base height and weight, the height roll (inches), the weight roll × the modifier.
+  - id: height-weight
+    tags: [creation]
+    params:
+      gender: { type: enum, values: [male, female], default: male }
+    results: [rolled]
+    steps:
+      - id: race
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              r: >-
+                max(0, indexOf([@races.human, @races.dwarf, @races.elf, @races.gnome, @races.half-elf,
+                  @races.half-orc, @races.halfling], creature.race))
+              f: "params.gender == 'female' ? 1 : 0"
+      - id: height
+        kind: roll
+        parts:
+          - dice: 'flags.r == 2 && flags.f == 1 ? 2d6 : [2d10, 2d4, 2d8, 2d4, 2d8, 2d12, 2d4][flags.r]'
+      - id: weightRoll
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              baseHeight: >-
+                [[58, 53], [45, 43], [64, 64], [36, 34], [62, 60], [58, 53], [32, 30]][flags.r][flags.f]
+              baseWeight: >-
+                [[120, 85], [150, 120], [100, 90], [35, 30], [110, 90], [150, 110], [30, 25]][flags.r][flags.f]
+              multiplier: '[5, 7, 3, 1, 5, 7, 1][flags.r]'
+      - id: set
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              inches: flags.baseHeight + steps.height.total
+              pounds: flags.baseWeight + steps.height.total * flags.multiplier
+      - id: write
+        kind: changes
+        changes:
+          - type: set
+            field: identity.height
+            value: >-
+              string(floor(flags.inches / 12)) + "'" + string(flags.inches - 12 * floor(flags.inches / 12))
+                + '"'
+          - { type: set, field: identity.weight, value: "string(flags.pounds) + ' lb.'" }
+      - id: result
+        kind: outcome
+        result: "'rolled'"
+        data: { inches: flags.inches, pounds: flags.pounds }

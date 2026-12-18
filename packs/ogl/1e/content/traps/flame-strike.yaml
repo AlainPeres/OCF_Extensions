@@ -1,0 +1,14 @@
+id: traps.flame-strike
+type: trap
+fields:
+  cr: 6
+  kind: 'magic'
+  perceptionDc: 30
+  disableDc: 30
+  trigger: 'proximity'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 17
+  hasEffect: true
+  effect: '8d6'
+  energy: 'fire'

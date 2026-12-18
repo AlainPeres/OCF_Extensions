@@ -1,0 +1,15 @@
+id: traps.lightning-bolt-gallery
+type: trap
+fields:
+  cr: 17
+  kind: 'magic'
+  perceptionDc: 29
+  disableDc: 29
+  trigger: 'proximity'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 16
+  hasEffect: true
+  effect: '8d6'
+  energy: 'electricity'
+  rounds: 6

@@ -1,0 +1,13 @@
+id: traps.crushing-stone
+type: trap
+fields:
+  cr: 15
+  kind: 'mechanical'
+  perceptionDc: 30
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  hasAttack: true
+  attack: 15
+  hitDamage: true
+  damage: '16d6'

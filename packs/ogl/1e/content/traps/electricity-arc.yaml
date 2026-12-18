@@ -1,0 +1,14 @@
+id: traps.electricity-arc
+type: trap
+fields:
+  cr: 4
+  kind: 'mechanical'
+  perceptionDc: 25
+  disableDc: 20
+  trigger: 'touch'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 20
+  hasEffect: true
+  effect: '4d6'
+  energy: 'electricity'

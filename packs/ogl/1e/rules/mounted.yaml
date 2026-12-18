@@ -1,0 +1,124 @@
+# Mounted combat (chapter 8) and the Ride skill (chapter 4).
+# - mounted.riding: on a mount; a combat-trained one, a military saddle, bareback.
+# - The mount's double move or run: ranged attacks −4 or −8 (situational mountMoving).
+# - A lance deals double damage on a mounted charge (weapon-attack).
+# - ride-check: the Ride tasks and their DCs (guide with knees 5, stay in saddle 5, fight with a
+#   combat-trained mount 10, cover 15, soft fall 15 (else 1d6 and prone), leap 15, spur 15,
+#   control in battle 20, fast mount or dismount 20); bareback −5, a military saddle +2 to stay in
+#   the saddle.
+# - dropped-unconscious: knocked out in the saddle, 50% to stay there (75% in a military saddle),
+#   else falls and takes 1d6.
+fields:
+  mounted.riding: { type: boolean, input: true, default: false }
+  mounted.combatTrained: { type: boolean, input: true, default: true }
+  mounted.militarySaddle: { type: boolean, input: true, default: false }
+  mounted.bareback: { type: boolean, input: true, default: false }
+
+situational:
+  - id: mountMoving
+    type: enum
+    values: [none, double, running]
+    default: none
+    rolls: [attack.ranged]
+    effects:
+      - target: { rolls: [attack.ranged] }
+        op: add
+        value: "situational.mountMoving == 'running' ? -8 : situational.mountMoving == 'double' ? -4 : 0"
+
+actions:
+  - id: ride-check
+    tags: [check, combat]
+    available: mounted.riding
+    params:
+      task:
+        type: enum
+        values:
+          [
+            guide-with-knees,
+            stay-in-saddle,
+            fight-with-mount,
+            cover,
+            soft-fall,
+            leap,
+            spur,
+            control-in-battle,
+            fast-mount,
+          ]
+        default: stay-in-saddle
+      bonus: { type: integer, default: 0 }
+    results: [success, failure]
+    steps:
+      - id: dc
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dc: >-
+                [5, 5, 10, 15, 15, 15, 15, 20, 20][indexOf(['guide-with-knees', 'stay-in-saddle',
+                  'fight-with-mount', 'cover', 'soft-fall', 'leap', 'spur', 'control-in-battle',
+                  'fast-mount'], params.task)]
+              bonus: >-
+                params.bonus + (mounted.bareback ? -5 : 0)
+                  + (mounted.militarySaddle && params.task == 'stay-in-saddle' ? 2 : 0)
+      # Fighting from a mount that isn't combat trained needs the control-in-battle check.
+      - id: check
+        kind: action
+        use: skill-check
+        params: { skill: '@skills.ride.bonus', dc: flags.dc, bonus: flags.bonus }
+      - id: fall
+        kind: roll
+        when: "params.task == 'soft-fall' && steps.check.result != 'success'"
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: hurt
+        kind: action
+        when: has(steps.fall)
+        use: take-damage
+        params: { amount: steps.fall.total }
+      - id: prone
+        kind: changes
+        when: has(steps.fall)
+        changes:
+          - { type: set, field: condition.prone, value: true }
+          - { type: set, field: mounted.riding, value: false }
+      - id: result
+        kind: outcome
+        result: "steps.check.result == 'success' ? 'success' : 'failure'"
+        data:
+          dc: flags.dc
+          taken: 'has(steps.hurt) ? steps.hurt.data.taken : 0'
+
+  - id: dropped-unconscious
+    tags: [combat, health]
+    available: mounted.riding
+    results: [stays, falls]
+    steps:
+      - id: chance
+        kind: roll
+        tags: [percent]
+        parts: [{ dice: 1d100 }]
+      - id: stay
+        kind: branch
+        cases:
+          - when: true
+            flags: { stays: 'steps.chance.total <= (mounted.militarySaddle ? 75 : 50)' }
+      - id: fall
+        kind: roll
+        when: '!flags.stays'
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: hurt
+        kind: action
+        when: has(steps.fall)
+        use: take-damage
+        params: { amount: steps.fall.total }
+      - id: down
+        kind: changes
+        when: '!flags.stays'
+        changes:
+          - { type: set, field: condition.prone, value: true }
+          - { type: set, field: mounted.riding, value: false }
+      - id: result
+        kind: outcome
+        result: "flags.stays ? 'stays' : 'falls'"
+        data: { taken: 'has(steps.hurt) ? steps.hurt.data.taken : 0' }

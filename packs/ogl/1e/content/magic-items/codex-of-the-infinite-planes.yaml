@@ -1,0 +1,11 @@
+id: magic-items.codex-of-the-infinite-planes
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 30
+  artifact: major

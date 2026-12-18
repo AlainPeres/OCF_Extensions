@@ -1,0 +1,11 @@
+id: magic-items.ring-of-clumsiness
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 15
+  cursed: true

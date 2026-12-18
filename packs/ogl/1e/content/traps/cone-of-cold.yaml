@@ -1,0 +1,14 @@
+id: traps.cone-of-cold
+type: trap
+fields:
+  cr: 11
+  kind: 'magic'
+  perceptionDc: 30
+  disableDc: 30
+  trigger: 'proximity'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 17
+  hasEffect: true
+  effect: '15d6'
+  energy: 'cold'

@@ -129,6 +129,11 @@ display:
       priority: 22
       showWhen: '!character.creating'
       members: { type: action, where: "'environment' in item.tags" }
+    - id: act-gamemaster
+      kind: actions
+      priority: 26
+      showWhen: '!character.creating'
+      members: { type: action, where: "'gamemaster' in item.tags" }
     - id: act-crafting
       kind: actions
       priority: 24
@@ -248,6 +253,25 @@ display:
     env.onFire: { groups: [conditions] }
     env.choking: { groups: [conditions] }
     'env.{hazard}.checks': { groups: [conditions] }
+    negative.items: { groups: [conditions] }
+    mounted.riding: { groups: [conditions] }
+    mounted.combatTrained: { groups: [conditions] }
+    mounted.militarySaddle: { groups: [conditions] }
+    mounted.bareback: { groups: [conditions] }
+    wealth.expected: { groups: [equipment] }
+    living.lifestyle: { groups: [equipment] }
+    env.buried: { groups: [conditions] }
+    env.altitude.checks: { groups: [conditions] }
+    env.acclimated: { groups: [conditions] }
+    env.lostHours: { groups: [conditions] }
+    env.wind: { groups: [conditions] }
+    env.weather: { groups: [conditions] }
+    env.ice: { groups: [conditions] }
+    env.rangedImpossible: { groups: [conditions] }
+    env.siegePenalty: { groups: [conditions] }
+    env.rangedPenalty: { groups: [conditions] }
+    env.perceptionPenalty: { groups: [conditions] }
+    env.flyPenalty: { groups: [conditions] }
     'immune.{energy}': { groups: [conditions] }
     'vulnerable.{energy}': { groups: [conditions] }
     'resist.{energy}': { groups: [conditions] }

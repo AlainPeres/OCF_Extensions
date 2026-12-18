@@ -11230,6 +11230,382 @@ magic-items.wings-of-flying.description: |-
   **Aura** moderate transmutation; **CL** 10th; **Slot** shoulders; **Price** 54,000 gp; **Weight** 2 lbs.
 
   This light garment is worn over normal clothing or armor. Most such vestments are green, embroidered with plant or animal motifs. When this item is worn by a character with the wild shape ability, the character can use that ability one additional time each day.
+magic-items.amulet-of-inescapable-location.name: Amulet of Inescapable Location
+magic-items.amulet-of-inescapable-location.description: |-
+  **Aura** moderate abjuration; **CL** 10th; **Slot** neck; **Price** —; **Weight** 1/2 lb.
+
+  This device appears to prevent location, scrying and detection, or influence by detect thoughts or telepathy, as per an amulet of proof against detection and location . Actually, the amulet gives the wearer a –10 penalty on all saves against divination spells.
+magic-items.armor-of-arrow-attraction.name: Armor of Arrow Attraction
+magic-items.armor-of-arrow-attraction.description: |-
+  **Aura** strong abjuration; **CL** 16th; **Slot** body; **Price** —; **Weight** 50 lbs.
+
+  Magical analysis indicates that this armor is a normal suit of +3 full plate. The armor works normally with regard to melee attacks but actually attracts ranged weapons. The wearer takes a –15 penalty to AC against ranged weapons. The true nature of the armor does not reveal itself until the character is fired upon in earnest.
+magic-items.armor-of-rage.name: Armor of Rage
+magic-items.armor-of-rage.description: |-
+  **Aura** strong necromancy; **CL** 16th; **Slot** body; **Price** —; **Weight** 50 lbs.
+
+  This armor is similar in appearance to armor of command and functions as a suit of +1 full plate . However, when it is worn, the armor causes the character to take a –4 penalty to Charisma. All unfriendly characters within 300 feet have a +1 morale bonus on attack rolls against her. The effect is not noticeable to the wearer or those affected. In other words, the wearer does not immediately notice that donning the armor is the cause of her problems, nor do foes understand the reason for the depth of their enmity.
+magic-items.bag-of-devouring.name: Bag of Devouring
+magic-items.bag-of-devouring.description: |-
+  **Aura** strong conjuration; **CL** 17th; **Slot** none; **Price** —; **Weight** 15 lbs.
+
+  This bag appears to be an ordinary sack. Detection for magical properties makes it seem as if it were a bag of holding . The sack is, however, something entirely different and more insidious. It is—in fact, one of the feeding orifices of an extradimensional creature.
+
+  Any substance of animal or vegetable nature is subject to “swallowing'' if thrust within the bag. The bag of devouring is 90% likely to ignore any initial intrusion, but anytime thereafter that it senses living flesh within (such as if someone reaches into the bag to pull something out), it is 60% likely to close around the offending member and attempt to draw the whole victim in. The bag has a +8 bonus on combat maneuver checks made to grapple. If it pins a creature, it pulls them inside as a free action. The bag has CMD of 18 for those attempting to break free.
+
+  The bag can hold up to 30 cubic feet of matter. It acts as a bag of holding type I , but each hour it has a 5% cumulative chance of swallowing the contents and then spitting the stuff out in some nonspace or on some other plane. Creatures drawn within are consumed in 1 round. The bag destroys the victim's body and prevents any form of raising or resurrection that requires part of the corpse. There is a 50% chance that a wish , miracle , or true resurrection spell can restore a devoured victim to life. Check once for each destroyed creature. If the check fails, the creature cannot be brought back to life by mortal magic.
+magic-items.boots-of-dancing.name: Boots of Dancing
+magic-items.boots-of-dancing.description: |-
+  **Aura** strong enchantment; **CL** 16th; **Slot** feet; **Price** —; **Weight** 1 lb.
+
+  These boots appear and function as one of the other kinds of magic boots. When the wearer is in (or fleeing from) melee combat, boots of dancing impede movement, making him behave as if irresistible dance had been cast upon him. Only a remove curse spell enables the wearer to be rid of the boots once their true nature is revealed.
+magic-items.bracers-of-defenselessness.name: Bracers of Defenselessness
+magic-items.bracers-of-defenselessness.description: |-
+  **Aura** strong conjuration; **CL** 16th; **Slot** arms; **Price** —; **Weight** 1 lb.
+
+  These bejeweled and shining bracers initially appear to be bracers of armor +5 and actually serve as such until the wearer is attacked in anger by an enemy with a Challenge Rating equal to or greater than her level. At that moment and thereafter, the bracers cause a –5 penalty to AC. Once their curse is activated, bracers of defenselessness can be removed only by means of a remove curse spell.
+magic-items.broom-of-animated-attack.name: Broom of Animated Attack
+magic-items.broom-of-animated-attack.description: |-
+  **Aura** moderate transmutation; **CL** 10th; **Slot** none; **Price** —; **Weight** 3 lbs.
+
+  This item is indistinguishable in appearance from a normal broom. It is identical to a broom of flying by all tests short of attempted use.
+
+  If a creature attempts to fly using the broom, the broom does a loop-the-loop with its hopeful rider, dumping him on his head from 1d4+5 feet off the ground (no falling damage, since the fall is less than 10 feet). The broom then attacks the victim, swatting the victim's face with the straw or twig end and beating him with the handle end. The broom gets two attacks per round with each end (two swats with the straw and two with the handle, for a total of four attacks per round). It attacks with a +5 bonus on each attack roll. The straw end causes a victim to be blinded for 1 round when it hits. The handle deals 1d6 points of damage when it hits. The broom has AC 13, CMD 17, 18 hit points, and hardness 4.
+magic-items.crystal-hypnosis-ball.name: Crystal Hypnosis Ball
+magic-items.crystal-hypnosis-ball.description: |-
+  **Aura** strong divination; **CL** 17th; **Slot** none; **Price** —; **Weight** 7 lbs.
+
+  This cursed scrying device is indistinguishable, at first glance, from a normal crystal ball. However, anyone attempting to use the scrying device becomes fascinated for 1d6 minutes, and a telepathic suggestion is implanted in his mind (Will DC 19 negates).
+
+  The user of the device believes that the desired creature or scene was viewed, but actually he came under the influence of a powerful wizard, lich, or even some power or being from another plane. Each further use brings the crystal hypnosis ball gazer deeper under the influence of the controller, either as a servant or a tool. Note that throughout this time, the user remains unaware of his subjugation.
+magic-items.dust-of-sneezing-and-choking.name: Dust of Sneezing and Choking
+magic-items.dust-of-sneezing-and-choking.description: |-
+  **Aura** moderate conjuration; **CL** 7th; **Slot** none; **Price** —; **Weight** —
+
+  This fine dust appears to be dust of appearance. If cast into the air, it causes those within a 20-foot spread to fall into fits of sneezing and coughing. Those failing a DC 15 Fortitude save take 3d6 points of Constitution damage immediately. Those who succeed on this saving throw are nonetheless disabled by choking (treat as stunned) for 5d4 rounds.
+magic-items.flask-of-curses.name: Flask of Curses
+magic-items.flask-of-curses.description: |-
+  **Aura** moderate conjuration; **CL** 7th; **Slot** none; **Price** —; **Weight** 2 lbs.
+
+  This item looks like an ordinary beaker, bottle, container, decanter, flask, or jug. It may contain a liquid, or it may emit smoke. When the flask is first unstoppered, all within 30 feet must make a DC 17 Will save or be cursed, taking a –2 penalty on attack rolls, saving throws, and skill checks until a remove curse spell is cast upon them.
+
+  dropping anything held in either hand. The gauntlets also lower Dexterity by 2 points. Once the curse is activated, the gloves can be removed only by means of a remove curse spell, a wish, or a miracle.
+magic-items.helm-of-opposite-alignment.name: Helm of Opposite Alignment
+magic-items.helm-of-opposite-alignment.description: |-
+  **Aura** strong transmutation; **CL** 12th; **Slot** head; **Price** —; **Weight** 3 lbs.
+
+  When placed upon the head, this item's curse immediately takes effect (Will DC 15 negates). On a failed save, the alignment of the wearer is radically altered to an alignment as different as possible from the former alignment—good to evil, chaotic to lawful, neutral to some extreme commitment (LE, LG, CE, or CG). Alteration in alignment is mental as well as moral, and the individual changed by the magic thoroughly enjoys his new outlook. A character who succeeds on his save can continue to wear the helmet without suffering the effect of the curse, but if he takes it off and later puts it on again, another save is required.
+
+  Only a wish or a miracle can restore a character's former alignment, and the affected individual does not make any attempt to return to the former alignment. In fact, he views the prospect with horror and avoids it in any way possible. If a character of a class with an alignment requirement is affected, an atonement spell is needed as well if the curse is to be obliterated. When a helm of opposite alignment has functioned once, it loses its magical properties.
+magic-items.incense-of-obsession.name: Incense of Obsession
+magic-items.incense-of-obsession.description: '**Aura** ; **CL** ; **Slot** ; **Price** —; **Weight**'
+magic-items.gauntlets-of-fumbling.name: Gauntlets of Fumbling
+magic-items.gauntlets-of-fumbling.description: |-
+  **Aura** moderate transmutation; **CL** 7th; **Slot** hands; **Price** —; **Weight** 2 lbs.
+
+  These gauntlets perform according to their appearance until the wearer finds herself under attack or in a life-and-death situation. At that time, the curse is activated. The wearer becomes fumble-fingered, with a 50% chance each round of
+
+  Description
+
+  These blocks of incense appear to be incense of meditation. If meditation is conducted while incense of obsession is burning, the user becomes totally confident that her spell ability is superior due to the magic incense. She uses her spells at every opportunity, even when not needed or useless. The user remains obsessed with her abilities and spells until all have been used or cast, or until 24 hours have elapsed.
+magic-items.medallion-of-thought-projection.name: Medallion of Thought Projection
+magic-items.medallion-of-thought-projection.description: |-
+  **Aura** moderate divination; **CL** 7th; **Slot** neck; **Price** —; **Weight** —
+
+  This device seems like a medallion of thoughts , even down to the range at which it functions, except that the thoughts overheard are muffled and distorted, requiring a DC 15 Will save to sort them out. However, while the user thinks she is picking up the thoughts of others, all she is really hearing are figments created by the medallion itself. These illusory thoughts always seem plausible and thus can seriously mislead any who rely upon them. What's worse, unknown to her, the cursed medallion actually broadcasts her thoughts to creatures in the path of the beam, thus alerting them to her presence.
+magic-items.necklace-of-strangulation.name: Necklace of Strangulation
+magic-items.necklace-of-strangulation.description: |-
+  **Aura** strong conjuration; **CL** 18th; **Slot** neck; **Price** —; **Weight** —
+
+  A necklace of strangulation appears to be a wondrous piece of magical jewelry. When placed on the neck, the necklace immediately tightens, dealing 6 points of damage per round. It cannot be removed by any means short of a limited wish, wish, or miracle and remains clasped around the victim's throat even after his death. Only when he has decayed to a dry skeleton (after approximately 1 month) does the necklace loosen, ready for another victim.
+magic-items.net-of-snaring.name: Net of Snaring
+magic-items.net-of-snaring.description: |-
+  **Aura** moderate evocation; **CL** 8th; **Slot** none; **Price** —; **Weight** 6 lbs.
+
+  This net provides a +3 bonus on attack rolls but can only be used underwater. Underwater, it can be commanded to shoot forth up to 30 feet to trap a creature. If thrown on land, it changes course to target the creature that threw it.
+magic-items.periapt-of-foul-rotting.name: Periapt of Foul Rotting
+magic-items.periapt-of-foul-rotting.description: |-
+  **Aura** moderate abjuration; **CL** 10th; **Slot** neck; **Price** —; **Weight** —
+
+  This engraved gem appears to be of little value. If any character keeps the periapt in her possession for more than 24 hours, she contracts a terrible rotting affliction that permanently drains 1 point of Dexterity, Constitution, and Charisma every week. The periapt (and the affliction) can be removed only by application of a remove curse spell followed by a cure disease and then a heal, miracle, limited wish , or wish spell. The rotting can also be countered by crushing a periapt of health and sprinkling its dust upon the afflicted character (a full-round action), whereupon the periapt of foul rotting likewise crumbles to dust.
+magic-items.poisonous-cloak.name: Poisonous Cloak
+magic-items.poisonous-cloak.description: |-
+  **Aura** strong abjuration; **CL** 15th; **Slot** shoulders; **Price** —; **Weight** 1 lb.
+
+  This cloak is usually made of a wool, although it can be made of leather. A detect poison spell can reveal the presence of poison in the cloak's fabric. The garment can be handled without harm, but as soon as it is actually donned, the wearer takes 4d6 points of Constitution damage unless she succeeds on a DC 28 Fortitude save.
+
+  Once donned, a poisonous cloak can be removed only with a remove curse spell; doing this destroys the magical property of the cloak. If a neutralize poison spell is then used, it is possible to revive a dead victim with a raise dead or resurrection spell .
+
+  and it functions normally. However, as soon as he is in a situation requiring concentration and action against hostile opponents, the true nature of the garment is revealed: the wearer immediately suffers a multitude of bites from the insects that magically infest the garment. He must cease all other activities in order to scratch, shift the robe, and generally show signs of the extreme discomfort caused by the bites and movement of these pests.
+magic-items.potion-of-poison.name: Potion of Poison
+magic-items.potion-of-poison.description: '**Aura** strong conjuration; **CL** 12th; **Slot** none; **Price** —; **Weight** —'
+magic-items.ring-of-clumsiness.name: Ring of Clumsiness
+magic-items.ring-of-clumsiness.description: '**Aura** strong transmutation; **CL** 15th; **Slot** ; **Price** —; **Weight**'
+magic-items.robe-of-powerlessness.name: Robe of Powerlessness
+magic-items.robe-of-powerlessness.description: '**Aura** strong transmutation; **CL** 13th; **Slot** body; **Price** —; **Weight** 1 lb.'
+magic-items.scarab-of-death.name: Scarab of Death
+magic-items.scarab-of-death.description: |-
+  **Aura** strong abjuration; **CL** 19th; **Slot** neck; **Price** —; **Weight** —
+
+  If this small scarab brooch is held for more than 1 round or carried in a living creature's possessions for 1 minute, it changes into a horrible burrowing beetle-like creature. The thing tears through any leather or cloth, burrows into flesh, and reaches the victim's heart in 1 round, causing death. A DC 25 Reflex save allows the wearer to tear the scarab away before it burrows out of sight, but he still takes 3d6 points of damage. The beetle then returns to its scarab form. Placing the scarab in a container of wood, ceramic, bone, ivory, or metal prevents it from coming to life and allows for longterm storage of the item.
+magic-items.robe-of-vermin.name: Robe of Vermin
+magic-items.robe-of-vermin.description: |-
+  **Aura** strong abjuration; **CL** 13th the scarab in a container of wood, ceramic, bone, ivory, or metal prevents it from coming to life and allows for long-; **Slot** body; **Price** —; **Weight** 1 lb. term storage of the item.
+
+  amulet of the planes, amulet of proof against detection and location, brooch of shielding, golembane scarab, scarab of protection
+magic-items.spear-cursed-backbiter.name: Spear, Cursed Backbiter
+magic-items.spear-cursed-backbiter.description: |-
+  **Aura** moderate evocation; **CL** 10th; **Slot** none; **Price** —; **Weight** 3 lbs.
+
+  This is a +2 shortspear, but each time it is used in melee against a foe and the attack roll is a natural 1, it damages its wielder instead of her intended target. When the curse takes effect, the spear curls around to strike its wielder in the back, automatically dealing the damage to the wielder. The curse even functions when the spear is hurled, and in such a case the damage to the hurler is doubled.
+magic-items.stone-of-weight-loadstone.name: Stone of Weight (Loadstone)
+magic-items.stone-of-weight-loadstone.description: |-
+  **Aura** faint transmutation; **CL** 5th; **Slot** none; **Price** —; **Weight** 1 lb.
+
+  This dark, polished stone reduces the possessor's base land speed to half of normal. Once picked up, the stone cannot be disposed of by any nonmagical means—if it is thrown away or smashed, it reappears somewhere upon the possessor's person. If a remove curse spell is cast upon a loadstone, the item may be discarded normally and no longer haunts the individual.
+magic-items.sword-2-cursed.name: Sword, –2 Cursed
+magic-items.sword-2-cursed.description: |-
+  **Aura** strong evocation; **CL** 15th; **Slot** none; **Price** —; **Weight** 4 lbs.
+
+  This longsword performs well against targets in practice, but when used in combat its wielder takes a –2 penalty on attack rolls.
+
+  All damage dealt is also reduced by 2 points, but never below a minimum of 1 point of damage on any successful hit. The sword always forces that character to employ it rather than another weapon. The sword's owner automatically draws it and fights with it even when she meant to draw or ready some other weapon.
+magic-items.sword-berserking.name: Sword, Berserking
+magic-items.sword-berserking.description: |-
+  **Aura** moderate evocation; **CL** 8th; **Slot** none; **Price** —; **Weight** 12 lbs.
+
+  This sword appears to be a +2 greatsword. However, whenever it is used in battle, its wielder goes berserk (gaining all the benefits and drawbacks of the barbarian's rage ability). He attacks the nearest creature and continues to fight until unconscious or dead or until no living thing remains within 30 feet. Although many see this sword as a cursed object, others see it as a boon.
+magic-items.vacuous-grimoire.name: Vacuous Grimoire
+magic-items.vacuous-grimoire.description: |-
+  **Aura** strong enchantment; **CL** 20th; **Slot** none; **Price** —; **Weight** 2 lbs.
+
+  A book of this sort looks like a normal one on some mildly interesting topic. Any character who opens the work and reads so much as a single word therein must make two DC 15 Will saves. The first is to determine if the reader takes 1 point of permanent Intelligence and Charisma drain. The second is to find out if the reader takes 2 points of permanent Wisdom drain. To destroy the book, it must be burned while remove curse is being cast. If the grimoire is placed with other books, its appearance instantly alters to conform to the look of those other works.
+magic-items.book-of-infinite-spells.name: Book of Infinite Spells
+magic-items.book-of-infinite-spells.description: |-
+  **Aura** strong (all schools); **CL** 18th; **Slot** none; **Price** —; **Weight** 3 lbs.
+
+  This work bestows upon any character of any class the ability to use the spells within its pages. However, any character not already able to use spells gains one negative level for as long as the book is in her possession or while she uses its power. A book of infinite spells contains 1d8+22 pages. The nature of each page is determined by a d% roll: 01–50, arcane spell; 51–100, divine spell.
+
+  Determine the exact spell randomly.
+
+  Once a page is turned, it can never be flipped back—paging through a book of infinite spells is a one-way trip. If the book is closed, it always opens again to the page it was on before the book was closed. When the last page is turned, the book vanishes.
+
+  Once per day the owner of the book can cast the spell to which the book is opened. If that spell happens to be one that is on the character's class spell list, she can cast it up to four times per day. The pages cannot be ripped out without destroying the book. Similarly, the spells cannot be cast as scroll spells, nor can they be copied into a spellbook—their magic is bound up permanently within the book itself.
+
+  The owner of the book need not have the book on her person in order to use its power. The book can be stored in a place of
+
+  Each time a spell is cast, there is a chance that the energy connected with its use causes the page to magically turn despite all precautions. The chance of a page turning depends on the spell the page contains and what sort of spellcaster the owner is.
+
+  Treat each spell use as if a scroll were being employed, for purposes of determining casting time, spell failure, and so on.
+
+  Destruction
+
+  The book of infinite spells can be destroyed when the current page contains the erase spell, by casting the spell on the book itself.
+magic-items.deck-of-many-things.name: Deck of Many Things
+magic-items.deck-of-many-things.description: |-
+  **Aura** strong (all schools); **CL** 20th; **Slot** none; **Price** —; **Weight** —
+
+  A deck of many things (both beneficial and malign) is usually found in a box or leather pouch. Each deck contains a number of cards or plaques made of ivory or vellum. Each is engraved with glyphs, characters, and sigils. As soon as one of these cards is drawn from the pack, its magic is bestowed upon the person who drew it, for better or worse.
+
+  The character with a deck of many things who wishes to draw a card must announce how many cards she will draw before she begins. Cards must be drawn within 1 hour of each other, and a character can never draw from this deck any more cards than she has announced. If the character does not willingly draw her allotted number (or if she is somehow prevented from doing so), the cards flip out of the deck on their own. If the Jester is drawn, the possessor of the deck may elect to draw two additional cards.
+
+  Each time a card is taken from the deck, it is replaced (making it possible to draw the same card twice) unless the draw is the Jester or the Fool, in which case the card is discarded from the pack. A deck of many things contains 22 cards. To simulate the magic cards, you may want to use tarot cards, as indicated in the second column of the
+
+  accompanying table. If no tarot deck is available, substitute ordinary playing cards instead, as indicated in the third column. The effects of each card, summarized on the table, are fully described below.
+
+  Table 16-35: Deck of Many Things
+
+  Balance : The character must change to a radically different alignment. If the character fails to act according to the new alignment, she gains a negative level.
+
+  Comet : The character must single-handedly defeat the next hostile monster or monsters encountered, or the benefit is lost. If successful, the character gains enough XP to attain the next experience level.
+
+  Donjon : This card signifies imprisonment—either by the imprisonment spell or by some powerful being. All gear and spells are stripped from the victim in any case. Draw no more cards.
+
+  Eur
+magic-items.philosopher-s-stone.name: Philosopher's Stone
+magic-items.philosopher-s-stone.description: |-
+  **Aura** strong transmutation; **CL** 20th; **Slot** none; **Price** —; **Weight** 3 lbs.
+
+  This rare substance appears to be an ordinary, sooty piece of blackish rock. If the stone is broken open (break DC 20), a cavity is revealed at the stone's heart. This cavity is lined with a magical type of quicksilver that enables any character with at least 10 ranks in Craft (alchemy) to transmute base metals (iron and lead) into silver and gold. A single philosopher's stone can turn up to 5,000 pounds of iron into silver (worth 25,000 gp), or up to 1,000 pounds of lead into gold (worth 50,000 gp). However, the quicksilver becomes unstable once the stone is opened and loses its potency within 24 hours, so all transmutations must take place within that period.
+
+  The quicksilver found in the center of the stone may also be put to another use. If mixed with any cure potion while the substance is still potent, it creates a special oil of life that acts as a true resurrection spell for any dead body it is sprinkled upon.
+
+  Destruction
+
+  The philosopher's stone can be destroyed by being placed in the heel of a titan's boot for at least 1 entire week.
+magic-items.sphere-of-annihilation.name: Sphere of Annihilation
+magic-items.sphere-of-annihilation.description: |-
+  **Aura** strong transmutation; **CL** 20th; **Slot** none; **Price** —; **Weight** —
+
+  A sphere of annihilation is a globe of absolute blackness 2 feet in diameter. Any matter that comes in contact with a sphere is instantly sucked into the void and utterly destroyed. Only the direct intervention of a deity can restore an annihilated character.
+
+  A sphere of annihilation is static, resting in some spot as if it were a normal hole. It can be caused to move, however, by mental effort (think of this as a mundane form of telekinesis , too weak to move actual objects but a force to which the sphere, being weightless, is sensitive). A character's ability to gain control of a sphere of annihilation (or to keep
+
+  controlling one) is based on the result of a control check against DC 30 (a move action). A control check is 1d20 + character level + character Int modifier. If the check succeeds, the character can move the sphere (perhaps to bring it into contact with an enemy) as a free action.
+
+  Control of a sphere can be established from as far away as 40 feet (the character need not approach too closely). Once control is established, it must be maintained by continuing to make control checks (all DC 30) each round. For as long as a character maintains control (does not fail a check) in subsequent rounds, he can control the sphere from a distance of 40 feet + 10 feet per character level. The sphere's speed in a round is 10 feet + 5 feet for every 5 points by which the character's control check result in that round exceeded 30.
+
+  If a control check fails, the sphere slides 10 feet in the direction of the character attempting to move it. If two or more creatures vie for control of a sphere of annihilation , the rolls are opposed. If none are successful, the sphere slips toward the one who rolled lowest.
+
+  See also talisman of the sphere .
+
+  Destruction
+
+  Should a gate spell be cast upon a sphere of annihilation , there is a 50% chance (01–50 on d%) that the spell destroys it, a 35% chance (51–85) that the spell does nothing, and a 15% chance (86–100) that a gap is torn i
+magic-items.staff-of-the-magi.name: Staff of the Magi
+magic-items.staff-of-the-magi.description: |-
+  **Aura** strong (all schools); **CL** 20th; **Slot** none; **Price** —; **Weight** 5 lbs.
+
+  A long wooden staff, shod in iron and inscribed with sigils and runes of all types, this potent artifact contains many spell powers and other functions. Unlike a normal staff, a staff of the magi holds 50 charges and cannot be recharged normally. Some of its powers use charges, while others don't. A staff of the magi does not lose its powers if it runs out of charges. The following powers do not use charges:
+
+  - Detect magic
+
+  - Enlarge person (Fortitude DC 15 negates)
+
+  - Hold portal
+
+  - Light
+
+  - Mage armor
+
+  - Mage hand
+
+  The following powers drain 1 charge per usage:
+
+  - Dispel magic
+
+  - Fireball (10d6 damage, Reflex DC 17 half)
+
+  - Ice storm
+
+  - Invisibility
+
+  - Knock
+
+  - Lightning bolt (10d6 damage, Reflex DC 17 half)
+
+  - Passwall
+
+  - Pyrotechnics (Will or Fortitude DC 16 negates)
+
+  - Wall of fire
+
+  - Web
+
+  These powers drain 2 charges per usage:
+
+  - Monster summoning IX
+
+  - Plane shift (Will DC 21 negates)
+
+  - Telekinesis (400 lbs. maximum weight; Will DC 19 negates)
+
+  A staff of the magi gives the wielder spell resistance 23. If this is willingly lowered, however, the staff can also be used to absorb arcane spell energy directed at its wielder, as a rod of absorption does. Unlike the rod, this staff converts spell levels into charges rather than retaining them as spell energy usable by a spellcaster. If the staff absorbs enough spell levels to exceed its limit of 50 charges, it explodes as if a retributive strike had been performed (see below). The wielder has no idea how many spell levels are cast at her, for the staff does not communicate this knowledge as a rod of absorption does. (Thus, absorbing spells can be risky.)
+
+  Destruction
+
+  A staff of the magi can be broken for a retributive strike. Such an act must be purposeful and declared by the wielder. All charges in the staff are released in a 30-foot spread. All within 10 feet of the broken staff take hit points of damage equal to 8 times the number of charges in the staff, those between 11 feet and 20 feet away take points eq
+magic-items.talisman-of-pure-good.name: Talisman of Pure Good
+magic-items.talisman-of-pure-good.description: |-
+  **Aura** strong evocation [good]; **CL** 18th; **Slot** none; **Price** —; **Weight** —
+
+  A good divine spellcaster who possesses this item can cause a flaming crack to open at the feet of an evil divine spellcaster who is up to 100 feet away. The intended victim is
+
+  swallowed up forever and sent hurtling to the center of the earth. The wielder of the talisman must be good, and if he is not exceptionally pure in thought and deed, the evil character gains a DC 19 Reflex saving throw to leap away from the crack. Obviously, the target must be standing on solid ground for this item to function.
+
+  A talisman of pure good has 6 charges. If a neutral (LN, N, CN) divine spellcaster touches one of these stones, he takes 6d6 points of damage per round of contact. If an evil divine spellcaster touches one, he takes 8d6 points of damage per round of contact. All other characters are unaffected by the device.
+
+  spellcaster who is up to 100 feet away. The intended victim is swallowed up forever and sent hurtling to the center of the earth. The wielder of the talisman must be evil, and if she is not exceptionally foul and perverse in the sights of her evil deity, the good character gains a DC 19 Reflex save to leap away from the crack. Obviously, the target must be standing on solid ground for this item to function.
+
+  A talisman of ultimate evil has 6 charges. If a neutral (LN, N, CN) divine spellcaster touches one of these stones, she takes 6d6 points of damage per round of contact. If a good divine spellcaster touches one, she takes 8d6 points of damage per round of contact. All other characters are unaffected by the device.
+
+  Destruction
+
+  Destruction
+
+  The talisman of pure good can be destroyed by placing it in the mouth of a holy man who died while committing a truly heinous act of his own free will.
+
+  If a talisman of ultimate evil is given to the newborn child of a redeemed villain, it instantly crumbles to dust.
+magic-items.talisman-of-the-sphere.name: Talisman of the Sphere
+magic-items.talisman-of-the-sphere.description: |-
+  **Aura** strong transmutation; **CL** 16th; **Slot** none; **Price** —; **Weight** 1 lb.
+
+  This small adamantine loop and handle is typically fitted with a fine adamantine chain so that it can be worn about as a necklace. A talisman of the sphere is worse than useless to those unable to cast arcane spells. Characters who cannot cast arcane spells take 5d6 points of damage merely from picking up and holding a talisman of this sort. However, when held by an arcane spellcaster who is concentrating on control of a sphere of annihilation, a talisman of the sphere doubles the character's modifier on his control check (doubling both his Intelligence bonus and his character level for this purpose).
+
+  If the wielder of a talisman establishes control, he need check for maintaining control only every other round thereafter. If control is not established, the sphere moves toward him. Note that while many spells and effects of cancellation have no effect upon a sphere of annihilation , the talisman's power of control can be suppressed or canceled.
+
+  Destruction
+
+  A talisman of the sphere can only be destroyed by throwing the item into a sphere of annihilation .
+magic-items.talisman-of-ultimate-evil.name: Talisman of Ultimate Evil
+magic-items.talisman-of-ultimate-evil.description: |-
+  **Aura** strong evocation [evil]; **CL** 18th; **Slot** ; **Price** —; **Weight** 
+
+  Major Artifacts
+
+  Major artifacts are unique items—only one of each such item exists. These are the most potent of magic items, capable of altering the balance of a campaign. Unlike all other magic items, major artifacts are not easily destroyed. Each should have only a single, specific means of destruction.
+magic-items.axe-of-the-dwarvish-lords.name: Axe of the Dwarvish Lords
+magic-items.axe-of-the-dwarvish-lords.description: |-
+  **Aura** strong conjuration and transmutation; **CL** 20th; **Slot** none; **Price** —; **Weight** 12 lbs.
+
+  This is a + 6 keen throwing goblinoid bane dwarven waraxe . Any dwarf who holds it doubles the range of his or her darkvision. Any nondwarf who grasps the Axe takes 4 points of temporary Charisma damage; these points cannot be healed or restored in any way while the Axe is held. The current owner of the Axe gains a +10 bonus on Craft (armor, jewelry, stonemasonry, traps, and weapons) checks. The wielder of the Axe can summon an elder earth elemental (as summon monster IX; duration 20 rounds) once per week.
+
+  Destruction
+
+  The Axe of the Dwarvish Lords rusts away to nothing if it is ever used by a goblin to behead a dwarven king.
+magic-items.codex-of-the-infinite-planes.name: Codex of the Infinite Planes
+magic-items.codex-of-the-infinite-planes.description: |-
+  **Aura** overwhelming transmutation; **CL** 30th; **Slot** none; **Price** —; **Weight** —
+
+  An evil divine spellcaster who possesses this item can cause a flaming crack to open at the feet of a good divine
+
+  Description
+
+  The Codex is enormous—supposedly, it requires two strong men to lift it. No matter how many pages are turned, another
+
+  always remains. Anyone opening the Codex for the first time is utterly annihilated, as with a destruction spell (Fortitude DC 30). Those who survive can peruse its pages and learn its powers, though not without risk. Each day spent studying the Codex allows the reader to make a Spellcraft check (DC 50) to learn one of its powers (choose the power learned randomly; add a +1 circumstance bonus on the check per additional day spent reading until a power is learned). However, each day of study also forces the reader to make a Will save (DC 30 + 1 per day of study) to avoid being driven insane (as the insanity spell). The powers of the Codex of the Infinite Planes are as follows: astral projection, banishment, elemental swarm, gate, greater planar ally, greater planar binding, plane shift, and soul bind. Each of these spell-like abilities are usable at will by the owner of the Codex (assuming that he or she has learned how to access the power). The Codex of the Infinite Planes has a caster level of 30th for the purposes of all powers and catastrophes, and all saving throw DCs are 20 + spell level. Activating any power requires a Spellcraft check (DC 40 + twice the spell level of the power; the character can't take 10 on this check). Any failure on either check indicates that a catastrophe befalls the user (roll on the table below for the effect). A character can only incur one catastrophe per power use.
+
+  personality of an ancient dragon of a different variety (one for each of the major ten different chromatic and metallic dragons). The bearer of an Orb can, as a standard action, dominate dragons of its particular variety within 500 feet (as dominate monster ), the dragon being forced to make a DC 25 Will save to resist. Spell re
+magic-items.the-orbs-of-dragonkind.name: The Orbs of Dragonkind
+magic-items.the-orbs-of-dragonkind.description: |-
+  **Aura** strong enchantment; **CL** 20th; **Slot** none; **Price** —; **Weight** 5 lbs.
+
+  - Red Dragon Orb : Wall of fire .
+
+  - Silver Dragon Orb : Cure critical wounds (Will DC 18 half).
+
+  - White Dragon Orb : Protection from energy (cold) (Fortitude DC 17 negates)
+
+  Destruction
+
+  An orb of dragonkind immediately shatters if it is caught in the breath weapon of a dragon who is a blood relative of the dragon trapped within. This causes everyone within 90 feet to be struck by the breath weapon of that dragon, released as the orb explodes.
+
+  Each of these fabled Orbs contains the essence and
+magic-items.the-shadowstaff.name: The Shadowstaff
+magic-items.the-shadowstaff.description: |-
+  **Aura** strong conjuration; **CL** 20th.; **Slot** none; **Price** —; **Weight** 1 lb.
+
+  This artifact was crafted ages ago, weaving together wispy strands of shadow into a twisted black staff. The Shadowstaff makes the wielder slightly shadowy and incorporeal, granting him a +4 bonus to AC and on Reflex saves (which stacks with any other bonuses). However, in bright light (such as that of the sun, but not a torch) or in absolute darkness, the wielder takes a –2 penalty on all attack rolls, saves, and checks. The Shadowstaff also has these powers.
+
+  - Summon Shadows : Three times per day the staff may summon 2d4 shadows. Immune to turning, they
+
+  serve the wielder as if called by a summon monster V spell cast at 20th level.
+
+  - Summon Nightshade : Once per month, the staff can summon an advanced shadow demon that serves the wielder as if called by a summon monster IX spell cast at 20th level.
+
+  - Shadow Form : Three times per day the wielder can become a living shadow, with all the movement powers granted by gaseous form .
+
+  - Shadow Bolt : Three times per day the staff can project a ray attack that deals 10d6 points of cold damage to a single target. The shadow bolt has a range of 100 feet.
+
+  Destruction
+
+  The Shadowstaff fades away to nothingness if it is exposed to true sunlight for a continuous 24 hour period.
+
+  Magic Item Creation
+
+  To create magic items, spellcasters use special feats which allow them to invest time and money in an item's creation. At the end of this process, the spellcaster must make a single skill check (usually Spellcraft, but sometimes another skill) to finish the item. If an item type has multiple possible skills, you choose which skill to make the check with. The DC to create a magic item is 5 + the caster level for the item. Failing this check means that the item does not function and the materials and time are wasted. Failing this check by 5 or more results in a cursed item (see Cursed Items for more information).
+
+  Note that all items have prerequisites in their descriptions. These prerequisites must be met for the item to be creat
 magic-items.cloak-of-resistance.name: Cloak of Resistance
 magic-items.cloak-of-resistance.description: A +1 to +5 resistance bonus on all saving throws.
 magic-items.headband-of-inspired-wisdom.name: Headband of Inspired Wisdom

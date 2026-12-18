@@ -1,0 +1,11 @@
+id: magic-items.book-of-infinite-spells
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 3
+  casterLevel: 18
+  artifact: minor

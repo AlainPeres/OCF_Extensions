@@ -1,0 +1,15 @@
+id: traps.frost-fangs
+type: trap
+fields:
+  cr: 7
+  kind: 'mechanical'
+  perceptionDc: 25
+  disableDc: 20
+  trigger: 'location'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 20
+  hasEffect: true
+  effect: '3d6'
+  energy: 'cold'
+  rounds: 3

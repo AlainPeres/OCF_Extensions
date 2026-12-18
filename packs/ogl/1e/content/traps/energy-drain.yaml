@@ -1,0 +1,14 @@
+id: traps.energy-drain
+type: trap
+fields:
+  cr: 10
+  kind: 'magic'
+  perceptionDc: 34
+  disableDc: 34
+  trigger: 'visual'
+  reset: 'none'
+  hasAttack: true
+  attack: 10
+  touch: true
+  hasDrain: true
+  drain: '2d4'

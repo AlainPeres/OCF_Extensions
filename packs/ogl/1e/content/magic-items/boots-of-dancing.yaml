@@ -1,0 +1,11 @@
+id: magic-items.boots-of-dancing
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: feet
+  price: 0
+  weight: 1
+  casterLevel: 16
+  cursed: true

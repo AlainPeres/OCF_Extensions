@@ -1,0 +1,13 @@
+id: traps.swinging-axe
+type: trap
+fields:
+  cr: 1
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  hasAttack: true
+  attack: 10
+  hitDamage: true
+  damage: '1d8+1'

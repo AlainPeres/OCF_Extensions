@@ -1,0 +1,14 @@
+id: traps.maximized-fireball
+type: trap
+fields:
+  cr: 13
+  kind: 'magic'
+  perceptionDc: 31
+  disableDc: 31
+  trigger: 'proximity'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 14
+  hasEffect: true
+  fixed: 60
+  energy: 'fire'

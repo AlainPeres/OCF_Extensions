@@ -1,0 +1,11 @@
+id: magic-items.spear-cursed-backbiter
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 0
+  weight: 3
+  casterLevel: 10
+  cursed: true

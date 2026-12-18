@@ -1,0 +1,897 @@
+# Hazards (chapter 13): the sample traps and trap design, cave-ins and avalanches, slimes and
+# molds, high altitude, forest fires, storms and wind, ice, getting lost, siege engines; and
+# evasion and pursuit (chapter 7).
+# - trap (content): a sample trap's numbers (its type, Perception and Disable Device DCs,
+#   trigger, reset, CR). spring-trap: the trap goes off on the character: a save that avoids it
+#   (a pit), its fall, its attacks (one a spike, up to four; touch or not), a save for half (or
+#   that negates, or reduces the damage), its poison (a save, else the affliction), its negative
+#   levels. A trap lasting rounds goes off again each round. design-trap: a trap's CR from its
+#   features (Tables 13-3 and 13-4), its cost and its Craft (traps) DC.
+# - buried-zone, buried-minute, dig-out: a cave-in's or avalanche's bury zone (8d6, half on a
+#   DC 15 Reflex save, buried) and slide zone (3d6, none on the save, else buried); buried, 1d6
+#   nonlethal a minute, unconscious a DC 15 Constitution check or 1d6 lethal; a DC 25 Strength
+#   check frees oneself.
+# - dungeon-growth: brown mold (3d6 nonlethal cold), green slime (1d6 Constitution damage a
+#   round), yellow mold (a DC 15 Fortitude save or 1d3 Constitution damage).
+# - altitude: a low peak or high pass, each hour a Fortitude save (DC 15, +1 each) or fatigued
+#   (none for the acclimated); a high peak, each 6 hours, or 1 damage to every ability (+4 for
+#   the acclimated).
+# - forest-fire: 1d6 fire a round (none holding one's breath); every 5 rounds a Fortitude save
+#   (DC 15, +1 each; −4 in heavy clothing or armor) or 1d4 nonlethal.
+# - Weather (env.wind, env.weather): the ranged attacks' and Perception's penalties, the fly
+#   check's; wind-force: a creature checked (DC 10 Strength, DC 20 Fly) or blown away (DC 15
+#   Strength: prone, 1d4 × 10 feet, 1d4 nonlethal a 10 feet; DC 25 Fly: 2d6 × 10 feet back, 2d6
+#   nonlethal); storm-damage: a sandstorm's hour (1d3 nonlethal), a greater duststorm's round
+#   (1d3), a thunderstorm's bolt (4d8 to 10d8 electricity), a tornado's funnel (6d6 a round for
+#   1d10 rounds). On ice (env.ice): Acrobatics' DCs +5 (−5 here).
+# - navigate, recognize-lost, set-course: getting lost (a Survival check by terrain, +4 with
+#   tools, −4 in poor visibility, +2 with 5 ranks of Knowledge (geography)); noticing it (DC 20,
+#   −1 an hour of random travel); a new course (DC 15, +2 an hour, +4 when conditions improve).
+# - siege-fire: a catapult (a check against DC 15: base attack, Intelligence, −2 a range
+#   increment, −6 out of sight, +2 or +1 a previous miss), a ballista (a ranged attack, −4
+#   Medium, −6 Small), a ram (a melee attack at −4, + the helpers' Strength): its damage.
+# - pursuit: equal speeds, an opposed Dexterity check (a long chase: Constitution).
+contentTypes:
+  trap:
+    fields:
+      cr: { type: integer, required: true }
+      kind: { type: enum, values: [mechanical, magic], required: true }
+      perceptionDc: { type: integer, required: true }
+      disableDc: { type: integer, required: true }
+      trigger: { type: enum, values: [location, touch, proximity, visual], default: location }
+      reset: { type: enum, values: [none, repair, manual, automatic], default: none }
+      # A save that avoids the whole trap (a pit's Reflex save).
+      avoidSave: { type: enum, values: [none, fort, ref, will], default: none }
+      avoidDc: { type: integer, default: 0 }
+      # A pit's fall.
+      hasFall: { type: boolean, default: false }
+      fall: { type: dice, default: 1d6 }
+      # Its attack: the bonus, touch or not, the hits (1, or 1dN spikes), the damage (none: a
+      # touch that delivers the effect).
+      hasAttack: { type: boolean, default: false }
+      hitDamage: { type: boolean, default: false }
+      attack: { type: integer, default: 0 }
+      touch: { type: boolean, default: false }
+      hitsDie: { type: integer, default: 0, min: 0 }
+      damage: { type: dice, default: 1d6 }
+      # The effect's save: half (or negates; or reduces to `reduced`), its damage (dice, or a
+      # fixed amount), empowered (+50%).
+      saveFor: { type: enum, values: [none, fort, ref, will], default: none }
+      saveDc: { type: integer, default: 0 }
+      saveMode: { type: enum, values: [half, negates, reduces], default: half }
+      hasEffect: { type: boolean, default: false }
+      effect: { type: dice, default: 1d6 }
+      fixed: { type: integer, default: 0, min: 0 }
+      reduced: { type: dice, default: 1d6 }
+      empowered: { type: boolean, default: false }
+      energy: { type: enum, values: [none, acid, cold, electricity, fire, sonic], default: none }
+      # Never misses (a gas): its poison without an attack.
+      neverMiss: { type: boolean, default: false }
+      poison: { type: id, of: affliction, optional: true }
+      # Temporary negative levels on a hit (energy drain).
+      hasDrain: { type: boolean, default: false }
+      drain: { type: dice, default: 2d4 }
+      # Rounds it lasts (0: once): it goes off again each round.
+      rounds: { type: integer, default: 0, min: 0 }
+    computed:
+      # Mechanical Trap Cost: 1,000 gp × CR (half with no reset, +50% automatic); a magic one's
+      # costs its spells (left to the builder). Craft (traps) DC by CR, +5 proximity, +5 automatic.
+      cost:
+        type: integer
+        formula: >-
+          item.kind == 'magic' ? 0
+            : item.reset == 'none' ? 500 * item.cr
+            : item.reset == 'automatic' ? 1500 * item.cr : 1000 * item.cr
+      craftDc:
+        type: integer
+        formula: >-
+          (item.cr <= 5 ? 20 : item.cr <= 10 ? 25 : item.cr <= 15 ? 30 : 35)
+            + (item.trigger == 'proximity' ? 5 : 0) + (item.reset == 'automatic' ? 5 : 0)
+
+fields:
+  # Buried under a cave-in or an avalanche.
+  env.buried: { type: boolean, input: true, default: false }
+  # Earlier checks at altitude (the DC goes up by one each), and acclimated to it.
+  env.altitude.checks: { type: integer, input: true, default: 0, min: 0 }
+  env.acclimated: { type: boolean, input: true, default: false }
+  # Hours of random travel since lost.
+  env.lostHours: { type: integer, input: true, default: 0, min: 0 }
+  # Weather (Table 13-11 Wind Effects; Rain, Snow, Sleet, and Hail; Storms; Fog).
+  env.wind:
+    type: enum
+    values: [light, moderate, strong, severe, windstorm, hurricane, tornado]
+    input: true
+    default: light
+  env.weather:
+    type: enum
+    values: [clear, rain, snow, heavy-snow, sleet, hail, fog, sandstorm, storm, powerful-storm]
+    input: true
+    default: clear
+  env.ice: { type: boolean, input: true, default: false }
+  # Ranged weapon attacks impossible (windstorm and up, a storm), and the siege engines' penalty.
+  env.rangedImpossible:
+    type: boolean
+    formula: >-
+      env.wind in ['windstorm', 'hurricane', 'tornado']
+        || env.weather in ['storm', 'powerful-storm']
+  env.siegePenalty:
+    type: integer
+    formula: >-
+      env.wind == 'tornado' ? -99 : env.wind == 'hurricane' ? -8
+        : env.wind == 'windstorm' || env.weather == 'storm' ? -4 : 0
+  # The ranged attacks' penalty: strong wind −2, severe (or rain, snow, sleet) −4.
+  env.rangedPenalty:
+    type: integer
+    formula: >-
+      env.wind == 'severe' || env.weather in ['rain', 'snow', 'heavy-snow', 'sleet'] ? -4
+        : env.wind == 'strong' ? -2 : 0
+  # Perception: strong −2, severe (rain, snow, sleet, a sandstorm) −4, a storm −8 (hail: sound
+  # −4; windstorm: sound −8); a powerful storm or a tornado: impossible (−99).
+  env.perceptionPenalty:
+    type: integer
+    formula: >-
+      env.weather == 'powerful-storm' || env.wind == 'tornado' ? -99
+        : env.weather == 'storm' || env.wind in ['windstorm', 'hurricane'] ? -8
+        : env.wind == 'severe' || env.weather in ['rain', 'snow', 'heavy-snow', 'sleet', 'sandstorm', 'hail']
+          ? -4
+        : env.wind == 'strong' ? -2 : 0
+  env.flyPenalty:
+    type: integer
+    formula: >-
+      env.wind == 'tornado' ? -16 : env.wind == 'hurricane' ? -12 : env.wind == 'windstorm' ? -8
+        : env.wind == 'severe' ? -4 : env.wind == 'strong' ? -2 : 0
+
+effects:
+  - { target: attack.ranged, op: add, value: env.rangedPenalty, when: env.rangedPenalty != 0 }
+  - target: skills.perception.bonus
+    op: add
+    value: env.perceptionPenalty
+    when: env.perceptionPenalty != 0
+  - { target: skills.fly.bonus, op: add, value: env.flyPenalty, when: env.flyPenalty != 0 }
+  - { target: skills.acrobatics.bonus, op: add, value: -5, when: env.ice }
+
+actions:
+  - id: spring-trap
+    tags: [environment, health]
+    results: [avoided, harmed, unharmed]
+    steps:
+      - id: trap
+        kind: choice
+        options: { content: { type: trap } }
+        recommend: options[0]
+      - id: avoid
+        kind: action
+        when: "steps.trap.item.avoidSave != 'none'"
+        use: saving-throw
+        params: { save: steps.trap.item.avoidSave, dc: steps.trap.item.avoidDc, against: "'traps'" }
+      - id: avoided
+        kind: outcome
+        when: "steps.trap.item.avoidSave != 'none' && steps.avoid.result == 'success'"
+        result: "'avoided'"
+      - id: fall
+        kind: roll
+        when: steps.trap.item.hasFall
+        tags: [environment]
+        parts: [{ dice: steps.trap.item.fall }]
+      - id: hits
+        kind: roll
+        when: steps.trap.item.hasAttack && steps.trap.item.hitsDie > 0
+        parts: [{ dice: 'dieOf(1d4, steps.trap.item.hitsDie)' }]
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ac: 'steps.trap.item.touch ? ac.touch : ac.total'
+              count: >-
+                !steps.trap.item.hasAttack ? 0
+                  : steps.trap.item.hitsDie > 0 ? min(4, steps.hits.total) : 1
+      - id: atk1
+        kind: roll
+        when: flags.count >= 1
+        tags: [d20, trap]
+        parts: [{ dice: 1d20 }, { value: steps.trap.item.attack }]
+      - id: atk2
+        kind: roll
+        when: flags.count >= 2
+        tags: [d20, trap]
+        parts: [{ dice: 1d20 }, { value: steps.trap.item.attack }]
+      - id: atk3
+        kind: roll
+        when: flags.count >= 3
+        tags: [d20, trap]
+        parts: [{ dice: 1d20 }, { value: steps.trap.item.attack }]
+      - id: atk4
+        kind: roll
+        when: flags.count >= 4
+        tags: [d20, trap]
+        parts: [{ dice: 1d20 }, { value: steps.trap.item.attack }]
+      # A natural 1 misses, a natural 20 hits.
+      - id: landed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              h1: 'flags.count >= 1 && steps.atk1.faces[0] != 1 && (steps.atk1.faces[0] == 20 || steps.atk1.total >= flags.ac)'
+              h2: 'flags.count >= 2 && steps.atk2.faces[0] != 1 && (steps.atk2.faces[0] == 20 || steps.atk2.total >= flags.ac)'
+              h3: 'flags.count >= 3 && steps.atk3.faces[0] != 1 && (steps.atk3.faces[0] == 20 || steps.atk3.total >= flags.ac)'
+              h4: 'flags.count >= 4 && steps.atk4.faces[0] != 1 && (steps.atk4.faces[0] == 20 || steps.atk4.total >= flags.ac)'
+      - id: wounds
+        kind: roll
+        when: steps.trap.item.hitDamage && (flags.h1 || flags.h2 || flags.h3 || flags.h4)
+        tags: [environment]
+        parts:
+          - { dice: steps.trap.item.damage, when: flags.h1 }
+          - { dice: steps.trap.item.damage, when: flags.h2 }
+          - { dice: steps.trap.item.damage, when: flags.h3 }
+          - { dice: steps.trap.item.damage, when: flags.h4 }
+      - id: hit
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # Struck: a hit, or no attack (a spell effect, a gas).
+              struck: '!steps.trap.item.hasAttack || flags.h1 || flags.h2 || flags.h3 || flags.h4'
+      - id: save
+        kind: action
+        when: "steps.trap.item.saveFor != 'none' && flags.struck"
+        use: saving-throw
+        params: { save: steps.trap.item.saveFor, dc: steps.trap.item.saveDc, against: "'traps'" }
+      - id: effect
+        kind: roll
+        when: steps.trap.item.hasEffect && flags.struck
+        tags: [environment]
+        parts:
+          - { dice: steps.trap.item.effect, when: steps.trap.item.fixed == 0 }
+          - { value: steps.trap.item.fixed, when: steps.trap.item.fixed > 0 }
+      - id: reducedRoll
+        kind: roll
+        when: >-
+          steps.trap.item.hasEffect && flags.struck && steps.trap.item.saveMode == 'reduces'
+            && has(steps.save) && steps.save.result == 'success'
+        tags: [environment]
+        parts: [{ dice: steps.trap.item.reduced }]
+      - id: amounts
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              physical: >-
+                (has(steps.fall) ? steps.fall.total : 0) + (has(steps.wounds) ? steps.wounds.total : 0)
+              raw: >-
+                !has(steps.effect) ? 0
+                  : steps.trap.item.empowered ? floor(steps.effect.total * 3 / 2) : steps.effect.total
+              saved: has(steps.save) && steps.save.result == 'success'
+      - id: final
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              energy: >-
+                !flags.saved ? flags.raw
+                  : steps.trap.item.saveMode == 'negates' ? 0
+                  : steps.trap.item.saveMode == 'reduces'
+                    ? (steps.trap.item.empowered ? floor(steps.reducedRoll.total * 3 / 2) : steps.reducedRoll.total)
+                  : floor(flags.raw / 2)
+      # Struck by an attack: the weapon's damage (with a fall's); then the effect's, with its
+      # energy (an energy trap without an effect: its attack's).
+      - id: hurt
+        kind: action
+        when: flags.physical > 0
+        use: take-damage
+        params:
+          amount: flags.physical
+          energy: "steps.trap.item.hasEffect ? 'none' : steps.trap.item.energy"
+      - id: burn
+        kind: action
+        when: flags.energy > 0
+        use: take-damage
+        params: { amount: flags.energy, energy: steps.trap.item.energy }
+      - id: drainRoll
+        kind: roll
+        when: steps.trap.item.hasDrain && flags.struck
+        parts: [{ dice: steps.trap.item.drain }]
+      - id: poisonSave
+        kind: action
+        when: >-
+          has(steps.trap.item.poison) && (flags.struck || steps.trap.item.neverMiss)
+            && (!steps.trap.item.hasAttack || flags.h1 || flags.h2 || flags.h3 || flags.h4)
+        use: saving-throw
+        params:
+          save: "'fort'"
+          dc: itemField(steps.trap.item.poison, 'dc', 10)
+          against: "'poison'"
+      - id: poisoned
+        kind: changes
+        when: has(steps.poisonSave) && steps.poisonSave.result != 'success'
+        changes:
+          - type: removeItem
+            copies: { type: affliction, where: item.id == steps.trap.item.poison }
+          - { type: addItem, entry: { item: steps.trap.item.poison } }
+      - id: drained
+        kind: changes
+        when: has(steps.drainRoll)
+        changes:
+          - { type: adjust, field: negative.temporary, by: steps.drainRoll.total }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.physical + flags.energy > 0 || has(steps.drainRoll)
+            || (has(steps.poisonSave) && steps.poisonSave.result != 'success') ? 'harmed' : 'unharmed'
+        data:
+          hits: '(flags.h1 ? 1 : 0) + (flags.h2 ? 1 : 0) + (flags.h3 ? 1 : 0) + (flags.h4 ? 1 : 0)'
+          damage: flags.physical
+          energy: flags.energy
+          poisoned: has(steps.poisonSave) && steps.poisonSave.result != 'success'
+          negativeLevels: 'has(steps.drainRoll) ? steps.drainRoll.total : 0'
+          rounds: steps.trap.item.rounds
+
+  # Designing a Trap: the CR from the features (base 0 mechanical, 1 magic), the cost and the
+  # Craft (traps) DC.
+  - id: design-trap
+    tags: [environment]
+    params:
+      kind: { type: enum, values: [mechanical, magic], default: mechanical }
+      perceptionDc: { type: integer, default: 20 }
+      disableDc: { type: integer, default: 20 }
+      # A pit's or save-dependent trap's Reflex save DC (0: none).
+      saveDc: { type: integer, default: 0, min: 0 }
+      # A melee or ranged attack trap's bonus (none: no attack).
+      hasAttack: { type: boolean, default: false }
+      attack: { type: integer, default: 10 }
+      touch: { type: boolean, default: false }
+      # Its average damage on a hit (×2 for several targets, × rounds when it lasts).
+      averageDamage: { type: integer, default: 0, min: 0 }
+      multipleTargets: { type: boolean, default: false }
+      rounds: { type: integer, default: 1, min: 1 }
+      # A magic trap's highest spell level.
+      spellLevel: { type: integer, default: 0, min: 0, max: 9 }
+      alchemical: { type: integer, default: 0, min: 0, max: 9 }
+      automaticReset: { type: boolean, default: false }
+      noReset: { type: boolean, default: false }
+      liquid: { type: boolean, default: false }
+      multipleNonDamage: { type: boolean, default: false }
+      neverMiss: { type: boolean, default: false }
+      proximity: { type: boolean, default: false }
+      poisonCr: { type: integer, default: 0, min: 0 }
+    results: [designed]
+    steps:
+      - id: dc
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              perception: >-
+                params.perceptionDc <= 15 ? -1 : params.perceptionDc <= 20 ? 0
+                  : params.perceptionDc <= 25 ? 1 : params.perceptionDc <= 29 ? 2 : 3
+              disable: >-
+                params.disableDc <= 15 ? -1 : params.disableDc <= 20 ? 0
+                  : params.disableDc <= 25 ? 1 : params.disableDc <= 29 ? 2 : 3
+              save: >-
+                params.saveDc == 0 ? 0 : params.saveDc <= 15 ? -1 : params.saveDc <= 20 ? 0
+                  : params.saveDc <= 25 ? 1 : params.saveDc <= 29 ? 2 : 3
+              attack: >-
+                !params.hasAttack ? 0
+                  : (params.attack <= 0 ? -2 : params.attack <= 5 ? -1 : params.attack <= 10 ? 0
+                    : params.attack <= 15 ? 1 : 2) + (params.touch ? 1 : 0)
+              # The average damage rounded to the nearest 10, ×2 for several targets, × rounds:
+              # +1 a 10.
+              damage: >-
+                floor((params.averageDamage + 5) / 10) * (params.multipleTargets ? 2 : 1) * params.rounds
+              misc: >-
+                params.alchemical + (params.automaticReset ? 1 : 0) + (params.liquid ? 5 : 0)
+                  + (params.multipleNonDamage ? 1 : 0) + (params.neverMiss ? 2 : 0)
+                  + (params.proximity ? 1 : 0) + params.poisonCr
+      - id: total
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # A magic trap: base 1, plus its spell level or its damage, whichever is larger.
+              cr: >-
+                max(1, params.kind == 'magic' ? 1 + max(params.spellLevel, flags.damage)
+                  : flags.perception + flags.disable + flags.save + flags.attack + flags.damage + flags.misc)
+      - id: result
+        kind: outcome
+        result: "'designed'"
+        data:
+          cr: flags.cr
+          cost: >-
+            params.kind == 'magic' ? 0
+              : params.noReset ? 500 * flags.cr
+              : params.automaticReset ? 1500 * flags.cr : 1000 * flags.cr
+          craftDc: >-
+            (flags.cr <= 5 ? 20 : flags.cr <= 10 ? 25 : flags.cr <= 15 ? 30 : 35)
+              + (params.proximity ? 5 : 0) + (params.automaticReset ? 5 : 0)
+
+  # Cave-ins and Collapses, Avalanches: the bury zone or the slide zone.
+  - id: buried-zone
+    tags: [environment, health]
+    params:
+      zone: { type: enum, values: [bury, slide], default: bury }
+    results: [buried, escaped]
+    steps:
+      - id: save
+        kind: action
+        use: saving-throw
+        params: { save: "'ref'", dc: 15 }
+      - id: damage
+        kind: roll
+        when: "params.zone == 'bury' || steps.save.result != 'success'"
+        tags: [environment]
+        parts: [{ dice: "params.zone == 'bury' ? 8d6 : 3d6" }]
+      - id: hurt
+        kind: action
+        when: has(steps.damage)
+        use: take-damage
+        params:
+          amount: >-
+            params.zone == 'bury' && steps.save.result == 'success'
+              ? floor(steps.damage.total / 2) : steps.damage.total
+      - id: bury
+        kind: changes
+        when: "params.zone == 'bury' || steps.save.result != 'success'"
+        changes: [{ type: set, field: env.buried, value: true }]
+      - id: result
+        kind: outcome
+        result: "params.zone == 'bury' || steps.save.result != 'success' ? 'buried' : 'escaped'"
+        data: { taken: 'has(steps.hurt) ? steps.hurt.data.taken : 0' }
+
+  # A minute buried: 1d6 nonlethal; unconscious, a DC 15 Constitution check or 1d6 lethal.
+  - id: buried-minute
+    tags: [environment, health]
+    available: env.buried
+    results: [hurt, choking]
+    steps:
+      - id: con
+        kind: action
+        when: state.unconscious
+        use: ability-check
+        params: { ability: "'con'", dc: 15 }
+      - id: damage
+        kind: roll
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: hurt
+        kind: action
+        use: take-damage
+        params:
+          amount: steps.damage.total
+          nonlethal: "!(has(steps.con) && steps.con.result != 'success')"
+      - id: result
+        kind: outcome
+        result: "has(steps.con) && steps.con.result != 'success' ? 'choking' : 'hurt'"
+        data: { taken: steps.hurt.data.taken }
+
+  # Freeing oneself (a DC 25 Strength check), or dug out by others.
+  - id: dig-out
+    tags: [environment]
+    available: env.buried
+    params:
+      byOthers: { type: boolean, default: false }
+    results: [freed, stuck]
+    steps:
+      - id: check
+        kind: action
+        when: '!params.byOthers'
+        use: ability-check
+        params: { ability: "'str'", dc: 25 }
+      - id: free
+        kind: changes
+        when: "params.byOthers || steps.check.result == 'success'"
+        changes: [{ type: set, field: env.buried, value: false }]
+      - id: result
+        kind: outcome
+        result: "params.byOthers || steps.check.result == 'success' ? 'freed' : 'stuck'"
+
+  # Slimes, Molds, and Fungi.
+  - id: dungeon-growth
+    tags: [environment, health]
+    params:
+      growth: { type: enum, values: [brown-mold, green-slime, yellow-mold], default: brown-mold }
+    results: [harmed, resisted]
+    steps:
+      - id: save
+        kind: action
+        when: "params.growth == 'yellow-mold'"
+        use: saving-throw
+        params: { save: "'fort'", dc: 15, against: "'poison'" }
+      - id: done
+        kind: outcome
+        when: "params.growth == 'yellow-mold' && steps.save.result == 'success'"
+        result: "'resisted'"
+      - id: damage
+        kind: roll
+        tags: [environment]
+        parts:
+          - dice: "params.growth == 'brown-mold' ? 3d6 : params.growth == 'green-slime' ? 1d6 : 1d3"
+      - id: cold
+        kind: action
+        when: "params.growth == 'brown-mold'"
+        use: take-damage
+        params: { amount: steps.damage.total, nonlethal: true, energy: "'cold'" }
+      - id: con
+        kind: changes
+        when: "params.growth != 'brown-mold'"
+        changes:
+          - { type: adjust, field: abilities.con.damage, by: steps.damage.total }
+      - id: result
+        kind: outcome
+        result: "'harmed'"
+        data: { damage: steps.damage.total }
+
+  # Mountain Travel: an hour at a low peak or high pass; 6 hours at a high peak.
+  - id: altitude
+    tags: [environment, health, save]
+    params:
+      zone: { type: enum, values: [high-pass, high-peak], default: high-pass }
+      reset: { type: boolean, default: false }
+    results: [resisted, fatigued, sick, acclimated]
+    steps:
+      - id: free
+        kind: outcome
+        when: "params.zone == 'high-pass' && env.acclimated"
+        result: "'acclimated'"
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags: { before: 'params.reset ? 0 : env.altitude.checks' }
+      - id: save
+        kind: action
+        use: saving-throw
+        params:
+          save: "'fort'"
+          dc: 15 + flags.before
+          bonus: "params.zone == 'high-peak' && env.acclimated ? 4 : 0"
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: env.altitude.checks, value: flags.before + 1 }
+          - type: set
+            field: condition.fatigued
+            value: true
+            when: "steps.save.result != 'success' && params.zone == 'high-pass'"
+          - type: adjust
+            field: abilities.str.damage
+            by: 1
+            when: "steps.save.result != 'success' && params.zone == 'high-peak'"
+          - type: adjust
+            field: abilities.dex.damage
+            by: 1
+            when: "steps.save.result != 'success' && params.zone == 'high-peak'"
+          - type: adjust
+            field: abilities.con.damage
+            by: 1
+            when: "steps.save.result != 'success' && params.zone == 'high-peak'"
+          - type: adjust
+            field: abilities.int.damage
+            by: 1
+            when: "steps.save.result != 'success' && params.zone == 'high-peak'"
+          - type: adjust
+            field: abilities.wis.damage
+            by: 1
+            when: "steps.save.result != 'success' && params.zone == 'high-peak'"
+          - type: adjust
+            field: abilities.cha.damage
+            by: 1
+            when: "steps.save.result != 'success' && params.zone == 'high-peak'"
+      - id: result
+        kind: outcome
+        result: >-
+          steps.save.result == 'success' ? 'resisted' : params.zone == 'high-pass' ? 'fatigued' : 'sick'
+        data: { dc: 15 + flags.before }
+
+  # Forest Fires: a round in the fire.
+  - id: forest-fire
+    tags: [environment, health]
+    params:
+      holdingBreath: { type: boolean, default: false }
+      # The fifth round: the Fortitude save (DC 15, +1 each earlier one).
+      fifthRound: { type: boolean, default: false }
+      heavy: { type: boolean, default: false }
+    results: [burned, unharmed]
+    steps:
+      - id: heat
+        kind: roll
+        when: '!params.holdingBreath'
+        tags: [environment]
+        parts: [{ dice: 1d6 }]
+      - id: burn
+        kind: action
+        when: has(steps.heat)
+        use: take-damage
+        params: { amount: steps.heat.total, energy: "'fire'" }
+      - id: save
+        kind: action
+        when: params.fifthRound
+        use: saving-throw
+        params:
+          save: "'fort'"
+          dc: 15 + env.heat.checks
+          bonus: 'params.heavy ? -4 : 0'
+      - id: count
+        kind: changes
+        when: params.fifthRound
+        changes: [{ type: adjust, field: env.heat.checks, by: 1 }]
+      - id: exhaustion
+        kind: roll
+        when: params.fifthRound && steps.save.result != 'success'
+        tags: [environment]
+        parts: [{ dice: 1d4 }]
+      - id: nonlethal
+        kind: action
+        when: has(steps.exhaustion)
+        use: take-damage
+        params: { amount: steps.exhaustion.total, nonlethal: true }
+      - id: result
+        kind: outcome
+        result: "has(steps.burn) || has(steps.nonlethal) ? 'burned' : 'unharmed'"
+        data:
+          fire: 'has(steps.burn) ? steps.burn.data.taken : 0'
+          nonlethal: 'has(steps.nonlethal) ? steps.nonlethal.data.taken : 0'
+
+  # Wind Effects: a creature of the checked size or smaller can't move against the wind without
+  # a check; of the blown-away size or smaller, blown away without one.
+  - id: wind-force
+    tags: [environment]
+    params:
+      flying: { type: boolean, default: false }
+    results: [unaffected, checked, held, blown-away]
+    steps:
+      - id: sizes
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              checked: >-
+                [-1, -1, 2, 3, 4, 5, 6][indexOf(['light', 'moderate', 'strong', 'severe', 'windstorm',
+                  'hurricane', 'tornado'], env.wind)]
+              blown: >-
+                [-1, -1, -1, 2, 3, 4, 5][indexOf(['light', 'moderate', 'strong', 'severe', 'windstorm',
+                  'hurricane', 'tornado'], env.wind)]
+      - id: none
+        kind: outcome
+        when: size.index > flags.checked
+        result: "'unaffected'"
+      - id: strength
+        kind: action
+        when: '!params.flying'
+        use: ability-check
+        params: { ability: "'str'", dc: 'size.index <= flags.blown ? 15 : 10' }
+      - id: fly
+        kind: action
+        when: params.flying
+        use: skill-check
+        params: { skill: '@skills.fly.bonus', dc: 'size.index <= flags.blown ? 25 : 20' }
+      - id: passed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              ok: "params.flying ? steps.fly.result == 'success' : steps.strength.result == 'success'"
+      - id: checkedOnly
+        kind: outcome
+        when: size.index > flags.blown
+        result: "flags.ok ? 'held' : 'checked'"
+      - id: tens
+        kind: roll
+        when: '!flags.ok'
+        parts: [{ dice: 'params.flying ? 2d6 : 1d4' }]
+      - id: battering
+        kind: roll
+        when: '!flags.ok'
+        tags: [environment]
+        parts:
+          - { dice: 2d6, when: params.flying }
+          - { dice: 1d4, when: '!params.flying' }
+          - { dice: 1d4, when: '!params.flying && steps.tens.total >= 2' }
+          - { dice: 1d4, when: '!params.flying && steps.tens.total >= 3' }
+          - { dice: 1d4, when: '!params.flying && steps.tens.total >= 4' }
+      - id: hurt
+        kind: action
+        when: has(steps.battering)
+        use: take-damage
+        params: { amount: steps.battering.total, nonlethal: true }
+      - id: prone
+        kind: changes
+        when: '!flags.ok && !params.flying'
+        changes: [{ type: set, field: condition.prone, value: true }]
+      - id: result
+        kind: outcome
+        result: "flags.ok ? 'held' : 'blown-away'"
+        data: { feet: 'has(steps.tens) ? 10 * steps.tens.total : 0' }
+
+  # A storm's harm: a sandstorm's hour, a greater duststorm's round, a thunderstorm's bolt, a
+  # tornado's funnel (6d6 a round for 1d10 rounds).
+  - id: storm-damage
+    tags: [environment, health]
+    params:
+      storm: { type: enum, values: [sandstorm, duststorm, lightning, tornado], default: sandstorm }
+      # A lightning bolt's dice: 4 to 10 d8.
+      bolt: { type: integer, default: 6, min: 4, max: 10 }
+    results: [harmed]
+    steps:
+      - id: rounds
+        kind: roll
+        when: "params.storm == 'tornado'"
+        parts: [{ dice: 1d10 }]
+      - id: damage
+        kind: roll
+        tags: [environment]
+        parts:
+          - { dice: 1d3, when: "params.storm in ['sandstorm', 'duststorm']" }
+          - { dice: 'dieOf(1d8, params.bolt)', when: "params.storm == 'lightning'" }
+          - { dice: 6d6, when: "params.storm == 'tornado'" }
+      - id: result
+        kind: outcome
+        result: "'harmed'"
+        data: { damage: steps.damage.total }
+
+  # Getting Lost: the leader's Survival check, each hour.
+  - id: navigate
+    tags: [environment, check]
+    params:
+      terrain:
+        type: enum
+        values: [desert-plains, forest, moor-hill, mountain, open-sea, urban]
+        default: forest
+      tools: { type: boolean, default: false }
+      poorVisibility: { type: boolean, default: false }
+    results: [on-course, lost]
+    steps:
+      - id: check
+        kind: action
+        use: skill-check
+        params:
+          skill: '@skills.survival.bonus'
+          dc: >-
+            [14, 16, 10, 12, 18, 8][indexOf(['desert-plains', 'forest', 'moor-hill', 'mountain',
+              'open-sea', 'urban'], params.terrain)]
+          bonus: >-
+            (params.tools ? 4 : 0) - (params.poorVisibility ? 4 : 0)
+              + (skills.knowledgeGeography.ranks >= 5 ? 2 : 0)
+      - id: lose
+        kind: changes
+        when: "steps.check.result != 'success'"
+        changes: [{ type: set, field: env.lostHours, value: 0 }]
+      - id: result
+        kind: outcome
+        result: "steps.check.result == 'success' ? 'on-course' : 'lost'"
+
+  # Recognizing You're Lost (DC 20, −1 an hour of random travel); the hour goes by.
+  - id: recognize-lost
+    tags: [environment, check]
+    results: [aware, unaware]
+    steps:
+      - id: check
+        kind: action
+        use: skill-check
+        params: { skill: '@skills.survival.bonus', dc: 'max(0, 20 - env.lostHours)' }
+      - id: hour
+        kind: changes
+        changes: [{ type: adjust, field: env.lostHours, by: 1 }]
+      - id: result
+        kind: outcome
+        result: "steps.check.result == 'success' ? 'aware' : 'unaware'"
+
+  # Setting a New Course (DC 15, +2 an hour of random travel; +4 when conditions improve).
+  - id: set-course
+    tags: [environment, check]
+    params:
+      improved: { type: boolean, default: false }
+    results: [right-way, random-way]
+    steps:
+      - id: check
+        kind: action
+        use: skill-check
+        params:
+          skill: '@skills.survival.bonus'
+          dc: 15 + 2 * env.lostHours
+          bonus: 'params.improved ? 4 : 0'
+      - id: found
+        kind: changes
+        when: "steps.check.result == 'success'"
+        changes: [{ type: set, field: env.lostHours, value: 0 }]
+      - id: result
+        kind: outcome
+        result: "steps.check.result == 'success' ? 'right-way' : 'random-way'"
+
+  # Siege Engines (Table 13-8): a heavy or light catapult, a ballista, a ram.
+  - id: siege-fire
+    tags: [combat, attack]
+    params:
+      engine:
+        {
+          type: enum,
+          values: [heavy-catapult, light-catapult, ballista, ram],
+          default: heavy-catapult,
+        }
+      # The target's AC (a ballista, a ram); a catapult aims at a square (DC 15).
+      ac: { type: integer, default: 10 }
+      increments: { type: integer, default: 0, min: 0, max: 10 }
+      outOfSight: { type: boolean, default: false }
+      # Earlier misses: seen (+2 each, at most +10) or reported (+1 each, at most +5).
+      misses: { type: integer, default: 0, min: 0 }
+      seen: { type: boolean, default: true }
+      # The ram's helpers' Strength modifiers.
+      helpers: { type: integer, default: 0 }
+      masterwork: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, miss]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              catapult: "params.engine in ['heavy-catapult', 'light-catapult']"
+              dc: "params.engine in ['heavy-catapult', 'light-catapult'] ? 15 : params.ac"
+      - id: check
+        kind: roll
+        tags: [d20, { formula: "params.engine == 'ram' ? 'attack.melee' : 'attack.ranged'" }]
+        parts:
+          - dice: 1d20
+          - value: >-
+              flags.catapult ? combat.bab + abilities.int.mod
+                : params.engine == 'ballista' ? attack.ranged - (size.index == 3 ? 6 : size.index == 4 ? 4 : 0)
+                : attack.melee - 4
+          - { value: -2 * params.increments, when: params.increments > 0 }
+          - { value: -6, when: params.outOfSight && flags.catapult }
+          - value: 'params.seen ? min(10, 2 * params.misses) : min(5, params.misses)'
+            when: flags.catapult && params.misses > 0
+          - { value: env.siegePenalty, when: env.siegePenalty != 0 && params.engine != 'ram' }
+          - { value: 1, when: params.masterwork }
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: landed
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              hit: >-
+                params.engine == 'ballista' && steps.check.faces[0] >= 19 ? steps.check.total >= flags.dc
+                  : steps.check.faces[0] != 1 && (steps.check.faces[0] == 20 || steps.check.total >= flags.dc)
+      - id: damage
+        kind: roll
+        when: flags.hit
+        tags: [damage]
+        parts:
+          - dice: >-
+              params.engine == 'heavy-catapult' ? 6d6 : params.engine == 'light-catapult' ? 4d6
+                : params.engine == 'ballista' ? 3d8 : 3d6
+          - { value: params.helpers, when: "params.engine == 'ram' && params.helpers != 0" }
+      - id: result
+        kind: outcome
+        result: "flags.hit ? 'hit' : 'miss'"
+        data:
+          total: steps.check.total
+          damage: 'has(steps.damage) ? steps.damage.total : 0'
+          # A catapult's stone: DC 15 Reflex for half in the square; a miss lands 1d4 squares an
+          # increment away (1d8 for the direction).
+          reflexDc: 'flags.catapult ? 15 : 0'
+          threat: "params.engine == 'ballista' && steps.check.faces[0] >= 19"
+
+  # Evasion and Pursuit: equal speeds, an opposed Dexterity check over a few rounds (a long
+  # chase overland: Constitution).
+  - id: pursuit
+    tags: [check]
+    params:
+      role: { type: enum, values: [fleeing, chasing], default: fleeing }
+      long: { type: boolean, default: false }
+      opponent: { type: integer, default: 0 }
+    results: [escaped, caught]
+    steps:
+      - id: mine
+        kind: roll
+        tags: [d20, check]
+        parts:
+          - dice: 1d20
+          - field: "params.long ? 'abilities.con.mod' : 'abilities.dex.mod'"
+      - id: theirs
+        kind: roll
+        parts: [{ dice: 1d20 }, { value: params.opponent, when: params.opponent != 0 }]
+      - id: result
+        kind: outcome
+        result: >-
+          (steps.mine.total > steps.theirs.total) == (params.role == 'fleeing') ? 'escaped' : 'caught'
+        data: { total: steps.mine.total, opponent: steps.theirs.total }

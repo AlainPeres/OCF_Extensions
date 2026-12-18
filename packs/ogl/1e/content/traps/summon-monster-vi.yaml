@@ -1,0 +1,9 @@
+id: traps.summon-monster-vi
+type: trap
+fields:
+  cr: 7
+  kind: 'magic'
+  perceptionDc: 31
+  disableDc: 31
+  trigger: 'proximity'
+  reset: 'none'

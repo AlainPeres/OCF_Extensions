@@ -1,0 +1,34 @@
+# The chapter 13 sample traps, written by scripts/extensions/ogl-1e/traps-import.mjs.
+traps.arrow.name: Arrow trap
+traps.pit.name: Pit trap
+traps.poisoned-dart.name: Poisoned dart trap
+traps.swinging-axe.name: Swinging axe trap
+traps.burning-hands.name: Burning hands trap
+traps.javelin.name: Javelin trap
+traps.spiked-pit.name: Spiked pit trap
+traps.acid-arrow.name: Acid arrow trap
+traps.camouflaged-pit.name: Camouflaged pit trap
+traps.electricity-arc.name: Electricity arc trap
+traps.wall-scythe.name: Wall scythe trap
+traps.falling-block.name: Falling block trap
+traps.fireball.name: Fireball trap
+traps.flame-strike.name: Flame strike trap
+traps.wyvern-arrow.name: Wyvern arrow trap
+traps.frost-fangs.name: Frost fangs trap
+traps.summon-monster-vi.name: Summon monster VI trap
+traps.camouflaged-spiked-pit.name: Camouflaged spiked pit trap
+traps.insanity-mist.name: Insanity mist trap
+traps.hail-of-arrows.name: Hail of arrows trap
+traps.shocking-floor.name: Shocking floor trap
+traps.chamber-of-blades.name: Chamber of blades trap
+traps.energy-drain.name: Energy drain trap
+traps.cone-of-cold.name: Cone of cold trap
+traps.poisoned-pit.name: Poisoned pit trap
+traps.maximized-fireball.name: Maximized fireball trap
+traps.harm.name: Harm trap
+traps.crushing-stone.name: Crushing stone trap
+traps.empowered-disintegrate.name: Empowered disintegrate trap
+traps.lightning-bolt-gallery.name: Lightning bolt gallery trap
+traps.deadly-spear.name: Deadly spear trap
+traps.meteor-swarm.name: Meteor swarm trap
+traps.destruction.name: Destruction trap

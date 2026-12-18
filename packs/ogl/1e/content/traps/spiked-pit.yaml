@@ -1,0 +1,18 @@
+id: traps.spiked-pit
+type: trap
+fields:
+  cr: 2
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  avoidSave: 'ref'
+  avoidDc: 20
+  hasFall: true
+  fall: '1d6'
+  hasAttack: true
+  attack: 10
+  hitDamage: true
+  damage: '1d4+2'
+  hitsDie: 4

@@ -1,0 +1,14 @@
+id: traps.fireball
+type: trap
+fields:
+  cr: 5
+  kind: 'magic'
+  perceptionDc: 28
+  disableDc: 28
+  trigger: 'proximity'
+  reset: 'none'
+  saveFor: 'ref'
+  saveDc: 14
+  hasEffect: true
+  effect: '6d6'
+  energy: 'fire'

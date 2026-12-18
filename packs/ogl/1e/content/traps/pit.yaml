@@ -1,0 +1,13 @@
+id: traps.pit
+type: trap
+fields:
+  cr: 1
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  avoidSave: 'ref'
+  avoidDc: 20
+  hasFall: true
+  fall: '1d6'

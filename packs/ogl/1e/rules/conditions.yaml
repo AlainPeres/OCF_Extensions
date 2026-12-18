@@ -77,7 +77,23 @@ fields:
   # −5 hit points, one level less for spellcasting. As many as the Hit Dice: dead.
   negative.temporary: { type: integer, input: true, default: 0, min: 0 }
   negative.permanent: { type: integer, input: true, default: 0, min: 0 }
-  negative.total: { type: integer, formula: 'negative.temporary + negative.permanent' }
+  # An intelligent item of another alignment held: one negative level each (never a level lost).
+  negative.items:
+    type: integer
+    formula: >-
+      countCopies(copy.type == 'magicItem' && copy.equipped && copy.state.intelligent
+        && !(copy.state.itemAlignment == identity.alignment
+          || (copy.state.itemAlignment == 'chaotic-neutral'
+            && identity.alignment in ['chaotic-good', 'chaotic-neutral', 'chaotic-evil'])
+          || (copy.state.itemAlignment == 'neutral-evil'
+            && identity.alignment in ['lawful-evil', 'neutral-evil', 'chaotic-evil'])
+          || (copy.state.itemAlignment == 'lawful-neutral'
+            && identity.alignment in ['lawful-good', 'lawful-neutral', 'lawful-evil'])
+          || (copy.state.itemAlignment == 'neutral-good'
+            && identity.alignment in ['lawful-good', 'neutral-good', 'chaotic-good'])))
+  negative.total:
+    type: integer
+    formula: 'negative.temporary + negative.permanent + negative.items'
 
   # Temporary hit points: lost first; the higher of two, they don't stack.
   hp.temporary: { type: integer, input: true, default: 0, min: 0 }

@@ -48,7 +48,7 @@ the creatures:
   classes (with the bonus spells of the ability and the cleric's domain slot), the spells known of
   the sorcerer and bard, the wizard's spellbook; preparing and casting (save DC, caster level,
   arcane spell failure), rest;
-- 259 magic items with their slot, price and text, the common ones' numbers (ring of
+- 299 magic items with their slot, price and text, the common ones' numbers (ring of
   protection, cloak of resistance, amulet of natural armor, bracers of armor, belts and
   headbands, skill items), one item a body slot; masterwork and magic weapons and armor
   (enhancement +1 to +5); potions, scrolls and wands of a spell;
@@ -61,9 +61,12 @@ the creatures:
   hit points; each gives the book's AC, saves, initiative, base attack, CMB and CMD;
 - creation, guided and random (`create-character`, `create-random-character`), with a starting
   kit per class, and level-up;
+- the hazards: 33 sample traps (`spring-trap`) and trap design, cave-ins, slimes and molds,
+  altitude, forest fires, wind and weather, getting lost, siege engines, pursuit; mounted combat
+  (Ride, the lance's charge); the gamemaster's tables (encounters, treasure, wealth, NPC gear,
+  cost of living); random height and weight; cursed items, artifacts and intelligent items;
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
-Not yet modelled: the spells' effects, metamagic, more than one casting class a character, the
-powers of domains, bloodlines and schools, animal companions and familiars, flurry of blows,
-magic weapon and armor special abilities, special materials, conditions; the creatures'
-special abilities and spells (their text only), templates and monster advancement.
+Not yet modelled: more than one casting class a character, the powers of domains, bloodlines and
+schools, animal companions, flurry of blows, a cursed item's or an artifact's effects; the
+creatures' special abilities and spells (their text only), templates and monster advancement.

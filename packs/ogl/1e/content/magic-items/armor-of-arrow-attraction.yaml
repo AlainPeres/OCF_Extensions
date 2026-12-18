@@ -1,0 +1,11 @@
+id: magic-items.armor-of-arrow-attraction
+type: magicItem
+tags:
+  - armor
+fields:
+  category: armor
+  slot: body
+  price: 0
+  weight: 50
+  casterLevel: 16
+  cursed: true

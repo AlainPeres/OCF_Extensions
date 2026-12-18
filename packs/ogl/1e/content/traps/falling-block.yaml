@@ -1,0 +1,13 @@
+id: traps.falling-block
+type: trap
+fields:
+  cr: 5
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  hasAttack: true
+  attack: 15
+  hitDamage: true
+  damage: '6d6'

@@ -1,0 +1,14 @@
+id: traps.burning-hands
+type: trap
+fields:
+  cr: 2
+  kind: 'magic'
+  perceptionDc: 26
+  disableDc: 26
+  trigger: 'proximity'
+  reset: 'automatic'
+  saveFor: 'ref'
+  saveDc: 11
+  hasEffect: true
+  effect: '2d4'
+  energy: 'fire'

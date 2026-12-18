@@ -1,0 +1,16 @@
+id: traps.shocking-floor
+type: trap
+fields:
+  cr: 9
+  kind: 'magic'
+  perceptionDc: 26
+  disableDc: 26
+  trigger: 'proximity'
+  reset: 'none'
+  hasAttack: true
+  attack: 9
+  hitDamage: true
+  damage: '4d6'
+  touch: true
+  energy: 'electricity'
+  rounds: 6

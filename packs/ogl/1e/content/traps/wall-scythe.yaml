@@ -1,0 +1,13 @@
+id: traps.wall-scythe
+type: trap
+fields:
+  cr: 4
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'location'
+  reset: 'automatic'
+  hasAttack: true
+  attack: 20
+  hitDamage: true
+  damage: '2d4+6'

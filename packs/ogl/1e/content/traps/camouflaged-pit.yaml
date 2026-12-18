@@ -1,0 +1,13 @@
+id: traps.camouflaged-pit
+type: trap
+fields:
+  cr: 3
+  kind: 'mechanical'
+  perceptionDc: 25
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  avoidSave: 'ref'
+  avoidDc: 20
+  hasFall: true
+  fall: '3d6'

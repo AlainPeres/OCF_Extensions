@@ -1,0 +1,15 @@
+id: traps.destruction
+type: trap
+fields:
+  cr: 20
+  kind: 'magic'
+  perceptionDc: 34
+  disableDc: 34
+  trigger: 'proximity'
+  reset: 'none'
+  saveFor: 'fort'
+  saveDc: 23
+  saveMode: 'reduces'
+  hasEffect: true
+  fixed: 190
+  reduced: '10d6'

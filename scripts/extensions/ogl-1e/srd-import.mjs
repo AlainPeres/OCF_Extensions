@@ -3265,6 +3265,11 @@ const magicItems = [];
   const weaponsAt = mark(/^# \*\*Weapons\*\*/);
   const potionsAt = mark(/^# \*\*Potions\*\*/);
   const wondrousAt = mark(/<mark>Amulet of Mighty Fists<\/mark>/);
+  // The specific cursed items, then the minor and major artifacts: no price (an artifact can't
+  // be bought; a cursed item is found, or comes of a failed creation).
+  const cursedAt = mark(/Specific Cursed Items/);
+  const minorAt = mark(/^# \*\*Minor Artifacts\*\*/);
+  const majorAt = mark(/^# \*\*Major Artifacts\*\*/);
   const heads = [];
   for (let i = 0; i < itemLines.length; i++) {
     const m = /^#+ \*\*<mark>(.+?)<\/mark>\*\*\s*$/.exec(itemLines[i].trim());
@@ -3282,12 +3287,13 @@ const magicItems = [];
         new RegExp(`\\*\\*${label}\\*\\*\\s*([^*]*?)\\s*(?=\\*\\*[A-Z]|$)`).exec(head)?.[1] ?? '',
       ).replace(/;$/, '');
     const price = field('Price');
-    if (!price) return;
+    const special = i > cursedAt;
+    if (!price && !special) return;
     const id = `magic-items.${slug(name)}`;
     if (magicItems.some((x) => x.id === id)) return;
     const slotText = field('Slot').toLowerCase();
     const slot = SLOTS.find((s) => slotText.startsWith(s)) ?? 'none';
-    const category =
+    let category =
       i < shieldsAt
         ? 'armor'
         : i < weaponsAt
@@ -3303,6 +3309,18 @@ const magicItems = [];
                   : i >= wondrousAt
                     ? 'wondrous'
                     : 'wondrous';
+    if (special)
+      category = name.startsWith('Ring of')
+        ? 'ring'
+        : name.startsWith('Rod of')
+          ? 'rod'
+          : name.startsWith('Staff of')
+            ? 'staff'
+            : /Armor|Plate/.test(name) && slot === 'body'
+              ? 'armor'
+              : /Spear|Sword|Axe|Mace|Arrow|Blade/.test(name)
+                ? 'weapon'
+                : 'wondrous';
     const priceGp = Number((/([\d,]+)\s*gp/.exec(price)?.[1] ?? '0').replace(/,/g, ''));
     const fields = {
       category,
@@ -3311,16 +3329,18 @@ const magicItems = [];
       weight: lbs(field('Weight')) ?? 0,
       casterLevel: Number(/(\d+)/.exec(field('CL'))?.[1] ?? 0),
     };
+    if (special && i < minorAt) fields.cursed = true;
+    if (i > minorAt) fields.artifact = i > majorAt ? 'major' : 'minor';
     // The description: what follows "Description" up to "Construction".
     const d = lines.findIndex((l) => /^\*\*Description\*\*$/.test(l));
-    const c = lines.findIndex((l) => /^\*\*Construction\*\*$/.test(l));
+    const c = lines.findIndex((l) => /^\*\*(Construction|Creation)\*\*$/.test(l));
     const body = lines
       .slice(d < 0 ? 0 : d + 1, c < 0 ? lines.length : c)
       .filter((l) => !/\*\*(Aura|CL|Slot|Price|Weight|Requirements|Cost)\*\*/.test(l));
     magicItems.push({ id, type: 'magicItem', tags: [category], fields });
     texts[`${id}.name`] = name;
     texts[`${id}.description`] = [
-      `**Aura** ${field('Aura')}; **CL** ${field('CL')}; **Slot** ${field('Slot')}; **Price** ${price}; **Weight** ${field('Weight')}`,
+      `**Aura** ${field('Aura')}; **CL** ${field('CL')}; **Slot** ${field('Slot')}; **Price** ${price || '—'}; **Weight** ${field('Weight')}`,
       body.map(clean).join('\n\n').slice(0, 2000),
     ]
       .join('\n\n')

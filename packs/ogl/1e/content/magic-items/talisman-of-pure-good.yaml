@@ -1,0 +1,11 @@
+id: magic-items.talisman-of-pure-good
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 18
+  artifact: minor

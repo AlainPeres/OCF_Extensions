@@ -1,0 +1,19 @@
+id: traps.poisoned-pit
+type: trap
+fields:
+  cr: 12
+  kind: 'mechanical'
+  perceptionDc: 25
+  disableDc: 20
+  trigger: 'location'
+  reset: 'manual'
+  avoidSave: 'ref'
+  avoidDc: 25
+  hasFall: true
+  fall: '5d6'
+  hasAttack: true
+  attack: 15
+  hitDamage: true
+  damage: '1d6+5'
+  hitsDie: 4
+  poison: 'afflictions.shadow-essence'

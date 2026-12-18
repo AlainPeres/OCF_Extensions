@@ -1,0 +1,13 @@
+id: traps.javelin
+type: trap
+fields:
+  cr: 2
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'location'
+  reset: 'none'
+  hasAttack: true
+  attack: 15
+  hitDamage: true
+  damage: '1d6+6'

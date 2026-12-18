@@ -1,0 +1,13 @@
+id: traps.arrow
+type: trap
+fields:
+  cr: 1
+  kind: 'mechanical'
+  perceptionDc: 20
+  disableDc: 20
+  trigger: 'touch'
+  reset: 'none'
+  hasAttack: true
+  attack: 15
+  hitDamage: true
+  damage: '1d8+1'

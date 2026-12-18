@@ -1,0 +1,11 @@
+id: magic-items.incense-of-obsession
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 0
+  casterLevel: 0
+  cursed: true

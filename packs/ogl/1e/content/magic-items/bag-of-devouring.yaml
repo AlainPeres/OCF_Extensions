@@ -1,0 +1,11 @@
+id: magic-items.bag-of-devouring
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 0
+  weight: 15
+  casterLevel: 17
+  cursed: true

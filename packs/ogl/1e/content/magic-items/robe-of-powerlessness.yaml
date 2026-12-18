@@ -1,0 +1,11 @@
+id: magic-items.robe-of-powerlessness
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: body
+  price: 0
+  weight: 1
+  casterLevel: 13
+  cursed: true

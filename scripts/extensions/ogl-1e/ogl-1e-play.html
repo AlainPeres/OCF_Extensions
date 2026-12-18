@@ -391,6 +391,7 @@
         );
       const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
       let state = null;
+      let mindOpen = null; // the magic item whose mind the gear table edits
       let DATA = { items: {}, features: {} };
       const history = [];
 
@@ -535,6 +536,8 @@
           ['abilities.knockedOut', 'Knocked out'],
           ['cond.fear', 'Afraid'],
           ['env.onFire', 'On fire'],
+          ['env.buried', 'Buried'],
+          ['mounted.riding', 'Mounted'],
           ['class.alignmentBroken', 'Alignment outside a class'],
           ['druid.metal', 'Druid in metal armor'],
           ...CONDITIONS.map((c) => [`condition.${c}`, cap(c)]),
@@ -970,6 +973,104 @@
             );
           }
         }
+        // A cursed item or an artifact: a badge. An intelligent item: its scores, senses,
+        // powers and purpose, its Ego, its price, and the conflict with its wielder.
+        const MIND = [
+          ['intelligent', 'bool', 'Intelligent'],
+          [
+            'itemAlignment',
+            [
+              'lawful-good',
+              'neutral-good',
+              'chaotic-good',
+              'lawful-neutral',
+              'neutral',
+              'chaotic-neutral',
+              'lawful-evil',
+              'neutral-evil',
+              'chaotic-evil',
+            ],
+            'Alignment',
+          ],
+          ['itemInt', 'num', 'Int'],
+          ['itemWis', 'num', 'Wis'],
+          ['itemCha', 'num', 'Cha'],
+          ['communication', ['empathy', 'speech', 'telepathy'], 'Communication'],
+          ['senses', [30, 60, 120], 'Senses (ft.)'],
+          ['darkvision', 'bool', 'Darkvision'],
+          ['blindsense', 'bool', 'Blindsense'],
+          ['readLanguages', 'bool', 'Read languages'],
+          ['readMagic', 'bool', 'Read magic'],
+          ['powersEgo', 'num', 'Powers: Ego'],
+          ['powersPrice', 'num', 'Powers: price'],
+          ['purpose', 'bool', 'Special purpose'],
+          ['dedicatedEgo', 'num', 'Dedicated power (Ego)'],
+          ['opposed', 'bool', 'Opposed to the wielder'],
+        ];
+        for (const c of list.filter((x) => local(x.typeId) === 'magicItem')) {
+          const it = item(c.item).fields;
+          const cell = $('gear')
+            .querySelector(`[data-desc="${CSS.escape(c.item)}"]`)
+            ?.closest('tr')?.firstElementChild;
+          if (!cell) continue;
+          const comp = Object.fromEntries((c.computed ?? []).map((x) => [x.key, x.value]));
+          const smart = String(stateOf(c, 'intelligent')) === 'true';
+          cell.insertAdjacentHTML(
+            'beforeend',
+            `${it.cursed ? ' <span class="badge bad">cursed</span>' : ''}${it.artifact && it.artifact !== 'none' ? ` <span class="badge">${esc(it.artifact)} artifact</span>` : ''}${smart ? ` <span class="badge">Ego ${esc(comp.ego ?? '')}${String(comp.clash) === 'true' ? ', clashes' : ''}</span>` : ''} <button class="small" data-mind="${esc(c.id)}">Mind…</button>${smart ? ` <button class="small" data-act="item-conflict" data-entry="${esc(c.id)}">Conflict</button>` : ''}`,
+          );
+          if (mindOpen !== c.id) continue;
+          const input = ([k, kind, label]) => {
+            const cur = stateOf(c, k);
+            const el =
+              kind === 'bool'
+                ? `<input type="checkbox" data-mindkey="${k}" ${String(cur) === 'true' ? 'checked' : ''}>`
+                : kind === 'num'
+                  ? `<input type="number" style="width:4.5em" data-mindkey="${k}" value="${esc(cur ?? '')}">`
+                  : `<select data-mindkey="${k}">${kind.map((x) => `<option ${String(cur) === String(x) ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+            return `<label class="inline">${esc(label)} ${el}</label>`;
+          };
+          cell
+            .closest('tr')
+            .insertAdjacentHTML(
+              'afterend',
+              `<tr><td colspan="3" data-mindof="${esc(c.id)}">${MIND.map(input).join(' ')} <span class="muted">price ${esc(comp.intelligencePrice ?? 0)} gp · ${esc(comp.languages ?? 0)} languages</span></td></tr>`,
+            );
+        }
+        $('gear')
+          .querySelectorAll('[data-mind]')
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                mindOpen = mindOpen === b.dataset.mind ? null : b.dataset.mind;
+                renderGear(v, f);
+              }),
+          );
+        $('gear')
+          .querySelectorAll('[data-mindof] [data-mindkey]')
+          .forEach(
+            (el) =>
+              (el.onchange = () => {
+                const key = el.dataset.mindkey;
+                const value =
+                  el.type === 'checkbox'
+                    ? el.checked
+                    : el.type === 'number' || key === 'senses'
+                      ? Math.trunc(Number(el.value) || 0)
+                      : el.value;
+                changes([
+                  {
+                    type: 'setState',
+                    entry: el.closest('[data-mindof]').dataset.mindof,
+                    key,
+                    value,
+                  },
+                ]);
+              }),
+          );
+        $('gear')
+          .querySelectorAll('[data-act="item-conflict"]')
+          .forEach((b) => (b.onclick = () => run('item-conflict', {}, b.dataset.entry)));
         $('gear')
           .querySelectorAll('[data-spellfor]')
           .forEach(
@@ -1108,13 +1209,36 @@
             `${esc(it.kind ?? '')} · DC ${esc(it.dc ?? '')}${it.cure ? ` · ${esc(stateOf(c, 'streak') ?? 0)}/${esc(it.cure)} saves` : ''}${it.times ? ` · ${esc(stateOf(c, 'times') ?? 0)}/${esc(it.times)}` : ''}`,
           );
         });
+        // The weather, the mount, the lifestyle: set here; their penalties shown.
+        const pick = (field, values) =>
+          `<select data-envset="${field}">${values.map((x) => `<option ${String(f[field]?.value) === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+        const tick = (field, label) =>
+          `<label class="inline"><input type="checkbox" data-envtick="${field}" ${String(f[field]?.value) === 'true' ? 'checked' : ''}> ${label}</label>`;
+        const pens = [
+          ['env.rangedPenalty', 'ranged'],
+          ['env.perceptionPenalty', 'Perception'],
+          ['env.flyPenalty', 'Fly'],
+          ['env.siegePenalty', 'siege'],
+        ]
+          .filter(([k]) => Number(f[k]?.value ?? 0) !== 0)
+          .map(([k, l]) => (Number(f[k].value) <= -99 ? `${l} impossible` : `${l} ${f[k].value}`));
+        if (String(f['env.rangedImpossible']?.value) === 'true') pens.unshift('no ranged attacks');
+        if (String(f['env.ice']?.value) === 'true') pens.push('Acrobatics −5');
+        const envBlock = `<h3>Weather, mount and lifestyle</h3><p>Wind ${pick('env.wind', ['light', 'moderate', 'strong', 'severe', 'windstorm', 'hurricane', 'tornado'])} Weather ${pick('env.weather', ['clear', 'rain', 'snow', 'heavy-snow', 'sleet', 'hail', 'fog', 'sandstorm', 'storm', 'powerful-storm'])} ${tick('env.ice', 'On ice')} ${tick('env.acclimated', 'Acclimated')} ${tick('env.buried', 'Buried')}${Number(f['env.lostHours']?.value ?? 0) ? ` <span class="muted">lost ${esc(f['env.lostHours'].value)} h</span>` : ''}</p>${pens.length ? `<p class="muted">${esc(pens.join(' · '))}</p>` : ''}<p>${tick('mounted.riding', 'Mounted')} ${tick('mounted.combatTrained', 'Combat-trained mount')} ${tick('mounted.militarySaddle', 'Military saddle')} ${tick('mounted.bareback', 'Bareback')}</p><p>Lifestyle ${pick('living.lifestyle', ['destitute', 'poor', 'average', 'wealthy', 'extravagant'])} <span class="muted">expected wealth ${esc(f['wealth.expected']?.value ?? 0)} gp</span></p>`;
         $('effects').innerHTML =
           conds +
           abil +
+          envBlock +
           (buffs.length ? `<h3>Spell effects</h3><table>${buffs.join('')}</table>` : '') +
           (ills.length
             ? `<h3>Poisons, diseases and curses</h3><table>${ills.join('')}</table>`
             : '');
+        $('effects')
+          .querySelectorAll('[data-envset]')
+          .forEach((el) => (el.onchange = () => setField(el.dataset.envset, el.value)));
+        $('effects')
+          .querySelectorAll('[data-envtick]')
+          .forEach((el) => (el.onchange = () => setField(el.dataset.envtick, el.checked)));
         $('effects')
           .querySelectorAll('[data-off]')
           .forEach(
@@ -1132,6 +1256,7 @@
         cover: ['none', 'partial', 'cover', 'improved'],
         concealment: ['none', 'concealment', 'total'],
         coverReflex: ['none', 'cover', 'improved'],
+        mountMoving: ['none', 'double', 'running'],
       };
       function situation() {
         const out = {};
