@@ -27,13 +27,14 @@ actions:
 
       # Abilities from 0, 2 points a rank, each up to the power level. The guided start
       # recommends two fifths of the power level in each (4 at level 10, 64 points); the random
-      # one spends two fifths of its points at random.
+      # one spends two fifths of its points at random. A sheet already over its points (edited
+      # before the start) gets a budget of 0, not a negative one no answer could meet.
       - id: abilities
         kind: allocate
         sheet: proposed
         tags: [creation.abilities]
         fields: { type: field, where: "'ability-base' in item.tags" }
-        budget: 'params.random ? floor(points.total * 2 / 5) : points.remaining'
+        budget: 'params.random ? floor(points.total * 2 / 5) : max(0, points.remaining)'
         spend: upTo
         cost: 2 * amount
         limit: max(0, power.level - field.value)
@@ -47,7 +48,7 @@ actions:
         sheet: proposed
         tags: [creation.defenses]
         fields: { type: field, where: "'defense-ranks' in item.tags" }
-        budget: 'params.random ? floor(points.total * 3 / 20) : points.remaining'
+        budget: 'params.random ? floor(points.total * 3 / 20) : max(0, points.remaining)'
         spend: upTo
         limit: >-
           max(0, field.id == @defenses.dodge.ranks ? 2 * power.level - defenses.dodge - defenses.toughness
@@ -63,7 +64,7 @@ actions:
         sheet: proposed
         tags: [creation.skills]
         fields: { type: field, where: "'skill-ranks' in item.tags" }
-        budget: '(params.random ? floor(points.total / 5) : points.remaining) * 2 + skills.ranks % 2'
+        budget: '(params.random ? floor(points.total / 5) : max(0, points.remaining)) * 2 + skills.ranks % 2'
         spend: upTo
         limit: max(0, 10 - field.value)
         random: params.random

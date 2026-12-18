@@ -1135,11 +1135,21 @@ export function serve(
         if (!S.paused) return send(res, 400, { error: 'nothing is paused' });
         const L = loadPack(S.pack);
         if (b.auto) S.policy = {};
-        return send(
-          res,
-          200,
-          settle(b.sid, continueAction(L.ruleset, S.paused, b.answer, S.policy)),
-        );
+        const next: Any = continueAction(L.ruleset, S.paused, b.answer, S.policy);
+        // An answer that doesn't fit (over a budget, past a limit) leaves the pause as it was:
+        // the player answers again, with the engine's reason, and the action isn't lost.
+        if (next.ok === false && next.errors?.every((e: Any) => e.code === 'answer-mismatch'))
+          return send(
+            res,
+            200,
+            view(b.sid, {
+              error: `${errorText(L, next.errors)} (${next.errors
+                .map((e: Any) => e.data?.reason)
+                .filter(Boolean)
+                .join('; ')})`,
+            }),
+          );
+        return send(res, 200, settle(b.sid, next));
       }
       if (p === '/api/cancel') {
         session(b.sid).paused = undefined;
