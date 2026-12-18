@@ -2342,6 +2342,34 @@ its own sheet pages; and the bestiary, its creatures computed by the same rules 
 - `advancement.yaml` (more): `award-experience`, the XP of a CR shared by the party.
   `class-features.yaml` (more): rest also heals a point of ability damage each and ends fatigue.
   Their English text is in `i18n/en/rules.yaml`.
+- **`hazards.yaml`**: the `trap` type and the 33 sample traps of chapter 13 (written by
+  `scripts/extensions/ogl-1e/traps-import.mjs`, the SRD's two-column blocks read into a table):
+  `spring-trap` (a save that avoids a pit, its fall, up to four attacks or spikes against AC or
+  touch AC, a save for half, that negates or that reduces the damage, empowered, its energy, its
+  poison contracted, its negative levels); `design-trap` (Tables 13-3 and 13-4: the CR from the
+  DCs, the attack and the damage rounded to 10, ×2 for several targets and × rounds; a magic
+  trap's 1 + its spell level or its damage; the cost and the Craft (traps) DC). Cave-ins and
+  avalanches (`buried-zone`, `buried-minute`, `dig-out`), brown mold, green slime and yellow mold
+  (`dungeon-growth`), altitude (`altitude`, acclimated or not), forest fires (`forest-fire`); the
+  wind and the weather (`env.wind`, `env.weather`, `env.ice`): ranged attacks, Perception, Fly
+  and Acrobatics penalties, `wind-force` (checked or blown away), `storm-damage` (sandstorm,
+  duststorm, lightning, tornado); getting lost (`navigate`, `recognize-lost`, `set-course`), the
+  siege engines (`siege-fire`: catapults against DC 15 with the earlier misses, the ballista, the
+  ram), evasion and pursuit (`pursuit`). Their English text is in `i18n/en/hazards.yaml`.
+- **`mounted.yaml`**: mounted (combat-trained, military saddle, bareback), the mount's double
+  move or run (−4 or −8 to ranged attacks, a situational choice), the lance's double damage on a
+  mounted charge (`weapon-attack`), `ride-check` (the Ride tasks and their DCs; a failed soft fall
+  1d6 and prone), `dropped-unconscious` (50 %, 75 % in a military saddle, to stay in the saddle).
+- **`gamemastering.yaml`**: `design-encounter` (APL, the CR by difficulty, the XP budget, a group's
+  CR), `encounter-treasure` (Table 12-5, ×3 for NPCs), the expected wealth by level
+  (`wealth.expected`), `npc-gear` (Table 15-4), the cost of living (`living.lifestyle`,
+  `pay-living`, the first bracket the character affords), `height-weight` (Table 7-3, during
+  creation).
+- `magic-items.yaml` (more): the specific cursed items and the artifacts (minor and major) as
+  magic items (`cursed`, `artifact`); intelligent items (alignment, Int, Wis and Cha, communication,
+  senses, powers, special purpose and dedicated power): their Ego, their price, their languages,
+  `item-conflict` (a Will save against the Ego), and a negative level for a wielder whose
+  alignment clashes (`negative.items`).
 
 ### Content (`content/`)
 
@@ -2448,7 +2476,7 @@ A prestige class can be taken at level-up whatever its requirements: one not met
 issue on the sheet. The mystic theurge advances the one casting class tracked. No
 creation start offers a prestige class, and the random one no NPC class either. The magic weapon
 and armor special abilities (flaming, keen…) and the special materials apply their numbers;
-intelligent items and the random treasure tables are left out.
+the random treasure tables are left out.
 
 ### Lots
 
@@ -2463,6 +2491,9 @@ intelligent items and the random treasure tables are left out.
    (done).
 9. The numeric rules left: conditions, spell effects, afflictions, metamagic and schools, item
    creation, the environment, experience (done).
+10. Traps, natural hazards, weather, getting lost, siege engines, pursuit, mounted combat, the
+    gamemaster's tables, random height and weight, cursed items, artifacts and intelligent items
+    (done).
 
 ### Not yet modelled
 
@@ -2476,8 +2507,13 @@ intelligent items and the random treasure tables are left out.
 - The conditional bonuses of spell effects (against fear, against evil), protection from evil.
 - A universalist still picks opposition schools (they count for nothing).
 - A metamagic spell's name ends with a space.
-- Left to the game master: a change of alignment, the weather, the treasure tables, movement on
-  the grid, a cursed item's effects.
+- A cursed item's and an artifact's effects (text); an intelligent item's powers (their Ego and
+  price are entered, not chosen from the tables).
+- A trap's onset delay, a magic trap's summoned monster, the meteor swarm's other meteors; a
+  harm trap can still bring a character below 1 hit point.
+- Beyond 20th level: the SRD gives guidelines only.
+- Left to the game master: a change of alignment, the treasure tables' rolls, movement on the
+  grid, the weather's rolls, the chase's terrain.
 
 ## The first edition fantasy sheet
 
@@ -2528,14 +2564,18 @@ characters of `examples/characters/` that use `ogl-1e` and saves to `extensions/
     steps), Drop; a potion's, scroll's or wand's spell picked from the list it allows; the load;
     Acquire an item or a magic item (paid from the gold, or found); a shield bash or spikes
     with Attack while their armor is worn; the possessions as free text (a box under the
-    equipment, saved as typed);
-  - the situational modifiers of an attack (flanking, cover…) above the weapons, sent with the
-    roll; the options flurry of blows and against an aligned foe;
+    equipment, saved as typed); a cursed item's or artifact's badge, Mind… (an intelligent item's
+    scores, communication, senses, powers and purpose; its Ego and price) and Conflict;
+  - the situational modifiers of an attack (flanking, cover, the mount moving…) above the weapons,
+    sent with the roll; the options flurry of blows and against an aligned foe;
   - Conditions and effects: the conditions on (End), the ability damage, drain and penalties, the
     spell effects with their rounds left, the afflictions with their DC, saves and times (Its
-    frequency comes round, Cured);
+    frequency comes round, Cured); the wind, the weather, ice, acclimated and buried, with the
+    penalties they give; mounted (combat-trained, military saddle, bareback); the lifestyle and
+    the expected wealth;
   - Rules: every action of the new rules in groups (conditions, afflictions, spell effects,
-    environment, crafting…), each a form from its parameters;
+    environment, gamemaster, crafting…), each a form from its parameters (a trap picked from the
+    list in a pause);
   - spells: Metamagic… (prepare or cast with the feats held), Spontaneous… (a cleric's cure or
     inflict), Identify;
   - the pauses (a feat or spell to pick at level-up…), the log of rolls and their outcome, the
@@ -2548,7 +2588,10 @@ The pages were driven in a headless Edge (its DevTools protocol): loading, attac
 checks, resources, magic items, a wand's spell, a wizard's spells prepared and cast, the starts,
 a creature picked and played (the owlbear: the book's numbers, its claw at +8), without a script
 error; then bless and aid received, a condition set and run down, a fall, a poison contracted and
-its tick, an attack flanking (+2), experience awarded. The metamagic and spontaneous buttons were
+its tick, an attack flanking (+2), experience awarded; a severe wind (ranged, Perception and
+Fly −4), mounted, an intelligent sword (Ego 14, its Charisma raised: 16) in conflict with a
+chaotic good wielder (a negative level), a fireball trap picked and sprung, a catapult, an
+encounter designed, a month's living paid. The metamagic and spontaneous buttons were
 tested in the engine only: no example character holds spells.
 
 ## The open superhero pack (`packs/ogl/supers`)
