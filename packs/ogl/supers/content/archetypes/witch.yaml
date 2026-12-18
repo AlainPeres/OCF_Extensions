@@ -186,5 +186,6 @@ fields:
   gearPoints: []
   gearProtection: []
   gearRank: []
+  gearMultiattack: []
   points: 106
   adjustment: 0

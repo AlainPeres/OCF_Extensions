@@ -23,6 +23,10 @@ archetypes.warrior.name: Warrior
 archetypes.warrior-strong.name: Warrior (Strong)
 archetypes.warrior-weapon.name: Warrior (Weapon)
 archetypes.weapon-master.name: Weapon Master
+archetypes.weapon-master-bow.name: Weapon Master (Bow)
+archetypes.weapon-master-gun.name: Weapon Master (Gun)
+archetypes.weapon-master-sword.name: Weapon Master (Sword)
+archetypes.weapon-master-motorcycle.name: Weapon Master (Motorcycle)
 archetypes.giant-robot.name: Giant Robot
 archetypes.robot.name: Robot
 archetypes.zombie.name: Zombie

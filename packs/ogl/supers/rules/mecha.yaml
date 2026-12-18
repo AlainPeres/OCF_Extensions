@@ -42,6 +42,9 @@ contentTypes:
       modifier: { type: enum, values: [none, minion], default: none }
       damage: { type: integer, default: 0, min: 0 }
       staggered: { type: boolean, default: false }
+      # Dazed (Mecha Stress and Damage: damage like a character's), until the end of its next
+      # turn: a free action and one standard action.
+      dazed: { type: boolean, default: false }
       disabled: { type: boolean, default: false }
       destroyed: { type: boolean, default: false }
       # Stress (extra effort): 1 impaired (−2 to its checks), 2 disabled (−5, −1 speed rank), 3
@@ -68,6 +71,7 @@ contentTypes:
       - use: mecha-effort
       - use: object-damage
       - use: repair
+      - use: mecha-turn-end
 
 actions:
   # Piloting (Mecha in Action): the pilot's skill ranks with the mecha's ability — Vehicles with
@@ -180,6 +184,19 @@ actions:
 
   # Extra effort (Mecha Stress and Damage): a mecha has no fatigue; each use stresses it a step
   # further (impaired, disabled, immobilized) until it is repaired.
+  # The end of the mecha's turn after it was dazed: no longer dazed.
+  - id: mecha-turn-end
+    tags: [mecha]
+    available: self.dazed
+    results: [done]
+    steps:
+      - id: clear
+        kind: changes
+        changes: [{ type: setState, entry: self, key: dazed, value: false }]
+      - id: result
+        kind: outcome
+        result: "'done'"
+
   - id: mecha-effort
     tags: [mecha]
     available: '!self.destroyed && !self.disabled && self.strain < 3'

@@ -58,11 +58,15 @@ contentTypes:
       gearPoints: { type: list, of: integer, default: [] }
       gearProtection: { type: list, of: integer, default: [] }
       gearRank: { type: list, of: integer, default: [] }
+      gearMultiattack: { type: list, of: integer, default: [] }
 
 fields:
   # Points the sheet doesn't count but the hero's build does (a ready-made character's
   # `adjustment`, or the player's own): added to the points spent.
   points.adjustment: { type: integer, input: true, default: 0 }
+  # The book's blocks price some arrays as a whole (an Alternate Effect above its primary as the
+  # pack counts it): a ready-made start turns the Alternate Effect check off.
+  limits.checkAlternates: { type: boolean, input: true, default: true }
 
 constraints:
   # One archetype at most.
@@ -95,6 +99,7 @@ actions:
           - { type: set, field: power.level, value: steps.archetype.item.level }
           - { type: set, field: points.starting, value: steps.archetype.item.points }
           - { type: set, field: points.adjustment, value: steps.archetype.item.adjustment }
+          - { type: set, field: limits.checkAlternates, value: false }
           - type: set
             forEach: "['str', 'sta', 'agl', 'dex', 'fgt', 'int', 'awe', 'pre']"
             field: { formula: "'abilities.' + x + '.base'" }
@@ -306,6 +311,12 @@ actions:
             entry: { formula: x }
             key: deviceRank
             value: 'steps.archetype.item.gearRank[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: 'size(steps.archetype.item.gearMultiattack) > i && steps.archetype.item.gearMultiattack[i] != 0'
+            entry: { formula: x }
+            key: deviceMultiattack
+            value: true
       - id: result
         kind: outcome
         result: "'created'"

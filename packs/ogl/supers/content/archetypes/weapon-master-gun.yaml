@@ -1,0 +1,133 @@
+id: archetypes.weapon-master-gun
+type: archetype
+fields:
+  category: archetype
+  level: 10
+  abilities:
+    - 3
+    - 2
+    - 5
+    - 5
+    - 7
+    - 0
+    - 1
+    - 2
+  absent: []
+  defenses:
+    - 7
+    - 7
+    - 6
+    - 8
+  skills:
+    - 8
+    - 8
+    - 6
+    - 8
+    - 8
+    - 0
+    - 6
+    - 6
+    - 8
+    - 0
+    - 8
+    - 6
+    - 8
+    - 0
+    - 0
+    - 4
+  closeCombat: Weapon
+  rangedCombat: Weapon
+  expertise: Weapons
+  advantages:
+    - advantages.defensive-roll
+    - advantages.equipment
+    - advantages.evasion
+    - advantages.improved-critical
+    - advantages.accurate-attack
+    - advantages.agile-feint
+    - advantages.assessment
+    - advantages.connected
+    - advantages.contacts
+    - advantages.defensive-attack
+  advantageRanks:
+    - 4
+    - 5
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  advantageSpecialties:
+    - ''
+    - ''
+    - ''
+    - Weapon
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  powers:
+    - effects.deflect
+    - effects.affliction
+  powerRanks:
+    - 7
+    - 7
+  powerCost:
+    - 1
+    - 1
+  powerExtras:
+    - 0
+    - 0
+  powerFlaws:
+    - 0
+    - 0
+  powerFlat:
+    - 0
+    - 0
+  powerActive:
+    - 1
+    - 1
+  powerNames:
+    - Blocking
+    - Crippling Strike
+  powerArrays:
+    - ''
+    - ''
+  powerTraits:
+    - ''
+    - ''
+  powerStrength:
+    - 0
+    - 0
+  modifierPowers:
+    - 0
+    - 1
+  modifiers:
+    - modifiers.removable
+    - modifiers.removable
+  modifierRanks:
+    - 2
+    - 2
+  gear:
+    - gear.custom-ranged-weapon
+  gearSizeSteps:
+    - 0
+  gearToughness:
+    - 0
+  gearNames:
+    - Gun
+  gearPoints:
+    - 15
+  gearProtection:
+    - 0
+  gearRank:
+    - 5
+  gearMultiattack:
+    - 1
+  points: 150
+  adjustment: 3

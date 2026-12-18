@@ -138,5 +138,13 @@ fields:
     - 0
     - 0
     - 0
+  gearMultiattack:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
   points: 89
   adjustment: 0

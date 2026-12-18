@@ -115,17 +115,27 @@ fields:
     - 2
   gear:
     - gear.custom-melee-weapon
+    - gear.custom-thrown-weapon
   gearSizeSteps:
+    - 0
     - 0
   gearToughness:
     - 0
+    - 0
   gearNames:
     - Daggers
+    - Daggers (thrown)
   gearPoints:
     - 15
+    - 0
   gearProtection:
+    - 0
     - 0
   gearRank:
     - 2
+    - 2
+  gearMultiattack:
+    - 1
+    - 1
   points: 150
   adjustment: 3

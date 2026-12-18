@@ -528,8 +528,18 @@ const BLOCKS: Block[] = [
     id: 'weapon-master',
     name: 'Weapon Master',
     cat: 'archetype',
-    // Its weapon (15 points), daggers: Strength-based Damage 2, Multiattack 5, thrown (Ranged 5).
-    gear: [{ id: 'gear.custom-melee-weapon', name: 'Daggers', points: 15, rank: 2 }],
+    // Its weapon (15 points), daggers: Strength-based Damage 2, Multiattack 5, thrown (Ranged 5:
+    // a second copy, its points in the first's).
+    gear: [
+      { id: 'gear.custom-melee-weapon', name: 'Daggers', points: 15, rank: 2, multi: true },
+      {
+        id: 'gear.custom-thrown-weapon',
+        name: 'Daggers (thrown)',
+        points: 0,
+        rank: 2,
+        multi: true,
+      },
+    ],
     level: 10,
     points: 150,
     ab: { str: 3, agl: 5, fgt: 7, awe: 1, sta: 2, dex: 5, int: 0, pre: 2 },
@@ -1320,6 +1330,19 @@ variant('crime-fighter', 'crime-fighter-vehicle', 'Crime Fighter (Vehicle)', (b)
   b.adv = [['defensive-roll', 3], ['equipment', 8], ['uncanny-dodge']];
   b.gear = [...(b.gear ?? []), 'vehicles.car'];
 });
+// Weapon Master: its other weapons (15 points each), or a motorcycle (10).
+variant('weapon-master', 'weapon-master-bow', 'Weapon Master (Bow)', (b) => {
+  b.gear = [{ id: 'gear.custom-ranged-weapon', name: 'Bow', points: 15, rank: 5, multi: true }];
+});
+variant('weapon-master', 'weapon-master-gun', 'Weapon Master (Gun)', (b) => {
+  b.gear = [{ id: 'gear.custom-ranged-weapon', name: 'Gun', points: 15, rank: 5, multi: true }];
+});
+variant('weapon-master', 'weapon-master-sword', 'Weapon Master (Sword)', (b) => {
+  b.gear = [{ id: 'gear.custom-melee-weapon', name: 'Sword', points: 15, rank: 2, multi: true }];
+});
+variant('weapon-master', 'weapon-master-motorcycle', 'Weapon Master (Motorcycle)', (b) => {
+  b.gear = ['vehicles.motorcycle'];
+});
 // Psychic: Mind Control, Affliction 5 (Will; Dazed, Compelled, Controlled), Cumulative (an
 // extra), Perception range, for the Telepathic Illusion.
 variant('psychic', 'psychic-mind-control', 'Psychic (Mind Control)', (b) =>
@@ -1395,12 +1418,20 @@ function lists(b: Block, abilities: number[], defenses: number[], skills: number
     gearPoints: (b.gear ?? []).map((g) => (isDevice(g) ? g.points : 0)),
     gearProtection: (b.gear ?? []).map((g) => (isDevice(g) ? (g.protection ?? 0) : 0)),
     gearRank: (b.gear ?? []).map((g) => (isDevice(g) ? (g.rank ?? 0) : 0)),
+    gearMultiattack: (b.gear ?? []).map((g) => (isDevice(g) && g.multi ? 1 : 0)),
   };
 }
 
 /** A custom device (gear.custom-device, gear.custom-melee-weapon, gear.custom-ranged-weapon):
  * its name, its points, its Protection and its effect rank, from the block's Equipment. */
-type Device = { id: string; name: string; points: number; protection?: number; rank?: number };
+type Device = {
+  id: string;
+  name: string;
+  points: number;
+  protection?: number;
+  rank?: number;
+  multi?: true;
+};
 function isDevice(g: unknown): g is Device {
   return typeof g === 'object' && g !== null && !Array.isArray(g);
 }

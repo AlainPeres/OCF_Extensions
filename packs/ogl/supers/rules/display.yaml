@@ -17,7 +17,7 @@ display:
         type: field
         where: >-
           item.id in [@power.level, @points.starting, @points.earned, @points.total, @points.abilities,
-            @points.defenses, @points.skills, @points.advantages, @points.powers, @points.adjustment, @points.spent,
+            @points.defenses, @points.skills, @points.advantages, @points.powers, @points.adjustment, @limits.checkAlternates, @points.spent,
             @points.remaining,
             @victory.points]
     - id: abilities
@@ -66,7 +66,7 @@ display:
       priority: 7
       members:
         type: field
-        where: item.id in [@speed.ground, @speed.flight, @speed.swimming]
+        where: item.id in [@speed.ground, @speed.flight, @speed.swimming, @speed.burrowing, @speed.leap]
     - id: conditions
       kind: fields
       priority: 8
@@ -161,6 +161,7 @@ display:
     limits.unarmed: { hidden: true }
     limits.advantageRanks: { hidden: true }
     limits.powers: { hidden: true }
+    limits.alternates: { hidden: true }
     status.defenseless: { hidden: true }
     status.vulnerable: { hidden: true }
     status.stunned: { hidden: true }

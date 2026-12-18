@@ -30,6 +30,21 @@ fields:
       countCopies(copy.item == @effects.swimming && copy.state.active) == 0 ? speed.ground - 2
         : maxCopies(copy.state.ranks, copy.item == @effects.swimming && copy.state.active) - 2
           + speed.adjust
+  # Burrowing (Movement): through soil at its rank − 5 (hard clay −1 more, rock −2 more); 0 or
+  # less with no such power: none (−99).
+  speed.burrowing:
+    type: integer
+    formula: >-
+      countCopies(copy.item == @effects.burrowing && copy.state.active) == 0 ? -99
+        : maxCopies(copy.state.ranks, copy.item == @effects.burrowing && copy.state.active) - 5
+          + speed.adjust
+  # Leaping (Movement): a standing jump's distance rank, its rank − 2 (no Leaping: −99, the
+  # Athletics jump left to the check).
+  speed.leap:
+    type: integer
+    formula: >-
+      countCopies(copy.item == @effects.leaping && copy.state.active) == 0 ? -99
+        : maxCopies(copy.state.ranks, copy.item == @effects.leaping && copy.state.active) - 2
   # The best of them: a charge's or a slam's.
   speed.best: { type: integer, formula: 'max(speed.ground, speed.flight)' }
 

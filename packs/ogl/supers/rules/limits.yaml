@@ -44,6 +44,10 @@ constraints:
   - id: fortitude-will-limit
     check: defenses.fortitude + defenses.will <= 2 * power.level
     data: { limit: 2 * power.level }
+  # An Alternate Effect: its full cost at most its array's primary power's (Alternate Effect).
+  - id: alternate-effect-cost
+    check: '!limits.checkAlternates || limits.alternates == 0'
+    data: { over: limits.alternates }
   # An advantage's ranks: at most its maximum.
   - id: advantage-ranks
     check: limits.advantageRanks == 0

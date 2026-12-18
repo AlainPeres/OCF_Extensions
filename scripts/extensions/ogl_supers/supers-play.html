@@ -329,6 +329,9 @@
               </select></label
             >
             <label class="inline"><input type="checkbox" id="aRoutine" /> routine</label>
+            <label class="inline"
+              ><input type="checkbox" id="aMulti" /> Multiattack, single target</label
+            >
           </div>
           <table id="attacks"></table>
           <h3>Hit</h3>
@@ -620,8 +623,8 @@
           stat('Close / ranged', `${val('attack.close')} / ${val('attack.ranged')}`),
           stat('Unarmed damage', val('damage.unarmed')),
           stat(
-            'Speed (ground / flight / swim)',
-            `${val('speed.ground')} / ${Number(f['speed.flight']?.value) > 0 ? f['speed.flight'].value : '—'} / ${val('speed.swimming')}`,
+            'Speed (ground / flight / swim / burrow / leap)',
+            `${val('speed.ground')} / ${Number(f['speed.flight']?.value) > 0 ? f['speed.flight'].value : '—'} / ${val('speed.swimming')} / ${Number(f['speed.burrowing']?.value) > -99 ? f['speed.burrowing'].value : '—'} / ${Number(f['speed.leap']?.value) > -99 ? f['speed.leap'].value : '—'}`,
           ),
           stat('Victory Points', val('victory.points')),
         ].join('');
@@ -692,7 +695,12 @@
         maneuver: $('aMan').value,
         trade: Number($('aTrade').value),
         ...(withRange
-          ? { range: $('aRange').value, cover: $('aCover').value, concealment: $('aConceal').value }
+          ? {
+              range: $('aRange').value,
+              cover: $('aCover').value,
+              concealment: $('aConceal').value,
+              multiattack: $('aMulti').checked,
+            }
           : {}),
         aim: $('aAim').checked,
         charge: $('aCharge').checked,
@@ -841,6 +849,10 @@
           n('flaws', 'flaws/rank'),
           n('flat', 'flat', null),
           `<label class="inline">descriptors <input size="10" data-sstr="descriptors" data-entry="${esc(c.id)}" value="${esc(st.descriptors ?? '')}"></label>`,
+          `<label class="inline">Alternate Form <input size="8" data-sstr="form" data-entry="${esc(c.id)}" value="${esc(st.form ?? '')}"></label>`,
+          st.form
+            ? `<button class="small" data-form-on="${esc(c.id)}">Assume</button> <button class="small" data-form-off="${esc(c.id)}">Leave</button>`
+            : '',
         ];
         for (const [key, def] of Object.entries(it.stateDefs ?? {})) {
           const value = st[key] ?? def.default;
@@ -871,8 +883,30 @@
         });
         box.querySelectorAll('[data-senum]').forEach((el) => {
           el.dataset.key = el.dataset.senum;
-          el.onchange = () => set(el, el.value);
+          // An Alternate Effect: the array named, and its cost (the Alternate Effect modifier)
+          // added or removed with it.
+          el.onchange =
+            el.dataset.key === 'array'
+              ? () => {
+                  const tpl = 'ogl-supers:modifiers.alternate-effect';
+                  const has = (raw(el.dataset.entry).templates ?? []).includes(tpl);
+                  changes([
+                    { type: 'setState', entry: el.dataset.entry, key: 'array', value: el.value },
+                    ...(el.value && !has
+                      ? [{ type: 'applyTemplate', entry: el.dataset.entry, template: tpl }]
+                      : !el.value && has
+                        ? [{ type: 'removeTemplate', entry: el.dataset.entry, template: tpl }]
+                        : []),
+                  ]);
+                }
+              : () => set(el, el.value);
         });
+        box
+          .querySelectorAll('[data-form-on]')
+          .forEach((b) => (b.onclick = () => run('assume-form', { on: true }, b.dataset.formOn)));
+        box
+          .querySelectorAll('[data-form-off]')
+          .forEach((b) => (b.onclick = () => run('assume-form', { on: false }, b.dataset.formOff)));
         box.querySelectorAll('[data-sbool]').forEach((el) => {
           el.dataset.key = el.dataset.sbool;
           el.onchange = () => set(el, el.checked);
@@ -1005,7 +1039,9 @@
                           const [k, l] = kl.split(':');
                           return `<label class="inline">${l} <input type="number" min="0" style="width:3em" data-snum="${k}" data-entry="${esc(c.id)}" value="${esc(st[k] ?? 0)}"></label>`;
                         })
-                        .join(' ')}`
+                        .join(
+                          ' ',
+                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label>` : ''}`
                     : '';
                 const wear =
                   type === 'gear' &&
@@ -1021,6 +1057,7 @@
                     ? ' <span class="badge">breaks on a hit (Strength above its Toughness)</span>'
                     : '') +
                   (st.staggered ? ' <span class="badge bad">staggered</span>' : '') +
+                  (st.dazed ? ' <span class="badge bad">dazed</span>' : '') +
                   (Number(st.strain) > 0
                     ? ` <span class="badge bad">${['', 'impaired', 'disabled', 'immobilized'][Math.min(3, Number(st.strain))]} (${type === 'mecha' ? 'stress' : 'redlined'})</span>`
                     : '') +

@@ -1,0 +1,9 @@
+id: gear.custom-thrown-weapon
+type: gear
+fields:
+  category: custom
+  kind: attack
+  range: ranged
+  resistance: toughness
+  strengthBased: true
+  cost: 0

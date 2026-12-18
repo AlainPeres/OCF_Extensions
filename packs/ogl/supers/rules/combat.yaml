@@ -156,6 +156,9 @@ actions:
       charge: { type: boolean, default: false }
       targetProne: { type: boolean, default: false }
       target: { type: enum, values: [normal, vulnerable, defenseless], default: normal }
+      # Multiattack against a single target (Multiattack): the resistance DC +2 at two degrees
+      # of success, +5 at three or more; for a Multiattack power or weapon.
+      multiattack: { type: boolean, default: false }
       bonus: { type: integer, default: 0 }
     results: [hit, critical, miss, no-check]
     steps:
@@ -205,6 +208,17 @@ actions:
               shift: >-
                 params.maneuver == 'accurate' ? -params.trade
                   : params.maneuver == 'power' ? params.trade : 0
+      - id: multi
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degrees: >-
+                steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1 : 0
+              canMulti: >-
+                (has(item.multiattack) && item.multiattack)
+                  || (has(self.deviceMultiattack) && self.deviceMultiattack)
+                  || @modifiers.multiattack in self.templates
       - id: turn
         kind: changes
         changes:
@@ -230,8 +244,12 @@ actions:
           total: steps.check.total
           degrees: 'steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1 : 0'
           broke: has(self.breaks) && self.breaks
-          dc: self.dc + flags.shift
-          criticalDc: self.dc + flags.shift + 5
+          dc: >-
+            self.dc + flags.shift
+              + (params.multiattack && flags.canMulti ? (flags.degrees >= 3 ? 5 : flags.degrees == 2 ? 2 : 0) : 0)
+          criticalDc: >-
+            self.dc + flags.shift + 5
+              + (params.multiattack && flags.canMulti ? (flags.degrees >= 3 ? 5 : flags.degrees == 2 ? 2 : 0) : 0)
           # A weapon's burst: the other targets in the area resist its rank (DC rank + 15), a
           # Dodge check (DC 10 + rank) halving it.
           burstDc: 'has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 15 : 0'

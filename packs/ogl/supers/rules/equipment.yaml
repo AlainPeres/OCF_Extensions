@@ -178,6 +178,7 @@ contentTypes:
       devicePoints: { type: integer, default: 0, min: 0 }
       deviceProtection: { type: integer, default: 0, min: 0 }
       deviceRank: { type: integer, default: 0, min: 0 }
+      deviceMultiattack: { type: boolean, default: false }
     computed:
       # Its wielder's Strength above its Toughness: it breaks when used.
       breaks:
@@ -440,7 +441,7 @@ actions:
       rank: { type: integer, min: 0 }
       critical: { type: boolean, default: false }
       bonus: { type: integer, default: 0 }
-    results: [unhurt, damaged, disabled, destroyed, staggered]
+    results: [unhurt, damaged, disabled, destroyed, staggered, dazed]
     steps:
       - id: check
         kind: roll
@@ -464,17 +465,19 @@ actions:
         cases:
           - when: true
             flags:
-              # 1 damaged, 2 disabled, 3 destroyed, 4 staggered. A Durable vehicle takes damage as
-              # a character does (a mecha too): staggered at three degrees (−1 speed, still working), disabled
-              # once incapacitated, destroyed when it would be dying. A Minion one: destroyed by
-              # any failure.
+              # 1 damaged, 2 disabled, 3 destroyed, 4 staggered, 5 dazed. A Durable vehicle takes
+              # damage as a character does (a mecha too): staggered at three degrees (−1 speed,
+              # still working), disabled once incapacitated, destroyed when it would be dying; a
+              # mecha is dazed at two (Mecha Stress and Damage). A Minion one: destroyed by any
+              # failure.
               level: >-
                 flags.failed == 0 ? 0
                   : has(self.modifier) && self.modifier == 'minion' ? 3
                   : (has(self.modifier) && self.modifier == 'durable') || (has(self.mecha) && self.mecha)
                     ? (self.disabled ? 3
                       : flags.failed >= 4 || (flags.failed == 3 && self.staggered) ? 2
-                      : flags.failed == 3 ? 4 : 1)
+                      : flags.failed == 3 ? 4
+                      : flags.failed == 2 && has(self.mecha) && self.mecha ? 5 : 1)
                   : flags.failed == 4 || (flags.failed == 3 && self.disabled) ? 3
                   : flags.failed == 3 ? 2 : 1
       - id: apply
@@ -490,9 +493,10 @@ actions:
           - { type: setState, entry: self, key: disabled, value: true, when: flags.level == 2 }
           - { type: setState, entry: self, key: destroyed, value: true, when: flags.level == 3 }
           - { type: setState, entry: self, key: staggered, value: true, when: flags.level == 4 }
+          - { type: setState, entry: self, key: dazed, value: true, when: flags.level == 5 }
       - id: result
         kind: outcome
-        result: "['unhurt', 'damaged', 'disabled', 'destroyed', 'staggered'][flags.level]"
+        result: "['unhurt', 'damaged', 'disabled', 'destroyed', 'staggered', 'dazed'][flags.level]"
         data:
           total: steps.check.total
           dc: flags.dc
