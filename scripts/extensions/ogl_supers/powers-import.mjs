@@ -543,7 +543,7 @@ const st = (k) => `(has(copy.state.${k}) ? copy.state.${k} : 0)`;
 const sum = (list) => list.map(({ key, sign }) => `${sign > 0 ? '+' : '-'} ${st(key)}`).join(' ');
 const perRank =
   '(copy.state.costPerRank + copy.fields.perRank + copy.state.extras - copy.state.flaws)';
-const flat = `(copy.fields.flat + copy.state.flat ${sum(stateKeys.flat)})`;
+const flat = `(copy.fields.flat + copy.state.flat + copy.state.partialRanks * copy.state.partialPerRank ${sum(stateKeys.flat)})`;
 // Cost per rank 1 or more: that many points a rank; below 1, 1 point for 2 ranks at 0, 3 at −1…
 const byRanks = `(${perRank} >= 1 ? ${perRank} * copy.state.ranks : (copy.state.ranks + 1 - ${perRank}) / (2 - ${perRank}))`;
 const total = `max(1, floor(${byRanks}) + ${flat})`;

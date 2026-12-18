@@ -104,5 +104,6 @@ fields:
   gearRank: []
   gearMultiattack: []
   gearPenetrating: []
+  gearGrabTrip: []
   points: 114
   adjustment: 4

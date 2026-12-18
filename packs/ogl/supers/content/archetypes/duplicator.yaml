@@ -120,5 +120,8 @@ fields:
   gearPenetrating:
     - 0
     - 0
+  gearGrabTrip:
+    - 0
+    - 0
   points: 96
   adjustment: 0

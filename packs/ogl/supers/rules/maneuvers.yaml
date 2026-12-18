@@ -59,7 +59,8 @@ fields:
     type: boolean
     formula: >-
       countCopies(copy.item == @advantages.improved-grab
-        || copy.item == @advantages.grabbing-finesse) > 0
+        || copy.item == @advantages.grabbing-finesse
+        || (copy.type == 'gear' && copy.state.worn && copy.state.grantsGrab)) > 0
 
 actions:
   # Grab: a close attack against the target's Parry; on a hit the target resists your Strength
@@ -232,7 +233,9 @@ actions:
         cases:
           - when: true
             flags:
-              improved: countCopies(copy.item == @advantages.improved-trip) > 0
+              improved: >-
+                countCopies(copy.item == @advantages.improved-trip
+                  || (copy.type == 'gear' && copy.state.worn && copy.state.grantsTrip)) > 0
               mine: max(skills.athletics.total, skills.acrobatics.total)
       - id: check
         kind: roll

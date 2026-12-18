@@ -60,6 +60,7 @@ contentTypes:
       gearRank: { type: list, of: integer, default: [] }
       gearMultiattack: { type: list, of: integer, default: [] }
       gearPenetrating: { type: list, of: integer, default: [] }
+      gearGrabTrip: { type: list, of: integer, default: [] }
 
 fields:
   # Points the sheet doesn't count but the hero's build does (a ready-made character's
@@ -324,6 +325,18 @@ actions:
             entry: { formula: x }
             key: devicePenetrating
             value: 'steps.archetype.item.gearPenetrating[i]'
+          - type: setState
+            forEach: steps.gear.added
+            when: 'size(steps.archetype.item.gearGrabTrip) > i && steps.archetype.item.gearGrabTrip[i] != 0'
+            entry: { formula: x }
+            key: grantsGrab
+            value: true
+          - type: setState
+            forEach: steps.gear.added
+            when: 'size(steps.archetype.item.gearGrabTrip) > i && steps.archetype.item.gearGrabTrip[i] != 0'
+            entry: { formula: x }
+            key: grantsTrip
+            value: true
       - id: result
         kind: outcome
         result: "'created'"

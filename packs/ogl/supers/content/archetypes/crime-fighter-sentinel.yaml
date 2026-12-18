@@ -112,5 +112,9 @@ fields:
     - 0
     - 0
     - 0
+  gearGrabTrip:
+    - 0
+    - 0
+    - 0
   points: 150
   adjustment: 0

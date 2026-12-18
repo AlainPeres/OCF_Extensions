@@ -70,11 +70,11 @@ characters:
   missing tools (−2, not −5); a weapon's burst (the light rocket launcher).
 - an Alternate Effect at most its primary's cost (checked for a hero built on the sheet), an
   Alternate Form's powers assumed together, Multiattack against one or several targets,
-  Impervious Toughness and Penetrating, Burrowing and Leaping ranks, a mecha dazed at two degrees
-  of damage.
+  Impervious Toughness and Penetrating, partial modifiers, Improved Aim (and a targeting scope),
+  a weapon's Improved Grab and Trip, Burrowing and Leaping ranks, a mecha dazed at two degrees of
+  damage and its weapons lock.
 
-Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
-flat points), an Alternate Effect's cost against an array priced as a whole; delaying, readying and the initiative order (left to the table); the gear's
+Not yet modelled: the effects' own modifiers (as generic extras, flaws and flat points), an Alternate Effect's cost against an array priced as a whole; delaying, readying and the initiative order (left to the table); the gear's
 and features' effects beyond their numbers, a chase's obstacles; the effects of a custom
 device beyond its points, Protection and rank (a utility belt's array); a mecha's powers beyond its
 main weapon, morphing and composite mecha; two sample characters (one with

@@ -19,7 +19,8 @@ fields:
     type: integer
     formula: >-
       sumCopies(copy.state.alternate ? 1
-          : copy.fields.cost + copy.state.devicePoints + (copy.state.laserSight ? 1 : 0) + copy.state.accessories,
+          : copy.fields.cost + copy.state.devicePoints + (copy.state.laserSight ? 1 : 0)
+            + (copy.state.scope ? 1 : 0) + copy.state.accessories,
         copy.type == 'gear')
   # Alternate Vehicles: with the array on, the most expensive vehicle in full and 1 point each
   # for the others. Shared Vehicles: a vehicle's share (the points this hero pays), when set.
@@ -173,9 +174,14 @@ contentTypes:
       # Worn or carried: armor and shields count only then.
       worn: { type: boolean, default: true }
       alternate: { type: boolean, default: false }
-      # Weapon accessories (Weapon Accessories), 1 point each: a laser sight (Accurate 1), and
-      # the others (stun ammo, suppressor, targeting scope) counted.
+      # Weapon accessories (Weapon Accessories), 1 point each: a laser sight (Accurate 1), a
+      # targeting scope (Improved Aim: aiming's bonus doubled), and the others (stun ammo, a
+      # suppressor) counted.
       laserSight: { type: boolean, default: false }
+      scope: { type: boolean, default: false }
+      # A weapon that grabs or trips well (a whip): Improved Grab, Improved Trip while carried.
+      grantsGrab: { type: boolean, default: false }
+      grantsTrip: { type: boolean, default: false }
       accessories: { type: integer, default: 0, min: 0 }
       # Damaging Equipment: −1 to checks with the item each time it is damaged, until repaired.
       damage: { type: integer, default: 0, min: 0 }
@@ -210,7 +216,8 @@ contentTypes:
       cost:
         type: integer
         formula: >-
-          self.alternate ? 1 : item.cost + self.devicePoints + (self.laserSight ? 1 : 0) + self.accessories
+          self.alternate ? 1
+            : item.cost + self.devicePoints + (self.laserSight ? 1 : 0) + (self.scope ? 1 : 0) + self.accessories
     actions:
       - use: attack
       - use: repair

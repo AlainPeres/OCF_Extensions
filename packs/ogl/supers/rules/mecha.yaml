@@ -45,6 +45,10 @@ contentTypes:
       # Dazed (Mecha Stress and Damage: damage like a character's), until the end of its next
       # turn: a free action and one standard action.
       dazed: { type: boolean, default: false }
+      # Weapons Lock (Mecha in Action): a readied attack made in advance; locked, it hits when
+      # fired; broken by another action, +2 to the next attack with the weapon.
+      locked: { type: boolean, default: false }
+      lockBonus: { type: boolean, default: false }
       disabled: { type: boolean, default: false }
       destroyed: { type: boolean, default: false }
       # Stress (extra effort): 1 impaired (−2 to its checks), 2 disabled (−5, −1 speed rank), 3
@@ -72,6 +76,7 @@ contentTypes:
       - use: object-damage
       - use: repair
       - use: mecha-turn-end
+      - use: mecha-break-lock
 
 actions:
   # Piloting (Mecha in Action): the pilot's skill ranks with the mecha's ability — Vehicles with
@@ -138,8 +143,10 @@ actions:
       skillRanks: { type: integer, default: -1, min: -1 }
       defense: { type: integer, default: 10, min: 0 }
       routine: { type: boolean, default: false }
+      # Weapons Lock: none, acquire it (the check made now), or fire the locked weapon (a hit).
+      lock: { type: enum, values: [none, acquire, fire], default: none }
       bonus: { type: integer, default: 0 }
-    results: [hit, critical, miss, no-check]
+    results: [hit, critical, miss, no-check, locked, no-lock]
     steps:
       - id: kind
         kind: branch
@@ -148,6 +155,17 @@ actions:
             flags:
               ranged: "params.weapon == 'weapon' && item.weaponRange == 'ranged'"
               rank: "params.weapon == 'weapon' && item.weaponRank > 0 ? item.weaponRank : item.str"
+      - id: fire
+        kind: changes
+        when: "params.lock == 'fire' && self.locked"
+        changes: [{ type: setState, entry: self, key: locked, value: false }]
+      - id: fired
+        kind: outcome
+        when: "params.lock == 'fire' && self.locked"
+        result: "'hit'"
+        data:
+          rank: flags.rank
+          dc: flags.rank + 15
       - id: area
         kind: outcome
         when: "params.weapon == 'weapon' && item.weaponArea"
@@ -169,7 +187,31 @@ actions:
                 : flags.ranged ? skills.rangedCombat.ranks : skills.closeCombat.ranks
           - { value: -self.damage, when: self.damage > 0 }
           - { value: -self.strainPenalty, when: self.strainPenalty > 0 }
+          - { value: 2, when: "self.lockBonus && params.weapon == 'weapon'" }
           - { value: params.bonus, when: params.bonus != 0 }
+      - id: grade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              hit: >-
+                !(!params.routine && steps.check.faces[0] == 1)
+                  && ((!params.routine && steps.check.faces[0] == 20) || steps.check.total >= 10 + params.defense)
+      - id: lockState
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: lockBonus, value: false, when: self.lockBonus }
+          - type: setState
+            entry: self
+            key: locked
+            value: true
+            when: "params.lock == 'acquire' && flags.hit"
+      - id: lockResult
+        kind: outcome
+        when: "params.lock == 'acquire'"
+        result: "flags.hit ? 'locked' : 'no-lock'"
+        data:
+          total: steps.check.total
       - id: result
         kind: outcome
         result: >-
@@ -185,6 +227,23 @@ actions:
   # Extra effort (Mecha Stress and Damage): a mecha has no fatigue; each use stresses it a step
   # further (impaired, disabled, immobilized) until it is repaired.
   # The end of the mecha's turn after it was dazed: no longer dazed.
+  - id: mecha-break-lock
+    tags: [mecha]
+    available: self.locked
+    params:
+      # The target concealed from the gunner's accurate senses: no bonus left.
+      concealed: { type: boolean, default: false }
+    results: [broken]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: locked, value: false }
+          - { type: setState, entry: self, key: lockBonus, value: '!params.concealed' }
+      - id: result
+        kind: outcome
+        result: "'broken'"
+
   - id: mecha-turn-end
     tags: [mecha]
     available: self.dazed

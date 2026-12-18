@@ -861,6 +861,9 @@
           n('extras', 'extras/rank'),
           n('flaws', 'flaws/rank'),
           n('flat', 'flat', null),
+          n('partialRanks', 'partial: ranks'),
+          n('partialPerRank', 'cost/rank', null),
+          n('areaRanks', 'partial Area ranks'),
           `<label class="inline">descriptors <input size="10" data-sstr="descriptors" data-entry="${esc(c.id)}" value="${esc(st.descriptors ?? '')}"></label>`,
           `<label class="inline">Alternate Form <input size="8" data-sstr="form" data-entry="${esc(c.id)}" value="${esc(st.form ?? '')}"></label>`,
           st.form
@@ -1054,7 +1057,12 @@
                         })
                         .join(
                           ' ',
-                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label> <label class="inline">Penetrating <input type="number" min="0" style="width:3em" data-snum="devicePenetrating" data-entry="${esc(c.id)}" value="${esc(st.devicePenetrating ?? 0)}"></label>` : ''}`
+                        )}${it.kind === 'attack' ? ` <label class="inline"><input type="checkbox" data-sbool="deviceMultiattack" data-entry="${esc(c.id)}" ${st.deviceMultiattack ? 'checked' : ''}> Multiattack</label> <label class="inline">Penetrating <input type="number" min="0" style="width:3em" data-snum="devicePenetrating" data-entry="${esc(c.id)}" value="${esc(st.devicePenetrating ?? 0)}"></label> <label class="inline"><input type="checkbox" data-sbool="grantsGrab" data-entry="${esc(c.id)}" ${st.grantsGrab ? 'checked' : ''}> Improved Grab</label> <label class="inline"><input type="checkbox" data-sbool="grantsTrip" data-entry="${esc(c.id)}" ${st.grantsTrip ? 'checked' : ''}> Improved Trip</label>` : ''}`
+                    : '';
+                // A weapon's accessories: a laser sight (Accurate 1), a targeting scope (Improved Aim).
+                const accessories =
+                  type === 'gear' && it.kind === 'attack' && it.category !== 'custom'
+                    ? `<label class="inline"><input type="checkbox" data-sbool="laserSight" data-entry="${esc(c.id)}" ${st.laserSight ? 'checked' : ''}> laser sight</label> <label class="inline"><input type="checkbox" data-sbool="scope" data-entry="${esc(c.id)}" ${st.scope ? 'checked' : ''}> scope</label> `
                     : '';
                 const wear =
                   type === 'gear' &&
@@ -1071,6 +1079,8 @@
                     : '') +
                   (st.staggered ? ' <span class="badge bad">staggered</span>' : '') +
                   (st.dazed ? ' <span class="badge bad">dazed</span>' : '') +
+                  (st.locked ? ' <span class="badge">weapons lock</span>' : '') +
+                  (st.lockBonus ? ' <span class="badge">lock broken: +2</span>' : '') +
                   (Number(st.strain) > 0
                     ? ` <span class="badge bad">${['', 'impaired', 'disabled', 'immobilized'][Math.min(3, Number(st.strain))]} (${type === 'mecha' ? 'stress' : 'redlined'})</span>`
                     : '') +
@@ -1092,7 +1102,7 @@
                     : type === 'mecha'
                       ? `<select data-modifier="${esc(c.id)}">${['none', 'minion'].map((m) => `<option ${(st.modifier ?? 'none') === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`
                       : '';
-                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${custom}${wear}${veh} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
+                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${custom}${accessories}${wear}${veh} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
               })
               .join('')
           : '<tr><td class="muted">No equipment.</td></tr>';

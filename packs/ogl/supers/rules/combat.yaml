@@ -188,7 +188,10 @@ actions:
             when: "params.cover != 'none'"
           - value: "params.concealment == 'partial' ? -2 : -5"
             when: "params.concealment != 'none'"
-          - value: "item.range == 'close' ? 5 : 2"
+          # Improved Aim (the advantage, or a weapon's targeting scope): aiming's bonus doubled.
+          - value: >-
+              (item.range == 'close' ? 5 : 2)
+                * (countCopies(copy.item == @advantages.improved-aim) > 0 || (has(self.scope) && self.scope) ? 2 : 1)
             when: params.aim
           - { value: -2, when: params.charge }
           - value: "item.range == 'close' ? 5 : -5"
@@ -265,8 +268,13 @@ actions:
               : has(self.devicePenetrating) ? self.devicePenetrating : 0
           # A weapon's burst: the other targets in the area resist its rank (DC rank + 15), a
           # Dodge check (DC 10 + rank) halving it.
-          burstDc: 'has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 15 : 0'
-          burstDodgeDc: 'has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 10 : 0'
+          # A burst, or a power's partial Area (the ranks with Area: their rank on the others).
+          burstDc: >-
+            has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 15
+              : has(self.areaRanks) && self.areaRanks > 0 ? self.areaRanks + (item.resistance == 'toughness' ? 15 : 10) : 0
+          burstDodgeDc: >-
+            has(item.burstRank) && item.burstRank > 0 ? item.burstRank + 10
+              : has(self.areaRanks) && self.areaRanks > 0 ? self.areaRanks + 10 : 0
 
   # An unarmed attack: the better of Fighting and Close Combat (unarmed) against Parry, Strength
   # damage (DC Strength + 15).
@@ -295,7 +303,10 @@ actions:
               params.maneuver == 'accurate' || params.maneuver == 'all-out' ? params.trade
                 : params.maneuver == 'defensive' || params.maneuver == 'power' ? -params.trade : 0
             when: params.maneuver != 'none'
-          - { value: 5, when: params.aim }
+          - {
+              value: 'countCopies(copy.item == @advantages.improved-aim) > 0 ? 10 : 5',
+              when: params.aim,
+            }
           - { value: -2, when: params.charge }
           - { value: 5, when: params.targetProne }
           - { value: -5, when: conditions.prone }
@@ -336,7 +347,8 @@ actions:
           dc: flags.rank + 15
           criticalDc: flags.rank + 20
 
-  # Aim (a standard action): the next attack gets +5 (close) or +2 (ranged); vulnerable meanwhile.
+  # Aim (a standard action): the next attack gets +5 (close) or +2 (ranged), doubled with Improved
+  # Aim; vulnerable meanwhile.
   - id: aim
     tags: [combat]
     results: [aiming]
