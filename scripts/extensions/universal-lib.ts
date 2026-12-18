@@ -526,7 +526,8 @@ function view(sid: string, extra: Record<string, unknown> = {}) {
  * While an action is paused, the character as it would be: the answers given so far (and the
  * dice rolled), the rest as recommended, its changes applied to a copy. A paused action
  * proposes nothing until it finishes, so a page shows the choices made at once this way
- * (`preview`: the groups, copies and issues of that character). None when it can't finish so.
+ * (`preview`: the groups, values, copies and issues of that character). None when it can't
+ * finish so.
  */
 function previewView(sid: string) {
   const S = sessions.get(sid)!;
@@ -553,7 +554,13 @@ function previewView(sid: string) {
     sessions.set(tmp, { ...S, character: applied.character, paused: undefined, previewing: true });
     try {
       const v: Any = view(tmp);
-      return { character: v.character, groups: v.groups, copies: v.copies, issues: v.issues };
+      return {
+        character: v.character,
+        groups: v.groups,
+        values: v.values,
+        copies: v.copies,
+        issues: v.issues,
+      };
     } finally {
       sessions.delete(tmp);
     }

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open superheroes: create</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #deddd8;
+        --accent: #8a2f3b;
+        --accent-ink: #fff;
+        --bad: #b3261e;
+        --good: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181a;
+          --card: #222326;
+          --ink: #ececee;
+          --muted: #a0a0a6;
+          --line: #38393d;
+          --accent: #e08a96;
+          --accent-ink: #111;
+          --bad: #f2b8b5;
+          --good: #a5d6a7;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary,
+      button.rec {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 340px;
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 2px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .grid div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .grid small {
+        display: block;
+        color: var(--muted);
+      }
+      .grid b {
+        font-size: 18px;
+      }
+      .msg {
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 8px 16px 0;
+      }
+      .msg.err {
+        background: color-mix(in srgb, var(--bad) 15%, transparent);
+        color: var(--bad);
+      }
+      .msg.ok {
+        background: color-mix(in srgb, var(--good) 15%, transparent);
+      }
+      .issues li {
+        color: var(--bad);
+      }
+      .hidden {
+        display: none;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        margin-right: 10px;
+      }
+      .inputs td:first-child {
+        width: 40%;
+      }
+      .inputs input,
+      .inputs select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Open superheroes: create</h1>
+      <button id="btnNew" class="primary">New character</button>
+      <select id="charList"></select>
+      <button id="btnLoad">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnYaml">YAML</button>
+    </header>
+    <div id="messages"></div>
+    <main id="main" class="hidden">
+      <div>
+        <section id="secStarts">
+          <h2>Start</h2>
+          <div id="starts" class="row"></div>
+          <p class="muted" id="startNote"></p>
+        </section>
+        <section id="secPause" class="hidden">
+          <h2 id="pauseTitle"></h2>
+          <div id="pauseBody"></div>
+        </section>
+        <section id="secIdentity">
+          <h2>Identity</h2>
+          <table class="inputs" id="identity"></table>
+        </section>
+        <section id="secYaml" class="hidden">
+          <h2>YAML</h2>
+          <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2 id="who"></h2>
+          <div id="summary" class="muted"></div>
+          <ul class="issues" id="issues"></ul>
+          <h3>Abilities</h3>
+          <div class="grid" id="abilities"></div>
+          <h3>Defenses and offense</h3>
+          <table id="combat"></table>
+          <h3>Points</h3>
+          <table id="points"></table>
+          <h3>Skills with ranks</h3>
+          <table id="skills"></table>
+          <h3>Advantages</h3>
+          <div id="advantages"></div>
+          <h3>Powers</h3>
+          <table id="powers"></table>
+        </section>
+      </div>
+    </main>
+    <script>
+      const PACK = 'ogl-supers';
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
+      let state = null;
+      let DATA = { items: {} };
+
+      async function api(path, body) {
+        const res = await fetch(
+          path,
+          body === undefined
+            ? {}
+            : {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(body),
+              },
+        );
+        const type = res.headers.get('content-type') || '';
+        const data = type.includes('json') ? await res.json() : await res.text();
+        if (!res.ok) throw new Error(data.error || data || res.statusText);
+        return data;
+      }
+      const flash = (text, kind = 'ok') =>
+        ($('messages').innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : '');
+      async function call(path, body) {
+        try {
+          const v = await api(path, body);
+          render(v);
+          return v;
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      }
+
+      // The fields by local ID; the copies of a content type; an item's data.
+      const fieldsOf = (v) => {
+        const out = {};
+        // Every value first (a field the groups don't show), then the shown ones.
+        for (const [id, value] of Object.entries(v.values ?? {})) out[local(id)] = { id, value };
+        for (const g of v.groups) for (const f of g.fields) out[local(f.id)] = f;
+        return out;
+      };
+      const copiesOf = (v, type) => v.copies.filter((c) => local(c.typeId) === type);
+      const item = (id) => DATA.items[id] ?? { fields: {}, name: local(id) };
+      // A copy's state, as the character file holds it.
+      let shownCharacter = null;
+      const stateOf = (c, key) =>
+        [...(shownCharacter.features ?? []), ...(shownCharacter.inventory ?? [])].find(
+          (x) => x.id === c.id,
+        )?.state?.[key];
+
+      // The sheet (supers.html) frames this page as its Create mode: the character is the server's
+      // session, passed by its ID.
+      window.ocfCharacter = {
+        get: () => state && { sid: state.sid },
+        set: ({ sid }) => call('/api/mode', { sid, mode: 'create' }),
+        // The saved characters read again when the frame shows this mode: the other mode may
+        // have saved one since.
+        listed: () => listCharacters(),
+      };
+
+      function render(v) {
+        state = v;
+        $('main').classList.remove('hidden');
+        if (v.error) flash(v.error, 'err');
+        else if (v.message) flash(v.message);
+        // While a choice is pending, the server's preview: the character with the answers so far
+        // and the rest as recommended (a paused action changes nothing until it finishes).
+        const sv = v.preview ?? v;
+        shownCharacter = sv.character;
+        const f = fieldsOf(sv);
+        const val = (k) => f[k]?.value ?? '–';
+        const archetype = copiesOf(sv, 'archetype')[0];
+        $('who').textContent = f['identity.name']?.value || sv.character.id;
+        $('summary').innerHTML = [
+          archetype ? `<b>${esc(archetype.label)}</b>` : '',
+          `power level ${esc(val('power.level'))}`,
+          `${esc(val('points.spent'))} of ${esc(val('points.total'))} points spent`,
+          v.preview
+            ? '<b>preview</b>: the choices made so far, the rest as recommended'
+            : v.creating
+              ? '<b>being created</b>'
+              : 'finished',
+          v.pending ? `${v.pending} choice(s) pending` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        $('issues').innerHTML = sv.issues.map((i) => `<li>${esc(i)}</li>`).join('');
+        $('abilities').innerHTML = ABILITIES.map(
+          ([a, l]) =>
+            `<div><small>${l}</small><b>${String(f[`abilities.${a}.absent`]?.value) === 'true' ? '—' : esc(val(`abilities.${a}.rank`))}</b></div>`,
+        ).join('');
+        const row = (label, value) =>
+          `<tr><td>${esc(label)}</td><td class="num">${esc(value)}</td></tr>`;
+        $('combat').innerHTML = [
+          row('Dodge / Parry', `${val('defenses.dodge')} / ${val('defenses.parry')}`),
+          row(
+            'Fortitude / Toughness / Will',
+            `${val('defenses.fortitude')} / ${val('defenses.toughness')} / ${val('defenses.will')}`,
+          ),
+          row('Initiative', val('initiative')),
+          row('Close / ranged attack', `${val('attack.close')} / ${val('attack.ranged')}`),
+          row('Unarmed damage', val('damage.unarmed')),
+        ].join('');
+        $('points').innerHTML = [
+          ['Abilities', 'points.abilities'],
+          ['Defenses', 'points.defenses'],
+          ['Skills', 'points.skills'],
+          ['Advantages', 'points.advantages'],
+          ['Powers', 'points.powers'],
+          ['Adjustment', 'points.adjustment'],
+          ['Remaining', 'points.remaining'],
+        ]
+          .filter(([l, k]) => l !== 'Adjustment' || Number(f[k]?.value) !== 0)
+          .map(([l, k]) => row(l, val(k)))
+          .join('');
+        // Skills with ranks: their ranks and modifier.
+        const skills = Object.values(f).filter(
+          (x) => /^skills\.\w+\.ranks$/.test(local(x.id)) && Number(x.value) > 0,
+        );
+        $('skills').innerHTML = skills.length
+          ? skills
+              .map((x) => {
+                const k = local(x.id).replace('.ranks', '');
+                const spec = f[`${k}.specialty`]?.value;
+                return `<tr><td>${esc(f[`${k}.total`]?.label ?? k)}${spec ? ` <span class="muted">(${esc(spec)})</span>` : ''}</td><td class="num">${esc(x.value)} rank(s)</td><td class="num"><b>+${esc(f[`${k}.total`]?.value ?? '')}</b></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">None yet.</td></tr>';
+        $('advantages').innerHTML =
+          copiesOf(sv, 'advantage')
+            .map((c) => {
+              const r = stateOf(c, 'ranks');
+              return esc(c.label) + (r > 1 ? ` ${esc(r)}` : '');
+            })
+            .join(', ') || '<span class="muted">None yet.</span>';
+        const powers = copiesOf(sv, 'effect');
+        $('powers').innerHTML = powers.length
+          ? powers
+              .map((c) => {
+                const raw = shownCharacter.features.find((x) => x.id === c.id) ?? {};
+                const name = raw.state?.name;
+                const mods = (raw.templates ?? []).map((t) => item(t).name).join(', ');
+                return `<tr><td>${name ? `<b>${esc(name)}</b>: ` : ''}${esc(item(c.item).name)} ${esc(raw.state?.ranks ?? '')}${mods ? ` <span class="muted">(${esc(mods)})</span>` : ''}${raw.state?.array ? ` <span class="muted">· alternate of ${esc(raw.state.array)}</span>` : ''}</td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">None yet.</td></tr>';
+        renderStarts(v);
+        renderIdentity(v);
+        renderPause(v);
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      }
+
+      function renderStarts(v) {
+        $('secStarts').classList.toggle('hidden', !v.creating);
+        $('starts').innerHTML = (v.starts ?? [])
+          .map(
+            (s) =>
+              `<button data-start="${esc(s.id)}" title="${esc(s.description)}">${esc(s.name)}</button>`,
+          )
+          .join('');
+        $('startNote').textContent = v.pending
+          ? 'Answer the pending choices to finish (run a start again to go on).'
+          : '';
+        $('starts')
+          .querySelectorAll('[data-start]')
+          .forEach(
+            (b) => (b.onclick = () => call('/api/start', { sid: v.sid, start: b.dataset.start })),
+          );
+      }
+
+      // The identity: free text, set as it is typed; the specialties of Close Combat, Ranged
+      // Combat and Expertise.
+      const ABILITIES = [
+        ['str', 'STR'],
+        ['sta', 'STA'],
+        ['agl', 'AGL'],
+        ['dex', 'DEX'],
+        ['fgt', 'FGT'],
+        ['int', 'INT'],
+        ['awe', 'AWE'],
+        ['pre', 'PRE'],
+      ];
+      const IDENTITY = [
+        'identity.name',
+        'identity.realName',
+        'identity.origin',
+        'identity.motivation',
+        'skills.closeCombat.specialty',
+        'skills.rangedCombat.specialty',
+        'skills.expertise.specialty',
+        'identity.complications',
+        'identity.description',
+      ];
+      function renderIdentity(v) {
+        const inputs = v.inputs.filter((i) => IDENTITY.includes(local(i.id)));
+        inputs.sort((a, b) => IDENTITY.indexOf(local(a.id)) - IDENTITY.indexOf(local(b.id)));
+        $('identity').innerHTML = inputs
+          .map((i) => {
+            const control =
+              i.type === 'enum'
+                ? `<select data-field="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
+                : /identity\.(complications|description)$/.test(i.id)
+                  ? `<textarea data-field="${esc(i.id)}" rows="3">${esc(i.value)}</textarea>`
+                  : `<input data-field="${esc(i.id)}" value="${esc(i.value)}">`;
+            return `<tr><td>${esc(i.label)}</td><td>${control}</td></tr>`;
+          })
+          .join('');
+        $('identity')
+          .querySelectorAll('[data-field]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                call('/api/set', { sid: v.sid, field: el.dataset.field, value: el.value })),
+          );
+      }
+
+      // A pause: a choice (a power, an advantage, an archetype…) or points to spend (abilities,
+      // defenses, skill ranks).
+      function renderPause(v) {
+        const p = v.paused;
+        $('secPause').classList.toggle('hidden', !p);
+        // The identity table back in its section, unless this pause asks for it.
+        $('secIdentity').append($('identity'));
+        $('secIdentity').classList.toggle('hidden', !!p?.identity);
+        if (!p) return;
+        $('pauseTitle').textContent = p.title || p.action;
+        const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
+        const rest = `<button id="pAuto" title="Take this recommendation and every later one">Recommended for the rest</button>`;
+        if (p.kind === 'choice') {
+          $('pauseBody').innerHTML =
+            `${p.options.length > 12 ? '<input id="pFilter" placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}
+            <div class="options">${p.options.map((o) => `<button data-id="${esc(o.id)}" class="${o.id === p.recommended ? 'rec' : ''}">${esc(o.id === '#done' ? 'Done' : o.label)}</button>`).join('')}</div>
+            <div class="row">${p.recommended ? rest : ''}<button id="pCancel">Cancel</button></div>`;
+          $('pauseBody')
+            .querySelectorAll('[data-id]')
+            .forEach((b) => (b.onclick = () => answer({ option: b.dataset.id })));
+          if ($('pFilter'))
+            $('pFilter').oninput = (e) => {
+              const q = e.target.value.toLowerCase();
+              $('pauseBody')
+                .querySelectorAll('[data-id]')
+                .forEach((b) =>
+                  b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q)),
+                );
+            };
+          if ($('pAuto')) $('pAuto').onclick = () => answer({ option: p.recommended }, true);
+          if (p.identity) $('pauseBody').prepend($('identity'));
+        } else if (p.kind === 'allocate') {
+          const a = p.allocate;
+          const rec = a.recommended || {};
+          $('pauseBody').innerHTML =
+            `<table>${a.fields.map((x) => `<tr><td>${esc(x.label)}</td><td class="num muted">${esc(x.value)}</td><td><input type="number" min="0" style="width:70px" value="${rec[x.id] ?? 0}" data-id="${esc(x.id)}"></td></tr>`).join('')}</table>
+            <div class="row"><span class="muted">${a.budget !== undefined ? 'Budget ' + esc(a.budget) : a.values ? 'Values ' + esc(a.values.join(', ')) : ''}</span><button id="pOk" class="primary">Confirm</button><button id="pRec">Recommended</button><button id="pCancel">Cancel</button></div>`;
+          const amounts = () => {
+            const out = {};
+            $('pauseBody')
+              .querySelectorAll('input[data-id]')
+              .forEach(
+                (i) => Number(i.value) > 0 && (out[i.dataset.id] = Math.trunc(Number(i.value))),
+              );
+            return out;
+          };
+          $('pOk').onclick = () => answer({ amounts: amounts() });
+          $('pRec').onclick = () => answer({ amounts: rec });
+        } else if (p.kind === 'dice') {
+          $('pauseBody').innerHTML =
+            `<p>${esc(p.dice?.label ?? 'Roll the dice')}</p><div class="row"><button id="pRoll" class="primary">Roll</button><button id="pCancel">Cancel</button></div>`;
+          $('pRoll').onclick = () => answer({ roll: 'auto' });
+        } else
+          $('pauseBody').innerHTML =
+            `<p class="muted">This page can't answer a ${esc(p.kind)} pause.</p><div class="row"><button id="pCancel">Cancel</button></div>`;
+        $('pCancel').onclick = () => call('/api/cancel', { sid: v.sid });
+      }
+
+      async function showYaml() {
+        $('yaml').textContent = await api('/api/yaml', { sid: state.sid });
+      }
+      $('btnYaml').onclick = () => {
+        if (!state) return;
+        $('secYaml').classList.toggle('hidden');
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      };
+      $('btnNew').onclick = () => call('/api/new', { pack: PACK });
+      // A new character's file: the system's name (the pack's ID), then a suffix the player
+      // chooses (its name suggested): extensions/<pack>-<suffix>.yaml, its ID the same name.
+      async function saveNew() {
+        const suffix = prompt(
+          `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+          state.suffix || '',
+        );
+        if (suffix === null) return null;
+        const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+          if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+          return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+        });
+        state.file = r.file;
+        state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+        return r;
+      }
+      $('btnSave').onclick = async () => {
+        if (!state) return;
+        try {
+          const r = state.file
+            ? await api('/api/save', { sid: state.sid, file: state.file })
+            : await saveNew();
+          if (!r) return;
+          flash('Saved: ' + r.saved);
+          listCharacters?.();
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      };
+      async function listCharacters() {
+        const list = await api('/api/characters?pack=' + PACK);
+        $('charList').innerHTML = list.length
+          ? list.map((f) => `<option>${esc(f)}</option>`).join('')
+          : '<option value="">(no character yet)</option>';
+      }
+      $('btnLoad').onclick = () =>
+        $('charList').value && call('/api/load', { pack: PACK, file: $('charList').value });
+      (async () => {
+        try {
+          DATA = await api('/api/data', {});
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+        await listCharacters().catch((e) => flash(e.message, 'err'));
+      })();
+    </script>
+  </body>
+</html>

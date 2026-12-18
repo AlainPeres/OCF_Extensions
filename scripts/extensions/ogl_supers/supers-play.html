@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open superheroes: play</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #deddd8;
+        --accent: #8a2f3b;
+        --accent-ink: #fff;
+        --bad: #b3261e;
+        --good: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181a;
+          --card: #222326;
+          --ink: #ececee;
+          --muted: #a0a0a6;
+          --line: #38393d;
+          --accent: #e08a96;
+          --accent-ink: #111;
+          --bad: #f2b8b5;
+          --good: #a5d6a7;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 7px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary,
+      button.rec {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      button.small {
+        padding: 0 6px;
+        font-size: 12px;
+      }
+      input[type='number'] {
+        width: 56px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 2px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .grid div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .grid small {
+        display: block;
+        color: var(--muted);
+      }
+      .grid b {
+        font-size: 18px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 6px;
+      }
+      .stats div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px 6px;
+      }
+      .stats small {
+        display: block;
+        color: var(--muted);
+      }
+      .bad {
+        color: var(--bad);
+      }
+      .badge {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0 8px;
+        margin: 2px;
+        font-size: 12px;
+      }
+      .badge.bad {
+        border-color: var(--bad);
+      }
+      .msg {
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 8px 16px 0;
+      }
+      .msg.err {
+        background: color-mix(in srgb, var(--bad) 15%, transparent);
+        color: var(--bad);
+      }
+      .msg.ok {
+        background: color-mix(in srgb, var(--good) 15%, transparent);
+      }
+      .issues li {
+        color: var(--bad);
+      }
+      .hidden {
+        display: none;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 3px;
+        align-items: center;
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 320px;
+        overflow: auto;
+      }
+      #log .entry {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0;
+      }
+      details summary {
+        cursor: pointer;
+      }
+      .desc {
+        white-space: pre-wrap;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Open superheroes: play</h1>
+      <select id="charList"></select>
+      <button id="btnLoad" class="primary">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnYaml">YAML</button>
+      <span id="who" style="margin-left: auto; font-weight: 600"></span>
+    </header>
+    <div id="messages"></div>
+    <main id="main" class="hidden">
+      <div>
+        <section>
+          <div id="identity"></div>
+          <ul class="issues" id="issues"></ul>
+          <div id="badges"></div>
+          <h3>Abilities (click: an ability check)</h3>
+          <div class="grid" id="abilities"></div>
+          <h3>Defenses (click: a resistance check)</h3>
+          <div class="stats" id="defenses"></div>
+          <div class="row">
+            <label class="inline">DC <input type="number" id="kDc" /></label>
+            <label class="inline">Bonus <input type="number" id="kBonus" value="0" /></label>
+            <label class="inline"><input type="checkbox" id="kRoutine" /> routine</label>
+            <button id="btnInit">Initiative</button>
+          </div>
+        </section>
+        <section id="secPause" class="hidden">
+          <h2 id="pauseTitle"></h2>
+          <div id="pauseBody"></div>
+        </section>
+        <section>
+          <h2>Combat</h2>
+          <div class="row">
+            <label class="inline"
+              >Target defense <input type="number" id="aDef" value="10"
+            /></label>
+            <label class="inline"
+              >Maneuver
+              <select id="aMan">
+                <option value="none">none</option>
+                <option value="accurate">accurate</option>
+                <option value="all-out">all-out</option>
+                <option value="defensive">defensive</option>
+                <option value="power">power</option>
+              </select></label
+            >
+            <label class="inline"
+              >Trade
+              <select id="aTrade">
+                <option value="2">2</option>
+                <option value="1">1</option>
+              </select></label
+            >
+            <label class="inline">Bonus <input type="number" id="aBonus" value="0" /></label>
+          </div>
+          <div class="row">
+            <label class="inline"
+              >Range
+              <select id="aRange">
+                <option value="short">short</option>
+                <option value="medium">medium (−2)</option>
+                <option value="long">long (−5)</option>
+              </select></label
+            >
+            <label class="inline"
+              >Cover
+              <select id="aCover">
+                <option value="none">none</option>
+                <option value="partial">partial (−2)</option>
+                <option value="total">total (−5)</option>
+              </select></label
+            >
+            <label class="inline"
+              >Concealment
+              <select id="aConceal">
+                <option value="none">none</option>
+                <option value="partial">partial (−2)</option>
+                <option value="total">total (−5)</option>
+              </select></label
+            >
+            <label class="inline"><input type="checkbox" id="aAim" /> aimed</label>
+            <label class="inline"><input type="checkbox" id="aCharge" /> charge</label>
+            <label class="inline"><input type="checkbox" id="aProne" /> target prone</label>
+            <label class="inline"><input type="checkbox" id="aRoutine" /> routine</label>
+          </div>
+          <table id="attacks"></table>
+          <h3>Hit</h3>
+          <div class="row">
+            <label class="inline">Damage rank <input type="number" id="dRank" min="0" /></label>
+            <label class="inline"><input type="checkbox" id="dCrit" /> critical</label>
+            <label class="inline"><input type="checkbox" id="dBallistic" /> ballistic</label>
+            <label class="inline"><input type="checkbox" id="dMinion" /> minion</label>
+            <button id="btnResist" class="primary">Resist damage</button>
+          </div>
+          <div class="row">
+            <label class="inline">Affliction rank <input type="number" id="fRank" min="0" /></label>
+            <select id="fDefense">
+              <option value="fortitude">Fortitude</option>
+              <option value="will">Will</option>
+              <option value="dodge">Dodge</option>
+            </select>
+            <select id="fFirst"></select>
+            <select id="fSecond"></select>
+            <select id="fThird"></select>
+            <label class="inline"><input type="checkbox" id="fOngoing" /> ongoing</label>
+            <button id="btnAffliction">Resist affliction</button>
+          </div>
+          <h3>Turn</h3>
+          <div class="row">
+            <button id="btnRecover">Recover</button>
+            <button id="btnRest">A minute of rest</button>
+            <button id="btnDying">Dying check</button>
+            <select id="eBenefit">
+              <option value="action">an extra action</option>
+              <option value="bonus">+2 to a check</option>
+              <option value="power">a power +1 rank</option>
+              <option value="power-stunt">a power stunt</option>
+              <option value="resistance">a new resistance check</option>
+              <option value="retry">a retry</option>
+              <option value="speed">speed +1</option>
+              <option value="strength">Strength +1</option>
+            </select>
+            <button id="btnEffort">Extra effort</button>
+            <label class="inline"
+              ><input type="checkbox" id="tVictory" /> a Victory Point against fatigue</label
+            >
+            <button id="btnTurn">Start of turn</button>
+            <button id="btnEnd">End of the conflict</button>
+          </div>
+          <div class="row">
+            <span id="victory" class="muted"></span>
+            <select id="vUse">
+              <option value="improve-roll">improve a roll</option>
+              <option value="recover">recover</option>
+              <option value="heroic-feat">a heroic feat</option>
+              <option value="edit-scene">edit the scene</option>
+              <option value="inspiration">inspiration</option>
+              <option value="instant-counter">an instant counter</option>
+            </select>
+            <select id="vRecover">
+              <option value="">(the worst)</option>
+              <option value="dazed">dazed</option>
+              <option value="fatigued">fatigued</option>
+              <option value="stunned">stunned</option>
+              <option value="exhausted">exhausted</option>
+            </select>
+            <button id="btnVictory">Spend a Victory Point</button>
+          </div>
+        </section>
+        <section>
+          <h2>Conditions</h2>
+          <div class="row" id="conditions"></div>
+          <div class="row"><button id="btnClear" class="small">Clear every condition</button></div>
+        </section>
+        <section>
+          <h2>Rules</h2>
+          <div id="actionGroups"></div>
+        </section>
+        <section id="secForm" class="hidden">
+          <h2 id="formTitle"></h2>
+          <div id="formBody"></div>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Powers</h2>
+          <table id="powers"></table>
+          <div class="row">
+            <select id="addEffect" style="max-width: 220px"></select>
+            <input id="addName" placeholder="name" size="14" />
+            <button id="btnAddPower">Add a power</button>
+          </div>
+        </section>
+        <section>
+          <h2>Skills</h2>
+          <p class="muted">Click a skill to roll (DC, bonus and routine above).</p>
+          <table id="skills"></table>
+        </section>
+        <section>
+          <h2>Advantages</h2>
+          <div id="advantages"></div>
+          <div class="row">
+            <select id="addAdvantage" style="max-width: 220px"></select>
+            <button id="btnAddAdvantage">Add an advantage</button>
+          </div>
+        </section>
+        <section>
+          <h2>Equipment</h2>
+          <div id="equipPoints" class="muted"></div>
+          <table id="gear"></table>
+          <div class="row">
+            <select id="acqKind">
+              <option value="gear">gear</option>
+              <option value="vehicle">a vehicle</option>
+              <option value="installation">a headquarters</option>
+              <option value="facility">a feature</option>
+            </select>
+            <select id="acqItem" style="max-width: 220px"></select>
+            <button id="btnAcquire">Add</button>
+          </div>
+        </section>
+        <section>
+          <h2>Log</h2>
+          <div id="log"></div>
+        </section>
+        <section id="secYaml" class="hidden">
+          <h2>YAML</h2>
+          <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
+        </section>
+      </div>
+    </main>
+    <script>
+      const PACK = 'ogl-supers';
+      const P = (id) => `${PACK}:${id}`;
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
+      const kebab = (s) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+      let state = null;
+      let DATA = { items: {} };
+      const history = [];
+
+      async function api(path, body) {
+        const res = await fetch(
+          path,
+          body === undefined
+            ? {}
+            : {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(body),
+              },
+        );
+        const type = res.headers.get('content-type') || '';
+        const data = type.includes('json') ? await res.json() : await res.text();
+        if (!res.ok) throw new Error(data.error || data || res.statusText);
+        return data;
+      }
+      const flash = (text, kind = 'ok') =>
+        ($('messages').innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : '');
+      async function call(path, body) {
+        try {
+          const v = await api(path, body);
+          render(v);
+          return v;
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      }
+      // An action of the rules or of a copy (entry), its choices the player's (it pauses then).
+      const run = (action, params = {}, entry, answers) =>
+        call('/api/run', {
+          sid: state.sid,
+          action: P(action),
+          ...(entry ? { entry } : {}),
+          params,
+          auto: false,
+          ...(answers ? { answers } : {}),
+        });
+      const setField = (field, value) =>
+        call('/api/set', { sid: state.sid, field: P(field), value });
+      const changes = (list, message) =>
+        call('/api/changes', { sid: state.sid, changes: list, message });
+
+      const fieldsOf = (v) => {
+        const out = {};
+        // Every value first (a condition's flag the groups don't show), then the shown ones.
+        for (const [id, value] of Object.entries(v.values ?? {})) out[local(id)] = { id, value };
+        for (const g of v.groups) for (const f of g.fields) out[local(f.id)] = f;
+        return out;
+      };
+      const raw = (id) =>
+        [...(state.character.features ?? []), ...(state.character.inventory ?? [])].find(
+          (x) => x.id === id,
+        ) ?? {};
+      const stateOf = (c, key) => raw(c.id)?.state?.[key];
+      const computed = (c, key) => c.computed.find((x) => x.key === key)?.value;
+      const item = (id) => DATA.items[id] ?? { fields: {}, name: local(id), tags: [] };
+      const copiesOf = (v, type) => v.copies.filter((c) => local(c.typeId) === type);
+      const actionsOf = (v, entry) => v.actions.filter((a) => a.entry === entry);
+      const num = (id) =>
+        ($(id).value ?? '') === '' ? undefined : Math.trunc(Number($(id).value));
+      // The check controls: DC, bonus, routine.
+      const checkParams = () => ({
+        ...(num('kDc') !== undefined ? { dc: num('kDc') } : {}),
+        bonus: num('kBonus') ?? 0,
+        routine: $('kRoutine').checked,
+      });
+
+      // The sheet (supers.html) frames this page as its Play mode: the character is the server's
+      // session, passed by its ID.
+      window.ocfCharacter = {
+        get: () => state && { sid: state.sid },
+        set: ({ sid }) => call('/api/mode', { sid, mode: 'play' }),
+        listed: () => listCharacters(),
+      };
+
+      const ABILITIES = [
+        ['str', 'STR'],
+        ['sta', 'STA'],
+        ['agl', 'AGL'],
+        ['dex', 'DEX'],
+        ['fgt', 'FGT'],
+        ['int', 'INT'],
+        ['awe', 'AWE'],
+        ['pre', 'PRE'],
+      ];
+      const DEFENSES = ['dodge', 'parry', 'fortitude', 'toughness', 'will'];
+      const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+      function render(v) {
+        state = v;
+        $('main').classList.remove('hidden');
+        if (v.error) flash(v.error, 'err');
+        else if (v.message) flash(v.message);
+        const f = fieldsOf(v);
+        const val = (k) => f[k]?.value ?? '–';
+        const name = f['identity.name']?.value || v.character.id;
+        $('who').textContent = name;
+        const archetype = copiesOf(v, 'archetype')[0];
+        $('identity').innerHTML =
+          `<b style="font-size:17px">${esc(name)}</b> <span class="muted">${archetype ? esc(archetype.label) + ' · ' : ''}power level ${esc(val('power.level'))} · ${esc(val('points.spent'))} of ${esc(val('points.total'))} points</span>` +
+          (f['identity.realName']?.value
+            ? `<div><span class="muted">Real name</span> ${esc(f['identity.realName'].value)}</div>`
+            : '');
+        $('issues').innerHTML = v.issues.map((i) => `<li>${esc(i)}</li>`).join('');
+        // The conditions on, then the states the sheet works out.
+        const conditions = v.inputs.filter((i) => /(^|:)conditions\./.test(i.id));
+        const on = conditions.filter((i) => String(i.value) === 'true');
+        $('badges').innerHTML = [
+          ...on.map((i) => `<span class="badge bad">${esc(i.label)}</span>`),
+          ...(Number(f['damage.penalty']?.value) > 0
+            ? [`<span class="badge bad">Damage −${esc(f['damage.penalty'].value)}</span>`]
+            : []),
+          ...(String(f['effort.pending']?.value) === 'true'
+            ? ['<span class="badge">Extra effort: fatigue at the start of the turn</span>']
+            : []),
+        ].join('');
+        $('abilities').innerHTML = ABILITIES.map(([a, l]) => {
+          const absent = String(f[`abilities.${a}.absent`]?.value) === 'true';
+          return `<div ${absent ? '' : `data-ability="${a}" style="cursor:pointer"`} title="Ability check"><small>${l}</small><b>${absent ? '—' : esc(val(`abilities.${a}.rank`))}</b></div>`;
+        }).join('');
+        $('abilities')
+          .querySelectorAll('[data-ability]')
+          .forEach(
+            (d) =>
+              (d.onclick = () =>
+                run('ability-check', { ability: d.dataset.ability, ...checkParams() })),
+          );
+        const stat = (label, value, data) =>
+          `<div ${data ? `data-defense="${data}" style="cursor:pointer"` : ''}><small>${esc(label)}</small><b>${esc(value)}</b></div>`;
+        $('defenses').innerHTML = [
+          ...DEFENSES.map((d) => stat(cap(d), val(`defenses.${d}`), d)),
+          stat('Initiative', val('initiative')),
+          stat('Close / ranged', `${val('attack.close')} / ${val('attack.ranged')}`),
+          stat('Unarmed damage', val('damage.unarmed')),
+          stat('Victory Points', val('victory.points')),
+        ].join('');
+        $('defenses')
+          .querySelectorAll('[data-defense]')
+          .forEach(
+            (d) =>
+              (d.onclick = () =>
+                run('resistance-check', {
+                  defense: d.dataset.defense,
+                  ...(num('kDc') !== undefined ? { dc: num('kDc') } : {}),
+                  bonus: num('kBonus') ?? 0,
+                })),
+          );
+        $('victory').textContent = `${val('victory.points')} Victory Point(s)`;
+        renderConditions(conditions);
+        renderAttacks(v);
+        renderPowers(v);
+        renderSkills(v, f);
+        renderAdvantages(v);
+        renderGear(v, f);
+        renderActions(v);
+        renderPause(v);
+        if (v.outcome) {
+          history.unshift(v.outcome);
+          history.length = Math.min(history.length, 40);
+        }
+        renderLog();
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      }
+
+      // The conditions: a box each; the affliction's three degrees choose among them.
+      function renderConditions(conditions) {
+        $('conditions').innerHTML = conditions
+          .map(
+            (i) =>
+              `<label class="inline"><input type="checkbox" data-cond="${esc(i.id)}" ${String(i.value) === 'true' ? 'checked' : ''}> ${esc(i.label)}</label>`,
+          )
+          .join('');
+        $('conditions')
+          .querySelectorAll('[data-cond]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                call('/api/set', { sid: state.sid, field: el.dataset.cond, value: el.checked })),
+          );
+        for (const [id, empty] of [
+          ['fFirst', false],
+          ['fSecond', true],
+          ['fThird', true],
+        ]) {
+          const was = $(id).value;
+          $(id).innerHTML =
+            (empty ? '<option value="">—</option>' : '') +
+            conditions
+              .map(
+                (i) =>
+                  `<option value="${esc(i.id)}" ${i.id === was ? 'selected' : ''}>${esc(i.label)}</option>`,
+              )
+              .join('');
+        }
+      }
+
+      // The attack options above, for a power's, a weapon's or an unarmed attack.
+      const attackParams = (withRange = true) => ({
+        defense: num('aDef') ?? 10,
+        maneuver: $('aMan').value,
+        trade: Number($('aTrade').value),
+        ...(withRange
+          ? { range: $('aRange').value, cover: $('aCover').value, concealment: $('aConceal').value }
+          : {}),
+        aim: $('aAim').checked,
+        charge: $('aCharge').checked,
+        targetProne: $('aProne').checked,
+        routine: $('aRoutine').checked,
+        bonus: num('aBonus') ?? 0,
+      });
+      // What can attack: unarmed, each attack power, each weapon.
+      function renderAttacks(v) {
+        const rows = [
+          `<tr><td>Unarmed</td><td class="num">${esc(fieldsOf(v)['attack.close']?.value ?? '')}</td><td class="num">${esc(fieldsOf(v)['damage.unarmed']?.value ?? '')}</td><td class="num"><button class="small primary" data-unarmed="1">Attack</button></td></tr>`,
+        ];
+        for (const c of v.copies) {
+          const acts = actionsOf(v, c.id).map((a) => local(a.id));
+          if (!acts.includes('attack')) continue;
+          rows.push(
+            `<tr><td>${esc(c.label)}</td><td class="num">${esc(computed(c, 'attackBonus') ?? '')}</td><td class="num">${esc(computed(c, 'rank') ?? '')} (DC ${esc(computed(c, 'dc') ?? '')})</td><td class="num"><button class="small primary" data-attack="${esc(c.id)}">Attack</button></td></tr>`,
+          );
+        }
+        $('attacks').innerHTML =
+          '<tr><th>Attack</th><th class="num">Bonus</th><th class="num">Rank</th><th></th></tr>' +
+          rows.join('');
+        $('attacks')
+          .querySelectorAll('[data-attack]')
+          .forEach((b) => (b.onclick = () => run('attack', attackParams(), b.dataset.attack)));
+        $('attacks')
+          .querySelectorAll('[data-unarmed]')
+          .forEach((b) => (b.onclick = () => run('unarmed-attack', attackParams(false))));
+      }
+
+      // The powers: name, ranks, rank and DC, on or off, extras and flaws (added or removed),
+      // the copy's actions.
+      const modifiers = () =>
+        Object.entries(DATA.items)
+          .filter(
+            ([, it]) =>
+              it.type === 'template' && it.tags.some((t) => t === 'extra' || t === 'flaw'),
+          )
+          .toSorted((a, b) => a[1].name.localeCompare(b[1].name));
+      function renderPowers(v) {
+        const powers = copiesOf(v, 'effect');
+        const mods = modifiers();
+        $('powers').innerHTML = powers.length
+          ? '<tr><th>Power</th><th class="num">Ranks</th><th class="num">Rank, DC</th><th></th></tr>' +
+            powers
+              .map((c) => {
+                const r = raw(c.id);
+                const st = r.state ?? {};
+                const it = item(c.item);
+                const templates = (r.templates ?? [])
+                  .map((t) => {
+                    const key = item(t).stateKeys?.[0];
+                    const rank = key && st[key] !== undefined ? ` ${st[key]}` : '';
+                    return `<span class="badge">${esc(item(t).name)}${esc(rank)} <a href="#" data-untemplate="${esc(t)}" data-entry="${esc(c.id)}" title="Remove">×</a></span>`;
+                  })
+                  .join(' ');
+                const acts = actionsOf(v, c.id).map((a) => local(a.id));
+                const onOff = acts.includes('toggle-power')
+                  ? `<button class="small" data-toggle="${esc(c.id)}">${st.active === false ? 'Turn on' : 'Turn off'}</button>`
+                  : '';
+                return `<tr><td><input data-name="${esc(c.id)}" value="${esc(st.name ?? '')}" placeholder="name" size="12"> ${esc(it.name)}${st.array ? ` <span class="muted">(alternate of ${esc(st.array)})</span>` : ''}${st.active === false ? ' <span class="muted">(off)</span>' : ''}<div>${templates}</div>
+                  <div class="row" style="margin-top:2px"><select data-modsel="${esc(c.id)}" style="max-width:160px"><option value="">extra or flaw…</option>${mods.map(([id, m]) => `<option value="${esc(id)}">${esc(m.name)} (${m.tags.includes('extra') ? 'extra' : 'flaw'})</option>`).join('')}</select></div></td>
+                  <td class="num"><input type="number" min="1" data-ranks="${esc(c.id)}" value="${esc(st.ranks ?? '')}" style="width:4em"></td>
+                  <td class="num">${esc(computed(c, 'rank') ?? '')}${Number(computed(c, 'dc')) > 0 ? `, DC ${esc(computed(c, 'dc'))}` : ''}</td>
+                  <td class="num">${onOff} ${acts.includes('effect-check') ? `<button class="small" data-check="${esc(c.id)}">Effect check</button>` : ''} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">No power.</td></tr>';
+        const box = $('powers');
+        box
+          .querySelectorAll('[data-name]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                changes([
+                  { type: 'setState', entry: el.dataset.name, key: 'name', value: el.value },
+                ])),
+          );
+        box.querySelectorAll('[data-ranks]').forEach(
+          (el) =>
+            (el.onchange = () =>
+              changes([
+                {
+                  type: 'setState',
+                  entry: el.dataset.ranks,
+                  key: 'ranks',
+                  value: Math.max(1, Math.trunc(Number(el.value) || 1)),
+                },
+              ])),
+        );
+        box
+          .querySelectorAll('[data-modsel]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                el.value &&
+                changes([{ type: 'applyTemplate', entry: el.dataset.modsel, template: el.value }])),
+          );
+        box.querySelectorAll('[data-untemplate]').forEach(
+          (a) =>
+            (a.onclick = (e) => {
+              e.preventDefault();
+              changes([
+                { type: 'removeTemplate', entry: a.dataset.entry, template: a.dataset.untemplate },
+              ]);
+            }),
+        );
+        box
+          .querySelectorAll('[data-toggle]')
+          .forEach((b) => (b.onclick = () => run('toggle-power', {}, b.dataset.toggle)));
+        box.querySelectorAll('[data-check]').forEach(
+          (b) =>
+            (b.onclick = () =>
+              run(
+                'effect-check',
+                {
+                  ...(num('kDc') !== undefined ? { dc: num('kDc') } : {}),
+                  bonus: num('kBonus') ?? 0,
+                  routine: $('kRoutine').checked,
+                },
+                b.dataset.check,
+              )),
+        );
+        bindRemove(box);
+      }
+      function bindRemove(box) {
+        box
+          .querySelectorAll('[data-remove]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                confirm('Remove it?') &&
+                changes([{ type: 'removeItem', entry: b.dataset.remove }])),
+          );
+      }
+
+      // The skills: modifier, ranks; a click rolls.
+      const SKILLS = [
+        'acrobatics',
+        'athletics',
+        'closeCombat',
+        'deception',
+        'expertise',
+        'insight',
+        'intimidation',
+        'investigation',
+        'perception',
+        'persuasion',
+        'rangedCombat',
+        'sleightOfHand',
+        'stealth',
+        'technology',
+        'treatment',
+        'vehicles',
+      ];
+      function renderSkills(v, f) {
+        $('skills').innerHTML =
+          '<tr><th>Skill</th><th class="num">Ranks</th><th class="num">Modifier</th></tr>' +
+          SKILLS.map((s) => {
+            const total = f[`skills.${s}.total`];
+            const ranks = f[`skills.${s}.ranks`]?.value ?? 0;
+            const spec = f[`skills.${s}.specialty`]?.value;
+            const untrained = String(f[`skills.${s}.trainedOnly`]?.value) === 'true';
+            return `<tr><td>${untrained ? `<span class="muted">${esc(total?.label ?? s)}</span>` : `<a href="#" data-skill="${kebab(s)}">${esc(total?.label ?? s)}</a>`}${spec ? ` <span class="muted">(${esc(spec)})</span>` : ''}</td><td class="num">${esc(ranks)}</td><td class="num"><b>${esc(total?.value ?? '')}</b></td></tr>`;
+          }).join('');
+        $('skills')
+          .querySelectorAll('[data-skill]')
+          .forEach(
+            (a) =>
+              (a.onclick = (e) => {
+                e.preventDefault();
+                run('skill-check', { skill: a.dataset.skill, ...checkParams() });
+              }),
+          );
+      }
+
+      // The advantages: ranks and specialty; added or removed.
+      function renderAdvantages(v) {
+        const list = copiesOf(v, 'advantage');
+        $('advantages').innerHTML = list.length
+          ? `<table>${list
+              .map((c) => {
+                const it = item(c.item).fields;
+                const r = stateOf(c, 'ranks') ?? 1;
+                return `<tr><td>${esc(c.label)}</td><td class="num">${it.ranked ? `<input type="number" min="1" data-advranks="${esc(c.id)}" value="${esc(r)}" style="width:4em">` : ''}</td><td class="num"><button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
+              })
+              .join('')}</table>`
+          : '<p class="muted">No advantage.</p>';
+        $('advantages')
+          .querySelectorAll('[data-advranks]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                changes([
+                  {
+                    type: 'setState',
+                    entry: el.dataset.advranks,
+                    key: 'ranks',
+                    value: Math.max(1, Math.trunc(Number(el.value) || 1)),
+                  },
+                ])),
+          );
+        bindRemove($('advantages'));
+      }
+
+      // The equipment: its points, each item with its actions (attack above), worn or not.
+      const GEAR_TYPES = ['gear', 'vehicle', 'installation', 'facility'];
+      const OWN_ENTRY_ACTIONS = ['attack', 'toggle-power', 'effect-check'];
+      function renderGear(v, f) {
+        $('equipPoints').textContent =
+          `Equipment points: ${f['equipment.spent']?.value ?? 0} of ${f['equipment.points']?.value ?? 0} spent`;
+        const list = v.copies.filter((c) => GEAR_TYPES.includes(local(c.typeId)));
+        $('gear').innerHTML = list.length
+          ? list
+              .map((c) => {
+                const type = local(c.typeId);
+                const st = raw(c.id).state ?? {};
+                const acts = actionsOf(v, c.id).filter(
+                  (a) => !OWN_ENTRY_ACTIONS.includes(local(a.id)),
+                );
+                // Armor and shields count only worn (on by default).
+                const it = item(c.item).fields;
+                const wear =
+                  type === 'gear' && (it.protection > 0 || it.activeDefense > 0)
+                    ? `<label class="inline"><input type="checkbox" data-worn="${esc(c.id)}" ${st.worn !== false ? 'checked' : ''}> worn</label>`
+                    : '';
+                const damage =
+                  Number(st.damage) > 0
+                    ? ` <span class="badge bad">damaged ${esc(st.damage)}</span>`
+                    : '';
+                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${wear} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">No equipment.</td></tr>';
+        $('gear')
+          .querySelectorAll('[data-worn]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                changes([
+                  { type: 'setState', entry: el.dataset.worn, key: 'worn', value: el.checked },
+                ])),
+          );
+        $('gear')
+          .querySelectorAll('[data-form]')
+          .forEach((b) => (b.onclick = () => openForm(b.dataset.form, b.dataset.entry)));
+        bindRemove($('gear'));
+      }
+
+      // ---- The rules' other actions, by theme (rules/display.yaml), each with its form
+      const OWN_CONTROLS = [
+        'ability-check',
+        'skill-check',
+        'resistance-check',
+        'initiative-check',
+        'unarmed-attack',
+        'resist-damage',
+        'resist-affliction',
+        'recover',
+        'recover-condition',
+        'dying-check',
+        'extra-effort',
+        'start-turn',
+        'end-conflict',
+        'spend-victory',
+        'clear-conditions',
+      ];
+      function renderActions(v) {
+        const rules = v.actions.filter(
+          (a) =>
+            !a.entry &&
+            !a.start &&
+            !a.hiddenByPack &&
+            a.group &&
+            !a.forCreation &&
+            !OWN_CONTROLS.includes(local(a.id)) &&
+            !OWN_ENTRY_ACTIONS.includes(local(a.id)),
+        );
+        const groups = new Map((v.actionGroups ?? []).map((g) => [g, []]));
+        for (const a of rules) groups.get(a.group)?.push(a);
+        $('actionGroups').innerHTML =
+          [...groups]
+            .filter(([, list]) => list.length)
+            .map(
+              ([g, list]) =>
+                `<h3>${esc(g)}</h3><div class="row">${list.map((a) => `<button class="small" data-form="${esc(local(a.id))}">${esc(a.name)}</button>`).join(' ')}</div>`,
+            )
+            .join('') || '<p class="muted">None.</p>';
+        $('actionGroups')
+          .querySelectorAll('[data-form]')
+          .forEach((b) => (b.onclick = () => openForm(b.dataset.form)));
+      }
+      async function openForm(id, entry) {
+        let d;
+        try {
+          d = await api('/api/describe', {
+            sid: state.sid,
+            action: P(id),
+            ...(entry ? { entry } : {}),
+          });
+        } catch (e) {
+          return flash(e.message, 'err');
+        }
+        if (d.error) return flash(d.error, 'err');
+        if (!d.params.length) return run(id, {}, entry);
+        $('secForm').classList.remove('hidden');
+        $('formTitle').textContent = d.label;
+        const input = (p) => {
+          const name = `data-name="${esc(p.name)}"`;
+          const opts = p.options || p.values;
+          if (opts)
+            return `<select ${name}>${p.required || p.default !== undefined ? '' : '<option value=""></option>'}${opts.map((o) => `<option value="${esc(o.id)}" ${o.id === p.default ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+          if (p.type === 'boolean')
+            return `<input type="checkbox" ${name} ${p.default ? 'checked' : ''}>`;
+          if (p.type === 'integer' || p.type === 'decimal')
+            return `<input type="number" ${name} value="${p.default ?? ''}" style="width:6em">`;
+          return `<input ${name} value="${esc(p.default ?? '')}" size="12">`;
+        };
+        $('formBody').innerHTML =
+          `<table>${d.params.map((p) => `<tr><td>${esc(p.label)}</td><td>${input(p)}</td></tr>`).join('')}</table>
+          <div class="row"><button class="primary" id="fRun">Run</button><button id="fClose">Close</button></div>`;
+        $('fRun').onclick = () => {
+          const params = {};
+          for (const p of d.params) {
+            const el = $('formBody').querySelector(`[data-name="${CSS.escape(p.name)}"]`);
+            if (p.type === 'boolean') params[p.name] = el.checked;
+            else if (el.value === '') continue;
+            else if (p.type === 'integer') params[p.name] = Math.trunc(Number(el.value));
+            else if (p.type === 'decimal') params[p.name] = Number(el.value);
+            else params[p.name] = el.value;
+          }
+          $('secForm').classList.add('hidden');
+          run(id, params, entry);
+        };
+        $('fClose').onclick = () => $('secForm').classList.add('hidden');
+      }
+
+      function renderPause(v) {
+        const p = v.paused;
+        $('secPause').classList.toggle('hidden', !p);
+        if (!p) return;
+        $('pauseTitle').textContent = p.title || p.action;
+        const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
+        if (p.kind === 'choice') {
+          $('pauseBody').innerHTML =
+            `${p.options.length > 12 ? '<input id="pFilter" placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}<div class="options">${p.options.map((o) => `<button data-id="${esc(o.id)}" class="${o.id === p.recommended ? 'rec' : ''}">${esc(o.id === '#done' ? 'Done' : o.label)}</button>`).join('')}</div>
+            <div class="row">${p.recommended ? '<button id="pAuto">Recommended for the rest</button>' : ''}<button id="pCancel">Cancel</button></div>`;
+          $('pauseBody')
+            .querySelectorAll('[data-id]')
+            .forEach((b) => (b.onclick = () => answer({ option: b.dataset.id })));
+          if ($('pFilter'))
+            $('pFilter').oninput = (e) => {
+              const q = e.target.value.toLowerCase();
+              $('pauseBody')
+                .querySelectorAll('[data-id]')
+                .forEach((b) =>
+                  b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q)),
+                );
+            };
+          if ($('pAuto')) $('pAuto').onclick = () => answer({ option: p.recommended }, true);
+        } else if (p.kind === 'dice') {
+          $('pauseBody').innerHTML =
+            `<p>${esc(p.dice?.label ?? 'Roll the dice')}</p><div class="row"><button id="pRoll" class="primary">Roll</button><button id="pCancel">Cancel</button></div>`;
+          $('pRoll').onclick = () => answer({ roll: 'auto' });
+        } else
+          $('pauseBody').innerHTML =
+            `<p class="muted">This page can't answer a ${esc(p.kind)} pause.</p><div class="row"><button id="pCancel">Cancel</button></div>`;
+        $('pCancel').onclick = () => call('/api/cancel', { sid: v.sid });
+      }
+
+      // The log: each result, its rolls, its data (degrees, DCs…), what changed. A flag at
+      // false (an option not taken) isn't shown, nor a value without a label of its own (its
+      // ID: an internal state).
+      const shown = (o) => o.changed.filter((c) => !/^[a-z0-9-]+:/.test(c.label));
+      function renderLog() {
+        $('log').innerHTML = history.length
+          ? history
+              .map(
+                (
+                  o,
+                ) => `<div class="entry"><b>${esc(o.action)}</b> → <b>${esc(o.result || 'done')}</b>
+                ${o.rolls.map((r) => `<div class="muted">${esc(r.label)}: ${esc(r.roll)} = <b>${esc(r.total)}</b>${r.band ? ' (' + esc(r.band) + ')' : ''}</div>`).join('')}
+                ${
+                  o.data.filter((d) => String(d.value) !== 'false').length
+                    ? `<div>${o.data
+                        .filter((d) => String(d.value) !== 'false')
+                        .map((d) => `${esc(d.key)} ${esc(d.value)}`)
+                        .join(' · ')}</div>`
+                    : ''
+                }
+                ${
+                  shown(o).length
+                    ? `<div class="muted">${shown(o)
+                        .map((c) => `${esc(c.label)}: ${esc(c.from)} → ${esc(c.to)}`)
+                        .join('; ')}</div>`
+                    : ''
+                }</div>`,
+              )
+              .join('')
+          : '<p class="muted">Nothing rolled yet.</p>';
+      }
+
+      // ---- The controls
+      $('btnInit').onclick = () => run('initiative-check');
+      $('btnResist').onclick = () =>
+        run('resist-damage', {
+          rank: num('dRank') ?? 0,
+          critical: $('dCrit').checked,
+          ballistic: $('dBallistic').checked,
+          minion: $('dMinion').checked,
+          bonus: num('kBonus') ?? 0,
+        });
+      $('btnAffliction').onclick = () =>
+        run('resist-affliction', {
+          defense: $('fDefense').value,
+          rank: num('fRank') ?? 0,
+          first: $('fFirst').value,
+          ...($('fSecond').value ? { second: $('fSecond').value } : {}),
+          ...($('fThird').value ? { third: $('fThird').value } : {}),
+          ongoing: $('fOngoing').checked,
+          bonus: num('kBonus') ?? 0,
+        });
+      $('btnRecover').onclick = () => run('recover');
+      $('btnRest').onclick = () => run('recover-condition');
+      $('btnDying').onclick = () => run('dying-check');
+      $('btnEffort').onclick = () => run('extra-effort', { benefit: $('eBenefit').value });
+      $('btnTurn').onclick = () => run('start-turn', { spendVictory: $('tVictory').checked });
+      $('btnEnd').onclick = () => run('end-conflict');
+      $('btnClear').onclick = () => run('clear-conditions');
+      $('btnVictory').onclick = () =>
+        run('spend-victory', {
+          use: $('vUse').value,
+          ...($('vUse').value === 'recover' && $('vRecover').value
+            ? { recover: $('vRecover').value }
+            : {}),
+        });
+      // Adding: a power (an effect, named), an advantage, an item of equipment.
+      const options = (type) =>
+        Object.entries(DATA.items)
+          .filter(([, it]) => it.type === type)
+          .toSorted((a, b) => a[1].name.localeCompare(b[1].name))
+          .map(([id, it]) => `<option value="${esc(id)}">${esc(it.name)}</option>`)
+          .join('');
+      function fillLists() {
+        $('addEffect').innerHTML = options('effect');
+        $('addAdvantage').innerHTML = options('advantage');
+        $('acqItem').innerHTML = options($('acqKind').value);
+      }
+      $('acqKind').onchange = fillLists;
+      // A new copy's ID, unused on the character: the item's, then a number (effects-flight-2).
+      const newEntry = (it, more = {}) => {
+        const ids = new Set(
+          [...(state.character.features ?? []), ...(state.character.inventory ?? [])].map(
+            (x) => x.id,
+          ),
+        );
+        const stem = local(it).replace(/\./g, '-');
+        let n = 1;
+        while (ids.has(`${stem}-${n}`)) n++;
+        return { id: `${stem}-${n}`, item: it, ...more };
+      };
+      $('btnAddPower').onclick = () =>
+        state &&
+        changes([
+          {
+            type: 'addItem',
+            entry: newEntry(
+              $('addEffect').value,
+              $('addName').value ? { state: { name: $('addName').value } } : {},
+            ),
+          },
+        ]);
+      $('btnAddAdvantage').onclick = () =>
+        state && changes([{ type: 'addItem', entry: newEntry($('addAdvantage').value) }]);
+      $('btnAcquire').onclick = () =>
+        state && changes([{ type: 'addItem', entry: newEntry($('acqItem').value) }]);
+
+      async function showYaml() {
+        $('yaml').textContent = await api('/api/yaml', { sid: state.sid });
+      }
+      $('btnYaml').onclick = () => {
+        if (!state) return;
+        $('secYaml').classList.toggle('hidden');
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      };
+      // A new character's file: the system's name (the pack's ID), then a suffix the player
+      // chooses (its name suggested): extensions/<pack>-<suffix>.yaml, its ID the same name.
+      async function saveNew() {
+        const suffix = prompt(
+          `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+          state.suffix || '',
+        );
+        if (suffix === null) return null;
+        const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+          if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+          return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+        });
+        state.file = r.file;
+        state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+        return r;
+      }
+      $('btnSave').onclick = async () => {
+        if (!state) return;
+        try {
+          const r = state.file
+            ? await api('/api/save', { sid: state.sid, file: state.file })
+            : await saveNew();
+          if (!r) return;
+          flash('Saved: ' + r.saved);
+          listCharacters?.();
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+      };
+      async function listCharacters() {
+        const list = await api('/api/characters?pack=' + PACK);
+        $('charList').innerHTML = list.length
+          ? list.map((f) => `<option>${esc(f)}</option>`).join('')
+          : '<option value="">(no character yet)</option>';
+        try {
+          const last = localStorage.getItem('supers.file');
+          if (last && list.includes(last)) $('charList').value = last;
+        } catch {}
+      }
+      $('btnLoad').onclick = () => {
+        if (!$('charList').value) return;
+        try {
+          localStorage.setItem('supers.file', $('charList').value);
+        } catch {}
+        history.length = 0;
+        call('/api/load', { pack: PACK, file: $('charList').value });
+      };
+      (async () => {
+        try {
+          DATA = await api('/api/data', {});
+        } catch (e) {
+          flash(e.message, 'err');
+        }
+        fillLists();
+        await listCharacters().catch((e) => flash(e.message, 'err'));
+      })();
+    </script>
+  </body>
+</html>
