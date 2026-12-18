@@ -70,6 +70,9 @@ the creatures:
   (uses, attacks, dice, saves, resistances); the animal companion;
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
-Not yet modelled: more than one casting class a character, the powers with no number, the animal
-companion's feats and skills, flurry of blows, a cursed item's or an artifact's effects; the
-creatures' special abilities and spells (their text only), templates and monster advancement.
+Not yet modelled: more than one casting class a character; the granted powers with no number,
+Fated and the claws' dice; the animal companion's feats, skills and tricks, and the familiar as a
+creature of its own; the creatures' special abilities and spells (their text only), templates and
+monster advancement; a cursed item's or an artifact's effects, an intelligent item's spells;
+a magic trap's summoned monster; a universalist's opposition schools still picked; beyond 20th
+level, and what the game master decides at the table.

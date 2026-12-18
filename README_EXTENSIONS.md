@@ -2460,11 +2460,12 @@ The starting kits aren't in the SRD, which gives gold only: each is what the cla
 wealth always buys (a fighter's longsword, hide armor, heavy wooden shield and backpack), the rest
 of the gold kept. Left out of the tables: the shields and spiked armor as weapons, the net, food
 and lodging, mounts, transport, services, special materials. Metal armor and
-shields are tagged `metal`, but the druid's ban on them isn't applied yet.
+shields are tagged `metal`; the druid's ban on them came with a later lot (`restrictions.yaml`).
 
 In the class features, a new weapon group or favored enemy or terrain gives its extra +1 or +2 to
-the earliest one (the book lets the player pick which). Flurry of blows, animal companions and
-familiars are text, and so are the powers of domains, bloodlines and schools.
+the earliest one (the book lets the player pick which). Flurry of blows (an attack option), the
+familiar's bonus, the powers of domains, bloodlines and schools and the animal companion came
+with later lots (below).
 
 In the magic, one casting class is tracked: a multiclass wizard and cleric casts with the
 higher of the two. The cleric's domain slot takes any spell (the book: a domain spell);
@@ -2539,6 +2540,8 @@ the random treasure tables are left out.
 - The animal companion's feats, skills and tricks picked by the player, its special attacks
   (text in its attacks), share spells and link; the familiar as a creature of its own (its
   bonus to the master is modelled).
+- The creatures' special abilities, spell-like abilities and spells (text in their description),
+  templates (advanced, giant, half-dragon…) and monster advancement by Hit Dice.
 - A poison's unconsciousness and other effects with no number.
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
