@@ -46,7 +46,10 @@ characters:
   attacking as powers do (critical range, accessories, area), armor that doesn't stack with
   Protection (ballistic armor against ballistic attacks only), shields on the active defenses;
   vehicle control and crashes, evasive maneuvers, damage to vehicles and headquarters, repairs
-  and jury-rigs; inventing and rituals;
+  and jury-rigs; inventing and rituals; vehicles as alternates or shared, the Durable, Minion and
+  Summonable modifiers, redlining; a melee weapon breaking under too much Strength; tools for
+  skill checks;
+- chases and races: successes and failures tallied, the speed gap's bonus, vehicle chases;
 - creation, guided and random (`create-character`), with powers; Victory Points a session,
   points awarded;
 - ready-made characters (`create-from-archetype`): the 15 archetypes, 3 constructs and 19 of
@@ -57,7 +60,7 @@ characters:
 
 Not yet modelled: partial modifiers and the effects' own modifiers (as generic extras, flaws and
 flat points), an Alternate Effect's cost against its primary's, Alternate Form; delaying, readying and the initiative order (left to the table); the gear's
-and features' effects beyond their numbers, redlining, vehicle modifiers, chases; the
+and features' effects beyond their numbers, a chase's obstacles; the
 archetypes' other options and the sample characters' gear; two sample characters (one with
 advantages outside the document, one with defenses beyond its power level); the advantages'
 effects beyond their numbers above.

@@ -8,4 +8,5 @@ fields:
   effectRank: 1
   strengthBased: true
   critical: 19
+  weaponToughness: 7
   cost: 2

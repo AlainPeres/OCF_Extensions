@@ -1,0 +1,146 @@
+# Chases and races (Vehicles: Chases and Races; The Basics: Challenges): a challenge where each
+# check's degrees of success add up toward the degrees needed (3 for a standard pursuit), before
+# three degrees of failure put the hero out. Speed ranks: two ranks faster than the opponent,
+# +2 to the check; three or more, +5 (the opponent gets the same when faster). Upping the ante:
+# a pilot sets a higher DC for the round, for everyone; a failure with a vehicle then calls for a
+# control check.
+
+fields:
+  chase.successes: { type: integer, input: true, default: 0, min: 0 }
+  chase.failures: { type: integer, input: true, default: 0, min: 0 }
+  chase.needed: { type: integer, input: true, default: 3, min: 1 }
+
+actions:
+  # A new chase or race: the degrees needed, the tallies back to 0.
+  - id: chase-start
+    tags: [chase]
+    params:
+      needed: { type: integer, default: 3, min: 1 }
+    results: [started]
+    steps:
+      - id: reset
+        kind: changes
+        changes:
+          - { type: set, field: chase.successes, value: 0 }
+          - { type: set, field: chase.failures, value: 0 }
+          - { type: set, field: chase.needed, value: params.needed }
+      - { id: result, kind: outcome, result: "'started'" }
+
+  # A chase check on foot or flying: Acrobatics, Athletics, Expertise (the terrain), Stealth,
+  # Deception or another bonus, the hero's best speed against the opponent's.
+  - id: chase-check
+    tags: [chase]
+    params:
+      trait:
+        {
+          type: enum,
+          values: [acrobatics, athletics, expertise, stealth, deception, other],
+          default: acrobatics,
+        }
+      other: { type: integer, default: 0 }
+      dc: { type: integer, default: 15, min: 0 }
+      speed: { type: integer, optional: true }
+      opponentSpeed: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [gaining, losing, won, out]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              gap: '(has(params.speed) ? params.speed : speed.best) - params.opponentSpeed'
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts:
+          - dice: 1d20
+          - value: >-
+              params.trait == 'other' ? params.other
+                : params.trait == 'acrobatics' ? skills.acrobatics.total
+                : params.trait == 'athletics' ? skills.athletics.total
+                : params.trait == 'expertise' ? skills.expertise.total
+                : params.trait == 'stealth' ? skills.stealth.total : skills.deception.total
+          - value: 'flags.gap >= 3 ? 5 : 2'
+            when: flags.gap >= 2
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                steps.check.total >= params.dc ? floor((steps.check.total - params.dc) / 5) + 1
+                  : -(floor((params.dc - steps.check.total - 1) / 5) + 1)
+      - id: tally
+        kind: changes
+        changes:
+          - { type: adjust, field: chase.successes, by: flags.degree, when: flags.degree > 0 }
+          - { type: adjust, field: chase.failures, by: -flags.degree, when: flags.degree < 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.degree > 0 && chase.successes + flags.degree >= chase.needed ? 'won'
+            : flags.degree < 0 && chase.failures - flags.degree >= 3 ? 'out'
+            : flags.degree > 0 ? 'gaining' : 'losing'
+        data:
+          total: steps.check.total
+          degree: flags.degree
+          successes: 'chase.successes + max(0, flags.degree)'
+          failures: 'chase.failures + max(0, -flags.degree)'
+          opponentBonus: 'flags.gap <= -3 ? 5 : flags.gap <= -2 ? 2 : 0'
+
+  # A vehicle's chase check: Vehicles (less its damage and redlining's strain) and its speed
+  # rank now; a failure calls for a control check.
+  - id: vehicle-chase
+    tags: [chase, vehicle]
+    available: '!self.destroyed && !self.disabled && !self.away && self.speedNow > 0'
+    params:
+      dc: { type: integer, default: 15, min: 0 }
+      opponentSpeed: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [gaining, losing, won, out]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              gap: self.speedNow - params.opponentSpeed
+      - id: check
+        kind: roll
+        tags: [d20, check, skill]
+        parts:
+          - dice: 1d20
+          - value: skills.vehicles.total
+          - { value: -self.damage, when: self.damage > 0 }
+          - { value: -self.strainPenalty, when: self.strainPenalty > 0 }
+          - value: 'flags.gap >= 3 ? 5 : 2'
+            when: flags.gap >= 2
+          - { value: params.bonus, when: params.bonus != 0 }
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              degree: >-
+                steps.check.total >= params.dc ? floor((steps.check.total - params.dc) / 5) + 1
+                  : -(floor((params.dc - steps.check.total - 1) / 5) + 1)
+      - id: tally
+        kind: changes
+        changes:
+          - { type: adjust, field: chase.successes, by: flags.degree, when: flags.degree > 0 }
+          - { type: adjust, field: chase.failures, by: -flags.degree, when: flags.degree < 0 }
+      - id: result
+        kind: outcome
+        result: >-
+          flags.degree > 0 && chase.successes + flags.degree >= chase.needed ? 'won'
+            : flags.degree < 0 && chase.failures - flags.degree >= 3 ? 'out'
+            : flags.degree > 0 ? 'gaining' : 'losing'
+        data:
+          total: steps.check.total
+          degree: flags.degree
+          successes: 'chase.successes + max(0, flags.degree)'
+          failures: 'chase.failures + max(0, -flags.degree)'
+          opponentBonus: 'flags.gap <= -3 ? 5 : flags.gap <= -2 ? 2 : 0'
+          controlCheck: flags.degree < 0

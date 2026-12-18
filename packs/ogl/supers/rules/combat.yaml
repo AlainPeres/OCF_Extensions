@@ -142,7 +142,8 @@ actions:
   # hits with no check; an area one too, the targets making a Dodge check (DC 10 + rank) for half.
   - id: attack
     tags: [combat, attack]
-    available: "item.kind == 'attack'"
+    # A melee weapon broken by too much Strength can't attack until repaired.
+    available: "item.kind == 'attack' && !(has(self.broken) && self.broken)"
     params:
       defense: { type: integer, default: 10, min: 0 }
       routine: { type: boolean, default: false }
@@ -212,6 +213,12 @@ actions:
             value: "params.maneuver == 'all-out' ? -params.trade : params.trade"
             when: "params.maneuver == 'all-out' || params.maneuver == 'defensive'"
           - { type: set, field: combat.aiming, value: false, when: combat.aiming }
+          # Wielded with more Strength than its Toughness, a melee weapon breaks (Melee Weapons).
+          - type: setState
+            entry: self
+            key: broken
+            value: true
+            when: has(self.breaks) && self.breaks
       - id: result
         kind: outcome
         result: >-
@@ -222,6 +229,7 @@ actions:
         data:
           total: steps.check.total
           degrees: 'steps.check.total >= flags.dc ? floor((steps.check.total - flags.dc) / 5) + 1 : 0'
+          broke: has(self.breaks) && self.breaks
           dc: self.dc + flags.shift
           criticalDc: self.dc + flags.shift + 5
 

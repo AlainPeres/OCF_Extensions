@@ -20,13 +20,31 @@ fields:
     formula: >-
       sumCopies(copy.state.alternate ? 1 : copy.fields.cost + (copy.state.laserSight ? 1 : 0) + copy.state.accessories,
         copy.type == 'gear')
+  # Alternate Vehicles: with the array on, the most expensive vehicle in full and 1 point each
+  # for the others. Shared Vehicles: a vehicle's share (the points this hero pays), when set.
+  equipment.vehicleArray: { type: boolean, input: true, default: false }
   equipment.vehicles:
     type: integer
     formula: >-
-      sumCopies(copy.state.alternate ? 1
-          : copy.fields.cost + copy.state.extraStrength + copy.state.extraToughness + copy.state.extraDefense
-            + copy.state.extraSpeed * (copy.fields.movement in ['air', 'space'] ? 2 : 1) + copy.state.powers,
-        copy.type == 'vehicle')
+      equipment.vehicleArray && countCopies(copy.type == 'vehicle') > 0
+        ? maxCopies(copy.state.share > 0 ? copy.state.share
+            : copy.fields.cost + copy.state.extraStrength + copy.state.extraToughness + copy.state.extraDefense
+              + copy.state.extraSpeed * (copy.fields.movement in ['air', 'space'] ? 2 : 1) + copy.state.powers,
+            copy.type == 'vehicle') + countCopies(copy.type == 'vehicle') - 1
+        : sumCopies(copy.state.alternate ? 1 : copy.state.share > 0 ? copy.state.share
+            : copy.fields.cost + copy.state.extraStrength + copy.state.extraToughness + copy.state.extraDefense
+              + copy.state.extraSpeed * (copy.fields.movement in ['air', 'space'] ? 2 : 1) + copy.state.powers,
+          copy.type == 'vehicle')
+  # Vehicle Modifiers: modifiers of the Equipment ranks a vehicle takes (its points / 5, rounded
+  # up), in Character Points: Durable +1 a rank, Minion −1, Summonable +1 (+2 restored).
+  equipment.vehicleModifiers:
+    type: integer
+    formula: >-
+      sumCopies(ceil((copy.state.alternate ? 1 : copy.state.share > 0 ? copy.state.share
+            : copy.fields.cost + copy.state.extraStrength + copy.state.extraToughness + copy.state.extraDefense
+              + copy.state.extraSpeed * (copy.fields.movement in ['air', 'space'] ? 2 : 1) + copy.state.powers) / 5)
+          * (copy.state.modifier == 'minion' ? -1 : copy.state.modifier == 'summonable-restored' ? 2 : 1),
+        copy.type == 'vehicle' && copy.state.modifier != 'none')
   equipment.installations:
     type: integer
     formula: >-
@@ -128,6 +146,8 @@ contentTypes:
       ballistic: { type: boolean, default: false }
       activeDefense: { type: integer, default: 0, min: 0 }
       checkBonus: { type: integer, default: 0, min: 0 }
+      # A melee weapon's Toughness (Melee Weapons): wielded with more Strength, it breaks.
+      weaponToughness: { type: integer, default: 0, min: 0 }
       cost: { type: integer, required: true, min: 0 }
     state:
       # Worn or carried: armor and shields count only then.
@@ -139,8 +159,13 @@ contentTypes:
       accessories: { type: integer, default: 0, min: 0 }
       # Damaging Equipment: −1 to checks with the item each time it is damaged, until repaired.
       damage: { type: integer, default: 0, min: 0 }
+      broken: { type: boolean, default: false }
       name: { type: string, default: '' }
     computed:
+      # Its wielder's Strength above its Toughness: it breaks when used.
+      breaks:
+        type: boolean
+        formula: item.strengthBased && item.weaponToughness > 0 && abilities.str.rank > item.weaponToughness
       rank:
         type: integer
         formula: 'item.effectRank + (item.strengthBased ? abilities.str.rank : 0)'
@@ -185,13 +210,32 @@ contentTypes:
       extraToughness: { type: integer, default: 0, min: 0 }
       # Its powers' cost (weapons, armor, sensors…), in equipment points.
       powers: { type: integer, default: 0, min: 0 }
+      # Shared Vehicles: the points this hero pays (0: all of it).
+      share: { type: integer, default: 0, min: 0 }
+      # Vehicle Modifiers on its Equipment ranks; summoned away or not.
+      modifier:
+        type: enum
+        values: [none, durable, minion, summonable, summonable-restored]
+        default: none
+      away: { type: boolean, default: false }
       # Vehicle Damage: −1 a time it is damaged; staggered, it no longer functions; incapacitated,
-      # it is destroyed.
+      # it is destroyed. A Durable one staggered: −1 speed rank, still working.
       damage: { type: integer, default: 0, min: 0 }
+      staggered: { type: boolean, default: false }
       disabled: { type: boolean, default: false }
       destroyed: { type: boolean, default: false }
+      # Redlining's strain: 1 impaired (−2 to its checks), 2 disabled (−5, −1 speed rank), 3
+      # immobilized; until maintenance (a repair).
+      strain: { type: integer, default: 0, min: 0, max: 3 }
       name: { type: string, default: '' }
     computed:
+      strainPenalty: { type: integer, formula: 'self.strain >= 2 ? 5 : self.strain == 1 ? 2 : 0' }
+      # Its speed rank now: none immobilized, disabled, destroyed or away.
+      speedNow:
+        type: integer
+        formula: >-
+          self.strain >= 3 || self.disabled || self.destroyed || self.away ? 0
+            : item.speed + self.extraSpeed - (self.strain == 2 ? 1 : 0) - (self.staggered ? 1 : 0)
       totalStrength: { type: integer, formula: item.strength + self.extraStrength }
       totalSpeed: { type: integer, formula: item.speed + self.extraSpeed }
       totalDefense: { type: integer, formula: item.defense + self.extraDefense }
@@ -205,12 +249,15 @@ contentTypes:
       cost:
         type: integer
         formula: >-
-          self.alternate ? 1
+          self.alternate ? 1 : self.share > 0 ? self.share
             : item.cost + self.extraStrength + self.extraToughness + self.extraDefense
               + self.extraSpeed * (item.movement in ['air', 'space'] ? 2 : 1) + self.powers
     actions:
       - use: vehicle-control
       - use: vehicle-evade
+      - use: redline
+      - use: vehicle-chase
+      - use: summon-vehicle
       - use: object-damage
       - use: repair
 
@@ -307,6 +354,7 @@ actions:
           - { value: 10, when: params.routine }
           - value: skills.vehicles.total
           - { value: -self.damage, when: self.damage > 0 }
+          - { value: -self.strainPenalty, when: self.strainPenalty > 0 }
           - { value: params.bonus, when: params.bonus != 0 }
       - id: grade
         kind: branch
@@ -327,7 +375,7 @@ actions:
           - when: true
             flags:
               damage: >-
-                self.totalSpeed + (params.collision ? 1 : 0) + params.sizeDifference
+                self.speedNow + (params.collision ? 1 : 0) + params.sizeDifference
                   + (flags.failed == 2 ? 2 : flags.failed >= 3 ? 5 : 0)
       - id: result
         kind: outcome
@@ -342,7 +390,7 @@ actions:
   # Defense modifier is the vehicle's Defense this round.
   - id: vehicle-evade
     tags: [vehicle, check]
-    available: '!self.destroyed && !self.disabled'
+    available: '!self.destroyed && !self.disabled && !self.away'
     params:
       bonus: { type: integer, default: 0 }
     results: [evading]
@@ -354,6 +402,7 @@ actions:
           - dice: 1d20
           - value: skills.vehicles.total
           - { value: -self.damage, when: self.damage > 0 }
+          - { value: -self.strainPenalty, when: self.strainPenalty > 0 }
           - { value: params.bonus, when: params.bonus != 0 }
       - id: result
         kind: outcome
@@ -373,7 +422,7 @@ actions:
       rank: { type: integer, min: 0 }
       critical: { type: boolean, default: false }
       bonus: { type: integer, default: 0 }
-    results: [unhurt, damaged, disabled, destroyed]
+    results: [unhurt, damaged, disabled, destroyed, staggered]
     steps:
       - id: check
         kind: roll
@@ -397,8 +446,17 @@ actions:
         cases:
           - when: true
             flags:
+              # 1 damaged, 2 disabled, 3 destroyed, 4 staggered. A Durable vehicle takes damage as
+              # a character does: staggered at three degrees (−1 speed, still working), disabled
+              # once incapacitated, destroyed when it would be dying. A Minion one: destroyed by
+              # any failure.
               level: >-
                 flags.failed == 0 ? 0
+                  : has(self.modifier) && self.modifier == 'minion' ? 3
+                  : has(self.modifier) && self.modifier == 'durable'
+                    ? (self.disabled ? 3
+                      : flags.failed >= 4 || (flags.failed == 3 && self.staggered) ? 2
+                      : flags.failed == 3 ? 4 : 1)
                   : flags.failed == 4 || (flags.failed == 3 && self.disabled) ? 3
                   : flags.failed == 3 ? 2 : 1
       - id: apply
@@ -413,9 +471,10 @@ actions:
             }
           - { type: setState, entry: self, key: disabled, value: true, when: flags.level == 2 }
           - { type: setState, entry: self, key: destroyed, value: true, when: flags.level == 3 }
+          - { type: setState, entry: self, key: staggered, value: true, when: flags.level == 4 }
       - id: result
         kind: outcome
-        result: "['unhurt', 'damaged', 'disabled', 'destroyed'][flags.level]"
+        result: "['unhurt', 'damaged', 'disabled', 'destroyed', 'staggered'][flags.level]"
         data:
           total: steps.check.total
           dc: flags.dc
@@ -427,7 +486,10 @@ actions:
   # vehicle or headquarters works again, else −1 less damage.
   - id: repair
     tags: [repair, check]
-    available: '!(has(self.destroyed) && self.destroyed) && (self.damage > 0 || (has(self.disabled) && self.disabled))'
+    available: >-
+      !(has(self.destroyed) && self.destroyed) && (self.damage > 0 || (has(self.disabled) && self.disabled)
+        || (has(self.broken) && self.broken) || (has(self.strain) && self.strain > 0)
+        || (has(self.staggered) && self.staggered))
     params:
       complexity: { type: enum, values: [simple, moderate, complex, advanced], default: moderate }
       juryRig: { type: boolean, default: false }
@@ -467,6 +529,22 @@ actions:
             key: disabled
             value: false
             when: steps.check.total >= flags.dc && has(self.disabled) && self.disabled
+          - type: setState
+            entry: self
+            key: staggered
+            value: false
+            when: steps.check.total >= flags.dc && has(self.staggered) && self.staggered
+          # A full repair (no jury-rig): a broken weapon mended, a vehicle's strain undone.
+          - type: setState
+            entry: self
+            key: broken
+            value: false
+            when: steps.check.total >= flags.dc && !params.juryRig && has(self.broken) && self.broken
+          - type: setState
+            entry: self
+            key: strain
+            value: 0
+            when: steps.check.total >= flags.dc && !params.juryRig && has(self.strain) && self.strain > 0
       - id: result
         kind: outcome
         result: "steps.check.total < flags.dc ? 'failed' : params.juryRig ? 'patched' : 'repaired'"
@@ -534,3 +612,62 @@ actions:
               : params.kind == 'ritual' ? 0 : 4 * params.cost
           minutes: "params.stage == 'construction' && params.kind == 'ritual' ? 10 * params.cost : 0"
           rounds: "params.stage == 'jury-rig' ? params.cost : 0"
+
+  # Redlining (Redlining: Vehicles & Fatigue): extra effort with a vehicle, the vehicle taking the
+  # strain: +1 speed rank or +2 to a check this round; the vehicle impaired, then disabled, then
+  # immobilized, until maintenance.
+  - id: redline
+    tags: [vehicle]
+    available: '!self.destroyed && !self.disabled && !self.away && self.strain < 3'
+    params:
+      benefit: { type: enum, values: [speed, check], default: speed }
+    results: [impaired, disabled, immobilized]
+    steps:
+      - id: strain
+        kind: changes
+        changes: [{ type: setState, entry: self, key: strain, value: self.strain + 1 }]
+      - id: result
+        kind: outcome
+        result: "self.strain == 0 ? 'impaired' : self.strain == 1 ? 'disabled' : 'immobilized'"
+        data:
+          speed: >-
+            params.benefit == 'speed' && self.strain < 2
+              ? item.speed + self.extraSpeed + 1 - (self.strain == 1 ? 1 : 0) - (self.staggered ? 1 : 0) : 0
+          bonus: "params.benefit == 'check' ? 2 : 0"
+
+
+  # Summonable (Vehicle Modifiers): the vehicle called to the hero's side (a standard action) or
+  # sent away (a free one); restored on its return with the +2 modifier.
+  - id: summon-vehicle
+    tags: [vehicle]
+    available: "self.modifier in ['summonable', 'summonable-restored'] && !self.destroyed"
+    results: [summoned, dismissed]
+    steps:
+      - id: move
+        kind: changes
+        changes:
+          - { type: setState, entry: self, key: away, value: '!self.away' }
+          - type: setState
+            entry: self
+            key: damage
+            value: 0
+            when: self.away && self.modifier == 'summonable-restored'
+          - type: setState
+            entry: self
+            key: disabled
+            value: false
+            when: self.away && self.modifier == 'summonable-restored'
+          - type: setState
+            entry: self
+            key: staggered
+            value: false
+            when: self.away && self.modifier == 'summonable-restored'
+          - type: setState
+            entry: self
+            key: strain
+            value: 0
+            when: self.away && self.modifier == 'summonable-restored'
+      - id: result
+        kind: outcome
+        result: "self.away ? 'summoned' : 'dismissed'"
+

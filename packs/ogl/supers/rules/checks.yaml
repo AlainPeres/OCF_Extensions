@@ -82,6 +82,8 @@ actions:
       dc: { type: integer, optional: true }
       bonus: { type: integer, default: 0 }
       routine: { type: boolean, default: false }
+      # Tools (The Basics: Tools): −5 without the tools a task needs, −2 with makeshift ones.
+      tools: { type: enum, values: [proper, makeshift, none], default: proper }
     results: [rolled, success, failure, untrained]
     steps:
       # The skill's fields (close-combat is skills.closeCombat).
@@ -106,6 +108,8 @@ actions:
           - { dice: 1d20, when: '!params.routine' }
           - { value: 10, when: params.routine }
           - value: "fieldOf('skills.{skill}.total', flags.key)"
+          - value: "params.tools == 'none' ? -5 : -2"
+            when: "params.tools != 'proper'"
           - { value: params.bonus, when: params.bonus != 0 }
       # The degree (Table: Degrees of Success and Failure), a natural 20 adding one.
       - id: grade

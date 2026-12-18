@@ -249,6 +249,14 @@
             <label class="inline">DC <input type="number" id="kDc" /></label>
             <label class="inline">Bonus <input type="number" id="kBonus" value="0" /></label>
             <label class="inline"><input type="checkbox" id="kRoutine" /> routine</label>
+            <label class="inline"
+              >Tools (skills)
+              <select id="kTools">
+                <option value="proper">proper</option>
+                <option value="makeshift">makeshift (−2)</option>
+                <option value="none">none (−5)</option>
+              </select></label
+            >
             <button id="btnInit">Initiative</button>
           </div>
         </section>
@@ -390,6 +398,7 @@
         </section>
         <section>
           <h2>Rules</h2>
+          <div id="chaseTally" class="muted"></div>
           <div id="actionGroups"></div>
         </section>
         <section id="secForm" class="hidden">
@@ -423,6 +432,10 @@
         <section>
           <h2>Equipment</h2>
           <div id="equipPoints" class="muted"></div>
+          <label class="inline"
+            ><input type="checkbox" id="vehicleArray" /> vehicles as alternates (full cost of the
+            dearest, 1 point each other)</label
+          >
           <table id="gear"></table>
           <div class="row">
             <select id="acqKind">
@@ -847,7 +860,11 @@
             (a) =>
               (a.onclick = (e) => {
                 e.preventDefault();
-                run('skill-check', { skill: a.dataset.skill, ...checkParams() });
+                run('skill-check', {
+                  skill: a.dataset.skill,
+                  ...checkParams(),
+                  tools: $('kTools').value,
+                });
               }),
           );
       }
@@ -886,7 +903,20 @@
       const OWN_ENTRY_ACTIONS = ['attack', 'toggle-power', 'effect-check'];
       function renderGear(v, f) {
         $('equipPoints').textContent =
-          `Equipment points: ${f['equipment.spent']?.value ?? 0} of ${f['equipment.points']?.value ?? 0} spent`;
+          `Equipment points: ${f['equipment.spent']?.value ?? 0} of ${f['equipment.points']?.value ?? 0} spent` +
+          (Number(f['equipment.vehicleModifiers']?.value) > 0
+            ? ` · vehicle modifiers: ${f['equipment.vehicleModifiers'].value} character points`
+            : '');
+        $('vehicleArray').checked = String(f['equipment.vehicleArray']?.value) === 'true';
+        $('vehicleArray').onchange = () =>
+          setField('equipment.vehicleArray', $('vehicleArray').checked);
+        const chase = ['chase.successes', 'chase.failures', 'chase.needed'].map((k) =>
+          Number(f[k]?.value ?? 0),
+        );
+        $('chaseTally').textContent =
+          chase[0] || chase[1]
+            ? `Chase: ${chase[0]} successes, ${chase[1]} failures (${chase[2]} needed)`
+            : '';
         const list = v.copies.filter((c) => GEAR_TYPES.includes(local(c.typeId)));
         $('gear').innerHTML = list.length
           ? list
@@ -903,10 +933,27 @@
                     ? `<label class="inline"><input type="checkbox" data-worn="${esc(c.id)}" ${st.worn !== false ? 'checked' : ''}> worn</label>`
                     : '';
                 const damage =
-                  Number(st.damage) > 0
+                  (Number(st.damage) > 0
                     ? ` <span class="badge bad">damaged ${esc(st.damage)}</span>`
+                    : '') +
+                  (st.broken ? ' <span class="badge bad">broken</span>' : '') +
+                  (computed(c, 'breaks') && !st.broken
+                    ? ' <span class="badge">breaks on a hit (Strength above its Toughness)</span>'
+                    : '') +
+                  (st.staggered ? ' <span class="badge bad">staggered</span>' : '') +
+                  (Number(st.strain) > 0
+                    ? ` <span class="badge bad">${['', 'impaired', 'disabled', 'immobilized'][Math.min(3, Number(st.strain))]} (redlined)</span>`
+                    : '') +
+                  (st.away ? ' <span class="badge">away</span>' : '') +
+                  (type === 'vehicle'
+                    ? ` <span class="muted">speed ${esc(computed(c, 'speedNow'))}</span>`
+                    : '');
+                // A vehicle: its share with the team and its modifier.
+                const veh =
+                  type === 'vehicle'
+                    ? `<label class="inline">share <input type="number" min="0" style="width:3em" data-share="${esc(c.id)}" value="${esc(st.share ?? 0)}"></label> <select data-modifier="${esc(c.id)}">${['none', 'durable', 'minion', 'summonable', 'summonable-restored'].map((m) => `<option ${(st.modifier ?? 'none') === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`
                     : '';
-                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${wear} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
+                return `<tr><td>${esc(c.label)} <span class="muted">${esc(c.type)}</span>${damage}${st.disabled ? ' <span class="badge bad">disabled</span>' : ''}${st.destroyed ? ' <span class="badge bad">destroyed</span>' : ''}</td><td class="num">${wear}${veh} ${acts.map((a) => `<button class="small" data-form="${esc(local(a.id))}" data-entry="${esc(c.id)}">${esc(a.name)}</button>`).join(' ')} <button class="small" data-remove="${esc(c.id)}">Remove</button></td></tr>`;
               })
               .join('')
           : '<tr><td class="muted">No equipment.</td></tr>';
@@ -917,6 +964,34 @@
               (el.onchange = () =>
                 changes([
                   { type: 'setState', entry: el.dataset.worn, key: 'worn', value: el.checked },
+                ])),
+          );
+        $('gear')
+          .querySelectorAll('[data-share]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                changes([
+                  {
+                    type: 'setState',
+                    entry: el.dataset.share,
+                    key: 'share',
+                    value: Math.max(0, Math.trunc(Number(el.value) || 0)),
+                  },
+                ])),
+          );
+        $('gear')
+          .querySelectorAll('[data-modifier]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                changes([
+                  {
+                    type: 'setState',
+                    entry: el.dataset.modifier,
+                    key: 'modifier',
+                    value: el.value,
+                  },
                 ])),
           );
         $('gear')

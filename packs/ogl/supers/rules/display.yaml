@@ -78,7 +78,14 @@ display:
         type: field
         where: >-
           item.id in [@equipment.points, @equipment.spent, @equipment.remaining, @equipment.armor,
-            @equipment.ballisticArmor, @equipment.shield]
+            @equipment.ballisticArmor, @equipment.shield, @equipment.vehicleArray,
+            @equipment.vehicleModifiers]
+    - id: chase
+      kind: fields
+      priority: 9
+      members:
+        type: field
+        where: item.id in [@chase.successes, @chase.failures, @chase.needed]
     - id: archetypes
       kind: content
       priority: 1
@@ -123,6 +130,10 @@ display:
       kind: actions
       priority: 20
       members: { type: action, where: "'maneuver' in item.tags" }
+    - id: act-chases
+      kind: actions
+      priority: 23
+      members: { type: action, where: "'chase' in item.tags && !('vehicle' in item.tags)" }
     - id: act-creation
       kind: actions
       priority: 22
