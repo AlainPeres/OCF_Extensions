@@ -370,9 +370,10 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
 | `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
 | `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
-| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lot 1: abilities, defenses, skills, 74 advantages, checks, creation)            |
+| `packs/ogl/supers/`                                            | The `ogl-supers` pack (lots 1–2: core, 74 advantages, 63 powers, 69 extras and flaws)                  |
 | `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                              |
 | `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                             |
+| `scripts/extensions/ogl_supers/powers-import.mjs`              | The SRD into the pack: effects, sample powers, extras and flaws, the cost formulas                     |
 | `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save           |
 | `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                         |
 
@@ -425,6 +426,7 @@ They print their result and end; no server.
 | `ogl-1e/srd-import.mjs`                          | The first edition fantasy SRD into the pack: skills (`rules/skills.yaml`), races, classes, features, weapons, armor, gear, feats, spells, magic items |
 | `ogl-1e/bestiary-import.mjs`                     | The first edition fantasy bestiary into the pack, each creature built by the engine and compared with the book (`--differences`)                      |
 | `ogl_supers/srd-import.mjs`                      | The superhero SRD into the pack: the 74 advantages and their names                                                                                    |
+| `ogl_supers/powers-import.mjs`                   | The superhero SRD's powers into the pack: effects, sample powers, modifiers (templates), `rules/power-costs.yaml`                                     |
 
 ```sh
 node --import tsx --conditions @opencharacter/source scripts/extensions/validate-pack.ts sagas-core d100-heroic
@@ -439,6 +441,7 @@ node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraf
 node scripts/extensions/ogl-1e/srd-import.mjs
 node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/bestiary-import.mjs --differences
 node scripts/extensions/ogl_supers/srd-import.mjs
+node scripts/extensions/ogl_supers/powers-import.mjs
 ```
 
 ### From VS Code
@@ -2551,7 +2554,7 @@ descriptions: the site also shows a CC BY-SA badge, a question left open.
 
 The rules come in six lots: (1) the core, (2) powers, extras and flaws, (3) combat, conditions,
 extra effort and Victory Points, (4) equipment, vehicles and headquarters, (5) archetypes and NPCs
-as ready starts, (6) the sheet. Lot 1 is done:
+as ready starts, (6) the sheet. Lots 1 and 2 are done:
 
 - **Points** (`rules/core.yaml`): the power level, 15 starting points a level, points earned,
   spent on abilities (2 a rank; an absent ability gives 10 back), defenses (1 a rank), skills (1
@@ -2576,18 +2579,52 @@ as ready starts, (6) the sheet. Lot 1 is done:
   bonus against a DC, routine checks (the die counts 10), degrees of success and failure (one per
   5 points; a natural 20 adds one), an opposed tie to the higher bonus, then a die.
 - **Creation** (`rules/creation.yaml`): guided and random. The power level (10 recommended),
-  abilities, defenses, skills, then advantages. The guided start recommends 4 in each ability,
-  defenses to 8, 2 ranks in each skill and no advantage: 96 of 150 points, the rest for powers.
-  The random one spends most of its points at random within the limits and picks advantages.
+  abilities, defenses, skills, powers, then advantages. The guided start recommends 4 in each
+  ability, defenses to 8, 2 ranks in each skill and neither power nor advantage: 96 of 150
+  points, the rest for the powers the player picks. The random one spends most of its points at
+  random within the limits, takes up to three powers and advantages with what is left.
 - **Advancement** (`rules/advancement.yaml`): points awarded, a new session (1 Victory Point).
+- **Powers** (`rules/powers.yaml`, `content/effects/`): a power is a copy of an effect at its
+  ranks, with the player's name, descriptors and array. 43 effects (Enhanced Trait split into
+  Ability 2 a rank, Defense 1, Skill 1 for 2 ranks and Advantage 1) and 20 sample powers (Blast,
+  Force Field…; Alternate Form, a set of effects, is left out), generated by `powers-import.mjs`
+  from the effects' pages: type, action, range, duration, resistance, cost per rank (a range for
+  Environment, Illusion, Remote Sensing, Transform and Invisibility: the player's
+  `costPerRank`). A copy's ranks start at the power level for an attack, half for another.
+- **Extras and flaws** (`content/modifiers/`): 69 templates applied to a power (the format's
+  templates), tagged `extra` or `flaw`. A fixed cost sits in the template fields `perRank` and
+  `flat`; a modifier with ranks or a choice of cost (Accurate, Feature, Subtle, Activation,
+  Removable…) keeps its rank in a state key of its own. A modifier whose cost per rank varies is
+  one template a cost (Reaction +1 or +3, Increased Action −1 to −3, Side Effect, Affects
+  Others and Affects Only Others…). Some change the power: Increased Range (one step, or Close to
+  Perception), Reduced Range, Increased Duration, Concentration, Permanent, Sustained, Reaction,
+  Attack. The copy's `extras`, `flaws` and `flat` take the rest (an effect's own modifiers, the
+  further distance of an Area).
+- **Cost** (`rules/power-costs.yaml`, generated, as its formulas name every modifier's state
+  key): ((cost per rank + extras − flaws) × ranks) + flat modifiers, at least 1; below 1 a rank,
+  1 point for 2 ranks at 0, 3 at −1…; Removable 1 (or 2) points less per 5; an Alternate Effect
+  1 point, 2 if dynamic. Split into three fields, as a formula holds at most 4,096 characters.
+- **On the sheet**: a power's rank (a Strength-based Damage adds Strength), resistance DC (rank +
+  15 against Toughness, + 10 otherwise) and attack bonus (+2 a rank of Accurate). Protection and
+  Force Field add to Toughness, Enhanced Trait to its trait, Growth and Shrinking change
+  Strength, Stamina, Dodge, Parry, Stealth and Intimidation, while the power is on
+  (`toggle-power`; a permanent one always is). An effect check (`effect-check`): d20 + rank,
+  graded. The attack and effect limit counts attack powers (twice the rank for a perception one),
+  and a power's ranks stay within its maximum.
 
-Tested in the engine: both starts (96 and 122 points, no issue), the degrees (Perception 6 against
+Tested in the engine: both starts (96 points for the guided one, about 150 with three powers for
+the random one, no issue), nine power costs (Blast 10: 20; Damage 8 Accurate 2 with Increased
+Range: 18; Protection 6 Limited: 3; Flight 10 Removable: 16; an Alternate Effect: 1…), the trait
+changes of Protection, Growth and Enhanced Trait on and off, the degrees (Perception 6 against
 DC 15: 57 % successes in 400 rolls, 60 % expected, a natural 20 adding a degree), every check,
 and each constraint on a hero over the limits.
 
 ### Not yet modelled
 
-Powers, extras and flaws; combat, damage, conditions and extra effort; the use of Victory Points;
+Partial modifiers and the effects' own modifiers (entered as generic extras, flaws and flat
+points); an Alternate Effect's cost against its primary's (not checked); Alternate Form; the
+numbers of the other effects (movement speeds, senses, immunities…); combat, damage, conditions
+and extra effort; the use of Victory Points;
 the advantages' effects beyond their points and the numbers above; equipment, vehicles and
 headquarters; archetypes and NPCs; a sheet of its own (the universal sheet opens the pack).
 
