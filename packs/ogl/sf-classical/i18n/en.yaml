@@ -35,7 +35,7 @@ fields.combat.cover.values.full.name: Full Cover
 creation.guided.name: Guided
 creation.guided.description: Create your character step by step, choosing species, background, and career.
 creation.random.name: Random
-creation.random.description: Roll characteristics randomly and draw a species and career.
+creation.random.description: 'Every roll and pick at random: species, characteristics, background, careers, benefits.'
 types.species.name: Species
 types.alienTrait.name: Alien Trait
 types.skill.name: Skill
@@ -68,7 +68,7 @@ actions.psionic-talent-check.name: Psionic Talent Check
 actions.psionic-talent-check.params.talent.name: Talent
 actions.psionic-talent-check.results.success.name: Success
 actions.psionic-talent-check.results.failure.name: Failure
-actions.create-character.name: Guided creation
+actions.create-character.name: Character creation
 actions.create-character.steps.rollStr.name: Roll Strength
 actions.create-character.steps.rollDex.name: Roll Dexterity
 actions.create-character.steps.rollEnd.name: Roll Endurance
