@@ -3289,15 +3289,21 @@ after changing the sources.
   tables, Cash and Material Benefits, their Draft roll. Pilot, in rank skills, is Piloting;
 - 6 species (characteristic dice, traits, what the pack applies of them), 33 alien traits, the 5
   psionic talents with their learning DM;
-- 39 weapons (skill, range category, damage dice, rate of fire, recoil, cost, TL) and 9 armors
-  (rating, against lasers, skill, cost, TL).
+- 39 weapons (skill, range category, damage dice, rate of fire, recoil, cost, weight, TL) and 9
+  armors (rating, against lasers, skill, cost, weight, TL);
+- 131 pieces of gear (`category`, cost, weight, TL): communicators, computers by TL (their Model
+  as `rating`), the terminal and two options, software a rating each (Security/2), drugs,
+  explosives (damage, a multiplier, radius), personal devices, sensory aids, shelters, survival
+  equipment, tools, ammunition (its weapon, rounds) and weapon accessories. The robots (stat
+  blocks) and the vehicles are left out. Weapons, armor and gear are carried (in the
+  inventory, gear with its quantity); weapons and armor are equipped.
 
 ### Rules (`rules/`)
 
 - **`core.yaml`**: characteristics (the modifier: the score divided by three, less 2, up to +9),
   Psionic Strength, injury states (unconscious with two physical characteristics at 0, dead
   with three), money, retirement pay and the material benefits, the untrained DM, the content
-  types;
+  types (weapons, armor and gear carried, weapons and armor equippable);
 - **`combat.yaml`**: checks (a cascade's other specializations at 0), an attack with a weapon
   (the difficulty its range category gives at each band, out of range beyond, aiming, cover,
   movement, dodge, parry, stance, bursts; its damage dice plus the Effect), initiative, damage
@@ -3321,8 +3327,9 @@ after changing the sources.
 
 The homeworld's trade codes and law
 level (the player picks among the homeworld skills); medical bills an employer pays, anagathics;
-connections and starting equipment; the alien traits' other effects and the species' maturity
-and aging ages; vehicles, spacecraft, trade, worlds and encounters.
+connections and starting equipment (buying it at creation); the alien traits' other effects and
+the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
+encounters.
 
 ## The universal tools
 

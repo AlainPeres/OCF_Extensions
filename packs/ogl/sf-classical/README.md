@@ -27,7 +27,9 @@ the license and its section 15).
   crisis (the medical care added to the debt), reenlistment (a 12 must stay), mustering out
   (Cash, three at most, and Material Benefits) and retirement pay;
 - 6 species and 33 alien traits (natural armor, initiative, a skill at 0, psionic and
-  anti-psionic applied); 39 weapons and 9 armors with their numbers.
+  anti-psionic applied); 39 weapons, 9 armors and 131 pieces of gear (communicators,
+  computers and software, drugs, explosives, devices, survival equipment, tools, ammunition,
+  weapon accessories) with their numbers, carried in the inventory.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -35,5 +37,5 @@ and Material Benefits; the Drifter and the Draft's six careers among them.
 
 Not yet modelled: homeworld trade codes and law level (the player
 picks among the homeworld skills); medical bills paid by an employer, anagathics; connections
-and starting equipment; the alien traits' other effects, maturity and aging ages; vehicles,
-spacecraft, trade, worlds and encounters.
+and starting equipment (buying it at creation); the alien traits' other effects, maturity and
+aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.
