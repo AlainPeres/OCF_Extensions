@@ -136,11 +136,19 @@ const readSpells = (text) => {
         .replace(/D$/, '')
         .trim();
       if (!name || name.length > 40 || /[.;]/.test(name) || !/^[a-z]/.test(name)) continue;
+      // The planetar's "cure moderate wounds (2)": the bestiary's columns cut it after
+      // "cure moderate" (the solar's lines follow).
+      const cut = name === 'cure moderate';
       list.push({
-        name,
-        spell: spellOf(name),
+        name: cut ? 'cure moderate wounds' : name,
+        spell: spellOf(cut ? 'cure moderate wounds' : name),
         level,
-        count: line[1].toLowerCase() === 'prepared' ? Number(/^(\d+)/.exec(paren)?.[1] ?? 1) : 0,
+        count:
+          line[1].toLowerCase() === 'prepared'
+            ? cut
+              ? 2
+              : Number(/^(\d+)/.exec(paren)?.[1] ?? 1)
+            : 0,
         dc: Number(/DC (\d+)/.exec(paren)?.[1] ?? 0),
       });
     }
@@ -148,6 +156,17 @@ const readSpells = (text) => {
   return list.length
     ? { kind: line[1].toLowerCase(), cl: Number(line[2]), list: list.slice(0, 60), perDay }
     : null;
+};
+
+// Spells the bestiary's columns lose after a cut (the planetar's end of 2nd level and its 1st
+// level, after "cure moderate"): level, name, times prepared.
+const LOST_SPELLS = {
+  'creatures.planetar': [
+    [2, "eagle's splendor", 1],
+    [1, 'bless', 2],
+    [1, 'cure light wounds', 4],
+    [1, 'shield of faith', 1],
+  ],
 };
 
 // The class a creature casts as (Table 16: a spellcasting class is key only when its spells
@@ -278,6 +297,8 @@ for (const file of readdirSync(`${PACK}/content/creatures`)) {
     withSla++;
   }
   const sp = readSpells(text);
+  for (const [level, name, count] of LOST_SPELLS[item.id] ?? [])
+    sp?.list.push({ name, spell: spellOf(name), level, count, dc: 0 });
   if (sp) {
     f.spellKind = sp.kind;
     f.spellCl = sp.cl;

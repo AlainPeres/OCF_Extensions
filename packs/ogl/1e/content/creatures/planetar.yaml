@@ -204,7 +204,11 @@ fields:
     - wind wall
     - align weapon
     - bear's endurance
-    - cure moderate
+    - cure moderate wounds
+    - eagle's splendor
+    - bless
+    - cure light wounds
+    - shield of faith
   spellIds:
     - spells.earthquake
     - spells.fire-storm
@@ -229,7 +233,11 @@ fields:
     - spells.wind-wall
     - spells.align-weapon
     - spells.bear-s-endurance
-    - ''
+    - spells.cure-moderate-wounds
+    - spells.eagle-s-splendor
+    - spells.bless
+    - spells.cure-light-wounds
+    - spells.shield-of-faith
   spellLevels:
     - 8
     - 8
@@ -255,6 +263,10 @@ fields:
     - 2
     - 2
     - 2
+    - 2
+    - 1
+    - 1
+    - 1
   spellCounts:
     - 1
     - 1
@@ -279,6 +291,10 @@ fields:
     - 1
     - 2
     - 2
+    - 2
+    - 1
+    - 2
+    - 4
     - 1
   spellDcs:
     - 25
@@ -296,6 +312,10 @@ fields:
     - 0
     - 21
     - 21
+    - 0
+    - 0
+    - 0
+    - 0
     - 0
     - 0
     - 0
