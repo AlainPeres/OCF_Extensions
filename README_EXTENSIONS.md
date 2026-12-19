@@ -3316,18 +3316,22 @@ after changing the sources.
   qualification (−2 a previous career, failed after a crisis), the Drifter or the Draft (once),
   basic training, the rank 0 skill, then terms: survival, commission or advancement and the rank
   skill, Skills and Training (`training-roll`, one to three a term), aging (`creation-aging`),
-  reenlistment; mustering out. `gain-skill` picks a cascade's specialization, `creation-mishap`,
-  `creation-injury` and `creation-crisis` (a characteristic at 0: 1D6 x Cr10,000 of debt, back to
-  1. do the rest. The example character is
-     `examples/characters/extensions/ogl-sf-classical-teo-varga.yaml` (a random start: a Belter's
-     term ended by a mishap, then three as an Agent). 300 random and 100 guided starts finish in the
-     engine.
+  reenlistment; mustering out, a Weapon benefit a weapon of the player's choice, gun or blade
+  (`benefit-weapon`: later ones a level of its skill, or another weapon); then the starting
+  equipment (`buy-equipment`: weapons, armor and gear one at a time with the cash held, only what
+  it pays for, one already held adding to its quantity; the random start buys nothing).
+  `gain-skill` picks a cascade's specialization; `creation-mishap`, `creation-injury` and
+  `creation-crisis` (a characteristic at 0 costs 1D6 x Cr10,000 of debt and comes back to 1) do
+  the rest. The example character is
+  `examples/characters/extensions/ogl-sf-classical-teo-varga.yaml` (a random start: a Belter's
+  term ended by a mishap, then three as an Agent, an auto pistol from his benefit, mesh, ammunition
+  and a communicator bought). 300 random and 100 guided starts finish in the engine.
 
 ### Not yet modelled
 
 The homeworld's trade codes and law
 level (the player picks among the homeworld skills); medical bills an employer pays, anagathics;
-connections and starting equipment (buying it at creation); the alien traits' other effects and
+connections; the alien traits' other effects and
 the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
 encounters.
 
