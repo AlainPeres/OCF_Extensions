@@ -1,0 +1,27 @@
+# Recent Changes
+
+- [Off-World Travel](015_cepheus_engine_srd_cepheus_engine_off_world_travel.md) January 31, 2023
+- [Environments and Hazards](004_cepheus_engine_srd_cepheus_engine_environments_and_hazards.md) January 31, 2023
+- [Common Vessels](009_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_common_vessels.md) January 31, 2023
+- [Character Creation](003_cepheus_engine_srd_cepheus_engine_character_creation.md) January 31, 2023
+- [Trade and Commerce](012_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_trade_and_commerce.md) January 31, 2023
+- [Space Combat](022_cepheus_engine_srd_cepheus_engine_space_combat.md) January 31, 2023
+- [Skills](020_cepheus_engine_srd_cepheus_engine_skills.md) January 31, 2023
+- [Ship Design and Construction](011_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_ship_design_and_construction.md) January 31, 2023
+- [Refereeing the Game](019_cepheus_engine_srd_cepheus_engine_refereeing_the_game.md) January 31, 2023
+- [Psionics](018_cepheus_engine_srd_cepheus_engine_psionics.md) January 31, 2023
+- [Planetary Wilderness Encounters](017_cepheus_engine_srd_cepheus_engine_planetary_wilderness_encounters.md) January 31, 2023
+- [Personal Combat](016_cepheus_engine_srd_cepheus_engine_personal_combat.md) January 31, 2023
+- [Equipment](005_cepheus_engine_srd_cepheus_engine_equipment.md) January 31, 2023
+- [Adventures](002_cepheus_engine_srd_cepheus_engine_adventures.md) January 31, 2023
+- [Common Watercraft](010_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_common_watercraft.md) January 31, 2023
+- [Common Ground Vehicles](008_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_common_ground_vehicles.md) January 31, 2023
+- [Common Grav Vehicles](007_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_common_grav_vehicles.md) January 31, 2023
+- [Common Aircraft](006_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_common_aircraft.md) January 31, 2023
+- [Vehicle Design System](014_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_introduction_2.md) January 31, 2023
+- [Uncommon Vehicles](013_cepheus_engine_srd_cepheus_engine_equipment_cepheus_engine_uncommon_vehicles.md) January 31, 2023
+- [Worlds](024_cepheus_engine_srd_cepheus_engine_worlds.md) January 31, 2023
+- [Starship Encounters](023_cepheus_engine_srd_cepheus_engine_starship_encounters.md) January 31, 2023
+- [Social Encounters](021_cepheus_engine_srd_cepheus_engine_social_encounters.md) January 31, 2023
+- [Home](001_index.md) January 31, 2023
+- [Legal](025_cepheus_engine_srd_cepheus_engine_legal.md) January 31, 2023
