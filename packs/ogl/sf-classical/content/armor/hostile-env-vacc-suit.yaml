@@ -1,0 +1,7 @@
+id: armor.hostile-env-vacc-suit
+type: armor
+fields:
+  protection: 8
+  skill: skills.zero-g
+  cost: 18000
+  technologyLevel: 12

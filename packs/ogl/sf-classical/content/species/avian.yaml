@@ -1,0 +1,14 @@
+id: species.avian
+type: species
+fields:
+  strDice: 1d6
+  dexDice: 3d6
+  endDice: 1d6
+  traits:
+    - alien-traits.flyer
+    - alien-traits.low-gravity-adaptation
+    - alien-traits.natural-pilot
+    - alien-traits.slow-speed
+    - alien-traits.small
+  skills:
+    - skills.athletics

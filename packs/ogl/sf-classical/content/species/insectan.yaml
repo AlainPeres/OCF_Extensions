@@ -1,0 +1,13 @@
+id: species.insectan
+type: species
+fields:
+  dexDice: 2d6+2
+  traits:
+    - alien-traits.armored
+    - alien-traits.bad-first-impression
+    - alien-traits.caste
+    - alien-traits.cold-blooded
+    - alien-traits.fast-speed
+    - alien-traits.great-leaper
+    - alien-traits.hive-mentality
+  naturalArmor: 1

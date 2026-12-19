@@ -1,0 +1,6 @@
+id: skills.sailing-ships
+type: skill
+fields:
+  groups:
+    - skills.watercraft
+    - skills.vehicle

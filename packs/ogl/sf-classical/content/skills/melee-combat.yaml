@@ -1,0 +1,8 @@
+id: skills.melee-combat
+type: skill
+fields:
+  cascade:
+    - skills.natural-weapons
+    - skills.bludgeoning-weapons
+    - skills.piercing-weapons
+    - skills.slashing-weapons

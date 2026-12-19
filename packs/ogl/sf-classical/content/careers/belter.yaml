@@ -1,0 +1,75 @@
+id: careers.belter
+type: career
+fields:
+  qualificationChar: int
+  qualificationTarget: 4
+  survivalChar: dex
+  survivalTarget: 7
+  commissionChar: edu
+  commissionTarget: 0
+  advancementChar: edu
+  advancementTarget: 0
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 0
+  rankSkill:
+    - skills.zero-g
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.zero-g
+    - skills.melee-combat
+    - skills.gambling
+  service:
+    - skills.comms
+    - skills.demolitions
+    - skills.gun-combat
+    - skills.gunnery
+    - skills.prospecting
+    - skills.piloting
+  specialist:
+    - skills.zero-g
+    - skills.computer
+    - skills.electronics
+    - skills.prospecting
+    - skills.sciences
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.engineering
+    - skills.medicine
+    - skills.navigation
+    - skills.comms
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 5000
+    - 5000
+    - 10000
+    - 20000
+    - 50000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - mid-passage
+    - 1d6-ship-shares
+    - high-passage
+    - ''

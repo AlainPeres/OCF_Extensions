@@ -1,0 +1,75 @@
+id: careers.athlete
+type: career
+fields:
+  qualificationChar: end
+  qualificationTarget: 8
+  survivalChar: dex
+  survivalTarget: 5
+  commissionChar: edu
+  commissionTarget: 0
+  advancementChar: edu
+  advancementTarget: 0
+  reenlistTarget: 6
+  draftRoll: 0
+  drifter: false
+  maxRank: 0
+  rankSkill:
+    - skills.athletics
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - dex
+    - int
+    - edu
+    - soc
+    - skills.carousing
+    - skills.melee-combat
+  service:
+    - skills.athletics
+    - skills.admin
+    - skills.carousing
+    - skills.computer
+    - skills.gambling
+    - skills.vehicle
+  specialist:
+    - skills.zero-g
+    - skills.athletics
+    - skills.athletics
+    - skills.computer
+    - skills.leadership
+    - skills.gambling
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.liaison
+    - skills.linguistics
+    - skills.medicine
+    - skills.sciences
+  cash:
+    - 2000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+    - 100000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - high-passage
+    - explorers-society
+    - high-passage
+    - ''

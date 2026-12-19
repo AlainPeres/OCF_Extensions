@@ -1,0 +1,12 @@
+id: weapons.laser-rifle
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.energy-rifle
+  damage: 5d6
+  range: rifle
+  rateOfFire: '1'
+  recoil: false
+  damageType: E
+  cost: 3500
+  technologyLevel: 9

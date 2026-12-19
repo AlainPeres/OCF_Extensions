@@ -1,0 +1,5 @@
+id: skills.archery
+type: skill
+fields:
+  groups:
+    - skills.gun-combat

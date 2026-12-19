@@ -1,0 +1,12 @@
+id: weapons.body-pistol
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.slug-pistol
+  damage: 2d6
+  range: pistol
+  rateOfFire: '1'
+  recoil: true
+  damageType: P
+  cost: 500
+  technologyLevel: 7

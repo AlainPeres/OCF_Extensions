@@ -1,0 +1,12 @@
+id: weapons.laser-pistol
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.energy-pistol
+  damage: 4d6
+  range: pistol
+  rateOfFire: '1'
+  recoil: false
+  damageType: E
+  cost: 1000
+  technologyLevel: 12

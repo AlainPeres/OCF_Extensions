@@ -1,0 +1,616 @@
+# i18n for the Classical SF SRD pack (ogl-sf-classical): all player-facing strings in English.
+pack.name: Classical SF SRD
+fields.characteristics.str.score.name: Strength
+fields.characteristics.dex.score.name: Dexterity
+fields.characteristics.end.score.name: Endurance
+fields.characteristics.int.score.name: Intelligence
+fields.characteristics.edu.score.name: Education
+fields.characteristics.soc.score.name: Social Standing
+fields.characteristics.str.dm.name: STR DM
+fields.characteristics.dex.dm.name: DEX DM
+fields.characteristics.end.dm.name: END DM
+fields.characteristics.int.dm.name: INT DM
+fields.characteristics.edu.dm.name: EDU DM
+fields.characteristics.soc.dm.name: SOC DM
+fields.psi.current.name: Psionic Strength
+fields.psi.dm.name: PSI DM
+fields.identity.name.name: Name
+fields.identity.gender.name: Gender
+fields.identity.species.name: Species
+fields.char.age.name: Age
+fields.char.terms.name: Terms Served
+fields.char.homeworld.name: Homeworld
+fields.money.cash.name: Cash (Credits)
+fields.money.debt.name: Debt (Credits)
+fields.combat.stance.name: Stance
+fields.combat.cover.name: Cover
+fields.combat.stance.values.standing.name: Standing
+fields.combat.stance.values.crouched.name: Crouched
+fields.combat.stance.values.prone.name: Prone
+fields.combat.cover.values.none.name: None
+fields.combat.cover.values.quarter.name: 1/4 Cover
+fields.combat.cover.values.half.name: 1/2 Cover
+fields.combat.cover.values.three-quarters.name: 3/4 Cover
+fields.combat.cover.values.full.name: Full Cover
+creation.guided.name: Guided
+creation.guided.description: Create your character step by step, choosing species, background, and career.
+creation.random.name: Random
+creation.random.description: Roll characteristics randomly and draw a species and career.
+types.species.name: Species
+types.alienTrait.name: Alien Trait
+types.skill.name: Skill
+types.psionicTalent.name: Psionic Talent
+types.weapon.name: Weapon
+types.armor.name: Armor
+types.gear.name: Gear
+tags.characteristic.name: Characteristic
+tags.characteristic-dm.name: Characteristic DM
+tags.characteristic-base.name: Base Characteristic
+tags.creation.name: Creation
+bands.check.success.name: Success
+bands.check.failure.name: Failure
+situational.targetDodging.name: Target is dodging
+situational.laserSight.name: Laser sight
+actions.characteristic-check.name: Characteristic Check
+actions.characteristic-check.params.characteristic.name: Characteristic
+actions.characteristic-check.params.characteristic.values.str.name: Strength
+actions.characteristic-check.params.characteristic.values.dex.name: Dexterity
+actions.characteristic-check.params.characteristic.values.end.name: Endurance
+actions.characteristic-check.params.characteristic.values.int.name: Intelligence
+actions.characteristic-check.params.characteristic.values.edu.name: Education
+actions.characteristic-check.params.characteristic.values.soc.name: Social Standing
+actions.characteristic-check.results.success.name: Success
+actions.characteristic-check.results.failure.name: Failure
+actions.skill-check.name: Skill Check
+actions.skill-check.results.success.name: Success
+actions.skill-check.results.failure.name: Failure
+actions.psionic-talent-check.name: Psionic Talent Check
+actions.psionic-talent-check.params.talent.name: Talent
+actions.psionic-talent-check.results.success.name: Success
+actions.psionic-talent-check.results.failure.name: Failure
+actions.create-character.name: Guided creation
+actions.create-character.steps.rollStr.name: Roll Strength
+actions.create-character.steps.rollDex.name: Roll Dexterity
+actions.create-character.steps.rollEnd.name: Roll Endurance
+actions.create-character.steps.rollInt.name: Roll Intelligence
+actions.create-character.steps.rollEdu.name: Roll Education
+actions.create-character.steps.rollSoc.name: Roll Social Standing
+actions.create-character.steps.rollPsi.name: Roll Psionic Strength
+actions.create-character.steps.species.prompt: Choose a species.
+actions.create-character.steps.identity.prompt: Name your character.
+actions.create-character.options.done.name: Done
+constraints.creation-species: A character has a species.
+fields.characteristics.str.base.name: Strength (rolled)
+fields.characteristics.str.racial.name: Strength (species modifier)
+fields.characteristics.str.damage.name: Strength (damage)
+fields.characteristics.dex.base.name: Dexterity (rolled)
+fields.characteristics.dex.racial.name: Dexterity (species modifier)
+fields.characteristics.dex.damage.name: Dexterity (damage)
+fields.characteristics.end.base.name: Endurance (rolled)
+fields.characteristics.end.racial.name: Endurance (species modifier)
+fields.characteristics.end.damage.name: Endurance (damage)
+fields.characteristics.int.base.name: Intelligence (rolled)
+fields.characteristics.int.racial.name: Intelligence (species modifier)
+fields.characteristics.int.damage.name: Intelligence (damage)
+fields.characteristics.edu.base.name: Education (rolled)
+fields.characteristics.edu.racial.name: Education (species modifier)
+fields.characteristics.edu.damage.name: Education (damage)
+fields.characteristics.soc.base.name: Social Standing (rolled)
+fields.characteristics.soc.racial.name: Social Standing (species modifier)
+fields.characteristics.soc.damage.name: Social Standing (damage)
+fields.psi.base.name: Psionic Strength (rolled)
+fields.psi.racial.name: Psionic Strength (species modifier)
+fields.psi.spent.name: Psionic Strength spent
+fields.psi.shielded.name: Psionic shield
+fields.psi.trained.name: Psionically trained
+fields.psi.trainingCost.name: Psionic training cost (Cr)
+fields.psi.trainingMonths.name: Psionic training (months)
+fields.psi.inhibited.name: Psi-inhibited
+fields.psi.inhibitorPenalty.name: Inhibitor DM
+fields.psi.drugLevel.name: Psi-drug level
+fields.psi.drugDosesThisWeek.name: Psi-drug doses this week
+fields.psi.drugFeverRisk.name: Psi-drug fever risk
+fields.initiative.current.name: Initiative
+fields.state.unconscious.name: Unconscious
+fields.state.dead.name: Dead
+fields.combat.aiming.name: Aiming
+fields.combat.armorProtection.name: Armour protection
+fields.combat.reactions.name: Reactions this round
+tags.combat.name: Combat
+tags.attack.name: Attack
+tags.check.name: Check
+tags.psionic.name: Psionic
+tags.creation.species.name: Species
+tags.creation.identity.name: Identity
+tags.creation.background.name: Background skills
+tags.creation.finish.name: Finish
+types.career.name: Career
+types.armor.fields.cost.name: Cost (Cr)
+types.armor.fields.protection.name: Protection
+types.armor.fields.technologyLevel.name: Technology Level
+types.career.fields.commissionChar.name: Commission characteristic
+types.career.fields.commissionTarget.name: Commission target
+types.gear.fields.cost.name: Cost (Cr)
+types.gear.fields.technologyLevel.name: Technology Level
+types.weapon.fields.cost.name: Cost (Cr)
+types.weapon.fields.damage.name: Damage
+types.weapon.fields.range.name: Range
+types.weapon.fields.recoil.name: Recoil
+types.weapon.fields.technologyLevel.name: Technology Level
+types.weapon.fields.weaponType.name: Weapon type
+actions.characteristic-check.params.difficulty.name: Difficulty
+actions.characteristic-check.params.difficulty.values.simple.name: Simple (+6)
+actions.characteristic-check.params.difficulty.values.easy.name: Easy (+4)
+actions.characteristic-check.params.difficulty.values.routine.name: Routine (+2)
+actions.characteristic-check.params.difficulty.values.average.name: Average (+0)
+actions.characteristic-check.params.difficulty.values.difficult.name: Difficult (-2)
+actions.characteristic-check.params.difficulty.values.very-difficult.name: Very Difficult (-4)
+actions.characteristic-check.params.difficulty.values.formidable.name: Formidable (-6)
+actions.skill-check.params.difficulty.name: Difficulty
+actions.skill-check.params.difficulty.values.simple.name: Simple (+6)
+actions.skill-check.params.difficulty.values.easy.name: Easy (+4)
+actions.skill-check.params.difficulty.values.routine.name: Routine (+2)
+actions.skill-check.params.difficulty.values.average.name: Average (+0)
+actions.skill-check.params.difficulty.values.difficult.name: Difficult (-2)
+actions.skill-check.params.difficulty.values.very-difficult.name: Very Difficult (-4)
+actions.skill-check.params.difficulty.values.formidable.name: Formidable (-6)
+actions.psionic-talent-check.params.difficulty.name: Difficulty
+actions.psionic-talent-check.params.difficulty.values.simple.name: Simple (+6)
+actions.psionic-talent-check.params.difficulty.values.easy.name: Easy (+4)
+actions.psionic-talent-check.params.difficulty.values.routine.name: Routine (+2)
+actions.psionic-talent-check.params.difficulty.values.average.name: Average (+0)
+actions.psionic-talent-check.params.difficulty.values.difficult.name: Difficult (-2)
+actions.psionic-talent-check.params.difficulty.values.very-difficult.name: Very Difficult (-4)
+actions.psionic-talent-check.params.difficulty.values.formidable.name: Formidable (-6)
+actions.characteristic-check.params.bonus.name: Other DM
+actions.skill-check.params.bonus.name: Other DM
+actions.skill-check.params.skill.name: Skill
+actions.skill-check.params.characteristic.name: Characteristic
+actions.skill-check.params.characteristic.values.str.name: Strength
+actions.skill-check.params.characteristic.values.dex.name: Dexterity
+actions.skill-check.params.characteristic.values.end.name: Endurance
+actions.skill-check.params.characteristic.values.int.name: Intelligence
+actions.skill-check.params.characteristic.values.edu.name: Education
+actions.skill-check.params.characteristic.values.soc.name: Social Standing
+actions.heal.params.characteristic.values.str.name: Strength
+actions.heal.params.characteristic.values.dex.name: Dexterity
+actions.heal.params.characteristic.values.end.name: Endurance
+actions.heal.params.characteristic.values.int.name: Intelligence
+actions.heal.params.characteristic.values.edu.name: Education
+actions.heal.params.characteristic.values.soc.name: Social Standing
+actions.psionic-talent-check.params.cost.name: Psionic Strength cost
+actions.psionic-talent-check.params.rangeCost.name: Range cost
+actions.psionic-talent-check.results.untrained.name: Talent not known
+actions.recover-psi.name: Recover Psionic Strength
+actions.recover-psi.params.hours.name: Hours since last use
+actions.recover-psi.results.recovered.name: Recovered
+actions.roll-initiative.name: Roll Initiative
+actions.roll-initiative.results.rolled.name: Rolled
+actions.take-damage.name: Take Damage
+actions.take-damage.params.amount.name: Damage
+actions.take-damage.params.effect.name: Attack Effect
+actions.take-damage.params.armor.name: 'Armour (default: worn armour)'
+actions.take-damage.params.then.name: After Endurance, damage goes to
+actions.take-damage.params.then.values.str.name: Strength
+actions.take-damage.params.then.values.dex.name: Dexterity
+actions.take-damage.results.damaged.name: Damaged
+actions.take-damage.results.resisted.name: Stopped by armour
+actions.heal.name: Heal
+actions.heal.params.amount.name: Points restored
+actions.heal.params.characteristic.name: Characteristic
+actions.heal.results.healed.name: Healed
+actions.create-character.steps.psionics.prompt: Test Psionic Strength? Only with the referee's permission.
+actions.create-character.options.test.name: Test Psionic Strength
+actions.create-character.options.skip.name: No psionics
+fields.psi.tested.name: Psionic Strength tested
+fields.psi.max.name: Psionic Strength (maximum)
+fields.skill.jackOfAllTrades.name: Jack of All Trades
+fields.skill.untrainedDm.name: Unskilled DM
+fields.state.seriouslyWounded.name: Seriously wounded
+tags.creation.psionics.name: Psionics
+types.weapon.fields.skill.name: Skill
+weapons.unarmed-strike.description: Fighting with bare hands, using Melee (unarmed combat).
+actions.create-character.params.random.name: Random
+actions.create-character.steps.another.prompt: Serve another term?
+actions.create-character.options.drafted.name: 'Drafted: the navy (the only career this pack models)'
+actions.create-character.options.personal.name: Personal Development
+actions.create-character.options.service.name: Service Skills
+actions.create-character.options.specialist.name: Specialist
+actions.create-character.options.advanced.name: Advanced Education
+actions.create-character.options.try.name: Try
+actions.create-character.options.stay.name: Stay
+actions.create-character.options.leave.name: Muster out
+actions.create-character.options.cash.name: Cash
+actions.create-character.options.benefit.name: Benefits
+actions.create-character.options.str.name: Strength
+actions.create-character.options.dex.name: Dexterity
+actions.create-character.options.end.name: Endurance
+actions.create-character.options.int.name: Intelligence
+actions.create-character.options.edu.name: Education
+actions.create-character.options.soc.name: Social Standing
+actions.create-character.options.navy-crewman-mishap-2.name: Severe budgetary cutbacks mothball your squadron, and you are not reassigned.
+actions.create-character.options.navy-crewman-mishap-3.name: 'You are placed in the frozen watch,
+  but something goes wrong: one of your limbs atrophies, and you are given a cybernetic
+  replacement.'
+actions.create-character.options.navy-crewman-mishap-4.name: Your ship is destroyed in a naval
+  battle. You survive in an escape pod, but the inquiries that follow end your career.
+actions.create-character.options.navy-crewman-mishap-5.name: A serious accident on your watch,
+  caused by another crew-member's negligence, is blamed on you. Gain an Enemy.
+actions.create-character.options.navy-crewman-mishap-6.name: Injured. Roll on the Injury table.
+actions.create-character.options.navy-crewman-mishap-7.name: Your affair with a married colleague is
+  discovered, and a court martial forces you out of the service. Gain your lover's partner as an
+  Enemy.
+actions.create-character.options.navy-crewman-mishap-8.name: Severely wounded. Roll twice on the Injury table and take the lower result.
+actions.create-character.options.navy-crewman-mishap-9.name: You are implicated in a scandal. You
+  avoid any real blame, but your tarnished reputation ends your career.
+actions.create-character.options.navy-crewman-mishap-10.name: A vindictive officer sinks your career. Gain a Rival.
+actions.create-character.options.navy-crewman-mishap-11.name: An obscure alien virus incapacitates
+  you for much of your tour, and you are medically discharged. Lose 1 Strength, Dexterity and
+  Endurance.
+actions.create-character.options.navy-crewman-mishap-12.name: You are taken prisoner in action, and cannot go on in your role once repatriated.
+actions.create-character.options.navy-crewman-event-11.name: Disaster! Roll on the mishap table, but you are not ejected from this career.
+actions.create-character.options.navy-crewman-event-12.name: 'A boring assignment leads to
+  temptation. Roll End 8+: if you fail, you develop a drinking problem or an addiction; gain
+  Streetwise and a reliance on a semi-legal drug or alcohol.'
+actions.create-character.options.navy-crewman-event-13.name: A superior grooms you for advancement.
+  Either gain Leadership, or take +4 DM to your next Advancement roll in any naval career.
+actions.create-character.options.navy-crewman-event-14.name: 'You become known on board for a
+  personal quirk. Roll 1d6: 1-2 Gambler (Gambler 0), 3 Poet (Art 0), 4 Athlete (Athletics 0), 5-6
+  Joker (Art 0).'
+actions.create-character.options.navy-crewman-event-15.name: 'You may report a fellow crewman for
+  dereliction of duty: if you do, +2 DM to your next promotion roll and a Rival; if not, the crewman
+  becomes an Ally.'
+actions.create-character.options.navy-crewman-event-16.name: You are given a special assignment or duty on board. +1 DM to any one Benefit roll.
+actions.create-character.options.navy-crewman-event-21.name: Your vessel takes part in a notable
+  military engagement. Gain one of Sensors 1, Engineer (any) 1, Gunner (any) 1 or Pilot (any) 1.
+actions.create-character.options.navy-crewman-event-22.name: You foil a crime on board (mutiny,
+  sabotage, smuggling, conspiracy). Gain an Enemy and +2 DM to your next Advancement roll in the
+  navy.
+actions.create-character.options.navy-crewman-event-23.name: 'You join a gambling circle on board.
+  Gain Gambler 1 or Deception 1. You may throw Gambler 8+: success gains an extra Benefit roll from
+  this career, failure loses one.'
+actions.create-character.options.navy-crewman-event-24.name: 'A hostile stowaway is aboard. Throw
+  Investigate 8+: success catches the troublemaker (+4 DM to your next Advancement roll); failure,
+  the ship is sabotaged and you roll on the Injury table.'
+actions.create-character.options.navy-crewman-event-25.name: 'You can try to save a fellow crewman.
+  If you try, roll Endurance 8+: failure, you are injured; success, gain a Contact.'
+actions.create-character.options.navy-crewman-event-26.name: Hunting an enemy ship, you chase sensor
+  ghosts and false trails. Roll Sensors 8+ to find it first; if you fail, it escapes to become an
+  infamous commerce raider, and its commander your Enemy.
+actions.create-character.options.navy-crewman-event-51.name: 'A hostile native lifeform attacks you
+  on a survey mission. Roll Animals (training) 8+: success, you befriend it and may keep it as a
+  pet; failure, roll on the Injury table.'
+actions.create-character.options.navy-crewman-event-52.name: Your ship is boarded, and you fight blade to blade. Gain Melee (blade) 1 and a duelling scar.
+actions.create-character.options.navy-crewman-event-53.name: 'Natives overrun your survey party and
+  a crewmate falls behind. Roll Athletics 8+ to escape (-2 DM if you stop for the crewmate). Escape
+  with the crewmate: gain an Ally. Fail: roll twice on the Injury table and take the lower result.'
+actions.create-character.options.navy-crewman-event-54.name: 'You take part in first contact with a
+  minor species. Roll Diplomat 8+: failure, roll on the Injury table; success, gain Diplomat or
+  Carouse.'
+actions.create-character.options.navy-crewman-event-55.name: 'Escorting a crewmate to a court
+  martial, you face an escape attempt. Roll Melee (any) 8+: success, gain an Enemy and +4 DM to your
+  next promotion roll; failure, roll on the Injury table.'
+actions.create-character.options.navy-crewman-event-56.name: 'You board a pirate vessel. Roll Gun
+  Combat (any) or Melee (any) 8+: success, gain one of Melee, Gun Combat or Tactics; failure, roll
+  on the Injury table.'
+actions.create-character.options.navy-crewman-event-61.name: A long survey mission teaches you
+  useful skills. Gain Survival 1, Sensors 1, Navigation 1 or Recon 1.
+actions.create-character.options.navy-crewman-event-62.name: You spend the term in a system's
+  asteroid belts, deterring pirates and claim jumpers. Gain one level in Vacc Suit, Zero-G or
+  Sensors.
+actions.create-character.options.navy-crewman-event-63.name: Assigned to non-combat support vessels
+  alongside reservists and civilians, you value the navy's ways all the more. Gain one of
+  Discipline, Carouse or Persuade.
+actions.create-character.options.navy-crewman-event-64.name: You star in a series of documentaries about your ship. Gain 1d3 Contacts, in or out of the navy.
+actions.create-character.options.navy-crewman-event-65.name: You impress a visiting officer so much
+  that you may enter any branch of the service you qualify for.
+actions.create-character.options.navy-crewman-event-66.name: You show heroism in battle, helping
+  save your ship. You may gain a promotion or a commission automatically.
+actions.create-character.options.navy-crewman-life-event.name: 'Life Event (the SRD does not give the Life Events table: the referee decides).'
+actions.create-character.options.navy-crewman-naval-event-2.name: 'Just a Flesh Wound: shrapnel or
+  stray munitions graze you. Roll twice on the Injury table and take the higher result.'
+actions.create-character.options.navy-crewman-naval-event-3.name: 'Special Mission: the navy gives
+  you a secret mission. It goes off without a hitch, but something of it may surface in play; settle
+  it with the referee.'
+actions.create-character.options.navy-crewman-naval-event-4.name: 'New Rival: someone on board or met in service takes a strong dislike to you and becomes a Rival.'
+actions.create-character.options.navy-crewman-naval-event-5.name: 'Shore Encounter: on liberty, a
+  memorable encounter with a civilian. Roll 1d6: 1-2 romantic, 3 alien, 4 criminal, 5 conspiracy, 6
+  a new Contact.'
+actions.create-character.options.navy-crewman-naval-event-6.name: 'New Contact. Roll 1d6: 1-3 naval, 4-5 civilian, 6 a superior officer or someone unusual.'
+actions.create-character.options.navy-crewman-naval-event-7.name: 'Cross Training: training in
+  another branch of the navy. Roll on another Service Skills table; you may join that branch next
+  term, with +4 DM to qualify.'
+actions.create-character.options.navy-crewman-naval-event-8.name: 'Extra Training: roll Education 8+ to gain any one skill.'
+actions.create-character.options.navy-crewman-naval-event-9.name: 'Lifesaver: you save the life of a crewman, who becomes a lifelong Ally.'
+actions.create-character.options.navy-crewman-naval-event-10.name: 'Holding Action: your warship
+  holds off a far superior force until relief arrives, and the crew are hailed as heroes. +1 Social
+  Standing, or +1 DM to your next Benefits roll.'
+actions.create-character.options.navy-crewman-naval-event-11.name: 'Medal: roll 2d6 over 10 minus
+  the terms since your last medal. Meeting it: a citation for Meritorious Performance of Duties;
+  beating it by 3 or more: a Medal for Conspicuous Gallantry.'
+actions.create-character.options.navy-crewman-naval-event-12.name: 'Unusual Event. Roll 1d6: 1 a
+  telepath crewmate offers to train you in psionics; 2 you are framed, imprisoned for the term and
+  ejected from the navy; 3 a misjump: 1d6 years older, half as many skills (rounded up); 4 you
+  uncover a conspiracy in the navy: join it, or expose it and gain 1d3 Enemies; 5 foreign agents
+  capture and interrogate you, and you escape or are freed; 6 your ship meets an anomaly of a
+  vanished ancient civilisation.'
+actions.create-character.options.injury-1.name: 'Nearly killed: one physical characteristic -1d6, the other two -2.'
+actions.create-character.options.injury-2.name: 'Severely injured: one physical characteristic -1d6.'
+actions.create-character.options.injury-3.name: 'Missing eye or limb: Strength or Dexterity -2.'
+actions.create-character.options.injury-4.name: 'Scarred: one physical characteristic -2.'
+actions.create-character.options.injury-5.name: 'Injured: one physical characteristic -1.'
+actions.create-character.options.injury-6.name: 'Lightly injured: no lasting effect.'
+actions.creation-injury.name: Injury
+actions.creation-injury.params.random.name: Random
+actions.creation-injury.results.injured.name: Injured
+actions.creation-injury.options.str.name: Strength
+actions.creation-injury.options.dex.name: Dexterity
+actions.creation-injury.options.end.name: Endurance
+actions.gain-skill.name: Gain a skill
+actions.gain-skill.params.skill.name: Skill
+actions.gain-skill.params.level.name: 'Level (-1: one more)'
+actions.gain-skill.params.random.name: Random
+actions.gain-skill.results.gained.name: Gained
+actions.gain-skill.options.riding.name: Riding
+actions.gain-skill.options.veterinary.name: Veterinary
+actions.gain-skill.options.training.name: Training
+actions.gain-skill.options.farming.name: Farming
+actions.gain-skill.options.acting.name: Acting
+actions.gain-skill.options.dance.name: Dance
+actions.gain-skill.options.holography.name: Holography
+actions.gain-skill.options.instrument.name: Instrument
+actions.gain-skill.options.sculpting.name: Sculpting
+actions.gain-skill.options.writing.name: Writing
+actions.gain-skill.options.co-ordination.name: Co-ordination
+actions.gain-skill.options.endurance.name: Endurance
+actions.gain-skill.options.strength.name: Strength
+actions.gain-skill.options.flying.name: Flying
+actions.gain-skill.options.hovercraft.name: Hovercraft
+actions.gain-skill.options.mole.name: Mole
+actions.gain-skill.options.tracked.name: Tracked
+actions.gain-skill.options.walker.name: Walker
+actions.gain-skill.options.wheeled.name: Wheeled
+actions.gain-skill.options.m-drive.name: M-Drive
+actions.gain-skill.options.j-drive.name: J-Drive
+actions.gain-skill.options.electronics.name: Electronics
+actions.gain-skill.options.life-support.name: Life Support
+actions.gain-skill.options.power.name: Power
+actions.gain-skill.options.airship.name: Airship
+actions.gain-skill.options.grav.name: Grav
+actions.gain-skill.options.rotor.name: Rotor
+actions.gain-skill.options.wing.name: Wing
+actions.gain-skill.options.slug-rifle.name: Slug Rifle
+actions.gain-skill.options.slug-pistol.name: Slug Pistol
+actions.gain-skill.options.shotgun.name: Shotgun
+actions.gain-skill.options.energy-rifle.name: Energy Rifle
+actions.gain-skill.options.energy-pistol.name: Energy Pistol
+actions.gain-skill.options.turrets.name: Turrets
+actions.gain-skill.options.ortillery.name: Ortillery
+actions.gain-skill.options.screens.name: Screens
+actions.gain-skill.options.capital-weapons.name: Capital Weapons
+actions.gain-skill.options.launchers.name: Launchers
+actions.gain-skill.options.man-portable-artillery.name: Man Portable Artillery
+actions.gain-skill.options.field-artillery.name: Field Artillery
+actions.gain-skill.options.biology.name: Biology
+actions.gain-skill.options.cybernetics.name: Cybernetics
+actions.gain-skill.options.genetics.name: Genetics
+actions.gain-skill.options.psionicology.name: Psionicology
+actions.gain-skill.options.unarmed-combat.name: Unarmed Combat
+actions.gain-skill.options.blade.name: Blade
+actions.gain-skill.options.bludgeon.name: Bludgeon
+actions.gain-skill.options.natural-weapons.name: Natural Weapons
+actions.gain-skill.options.physics.name: Physics
+actions.gain-skill.options.chemistry.name: Chemistry
+actions.gain-skill.options.small-craft.name: Small Craft
+actions.gain-skill.options.spacecraft.name: Spacecraft
+actions.gain-skill.options.capital-ships.name: Capital Ships
+actions.gain-skill.options.sail.name: Sail
+actions.gain-skill.options.submarine.name: Submarine
+actions.gain-skill.options.ocean-ships.name: Ocean Ships
+actions.gain-skill.options.motorboats.name: Motorboats
+actions.gain-skill.options.archeology.name: Archeology
+actions.gain-skill.options.economics.name: Economics
+actions.gain-skill.options.history.name: History
+actions.gain-skill.options.linguistics.name: Linguistics
+actions.gain-skill.options.philosophy.name: Philosophy
+actions.gain-skill.options.psychology.name: Psychology
+actions.gain-skill.options.sophontology.name: Sophontology
+actions.gain-skill.options.planetology.name: Planetology
+actions.gain-skill.options.robotics.name: Robotics
+actions.gain-skill.options.xenology.name: Xenology
+actions.gain-skill.options.military-tactics.name: Military Tactics
+actions.gain-skill.options.naval-tactics.name: Naval Tactics
+actions.gain-skill.options.biologicals.name: Biologicals
+actions.gain-skill.options.civil-engineering.name: Civil Engineering
+actions.gain-skill.options.space-construction.name: Space Construction
+actions.gain-skill.options.hydroponics.name: Hydroponics
+actions.gain-skill.options.polymers.name: Polymers
+fields.benefits.cashRolls.name: Cash rolls taken
+fields.benefits.shipShares.name: Ship shares
+fields.benefits.weapons.name: Weapons (benefits)
+fields.char.history.name: Creation history
+fields.money.pension.name: Retirement pay (Cr. a year)
+tags.creation.benefits.name: Mustering out
+tags.creation.career.name: Career
+tags.creation.training.name: Skills and Training
+types.career.fields.personal.name: Personal Development table
+types.career.fields.service.name: Service Skills table
+types.career.fields.advanced.name: Advanced Education table
+types.career.fields.rankSkill.name: Rank skills
+types.career.fields.rankLevel.name: Rank skill levels
+types.career.fields.maxRank.name: Highest rank
+types.career.fields.cash.name: Cash table
+types.career.fields.benefits.name: Benefits table
+actions.attack.name: 'Attack'
+actions.attack.description: "2D6 + the weapon's skill + Str or Dex DM (melee), Dex DM (shooting) or Athletics + Dex DM (thrown), with the difficulty of the weapon's range at that range band; a hit deals the weapon's damage plus the Effect."
+actions.attack.params.weapon.name: 'Weapon'
+actions.attack.params.range.name: 'Range band'
+actions.attack.params.range.values.personal.name: 'Personal'
+actions.attack.params.range.values.close.name: 'Close'
+actions.attack.params.range.values.short.name: 'Short'
+actions.attack.params.range.values.medium.name: 'Medium'
+actions.attack.params.range.values.long.name: 'Long'
+actions.attack.params.range.values.very-long.name: 'Very Long'
+actions.attack.params.range.values.distant.name: 'Distant'
+actions.attack.params.characteristic.name: 'Characteristic (melee)'
+actions.attack.params.characteristic.values.str.name: 'Strength'
+actions.attack.params.characteristic.values.dex.name: 'Dexterity'
+actions.attack.params.thrown.name: 'Thrown'
+actions.attack.params.cover.name: "Target's cover"
+actions.attack.params.cover.values.none.name: 'None'
+actions.attack.params.cover.values.quarter.name: '1/4'
+actions.attack.params.cover.values.half.name: '1/2'
+actions.attack.params.cover.values.three-quarters.name: '3/4'
+actions.attack.params.cover.values.full.name: 'Full'
+actions.attack.params.targetMovement.name: "Target's movement (meters)"
+actions.attack.params.parry.name: "Defender's parry (melee skill)"
+actions.attack.params.targetProne.name: 'Target prone'
+actions.attack.params.burst.name: 'Burst'
+actions.attack.params.burst.values.1.name: '1 round'
+actions.attack.params.burst.values.3.name: '3 round burst'
+actions.attack.params.burst.values.4.name: '4 round burst'
+actions.attack.params.burst.values.10.name: '10 round burst'
+actions.attack.params.burst.values.20.name: '20 round burst'
+actions.attack.params.burst.values.100.name: '100 round burst'
+actions.attack.params.bonus.name: 'Other DM'
+actions.attack.results.hit.name: 'Hit'
+actions.attack.results.miss.name: 'Miss'
+actions.attack.results.out-of-range.name: 'Out of range'
+actions.attack.steps.damage.name: 'Damage'
+actions.create-character.options.mishap.name: 'A mishap (optional rule)'
+actions.create-character.options.death.name: 'Death'
+actions.create-character.options.another.name: 'Another career'
+actions.create-character.options.finish.name: 'Finish the character'
+actions.create-character.steps.backgroundPick.prompt: 'Pick a background skill (the first two from your homeworld, the rest from your education).'
+actions.create-character.steps.survivalRule.prompt: 'What does a failed survival roll do?'
+actions.serve-career.name: 'Serve a career'
+actions.serve-career.params.random.name: 'Random'
+actions.serve-career.params.mishaps.name: 'Mishaps instead of death'
+actions.serve-career.results.served.name: 'Served'
+actions.serve-career.results.none.name: 'No career'
+actions.serve-career.steps.career.prompt: 'Choose a career.'
+actions.serve-career.steps.qualify.name: 'Qualification'
+actions.serve-career.steps.fallback.prompt: 'Qualification failed. Become a Drifter, or submit to the Draft?'
+actions.serve-career.steps.drifterPick.prompt: 'The Drifter career.'
+actions.serve-career.steps.draftRoll.name: 'The Draft'
+actions.serve-career.steps.draftPick.prompt: 'The Draft sends you to this career.'
+actions.serve-career.steps.basicPick.prompt: 'Basic training: pick one Service Skill at level 0.'
+actions.serve-career.steps.tryPromotion.prompt: 'Roll for commission or advancement?'
+actions.serve-career.steps.promotion.name: 'Commission or advancement'
+actions.serve-career.steps.survival.name: 'Survival'
+actions.serve-career.steps.reenlist.name: 'Reenlistment'
+actions.serve-career.steps.stayOrLeave.prompt: 'Stay in the career for another term, or leave?'
+actions.serve-career.steps.benefitTable.prompt: 'Mustering out: roll on the Cash table or the Material Benefits table?'
+actions.serve-career.steps.benefitRoll.name: 'Benefit'
+actions.serve-career.steps.shares.name: 'Ship shares'
+actions.serve-career.options.drifter.name: 'Drifter'
+actions.serve-career.options.draft.name: 'The Draft'
+actions.serve-career.options.none.name: 'No career (finish)'
+actions.serve-career.options.try.name: 'Roll'
+actions.serve-career.options.skip.name: "Don't roll"
+actions.serve-career.options.stay.name: 'Stay'
+actions.serve-career.options.leave.name: 'Leave'
+actions.serve-career.options.cash.name: 'Cash'
+actions.serve-career.options.material.name: 'Material Benefits'
+actions.training-roll.name: 'Skills and training'
+actions.training-roll.params.career.name: 'Career'
+actions.training-roll.params.random.name: 'Random'
+actions.training-roll.results.trained.name: 'Trained'
+actions.training-roll.steps.table.prompt: 'Pick a Skills and Training table.'
+actions.training-roll.steps.roll.name: 'Skills and training'
+actions.training-roll.options.personal.name: 'Personal Development'
+actions.training-roll.options.service.name: 'Service Skills'
+actions.training-roll.options.specialist.name: 'Specialist Skills'
+actions.training-roll.options.advanced.name: 'Advanced Education'
+actions.gain-skill.steps.pick.prompt: 'Pick a specialization of this cascade skill.'
+actions.gain-skill.steps.pickSub.prompt: 'Pick a specialization.'
+actions.creation-mishap.name: 'Survival mishap'
+actions.creation-mishap.params.career.name: 'Career'
+actions.creation-mishap.params.random.name: 'Random'
+actions.creation-mishap.results.mishap.name: 'Mishap'
+actions.creation-mishap.steps.roll.name: 'Mishap'
+actions.creation-mishap.steps.injuredHow.prompt: "Injured in action: take the Injury table's result 2, or roll twice and take the lower?"
+actions.creation-mishap.options.severe.name: 'Result 2 (severely injured)'
+actions.creation-mishap.options.twice.name: 'Roll twice, take the lower'
+actions.creation-injury.params.result.name: 'Result (0 to roll)'
+actions.creation-injury.params.twice.name: 'Roll twice, take the lower'
+actions.creation-injury.steps.pick.prompt: 'Which physical characteristic is injured?'
+actions.creation-aging.name: 'Aging'
+actions.creation-aging.params.random.name: 'Random'
+actions.creation-aging.results.aged.name: 'Aged'
+actions.creation-aging.steps.roll.name: 'Aging'
+actions.creation-aging.steps.lossTwo.prompt: 'Reduce a physical characteristic by 2.'
+actions.creation-aging.steps.lossOne.prompt: 'Reduce a physical characteristic by 1.'
+actions.creation-aging.steps.lossMental.prompt: 'Reduce a mental characteristic by 1.'
+actions.creation-crisis.name: 'Injury or aging crisis'
+actions.creation-crisis.results.crisis.name: 'Crisis'
+actions.creation-crisis.results.none.name: 'No crisis'
+actions.creation-crisis.steps.cost.name: 'Medical care (x Cr10,000)'
+actions.learn-talent.name: 'Learn a talent'
+actions.learn-talent.params.talent.name: 'Talent'
+actions.learn-talent.results.learned.name: 'Learned'
+actions.learn-talent.results.failed.name: 'Not learned'
+actions.learn-talent.results.known.name: 'Already known'
+actions.take-damage.params.first.name: 'Damage first to'
+actions.take-damage.params.first.values.end.name: 'Endurance'
+actions.take-damage.params.first.values.str.name: 'Strength'
+actions.take-damage.params.first.values.dex.name: 'Dexterity'
+actions.take-damage.params.then.values.end.name: 'Endurance'
+actions.take-damage.params.laser.name: 'Laser'
+fields.benefits.lowPassages.name: 'Low passages'
+fields.benefits.midPassages.name: 'Mid passages'
+fields.benefits.highPassages.name: 'High passages'
+fields.benefits.explorersSociety.name: "Explorers' Society"
+fields.benefits.courierVessel.name: 'Courier vessel'
+fields.benefits.researchVessel.name: 'Research vessel'
+fields.char.crisis.name: 'Crisis (qualifications fail)'
+fields.char.diedInCreation.name: 'Died in creation'
+fields.char.drafted.name: 'Drafted'
+fields.char.stopCreation.name: 'Creation stopped'
+fields.check.dmPenalty.name: 'Reactions and fatigue DM'
+fields.combat.armorProtectionLaser.name: 'Armor (lasers)'
+fields.combat.fatigued.name: 'Fatigued'
+fields.combat.naturalArmor.name: 'Natural armor'
+fields.initiative.mod.name: 'Initiative modifier'
+fields.psi.anti.name: 'Anti-psionic'
+fields.psi.learnAttempts.name: 'Talent learning checks'
+fields.state.wounded.name: 'Wounded'
+fields.state.zeroed.name: 'Physical characteristics at 0'
+situational.targetDodgingInCover.name: 'Target dodges behind cover'
+situational.zeroGravityRecoil.name: 'Zero gravity'
+tags.damage.name: 'Damage'
+types.alienTrait.fields.naturalArmor.name: 'Natural armor'
+types.alienTrait.fields.initiative.name: 'Initiative'
+types.alienTrait.fields.skill.name: 'Skill at level 0'
+types.alienTrait.fields.psionic.name: 'Psionic'
+types.alienTrait.fields.antiPsionic.name: 'Anti-psionic'
+types.armor.fields.protectionLaser.name: 'Armor rating against lasers'
+types.armor.fields.skill.name: 'Skill required'
+types.career.fields.qualificationChar.name: 'Qualification characteristic'
+types.career.fields.qualificationTarget.name: 'Qualification target'
+types.career.fields.survivalChar.name: 'Survival characteristic'
+types.career.fields.survivalTarget.name: 'Survival target'
+types.career.fields.advancementChar.name: 'Advancement characteristic'
+types.career.fields.advancementTarget.name: 'Advancement target'
+types.career.fields.reenlistTarget.name: 'Re-enlistment target'
+types.career.fields.draftRoll.name: 'Draft roll'
+types.career.fields.drifter.name: 'Drifter'
+types.career.fields.specialist.name: 'Specialist Skills'
+types.psionicTalent.fields.learningDm.name: 'Learning DM'
+types.skill.fields.cascade.name: 'Specializations'
+types.skill.fields.groups.name: 'Cascades'
+types.species.fields.strDice.name: 'Strength dice'
+types.species.fields.dexDice.name: 'Dexterity dice'
+types.species.fields.endDice.name: 'Endurance dice'
+types.species.fields.intDice.name: 'Intelligence dice'
+types.species.fields.eduDice.name: 'Education dice'
+types.species.fields.socDice.name: 'Social Standing dice'
+types.species.fields.traits.name: 'Traits'
+types.species.fields.naturalArmor.name: 'Natural armor'
+types.species.fields.initiativeMod.name: 'Initiative modifier'
+types.species.fields.skills.name: 'Skills at level 0'
+types.species.fields.psionic.name: 'Psionic'
+types.species.fields.antiPsionic.name: 'Anti-psionic'
+types.weapon.fields.thrown.name: 'Can be thrown'
+types.weapon.fields.rateOfFire.name: 'Rate of fire'
+types.weapon.fields.damageType.name: 'Damage type'

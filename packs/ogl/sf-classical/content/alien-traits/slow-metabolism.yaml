@@ -1,0 +1,4 @@
+id: alien-traits.slow-metabolism
+type: alienTrait
+fields:
+  initiative: -2

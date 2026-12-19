@@ -1,0 +1,11 @@
+id: weapons.rocket-launcher
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  damage: 4d6
+  range: rocket
+  rateOfFire: '1'
+  recoil: false
+  cost: 2000
+  technologyLevel: 7

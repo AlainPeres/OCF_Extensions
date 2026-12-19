@@ -1,0 +1,75 @@
+id: careers.agent
+type: career
+fields:
+  qualificationChar: soc
+  qualificationTarget: 6
+  survivalChar: int
+  survivalTarget: 6
+  commissionChar: edu
+  commissionTarget: 7
+  advancementChar: edu
+  advancementTarget: 6
+  reenlistTarget: 6
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.streetwise
+    - ''
+    - ''
+    - ''
+    - skills.admin
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+  personal:
+    - dex
+    - end
+    - int
+    - edu
+    - skills.athletics
+    - skills.carousing
+  service:
+    - skills.admin
+    - skills.computer
+    - skills.streetwise
+    - skills.bribery
+    - skills.leadership
+    - skills.vehicle
+  specialist:
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.bribery
+    - skills.leadership
+    - skills.recon
+    - skills.survival
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.liaison
+    - skills.linguistics
+    - skills.medicine
+    - skills.leadership
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - mid-passage
+    - soc
+    - high-passage
+    - explorers-society

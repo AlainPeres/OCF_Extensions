@@ -1,0 +1,10 @@
+id: skills.watercraft
+type: skill
+fields:
+  cascade:
+    - skills.motorboats
+    - skills.ocean-ships
+    - skills.sailing-ships
+    - skills.submarine
+  groups:
+    - skills.vehicle

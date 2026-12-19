@@ -1,0 +1,5 @@
+id: skills.energy-pistol
+type: skill
+fields:
+  groups:
+    - skills.gun-combat

@@ -1,0 +1,6 @@
+id: skills.grav-vehicle
+type: skill
+fields:
+  groups:
+    - skills.aircraft
+    - skills.vehicle

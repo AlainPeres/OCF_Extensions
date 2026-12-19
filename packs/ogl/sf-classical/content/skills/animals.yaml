@@ -1,0 +1,8 @@
+id: skills.animals
+type: skill
+fields:
+  cascade:
+    - skills.farming
+    - skills.riding
+    - skills.survival
+    - skills.veterinary-medicine

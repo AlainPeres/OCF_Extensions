@@ -1,0 +1,6 @@
+id: armor.cloth
+type: armor
+fields:
+  protection: 9
+  cost: 250
+  technologyLevel: 6

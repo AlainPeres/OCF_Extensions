@@ -1,0 +1,16 @@
+id: species.reptilian
+type: species
+fields:
+  strDice: 2d6+1
+  dexDice: 2d6+1
+  endDice: 2d6-2
+  traits:
+    - alien-traits.anti-psionic
+    - alien-traits.fast-speed
+    - alien-traits.heat-endurance
+    - alien-traits.low-light-vision
+    - alien-traits.natural-weapon
+    - alien-traits.low-gravity-adaptation
+  skills:
+    - skills.natural-weapons
+  antiPsionic: true

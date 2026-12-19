@@ -1,0 +1,6 @@
+id: armor.jack
+type: armor
+fields:
+  protection: 3
+  cost: 50
+  technologyLevel: 1

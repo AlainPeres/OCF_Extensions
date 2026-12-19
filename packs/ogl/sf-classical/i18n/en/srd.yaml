@@ -1,0 +1,782 @@
+# The SRD's texts for the content srd-import.mjs writes (generated: run the script again).
+skills.admin.name: Admin
+skills.admin.description: |-
+  The character has experience with bureaucratic agencies, and understands the requirements of dealing with and managing them. When attempting tasks like avoiding police harassment, ensuring the prompt issuance of licenses, approval of applications, avoidance of close inspection of papers, etc., a successful Admin skill check (with a Difficulty based on Base Difficulty by Law Level table), will provide a positive outcome to the situation.
+
+  Bureaucrats and Administrators: Dealing with administrators and bureaucrats is always a time consuming and tedious chore, which somehow seems to play a common part in adventures. No special skills are needed to deal with bureaucrats, but characters with the Admin (or Advocate) skill will be familiar with their ways and find the task much smoother and easier.
+
+  The offer of a bribe and a Bribery skill check may also be attempted in place of an ability or Admin or Advocate skill check. See the Bribery skill description for more information.
+skills.advocate.name: Advocate
+skills.advocate.description: |-
+  The character is familiar with the general laws and regulations that govern interstellar travel, commerce and relations. This skill does not impart knowledge of the myriad of laws on each individual world, nor does it allow the person to act as an attorney.
+
+  Ship Inspections: Typically, when a ship arrives at a new world, it will be inspected by the port authorities to check for compliance with all applicable laws and regulations. It is also not uncommon for patrol ships to stop and board merchant and other ships while in deep space. When such an inspection does occur, the character may make an Advocate check (with a Difficulty based on Base Difficulty by Law Level table) to be found in compliance and pass inspection. If there is anything illegal on board, the character suffers a -2 DM to the check.
+skills.aircraft.name: Aircraft
+skills.aircraft.description: 'The various specialties of this skill cover different types of flying
+  vehicles. When this skill is received, the character must immediately select one of the following:
+  Grav Vehicle, Rotor Aircraft or Winged Aircraft .'
+skills.animals.name: Animals
+skills.animals.description: 'The various specialties of this skill cover different aspects of animal
+  handling. When this skill is received, the character must immediately select one of the following:
+  Farming, Riding, Survival, or Veterinary Medicine.'
+skills.archery.name: Archery
+skills.archery.description: The character is skilled at using bows and crossbows for hunting or in combat.
+skills.athletics.name: Athletics
+skills.athletics.description: |-
+  This skill covers physical fitness and training, similar to that of a trained athlete. This includes acts requiring physical coordination, such as climbing, juggling or throwing; acts of endurance, such as long-distance running or hiking; and acts of strength, such as weight-lifting or bodybuilding.
+
+  Aliens with Wings: For alien species with wings, this skill is also used to reflect their ability to fly.
+skills.battle-dress.name: Battle Dress
+skills.battle-dress.description: This skill permits the character to operate advanced battle armor,
+  a powered form of combat armor that enhances the wearer’s capabilities in various ways.
+  Ground-based military forces, and numerous mercenaries, are often trained in the basics of battle
+  dress operation. This skill also covers the ability to operate vehicles designed as mechanical
+  exoskeletons.
+skills.bay-weapons.name: Bay Weapons
+skills.bay-weapons.description: The character is skilled at operating bay weapons on board a ship.
+skills.bludgeoning-weapons.name: Bludgeoning Weapons
+skills.bludgeoning-weapons.description: The character is skilled at using bludgeoning weapons, such
+  as clubs, staffs and really big wrenches, in personal combat.
+skills.bribery.name: Bribery
+skills.bribery.description: |-
+  The character has experience in bribing petty and not-so petty officials in order to circumvent regulations or ignore cumbersome laws. The amount of a bribe is often based on the level of offense, as outlined in the Bribery Checks By Offense table.
+
+  **Bribery Checks By Offense**
+
+  | Offense | DM | Minimum Bribe |
+  | --- | --- | --- |
+  | Petty Crime or Infraction | +2 | 1D6xCr10 |
+  | Misdemeanor, Minor Infraction | +0 | 1D6xCr50 |
+  | Serious Crime or Infraction | -2 | 1D6xCr100 |
+  | Capital Crime or Infraction | -4 | 1D6xCr500 |
+
+  If the bribe is less than the minimum bribe required, the attempt will automatically fail. Characters may offer more than the minimum bribe required and receive a +1 DM for each multiple of the bribe offered. If the first offer is refused, a character may make a second attempt at twice the previous value of the bribe. If both attempts are refused (failed), the Referee should have the character make a Social Standing check, with a Difficulty based on Base Difficulty by Law Level table. If this also fails, the character will be brought up on charges of attempted bribery.
+
+  For example, a character trying to bribe an official to ignore a minor smuggling infraction would have to offer a minimum bribe of Cr200. If the character offered Cr400 instead the character could gain a +1 DM on the check. If Cr600 were offered, the character could gain a +2 DM, etc.
+skills.broker.name: Broker
+skills.broker.description: A broker is skilled in locating suppliers and buyers, and facilitating
+  the purchase and resale of commercial goods, as per the Trade and Commerce rules.
+skills.carousing.name: Carousing
+skills.carousing.description: This skill reflects the interpersonal art of interacting and
+  socializing with others. The character is skilled in the art of small talk and making others feel
+  at ease in their presence in almost any social situation, such as a party, ball, inauguration, bar
+  hopping, etc.
+skills.comms.name: Comms
+skills.comms.description: The character is trained in the use, repair, and maintenance of
+  communications and sensor devices. While anyone can press the button and make a communicator
+  function, this skill is necessary to understand why the device does not work, or how to use the
+  device for purposes other than open transmission. When using sensors, this skill allows the
+  character to interpret the long-range data of a ship’s sensors and scanners. Skilled characters
+  can boost an incoming or outgoing signal, create or break a secure channel, detect signals and
+  anomalies, hide or piggyback on another signal, jam local communications, locate and assess
+  potential threats, and analyze complex sensor data.
+skills.computer.name: Computer
+skills.computer.description: |-
+  The character is skilled in the programming and operation of electronic and fiber optic computers, both ground and shipboard models. Computers can be found on any world with a TL of 8 or higher, becoming exponentially more common at higher technology levels.
+
+  A character without at least some computer training might find himself at disadvantage in the highly technical universe of science fiction. Anyone with Computer-0 or better can perform the following without a skill check: Log on to a Datanet, send and receive messages, search for non-classified information, and retrieve data and files. More skilled users can create or break data encryption; mine data effectively; create or break data and network security protocols; and perform other general programming tasks.
+skills.demolitions.name: Demolitions
+skills.demolitions.description: This skill covers the use of demolition charges and other explosive
+  devices, including assembling or disarming bombs.
+skills.electronics.name: Electronics
+skills.electronics.description: |-
+  The character is practiced in installing, using, maintaining, repairing and/or creating electronic devices and equipment. The character can practice a trade and make a decent living, earning a paycheck for every week of dedicated work. The character knows how to use the tools of the trade, how to perform routine tasks, how to supervise untrained helpers, and how to handle common problems.
+
+  Disabling Devices: The character is skilled at disarming alarm systems, picking electronic locks, disabling a malfunctioning robot, or similar tasks involving electronic devices.
+skills.energy-pistol.name: Energy Pistol
+skills.energy-pistol.description: The character is skilled at using advanced pistol-style energy
+  weapons like laser pistols and stunners.
+skills.energy-rifle.name: Energy Rifle
+skills.energy-rifle.description: The character is skilled at using advanced energy weapons like laser rifles or plasma rifles.
+skills.engineering.name: Engineering
+skills.engineering.description: The character is skilled in the operation and maintenance of
+  starship maneuver drives, Jump drives, and power plants. The character can practice a trade and
+  make a decent living, earning a paycheck for every week of dedicated work. The character knows how
+  to use the tools of the trade, how to perform routine tasks, how to supervise untrained helpers,
+  and how to handle common problems. Engineering is particularly important in diverting power to the
+  Jump Drives for a successful transition into Jump space.
+skills.farming.name: Farming
+skills.farming.description: The character can grow and harvest crops and raise animals. This also
+  covers hydroponic farming and clone harvesting for food production, at sufficiently high tech
+  levels.
+skills.gambling.name: Gambling
+skills.gambling.description: |-
+  The individual is well informed on games of chance, and wise in their play. He or she has an advantage over non-experts, and is generally capable of winning when engaged in such games. Gambling, however, should not be confused with general risk-taking.
+
+  Non-Competitive Games: These are games such as Slots, Roulette, Blackjack, Keno, etc. These games are played strictly against the house and the odds are pretty much constant, as are the payoff values. The character chooses a game by its odds of winning (high, average, low, small or remote) and places a bet. The Referee determines if the game is rigged. The character then rolls their Gambling score. On a success, the character receives the payoff amount based on the amount of their initial bet. House always wins on a natural 2.
+
+  **Gambling by Odds of Winning**
+
+  | Odds of Winning | DM | Payoff | Maximum Bet |
+  | --- | --- | --- | --- |
+  | Rigged | -8 | Varies | Varies |
+  | Remote | -6 | 1:10 | Cr5,000 |
+  | Small | -4 | 1:8 | Cr1,000 |
+  | Low | -2 | 1:4 | Cr500 |
+  | Average | +0 | 1:2 | Cr100 |
+  | High | +2 | 2:3 | Cr50 |
+
+  Competitive Games: If playing against a group of other players, each member of the game will make their Gambling skill check with the highest roll taking the pot. A character may attempt to cheat during a game at any time by stating his or her intent to cheat and making an extra Gambling check. If any other player in the game makes a successful opposing Gambling check against the character’s attempt at cheating they are caught red-handed. Otherwise the player has successfully cheated and takes the pot. If more than one person attempts to cheat during the same round of play, the person with the highest roll wins the pot.
+skills.grav-vehicle.name: Grav Vehicle
+skills.grav-vehicle.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on air/rafts and other vehicles that use gravitic technology. Grav
+  vehicles have theoretically perfect maneuverability and can hover, but skill checks may be
+  necessary when performing high-speed aerobatics.
+skills.gravitics.name: Gravitics
+skills.gravitics.description: The character is practiced in installing, maintaining, repairing
+  and/or creating gravitic devices and equipment. Such items include air/raft lift modules, grav
+  belts, grav sleds, grav tanks, etc. Gravitics skill deals with the technical details of such
+  vehicles; Grav Vehicle skill is required to actually pilot or drive them. The character can
+  practice a trade and make a decent living, earning a paycheck for every week of dedicated work.
+  The character knows how to use the tools of the trade, how to perform routine tasks, how to
+  supervise untrained helpers, and how to handle common problems.
+skills.gun-combat.name: Gun Combat
+skills.gun-combat.description: 'The various specialties of this skill cover different types of
+  ranged personal weapons. When this skill is received, the character must immediately select one of
+  the following: Archery, Energy Pistol, Energy Rifle, Shotgun, Slug Pistol, or Slug Rifle.'
+skills.gunnery.name: Gunnery
+skills.gunnery.description: 'The various specialties of this skill cover different types of
+  devastating weapons commonly used against vehicles, spaceships and ground installations. When this
+  skill is received, the character must immediately select one of the following: Bay Weapons, Heavy
+  Weapons, Screens, Spinal Mounts, or Turret Weapons.'
+skills.heavy-weapons.name: Heavy Weapons
+skills.heavy-weapons.description: The Heavy Weapons skill covers man-portable and larger weapons
+  that cause extreme property damage, such as rocket launchers, artillery and plasma weapons.
+skills.jack-of-all-trades.name: Jack-of-All-Trades
+skills.jack-of-all-trades.description: The Jack of All Trades skill works differently to other
+  skills. It reduces the unskilled penalty a character receives for not having the appropriate skill
+  by one for every level of Jack of All Trades. Jack of All Trades cannot grant a skill bonus at
+  higher levels.
+skills.leadership.name: Leadership
+skills.leadership.description: |-
+  The character possesses the ability to rally, inspire, organize and direct team efforts to ensure the best cooperation and productivity possible.
+
+  Coordinating Effort: Whenever a task requires one or more characters to combine their efforts (i.e. Teamwork; each makes a skill or ability check towards a common goal), the character gains a pool of points equal to the Effect of the skill check (minimum of 1), which can be distributed by the leader to individual team members as DMs (grant a +1 DM per point) on skill or ability checks made toward the common goal.
+
+  Improving Initiative: The Leadership skill can be used to increase another character’s Initiative. The character with Leadership makes a Leadership check, and the target character’s Initiative is increased by the Effect of the check. Making a Leadership skill check is a significant action.
+skills.liaison.name: Liaison
+skills.liaison.description: |-
+  The character is trained in the art of dealing with others, including knowledge of proper protocols, manners of address, codes of conduct and other information needed when dealing with a wide range of societal types. Such a character is quite useful when attempting to negotiate a particularly edgy deal, to convince the Duke’s secretary to admit the party into the Duke’s presence, help settle a dispute between two opposing groups, or other acts of negotiation and diplomacy.
+
+  Influencing Others: The character can change others’ attitudes with a successful check. In negotiations, participants roll opposed Liaison checks to see who gains the advantage. Opposed checks also resolve cases when two diplomats are engaged in negotiations.
+skills.life-sciences.name: Life Sciences
+skills.life-sciences.description: This skill represents theoretical and practical knowledge derived
+  from the scientific study of living organisms. This covers a wide range of related fields, such as
+  biochemistry, biology, botany, cybernetics, genetics, physiology and psionocology.
+skills.linguistics.name: Linguistics
+skills.linguistics.description: The character can read and write a different language for every
+  level of Linguistics they possess. All characters can speak and read their native language without
+  needing the Linguistics skill, and automated computer translator programs mean that the
+  Linguistics skill are not always needed on other worlds. Having Linguistics-0 implies that the
+  character has a smattering of simple phrases in many languages. In addition, Linguistics can be
+  used to attempt to decipher the general meaning of a preserved specimen of language, such as an
+  inscription or a recorded message.
+skills.mechanics.name: Mechanics
+skills.mechanics.description: |-
+  The character is practiced in installing, using, maintaining, repairing and/or creating mechanical devices and equipment. The character can practice a trade and make a decent living, earning a paycheck for every week of dedicated work. The character knows how to use the tools of the trade, how to perform routine tasks, how to supervise untrained helpers, and how to handle common problems.
+
+  Disabling Devices: The character is skilled at disabling mechanical alarm systems, picking mechanical locks, or similar tasks involving mechanical devices.
+skills.medicine.name: Medicine
+skills.medicine.description: The individual has training and skill in the medical arts and sciences,
+  from diagnosis and triage to surgery and other corrective treatments. This skill represents a
+  character’s ability to provide emergency care, short term care, long-term care, and specialized
+  treatment for diseases, poisons and debilitating injuries. When treating a patient of a race other
+  than their own, the character suffers a -2 DM.
+skills.melee-combat.name: Melee Combat
+skills.melee-combat.description: 'The various specialties of this skill cover different types of
+  personal melee combat weapons. When this skill is received, the character must immediately select
+  one of the following: Natural Weapons, Bludgeoning Weapons, Piercing Weapons or Slashing Weapons.'
+skills.mole.name: Mole
+skills.mole.description: This skill grants the ability to properly maneuver and perform basic,
+  routine maintenance on vehicles that move through solid matter using drills or other earth-moving
+  technologies, like plasma torches or cavitation.
+skills.motorboats.name: Motorboats
+skills.motorboats.description: This skill grants the ability to properly maneuver and perform basic,
+  routine maintenance on small motorized watercraft.
+skills.natural-weapons.name: Natural Weapons
+skills.natural-weapons.description: The character is skilled at using their natural weapons in
+  personal combat. Among humans, this includes brawling, martial arts and wrestling.
+skills.navigation.name: Navigation
+skills.navigation.description: The character is trained in the science of normal and Jump space
+  navigation. The Navigator on a starship plots the course and ensures that the astrogational
+  information required by the pilot and other crewmembers is available when it is needed. This skill
+  includes the ability to determine a ship’s new location after a Jump ends, plotting a standard
+  course through normal space, and plotting a Jump route through Jump space. A starship cannot make
+  a Jump safely without a Jump route.
+skills.ocean-ships.name: Ocean Ships
+skills.ocean-ships.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on large motorized sea-going ships.
+skills.perception.name: Perception
+skills.physical-sciences.name: Physical Sciences
+skills.physical-sciences.description: This skill represents theoretical and practical knowledge
+  derived from the scientific study of the nature and properties of energy and non-living matter.
+  This covers a wide range of related fields, such as chemistry, electronics, geology and physics.
+skills.piercing-weapons.name: Piercing Weapons
+skills.piercing-weapons.description: The character is skilled at using piercing and thrusting
+  weapons, such as spears and polearms, in personal combat.
+skills.piloting.name: Piloting
+skills.piloting.description: The individual has training and experience in the operation of
+  interplanetary and interstellar spacecraft. Piloting expertise is necessary to handle such craft,
+  though a check is usually only made when circumstances become challenging, such as due to rough
+  atmospheric conditions or hostile action.
+skills.prospecting.name: Prospecting
+skills.recon.name: Recon
+skills.recon.description: This skill represents the ability to scout out dangers and spot threats,
+  unusual objects or out of place people. Characters skilled in Recon are adept at staying unseen
+  and unheard.
+skills.riding.name: Riding
+skills.riding.description: This skill grants the ability to properly maneuver and provide basic,
+  routine care for horses and other living creatures that are trained to bear a rider.
+skills.rotor-aircraft.name: Rotor Aircraft
+skills.rotor-aircraft.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on helicopters, hovercraft and other similar craft. Rotor aircraft can
+  hover but may require skill checks to keep steady in the face of adverse environmental conditions.
+skills.sailing-ships.name: Sailing Ships
+skills.sailing-ships.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on wind-driven watercraft.
+skills.sciences.name: Sciences
+skills.sciences.description: 'The various specialties of this skill cover different types of
+  planetary transportation. When this skill is received, the character must immediately select one
+  of the following: Life Sciences, Physical Sciences, Social Sciences, or Space Sciences.'
+skills.screens.name: Screens
+skills.screens.description: The character is skilled at activating and using a ship’s energy screens
+  like nuclear dampers or meson screens.
+skills.shotgun.name: Shotgun
+skills.shotgun.description: The character is skilled at using shotguns.
+skills.slashing-weapons.name: Slashing Weapons
+skills.slashing-weapons.description: The character is skilled at using cutting and slashing weapons,
+  such as swords and axes, in personal combat.
+skills.slug-pistol.name: Slug Pistol
+skills.slug-pistol.description: The character is skilled at using projectile-based pistols like the body pistol or snub pistol.
+skills.slug-rifle.name: Slug Rifle
+skills.slug-rifle.description: The character is skilled at using projectile-based rifle weapons such
+  as the autorifle or gauss rifle.
+skills.social-sciences.name: Social Sciences
+skills.social-sciences.description: This skill represents theoretical and practical knowledge
+  derived from the scientific study of sophont society and social relationships. This covers a wide
+  range of related fields, such as archeology, economics, history, philosophy, psychology and
+  sophontology.
+skills.space-sciences.name: Space Sciences
+skills.space-sciences.description: This skill represents theoretical and practical knowledge derived
+  from several scientific disciplines that study phenomena occurring in interplanetary and
+  interstellar space, and the celestial bodies that exist within that space. This covers a wide
+  range of related fields, such as astronomy, cosmology, planetology and xenology.
+skills.spinal-mounts.name: Spinal Mounts
+skills.spinal-mounts.description: The character is skilled at operating bay or spinal mount weapons
+  on board a ship. These weapons can be used against other ships or for planetary bombardment or
+  attacks on stationary targets.
+skills.steward.name: Steward
+skills.steward.description: The Steward skill allows the character to serve and care for nobles and
+  high-class passengers. This includes knowledge of concierge duties, housekeeping services, meal
+  preparation and presentation, personal grooming assistance and valet service, and proper social
+  etiquette.
+skills.streetwise.name: Streetwise
+skills.streetwise.description: A character with the Streetwise skill understands the urban
+  environment and the power structures in society. A skilled character knows where to go for
+  information, how to handle strangers without offending them, and who can handle activities
+  bordering on the fringe of legality.
+skills.submarine.name: Submarine
+skills.submarine.description: This skill grants the ability to properly maneuver and perform basic,
+  routine maintenance on vehicles that travel underwater.
+skills.survival.name: Survival
+skills.survival.description: The character is skilled in the art of survival in the wild, including
+  hunting or trapping animals, avoiding exposure, locating sources of food and fresh water (if
+  available), producing fires (where possible), finding shelter, avoiding dangerous flora and fauna,
+  avoiding getting lost, and dealing with the dangers of hazardous climates (arctic, desert, etc.).
+skills.tactics.name: Tactics
+skills.tactics.description: This skill covers tactical planning and decision making, from board
+  games to squad level combat to fleet engagements.
+skills.tracked-vehicle.name: Tracked Vehicle
+skills.tracked-vehicle.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on tanks and other vehicles that move on tracks.
+skills.turret-weapons.name: Turret Weapons
+skills.turret-weapons.description: The character is skilled at operating turret-mounted weapons on board a ship.
+skills.vehicle.name: Vehicle
+skills.vehicle.description: 'The various specialties of this skill cover different types of
+  planetary transportation. When this skill is received, the character must immediately select one
+  of the following: Aircraft, Mole, Tracked Vehicle, Watercraft, or Wheeled Vehicle.'
+skills.veterinary-medicine.name: Veterinary Medicine
+skills.veterinary-medicine.description: The individual has training and skill in the medical care
+  and treatment of animals. This skill represents the character’s ability to provide animals with
+  emergency care, short term care, long-term care, and specialized treatment for diseases, poisons
+  and debilitating injuries.
+skills.watercraft.name: Watercraft
+skills.watercraft.description: 'The various specialties of this skill cover different types of
+  watercraft and ocean travel. When this skill is received, the character must immediately select
+  one of the following: Motorboats, Ocean Ships, Sailing Ships or Submarine.'
+skills.wheeled-vehicle.name: Wheeled Vehicle
+skills.wheeled-vehicle.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on automobiles and similar wheeled vehicles.
+skills.winged-aircraft.name: Winged Aircraft
+skills.winged-aircraft.description: This skill grants the ability to properly maneuver and perform
+  basic, routine maintenance on jets and other airplanes using a lifting body. Winged aircraft must
+  keep moving forwards or they will stall and fall out of the sky.
+skills.zero-g.name: Zero-G
+skills.zero-g.description: The character is acclimated to working and living in micro-gravity
+  environments and freefall. The character is trained and familiar with the use of weapons and
+  combat in such environments. In addition, the individual has been trained in the wearing, care,
+  and maintenance of all types of Vacuum Suits and Combat Armor commonly used in these conditions.
+careers.athlete.name: Athlete
+careers.athlete.description: Individual that has achieved celebrity status for their proficiency in
+  sports and other forms of physical exercise.
+careers.aerospace-system-defense.name: Aerospace System Defense
+careers.aerospace-system-defense.description: Member of a planetary armed military force operating
+  within a world’s atmosphere and close orbit. Also known as the “planetary air force”.
+careers.aerospace-system-defense.texts.rank0: Airman
+careers.aerospace-system-defense.texts.rank1: Flight Officer
+careers.aerospace-system-defense.texts.rank2: Flight Lieutenant
+careers.aerospace-system-defense.texts.rank3: Squadron Leader
+careers.aerospace-system-defense.texts.rank4: Wing Commander
+careers.aerospace-system-defense.texts.rank5: Group Captain
+careers.aerospace-system-defense.texts.rank6: Air Commodore
+careers.agent.name: Agent
+careers.agent.description: Individual that secretly collects and reports information on the
+  activities, movements and plans of a political or corporate enemy or competitor. Also known as a
+  spy or intelligence operative.
+careers.agent.texts.rank0: Agent
+careers.agent.texts.rank1: Special Agent
+careers.agent.texts.rank2: Sp Agent in Charge
+careers.agent.texts.rank3: Unit Chief
+careers.agent.texts.rank4: Section Chief
+careers.agent.texts.rank5: Assistant Directory
+careers.agent.texts.rank6: Director
+careers.barbarian.name: Barbarian
+careers.barbarian.description: Individual from a primitive world (TL4 or less) capable of surviving
+  on their world without support from a technologically advanced civilization.
+careers.belter.name: Belter
+careers.belter.description: Individual that explores asteroid belts in search of mineral deposits
+  and salvageable material for profit.
+careers.bureaucrat.name: Bureaucrat
+careers.bureaucrat.description: Official in a government department, charged with following the details of administrative process.
+careers.bureaucrat.texts.rank0: Assistant
+careers.bureaucrat.texts.rank1: Clerk
+careers.bureaucrat.texts.rank2: Supervisor
+careers.bureaucrat.texts.rank3: Manager
+careers.bureaucrat.texts.rank4: Chief
+careers.bureaucrat.texts.rank5: Director
+careers.bureaucrat.texts.rank6: Minister
+alien-traits.amphibious.name: Amphibious
+alien-traits.amphibious.description: A member of this species is adapted to life underwater as well
+  as on land. It can breathe underwater, or hold its breath for a long period (Endurancex10 minutes
+  on average). Its Dexterity is halved on land.
+alien-traits.anti-psionic.name: Anti-Psionic
+alien-traits.anti-psionic.description: Members of this species are innately anti-psionic. The
+  character’s Psionic Strength rating always equals zero, and they cannot be trained in psionics. In
+  addition, the character cannot suffer the mental effects of psionics, including telepathy and
+  psionic assault. A species cannot have this alien trait if they already have the Psionic alien
+  trait.
+alien-traits.aquatic.name: Aquatic
+alien-traits.aquatic.description: The alien is adapted to life underwater. It can breathe
+  underwater, or hold its breath for a long period (Endurancex10 minutes on average). If amphibious,
+  its Dexterity is halved on land. If the species is not amphibious, then it cannot operate out of
+  water without mechanical aid or telepresence.
+alien-traits.armored.name: Armored
+alien-traits.armored.description: The alien possess thick fur, scales, a bony exoskeleton or other
+  natural protection that gives it one point of natural armor.
+alien-traits.atmospheric-requirements.name: Atmospheric Requirements
+alien-traits.atmospheric-requirements.description: The species requires an unusual combination of
+  gasses to breathe, and cannot survive in most atmospheres without artificial aid.
+alien-traits.bad-first-impression.name: Bad First Impression
+alien-traits.bad-first-impression.description: Members of this species possess an almost universally
+  unpleasant appearance or physical trait that invokes an instinctive reaction in races other than
+  their own. Most races will automatically have an Unfriendly attitude towards these characters,
+  although this is overcome after an individual has interacted with the character for a few minutes,
+  based on the character’s personality and the circumstances of their interaction.
+alien-traits.caste.name: Caste
+alien-traits.caste.description: Members of this species have a genetic structure for social
+  hierarchy. When dealing with races that use Social Standing or Charisma, all social attribute DMs,
+  whether positive or negative, are halved.
+alien-traits.cold-blooded.name: Cold-Blooded
+alien-traits.cold-blooded.description: Members of this species are sensitive to cold climates. If
+  exposed to extreme cold without protective equipment, the character suffers a DM–2 to initiative.
+  The character suffers 1D6 damage for every ten minutes of exposure.
+alien-traits.engineered.name: Engineered
+alien-traits.engineered.description: The species has been altered by some external factor to adapt
+  to changed circumstances or a different environment. Medical treatment of Engineered species by a
+  facility of a lower Technology Level than that at which the species was created receives a
+  negative DM equal to the difference.
+alien-traits.fast-metabolism.name: Fast Metabolism
+alien-traits.fast-metabolism.description: Creatures with a fast metabolism require more food than
+  most species, and their life support costs are doubled. In combat, fast-metabolism creatures gain
+  a +2 initiative bonus. Fast-metabolism creatures halve their Endurance for the purposes of
+  determining fatigue.
+alien-traits.fast-speed.name: Fast Speed
+alien-traits.feral.name: Feral
+alien-traits.feral.description: Feral species are uncivilised, regardless of their technological
+  knowledge. Feral species roll Education on 1d6 only.
+alien-traits.flyer.name: Flyer
+alien-traits.flyer.description: This species can fly using wings. Characters of this species gain
+  the Athletics skill at Level 0 and can travel at a speed noted in their description. Flying
+  creatures that are aloft must spend one minor action every round on movement or stall and fall out
+  of the air. Winged flight is tiring and can only be sustained for a number of hours equal to the
+  creature’s Endurance before requiring a like amount of rest.
+alien-traits.great-leaper.name: Great Leaper
+alien-traits.great-leaper.description: Members of this species can jump great distances. As a
+  significant action, a member of this species may make an Athletics skill check. If successful, it
+  jumps four squares, plus a number of squares equal to the Effect of the skill check. In addition,
+  members of this species are treated as having the Athletics skill at level 0.
+alien-traits.heat-endurance.name: Heat Endurance
+alien-traits.heat-endurance.description: Members of this species do not suffer hourly damage from the effects of hot weather and exposure.
+alien-traits.heavy-gravity-adaptation.name: Heavy Gravity Adaptation
+alien-traits.heavy-gravity-adaptation.description: Members of this species evolved on a world with a
+  higher gravity and do not have to acclimatize to high-gravity environments.
+alien-traits.hive-mentality.name: Hive Mentality
+alien-traits.hive-mentality.description: Members of this species are driven by a hive mentality, and
+  often pursue actions that support the greater good of their current identified family group, even
+  at the risk of their own personal safety. Characters must make an Intelligence check to avoid
+  risking their own safety when doing so would help their family group. The difficulty of the
+  Intelligence check varies based on the degree of perceived benefit to the family group (this is
+  usually an Average task (DM+0), although circumstances can arise where the difficulty ranges from
+  Routine (DM+2) to Difficult (DM–2).)
+alien-traits.large.name: Large
+alien-traits.large.description: The species is considerably larger than the average for sophonts.
+  Large creatures generally have a Strength and Endurance of 3d6 or even 4d6, and a Dexterity of
+  1d6. Life support requirements for Large creatures are doubled. Some Large creatures are described
+  as Huge. Attacks against Huge creatures receive a +1 DM to hit.
+alien-traits.low-gravity-adaptation.name: Low Gravity Adaptation
+alien-traits.low-gravity-adaptation.description: Members of this species evolved on a world with a
+  lower gravity and do not have to acclimatize to low-gravity environments.
+alien-traits.low-light-vision.name: Low-Light Vision
+alien-traits.low-light-vision.description: Members of this species can see twice as far as a human
+  in starlight, moonlight, torchlight, and similar conditions of poor illumination. They retain the
+  ability to distinguish color and detail under these conditions.
+alien-traits.natural-pilot.name: Natural Pilot
+alien-traits.natural-pilot.description: Members of this species have an innate understanding of
+  multi-dimensional space, and so receive a DM+2 to their Piloting and Navigation checks.
+alien-traits.natural-swimmer.name: Natural Swimmer
+alien-traits.natural-swimmer.description: Members of this species are natural swimmers and gain a +2
+  DM on all skill checks related to swimming.
+alien-traits.natural-weapon.name: Natural Weapon
+alien-traits.natural-weapon.description: The species has a natural weapon, such as claws, a strong
+  bite or a poisonous stinger. Such weapons are usable at Personal range and deal +1 damage. The
+  creature gains Natural Weapons at level 0.
+alien-traits.naturally-curious.name: Naturally Curious
+alien-traits.naturally-curious.description: Members of this species are driven by a natural sense of
+  curiosity, and are easily dragged into any adventure. They have to check out everything and always
+  want to know what’s behind a potential mystery. Characters must make an Intelligence check to
+  avoid acting on their curious impulses. The difficulty of the Intelligence check varies based on
+  the degree of perceived mystery (this is usually an Average task (DM+0), although circumstances
+  can arise where the difficulty ranges from Routine (DM+2) to Difficult (DM–2).)
+alien-traits.no-fine-manipulators.name: No Fine Manipulators
+alien-traits.no-fine-manipulators.description: The species has no fingers or other prehensile
+  appendages, preventing them from easily picking things up, pushing small buttons, reaching into
+  tight spaces, and so on.
+alien-traits.notable.name: Notable (Characteristic)
+alien-traits.notable.description: Some species are notably dexterous, intelligent, tough or strong.
+  Characters from such races have a positive Dice Modifier when rolling for that characteristic (+2
+  unless otherwise specified), and their racial maximum for that characteristic is increased by the
+  same amount.
+alien-traits.psionic.name: Psionic
+alien-traits.psionic.description: All members of the species are Psionic, and may determine their
+  Psionic Strength and talents at the start of character generation.
+alien-traits.slow-metabolism.name: Slow Metabolism
+alien-traits.slow-metabolism.description: Creatures with a slow metabolism require less food than
+  most species, and their life support costs are halved. In combat, slow-metabolism creatures suffer
+  a –2 initiative penalty.
+alien-traits.slow-speed.name: Slow Speed
+alien-traits.small.name: Small
+alien-traits.small.description: Small species generally have a Strength and Endurance of only 1D6,
+  and a Dexterity of 3D6. The minimum size for a sophont is about half that of a human.
+alien-traits.uplifted.name: Uplifted
+alien-traits.uplifted.description: 'This species was originally non-sentient, but has been raised to
+  a higher intelligence by another species. Uplifted races generally become client species of their
+  patron. Two common uplifted animals are apes and dolphins:'
+alien-traits.water-dependent.name: Water Dependent
+alien-traits.water-dependent.description: Although members of this species are amphibious, they can
+  only survive out of the water for 1 hour per 2 points of Endurance (after that, refer to the
+  drowning rules).
+alien-traits.weak.name: Weak (Characteristic)
+alien-traits.weak.description: The opposite of Notable (Characteristic), some species are weaker,
+  less resilient or less well educated than others. Characters from such races have a negative Dice
+  Modifier when rolling for that characteristic (–2 unless otherwise specified), and their racial
+  maximum for that characteristic is decreased by the same amount.
+species.human.name: Human
+species.human.description: 'Alien species may have different criteria for Social Standing: Caste or
+  Charisma. When dealing with a race that has a different concept of Social Standing, all DMs from
+  Social Standing or its alien equivalent – whether positive or negative – are halved.'
+species.avian.name: Avian
+species.avian.description: |-
+  Descended from Omnivore/Hunter flyers, Avians are a small winged sentient race capable of flight on smaller worlds. Avians are a homeothermic, bi-gendered species averaging 1.2 meters in height with a wingspan over 2.5 meters long from wingtip to wingtip, and have a typical mass of around 35 kilograms. The natural aptitude of the Avian race toward exceptional spatial awareness, both conceptually and physically, immediately lends itself to Piloting and Navigation.
+
+  Avians have Weak Strength (1D6), Notable Dexterity (3D6) and Weak Endurance (1D6). Avians also have the Flyer (9m), Low Gravity Adaptation, Natural Pilot, Slow Speed (4.5m) and Small traits. This winged race reaches maturity at 22, starts aging at 46, stands 105+(2D6x2) centimeters tall, and have a mass of 20+(2D6x2) kilograms.
+species.esper.name: Esper
+species.esper.description: |-
+  Espers are humans or near-human humanoids that have embraced the commonplace usage of psionics. Espers tend to be tall and slender in build, and their aloof and detached nature makes them inscrutable to other humans not of their culture. As a race, they have a tendency to be more mystical or philosophical than other species.
+
+  Espers follow the standard rules for human characters. In addition, Espers possess the Psionic trait.
+species.insectan.name: Insectan
+species.insectan.description: |-
+  Descended from Carnivore/Chaser stock, the Insectans are an insectoid race that is hard for most other races to understand. Averaging 1.8 meters in height, and massing around 90 kilograms, the poikilothermic Insectans are very community-conscious, putting the needs of the “colony” before the needs of the individual. They have a very limited ability of individual identity, and more often consider themselves as an extension of the “queen.” With improved nutrition impacting intelligence, as well as exposure to other cultures, a growing minority of Insectans have begun to establish a stronger sense of a personal Self, but remain heavily influenced by their communal instincts. Insectans often serve the greater whole of interstellar society in service-oriented roles, depending on their particular gender, those being “worker” (sterile female), “soldier” (sterile female), “drone” (fertile male), or “queen” (fertile female). While there is little in the way of gross anatomical differences between the genders, carapace coloration and bearing help non-Insectans distinguish one from another.
+
+  Insectans have Notable Dexterity (2D6+2). Insectans also have the Armored, Bad First Impression, Caste, Cold-blooded, Fast Speed (9m), Great Leaper and Hive Mentality traits. Insectans reach maturity at 18 and start aging at 34 (much like humans), stand 160+(2D6x5) centimeters tall, and have a mass of 60+(2D6x5) kilograms.
+species.merfolk.name: Merfolk
+species.merfolk.description: |-
+  Genetically manipulated from pure human stock to life on a waterworld, Merfolk bear less and less resemblance with their genetic ancestors with each passing generation. The changes in skin coloration toward pale greens and blues, combined with the presence of their gills, webbed appendages and a thin layer of protective blubber give the Merfolk a somewhat amphibian appearance.
+
+  Merfolk possess the Amphibious, Aquatic, Natural Swimmer and Water Dependent alien traits.
+species.reptilian.name: Reptilian
+species.reptilian.description: |-
+  Bearing a strong saurian appearance, the Reptilians descend from homeothermic carnivorous chaser stock. Their scales tend to be brilliantly patterned, particularly among the males of the species. Standing approximately 1.9 meters tall, with a mass of 85 kilograms, the Reptilians still bear many of the features of their saurian ancestors. Reptilians are driven by a strong sense of territoriality and a primal need to hunt. After discovering Jump Drive, the Reptilians found themselves with entire new worlds to claim.
+
+  Reptilians have Notable Strength (2D6+1), Notable Dexterity (2d+1) and Weak Endurance (2D6-2). Reptilians also possess the Anti-Psionic, Fast Speed (9m), Heat Endurance, Low-Light Vision, Natural Weapon (teeth) and Low Gravity Adaptation traits. Reptilians reach maturity at 22, start aging at 42, stand 155+(2D6x5) centimeters tall, and have a mass of 50+(2D6x5) kilograms.
+psionic-talents.awareness.name: Awareness
+psionic-talents.awareness.description: Awareness is the psionic talent which allows control of one’s
+  own body. Awareness powers never have a range – they are used only on yourself.
+psionic-talents.clairvoyance.name: Clairvoyance
+psionic-talents.clairvoyance.description: Clairvoyance is the general talent which allows a person
+  to sense events at some location displaced from the viewer. There are several levels of
+  clairvoyant ability. Clairvoyance abilities allow eavesdropping activities as well as spying and
+  detection-free exploration of situations. While telepathic life detection will determine the
+  presence of living minds in a closed room, for example, sense will determine if a room is occupied
+  or empty. Clairvoyant activity cannot be sensed by others, including by other psionic individuals.
+psionic-talents.telekinesis.name: Telekinesis
+psionic-talents.telekinesis.description: |-
+  Telekinesis is the talent which allows objects to be manipulated without physically touching them. Any manipulation is treated as if the person was physically handling the item but physical danger, pain, or other stimuli are not present. Telekinesis includes a limited amount of sensory awareness, sufficient to allow actual intelligent manipulation. The Effect of the check determines the duration of the telekinesis in rounds.
+
+  Items may be thrown using telekinesis. Such items use the Ranged (thrown) category when attacking, using the higher of the distance between either the psion and the target or the object’s starting location and the target. The amount of damage inflicted by such an object is given in the Telekinesis object; the psion can add the Effect of the attack’s skill check to the damage inflicted. If a creature is the thrown object, both the creature and the target take the same damage on a successful hit.
+psionic-talents.telepathy.name: Telepathy
+psionic-talents.telepathy.description: Telepathy is the talent of mind-to-mind contact. It is subtle
+  by nature but can also be used to bluntly crush the wills of those who oppose the telepath.
+psionic-talents.teleportation.name: Teleportation
+psionic-talents.teleportation.description: |-
+  Teleportation is a talent which allows effectively instantaneous movement from one point to another point without regard to intervening matter. Psionic teleportation is limited to the movement of the teleported character’s body and (for highly skilled teleporters) his or her clothing and other possessions.
+
+  Teleportation always involves the movement of one’s body to another location. Independent items or other individuals may not be moved. Teleportation involves certain requirements in order to be accurate, and to insure obedience of the laws of physics.
+
+  Pre-Knowledge of Destination: A character must always have a mental image of his or her destination before teleporting. This mental image is acquired by personally visiting the location first (or viewing it from a distance), having the mental image implanted in one’s mind (by telepathy) by another person who has visited the destination, or by viewing the location through clairvoyance. The key to remember is that someone has to actually view the location – recorded images are not enough.
+
+  Energy and Momentum: Teleportation involves serious restrictions on movement in order to assure the conservation of energy and momentum.
+
+  On planetary surfaces, teleportation is restricted to jumps of Very Distant range or less. Jumps at Very Distant range involve disorientation for a period of 20 to 120 seconds (2D6x10) after arrival. This restriction results from the law of conservation of momentum: on a rotating planet, two locations will have different rotational speeds and directions. A jump from a point on the Earth’s equator to one of its poles would result in a total velocity difference between the character and his surroundings of over 3300 kph, which would lead to a messy death in short order.
+
+  Teleporting to or from vehicles traveling at high speed can also result in energy gains or losses. When teleporting into, onto or out of a fast-moving vehicle the psion takes damage as if the vehicle had rammed him at its current speed.
+
+  Changes in altitude (actually all movement to locations of differing gravitational potential) will result in potential energy changes, manifesting themselves as changes in body temperature. A jump of one kilometer straight down will result in a temperature increase of 2.5 degrees Celsius; this is sufficient to cause extreme fever, brain damage, and even death. A jump up will cool the body by the same amount, with equally serious results. To be safe, a jump may not involve an elevation change of more than 400 meters, and multiple jumps should not involve a cumulative elevation change or more than 600 meters in one hour. These problems may be gotten around through the use of technological devices: energy compensators, heated suits, and other means. Characters may feel driven to invent such materials, commission their invention, or seek them out from those who already have them.
+weapons.unarmed-strike.name: Unarmed Strike
+weapons.cudgel.name: Cudgel
+weapons.cudgel.description: 'A basic stick used as a weapon. Easily obtained from standing trees or
+  through the use of an unloaded long gun such as a rifle or carbine (laser weapons are too delicate
+  to be used as cudgels). Length: 1000 to 2000mm.'
+weapons.dagger.name: Dagger
+weapons.dagger.description: A small knife weapon with a flat, two-edged blade approximately 200mm in
+  length. Daggers are usually carried in a belt sheath, or less frequently concealed in a boot
+  sheath or strapped to the forearm. Daggers are usually as much a tool as a last-resort weapon of
+  defense, and worn constantly. Each weighs 250 grams; that weight, however, does not count against
+  the weight load of the character as the weapon is worn constantly and comfortably.
+weapons.spear.name: Spear
+weapons.spear.description: 'A weapon with a long shaft and a pointed tip, typically of metal, used
+  for thrusting or throwing. Length: 3000mm.'
+weapons.pike.name: Pike
+weapons.pike.description: 'A two-handed weapon with a pointed steel or iron head on a long wooden
+  shaft. Length: 3000 to 4000mm.'
+weapons.sword.name: Sword
+weapons.sword.description: The standard long-edged weapon, featuring a flat, two-edged blade. It may
+  or may not have a basket hilt or hand protector. A scabbard to carry the sword may be attached to
+  the belt, or to straps (or a sash) over the shoulder. Blade length may vary from 700 to 950mm.
+weapons.broadsword.name: Broadsword
+weapons.broadsword.description: The largest of the sword weapons, also called the two-handed sword
+  because it requires both hands to swing. The blade is extremely heavy, two-edged, and about 1000
+  to 1200mm in length. The hilt is relatively simple, generally a cross-piece only, with little
+  basketwork or protection. When carried, the broadsword is worn in a metal scabbard attached to the
+  belt; less frequently, the scabbard is worn on the back, and the broadsword is drawn over the
+  shoulder.
+weapons.halberd.name: Halberd
+weapons.halberd.description: 'A two-handed pole weapon having an axe-like blade and a steel spike
+  mounted on the end of a long shaft. Length: 2500mm.'
+weapons.bayonet.name: Bayonet
+weapons.bayonet.description: A small knife-like weapon similar to a dagger, frequently attached to a
+  rifle. When not attached to a rifle, the bayonet performs as a dagger.
+weapons.blade.name: Blade
+weapons.blade.description: A hybrid knife weapon with a heavy, flat two-edged blade nearly 300mm in
+  length, and (often, but not always) a semi-basket handguard. Because of the bulk of the handguard,
+  it is generally carried in a belt scabbard. Blades are as much survival tools as weapons, and are
+  often found in emergency kits, lifeboats etc.
+weapons.cutlass.name: Cutlass
+weapons.cutlass.description: A heavy, flat-bladed, single-edged weapon featuring a full basket hilt
+  to protect the hand. The cutlass is the standard shipboard blade weapon and sometimes kept in
+  lockers on the bulkhead near important locations; when worn, a belt scabbard is used. Blade length
+  varies from 600 to 900mm.
+weapons.foil.name: Foil
+weapons.foil.description: Also known as the rapier, this weapon is a light, sword-like weapon with a
+  pointed, edged blade 800mm in length, and a basket or cup hilt to protect the hand. Foils are worn
+  in scabbards attached to the belt.
+weapons.bow.name: Bow
+weapons.bow.description: A stout but supple piece of wood carved to a specific shape and strung with
+  a piece of cord, string or gut to increase tension. The string is pulled back and released to hurl
+  an arrow long distances with surprising force. At higher technology levels, bows are modified with
+  additional strings and pulley systems to add accuracy and power.
+weapons.crossbow.name: Crossbow
+weapons.crossbow.description: A horizontal bow set into a mechanical firing mechanism and
+  stronger-than-normal pull, crossbows are very powerful weapons that are very time consuming to
+  reload. At higher technology levels, crossbows are built with crank and pulley systems that make
+  the weapons easier to reload, even self-loading at TL9. Reloading a TL2 crossbow takes 6 minor
+  actions, at TL4 this is reduced to 3 minor actions.
+weapons.revolver.name: Revolver
+weapons.revolver.description: 'An early handgun, the revolver fires 9mm bullets with characteristics
+  similar to those used by the automatic pistol but not interchangeable with them. No magazine is
+  used: six cartridges are inserted into the revolver individually. Reloading takes two combat
+  rounds, or one combat round if the individual foregoes the benefit of evasion.'
+weapons.auto-pistol.name: Auto Pistol
+weapons.auto-pistol.description: Also referred to as a Semi-Automatic Pistol, Automatic Pistol or
+  just a Pistol, the auto pistol is a basic repeating handgun. One cartridge is fired for each pull
+  of the trigger. Auto pistol ammunition is interchangeable with submachinegun ammunition (although
+  magazines are not). Preloaded magazines may be inserted into an empty pistol, but require a reload
+  action to complete.
+weapons.carbine.name: Carbine
+weapons.carbine.description: A short type of rifle firing a small caliber round. A magazine
+  containing ten rounds is inserted into the underside of the carbine ahead of the trigger guard or
+  behind the handgrip (this configuration is referred to as “Bullpup”, and in some localities
+  carbines may be referred to as Bullpups), and one round is fired with each pull of the trigger.
+  Replacement of an empty magazine takes a reload action. Carbine ammunition is not interchangeable
+  with any other type of ammunition. In essence, a carbine is a short rifle, firing a cartridge of
+  smaller, lighter caliber. A sling usually allows the carbine to be carried on the shoulder, out of
+  the way.
+weapons.rifle.name: Rifle
+weapons.rifle.description: The standard military arm, firing a 7mm, 10 gram bullet at a velocity of
+  approximately 900 meters per second. Longer and heavier than a carbine, it is also more effective.
+  Standard equipment includes provisions for attaching a bayonet and telescopic sights, and a
+  shoulder sling. A twenty-round magazine is attached to the front of the trigger guard, and one
+  round is fired with each pull of the trigger. Replacement of the empty magazine requires a reload
+  action. Rifle ammunition may also be used in automatic rifles; rifle and auto rifle magazines are
+  interchangeable, and weigh the same.
+weapons.shotgun.name: Shotgun
+weapons.shotgun.description: The basic weapon for maximum shock effect without regard to accuracy.
+  The shotgun has an 18mm diameter barrel and fires shells containing either six 7mm bullets, or one
+  hundred and thirty 3mm pellets. In each case, the projectiles weigh a total of 30 grams. Velocity
+  for the projectiles is about 350 meters per second. A cylindrical magazine containing 10 shells is
+  inserted under the barrel and parallel to it; cartridges are then fed automatically into the
+  shotgun for firing. Reloading consists of replacing the cylindrical magazine and takes two combat
+  rounds. One shot is fired for each pull of the trigger. Magazines measure approximately 350mm long
+  by 20mm in diameter and are quite clumsy to carry. Shotguns are equipped with a sling for
+  carrying.
+weapons.submachinegun.name: Submachinegun
+weapons.auto-rifle.name: Auto Rifle
+weapons.assault-rifle.name: Assault Rifle
+weapons.assault-rifle.description: A lighter and less expensive version of the automatic rifle.
+weapons.body-pistol.name: Body Pistol
+weapons.body-pistol.description: A small, non-metallic semiautomatic pistol designed to evade
+  detection by most weapon detectors. One cartridge is fired for each pull of the trigger.
+  Pre-loaded magazines may be inserted into the pistol when it is empty, requiring a reload action
+  to do so. Body pistol ammunition is not interchangeable with the ammunition for any other types of
+  guns.
+weapons.laser-carbine.name: Laser Carbine
+weapons.laser-carbine.description: A lightweight version of the laser rifle, firing high energy
+  bolts using current from a backpack battery/power pack. The laser carbine fires a 2mm beam of
+  energy, aimed by integrated optic sights. The power pack is capable of producing 50 shots before
+  it requires recharging. Recharging requires at least eight hours connected to a high-energy
+  source. The laser carbine is connected to the power pack by a heavy-duty cable.
+weapons.snub-pistol.name: Snub Pistol
+weapons.snub-pistol.description: A low velocity revolver designed for use shipboard and in zero-g environments.
+weapons.accelerator-rifle.name: Accelerator Rifle
+weapons.accelerator-rifle.description: Designed specifically for zero-g combat, the accelerator
+  rifle fires a specially designed round which upon leaving the barrel is accelerated by a secondary
+  propelling charge. Normally the rifle fires bursts of three rounds per pull of the trigger, but
+  may be adjusted to fire single rounds.
+weapons.laser-rifle.name: Laser Rifle
+weapons.laser-rifle.description: The standard high energy weapon, firing energy bolts in the same
+  manner as the laser carbine. Heavier, the laser rifle is also capable of longer sustained action,
+  and is somewhat sturdier. The power pack can provide 100 shots before recharging. As in the laser
+  carbine, the laser rifle is connected to the power pack by a heavy-duty cable. Power packs are not
+  interchangeable between the two weapons, however.
+weapons.advanced-combat-rifle.name: Advanced Combat Rifle
+weapons.gauss-rifle.name: Gauss Rifle
+weapons.gauss-rifle.description: The ultimate development of the slug thrower, the gauss rifle
+  generates an electromagnetic field along the length of the barrel which accelerates a bullet to
+  high velocities. The round itself consists of a dense armor piercing core surrounded by a softer
+  metal covering, ending in a hollow point, giving the round excellent stopping power and good armor
+  penetration.
+weapons.laser-pistol.name: Laser Pistol
+weapons.laser-pistol.description: A pistol equivalent of the laser carbine, though still dependent on an external power pack.
+weapons.frag-grenade.name: Frag Grenade
+weapons.frag-grenade.description: 'The damage from fragmentation grenades decreases with distance from the blast:'
+weapons.smoke-grenade.name: Smoke Grenade
+weapons.smoke-grenade.description: Smoke grenades create a thick cloud of smoke six meters in
+  radius, centered on the location of the grenade. This smoke imposes a –2 DM on all attacks within
+  or through the cloud (doubled for laser weapons). Smoke dissipates in 1D6x3 rounds, although high
+  winds and other extreme weather can sharply reduce this time.
+weapons.aerosol-grenade.name: Aerosol Grenade
+weapons.aerosol-grenade.description: Aerosol grenades create a fine mist six meters in radius that
+  diffuses lasers but does not block normal vision. Any laser attack made through the mist has its
+  damage reduced by 10. Laser communications through the mist are completely blocked. The mist
+  dissipates in 1D6x3 rounds, although high winds and other extreme weather can sharply reduce this
+  time.
+weapons.stun-grenade.name: Stun Grenade
+weapons.stun-grenade.description: Stun weapons, such as stun grenades, are non-lethal and do not
+  inflict normal damage. A character within six meters of a stun grenade detonation must make an
+  Endurance check with a negative DM equal to the damage (after armor is subtracted). If this
+  Endurance check is failed the character is knocked unconscious. If the Endurance check is
+  successful, the character is unaffected by the weapon and the stun damage is ignored.
+weapons.grenade-launcher.name: Grenade Launcher
+weapons.grenade-launcher.description: Grenade launchers are used to fire grenades over long
+  distances. Grenades for a grenade launcher are not interchangeable with handheld grenades.
+weapons.rocket-launcher.name: Rocket Launcher
+weapons.rocket-launcher.description: To counteract the recoil of the weapon, a rocket launcher
+  channels exhaust backwards in an explosive back blast. Anyone up to 1.5 meters behind a rocket
+  launcher when it fires takes 3D6 damage from the burning gasses. Vehicle-mounted rocket launchers
+  lose this side-effect as a vehicle is a more stable firing platform than a person. It takes three
+  minor actions to reload a rocket launcher. The rockets presented are high-explosive models. Do not
+  add the Effect of the attack roll to their damage but apply that damage to everything within six
+  meters of the impact point. A rocket that misses has a 50% chance (4+ on 1D6) of detonating upon
+  impact with the ground (6 – Effect meters away in a random direction). Otherwise it will miss
+  completely and leave the battlefield without striking anything or detonating.
+weapons.ram-grenade-launcher.name: RAM Grenade Launcher
+weapons.ram-grenade-launcher.description: Rocket Assisted Multi-purpose grenade launchers have a
+  longer range and are capable of firing up to three grenades with a single attack. This uses the
+  rules for firing on full auto; unlike other automatic weapons, a RAM grenade launcher cannot fire
+  in burst mode. It takes two minor actions to reload a RAM grenade launcher. Grenades for a RAM
+  grenade launcher are not interchangeable with handheld grenades.
+weapons.pgmp.name: PGMP
+weapons.pgmp.description: It is so heavy and bulky that it can only be used easily by a trooper with
+  a Strength of 12 or more – usually attained by wearing battle dress. Every point by which a user’s
+  Strength falls short is a –1 DM on any attack rolls made with it.
+weapons.fgmp.name: FGMP
+weapons.fgmp.description: It includes a gravity suspension system to reduce its inertia, making it
+  easier to use than the PGMP (minimum Strength 9) and fires what amounts to a directed nuclear
+  explosion. Those without radiation protection who are nearby when a FGMP is fired will suffer a
+  lethal dose of radiation – each firing of an FGMP emits 2D6 x 20 rads, which will affect everyone
+  within the immediate vicinity.
+armor.ablat.name: Ablat
+armor.ablat.description: A cheap alternative to Reflec, ablat armor is made from a material that
+  ablates (vaporizes) when hit by laser fire. Each laser hit on ablat reduces its armor value
+  (versus lasers) by one, but the armor is cheap and easily replaceable.
+armor.battle-dress.name: Battle Dress
+armor.battle-dress.description: The ultimate personal armor, battle dress is a powered form of
+  combat armor. The servomotors vastly increase the user’s speed and strength, boosting his Strength
+  and Dexterity by +4 while wearing the armor. Damage to the wearer’s characteristics is calculated
+  as normal, but the values from the armor are used for all other purposes such as hand to hand
+  damage or skill checks. The suit has a built-in Model 2 computer running an Expert Tactics-2
+  program to give tactical advice and updates and is commonly outfitted with numerous upgrades. The
+  suit is fully enclosed, with a six-hour air supply and gives full protection against environmental
+  hazards – including NBC shielding – as if it was an HEV suit.
+armor.cloth.name: Cloth
+armor.cloth.description: A heavy duty body suit tailored from ballistic cloth. The fabric absorbs
+  impact energy and spreads it over the body, which can result in bruising. However, cloth armor is
+  highly useful and versatile – it can be effectively concealed under normal clothing although
+  observers making an Investigate or Recon check at 8+ will notice something unusual.
+armor.combat-armor.name: Combat Armor
+armor.combat-armor.description: This full-body suit is used by the military and not generally
+  available on the open market, although those with military or criminal contacts can obtain it
+  without much difficulty. It is issued to troop units and mercenary battalions. Combat armor
+  protects from hard vacuum in the same way as a vacc suit and provides life support for six hours.
+armor.hostile-env-vacc-suit.name: Hostile Env Vacc Suit
+armor.hostile-env-vacc-suit.description: Hostile environment suits are designed for conditions where
+  a normal vacc suit would be insufficient, such as deep underwater, worlds shrouded in toxic or
+  corrosive gases, extremes of radiation or temperature, or other locales that offer serious
+  physical danger as well as the lack of a breathable atmosphere. HEV suits provide all the life
+  support offered by a normal vacc suit (for six hours) but are also impervious to flames, intense
+  radiation such as that found at nuclear blast sites (decreasing radiation exposure by 180 rads),
+  and high pressure environments like undersea trenches.
+armor.jack.name: Jack
+armor.jack.description: A natural or synthetic leather jacket or body suit covering the torso and upper arms and legs.
+armor.mesh.name: Mesh
+armor.mesh.description: A jacket or body suit lined with a flexible metal or plastic mesh that gives
+  it added protection against bullets.
+armor.reflec.name: Reflec
+armor.reflec.description: Reflec armor is a flexible plastic suit with layers of reflective material
+  and heat-dispersing gel. It is highly effective against lasers, but provides no protection against
+  other attacks. Reflec can be worn with other armor.
+armor.vacc-suit.name: Vacc Suit
+armor.vacc-suit.description: The vacc suit or space suit is the spacer’s best friend, providing life
+  support and protection when in space. A vacc suit provides a breathable atmosphere and protection
+  from the extremes of temperature, low pressure and radiation typically found in a hard vacuum
+  (decreasing exposure by up to 40 rads), for six hours.

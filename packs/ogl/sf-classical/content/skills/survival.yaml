@@ -1,0 +1,5 @@
+id: skills.survival
+type: skill
+fields:
+  groups:
+    - skills.animals

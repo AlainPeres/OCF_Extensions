@@ -1,0 +1,5 @@
+id: skills.physical-sciences
+type: skill
+fields:
+  groups:
+    - skills.sciences

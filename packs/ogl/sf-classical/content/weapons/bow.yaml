@@ -1,0 +1,12 @@
+id: weapons.bow
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.archery
+  damage: 2d6
+  range: assault-weapon
+  rateOfFire: '1'
+  recoil: true
+  damageType: P
+  cost: 60
+  technologyLevel: 1

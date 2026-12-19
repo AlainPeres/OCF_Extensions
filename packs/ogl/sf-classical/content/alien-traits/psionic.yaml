@@ -1,0 +1,4 @@
+id: alien-traits.psionic
+type: alienTrait
+fields:
+  psionic: true

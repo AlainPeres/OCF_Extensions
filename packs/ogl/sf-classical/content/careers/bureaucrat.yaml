@@ -1,0 +1,75 @@
+id: careers.bureaucrat
+type: career
+fields:
+  qualificationChar: soc
+  qualificationTarget: 6
+  survivalChar: edu
+  survivalTarget: 4
+  commissionChar: soc
+  commissionTarget: 5
+  advancementChar: int
+  advancementTarget: 8
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.admin
+    - ''
+    - ''
+    - ''
+    - skills.advocate
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+  personal:
+    - dex
+    - end
+    - int
+    - edu
+    - skills.athletics
+    - skills.carousing
+  service:
+    - skills.admin
+    - skills.computer
+    - skills.carousing
+    - skills.bribery
+    - skills.leadership
+    - skills.vehicle
+  specialist:
+    - skills.admin
+    - skills.computer
+    - skills.perception
+    - skills.leadership
+    - skills.steward
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.liaison
+    - skills.linguistics
+    - skills.medicine
+    - skills.admin
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - int
+    - mid-passage
+    - mid-passage
+    - high-passage
+    - soc

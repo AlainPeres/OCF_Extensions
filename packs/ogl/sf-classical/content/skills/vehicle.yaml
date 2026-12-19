@@ -1,0 +1,9 @@
+id: skills.vehicle
+type: skill
+fields:
+  cascade:
+    - skills.aircraft
+    - skills.mole
+    - skills.tracked-vehicle
+    - skills.watercraft
+    - skills.wheeled-vehicle

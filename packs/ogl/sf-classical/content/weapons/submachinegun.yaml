@@ -1,0 +1,12 @@
+id: weapons.submachinegun
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.slug-rifle
+  damage: 2d6
+  range: assault-weapon
+  rateOfFire: 0/4
+  recoil: true
+  damageType: P
+  cost: 500
+  technologyLevel: 5

@@ -1,0 +1,11 @@
+id: weapons.pgmp
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  damage: 10d6
+  range: rifle
+  rateOfFire: 1/4
+  recoil: true
+  cost: 20000
+  technologyLevel: 12

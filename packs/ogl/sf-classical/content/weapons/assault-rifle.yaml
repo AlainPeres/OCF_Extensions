@@ -1,0 +1,12 @@
+id: weapons.assault-rifle
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.slug-rifle
+  damage: 3d6
+  range: rifle
+  rateOfFire: 1/4
+  recoil: true
+  damageType: P
+  cost: 300
+  technologyLevel: 7

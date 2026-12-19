@@ -1,0 +1,4 @@
+id: alien-traits.anti-psionic
+type: alienTrait
+fields:
+  antiPsionic: true

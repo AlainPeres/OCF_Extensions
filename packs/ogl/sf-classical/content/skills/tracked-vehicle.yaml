@@ -1,0 +1,5 @@
+id: skills.tracked-vehicle
+type: skill
+fields:
+  groups:
+    - skills.vehicle

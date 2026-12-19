@@ -1,0 +1,75 @@
+id: careers.barbarian
+type: career
+fields:
+  qualificationChar: end
+  qualificationTarget: 5
+  survivalChar: str
+  survivalTarget: 6
+  commissionChar: edu
+  commissionTarget: 0
+  advancementChar: edu
+  advancementTarget: 0
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 0
+  rankSkill:
+    - skills.melee-combat
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - int
+    - skills.athletics
+    - skills.gun-combat
+  service:
+    - skills.mechanics
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.recon
+    - skills.survival
+    - skills.animals
+  specialist:
+    - skills.gun-combat
+    - skills.jack-of-all-trades
+    - skills.melee-combat
+    - skills.recon
+    - skills.animals
+    - skills.tactics
+  advanced:
+    - skills.advocate
+    - skills.linguistics
+    - skills.medicine
+    - skills.leadership
+    - skills.tactics
+    - skills.broker
+  cash:
+    - 0
+    - 1000
+    - 2000
+    - 5000
+    - 5000
+    - 10000
+    - 10000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - weapon
+    - end
+    - mid-passage
+    - ''

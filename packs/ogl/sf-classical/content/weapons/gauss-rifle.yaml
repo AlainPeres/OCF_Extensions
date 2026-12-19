@@ -1,0 +1,12 @@
+id: weapons.gauss-rifle
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.slug-rifle
+  damage: 4d6
+  range: rifle
+  rateOfFire: 1/4/10
+  recoil: false
+  damageType: P
+  cost: 1500
+  technologyLevel: 12

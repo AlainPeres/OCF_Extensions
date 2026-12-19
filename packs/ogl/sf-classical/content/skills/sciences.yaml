@@ -1,0 +1,8 @@
+id: skills.sciences
+type: skill
+fields:
+  cascade:
+    - skills.life-sciences
+    - skills.physical-sciences
+    - skills.social-sciences
+    - skills.space-sciences

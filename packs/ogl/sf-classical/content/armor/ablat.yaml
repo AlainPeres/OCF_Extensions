@@ -1,0 +1,7 @@
+id: armor.ablat
+type: armor
+fields:
+  protection: 3
+  protectionLaser: 8
+  cost: 75
+  technologyLevel: 9

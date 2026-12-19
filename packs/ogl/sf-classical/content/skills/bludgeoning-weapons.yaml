@@ -1,0 +1,5 @@
+id: skills.bludgeoning-weapons
+type: skill
+fields:
+  groups:
+    - skills.melee-combat

@@ -1,0 +1,8 @@
+id: weapons.stun-grenade
+type: weapon
+fields:
+  weaponType: thrown
+  skill: skills.athletics
+  range: thrown
+  cost: 180
+  technologyLevel: 9

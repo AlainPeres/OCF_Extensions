@@ -1,0 +1,7 @@
+id: armor.vacc-suit
+type: armor
+fields:
+  protection: 6
+  skill: skills.zero-g
+  cost: 9000
+  technologyLevel: 9

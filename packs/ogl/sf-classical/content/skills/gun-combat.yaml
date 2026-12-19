@@ -1,0 +1,10 @@
+id: skills.gun-combat
+type: skill
+fields:
+  cascade:
+    - skills.archery
+    - skills.energy-pistol
+    - skills.energy-rifle
+    - skills.shotgun
+    - skills.slug-pistol
+    - skills.slug-rifle

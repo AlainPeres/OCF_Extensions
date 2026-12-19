@@ -1,0 +1,12 @@
+id: weapons.laser-carbine
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.energy-rifle
+  damage: 4d6
+  range: pistol
+  rateOfFire: '1'
+  recoil: false
+  damageType: E
+  cost: 2500
+  technologyLevel: 8

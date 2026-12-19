@@ -1,0 +1,4 @@
+id: alien-traits.armored
+type: alienTrait
+fields:
+  naturalArmor: 1

@@ -1,0 +1,11 @@
+id: weapons.spear
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.piercing-weapons
+  damage: 3d6
+  range: extended-reach
+  thrown: true
+  damageType: P
+  cost: 10
+  technologyLevel: 0

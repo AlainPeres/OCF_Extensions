@@ -1,0 +1,9 @@
+id: weapons.frag-grenade
+type: weapon
+fields:
+  weaponType: thrown
+  skill: skills.athletics
+  damage: 5d6
+  range: thrown
+  cost: 180
+  technologyLevel: 6

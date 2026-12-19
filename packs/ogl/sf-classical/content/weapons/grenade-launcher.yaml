@@ -1,0 +1,10 @@
+id: weapons.grenade-launcher
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: shotgun
+  rateOfFire: '1'
+  recoil: true
+  cost: 400
+  technologyLevel: 7

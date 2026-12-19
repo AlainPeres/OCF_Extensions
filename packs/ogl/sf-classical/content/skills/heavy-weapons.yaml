@@ -1,0 +1,5 @@
+id: skills.heavy-weapons
+type: skill
+fields:
+  groups:
+    - skills.gunnery

@@ -1,0 +1,5 @@
+id: skills.piercing-weapons
+type: skill
+fields:
+  groups:
+    - skills.melee-combat

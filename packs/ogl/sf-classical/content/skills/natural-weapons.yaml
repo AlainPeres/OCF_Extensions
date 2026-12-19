@@ -1,0 +1,5 @@
+id: skills.natural-weapons
+type: skill
+fields:
+  groups:
+    - skills.melee-combat

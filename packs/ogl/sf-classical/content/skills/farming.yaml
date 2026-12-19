@@ -1,0 +1,5 @@
+id: skills.farming
+type: skill
+fields:
+  groups:
+    - skills.animals

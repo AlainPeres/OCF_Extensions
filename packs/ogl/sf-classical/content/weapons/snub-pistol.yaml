@@ -1,0 +1,12 @@
+id: weapons.snub-pistol
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.slug-pistol
+  damage: 2d6
+  range: pistol
+  rateOfFire: '1'
+  recoil: false
+  damageType: P
+  cost: 150
+  technologyLevel: 8

@@ -1,0 +1,5 @@
+id: skills.social-sciences
+type: skill
+fields:
+  groups:
+    - skills.sciences

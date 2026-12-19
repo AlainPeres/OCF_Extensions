@@ -1,0 +1,6 @@
+id: skills.motorboats
+type: skill
+fields:
+  groups:
+    - skills.watercraft
+    - skills.vehicle

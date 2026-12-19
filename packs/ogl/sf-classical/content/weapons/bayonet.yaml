@@ -1,0 +1,11 @@
+id: weapons.bayonet
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.piercing-weapons
+  damage: 1d6
+  range: close-quarters
+  thrown: false
+  damageType: P
+  cost: 10
+  technologyLevel: 3

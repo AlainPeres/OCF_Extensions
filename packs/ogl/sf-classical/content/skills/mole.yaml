@@ -1,0 +1,5 @@
+id: skills.mole
+type: skill
+fields:
+  groups:
+    - skills.vehicle

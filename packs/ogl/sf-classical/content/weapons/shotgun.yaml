@@ -1,0 +1,12 @@
+id: weapons.shotgun
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.shotgun
+  damage: 4d6
+  range: shotgun
+  rateOfFire: '1'
+  recoil: true
+  damageType: P
+  cost: 1500
+  technologyLevel: 5

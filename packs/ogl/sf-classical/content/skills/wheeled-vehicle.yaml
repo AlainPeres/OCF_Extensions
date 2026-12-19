@@ -1,0 +1,5 @@
+id: skills.wheeled-vehicle
+type: skill
+fields:
+  groups:
+    - skills.vehicle

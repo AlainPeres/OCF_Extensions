@@ -1,0 +1,6 @@
+id: species.esper
+type: species
+fields:
+  traits:
+    - alien-traits.psionic
+  psionic: true

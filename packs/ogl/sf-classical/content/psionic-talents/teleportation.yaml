@@ -1,0 +1,4 @@
+id: psionic-talents.teleportation
+type: psionicTalent
+fields:
+  learningDm: 0

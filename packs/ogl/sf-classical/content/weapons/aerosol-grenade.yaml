@@ -1,0 +1,8 @@
+id: weapons.aerosol-grenade
+type: weapon
+fields:
+  weaponType: thrown
+  skill: skills.athletics
+  range: thrown
+  cost: 90
+  technologyLevel: 9

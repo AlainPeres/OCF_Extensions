@@ -1,0 +1,5 @@
+id: skills.shotgun
+type: skill
+fields:
+  groups:
+    - skills.gun-combat

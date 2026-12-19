@@ -1,0 +1,9 @@
+id: skills.gunnery
+type: skill
+fields:
+  cascade:
+    - skills.bay-weapons
+    - skills.heavy-weapons
+    - skills.screens
+    - skills.spinal-mounts
+    - skills.turret-weapons

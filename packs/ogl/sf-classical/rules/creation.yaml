@@ -1,0 +1,958 @@
+# Character creation (Character Creation Checklist): species, characteristics, Psionic Strength
+# (with the referee's permission), background skills (homeworld and education), then careers one
+# after another (serve-career: qualification or the Drifter or the Draft, basic training, terms
+# of survival, commission and advancement, skills and training, aging and reenlistment, then
+# mustering out), up to seven terms. One action serves the guided start and the random one
+# (params.random).
+#
+# The SRD's optional rule for a failed survival roll (a mishap instead of death) is the
+# recommended pick. A characteristic brought to 0 by an injury or by aging is a crisis: the
+# medical care (1D6 x Cr10,000) is added to the debt, the characteristic is back to 1, and every
+# later qualification fails. Medical bills paid by the employer, anagathics, connections and
+# starting equipment are left to the table.
+creation:
+  - { id: guided, action: create-character }
+  - { id: random, action: create-character, params: { random: true }, random: true }
+
+constraints:
+  - id: creation-species
+    check: '!character.creating || identity.species != ""'
+
+actions:
+  - id: create-character
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    steps:
+      # The species first: it gives the dice of the characteristics (On Alien Species).
+      - id: species
+        kind: choice
+        tags: [creation.species]
+        options: { content: { type: species } }
+        random: params.random
+        recommend: options[0]
+        changes:
+          - type: addItem
+            entry: { id: species, item: picked.id }
+          - type: addItem
+            forEach: "itemField(picked.id, 'traits', [])"
+            entry: { item: x }
+      # Characteristics: 2D6 each, or the species' dice.
+      - id: rollStr
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: "itemField(steps.species.picked, 'strDice', 2d6)" }]
+      - id: rollDex
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: "itemField(steps.species.picked, 'dexDice', 2d6)" }]
+      - id: rollEnd
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: "itemField(steps.species.picked, 'endDice', 2d6)" }]
+      - id: rollInt
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: "itemField(steps.species.picked, 'intDice', 2d6)" }]
+      - id: rollEdu
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: "itemField(steps.species.picked, 'eduDice', 2d6)" }]
+      - id: rollSoc
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: "itemField(steps.species.picked, 'socDice', 2d6)" }]
+      - id: setCharacteristics
+        kind: changes
+        changes:
+          - { type: set, field: characteristics.str.base, value: 'max(1, steps.rollStr.total)' }
+          - { type: set, field: characteristics.dex.base, value: 'max(1, steps.rollDex.total)' }
+          - { type: set, field: characteristics.end.base, value: 'max(1, steps.rollEnd.total)' }
+          - { type: set, field: characteristics.int.base, value: 'max(1, steps.rollInt.total)' }
+          - { type: set, field: characteristics.edu.base, value: 'max(1, steps.rollEdu.total)' }
+          - { type: set, field: characteristics.soc.base, value: 'max(1, steps.rollSoc.total)' }
+          - { type: set, field: char.age, value: 18 }
+      # Psionic Strength (Psionic Strength): only with the referee's permission, so not tested
+      # by default; a psionic species tests it at the start. An anti-psionic one never does.
+      - id: psionics
+        kind: choice
+        tags: [creation.psionics]
+        when: "!itemField(steps.species.picked, 'antiPsionic', false)"
+        options: [{ id: test }, { id: skip }]
+        recommend: "itemField(steps.species.picked, 'psionic', false) ? 'test' : 'skip'"
+      - id: psiTest
+        kind: branch
+        when: "has(steps.psionics) && steps.psionics.picked == 'test'"
+        cases:
+          - when: true
+            steps:
+              - { id: rollPsi, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+              - id: setPsi
+                kind: changes
+                changes:
+                  - { type: set, field: psi.base, value: steps.rollPsi.total }
+                  - { type: set, field: psi.tested, value: true }
+      - id: identity
+        tags: [creation.identity]
+        kind: choice
+        options: [{ id: done }]
+        recommend: "'done'"
+      # The species' skills at level 0 (Flyer: Athletics; Natural Weapon: Natural Weapons).
+      - id: speciesSkills
+        kind: group
+        when: "size(itemField(steps.species.picked, 'skills', [])) > 0"
+        repeat: { max: "size(itemField(steps.species.picked, 'skills', []))", while: 'true' }
+        steps:
+          - id: speciesSkill
+            kind: action
+            use: gain-skill
+            params:
+              skill: "itemField(steps.species.picked, 'skills', [])[size(steps.speciesSkills)]"
+              level: 0
+              random: params.random
+      # Background skills (Background Skills): 3 + Edu DM at level 0, the first two from the
+      # homeworld's skills (its law level and trade codes), the rest from the education list.
+      - id: backgroundCount
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags: { count: 'max(1, 3 + characteristics.edu.dm)' }
+      - id: background
+        kind: group
+        repeat: { max: flags.count, while: 'true' }
+        steps:
+          - id: backgroundPick
+            kind: choice
+            tags: [creation.background]
+            sheet: proposed
+            options:
+              values:
+                formula: >-
+                  size(steps.background) < 2
+                    ? ['skills.gun-combat', 'skills.melee-combat', 'skills.animals', 'skills.zero-g',
+                      'skills.survival', 'skills.watercraft', 'skills.computer', 'skills.streetwise',
+                      'skills.broker', 'skills.carousing']
+                    : ['skills.admin', 'skills.advocate', 'skills.animals', 'skills.carousing',
+                      'skills.comms', 'skills.computer', 'skills.electronics', 'skills.engineering',
+                      'skills.life-sciences', 'skills.linguistics', 'skills.mechanics',
+                      'skills.medicine', 'skills.physical-sciences', 'skills.social-sciences',
+                      'skills.space-sciences']
+              where: "size(itemField(value, 'cascade', [])) > 0 || countCopies(copy.item == value) == 0"
+            random: params.random
+            recommend: options[0]
+          - id: backgroundSkill
+            kind: action
+            use: gain-skill
+            params: { skill: steps.backgroundPick.picked, level: 0, random: params.random }
+      # A failed survival roll: death, or (optional rule, with the referee's approval) a mishap
+      # that ends the career.
+      - id: survivalRule
+        kind: choice
+        options: [{ id: mishap }, { id: death }]
+        recommend: "'mishap'"
+      # Careers, one after another, up to seven terms in all.
+      - id: careers
+        kind: group
+        repeat: { while: flags.more, max: 7 }
+        steps:
+          - id: serve
+            kind: action
+            use: serve-career
+            params:
+              random: params.random
+              mishaps: "steps.survivalRule.picked == 'mishap'"
+          - id: another
+            kind: choice
+            sheet: proposed
+            when: '!char.diedInCreation && !char.stopCreation && char.terms < 7'
+            options: [{ id: another }, { id: finish }]
+            recommend: "char.terms < 3 ? 'another' : 'finish'"
+          - id: next
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  more: "has(steps.another) && steps.another.picked == 'another'"
+      - id: finish
+        kind: changes
+        tags: [creation.finish]
+        changes:
+          - { type: finishCreation }
+
+  # A career (Careers): choose one (not one already left, the Drifter aside), qualify (-2 a
+  # previous career; failed after a crisis) or take the Drifter or the Draft (once), basic
+  # training, the rank 0 skill, then the terms and mustering out.
+  - id: serve-career
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+      mishaps: { type: boolean, default: true }
+    results: [served, none]
+    steps:
+      - id: setup
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              previous: "countCopies(copy.type == 'career')"
+      - id: career
+        kind: choice
+        tags: [creation.career]
+        sheet: proposed
+        options:
+          content:
+            type: career
+            where: 'item.drifter || (item.qualificationTarget > 0 && countCopies(copy.item == item.id) == 0)'
+        random: params.random
+        recommend: options[0]
+      - id: qualify
+        kind: roll
+        sheet: proposed
+        when: "!itemField(steps.career.picked, 'drifter', false)"
+        bands: check
+        tags: [creation]
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + itemField(steps.career.picked, 'qualificationChar', 'int') + '.dm'"
+          - value: "8 - itemField(steps.career.picked, 'qualificationTarget', 8)"
+          - value: -2 * flags.previous
+          - value: '-99'
+            when: char.crisis
+      # A failed qualification: the Drifter, or the Draft (once).
+      - id: fallback
+        kind: choice
+        sheet: proposed
+        when: "has(steps.qualify) && steps.qualify.band == 'failure'"
+        options:
+          - { id: drifter }
+          - { id: draft, when: '!char.drafted' }
+          - { id: none }
+        recommend: "char.drafted ? 'drifter' : 'draft'"
+      - id: drifterPick
+        kind: choice
+        when: "has(steps.fallback) && steps.fallback.picked == 'drifter'"
+        options: { content: { type: career, where: item.drifter } }
+        recommend: options[0]
+      - id: draftRoll
+        kind: roll
+        when: "has(steps.fallback) && steps.fallback.picked == 'draft'"
+        tags: [creation]
+        parts: [{ dice: 1d6 }]
+      - id: draftPick
+        kind: choice
+        when: has(steps.draftRoll)
+        options: { content: { type: career, where: 'item.draftRoll > 0' } }
+        recommend: >-
+          size(filterList(options, itemField(x, 'draftRoll', 0) == steps.draftRoll.total)) > 0
+            ? filterList(options, itemField(x, 'draftRoll', 0) == steps.draftRoll.total)[0] : options[0]
+      - id: chosen
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              career: >-
+                has(steps.drifterPick) && size(steps.drifterPick.picked) > 0 ? steps.drifterPick.picked
+                  : has(steps.draftPick) && size(steps.draftPick.picked) > 0 ? steps.draftPick.picked
+                  : has(steps.fallback) ? '' : steps.career.picked
+      # Back to a career already served (the Drifter, or one the Draft sends to again): no new
+      # basic training.
+      - id: returningCheck
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              returning: "flags.career != '' && countCopies(copy.item == flags.career) > 0"
+      - id: noCareer
+        kind: changes
+        when: "flags.career == ''"
+        changes:
+          - { type: set, field: char.stopCreation, value: true }
+      - id: stopped
+        kind: outcome
+        when: "flags.career == ''"
+        result: "'none'"
+      - id: enlist
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: set, field: char.drafted, value: true, when: has(steps.draftPick) }
+          - type: addItem
+            when: 'countCopies(copy.item == flags.career) == 0'
+            entry: { item: flags.career, state: { rank: 0, terms: 0, benefitTerms: 0 } }
+      - id: copy
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.features + character.inventory, x.item == flags.career)[0].id'
+      # Basic training (Basic Training): every Service Skill at 0 in the first career; one of
+      # them in a later one. None when returning to the Drifter.
+      - id: basic
+        kind: group
+        when: '!flags.returning && flags.previous == 0'
+        repeat: { max: "size(itemField(flags.career, 'service', []))", while: 'true' }
+        steps:
+          - id: train
+            kind: action
+            when: "!(itemField(flags.career, 'service', [])[size(steps.basic)] in ['str', 'dex', 'end', 'int', 'edu', 'soc'])"
+            use: gain-skill
+            params:
+              skill: "itemField(flags.career, 'service', [])[size(steps.basic)]"
+              level: 0
+              random: params.random
+      - id: basicPick
+        kind: choice
+        when: '!flags.returning && flags.previous > 0'
+        options:
+          values:
+            formula: "filterList(itemField(flags.career, 'service', []), !(x in ['str', 'dex', 'end', 'int', 'edu', 'soc']))"
+        random: params.random
+        recommend: options[0]
+      - id: basicOne
+        kind: action
+        when: has(steps.basicPick)
+        use: gain-skill
+        params: { skill: steps.basicPick.picked, level: 0, random: params.random }
+      # The rank 0 skill (Ranks and Skills).
+      - id: rankZero
+        kind: action
+        when: "!flags.returning && itemField(flags.career, 'rankSkill', [''])[0] != ''"
+        use: gain-skill
+        params:
+          skill: "itemField(flags.career, 'rankSkill', [''])[0]"
+          level: "itemField(flags.career, 'rankLevel', [0])[0]"
+          random: params.random
+      - id: start
+        kind: branch
+        cases:
+          - when: true
+            flags: { stay: true, dead: false }
+
+      # The terms, while the character stays.
+      - id: terms
+        kind: group
+        repeat: { while: flags.stay, max: 7 }
+        steps:
+          - id: pass
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  rank: maxCopies(copy.state.rank, copy.item == flags.career)
+                  promoted: false
+                  mustStay: false
+          # Survival (Survival): a natural 2 always fails.
+          - id: survivalDm
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  dm: >-
+                    fieldOf('characteristics.{characteristic}.dm', itemField(flags.career, 'survivalChar', 'end'))
+                      + 8 - itemField(flags.career, 'survivalTarget', 8)
+          - id: survival
+            kind: roll
+            bands: check
+            tags: [creation]
+            parts:
+              - dice: 2d6
+              - value: flags.dm
+          - id: survived
+            kind: branch
+            cases:
+              - when: "steps.survival.band == 'success' && steps.survival.total - flags.dm != 2"
+                flags: { survived: true }
+              - when: true
+                flags: { survived: false, stay: false }
+          - id: death
+            kind: changes
+            when: '!flags.survived && !params.mishaps'
+            changes:
+              - { type: set, field: char.diedInCreation, value: true }
+          - id: mishap
+            kind: action
+            when: '!flags.survived && params.mishaps'
+            use: creation-mishap
+            params: { career: flags.career, random: params.random }
+
+          # Commission (rank 0) or advancement (rank 1+), where the career has them: a new rank,
+          # its skill, and an extra skill roll.
+          - id: tryPromotion
+            kind: choice
+            when: >-
+              flags.survived && (flags.rank == 0 ? itemField(flags.career, 'commissionTarget', 0) > 0
+                : itemField(flags.career, 'advancementTarget', 0) > 0
+                  && flags.rank < min(6, itemField(flags.career, 'maxRank', 6)))
+            options: [{ id: try }, { id: skip }]
+            recommend: "'try'"
+          - id: promotion
+            kind: roll
+            sheet: proposed
+            when: "has(steps.tryPromotion) && steps.tryPromotion.picked == 'try'"
+            bands: check
+            tags: [creation]
+            parts:
+              - dice: 2d6
+              - field: >-
+                  'characteristics.' + (flags.rank == 0 ? itemField(flags.career, 'commissionChar', 'edu')
+                    : itemField(flags.career, 'advancementChar', 'edu')) + '.dm'
+              - value: >-
+                  8 - (flags.rank == 0 ? itemField(flags.career, 'commissionTarget', 8)
+                    : itemField(flags.career, 'advancementTarget', 8))
+          - id: promote
+            kind: branch
+            when: "has(steps.promotion) && steps.promotion.band == 'success'"
+            cases:
+              - when: true
+                flags: { promoted: true, rank: flags.rank + 1 }
+                steps:
+                  - id: rankUp
+                    kind: changes
+                    changes:
+                      - type: setState
+                        entry: { formula: flags.copy }
+                        key: rank
+                        value: flags.rank
+                  - id: rankSkill
+                    kind: action
+                    when: "itemField(flags.career, 'rankSkill', [])[flags.rank] != ''"
+                    use: gain-skill
+                    params:
+                      skill: "itemField(flags.career, 'rankSkill', [])[flags.rank]"
+                      level: "itemField(flags.career, 'rankLevel', [])[flags.rank]"
+                      random: params.random
+
+          # Skills and training (Skills and Training): one roll a term, two in a career without
+          # commission, one more on a promotion.
+          - id: training
+            kind: action
+            when: flags.survived
+            use: training-roll
+            params: { career: flags.career, random: params.random }
+          - id: training2
+            kind: action
+            when: "flags.survived && itemField(flags.career, 'commissionTarget', 0) == 0"
+            use: training-roll
+            params: { career: flags.career, random: params.random }
+          - id: training3
+            kind: action
+            when: flags.promoted
+            use: training-roll
+            params: { career: flags.career, random: params.random }
+
+          # The term ends: four years older (two after a mishap).
+          - id: termEnd
+            kind: changes
+            changes:
+              - { type: adjust, field: char.age, by: 'flags.survived ? 4 : 2' }
+              - { type: adjust, field: char.terms, by: 1 }
+              - { type: adjustState, entry: { formula: flags.copy }, key: terms, by: 1 }
+              - type: adjustState
+                when: flags.survived
+                entry: { formula: flags.copy }
+                key: benefitTerms
+                by: 1
+          # Aging (Aging): from 34, 2D6 less the terms served.
+          - id: aging
+            kind: action
+            when: '!char.diedInCreation && char.age >= 34'
+            use: creation-aging
+            params: { random: params.random }
+
+          # Reenlistment (Reenlistment and Retirement): a natural 12 must stay; a failure must
+          # leave; seven terms in all retire.
+          - id: reenlist
+            kind: roll
+            when: flags.survived
+            tags: [creation]
+            parts:
+              - dice: 2d6
+          - id: reenlisted
+            kind: branch
+            sheet: proposed
+            when: flags.survived
+            cases:
+              - when: steps.reenlist.total == 12
+                flags: { mustStay: true, canStay: true }
+              - when: "steps.reenlist.total >= itemField(flags.career, 'reenlistTarget', 13) && char.terms < 7"
+                flags: { canStay: true }
+              - when: true
+                flags: { canStay: false }
+          - id: stayOrLeave
+            kind: choice
+            sheet: proposed
+            when: 'flags.survived && flags.canStay && !flags.mustStay'
+            options: [{ id: stay }, { id: leave }]
+            recommend: "char.terms < 4 ? 'stay' : 'leave'"
+          - id: next
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  stay: >-
+                    flags.survived && (flags.mustStay
+                      || (has(steps.stayOrLeave) && steps.stayOrLeave.picked == 'stay'))
+
+      # Mustering out (Mustering Out Benefits): a roll a term served without a mishap, one more
+      # at rank 4, two at 5, three at 6; none after a dishonorable discharge. Three Cash rolls at
+      # most in all; +1 on Cash with Gambling or retired (5 terms), +1 on Material at rank 5+.
+      - id: musterSetup
+        kind: branch
+        sheet: proposed
+        when: '!char.diedInCreation'
+        cases:
+          - when: true
+            flags:
+              rank: maxCopies(copy.state.rank, copy.item == flags.career)
+              rolls: >-
+                countCopies(copy.item == flags.career && copy.state.noBenefits) > 0 ? 0
+                  : maxCopies(copy.state.benefitTerms, copy.item == flags.career)
+                    + (maxCopies(copy.state.rank, copy.item == flags.career) >= 6 ? 3
+                      : maxCopies(copy.state.rank, copy.item == flags.career) == 5 ? 2
+                      : maxCopies(copy.state.rank, copy.item == flags.career) == 4 ? 1 : 0)
+              retired: maxCopies(copy.state.terms, copy.item == flags.career) >= 5
+      - id: muster
+        kind: group
+        when: '!char.diedInCreation && flags.rolls > 0'
+        repeat: { max: flags.rolls, while: 'true' }
+        steps:
+          - id: benefitTable
+            kind: choice
+            tags: [creation.benefits]
+            sheet: proposed
+            options:
+              - { id: cash, when: benefits.cashRolls < 3 }
+              - { id: material }
+            random: params.random
+            recommend: "benefits.cashRolls < 3 && size(steps.muster) % 2 == 0 ? 'cash' : 'material'"
+          - id: benefitRoll
+            kind: roll
+            sheet: proposed
+            tags: [creation]
+            parts:
+              - dice: 1d6
+              - value: 1
+                when: >-
+                  steps.benefitTable.picked == 'cash'
+                    && (flags.retired || maxCopies(copy.state.level, copy.item == @skills.gambling) >= 1)
+              - value: 1
+                when: "steps.benefitTable.picked == 'material' && flags.rank >= 5"
+          - id: benefitEntry
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  index: min(7, steps.benefitRoll.total) - 1
+                  entry: >-
+                    steps.benefitTable.picked == 'material'
+                      ? itemField(flags.career, 'benefits', [])[min(7, steps.benefitRoll.total) - 1] : ''
+          - id: shares
+            kind: roll
+            when: "flags.entry == '1d6-ship-shares'"
+            tags: [creation]
+            parts: [{ dice: 1d6 }]
+          - id: gain
+            kind: changes
+            sheet: proposed
+            changes:
+              - type: adjust
+                field: money.cash
+                by: "itemField(flags.career, 'cash', [])[flags.index]"
+                when: "steps.benefitTable.picked == 'cash'"
+              - type: adjust
+                field: benefits.cashRolls
+                by: 1
+                when: "steps.benefitTable.picked == 'cash'"
+              - type: set
+                when: "flags.entry in ['str', 'dex', 'end', 'int', 'edu', 'soc']"
+                field: { formula: "'characteristics.' + flags.entry + '.base'" }
+                value: "fieldOf('characteristics.{characteristic}.base', flags.entry) + 1"
+              - {
+                  type: adjust,
+                  field: benefits.lowPassages,
+                  by: 1,
+                  when: "flags.entry == 'low-passage'",
+                }
+              - {
+                  type: adjust,
+                  field: benefits.midPassages,
+                  by: 1,
+                  when: "flags.entry == 'mid-passage'",
+                }
+              - {
+                  type: adjust,
+                  field: benefits.highPassages,
+                  by: 1,
+                  when: "flags.entry == 'high-passage'",
+                }
+              - { type: adjust, field: benefits.weapons, by: 1, when: "flags.entry == 'weapon'" }
+              - type: set
+                field: benefits.explorersSociety
+                value: true
+                when: "flags.entry == 'explorers-society'"
+              - type: set
+                field: benefits.courierVessel
+                value: true
+                when: "flags.entry == 'courier-vessel'"
+              - type: set
+                field: benefits.researchVessel
+                value: true
+                when: "flags.entry == 'research-vessel'"
+              - type: adjust
+                field: benefits.shipShares
+                by: steps.shares.total
+                when: has(steps.shares)
+      - id: result
+        kind: outcome
+        result: "'served'"
+        data: { career: flags.career }
+
+  # A roll on a Skills and Training table (Skills and Training): the player picks the table
+  # (Advanced Education at Edu 8+), then 1D6. A characteristic rises by 1; a skill is gained.
+  - id: training-roll
+    tags: [creation]
+    available: character.creating
+    params:
+      career: { type: id, of: career }
+      random: { type: boolean, default: false }
+    results: [trained]
+    steps:
+      - id: table
+        kind: choice
+        tags: [creation.training]
+        sheet: proposed
+        options:
+          - { id: personal }
+          - { id: service }
+          - { id: specialist }
+          - { id: advanced, when: characteristics.edu.score >= 8 }
+        random: params.random
+        recommend: "'service'"
+      - { id: roll, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - id: entry
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              entry: >-
+                (steps.table.picked == 'personal' ? itemField(params.career, 'personal', [])
+                  : steps.table.picked == 'service' ? itemField(params.career, 'service', [])
+                  : steps.table.picked == 'specialist' ? itemField(params.career, 'specialist', [])
+                  : itemField(params.career, 'advanced', []))[steps.roll.total - 1]
+      - id: raise
+        kind: changes
+        sheet: proposed
+        when: "flags.entry in ['str', 'dex', 'end', 'int', 'edu', 'soc']"
+        changes:
+          - type: set
+            field: { formula: "'characteristics.' + flags.entry + '.base'" }
+            value: "fieldOf('characteristics.{characteristic}.base', flags.entry) + 1"
+      - id: learn
+        kind: action
+        when: "!(flags.entry in ['str', 'dex', 'end', 'int', 'edu', 'soc'])"
+        use: gain-skill
+        params: { skill: flags.entry, random: params.random }
+      - id: result
+        kind: outcome
+        result: "'trained'"
+        data: { entry: flags.entry }
+
+  # A skill gained in creation (Skills and Training): level 1 if the character lacks it, else
+  # one more; with a level, that level if it is better. A cascade skill gains one of its
+  # specializations, the player's pick (twice for a nested one: Vehicle, then Aircraft).
+  - id: gain-skill
+    tags: [creation]
+    available: character.creating
+    params:
+      skill: { type: id, of: skill }
+      level: { type: integer, default: -1 }
+      random: { type: boolean, default: false }
+    results: [gained]
+    steps:
+      - id: pick
+        kind: choice
+        when: "size(itemField(params.skill, 'cascade', [])) > 0"
+        options: { values: { formula: "itemField(params.skill, 'cascade', [])" } }
+        random: params.random
+        recommend: options[0]
+      - id: pickSub
+        kind: choice
+        when: "has(steps.pick) && size(itemField(steps.pick.picked, 'cascade', [])) > 0"
+        options: { values: { formula: "itemField(steps.pick.picked, 'cascade', [])" } }
+        random: params.random
+        recommend: options[0]
+      - id: owned
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              skill: >-
+                has(steps.pickSub) ? steps.pickSub.picked : has(steps.pick) ? steps.pick.picked
+                  : params.skill
+      - id: current
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              has: countCopies(copy.item == flags.skill) > 0
+              level: maxCopies(copy.state.level, copy.item == flags.skill)
+              # The copy's instance ID (a change's copies query sees only item and self).
+              copy: 'filterList(character.features + character.inventory, x.item == flags.skill)'
+      - id: gain
+        kind: changes
+        changes:
+          - type: adjustState
+            when: 'flags.has && (params.level < 0 || params.level > flags.level)'
+            entry: { formula: 'flags.copy[0].id' }
+            key: level
+            by: 'params.level < 0 ? 1 : params.level - flags.level'
+          - type: addItem
+            when: '!flags.has'
+            entry:
+              item: flags.skill
+              state: { level: 'params.level < 0 ? 1 : params.level' }
+      - id: result
+        kind: outcome
+        result: "'gained'"
+        data: { skill: flags.skill }
+
+  # A survival mishap (Survival, optional rule): the career ends after half a term, without
+  # this term's benefit roll. 1: injured (Injury 2, or twice on the table and the lower);
+  # 2: honorably discharged; 3: the same, after a legal battle (Cr10,000 of debt); 4:
+  # dishonorably discharged (no benefits); 5: the same after 4 years in prison; 6: medically
+  # discharged (the Injury table).
+  - id: creation-mishap
+    tags: [creation]
+    available: character.creating
+    params:
+      career: { type: id, of: career }
+      random: { type: boolean, default: false }
+    results: [mishap]
+    steps:
+      - { id: roll, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - id: record
+        kind: changes
+        sheet: proposed
+        changes:
+          - type: set
+            field: char.history
+            value: "char.history + [string(char.terms + 1) + ':mishap-' + string(steps.roll.total)]"
+          - { type: adjust, field: money.debt, by: 10000, when: steps.roll.total == 3 }
+          - type: setState
+            when: steps.roll.total == 4 || steps.roll.total == 5
+            entry:
+              formula: 'filterList(character.features + character.inventory, x.item == params.career)[0].id'
+            key: noBenefits
+            value: true
+          - { type: adjust, field: char.age, by: 4, when: steps.roll.total == 5 }
+      - id: injuredHow
+        kind: choice
+        when: steps.roll.total == 1
+        options: [{ id: severe }, { id: twice }]
+        random: params.random
+        recommend: "'twice'"
+      - id: injury
+        kind: action
+        when: steps.roll.total == 1 || steps.roll.total == 6
+        use: creation-injury
+        params:
+          result: "steps.roll.total == 1 && steps.injuredHow.picked == 'severe' ? 2 : 0"
+          twice: "steps.roll.total == 1 && steps.injuredHow.picked == 'twice'"
+          random: params.random
+      - id: result
+        kind: outcome
+        result: "'mishap'"
+        data: { roll: steps.roll.total }
+
+  # An injury in creation (Injuries): 1D6 (or twice and the lower, or a given result).
+  # 1: one physical characteristic -1D6, the other two -2; 2: one -1D6; 3: Str or Dex -2;
+  # 4: one -2; 5: one -1; 6: no permanent effect. Then the crisis check.
+  - id: creation-injury
+    tags: [creation]
+    available: character.creating
+    params:
+      result: { type: integer, default: 0, min: 0, max: 6 }
+      twice: { type: boolean, default: false }
+      random: { type: boolean, default: false }
+    results: [injured]
+    steps:
+      - id: roll
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 'params.twice ? 2d6kl1 : 1d6' }]
+      - id: which
+        kind: branch
+        cases:
+          - when: true
+            flags: { result: 'params.result > 0 ? params.result : steps.roll.total' }
+      - id: amount
+        kind: roll
+        when: flags.result <= 2
+        tags: [creation]
+        parts: [{ dice: 1d6 }]
+      - id: pick
+        kind: choice
+        sheet: proposed
+        when: flags.result <= 5
+        options:
+          values: { formula: "flags.result == 3 ? ['str', 'dex'] : ['str', 'dex', 'end']" }
+        random: params.random
+        recommend: >-
+          sortList(options, -fieldOf('characteristics.{characteristic}.base', x))[0]
+        changes:
+          - type: set
+            field: { formula: "'characteristics.' + picked.value + '.base'" }
+            value: >-
+              max(0, fieldOf('characteristics.{characteristic}.base', picked.value)
+                - (flags.result <= 2 ? steps.amount.total : flags.result <= 4 ? 2 : 1))
+          - type: set
+            when: flags.result == 1
+            forEach: "filterList(['str', 'dex', 'end'], x != picked.value)"
+            field: { formula: "'characteristics.' + x + '.base'" }
+            value: "max(0, fieldOf('characteristics.{characteristic}.base', x) - 2)"
+      - id: record
+        kind: changes
+        sheet: proposed
+        changes:
+          - type: set
+            field: char.history
+            value: "char.history + [string(char.terms + 1) + ':injury-' + string(flags.result)]"
+      - id: crisis
+        kind: action
+        use: creation-crisis
+      - id: result
+        kind: outcome
+        result: "'injured'"
+        data: { roll: flags.result }
+
+  # Aging (Aging): 2D6 less the terms served. -6: three physical -2 and a mental -1; -5: three
+  # physical -2; -4: two -2, one -1; -3: one -2, two -1; -2: three -1; -1: two -1; 0: one -1;
+  # 1+: no effect. Then the crisis check.
+  - id: creation-aging
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    results: [aged]
+    steps:
+      - id: roll
+        kind: roll
+        sheet: proposed
+        tags: [creation]
+        parts:
+          - dice: 2d6
+          - value: -char.terms
+      - id: effect
+        kind: branch
+        cases:
+          - when: steps.roll.total <= -6
+            flags: { twice: 3, once: 0, mental: 1 }
+          - when: steps.roll.total == -5
+            flags: { twice: 3, once: 0, mental: 0 }
+          - when: steps.roll.total == -4
+            flags: { twice: 2, once: 1, mental: 0 }
+          - when: steps.roll.total == -3
+            flags: { twice: 1, once: 2, mental: 0 }
+          - when: steps.roll.total == -2
+            flags: { twice: 0, once: 3, mental: 0 }
+          - when: steps.roll.total == -1
+            flags: { twice: 0, once: 2, mental: 0 }
+          - when: steps.roll.total == 0
+            flags: { twice: 0, once: 1, mental: 0 }
+          - when: true
+            flags: { twice: 0, once: 0, mental: 0 }
+      - id: lossTwo
+        kind: choice
+        sheet: proposed
+        when: flags.twice > 0
+        options: { values: ['str', 'dex', 'end'] }
+        repeat: { max: flags.twice, min: flags.twice }
+        random: params.random
+        recommend: options[0]
+        changes:
+          - type: set
+            field: { formula: "'characteristics.' + picked.value + '.base'" }
+            value: "max(0, fieldOf('characteristics.{characteristic}.base', picked.value) - 2)"
+      - id: lossOne
+        kind: choice
+        sheet: proposed
+        when: flags.once > 0
+        options:
+          values: ['str', 'dex', 'end']
+          where: '!has(steps.lossTwo) || !(value in steps.lossTwo.picked)'
+        repeat: { max: flags.once, min: flags.once }
+        random: params.random
+        recommend: options[0]
+        changes:
+          - type: set
+            field: { formula: "'characteristics.' + picked.value + '.base'" }
+            value: "max(0, fieldOf('characteristics.{characteristic}.base', picked.value) - 1)"
+      - id: lossMental
+        kind: choice
+        sheet: proposed
+        when: flags.mental > 0
+        options: { values: ['int', 'edu', 'soc'] }
+        random: params.random
+        recommend: options[0]
+        changes:
+          - type: set
+            field: { formula: "'characteristics.' + picked.value + '.base'" }
+            value: "max(0, fieldOf('characteristics.{characteristic}.base', picked.value) - 1)"
+      - id: crisis
+        kind: action
+        use: creation-crisis
+      - id: result
+        kind: outcome
+        result: "'aged'"
+        data: { roll: steps.roll.total }
+
+  # A crisis (Injury Crisis, Aging Crisis): a characteristic at 0. The medical care, 1D6 x
+  # Cr10,000, goes to the debt, the characteristic is back to 1, and every later qualification
+  # fails.
+  - id: creation-crisis
+    tags: [creation]
+    available: character.creating
+    results: [crisis, none]
+    steps:
+      - id: zero
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              zero: >-
+                filterList(['str', 'dex', 'end', 'int', 'edu', 'soc'],
+                  fieldOf('characteristics.{characteristic}.base', x) <= 0)
+      - id: none
+        kind: outcome
+        when: size(flags.zero) == 0
+        result: "'none'"
+      - { id: cost, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - id: care
+        kind: changes
+        sheet: proposed
+        changes:
+          - { type: adjust, field: money.debt, by: steps.cost.total * 10000 }
+          - { type: set, field: char.crisis, value: true }
+          - type: set
+            forEach: flags.zero
+            field: { formula: "'characteristics.' + x + '.base'" }
+            value: 1
+          - type: set
+            field: char.history
+            value: "char.history + [string(char.terms) + ':crisis']"
+      - id: result
+        kind: outcome
+        result: "'crisis'"
+        data: { cost: steps.cost.total * 10000 }

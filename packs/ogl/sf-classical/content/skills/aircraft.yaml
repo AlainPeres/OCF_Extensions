@@ -1,0 +1,9 @@
+id: skills.aircraft
+type: skill
+fields:
+  cascade:
+    - skills.grav-vehicle
+    - skills.rotor-aircraft
+    - skills.winged-aircraft
+  groups:
+    - skills.vehicle

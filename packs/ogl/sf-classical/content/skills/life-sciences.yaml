@@ -1,0 +1,5 @@
+id: skills.life-sciences
+type: skill
+fields:
+  groups:
+    - skills.sciences

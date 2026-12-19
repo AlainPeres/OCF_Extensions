@@ -1,0 +1,11 @@
+id: weapons.cudgel
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.bludgeoning-weapons
+  damage: 3d6
+  range: close-quarters
+  thrown: false
+  damageType: B
+  cost: 10
+  technologyLevel: 0

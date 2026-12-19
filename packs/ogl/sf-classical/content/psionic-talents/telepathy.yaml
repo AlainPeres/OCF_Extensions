@@ -1,0 +1,4 @@
+id: psionic-talents.telepathy
+type: psionicTalent
+fields:
+  learningDm: 4

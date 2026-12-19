@@ -1,0 +1,7 @@
+id: armor.reflec
+type: armor
+fields:
+  protection: 0
+  protectionLaser: 14
+  cost: 1500
+  technologyLevel: 10

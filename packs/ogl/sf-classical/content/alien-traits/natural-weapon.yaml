@@ -1,0 +1,4 @@
+id: alien-traits.natural-weapon
+type: alienTrait
+fields:
+  skill: skills.natural-weapons

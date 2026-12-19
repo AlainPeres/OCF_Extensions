@@ -1,0 +1,6 @@
+id: skills.winged-aircraft
+type: skill
+fields:
+  groups:
+    - skills.aircraft
+    - skills.vehicle

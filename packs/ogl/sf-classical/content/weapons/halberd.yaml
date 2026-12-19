@@ -1,0 +1,11 @@
+id: weapons.halberd
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.slashing-weapons
+  damage: 4d6
+  range: extended-reach
+  thrown: false
+  damageType: S
+  cost: 75
+  technologyLevel: 2

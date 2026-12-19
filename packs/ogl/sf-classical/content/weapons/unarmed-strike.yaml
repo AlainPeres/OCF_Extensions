@@ -1,0 +1,9 @@
+id: weapons.unarmed-strike
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.natural-weapons
+  damage: 1d6
+  range: close-quarters
+  thrown: false
+  damageType: B

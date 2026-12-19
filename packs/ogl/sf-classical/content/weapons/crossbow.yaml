@@ -1,0 +1,12 @@
+id: weapons.crossbow
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.archery
+  damage: 2d6
+  range: rifle
+  rateOfFire: '1'
+  recoil: true
+  damageType: P
+  cost: 75
+  technologyLevel: 2

@@ -1,0 +1,6 @@
+id: skills.rotor-aircraft
+type: skill
+fields:
+  groups:
+    - skills.aircraft
+    - skills.vehicle

@@ -1,0 +1,7 @@
+id: armor.battle-dress
+type: armor
+fields:
+  protection: 18
+  skill: skills.battle-dress
+  cost: 200000
+  technologyLevel: 13

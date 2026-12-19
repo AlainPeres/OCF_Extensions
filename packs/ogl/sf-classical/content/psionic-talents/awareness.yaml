@@ -1,0 +1,4 @@
+id: psionic-talents.awareness
+type: psionicTalent
+fields:
+  learningDm: 1

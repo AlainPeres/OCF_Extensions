@@ -1,0 +1,350 @@
+# Personal combat and checks for the Classical SF SRD (Personal Combat, Skills): the task check
+# (2d6 + skill + characteristic DM + difficulty, 8+, the Effect), attacks with a weapon (its
+# skill, the difficulty its range category gives at the range band, the attack modifiers, its
+# damage dice plus the Effect), initiative, damage to the physical characteristics and healing.
+
+fields:
+  combat.stance:
+    type: enum
+    values: [standing, crouched, prone]
+    input: true
+    default: standing
+  combat.cover:
+    type: enum
+    values: [none, quarter, half, three-quarters, full]
+    input: true
+    default: none
+  # Aim actions taken before this attack: +1 each.
+  combat.aiming: { type: integer, input: true, default: 0, min: 0, max: 6 }
+  # Reactions this round: -1 to every skill check until the next round.
+  combat.reactions: { type: integer, input: true, default: 0, min: 0 }
+  # Fatigue (Damage, Fatigue): -2 to every check until rested.
+  combat.fatigued: { type: boolean, input: true, default: false }
+  # Natural armor (an alien trait), and the armor worn: the highest protection among the armor
+  # carried as equipped, Reflec counted apart (it can be worn with other armor). Its laser
+  # protection is the armor's laser value where it has one.
+  combat.naturalArmor: { type: integer, formula: 0 }
+  combat.armorProtection:
+    type: integer
+    formula: >-
+      combat.naturalArmor + maxCopies(itemField(copy.item, 'protection', 0),
+        copy.type == 'armor' && copy.equipped && copy.item != @armor.reflec)
+  combat.armorProtectionLaser:
+    type: integer
+    formula: >-
+      combat.naturalArmor + maxCopies(itemField(copy.item, 'protectionLaser', itemField(copy.item, 'protection', 0)),
+        copy.type == 'armor' && copy.equipped && copy.item != @armor.reflec)
+        + (countCopies(copy.item == @armor.reflec && copy.equipped) > 0 ? 14 : 0)
+
+  # What every check takes this round: -1 a reaction, -2 when fatigued.
+  check.dmPenalty:
+    type: integer
+    formula: '-combat.reactions - (combat.fatigued ? 2 : 0)'
+
+# Every check (Skills, Skill Checks): 2d6 + DMs, 8+ succeeds; the Effect is the total minus 8.
+resultBands:
+  check:
+    - { id: success, when: roll.total >= 8, success: true }
+    - { id: failure, when: true }
+
+situational:
+  - id: targetDodging
+    type: boolean
+  - id: targetDodgingInCover
+    type: boolean
+  - id: laserSight
+    type: boolean
+  - id: zeroGravityRecoil
+    type: boolean
+
+actions:
+  # An attack with a weapon (Personal Combat, Attack): 2d6 + the weapon's skill + Str or Dex DM
+  # (melee, the attacker's choice), Dex DM (shooting) or Athletics + Dex DM (thrown), the
+  # difficulty its range category gives at the range band, aiming (+1 each, +1 more with a laser
+  # sight), cover, the target's movement, dodge or parry, stance. A hit deals the weapon's dice
+  # plus the Effect.
+  - id: attack
+    tags: [combat, attack]
+    params:
+      weapon: { type: id, of: weapon }
+      range:
+        type: enum
+        values: [personal, close, short, medium, long, very-long, distant]
+        default: close
+      characteristic: { type: enum, values: [str, dex], default: dex }
+      thrown: { type: boolean, default: false }
+      cover: { type: enum, values: [none, quarter, half, three-quarters, full], default: none }
+      targetMovement: { type: integer, default: 0, min: 0 }
+      parry: { type: integer, default: 0, min: 0 }
+      targetProne: { type: boolean, default: false }
+      burst: { type: enum, values: ['1', '3', '4', '10', '20', '100'], default: '1' }
+      bonus: { type: integer, default: 0 }
+    results: [hit, miss, out-of-range]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              melee: "itemField(params.weapon, 'weaponType', 'ranged') == 'melee' && !params.thrown"
+              category: >-
+                params.thrown ? 'thrown' : itemField(params.weapon, 'range', 'close-quarters')
+              skill: "params.thrown ? @skills.athletics : itemField(params.weapon, 'skill', '')"
+      - id: difficulty
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rangeDm: >-
+                (flags.category == 'close-quarters' ? [0, -2, -99, -99, -99, -99, -99]
+                  : flags.category == 'extended-reach' ? [-2, 0, -99, -99, -99, -99, -99]
+                  : flags.category == 'thrown' ? [-99, 0, -2, -2, -99, -99, -99]
+                  : flags.category == 'pistol' ? [-2, 0, 0, -2, -4, -99, -99]
+                  : flags.category == 'rifle' ? [-4, -2, 0, 0, 0, -2, -4]
+                  : flags.category == 'shotgun' ? [-2, 0, -2, -2, -4, -99, -99]
+                  : flags.category == 'assault-weapon' ? [-2, 0, 0, 0, -2, -4, -6]
+                  : [-4, -2, -2, 0, 0, -2, -4])[indexOf(['personal', 'close', 'short', 'medium', 'long', 'very-long', 'distant'], params.range)]
+              owned: 'countCopies(copy.item == flags.skill) > 0'
+              level: maxCopies(copy.state.level, copy.item == flags.skill)
+              groups: "itemField(flags.skill, 'groups', [])"
+      - id: cascade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cascade: >-
+                (size(flags.groups) > 0 && countCopies(copy.type == 'skill'
+                  && flags.groups[0] in itemField(copy.item, 'groups', [])) > 0)
+                || (size(flags.groups) > 1 && countCopies(copy.type == 'skill'
+                  && flags.groups[1] in itemField(copy.item, 'groups', [])) > 0)
+      - id: tooFar
+        kind: outcome
+        when: flags.rangeDm <= -99
+        result: "'out-of-range'"
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [attack]
+        parts:
+          - dice: 2d6
+          - field: "flags.melee ? 'characteristics.' + params.characteristic + '.dm' : 'characteristics.dex.dm'"
+          - value: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
+          - value: flags.rangeDm
+          - value: combat.aiming
+          - value: 'situational.laserSight && combat.aiming > 0 ? 1 : 0'
+          - value: "params.cover == 'half' ? -1 : params.cover == 'three-quarters' ? -2 : params.cover == 'full' ? -4 : 0"
+          - value: -floor(params.targetMovement / 10)
+          - value: 'situational.targetDodgingInCover ? -2 : situational.targetDodging ? -1 : 0'
+          - value: -params.parry
+          - value: "params.targetProne ? (params.range == 'personal' ? 2 : params.range == 'close' || params.range == 'short' ? 0 : -2) : 0"
+          - value: "params.burst == '3' || params.burst == '4' ? 1 : params.burst == '10' ? 2 : params.burst == '20' ? 3 : params.burst == '100' ? 4 : 0"
+          - value: "situational.zeroGravityRecoil && itemField(params.weapon, 'recoil', false) ? -2 : 0"
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: damage
+        kind: roll
+        when: "steps.roll.band == 'success' && countOf(itemField(params.weapon, 'damage', 0d6)) > 0"
+        tags: [damage]
+        parts:
+          - dice: "itemField(params.weapon, 'damage', 1d6)"
+          - value: steps.roll.total - 8
+          - value: "params.burst == '3' ? 1 : 0"
+          - dice: "params.burst == '4' ? 1d6 : params.burst == '10' ? 2d6 : params.burst == '20' ? 3d6 : params.burst == '100' ? 4d6 : 0d6"
+      - id: result
+        kind: outcome
+        result: "steps.roll.band == 'success' ? 'hit' : 'miss'"
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          damage: 'has(steps.damage) ? steps.damage.total : 0'
+
+  # A characteristic check (Skills, Skill Checks): 2d6 + the characteristic DM + the difficulty.
+  - id: characteristic-check
+    tags: [check]
+    params:
+      characteristic: { type: enum, values: [str, dex, end, int, edu, soc], default: str }
+      difficulty:
+        type: enum
+        values: [simple, easy, routine, average, difficult, very-difficult, formidable]
+        default: average
+      bonus: { type: integer, default: 0 }
+    results: [success, failure]
+    steps:
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + params.characteristic + '.dm'"
+          - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+
+  # A skill check (Skills, Skill Checks): 2d6 + the skill level + a characteristic DM + the
+  # difficulty. A specialization of a cascade the character holds another specialization of is
+  # at level 0; a skill not held at all is untrained (-3, less Jack of All Trades).
+  - id: skill-check
+    tags: [check]
+    params:
+      skill: { type: id, of: skill }
+      characteristic: { type: enum, values: [str, dex, end, int, edu, soc], default: int }
+      difficulty:
+        type: enum
+        values: [simple, easy, routine, average, difficult, very-difficult, formidable]
+        default: average
+      bonus: { type: integer, default: 0 }
+    results: [success, failure]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              owned: countCopies(copy.item == params.skill) > 0
+              level: maxCopies(copy.state.level, copy.item == params.skill)
+              groups: "itemField(params.skill, 'groups', [])"
+      - id: cascade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # A cascade skill itself is at 0 when one of its specializations is held.
+              cascade: >-
+                countCopies(copy.type == 'skill' && params.skill in itemField(copy.item, 'groups', [])) > 0
+                || (size(flags.groups) > 0 && countCopies(copy.type == 'skill'
+                  && flags.groups[0] in itemField(copy.item, 'groups', [])) > 0)
+                || (size(flags.groups) > 1 && countCopies(copy.type == 'skill'
+                  && flags.groups[1] in itemField(copy.item, 'groups', [])) > 0)
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + params.characteristic + '.dm'"
+          - value: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
+          - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+
+  # Initiative (Initiative): 2d6 + Dex DM when the combatants are unprepared, with an alien
+  # trait's modifier (fast or slow metabolism).
+  - id: roll-initiative
+    tags: [combat]
+    results: [rolled]
+    steps:
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: characteristics.dex.dm
+          - value: initiative.mod
+      - id: apply
+        kind: changes
+        changes:
+          - { type: set, field: initiative.current, value: steps.roll.total }
+      - id: result
+        kind: outcome
+        result: "'rolled'"
+        data:
+          initiative: steps.roll.total
+
+  # Damage (Damage, Armor): the damage less armor (laser armor against a laser; an Effect of 6+
+  # always deals at least 1). It goes to Endurance first, then to Strength or Dexterity (the
+  # player's choice), then to the other. (Once wounded, the SRD lets the player spread later
+  # damage freely: `first` picks where it starts.)
+  - id: take-damage
+    tags: [combat]
+    params:
+      amount: { type: integer, default: 1, min: 0 }
+      effect: { type: integer, default: 0 }
+      laser: { type: boolean, default: false }
+      armor: { type: integer, optional: true, min: 0 }
+      first: { type: enum, values: [end, str, dex], default: end }
+      then: { type: enum, values: [str, dex, end], default: str }
+    results: [damaged, resisted]
+    steps:
+      - id: armor
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              after: >-
+                max(params.effect >= 6 ? 1 : 0, params.amount - (has(params.armor) ? params.armor
+                  : params.laser ? combat.armorProtectionLaser : combat.armorProtection))
+              third: >-
+                filterList(['end', 'str', 'dex'], x != params.first && x != params.then)[0]
+      - id: spread
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              toFirst: "min(flags.after, fieldOf('characteristics.{characteristic}.score', params.first))"
+      - id: spread2
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              toThen: >-
+                params.then == params.first ? 0 : min(flags.after - flags.toFirst,
+                  fieldOf('characteristics.{characteristic}.score', params.then))
+      - id: spread3
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              toThird: >-
+                min(flags.after - flags.toFirst - flags.toThen,
+                  fieldOf('characteristics.{characteristic}.score', flags.third))
+      - id: damage
+        kind: changes
+        changes:
+          - type: adjust
+            field: { formula: "'characteristics.' + params.first + '.damage'" }
+            by: flags.toFirst
+            when: flags.toFirst > 0
+          - type: adjust
+            field: { formula: "'characteristics.' + params.then + '.damage'" }
+            by: flags.toThen
+            when: flags.toThen > 0
+          - type: adjust
+            field: { formula: "'characteristics.' + flags.third + '.damage'" }
+            by: flags.toThird
+            when: flags.toThird > 0
+      - id: result
+        kind: outcome
+        result: "flags.after > 0 ? 'damaged' : 'resisted'"
+        data:
+          taken: flags.after
+
+  # Healing (Injury and Recovery): restored points go to the damaged characteristic the player
+  # picks (natural healing, first aid, surgery and medical care give the amount).
+  - id: heal
+    tags: [combat]
+    params:
+      characteristic: { type: enum, values: [str, dex, end, int, edu, soc], default: end }
+      amount: { type: integer, default: 1, min: 0 }
+    results: [healed]
+    steps:
+      - id: heal
+        kind: changes
+        changes:
+          - type: adjust
+            field: { formula: "'characteristics.' + params.characteristic + '.damage'" }
+            by: "-min(params.amount, fieldOf('characteristics.{characteristic}.damage', params.characteristic))"
+      - id: result
+        kind: outcome
+        result: "'healed'"

@@ -1,0 +1,11 @@
+id: weapons.pike
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.piercing-weapons
+  damage: 4d6
+  range: extended-reach
+  thrown: false
+  damageType: P
+  cost: 40
+  technologyLevel: 1

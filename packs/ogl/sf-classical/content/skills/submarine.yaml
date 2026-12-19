@@ -1,0 +1,6 @@
+id: skills.submarine
+type: skill
+fields:
+  groups:
+    - skills.watercraft
+    - skills.vehicle

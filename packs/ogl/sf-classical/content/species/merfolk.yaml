@@ -1,0 +1,8 @@
+id: species.merfolk
+type: species
+fields:
+  traits:
+    - alien-traits.amphibious
+    - alien-traits.aquatic
+    - alien-traits.natural-swimmer
+    - alien-traits.water-dependent

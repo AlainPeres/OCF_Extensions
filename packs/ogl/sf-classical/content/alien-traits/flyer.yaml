@@ -1,0 +1,4 @@
+id: alien-traits.flyer
+type: alienTrait
+fields:
+  skill: skills.athletics

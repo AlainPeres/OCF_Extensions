@@ -1,0 +1,11 @@
+id: weapons.blade
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.piercing-weapons
+  damage: 2d6
+  range: extended-reach
+  thrown: false
+  damageType: P
+  cost: 50
+  technologyLevel: 3

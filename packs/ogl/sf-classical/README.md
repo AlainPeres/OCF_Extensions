@@ -1,0 +1,41 @@
+# Classical SF SRD rules (OCF pack)
+
+The character rules of a classical science-fiction 2d6 game, as its OGL System Reference
+Document gives them (its rules, in `scripts/extensions/ogl-sf-classical/sources/rules/`). The
+trademarks the document reserves and those its section 15 notices name are their owners': this
+pack uses a generic name and claims no compatibility with them (`pack.yaml` and `LICENSE` hold
+the license and its section 15).
+
+- six characteristics on 2D6 (or the species' dice), their modifier (the score divided by three,
+  less 2: 0-2 −2 … 33+ +9);
+- 70 skills; a cascade skill (Gun Combat, Melee Combat, Gunnery, Animals, Sciences, Vehicle,
+  Aircraft, Watercraft) gains one of its specializations, and holding one makes the others of
+  the cascade level 0; untrained −3, less a level of Jack-of-All-Trades each;
+- checks: 2D6 + skill + characteristic DM + difficulty (Simple +6 to Formidable −6), 8+, the
+  Effect; an attack with a weapon (its skill, the difficulty its range category gives at each
+  range band, aiming, cover, movement, dodge, parry, stance, bursts) and its damage dice plus
+  the Effect; initiative; damage to Endurance then Strength or Dexterity, the armor (Reflec
+  against lasers, worn with other armor), an Effect of 6+ dealing at least 1; wounded, seriously
+  wounded, unconscious (two at 0), dead (three); healing;
+- Psionic Strength, tested with the referee's permission (2D6 less the terms served), learning
+  the five talents, their checks and costs, recovery, inhibitors;
+- creation, guided and random: species, characteristics, background skills (homeworld and
+  education), then careers one after another up to seven terms: qualification (−2 a previous
+  career) or the Drifter or the Draft (once), basic training, survival (or a mishap: the SRD's
+  optional rule, recommended), commission and advancement with the rank skills, Skills and
+  Training (two rolls in a career without ranks), aging and its crisis, injuries and their
+  crisis (the medical care added to the debt), reenlistment (a 12 must stay), mustering out
+  (Cash, three at most, and Material Benefits) and retirement pay;
+- 6 species and 33 alien traits (natural armor, initiative, a skill at 0, psionic and
+  anti-psionic applied); 39 weapons and 9 armors with their numbers.
+
+The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
+Markdown. The sources hold the tables of six careers (Athlete, Aerospace System Defense, Agent,
+Barbarian, Belter, Bureaucrat); the other eighteen, the Drifter among them, are on pages the
+sources don't have yet: the import takes them when they are added. Until then a failed
+qualification leads to the Draft (Aerospace System Defense) or ends the creation.
+
+Not yet modelled: the other eighteen careers; homeworld trade codes and law level (the player
+picks among the homeworld skills); medical bills paid by an employer, anagathics; connections
+and starting equipment; the alien traits' other effects, maturity and aging ages; vehicles,
+spacecraft, trade, worlds and encounters.

@@ -1,0 +1,4 @@
+id: psionic-talents.telekinesis
+type: psionicTalent
+fields:
+  learningDm: 2
