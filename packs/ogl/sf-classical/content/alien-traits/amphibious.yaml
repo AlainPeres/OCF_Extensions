@@ -1,2 +1,4 @@
 id: alien-traits.amphibious
 type: alienTrait
+fields:
+  landDexHalved: true

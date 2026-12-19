@@ -11,3 +11,5 @@ fields:
     - alien-traits.great-leaper
     - alien-traits.hive-mentality
   naturalArmor: 1
+  skills:
+    - skills.athletics

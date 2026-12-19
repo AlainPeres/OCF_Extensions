@@ -1,2 +1,5 @@
 id: alien-traits.great-leaper
 type: alienTrait
+fields:
+  skill: skills.athletics
+  leaper: true

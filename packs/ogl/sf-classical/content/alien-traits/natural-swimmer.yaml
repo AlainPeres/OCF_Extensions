@@ -1,2 +1,4 @@
 id: alien-traits.natural-swimmer
 type: alienTrait
+fields:
+  swimmingDm: 2

@@ -8,8 +8,9 @@
 //   tables of their own under a bold caption), with its checks, ranks and rank skills, skill
 //   tables, Cash and Material Benefits; the Draft's roll (The Draft) and the Drifter;
 // - content/species and content/alien-traits (On Alien Species): the human and the five sample
-//   species, their characteristic dice and traits; the traits, with the few numbers the pack
-//   applies (natural armor, initiative, a skill at 0, psionic or anti-psionic);
+//   species, their characteristic dice and traits; the traits, with the numbers the pack applies
+//   (TRAIT_EFFECTS: natural armor, initiative, a skill at 0, psionics, checks' and damage DMs,
+//   the Dexterity halved on land, the great leap);
 // - content/psionic-talents (Psionics): the five talents and their learning DMs;
 // - content/weapons and content/armor (Equipment): melee and ranged weapons, grenades, heavy
 //   weapons and armor with their numbers;
@@ -282,13 +283,20 @@ const traits = new Map();
     traits.set(id, { id, name: m[1], description: plain(m[2]) });
   }
 }
-// The few traits the pack applies: natural armor, initiative, a skill at level 0, psionics.
+// The traits the pack applies: natural armor, initiative, a skill at level 0, psionics, a DM to
+// some skills' checks, to swimming checks, to a natural weapon's damage, to initiative in extreme
+// cold, the Dexterity halved on land, the great leap.
 const TRAIT_EFFECTS = {
+  amphibious: { landDexHalved: true },
   armored: { naturalArmor: 1 },
+  'cold-blooded': { coldInitiative: -2 },
   'fast-metabolism': { initiative: 2 },
   'slow-metabolism': { initiative: -2 },
   flyer: { skill: 'skills.athletics' },
-  'natural-weapon': { skill: 'skills.natural-weapons' },
+  'great-leaper': { skill: 'skills.athletics', leaper: true },
+  'natural-pilot': { checkDm: 2, checkSkills: ['skills.piloting', 'skills.navigation'] },
+  'natural-swimmer': { swimmingDm: 2 },
+  'natural-weapon': { skill: 'skills.natural-weapons', naturalWeaponDamage: 1 },
   psionic: { psionic: true },
   'anti-psionic': { antiPsionic: true },
 };
@@ -764,7 +772,7 @@ for (const s of SPECIES) {
   const eff = s.traits.map((t) => TRAIT_EFFECTS[t] ?? {});
   const armorPts = eff.reduce((a, e) => a + (e.naturalArmor ?? 0), 0);
   const init = eff.reduce((a, e) => a + (e.initiative ?? 0), 0);
-  const sk = eff.filter((e) => e.skill).map((e) => e.skill);
+  const sk = [...new Set(eff.filter((e) => e.skill).map((e) => e.skill))];
   if (armorPts) fields.naturalArmor = armorPts;
   if (init) fields.initiativeMod = init;
   if (sk.length) fields.skills = sk;

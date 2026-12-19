@@ -1,2 +1,4 @@
 id: alien-traits.cold-blooded
 type: alienTrait
+fields:
+  coldInitiative: -2

@@ -139,6 +139,7 @@ fields.psi.drugDosesThisWeek.name: Psi-drug doses this week
 fields.psi.drugFeverRisk.name: Psi-drug fever risk
 fields.initiative.current.name: Initiative
 fields.state.unconscious.name: Unconscious
+fields.state.inWater.name: In water
 fields.state.dead.name: Dead
 fields.combat.aiming.name: Aiming
 fields.combat.armorProtection.name: Armour protection
@@ -214,6 +215,19 @@ actions.recover-psi.params.hours.name: Hours since last use
 actions.recover-psi.results.recovered.name: Recovered
 actions.roll-initiative.name: Roll Initiative
 actions.roll-initiative.results.rolled.name: Rolled
+actions.great-leap.name: Great Leap
+actions.great-leap.description: 'Great Leaper: an Athletics check (Dex) as a significant action; a success jumps four squares plus the Effect.'
+actions.great-leap.params.difficulty.name: Difficulty
+actions.great-leap.params.difficulty.values.simple.name: Simple (+6)
+actions.great-leap.params.difficulty.values.easy.name: Easy (+4)
+actions.great-leap.params.difficulty.values.routine.name: Routine (+2)
+actions.great-leap.params.difficulty.values.average.name: Average (+0)
+actions.great-leap.params.difficulty.values.difficult.name: Difficult (-2)
+actions.great-leap.params.difficulty.values.very-difficult.name: Very Difficult (-4)
+actions.great-leap.params.difficulty.values.formidable.name: Formidable (-6)
+actions.great-leap.params.bonus.name: Bonus
+actions.great-leap.results.success.name: Leapt
+actions.great-leap.results.failure.name: Failed
 actions.take-damage.name: Take Damage
 actions.take-damage.params.amount.name: Damage
 actions.take-damage.params.effect.name: Attack Effect
@@ -610,9 +624,18 @@ fields.psi.learnAttempts.name: 'Talent learning checks'
 fields.state.wounded.name: 'Wounded'
 fields.state.zeroed.name: 'Physical characteristics at 0'
 situational.targetDodgingInCover.name: 'Target dodges behind cover'
+situational.swimming.name: Swimming
+situational.extremeCold.name: Extreme cold, unprotected
 situational.zeroGravityRecoil.name: 'Zero gravity'
 tags.damage.name: 'Damage'
 types.alienTrait.fields.naturalArmor.name: 'Natural armor'
+types.alienTrait.fields.checkDm.name: Check DM
+types.alienTrait.fields.checkSkills.name: Skills with the check DM
+types.alienTrait.fields.swimmingDm.name: Swimming DM
+types.alienTrait.fields.naturalWeaponDamage.name: Natural weapon damage
+types.alienTrait.fields.coldInitiative.name: Initiative in extreme cold
+types.alienTrait.fields.landDexHalved.name: Dexterity halved on land
+types.alienTrait.fields.leaper.name: Great leap
 types.alienTrait.fields.initiative.name: 'Initiative'
 types.alienTrait.fields.skill.name: 'Skill at level 0'
 types.alienTrait.fields.psionic.name: 'Psionic'

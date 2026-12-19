@@ -65,6 +65,12 @@ situational:
     type: boolean
   - id: zeroGravityRecoil
     type: boolean
+  # Swimming (Natural Swimmer: +2 to the check); extreme cold without protection (Cold-Blooded:
+  # -2 to initiative).
+  - id: swimming
+    type: boolean
+  - id: extremeCold
+    type: boolean
 
 actions:
   # An attack with a weapon (Personal Combat, Attack): 2d6 + the weapon's skill + Str or Dex DM
@@ -173,6 +179,10 @@ actions:
           - value: steps.roll.total - 8
           - value: "params.burst == '3' ? 1 : 0"
           - dice: "params.burst == '4' ? 1d6 : params.burst == '10' ? 2d6 : params.burst == '20' ? 3d6 : params.burst == '100' ? 4d6 : 0d6"
+          # A natural weapon (Natural Weapon): +1 damage.
+          - value: >-
+              params.weapon == @weapons.unarmed-strike ? sumCopies(itemField(copy.item,
+              'naturalWeaponDamage', 0), copy.type == 'alienTrait') : 0
       - id: result
         kind: outcome
         result: "steps.roll.band == 'success' ? 'hit' : 'miss'"
@@ -270,6 +280,13 @@ actions:
               flags.expert == -99 ? flags.base
                 : flags.base > flags.expert ? flags.base + 1 : flags.expert
           - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
+          # Natural Pilot: +2 to its skills' checks; Natural Swimmer: +2 to a swimming check.
+          - value: >-
+              sumCopies(itemField(copy.item, 'checkDm', 0), copy.type == 'alienTrait' &&
+              params.skill in itemField(copy.item, 'checkSkills', []))
+          - value: >-
+              situational.swimming ? sumCopies(itemField(copy.item, 'swimmingDm', 0), copy.type ==
+              'alienTrait') : 0
           - value: check.dmPenalty
           - value: params.bonus
       - id: result
@@ -292,6 +309,9 @@ actions:
           - value: characteristics.dex.dm
           - value: initiative.mod
           - value: "drugs.active == 'combat' ? 4 : drugs.active == 'metabolic' ? 8 : 0"
+          - value: >-
+              situational.extremeCold ? sumCopies(itemField(copy.item, 'coldInitiative', 0),
+              copy.type == 'alienTrait') : 0
       - id: apply
         kind: changes
         changes:
@@ -301,6 +321,40 @@ actions:
         result: "'rolled'"
         data:
           initiative: steps.roll.total
+
+  # Great Leaper (Alien Species Trait Descriptions): a significant action, an Athletics check (Dex);
+  # a success jumps four squares plus the Effect.
+  - id: great-leap
+    tags: [combat]
+    available: "countCopies(copy.type == 'alienTrait' && itemField(copy.item, 'leaper', false)) > 0"
+    params:
+      difficulty:
+        type: enum
+        values: [simple, easy, routine, average, difficult, very-difficult, formidable]
+        default: average
+      bonus: { type: integer, default: 0 }
+    results: [success, failure]
+    steps:
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - value: characteristics.dex.dm
+          - value: >-
+              countCopies(copy.item == @skills.athletics) > 0 ? maxCopies(copy.state.level,
+              copy.item == @skills.athletics) : skill.untrainedDm
+          - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          squares: "steps.roll.band == 'success' ? 4 + steps.roll.total - 8 : 0"
 
   # Damage (Damage, Armor): the damage less armor (laser armor against a laser; an Effect of 6+
   # always deals at least 1). It goes to Endurance first, then to Strength or Dexterity (the

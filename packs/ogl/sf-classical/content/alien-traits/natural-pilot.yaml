@@ -1,2 +1,7 @@
 id: alien-traits.natural-pilot
 type: alienTrait
+fields:
+  checkDm: 2
+  checkSkills:
+    - skills.piloting
+    - skills.navigation

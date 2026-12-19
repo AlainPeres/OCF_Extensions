@@ -182,6 +182,8 @@ fields:
       (characteristics.str.score <= 0 ? 1 : 0) + (characteristics.dex.score <= 0 ? 1 : 0)
         + (characteristics.end.score <= 0 ? 1 : 0)
   state.unconscious: { type: boolean, formula: 'state.zeroed == 2' }
+  # In water (Amphibious: the Dexterity is halved on land).
+  state.inWater: { type: boolean, input: true, default: false }
   state.dead: { type: boolean, formula: 'state.zeroed >= 3' }
 
   # Money (Currency): credits, and debts (medical care, legal costs, anagathics).
@@ -252,7 +254,11 @@ contentTypes:
       - { target: initiative.mod, op: add, value: item.initiativeMod }
       - { target: psi.anti, op: set, value: item.antiPsionic }
 
-  # An alien trait (Alien Species Trait Descriptions), with the numbers the pack applies.
+  # An alien trait (Alien Species Trait Descriptions), with the numbers the pack applies: those the
+  # species sums (natural armor, initiative, a skill at 0, psionics), a DM to some skills' checks
+  # (Natural Pilot), to swimming checks (Natural Swimmer), to a natural weapon's damage (Natural
+  # Weapon), to initiative in extreme cold (Cold-Blooded), the Dexterity halved out of water
+  # (Amphibious) and the great leap (Great Leaper), which the actions read from the copies.
   alienTrait:
     copies: { perItem: 1 }
     fields:
@@ -261,6 +267,17 @@ contentTypes:
       skill: { type: id, of: skill }
       psionic: { type: boolean, default: false }
       antiPsionic: { type: boolean, default: false }
+      checkDm: { type: integer, default: 0 }
+      checkSkills: { type: list, of: skill, default: [] }
+      swimmingDm: { type: integer, default: 0 }
+      naturalWeaponDamage: { type: integer, default: 0 }
+      coldInitiative: { type: integer, default: 0 }
+      landDexHalved: { type: boolean, default: false }
+      leaper: { type: boolean, default: false }
+    effects:
+      - target: characteristics.dex.racial
+        op: add
+        value: 'item.landDexHalved && !state.inWater ? -ceil(characteristics.dex.base / 2) : 0'
 
   # A career (Careers, Career Tables). A check is a characteristic and a target (Int 8+); a
   # target of 0 is a check the career doesn't have (commission and advancement). The tables:
