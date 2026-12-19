@@ -1113,41 +1113,55 @@
           );
       }
 
-      // The casting class, the spells a day by level, the spells held by level, with their
-      // actions (prepare, unprepare, cast).
+      // Each spellcasting class: its caster level, DC and concentration, its spells a day by
+      // level, its spells by level, with their actions (prepare, unprepare, cast). A spell's class
+      // is its `caster` state, else the class whose choices picked it, else the casting class.
+      const CASTERS = ['bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'wizard'];
+      const LEVEL_FIELD = {
+        bard: 'levelBard',
+        cleric: 'levelCleric',
+        druid: 'levelDruid',
+        paladin: 'levelPaladin',
+        ranger: 'levelRanger',
+        sorcerer: 'levelWizard',
+        wizard: 'levelWizard',
+      };
       function renderSpells(v, f) {
-        const cls = f['casting.class']?.value;
-        const casting = cls && cls !== 'None';
-        $('casting').innerHTML = casting
-          ? `${esc(cls)} · caster level ${esc(f['casting.casterLevel']?.value)} · DC ${esc(f['casting.dcBase']?.value)} + level · concentration +${esc(f['casting.concentration']?.value)}${f['casting.failure']?.value !== '0' ? ` · arcane spell failure ${esc(f['casting.failure']?.value)}%` : ''}`
+        const n = (k) => Number(f[k]?.value ?? 0);
+        const casters = CASTERS.filter(
+          (c) => n(`casting.${c}.maxLevel`) >= 0 && n(`classes.${c}.level`) > 0,
+        );
+        const primary = String(f['casting.class']?.value ?? '').toLowerCase();
+        const failure = f['casting.failure']?.value;
+        $('casting').innerHTML = casters.length
+          ? `${casters.map(cap).join(', ')}${failure && failure !== '0' ? ` · arcane spell failure ${esc(failure)}%` : ''}`
           : 'No spellcasting class.';
         $('btnAddSpell').classList.toggle('hidden', !has(v, 'add-spell'));
-        const levels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(
-          (l) =>
-            Number(f[`spells.slots${l}.max`]?.value ?? 0) > 0 ||
-            Number(f[`spells.known${l}.max`]?.value ?? 0) > 0,
-        );
-        $('slots').innerHTML =
-          casting && levels.length
-            ? '<tr><th>Level</th><th class="num">A day</th><th class="num">Prepared</th><th class="num">Left</th></tr>' +
-              levels
-                .map(
-                  (l) =>
-                    `<tr><td>${l}</td><td class="num">${esc(f[`spells.slots${l}.max`]?.value)}</td><td class="num">${esc(f[`spells.slots${l}.prepared`]?.value)}</td><td class="num"><b>${l === 0 ? 'at will' : esc(f[`spells.slots${l}.left`]?.value)}</b></td></tr>`,
-                )
-                .join('')
-            : '';
-        const field =
-          {
-            Bard: 'levelBard',
-            Cleric: 'levelCleric',
-            Druid: 'levelDruid',
-            Paladin: 'levelPaladin',
-            Ranger: 'levelRanger',
-          }[cls] ?? 'levelWizard';
-        const spells = copiesOf(v, 'spell')
-          .map((c) => ({ c, level: item(c.item).fields[field] ?? -1 }))
-          .toSorted((a, b) => a.level - b.level || a.c.label.localeCompare(b.c.label));
+        $('btnAddSpell').onclick = () =>
+          casters.length > 1 ? openForm('add-spell') : run('add-spell');
+        $('slots').innerHTML = '';
+        const picks = (cls, re) =>
+          new Set(
+            (state.character.features ?? [])
+              .filter((x) => x.item === P(`classes.${cls}`))
+              .flatMap((x) =>
+                Object.entries(x.choices ?? {})
+                  .filter(([k]) => re.test(k))
+                  .flatMap(([, ps]) => ps.map((p) => p.option)),
+              ),
+          );
+        const picked = {
+          sorcerer: picks('sorcerer', /^spells-known-/),
+          bard: picks('bard', /^spells-known-/),
+          wizard: picks('wizard', /^spellbook/),
+        };
+        const classOf = (c) =>
+          stateOf(c, 'caster') ||
+          ['sorcerer', 'bard', 'wizard'].find(
+            (k) => n(`classes.${k}.level`) > 0 && picked[k].has(c.item),
+          ) ||
+          primary;
+        const all = copiesOf(v, 'spell').map((c) => ({ c, cls: classOf(c) }));
         // Metamagic feats held: the metamagic forms only then.
         const feats = new Set(
           copiesOf(v, 'feat')
@@ -1158,23 +1172,64 @@
               ),
             ),
         );
-        const byLevel = new Map();
-        for (const s of spells)
-          (byLevel.get(s.level) ?? byLevel.set(s.level, []).get(s.level)).push(s);
-        $('spellList').innerHTML = [...byLevel]
-          .map(
-            ([l, list]) =>
-              `<h3>Level ${l < 0 ? '—' : l}</h3><table>${list
-                .map(({ c }) => {
-                  const acts = actionsOf(v, c.id).map((a) => local(a.id));
-                  const p = stateOf(c, 'prepared') ?? 0;
-                  const cast = stateOf(c, 'cast') ?? 0;
-                  const meta = stateOf(c, 'metaPrepared') ?? 0;
-                  return `<tr><td><a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>${p ? ` <span class="muted">prepared ${p}${cast ? `, cast ${cast}` : ''}${meta ? ` (${meta} ${esc(stateOf(c, 'metamagic') ?? '')})` : ''}</span>` : ''}</td><td class="num">${acts.includes('prepare-spell') ? `<button class="small" data-spell="prepare-spell" data-entry="${esc(c.id)}">Prepare</button>${feats.size ? ` <button class="small" data-form="prepare-spell" data-entry="${esc(c.id)}">Metamagic…</button>` : ''}` : ''} ${acts.includes('unprepare-spell') ? `<button class="small" data-spell="unprepare-spell" data-entry="${esc(c.id)}">Unprepare</button>` : ''} ${acts.includes('cast-spell') ? `<button class="small primary" data-spell="cast-spell" data-entry="${esc(c.id)}">Cast</button>` : ''}${acts.includes('cast-spell') && feats.size ? ` <button class="small" data-form="cast-spell" data-entry="${esc(c.id)}">Metamagic…</button>` : ''}${acts.includes('cast-spontaneous') ? ` <button class="small" data-form="cast-spontaneous" data-entry="${esc(c.id)}">Spontaneous…</button>` : ''}${acts.includes('identify-spell') ? ` <button class="small" data-spell="identify-spell" data-entry="${esc(c.id)}">Identify</button>` : ''}</td></tr>`;
-                })
-                .join('')}</table>`,
-          )
-          .join('');
+        const row = (c, cls) => {
+          const acts = actionsOf(v, c.id).map((a) => local(a.id));
+          const p = stateOf(c, 'prepared') ?? 0;
+          const cast = stateOf(c, 'cast') ?? 0;
+          const meta = stateOf(c, 'metaPrepared') ?? 0;
+          // The classes that may hold it: those casting whose list has it.
+          const others = casters.filter((k) => (item(c.item).fields[LEVEL_FIELD[k]] ?? -1) >= 0);
+          const pick =
+            others.length > 1 || !others.includes(cls)
+              ? ` <select class="small" data-caster="${esc(c.id)}">${[...new Set([cls, ...others])].map((k) => `<option value="${k}"${k === cls ? ' selected' : ''}>${esc(k === 'none' ? '—' : cap(k))}</option>`).join('')}</select>`
+              : '';
+          return `<tr><td><a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>${pick}${p ? ` <span class="muted">prepared ${p}${cast ? `, cast ${cast}` : ''}${meta ? ` (${meta} ${esc(stateOf(c, 'metamagic') ?? '')})` : ''}</span>` : ''}</td><td class="num">${acts.includes('prepare-spell') ? `<button class="small" data-spell="prepare-spell" data-entry="${esc(c.id)}">Prepare</button>${feats.size ? ` <button class="small" data-form="prepare-spell" data-entry="${esc(c.id)}">Metamagic…</button>` : ''}` : ''} ${acts.includes('unprepare-spell') ? `<button class="small" data-spell="unprepare-spell" data-entry="${esc(c.id)}">Unprepare</button>` : ''} ${acts.includes('cast-spell') ? `<button class="small primary" data-spell="cast-spell" data-entry="${esc(c.id)}">Cast</button>` : ''}${acts.includes('cast-spell') && feats.size ? ` <button class="small" data-form="cast-spell" data-entry="${esc(c.id)}">Metamagic…</button>` : ''}${acts.includes('cast-spontaneous') ? ` <button class="small" data-form="cast-spontaneous" data-entry="${esc(c.id)}">Spontaneous…</button>` : ''}${acts.includes('identify-spell') ? ` <button class="small" data-spell="identify-spell" data-entry="${esc(c.id)}">Identify</button>` : ''}</td></tr>`;
+        };
+        const block = (cls) => {
+          const levels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(
+            (l) => n(`spells.${cls}.slots${l}.max`) > 0 || n(`spells.${cls}.known${l}.max`) > 0,
+          );
+          const prepares = ['cleric', 'druid', 'paladin', 'ranger', 'wizard'].includes(cls);
+          const slots = levels.length
+            ? `<table><tr><th>Level</th><th class="num">A day</th>${prepares ? '<th class="num">Prepared</th>' : '<th class="num">Known</th>'}<th class="num">Left</th></tr>${levels
+                .map(
+                  (l) =>
+                    `<tr><td>${l}</td><td class="num">${esc(f[`spells.${cls}.slots${l}.max`]?.value)}</td><td class="num">${esc(f[prepares ? `spells.${cls}.slots${l}.prepared` : `spells.${cls}.known${l}.max`]?.value)}</td><td class="num"><b>${l === 0 && !prepares ? 'at will' : esc(f[`spells.${cls}.slots${l}.left`]?.value)}</b></td></tr>`,
+                )
+                .join('')}</table>`
+            : '';
+          const field = LEVEL_FIELD[cls] ?? 'levelWizard';
+          const list = all
+            .filter((s) => s.cls === cls)
+            .map(({ c }) => ({ c, level: item(c.item).fields[field] ?? -1 }))
+            .toSorted((a, b) => a.level - b.level || a.c.label.localeCompare(b.c.label));
+          const byLevel = new Map();
+          for (const s of list)
+            (byLevel.get(s.level) ?? byLevel.set(s.level, []).get(s.level)).push(s);
+          const head = casters.includes(cls)
+            ? `${esc(cap(cls))} · caster level ${esc(f[`casting.${cls}.casterLevel`]?.value)} · DC ${esc(f[`casting.${cls}.dcBase`]?.value)} + level · concentration +${esc(f[`casting.${cls}.concentration`]?.value)}`
+            : `${esc(cls === 'none' ? 'No class' : cap(cls))} <span class="muted">(doesn't cast)</span>`;
+          return `<h3>${head}</h3>${slots}${[...byLevel]
+            .map(
+              ([l, ls]) =>
+                `<h4>Level ${l < 0 ? '—' : l}</h4><table>${ls.map(({ c }) => row(c, cls)).join('')}</table>`,
+            )
+            .join('')}`;
+        };
+        const shown = [
+          ...casters,
+          ...new Set(all.map((s) => s.cls).filter((k) => !casters.includes(k))),
+        ];
+        $('spellList').innerHTML = shown.map(block).join('');
+        $('spellList')
+          .querySelectorAll('[data-caster]')
+          .forEach(
+            (el) =>
+              (el.onchange = () =>
+                changes([
+                  { type: 'setState', entry: el.dataset.caster, key: 'caster', value: el.value },
+                ])),
+          );
         $('spellList')
           .querySelectorAll('[data-spell]')
           .forEach((b) => (b.onclick = () => run(b.dataset.spell, {}, b.dataset.entry)));
@@ -1817,7 +1872,6 @@
       $('btnHeal').onclick = () => run('heal', { amount: num('hAmount') ?? 0 });
       $('btnRest').onclick = () => run('rest');
       $('btnLevel').onclick = () => run('level-up');
-      $('btnAddSpell').onclick = () => run('add-spell');
       $('acqKind').onchange = fillAcquire;
       $('magKind').innerHTML = [
         'wondrous',

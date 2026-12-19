@@ -2744,64 +2744,78 @@ const CASTERS = {
   },
   wizard: { table: FULL, ability: 'int', field: 'levelWizard', prepares: true, arcane: true },
 };
-// rules/spell-slots.yaml: the casting class tracked (the highest-level one), its spells a day
-// by spell level (the table, a cleric's domain slot, the bonus spells of its ability; none while
-// the ability is below 10 + the spell level), the spells it has prepared or cast, those left.
+// rules/spell-slots.yaml: each casting class's spells a day by spell level (the table, a
+// cleric's domain slot and a specialist wizard's school slot, the bonus spells of its ability;
+// none while the ability is below 10 + the spell level), the spells it has prepared or cast,
+// those left, and a bard's or sorcerer's spells known. Every class has every level (0 where
+// its table has none), so the actions read them with fieldOf.
 const tableFormula = (table) => `[${table.map((r) => `[${r.join(', ')}]`).join(', ')}]`;
 const slotFields = {};
-for (let L = 0; L <= 9; L++) {
-  const base = Object.entries(CASTERS)
-    .map(
-      ([c, k]) =>
-        `casting.class == '${c}' ? [${k.table.map((r) => r[L]).join(', ')}][max(0, min(20, classes.${c}.level + casting.prestige) - 1)]`,
-    )
-    .join('\n  : ');
-  slotFields[`spells.base${L}`] = {
-    type: 'integer',
-    formula: `casting.class == 'none' ? -1\n  : ${base}\n  : -1`,
-  };
-  const bonus =
-    L === 0
-      ? '0'
-      : `(casting.mod >= ${L} ? floor((casting.mod - ${L}) / 4) + 1 : 0) + (casting.class == 'cleric' || (casting.class == 'wizard' && wizard.school != '') ? 1 : 0)`;
-  slotFields[`spells.slots${L}.max`] = {
-    type: 'integer',
-    formula: `spells.base${L} < 0 || casting.score < ${10 + L} ? 0 : spells.base${L} + ${bonus}`,
-  };
-  slotFields[`spells.slots${L}.used`] = { type: 'integer', input: true, default: 0, min: 0 };
-  // The spells prepared, and those prepared still to cast: each spell copy adds its own (the
-  // spell type's effects, magic.yaml).
-  slotFields[`spells.slots${L}.prepared`] = { type: 'integer', formula: 0 };
-  slotFields[`spells.slots${L}.preparedLeft`] = { type: 'integer', formula: 0 };
-  slotFields[`spells.slots${L}.left`] = {
-    type: 'integer',
-    formula: `casting.prepares ? spells.slots${L}.preparedLeft : max(0, spells.slots${L}.max - spells.slots${L}.used)`,
-  };
-  // The spells a spontaneous caster knows of the level (its choices' count).
-  const knownFormula = Object.entries(CASTERS)
-    .filter(([, k]) => k.known)
-    .map(
-      ([c, k]) =>
-        `casting.class == '${c}' ? max(0, [${k.known.map((r) => r[L]).join(', ')}][max(0, min(20, classes.${c}.level + casting.prestige) - 1)])`,
-    )
-    .join('\n  : ');
-  slotFields[`spells.known${L}.max`] = { type: 'integer', formula: `${knownFormula}\n  : 0` };
-  texts[`fields.spells.known${L}.max.name`] = `Level ${L} spells known`;
-  texts[`fields.spells.slots${L}.max.name`] = `Level ${L} spells a day`;
-  texts[`fields.spells.slots${L}.used.name`] = `Level ${L} spells cast (spontaneous)`;
-  texts[`fields.spells.slots${L}.prepared.name`] = `Level ${L} spells prepared`;
-  texts[`fields.spells.slots${L}.left.name`] = `Level ${L} spells left`;
+const slotConstraints = [];
+for (const [c, k] of Object.entries(CASTERS)) {
+  const C = c[0].toUpperCase() + c.slice(1);
+  texts[`fields.casting.${c}.casterLevel.name`] = `${C}: caster level`;
+  texts[`fields.casting.${c}.maxLevel.name`] = `${C}: highest spell level`;
+  texts[`fields.casting.${c}.concentration.name`] = `${C}: concentration`;
+  texts[`fields.casting.${c}.dcBase.name`] = `${C}: spell DC (+ spell level)`;
+  for (let L = 0; L <= 9; L++) {
+    const row = k.table.map((r) => r[L] ?? -1);
+    slotFields[`spells.${c}.base${L}`] = {
+      type: 'integer',
+      formula: row.every((x) => x < 0)
+        ? '-1'
+        : `casting.${c}.level < 1 ? -1 : [${row.join(', ')}][min(20, casting.${c}.level) - 1]`,
+    };
+    const extra =
+      L === 0
+        ? ''
+        : c === 'cleric'
+          ? ' + 1'
+          : c === 'wizard'
+            ? " + (wizard.school != '' ? 1 : 0)"
+            : '';
+    const bonus =
+      L === 0
+        ? ''
+        : ` + (casting.${c}.mod >= ${L} ? floor((casting.${c}.mod - ${L}) / 4) + 1 : 0)${extra}`;
+    slotFields[`spells.${c}.slots${L}.max`] = {
+      type: 'integer',
+      formula: `spells.${c}.base${L} < 0 || casting.${c}.score < ${10 + L} ? 0 : spells.${c}.base${L}${bonus}`,
+    };
+    slotFields[`spells.${c}.slots${L}.used`] = { type: 'integer', input: true, default: 0, min: 0 };
+    // The spells prepared, and those prepared still to cast: each spell copy of the class adds
+    // its own (the spell type's effects, magic.yaml).
+    slotFields[`spells.${c}.slots${L}.prepared`] = { type: 'integer', formula: 0 };
+    slotFields[`spells.${c}.slots${L}.preparedLeft`] = { type: 'integer', formula: 0 };
+    slotFields[`spells.${c}.slots${L}.left`] = {
+      type: 'integer',
+      formula: k.prepares
+        ? `spells.${c}.slots${L}.preparedLeft`
+        : `max(0, spells.${c}.slots${L}.max - spells.${c}.slots${L}.used)`,
+    };
+    // The spells a spontaneous caster knows of the level (its choices' count).
+    slotFields[`spells.${c}.known${L}.max`] = {
+      type: 'integer',
+      formula: k.known
+        ? `casting.${c}.level < 1 ? 0 : max(0, [${k.known.map((r) => r[L] ?? -1).join(', ')}][min(20, casting.${c}.level) - 1])`
+        : '0',
+    };
+    texts[`fields.spells.${c}.known${L}.max.name`] = `${C}: level ${L} spells known`;
+    texts[`fields.spells.${c}.slots${L}.max.name`] = `${C}: level ${L} spells a day`;
+    texts[`fields.spells.${c}.slots${L}.used.name`] = `${C}: level ${L} spells cast (spontaneous)`;
+    texts[`fields.spells.${c}.slots${L}.prepared.name`] = `${C}: level ${L} spells prepared`;
+    texts[`fields.spells.${c}.slots${L}.left.name`] = `${C}: level ${L} spells left`;
+    if (k.prepares && row.some((x) => x >= 0)) {
+      slotConstraints.push({
+        id: `spells-prepared-${c}-${L}`,
+        check: `spells.${c}.slots${L}.prepared <= spells.${c}.slots${L}.max`,
+      });
+      texts[`constraints.spells-prepared-${c}-${L}`] =
+        `No more ${c} level ${L} spells prepared than the spells a day allow.`;
+    }
+  }
 }
-const spellSlots = {
-  fields: slotFields,
-  constraints: Array.from({ length: 10 }, (_, L) => ({
-    id: `spells-prepared-${L}`,
-    check: `!casting.prepares || spells.slots${L}.prepared <= spells.slots${L}.max`,
-  })),
-};
-for (let L = 0; L <= 9; L++)
-  texts[`constraints.spells-prepared-${L}`] =
-    `No more level ${L} spells prepared than the spells a day allow.`;
+const spellSlots = { fields: slotFields, constraints: slotConstraints };
 
 // The spellcasters' choices: the spells a sorcerer and a bard know (a choice a spell level, its
 // count from the spells known table), a wizard's spellbook (every cantrip, 3 + Intelligence

@@ -516,15 +516,21 @@ actions:
           - { type: set, field: rage.active, value: false }
           - { type: set, field: performance.courage, value: false }
           - { type: set, field: smite.active, value: false }
-          - { type: set, field: spells.slots1.used, value: 0 }
-          - { type: set, field: spells.slots2.used, value: 0 }
-          - { type: set, field: spells.slots3.used, value: 0 }
-          - { type: set, field: spells.slots4.used, value: 0 }
-          - { type: set, field: spells.slots5.used, value: 0 }
-          - { type: set, field: spells.slots6.used, value: 0 }
-          - { type: set, field: spells.slots7.used, value: 0 }
-          - { type: set, field: spells.slots8.used, value: 0 }
-          - { type: set, field: spells.slots9.used, value: 0 }
+          - { type: set, field: spells.bard.slots1.used, value: 0 }
+          - { type: set, field: spells.bard.slots2.used, value: 0 }
+          - { type: set, field: spells.bard.slots3.used, value: 0 }
+          - { type: set, field: spells.bard.slots4.used, value: 0 }
+          - { type: set, field: spells.bard.slots5.used, value: 0 }
+          - { type: set, field: spells.bard.slots6.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots1.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots2.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots3.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots4.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots5.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots6.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots7.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots8.used, value: 0 }
+          - { type: set, field: spells.sorcerer.slots9.used, value: 0 }
           - type: setState
             copies: { type: spell }
             key: cast

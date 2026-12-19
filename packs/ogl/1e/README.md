@@ -47,7 +47,7 @@ the creatures:
 - 614 spells with their school and levels by class; the spells a day of the seven casting
   classes (with the bonus spells of the ability and the cleric's domain slot), the spells known of
   the sorcerer and bard, the wizard's spellbook; preparing and casting (save DC, caster level,
-  arcane spell failure), rest;
+  arcane spell failure), rest; each casting class with its own magic, as many as a character has;
 - 299 magic items with their slot, price and text, the common ones' numbers (ring of
   protection, cloak of resistance, amulet of natural armor, bracers of armor, belts and
   headbands, skill items), one item a body slot; masterwork and magic weapons and armor
@@ -72,7 +72,8 @@ the creatures:
   attacks; an intelligent item's spell powers;
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
-Not yet modelled: more than one casting class a character; the granted powers with no number;
+Not yet modelled: a spell held by two classes at once, a prestige class advancing two casting
+classes; the granted powers with no number;
 the familiar as a creature of its own; the creatures' abilities without numbers and their spells
 (their text only), the acquired and inherited templates, class levels added to a creature; a
 cursed item's or an artifact's effects; a universalist's opposition schools still picked; beyond

@@ -1,8 +1,9 @@
-# Magic (chapters 9 and 10): the `spell` type (its school, its level for each class), the
-# casting class tracked (the highest-level spellcasting class held: one a character), its caster
-# level, ability, save DCs and concentration; the spells a character has (known, in the
-# spellbook, prepared: copies of the spell), how many are prepared and cast today (state); the
-# spells a day and known are in spell-slots.yaml.
+# Magic (chapters 9 and 10): the `spell` type (its school, its level for each class), each
+# spellcasting class's magic (its caster level, ability, save DCs, concentration: a multiclass
+# character casts with each, chapter 3), the casting class tracked (the highest-level one, for
+# what reads one caster level); the spells a character has (known, in the spellbook, prepared:
+# copies of the spell, each of one class), how many are prepared and cast today (state); the
+# spells a day and known of each class are in spell-slots.yaml.
 # - cast-spell, on a spell: a prepared one (prepared casters) or a slot of its level
 #   (spontaneous casters); cantrips and orisons at will; the arcane spell failure of armor
 #   (a bard's light armor aside); its save DC and caster level.
@@ -46,168 +47,151 @@ contentTypes:
       metaCast: { type: integer, default: 0, min: 0 }
       metaLevels: { type: integer, default: 0, min: 0, max: 9 }
       metamagic: { type: string, default: '' }
+      # The class it is known, prepared or cast with ('': the class whose choices picked it, else
+      # the casting class tracked). add-spell and copy-spell set it; the sheet changes it.
+      caster: { type: string, default: '' }
     effects:
       - { target: spells.held, op: grant, value: { formula: item.id } }
-      - target: spells.slots0.prepared
+      - target:
+          {
+            formula: "fieldId('spells.cleric.slots{spellLevel}.prepared', max(0, min(9, item.levelCleric)))",
+          }
         op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 0"
-      - target: spells.slots0.prepared
+        value: '(self.prepared - self.metaPrepared) * 1'
+        when: "self.prepared > self.metaPrepared && item.levelCleric >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'cleric'"
+      - target:
+          {
+            formula: "fieldId('spells.cleric.slots{spellLevel}.prepared', max(0, min(9, item.levelCleric + self.metaLevels)))",
+          }
         op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 0"
-      - target: spells.slots0.preparedLeft
+        value: 'self.metaPrepared * 1'
+        when: "self.metaPrepared > 0 && item.levelCleric >= 0 && item.levelCleric + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'cleric'"
+      - target:
+          {
+            formula: "fieldId('spells.cleric.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelCleric)))",
+          }
         op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 0"
-      - target: spells.slots0.preparedLeft
+        value: 'max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))'
+        when: "self.prepared > self.metaPrepared && item.levelCleric >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'cleric'"
+      - target:
+          {
+            formula: "fieldId('spells.cleric.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelCleric + self.metaLevels)))",
+          }
         op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 0"
-      - target: spells.slots1.prepared
+        value: 'max(0, self.metaPrepared - self.metaCast)'
+        when: "self.metaPrepared > 0 && item.levelCleric >= 0 && item.levelCleric + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'cleric'"
+      - target:
+          {
+            formula: "fieldId('spells.druid.slots{spellLevel}.prepared', max(0, min(9, item.levelDruid)))",
+          }
         op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 1"
-      - target: spells.slots1.prepared
+        value: '(self.prepared - self.metaPrepared) * 1'
+        when: "self.prepared > self.metaPrepared && item.levelDruid >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'druid'"
+      - target:
+          {
+            formula: "fieldId('spells.druid.slots{spellLevel}.prepared', max(0, min(9, item.levelDruid + self.metaLevels)))",
+          }
         op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 1"
-      - target: spells.slots1.preparedLeft
+        value: 'self.metaPrepared * 1'
+        when: "self.metaPrepared > 0 && item.levelDruid >= 0 && item.levelDruid + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'druid'"
+      - target:
+          {
+            formula: "fieldId('spells.druid.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelDruid)))",
+          }
         op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 1"
-      - target: spells.slots1.preparedLeft
+        value: 'max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))'
+        when: "self.prepared > self.metaPrepared && item.levelDruid >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'druid'"
+      - target:
+          {
+            formula: "fieldId('spells.druid.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelDruid + self.metaLevels)))",
+          }
         op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 1"
-      - target: spells.slots2.prepared
+        value: 'max(0, self.metaPrepared - self.metaCast)'
+        when: "self.metaPrepared > 0 && item.levelDruid >= 0 && item.levelDruid + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'druid'"
+      - target:
+          {
+            formula: "fieldId('spells.paladin.slots{spellLevel}.prepared', max(0, min(9, item.levelPaladin)))",
+          }
         op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 2"
-      - target: spells.slots2.prepared
+        value: '(self.prepared - self.metaPrepared) * 1'
+        when: "self.prepared > self.metaPrepared && item.levelPaladin >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'paladin'"
+      - target:
+          {
+            formula: "fieldId('spells.paladin.slots{spellLevel}.prepared', max(0, min(9, item.levelPaladin + self.metaLevels)))",
+          }
         op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 2"
-      - target: spells.slots2.preparedLeft
+        value: 'self.metaPrepared * 1'
+        when: "self.metaPrepared > 0 && item.levelPaladin >= 0 && item.levelPaladin + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'paladin'"
+      - target:
+          {
+            formula: "fieldId('spells.paladin.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelPaladin)))",
+          }
         op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 2"
-      - target: spells.slots2.preparedLeft
+        value: 'max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))'
+        when: "self.prepared > self.metaPrepared && item.levelPaladin >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'paladin'"
+      - target:
+          {
+            formula: "fieldId('spells.paladin.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelPaladin + self.metaLevels)))",
+          }
         op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 2"
-      - target: spells.slots3.prepared
+        value: 'max(0, self.metaPrepared - self.metaCast)'
+        when: "self.metaPrepared > 0 && item.levelPaladin >= 0 && item.levelPaladin + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'paladin'"
+      - target:
+          {
+            formula: "fieldId('spells.ranger.slots{spellLevel}.prepared', max(0, min(9, item.levelRanger)))",
+          }
         op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 3"
-      - target: spells.slots3.prepared
+        value: '(self.prepared - self.metaPrepared) * 1'
+        when: "self.prepared > self.metaPrepared && item.levelRanger >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'ranger'"
+      - target:
+          {
+            formula: "fieldId('spells.ranger.slots{spellLevel}.prepared', max(0, min(9, item.levelRanger + self.metaLevels)))",
+          }
         op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 3"
-      - target: spells.slots3.preparedLeft
+        value: 'self.metaPrepared * 1'
+        when: "self.metaPrepared > 0 && item.levelRanger >= 0 && item.levelRanger + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'ranger'"
+      - target:
+          {
+            formula: "fieldId('spells.ranger.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelRanger)))",
+          }
         op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 3"
-      - target: spells.slots3.preparedLeft
+        value: 'max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))'
+        when: "self.prepared > self.metaPrepared && item.levelRanger >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'ranger'"
+      - target:
+          {
+            formula: "fieldId('spells.ranger.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelRanger + self.metaLevels)))",
+          }
         op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 3"
-      - target: spells.slots4.prepared
+        value: 'max(0, self.metaPrepared - self.metaCast)'
+        when: "self.metaPrepared > 0 && item.levelRanger >= 0 && item.levelRanger + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'ranger'"
+      - target:
+          {
+            formula: "fieldId('spells.wizard.slots{spellLevel}.prepared', max(0, min(9, item.levelWizard)))",
+          }
         op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 4"
-      - target: spells.slots4.prepared
+        value: '(self.prepared - self.metaPrepared) * (item.school in wizard.opposition ? 2 : 1)'
+        when: "self.prepared > self.metaPrepared && item.levelWizard >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'wizard'"
+      - target:
+          {
+            formula: "fieldId('spells.wizard.slots{spellLevel}.prepared', max(0, min(9, item.levelWizard + self.metaLevels)))",
+          }
         op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 4"
-      - target: spells.slots4.preparedLeft
+        value: 'self.metaPrepared * (item.school in wizard.opposition ? 2 : 1)'
+        when: "self.metaPrepared > 0 && item.levelWizard >= 0 && item.levelWizard + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'wizard'"
+      - target:
+          {
+            formula: "fieldId('spells.wizard.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelWizard)))",
+          }
         op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 4"
-      - target: spells.slots4.preparedLeft
+        value: 'max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))'
+        when: "self.prepared > self.metaPrepared && item.levelWizard >= 0 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'wizard'"
+      - target:
+          {
+            formula: "fieldId('spells.wizard.slots{spellLevel}.preparedLeft', max(0, min(9, item.levelWizard + self.metaLevels)))",
+          }
         op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 4"
-      - target: spells.slots5.prepared
-        op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 5"
-      - target: spells.slots5.prepared
-        op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 5"
-      - target: spells.slots5.preparedLeft
-        op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 5"
-      - target: spells.slots5.preparedLeft
-        op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 5"
-      - target: spells.slots6.prepared
-        op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 6"
-      - target: spells.slots6.prepared
-        op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 6"
-      - target: spells.slots6.preparedLeft
-        op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 6"
-      - target: spells.slots6.preparedLeft
-        op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 6"
-      - target: spells.slots7.prepared
-        op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 7"
-      - target: spells.slots7.prepared
-        op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 7"
-      - target: spells.slots7.preparedLeft
-        op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 7"
-      - target: spells.slots7.preparedLeft
-        op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 7"
-      - target: spells.slots8.prepared
-        op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 8"
-      - target: spells.slots8.prepared
-        op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 8"
-      - target: spells.slots8.preparedLeft
-        op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 8"
-      - target: spells.slots8.preparedLeft
-        op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 8"
-      - target: spells.slots9.prepared
-        op: add
-        value: "(self.prepared - self.metaPrepared) * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 9"
-      - target: spells.slots9.prepared
-        op: add
-        value: "self.metaPrepared * (casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1)"
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 9"
-      - target: spells.slots9.preparedLeft
-        op: add
-        value: max(0, (self.prepared - self.metaPrepared) - (self.cast - self.metaCast))
-        when: "casting.prepares && self.prepared > self.metaPrepared && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) == 9"
-      - target: spells.slots9.preparedLeft
-        op: add
-        value: max(0, self.metaPrepared - self.metaCast)
-        when: "casting.prepares && self.metaPrepared > 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) + self.metaLevels == 9"
+        value: 'max(0, self.metaPrepared - self.metaCast)'
+        when: "self.metaPrepared > 0 && item.levelWizard >= 0 && item.levelWizard + self.metaLevels <= 9 && (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'wizard'"
     actions:
       - use: cast-spell
       - use: prepare-spell
@@ -215,8 +199,82 @@ contentTypes:
       - use: cast-spontaneous
       - use: identify-spell
 
+families:
+  caster: [bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+  spellLevel: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
 fields:
   spells.held: { type: set, of: spell }
+  # The spells a sorcerer's or bard's choices picked (known), a wizard's (its spellbook).
+  spells.picked.sorcerer:
+    type: set
+    of: spell
+    formula: >-
+      picksOf('classes.sorcerer', 'spells-known-0') + picksOf('classes.sorcerer', 'spells-known-1') + picksOf('classes.sorcerer', 'spells-known-2') + picksOf('classes.sorcerer', 'spells-known-3') + picksOf('classes.sorcerer', 'spells-known-4') + picksOf('classes.sorcerer', 'spells-known-5') + picksOf('classes.sorcerer', 'spells-known-6') + picksOf('classes.sorcerer', 'spells-known-7') + picksOf('classes.sorcerer', 'spells-known-8') + picksOf('classes.sorcerer', 'spells-known-9')
+  spells.picked.bard:
+    type: set
+    of: spell
+    formula: >-
+      picksOf('classes.bard', 'spells-known-0') + picksOf('classes.bard', 'spells-known-1') + picksOf('classes.bard', 'spells-known-2') + picksOf('classes.bard', 'spells-known-3') + picksOf('classes.bard', 'spells-known-4') + picksOf('classes.bard', 'spells-known-5') + picksOf('classes.bard', 'spells-known-6')
+  spells.picked.wizard:
+    type: set
+    of: spell
+    formula: >-
+      picksOf('classes.wizard', 'spellbook-cantrips') + picksOf('classes.wizard', 'spellbook-first')
+        + picksOf('classes.wizard', 'spellbook-2') + picksOf('classes.wizard', 'spellbook-3') + picksOf('classes.wizard', 'spellbook-4') + picksOf('classes.wizard', 'spellbook-5') + picksOf('classes.wizard', 'spellbook-6') + picksOf('classes.wizard', 'spellbook-7') + picksOf('classes.wizard', 'spellbook-8') + picksOf('classes.wizard', 'spellbook-9') + picksOf('classes.wizard', 'spellbook-10') + picksOf('classes.wizard', 'spellbook-11') + picksOf('classes.wizard', 'spellbook-12') + picksOf('classes.wizard', 'spellbook-13') + picksOf('classes.wizard', 'spellbook-14') + picksOf('classes.wizard', 'spellbook-15') + picksOf('classes.wizard', 'spellbook-16') + picksOf('classes.wizard', 'spellbook-17') + picksOf('classes.wizard', 'spellbook-18') + picksOf('classes.wizard', 'spellbook-19') + picksOf('classes.wizard', 'spellbook-20')
+  # Each spellcasting class's magic: its level (the prestige levels go to the casting class
+  # tracked), whether it casts (a paladin and a ranger from 4th level), its ability, whether it
+  # prepares its spells, its caster level (a paladin's or ranger's less 3; less the negative
+  # levels), the highest spell level it casts now (−1 for none), concentration, save DC base,
+  # arcane spell failure (a bard casts freely in light armor).
+  'casting.{caster}.level':
+    type: integer
+    formula: "classes.{caster}.level + (casting.class == '{caster}' ? casting.prestige : 0)"
+  'casting.{caster}.active':
+    type: boolean
+    formula: "'{caster}' in ['paladin', 'ranger'] ? casting.{caster}.level >= 4 : casting.{caster}.level > 0"
+  'casting.{caster}.score':
+    type: integer
+    formula: >-
+      '{caster}' == 'wizard' ? abilities.int.score
+        : '{caster}' in ['cleric', 'druid', 'ranger'] ? abilities.wis.score : abilities.cha.score
+  'casting.{caster}.mod': { type: integer, formula: 'floor((casting.{caster}.score - 10) / 2)' }
+  'casting.{caster}.prepares':
+    type: boolean
+    formula: "'{caster}' in ['cleric', 'druid', 'paladin', 'ranger', 'wizard']"
+  'casting.{caster}.arcane':
+    { type: boolean, formula: "'{caster}' in ['bard', 'sorcerer', 'wizard']" }
+  'casting.{caster}.casterLevel':
+    type: integer
+    formula: >-
+      !casting.{caster}.active ? 0
+        : max(0, casting.{caster}.level - ('{caster}' in ['paladin', 'ranger'] ? 3 : 0) - negative.total)
+  'casting.{caster}.maxLevel':
+    type: integer
+    formula: >-
+      !casting.{caster}.active ? -1
+        : spells.{caster}.slots9.max > 0 ? 9 : spells.{caster}.slots8.max > 0 ? 8
+        : spells.{caster}.slots7.max > 0 ? 7 : spells.{caster}.slots6.max > 0 ? 6
+        : spells.{caster}.slots5.max > 0 ? 5 : spells.{caster}.slots4.max > 0 ? 4
+        : spells.{caster}.slots3.max > 0 ? 3 : spells.{caster}.slots2.max > 0 ? 2
+        : spells.{caster}.slots1.max > 0 ? 1
+        : spells.{caster}.slots0.max > 0 || '{caster}' in ['bard', 'sorcerer'] ? 0 : -1
+  'casting.{caster}.concentration':
+    type: integer
+    formula: '!casting.{caster}.active ? 0 : casting.{caster}.casterLevel + casting.{caster}.mod'
+  'casting.{caster}.dcBase':
+    type: integer
+    formula: '!casting.{caster}.active ? 0 : 10 + casting.{caster}.mod'
+  'casting.{caster}.failure':
+    type: integer
+    formula: >-
+      !casting.{caster}.arcane || ('{caster}' == 'bard' && armor.weight == 'light') ? 0
+        : max(0, armor.spellFailure)
+  # The classes that cast now.
+  casting.casters:
+    type: set
+    of: string
+    formula: "filterList(keysOf('caster'), fieldOf('casting.{caster}.active', x))"
   # The casting class: the highest-level one held (ties: in this order).
   casting.class:
     type: enum
@@ -232,7 +290,7 @@ fields:
         : classes.bard.level > 0 ? 'bard'
         : classes.paladin.level >= 4 && classes.paladin.level >= classes.ranger.level ? 'paladin'
         : classes.ranger.level >= 4 ? 'ranger' : 'none'
-  # The spell level field of its list, its ability, whether it prepares its spells.
+  # The casting class tracked's magic, for what reads one (feats, items, the sheet).
   casting.field:
     type: string
     formula: >-
@@ -241,41 +299,28 @@ fields:
         : casting.class == 'ranger' ? 'levelRanger' : 'levelWizard'
   casting.score:
     type: integer
-    formula: >-
-      casting.class == 'wizard' ? abilities.int.score
-        : casting.class in ['cleric', 'druid', 'ranger'] ? abilities.wis.score
-        : casting.class == 'none' ? 0 : abilities.cha.score
+    formula: "casting.class == 'none' ? 0 : fieldOf('casting.{caster}.score', casting.class)"
   casting.mod: { type: integer, formula: 'floor((casting.score - 10) / 2)' }
   casting.prepares:
-    {
-      type: boolean,
-      formula: "casting.class in ['cleric', 'druid', 'paladin', 'ranger', 'wizard']",
-    }
-  casting.arcane: { type: boolean, formula: "casting.class in ['bard', 'sorcerer', 'wizard']" }
+    type: boolean
+    formula: "casting.class != 'none' && fieldOf('casting.{caster}.prepares', casting.class)"
+  casting.arcane:
+    type: boolean
+    formula: "casting.class != 'none' && fieldOf('casting.{caster}.arcane', casting.class)"
   # The spellcasting levels prestige classes add ("+1 level of existing class").
   casting.prestige: { type: integer, formula: 0 }
-  # Caster level: the class level (with the prestige levels), a paladin's or ranger's less 3.
   casting.casterLevel:
     type: integer
-    formula: >-
-      casting.prestige + (casting.class == 'bard' ? classes.bard.level : casting.class == 'cleric' ? classes.cleric.level
-        : casting.class == 'druid' ? classes.druid.level : casting.class == 'sorcerer' ? classes.sorcerer.level
-        : casting.class == 'wizard' ? classes.wizard.level
-        : casting.class == 'paladin' ? classes.paladin.level - 3
-        : casting.class == 'ranger' ? classes.ranger.level - 3 : 0)
-  # The highest spell level it can cast now (its slots), −1 for none.
+    formula: "casting.class == 'none' ? 0 : fieldOf('casting.{caster}.casterLevel', casting.class)"
   casting.maxLevel:
     type: integer
-    formula: >-
-      spells.slots9.max > 0 ? 9 : spells.slots8.max > 0 ? 8 : spells.slots7.max > 0 ? 7
-        : spells.slots6.max > 0 ? 6 : spells.slots5.max > 0 ? 5 : spells.slots4.max > 0 ? 4
-        : spells.slots3.max > 0 ? 3 : spells.slots2.max > 0 ? 2 : spells.slots1.max > 0 ? 1
-        : spells.slots0.max > 0 || casting.class in ['bard', 'sorcerer'] && casting.casterLevel > 0
-          ? 0 : -1
+    formula: "casting.class == 'none' ? -1 : fieldOf('casting.{caster}.maxLevel', casting.class)"
   casting.concentration:
-    { type: integer, formula: "casting.class == 'none' ? 0 : casting.casterLevel + casting.mod" }
-  # A spell's save DC: 10 + its level + the ability modifier (cast-spell adds the level).
-  casting.dcBase: { type: integer, formula: "casting.class == 'none' ? 0 : 10 + casting.mod" }
+    type: integer
+    formula: "casting.class == 'none' ? 0 : fieldOf('casting.{caster}.concentration', casting.class)"
+  casting.dcBase:
+    type: integer
+    formula: "casting.class == 'none' ? 0 : fieldOf('casting.{caster}.dcBase', casting.class)"
   # A specialist wizard's school (its arcane school, not universalist) and its two opposition
   # schools: an extra spell a day of each level it casts, for a spell of the school; a spell of
   # an opposition school takes two slots to prepare.
@@ -305,12 +350,9 @@ fields:
           || (x == 'illusion' && @options.school-illusion in picksOf('classes.wizard', 'opposition-schools'))
           || (x == 'necromancy' && @options.school-necromancy in picksOf('classes.wizard', 'opposition-schools'))
           || (x == 'transmutation' && @options.school-transmutation in picksOf('classes.wizard', 'opposition-schools')))
-  # The arcane spell failure of the armor and shield worn (a bard casts freely in light armor).
   casting.failure:
     type: integer
-    formula: >-
-      !casting.arcane || (casting.class == 'bard' && armor.weight == 'light') ? 0
-        : max(0, armor.spellFailure)
+    formula: "casting.class == 'none' ? 0 : fieldOf('casting.{caster}.failure', casting.class)"
 
 resultBands:
   failure:
@@ -321,8 +363,8 @@ actions:
   - id: cast-spell
     tags: [magic]
     available: >-
-      casting.class != 'none' && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) >= 0
-        && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) <= casting.maxLevel
+      (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) != 'none' && [item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))] >= 0
+        && [item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))] <= fieldOf('casting.{caster}.maxLevel', (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))
     params:
       # Metamagic feats held (chapter 5): the spell's slot goes up by their levels (Empower +2,
       # Enlarge +1, Extend +1, Heighten to the level chosen, Maximize +3, Quicken +4, Silent +1,
@@ -341,13 +383,30 @@ actions:
       prepared: { type: boolean, default: false }
     results: [cast, lost, not-prepared, no-slot, no-feat, too-high]
     steps:
+      # The spell's class and its magic.
+      - id: who
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cls: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class)"
+      - id: magic
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: "[item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), flags.cls)]"
+              prepares: "fieldOf('casting.{caster}.prepares', flags.cls)"
+              max: "fieldOf('casting.{caster}.maxLevel', flags.cls)"
+              armorFailure: "fieldOf('casting.{caster}.failure', flags.cls)"
+              dcBase: "fieldOf('casting.{caster}.dcBase', flags.cls)"
+              casterLevel: "fieldOf('casting.{caster}.casterLevel', flags.cls)"
       - id: setup
         kind: branch
         cases:
           - when: true
             flags:
-              level: "(casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard)"
-              failure: 'casting.failure + (condition.deafened ? 20 : 0)'
+              failure: 'flags.armorFailure + (condition.deafened ? 20 : 0)'
               adjust: >-
                 (params.empower ? 2 : 0) + (params.enlarge ? 1 : 0) + (params.extend ? 1 : 0)
                   + (params.maximize ? 3 : 0) + (params.quicken ? 4 : 0) + (params.silent ? 1 : 0)
@@ -372,7 +431,7 @@ actions:
                   + (params.still ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent ? ' ' : '') + 'still' : '')
                   + (params.widen ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent || params.still ? ' ' : '') + 'widened' : '')
                   + (params.heighten > 0 ? (params.empower || params.enlarge || params.extend || params.maximize || params.quicken || params.silent || params.still || params.widen ? ' ' : '') + 'heightened+' + string(params.heighten) : '')
-              meta: casting.prepares && params.prepared
+              meta: flags.prepares && params.prepared
       - id: slot
         kind: branch
         cases:
@@ -381,19 +440,19 @@ actions:
               # The slot used: the spell's level, plus a spontaneous caster's metamagic.
               slot: >-
                 flags.meta ? flags.level + self.metaLevels
-                  : casting.prepares ? flags.level : flags.level + flags.adjust
+                  : flags.prepares ? flags.level : flags.level + flags.adjust
       - id: noFeat
         kind: outcome
-        when: '!casting.prepares && flags.missing'
+        when: '!flags.prepares && flags.missing'
         result: "'no-feat'"
       - id: tooHigh
         kind: outcome
-        when: '!casting.prepares && flags.adjust > 0 && flags.slot > casting.maxLevel'
+        when: '!flags.prepares && flags.adjust > 0 && flags.slot > flags.max'
         result: "'too-high'"
       - id: notPrepared
         kind: outcome
         when: >-
-          casting.prepares && flags.level > 0
+          flags.prepares && flags.level > 0
             && (flags.meta ? self.metaPrepared - self.metaCast < 1
               : (self.prepared - self.metaPrepared) - (self.cast - self.metaCast) < 1)
         result: "'not-prepared'"
@@ -403,14 +462,11 @@ actions:
           - when: true
             flags:
               slots: >-
-                flags.slot == 1 ? spells.slots1.left : flags.slot == 2 ? spells.slots2.left
-                  : flags.slot == 3 ? spells.slots3.left : flags.slot == 4 ? spells.slots4.left
-                  : flags.slot == 5 ? spells.slots5.left : flags.slot == 6 ? spells.slots6.left
-                  : flags.slot == 7 ? spells.slots7.left : flags.slot == 8 ? spells.slots8.left
-                  : flags.slot == 9 ? spells.slots9.left : 99
+                flags.slot >= 1 && flags.slot <= 9
+                  ? fieldOf('spells.{caster}.slots{spellLevel}.left', flags.cls, flags.slot) : 99
       - id: noSlot
         kind: outcome
-        when: '!casting.prepares && flags.slot > 0 && flags.slots < 1'
+        when: '!flags.prepares && flags.slot > 0 && flags.slots < 1'
         result: "'no-slot'"
       - id: spend
         kind: changes
@@ -419,66 +475,19 @@ actions:
             entry: self
             key: cast
             by: 1
-            when: casting.prepares && flags.level > 0
+            when: flags.prepares && flags.level > 0
           - type: adjustState
             entry: self
             key: metaCast
             by: 1
-            when: casting.prepares && flags.level > 0 && flags.meta
-          - {
-              type: adjust,
-              field: spells.slots1.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 1',
-            }
-          - {
-              type: adjust,
-              field: spells.slots2.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 2',
-            }
-          - {
-              type: adjust,
-              field: spells.slots3.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 3',
-            }
-          - {
-              type: adjust,
-              field: spells.slots4.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 4',
-            }
-          - {
-              type: adjust,
-              field: spells.slots5.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 5',
-            }
-          - {
-              type: adjust,
-              field: spells.slots6.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 6',
-            }
-          - {
-              type: adjust,
-              field: spells.slots7.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 7',
-            }
-          - {
-              type: adjust,
-              field: spells.slots8.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 8',
-            }
-          - {
-              type: adjust,
-              field: spells.slots9.used,
-              by: 1,
-              when: '!casting.prepares && flags.slot == 9',
-            }
+            when: flags.prepares && flags.level > 0 && flags.meta
+          - type: adjust
+            field:
+              {
+                formula: "fieldId('spells.{caster}.slots{spellLevel}.used', flags.cls, flags.slot)",
+              }
+            by: 1
+            when: '!flags.prepares && flags.slot >= 1 && flags.slot <= 9'
       - id: failure
         kind: roll
         when: flags.failure > 0
@@ -489,21 +498,25 @@ actions:
         kind: outcome
         result: "has(steps.failure) && steps.failure.band == 'lost' ? 'lost' : 'cast'"
         data:
+          caster: flags.cls
           level: flags.level
           slot: flags.slot
           # Its save DC: 10 + its level (heightened: the higher one) + the ability modifier, and
           # Spell Focus and Greater Spell Focus in its school (+1 each).
           dc: >-
-            casting.dcBase + flags.level + (flags.meta ? 0 : params.heighten)
+            flags.dcBase + flags.level + (flags.meta ? 0 : params.heighten)
               + countList(picksOf('feats.spell-focus', 'school'), x == item.school)
               + countList(picksOf('feats.greater-spell-focus', 'school'), x == item.school)
-          casterLevel: casting.casterLevel
+          casterLevel: flags.casterLevel
           metamagic: 'flags.meta ? self.metamagic : flags.names'
-          fullRound: '!casting.prepares && flags.adjust > 0 && !params.quicken'
+          fullRound: '!flags.prepares && flags.adjust > 0 && !params.quicken'
 
   - id: prepare-spell
     tags: [magic]
-    available: "casting.prepares && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) >= 0 && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) <= casting.maxLevel"
+    available: >-
+      (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) != 'none' && [item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))] >= 0
+        && [item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))] <= fieldOf('casting.{caster}.maxLevel', (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))
+        && fieldOf('casting.{caster}.prepares', (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))
     params:
       # Metamagic feats held (chapter 5): the spell's slot goes up by their levels (Empower +2,
       # Enlarge +1, Extend +1, Heighten to the level chosen, Maximize +3, Quicken +4, Silent +1,
@@ -520,12 +533,29 @@ actions:
       heighten: { type: integer, default: 0, min: 0, max: 9 }
     results: [prepared, no-slot, no-feat, too-high, other-metamagic]
     steps:
+      # The spell's class and its magic.
+      - id: who
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cls: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class)"
+      - id: magic
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: "[item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), flags.cls)]"
+              prepares: "fieldOf('casting.{caster}.prepares', flags.cls)"
+              max: "fieldOf('casting.{caster}.maxLevel', flags.cls)"
+              failure: "fieldOf('casting.{caster}.failure', flags.cls)"
+              dcBase: "fieldOf('casting.{caster}.dcBase', flags.cls)"
+              casterLevel: "fieldOf('casting.{caster}.casterLevel', flags.cls)"
       - id: setup
         kind: branch
         cases:
           - when: true
             flags:
-              level: "(casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard)"
               adjust: >-
                 (params.empower ? 2 : 0) + (params.enlarge ? 1 : 0) + (params.extend ? 1 : 0)
                   + (params.maximize ? 3 : 0) + (params.quicken ? 4 : 0) + (params.silent ? 1 : 0)
@@ -557,14 +587,14 @@ actions:
             flags:
               slot: flags.level + flags.adjust
               # A spell of an opposition school takes two slots.
-              cost: "casting.class == 'wizard' && item.school in wizard.opposition ? 2 : 1"
+              cost: "flags.cls == 'wizard' && item.school in wizard.opposition ? 2 : 1"
       - id: noFeat
         kind: outcome
         when: flags.missing
         result: "'no-feat'"
       - id: tooHigh
         kind: outcome
-        when: flags.slot > casting.maxLevel
+        when: flags.slot > flags.max
         result: "'too-high'"
       - id: other
         kind: outcome
@@ -576,16 +606,9 @@ actions:
           - when: true
             flags:
               room: >-
-                flags.slot == 0 ? spells.slots0.max - spells.slots0.prepared
-                  : flags.slot == 1 ? spells.slots1.max - spells.slots1.prepared
-                  : flags.slot == 2 ? spells.slots2.max - spells.slots2.prepared
-                  : flags.slot == 3 ? spells.slots3.max - spells.slots3.prepared
-                  : flags.slot == 4 ? spells.slots4.max - spells.slots4.prepared
-                  : flags.slot == 5 ? spells.slots5.max - spells.slots5.prepared
-                  : flags.slot == 6 ? spells.slots6.max - spells.slots6.prepared
-                  : flags.slot == 7 ? spells.slots7.max - spells.slots7.prepared
-                  : flags.slot == 8 ? spells.slots8.max - spells.slots8.prepared
-                  : spells.slots9.max - spells.slots9.prepared
+                flags.slot > 9 ? 0
+                  : fieldOf('spells.{caster}.slots{spellLevel}.max', flags.cls, flags.slot)
+                    - fieldOf('spells.{caster}.slots{spellLevel}.prepared', flags.cls, flags.slot)
       - id: full
         kind: outcome
         when: flags.room < flags.cost
@@ -612,7 +635,7 @@ actions:
       - id: result
         kind: outcome
         result: "'prepared'"
-        data: { slot: flags.slot, metamagic: flags.names }
+        data: { caster: flags.cls, slot: flags.slot, metamagic: flags.names }
 
   - id: unprepare-spell
     tags: [magic]
@@ -647,25 +670,38 @@ actions:
   - id: cast-spontaneous
     tags: [magic]
     available: >-
-      casting.class in ['cleric', 'druid'] && (casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard) > 0
+      (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) in ['cleric', 'druid']
+        && [item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), (self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class))] > 0
         && self.prepared - self.cast > 0
     params:
       kind: { type: enum, values: [cure, inflict], default: cure }
     results: [cast, lost]
     steps:
-      - id: setup
+      # The spell's class and its magic.
+      - id: who
         kind: branch
         cases:
           - when: true
             flags:
-              level: "(casting.class == 'bard' ? item.levelBard : casting.class == 'cleric' ? item.levelCleric : casting.class == 'druid' ? item.levelDruid : casting.class == 'paladin' ? item.levelPaladin : casting.class == 'ranger' ? item.levelRanger : item.levelWizard)"
+              cls: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class)"
+      - id: magic
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: "[item.levelBard, item.levelCleric, item.levelDruid, item.levelPaladin, item.levelRanger, item.levelWizard, item.levelWizard][indexOf(keysOf('caster'), flags.cls)]"
+              prepares: "fieldOf('casting.{caster}.prepares', flags.cls)"
+              max: "fieldOf('casting.{caster}.maxLevel', flags.cls)"
+              failure: "fieldOf('casting.{caster}.failure', flags.cls)"
+              dcBase: "fieldOf('casting.{caster}.dcBase', flags.cls)"
+              casterLevel: "fieldOf('casting.{caster}.casterLevel', flags.cls)"
       - id: pick
         kind: branch
         cases:
           - when: true
             flags:
               spell: >-
-                casting.class == 'druid'
+                flags.cls == 'druid'
                   ? (flags.level == 1 ? @spells.summon-nature-s-ally-i : flags.level == 2 ? @spells.summon-nature-s-ally-ii : flags.level == 3 ? @spells.summon-nature-s-ally-iii : flags.level == 4 ? @spells.summon-nature-s-ally-iv : flags.level == 5 ? @spells.summon-nature-s-ally-v : flags.level == 6 ? @spells.summon-nature-s-ally-vi : flags.level == 7 ? @spells.summon-nature-s-ally-vii : flags.level == 8 ? @spells.summon-nature-s-ally-viii : flags.level == 9 ? @spells.summon-nature-s-ally-ix : '')
                   : params.kind == 'inflict'
                     ? (flags.level == 1 ? @spells.inflict-light-wounds : flags.level == 2 ? @spells.inflict-moderate-wounds : flags.level == 3 ? @spells.inflict-serious-wounds : flags.level == 4 ? @spells.inflict-critical-wounds : flags.level == 5 ? @spells.inflict-light-wounds-mass : flags.level == 6 ? @spells.inflict-moderate-wounds-mass : flags.level == 7 ? @spells.inflict-serious-wounds-mass : flags.level == 8 ? @spells.inflict-critical-wounds-mass : flags.level == 9 ? @spells.inflict-critical-wounds-mass : '')
@@ -676,7 +712,7 @@ actions:
           - { type: adjustState, entry: self, key: cast, by: 1 }
       - id: failure
         kind: roll
-        when: casting.failure > 0
+        when: flags.failure > 0
         tags: [spell-failure]
         bands: failure
         parts: [{ dice: 1d100 }]
@@ -686,8 +722,8 @@ actions:
         data:
           spell: flags.spell
           level: flags.level
-          casterLevel: casting.casterLevel
-          dc: casting.dcBase + flags.level
+          casterLevel: flags.casterLevel
+          dc: flags.dcBase + flags.level
 
   # Identify a spell being cast (to counter it, chapter 9): Spellcraft against DC 15 + its level.
   - id: identify-spell
@@ -716,6 +752,12 @@ actions:
     tags: [magic, check]
     available: "casting.class != 'none'"
     params:
+      # The class whose magic it uses (primary: the casting class tracked; a class that doesn't
+      # cast reads it too).
+      caster:
+        type: enum
+        values: [primary, bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+        default: primary
       reason:
         type: enum
         values: [defensive, injured, grappled, entangled, vigorous, violent, wind, storm, other]
@@ -732,6 +774,9 @@ actions:
         cases:
           - when: true
             flags:
+              cls: >-
+                params.caster != 'primary' && fieldOf('casting.{caster}.active', params.caster)
+                  ? params.caster : casting.class
               dc: >-
                 params.reason == 'defensive' ? 15 + 2 * params.spellLevel
                   : params.reason == 'injured' ? 10 + params.damage + params.spellLevel
@@ -747,7 +792,7 @@ actions:
         bands: dc
         parts:
           - dice: 1d20
-          - field: "'casting.concentration'"
+          - field: "fieldId('casting.{caster}.concentration', flags.cls)"
           - value: 4
             when: >-
               params.reason in ['defensive', 'grappled']
@@ -763,6 +808,12 @@ actions:
     tags: [magic, check]
     available: "casting.class != 'none'"
     params:
+      # The class whose magic it uses (primary: the casting class tracked; a class that doesn't
+      # cast reads it too).
+      caster:
+        type: enum
+        values: [primary, bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+        default: primary
       sr: { type: integer, default: 15, min: 0 }
     results: [success, failure]
     steps:
@@ -770,14 +821,18 @@ actions:
         kind: branch
         cases:
           - when: true
-            flags: { dc: params.sr }
+            flags:
+              cls: >-
+                params.caster != 'primary' && fieldOf('casting.{caster}.active', params.caster)
+                  ? params.caster : casting.class
+              dc: params.sr
       - id: check
         kind: roll
         tags: [d20, caster-level]
         bands: dc
         parts:
           - dice: 1d20
-          - field: "'casting.casterLevel'"
+          - field: "fieldId('casting.{caster}.casterLevel', flags.cls)"
           - { value: 2, when: countCopies(copy.item == @feats.spell-penetration) > 0 }
           - { value: 2, when: countCopies(copy.item == @feats.greater-spell-penetration) > 0 }
       - id: result
@@ -791,6 +846,12 @@ actions:
     tags: [magic, check]
     available: "casting.class != 'none'"
     params:
+      # The class whose magic it uses (primary: the casting class tracked; a class that doesn't
+      # cast reads it too).
+      caster:
+        type: enum
+        values: [primary, bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+        default: primary
       targetCasterLevel: { type: integer, default: 1, min: 0 }
       greater: { type: boolean, default: false }
     results: [success, failure]
@@ -799,14 +860,18 @@ actions:
         kind: branch
         cases:
           - when: true
-            flags: { dc: 11 + params.targetCasterLevel }
+            flags:
+              cls: >-
+                params.caster != 'primary' && fieldOf('casting.{caster}.active', params.caster)
+                  ? params.caster : casting.class
+              dc: 11 + params.targetCasterLevel
       - id: check
         kind: roll
         tags: [d20, caster-level]
         bands: dc
         parts:
           - dice: 1d20
-          - value: 'min(casting.casterLevel, params.greater ? 20 : 10)'
+          - value: "min(fieldOf('casting.{caster}.casterLevel', flags.cls), params.greater ? 20 : 10)"
       - id: result
         kind: outcome
         result: steps.check.band
@@ -827,7 +892,7 @@ actions:
         options:
           content:
             type: spell
-            where: 'item.levelWizard >= 0 && item.levelWizard <= casting.maxLevel && !(item.id in spells.held)'
+            where: 'item.levelWizard >= 0 && item.levelWizard <= casting.wizard.maxLevel && !(item.id in spells.held)'
         recommend: options[0]
       - id: setup
         kind: branch
@@ -849,7 +914,7 @@ actions:
         kind: changes
         when: steps.check.result == 'success'
         changes:
-          - { type: addItem, entry: { item: steps.spell.picked } }
+          - { type: addItem, entry: { item: steps.spell.picked, state: { caster: "'wizard'" } } }
           - { type: adjust, field: money.gp, by: -flags.cost, when: params.pay }
       - id: result
         kind: outcome
@@ -859,14 +924,31 @@ actions:
   - id: add-spell
     tags: [magic]
     available: "casting.class != 'none'"
+    params:
+      # The class whose magic it uses (primary: the casting class tracked; a class that doesn't
+      # cast reads it too).
+      caster:
+        type: enum
+        values: [primary, bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+        default: primary
     results: [added]
     steps:
-      # What the query reads: the casting class, the highest level it casts, the spells held.
+      # What the query reads: the class, the highest level it casts, the spells held.
+      - id: who
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              class: >-
+                params.caster != 'primary' && fieldOf('casting.{caster}.active', params.caster)
+                  ? params.caster : casting.class
       - id: setup
         kind: branch
         cases:
           - when: true
-            flags: { class: casting.class, max: casting.maxLevel, held: spells.held }
+            flags:
+              max: "fieldOf('casting.{caster}.maxLevel', flags.class)"
+              held: spells.held
       - id: bard
         kind: choice
         when: "flags.class == 'bard'"
@@ -941,7 +1023,8 @@ actions:
         when: "flags.spell != ''"
         changes:
           - type: addItem
-            entry: { item: flags.spell }
+            entry: { item: flags.spell, state: { caster: flags.class } }
       - id: result
         kind: outcome
         result: "'added'"
+        data: { caster: flags.class }

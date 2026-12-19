@@ -157,10 +157,6 @@ effects:
   - { target: cmb.total, op: add, value: -negative.total, when: negative.total > 0 }
   - { target: cmd.total, op: add, value: -negative.total, when: negative.total > 0 }
   - { target: hp.max, op: add, value: -5 * negative.total, when: negative.total > 0 }
-  - target: casting.casterLevel
-    op: add
-    value: -negative.total
-    when: negative.total > 0
 
   # Damage reduction besides the classes'.
   - { target: dr.value, op: atLeast, value: dr.manual, when: dr.manual > 0 }

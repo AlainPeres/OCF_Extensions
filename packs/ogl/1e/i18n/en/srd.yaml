@@ -8640,66 +8640,422 @@ spells.zone-of-silence.name: Zone of Silence
 spells.zone-of-silence.description: '**School** illusion (glamer); **Level** bard 4; **Casting
   time** 1 round; **Components** V, S; **Range** personal; **Area** 5-ft.-radius emanation centered
   on you; **Duration** 1 hour/level (D)'
-fields.spells.known0.max.name: Level 0 spells known
-fields.spells.slots0.max.name: Level 0 spells a day
-fields.spells.slots0.used.name: Level 0 spells cast (spontaneous)
-fields.spells.slots0.prepared.name: Level 0 spells prepared
-fields.spells.slots0.left.name: Level 0 spells left
-fields.spells.known1.max.name: Level 1 spells known
-fields.spells.slots1.max.name: Level 1 spells a day
-fields.spells.slots1.used.name: Level 1 spells cast (spontaneous)
-fields.spells.slots1.prepared.name: Level 1 spells prepared
-fields.spells.slots1.left.name: Level 1 spells left
-fields.spells.known2.max.name: Level 2 spells known
-fields.spells.slots2.max.name: Level 2 spells a day
-fields.spells.slots2.used.name: Level 2 spells cast (spontaneous)
-fields.spells.slots2.prepared.name: Level 2 spells prepared
-fields.spells.slots2.left.name: Level 2 spells left
-fields.spells.known3.max.name: Level 3 spells known
-fields.spells.slots3.max.name: Level 3 spells a day
-fields.spells.slots3.used.name: Level 3 spells cast (spontaneous)
-fields.spells.slots3.prepared.name: Level 3 spells prepared
-fields.spells.slots3.left.name: Level 3 spells left
-fields.spells.known4.max.name: Level 4 spells known
-fields.spells.slots4.max.name: Level 4 spells a day
-fields.spells.slots4.used.name: Level 4 spells cast (spontaneous)
-fields.spells.slots4.prepared.name: Level 4 spells prepared
-fields.spells.slots4.left.name: Level 4 spells left
-fields.spells.known5.max.name: Level 5 spells known
-fields.spells.slots5.max.name: Level 5 spells a day
-fields.spells.slots5.used.name: Level 5 spells cast (spontaneous)
-fields.spells.slots5.prepared.name: Level 5 spells prepared
-fields.spells.slots5.left.name: Level 5 spells left
-fields.spells.known6.max.name: Level 6 spells known
-fields.spells.slots6.max.name: Level 6 spells a day
-fields.spells.slots6.used.name: Level 6 spells cast (spontaneous)
-fields.spells.slots6.prepared.name: Level 6 spells prepared
-fields.spells.slots6.left.name: Level 6 spells left
-fields.spells.known7.max.name: Level 7 spells known
-fields.spells.slots7.max.name: Level 7 spells a day
-fields.spells.slots7.used.name: Level 7 spells cast (spontaneous)
-fields.spells.slots7.prepared.name: Level 7 spells prepared
-fields.spells.slots7.left.name: Level 7 spells left
-fields.spells.known8.max.name: Level 8 spells known
-fields.spells.slots8.max.name: Level 8 spells a day
-fields.spells.slots8.used.name: Level 8 spells cast (spontaneous)
-fields.spells.slots8.prepared.name: Level 8 spells prepared
-fields.spells.slots8.left.name: Level 8 spells left
-fields.spells.known9.max.name: Level 9 spells known
-fields.spells.slots9.max.name: Level 9 spells a day
-fields.spells.slots9.used.name: Level 9 spells cast (spontaneous)
-fields.spells.slots9.prepared.name: Level 9 spells prepared
-fields.spells.slots9.left.name: Level 9 spells left
-constraints.spells-prepared-0: No more level 0 spells prepared than the spells a day allow.
-constraints.spells-prepared-1: No more level 1 spells prepared than the spells a day allow.
-constraints.spells-prepared-2: No more level 2 spells prepared than the spells a day allow.
-constraints.spells-prepared-3: No more level 3 spells prepared than the spells a day allow.
-constraints.spells-prepared-4: No more level 4 spells prepared than the spells a day allow.
-constraints.spells-prepared-5: No more level 5 spells prepared than the spells a day allow.
-constraints.spells-prepared-6: No more level 6 spells prepared than the spells a day allow.
-constraints.spells-prepared-7: No more level 7 spells prepared than the spells a day allow.
-constraints.spells-prepared-8: No more level 8 spells prepared than the spells a day allow.
-constraints.spells-prepared-9: No more level 9 spells prepared than the spells a day allow.
+fields.casting.bard.casterLevel.name: 'Bard: caster level'
+fields.casting.bard.maxLevel.name: 'Bard: highest spell level'
+fields.casting.bard.concentration.name: 'Bard: concentration'
+fields.casting.bard.dcBase.name: 'Bard: spell DC (+ spell level)'
+fields.spells.bard.known0.max.name: 'Bard: level 0 spells known'
+fields.spells.bard.slots0.max.name: 'Bard: level 0 spells a day'
+fields.spells.bard.slots0.used.name: 'Bard: level 0 spells cast (spontaneous)'
+fields.spells.bard.slots0.prepared.name: 'Bard: level 0 spells prepared'
+fields.spells.bard.slots0.left.name: 'Bard: level 0 spells left'
+fields.spells.bard.known1.max.name: 'Bard: level 1 spells known'
+fields.spells.bard.slots1.max.name: 'Bard: level 1 spells a day'
+fields.spells.bard.slots1.used.name: 'Bard: level 1 spells cast (spontaneous)'
+fields.spells.bard.slots1.prepared.name: 'Bard: level 1 spells prepared'
+fields.spells.bard.slots1.left.name: 'Bard: level 1 spells left'
+fields.spells.bard.known2.max.name: 'Bard: level 2 spells known'
+fields.spells.bard.slots2.max.name: 'Bard: level 2 spells a day'
+fields.spells.bard.slots2.used.name: 'Bard: level 2 spells cast (spontaneous)'
+fields.spells.bard.slots2.prepared.name: 'Bard: level 2 spells prepared'
+fields.spells.bard.slots2.left.name: 'Bard: level 2 spells left'
+fields.spells.bard.known3.max.name: 'Bard: level 3 spells known'
+fields.spells.bard.slots3.max.name: 'Bard: level 3 spells a day'
+fields.spells.bard.slots3.used.name: 'Bard: level 3 spells cast (spontaneous)'
+fields.spells.bard.slots3.prepared.name: 'Bard: level 3 spells prepared'
+fields.spells.bard.slots3.left.name: 'Bard: level 3 spells left'
+fields.spells.bard.known4.max.name: 'Bard: level 4 spells known'
+fields.spells.bard.slots4.max.name: 'Bard: level 4 spells a day'
+fields.spells.bard.slots4.used.name: 'Bard: level 4 spells cast (spontaneous)'
+fields.spells.bard.slots4.prepared.name: 'Bard: level 4 spells prepared'
+fields.spells.bard.slots4.left.name: 'Bard: level 4 spells left'
+fields.spells.bard.known5.max.name: 'Bard: level 5 spells known'
+fields.spells.bard.slots5.max.name: 'Bard: level 5 spells a day'
+fields.spells.bard.slots5.used.name: 'Bard: level 5 spells cast (spontaneous)'
+fields.spells.bard.slots5.prepared.name: 'Bard: level 5 spells prepared'
+fields.spells.bard.slots5.left.name: 'Bard: level 5 spells left'
+fields.spells.bard.known6.max.name: 'Bard: level 6 spells known'
+fields.spells.bard.slots6.max.name: 'Bard: level 6 spells a day'
+fields.spells.bard.slots6.used.name: 'Bard: level 6 spells cast (spontaneous)'
+fields.spells.bard.slots6.prepared.name: 'Bard: level 6 spells prepared'
+fields.spells.bard.slots6.left.name: 'Bard: level 6 spells left'
+fields.spells.bard.known7.max.name: 'Bard: level 7 spells known'
+fields.spells.bard.slots7.max.name: 'Bard: level 7 spells a day'
+fields.spells.bard.slots7.used.name: 'Bard: level 7 spells cast (spontaneous)'
+fields.spells.bard.slots7.prepared.name: 'Bard: level 7 spells prepared'
+fields.spells.bard.slots7.left.name: 'Bard: level 7 spells left'
+fields.spells.bard.known8.max.name: 'Bard: level 8 spells known'
+fields.spells.bard.slots8.max.name: 'Bard: level 8 spells a day'
+fields.spells.bard.slots8.used.name: 'Bard: level 8 spells cast (spontaneous)'
+fields.spells.bard.slots8.prepared.name: 'Bard: level 8 spells prepared'
+fields.spells.bard.slots8.left.name: 'Bard: level 8 spells left'
+fields.spells.bard.known9.max.name: 'Bard: level 9 spells known'
+fields.spells.bard.slots9.max.name: 'Bard: level 9 spells a day'
+fields.spells.bard.slots9.used.name: 'Bard: level 9 spells cast (spontaneous)'
+fields.spells.bard.slots9.prepared.name: 'Bard: level 9 spells prepared'
+fields.spells.bard.slots9.left.name: 'Bard: level 9 spells left'
+fields.casting.cleric.casterLevel.name: 'Cleric: caster level'
+fields.casting.cleric.maxLevel.name: 'Cleric: highest spell level'
+fields.casting.cleric.concentration.name: 'Cleric: concentration'
+fields.casting.cleric.dcBase.name: 'Cleric: spell DC (+ spell level)'
+fields.spells.cleric.known0.max.name: 'Cleric: level 0 spells known'
+fields.spells.cleric.slots0.max.name: 'Cleric: level 0 spells a day'
+fields.spells.cleric.slots0.used.name: 'Cleric: level 0 spells cast (spontaneous)'
+fields.spells.cleric.slots0.prepared.name: 'Cleric: level 0 spells prepared'
+fields.spells.cleric.slots0.left.name: 'Cleric: level 0 spells left'
+constraints.spells-prepared-cleric-0: No more cleric level 0 spells prepared than the spells a day allow.
+fields.spells.cleric.known1.max.name: 'Cleric: level 1 spells known'
+fields.spells.cleric.slots1.max.name: 'Cleric: level 1 spells a day'
+fields.spells.cleric.slots1.used.name: 'Cleric: level 1 spells cast (spontaneous)'
+fields.spells.cleric.slots1.prepared.name: 'Cleric: level 1 spells prepared'
+fields.spells.cleric.slots1.left.name: 'Cleric: level 1 spells left'
+constraints.spells-prepared-cleric-1: No more cleric level 1 spells prepared than the spells a day allow.
+fields.spells.cleric.known2.max.name: 'Cleric: level 2 spells known'
+fields.spells.cleric.slots2.max.name: 'Cleric: level 2 spells a day'
+fields.spells.cleric.slots2.used.name: 'Cleric: level 2 spells cast (spontaneous)'
+fields.spells.cleric.slots2.prepared.name: 'Cleric: level 2 spells prepared'
+fields.spells.cleric.slots2.left.name: 'Cleric: level 2 spells left'
+constraints.spells-prepared-cleric-2: No more cleric level 2 spells prepared than the spells a day allow.
+fields.spells.cleric.known3.max.name: 'Cleric: level 3 spells known'
+fields.spells.cleric.slots3.max.name: 'Cleric: level 3 spells a day'
+fields.spells.cleric.slots3.used.name: 'Cleric: level 3 spells cast (spontaneous)'
+fields.spells.cleric.slots3.prepared.name: 'Cleric: level 3 spells prepared'
+fields.spells.cleric.slots3.left.name: 'Cleric: level 3 spells left'
+constraints.spells-prepared-cleric-3: No more cleric level 3 spells prepared than the spells a day allow.
+fields.spells.cleric.known4.max.name: 'Cleric: level 4 spells known'
+fields.spells.cleric.slots4.max.name: 'Cleric: level 4 spells a day'
+fields.spells.cleric.slots4.used.name: 'Cleric: level 4 spells cast (spontaneous)'
+fields.spells.cleric.slots4.prepared.name: 'Cleric: level 4 spells prepared'
+fields.spells.cleric.slots4.left.name: 'Cleric: level 4 spells left'
+constraints.spells-prepared-cleric-4: No more cleric level 4 spells prepared than the spells a day allow.
+fields.spells.cleric.known5.max.name: 'Cleric: level 5 spells known'
+fields.spells.cleric.slots5.max.name: 'Cleric: level 5 spells a day'
+fields.spells.cleric.slots5.used.name: 'Cleric: level 5 spells cast (spontaneous)'
+fields.spells.cleric.slots5.prepared.name: 'Cleric: level 5 spells prepared'
+fields.spells.cleric.slots5.left.name: 'Cleric: level 5 spells left'
+constraints.spells-prepared-cleric-5: No more cleric level 5 spells prepared than the spells a day allow.
+fields.spells.cleric.known6.max.name: 'Cleric: level 6 spells known'
+fields.spells.cleric.slots6.max.name: 'Cleric: level 6 spells a day'
+fields.spells.cleric.slots6.used.name: 'Cleric: level 6 spells cast (spontaneous)'
+fields.spells.cleric.slots6.prepared.name: 'Cleric: level 6 spells prepared'
+fields.spells.cleric.slots6.left.name: 'Cleric: level 6 spells left'
+constraints.spells-prepared-cleric-6: No more cleric level 6 spells prepared than the spells a day allow.
+fields.spells.cleric.known7.max.name: 'Cleric: level 7 spells known'
+fields.spells.cleric.slots7.max.name: 'Cleric: level 7 spells a day'
+fields.spells.cleric.slots7.used.name: 'Cleric: level 7 spells cast (spontaneous)'
+fields.spells.cleric.slots7.prepared.name: 'Cleric: level 7 spells prepared'
+fields.spells.cleric.slots7.left.name: 'Cleric: level 7 spells left'
+constraints.spells-prepared-cleric-7: No more cleric level 7 spells prepared than the spells a day allow.
+fields.spells.cleric.known8.max.name: 'Cleric: level 8 spells known'
+fields.spells.cleric.slots8.max.name: 'Cleric: level 8 spells a day'
+fields.spells.cleric.slots8.used.name: 'Cleric: level 8 spells cast (spontaneous)'
+fields.spells.cleric.slots8.prepared.name: 'Cleric: level 8 spells prepared'
+fields.spells.cleric.slots8.left.name: 'Cleric: level 8 spells left'
+constraints.spells-prepared-cleric-8: No more cleric level 8 spells prepared than the spells a day allow.
+fields.spells.cleric.known9.max.name: 'Cleric: level 9 spells known'
+fields.spells.cleric.slots9.max.name: 'Cleric: level 9 spells a day'
+fields.spells.cleric.slots9.used.name: 'Cleric: level 9 spells cast (spontaneous)'
+fields.spells.cleric.slots9.prepared.name: 'Cleric: level 9 spells prepared'
+fields.spells.cleric.slots9.left.name: 'Cleric: level 9 spells left'
+constraints.spells-prepared-cleric-9: No more cleric level 9 spells prepared than the spells a day allow.
+fields.casting.druid.casterLevel.name: 'Druid: caster level'
+fields.casting.druid.maxLevel.name: 'Druid: highest spell level'
+fields.casting.druid.concentration.name: 'Druid: concentration'
+fields.casting.druid.dcBase.name: 'Druid: spell DC (+ spell level)'
+fields.spells.druid.known0.max.name: 'Druid: level 0 spells known'
+fields.spells.druid.slots0.max.name: 'Druid: level 0 spells a day'
+fields.spells.druid.slots0.used.name: 'Druid: level 0 spells cast (spontaneous)'
+fields.spells.druid.slots0.prepared.name: 'Druid: level 0 spells prepared'
+fields.spells.druid.slots0.left.name: 'Druid: level 0 spells left'
+constraints.spells-prepared-druid-0: No more druid level 0 spells prepared than the spells a day allow.
+fields.spells.druid.known1.max.name: 'Druid: level 1 spells known'
+fields.spells.druid.slots1.max.name: 'Druid: level 1 spells a day'
+fields.spells.druid.slots1.used.name: 'Druid: level 1 spells cast (spontaneous)'
+fields.spells.druid.slots1.prepared.name: 'Druid: level 1 spells prepared'
+fields.spells.druid.slots1.left.name: 'Druid: level 1 spells left'
+constraints.spells-prepared-druid-1: No more druid level 1 spells prepared than the spells a day allow.
+fields.spells.druid.known2.max.name: 'Druid: level 2 spells known'
+fields.spells.druid.slots2.max.name: 'Druid: level 2 spells a day'
+fields.spells.druid.slots2.used.name: 'Druid: level 2 spells cast (spontaneous)'
+fields.spells.druid.slots2.prepared.name: 'Druid: level 2 spells prepared'
+fields.spells.druid.slots2.left.name: 'Druid: level 2 spells left'
+constraints.spells-prepared-druid-2: No more druid level 2 spells prepared than the spells a day allow.
+fields.spells.druid.known3.max.name: 'Druid: level 3 spells known'
+fields.spells.druid.slots3.max.name: 'Druid: level 3 spells a day'
+fields.spells.druid.slots3.used.name: 'Druid: level 3 spells cast (spontaneous)'
+fields.spells.druid.slots3.prepared.name: 'Druid: level 3 spells prepared'
+fields.spells.druid.slots3.left.name: 'Druid: level 3 spells left'
+constraints.spells-prepared-druid-3: No more druid level 3 spells prepared than the spells a day allow.
+fields.spells.druid.known4.max.name: 'Druid: level 4 spells known'
+fields.spells.druid.slots4.max.name: 'Druid: level 4 spells a day'
+fields.spells.druid.slots4.used.name: 'Druid: level 4 spells cast (spontaneous)'
+fields.spells.druid.slots4.prepared.name: 'Druid: level 4 spells prepared'
+fields.spells.druid.slots4.left.name: 'Druid: level 4 spells left'
+constraints.spells-prepared-druid-4: No more druid level 4 spells prepared than the spells a day allow.
+fields.spells.druid.known5.max.name: 'Druid: level 5 spells known'
+fields.spells.druid.slots5.max.name: 'Druid: level 5 spells a day'
+fields.spells.druid.slots5.used.name: 'Druid: level 5 spells cast (spontaneous)'
+fields.spells.druid.slots5.prepared.name: 'Druid: level 5 spells prepared'
+fields.spells.druid.slots5.left.name: 'Druid: level 5 spells left'
+constraints.spells-prepared-druid-5: No more druid level 5 spells prepared than the spells a day allow.
+fields.spells.druid.known6.max.name: 'Druid: level 6 spells known'
+fields.spells.druid.slots6.max.name: 'Druid: level 6 spells a day'
+fields.spells.druid.slots6.used.name: 'Druid: level 6 spells cast (spontaneous)'
+fields.spells.druid.slots6.prepared.name: 'Druid: level 6 spells prepared'
+fields.spells.druid.slots6.left.name: 'Druid: level 6 spells left'
+constraints.spells-prepared-druid-6: No more druid level 6 spells prepared than the spells a day allow.
+fields.spells.druid.known7.max.name: 'Druid: level 7 spells known'
+fields.spells.druid.slots7.max.name: 'Druid: level 7 spells a day'
+fields.spells.druid.slots7.used.name: 'Druid: level 7 spells cast (spontaneous)'
+fields.spells.druid.slots7.prepared.name: 'Druid: level 7 spells prepared'
+fields.spells.druid.slots7.left.name: 'Druid: level 7 spells left'
+constraints.spells-prepared-druid-7: No more druid level 7 spells prepared than the spells a day allow.
+fields.spells.druid.known8.max.name: 'Druid: level 8 spells known'
+fields.spells.druid.slots8.max.name: 'Druid: level 8 spells a day'
+fields.spells.druid.slots8.used.name: 'Druid: level 8 spells cast (spontaneous)'
+fields.spells.druid.slots8.prepared.name: 'Druid: level 8 spells prepared'
+fields.spells.druid.slots8.left.name: 'Druid: level 8 spells left'
+constraints.spells-prepared-druid-8: No more druid level 8 spells prepared than the spells a day allow.
+fields.spells.druid.known9.max.name: 'Druid: level 9 spells known'
+fields.spells.druid.slots9.max.name: 'Druid: level 9 spells a day'
+fields.spells.druid.slots9.used.name: 'Druid: level 9 spells cast (spontaneous)'
+fields.spells.druid.slots9.prepared.name: 'Druid: level 9 spells prepared'
+fields.spells.druid.slots9.left.name: 'Druid: level 9 spells left'
+constraints.spells-prepared-druid-9: No more druid level 9 spells prepared than the spells a day allow.
+fields.casting.paladin.casterLevel.name: 'Paladin: caster level'
+fields.casting.paladin.maxLevel.name: 'Paladin: highest spell level'
+fields.casting.paladin.concentration.name: 'Paladin: concentration'
+fields.casting.paladin.dcBase.name: 'Paladin: spell DC (+ spell level)'
+fields.spells.paladin.known0.max.name: 'Paladin: level 0 spells known'
+fields.spells.paladin.slots0.max.name: 'Paladin: level 0 spells a day'
+fields.spells.paladin.slots0.used.name: 'Paladin: level 0 spells cast (spontaneous)'
+fields.spells.paladin.slots0.prepared.name: 'Paladin: level 0 spells prepared'
+fields.spells.paladin.slots0.left.name: 'Paladin: level 0 spells left'
+fields.spells.paladin.known1.max.name: 'Paladin: level 1 spells known'
+fields.spells.paladin.slots1.max.name: 'Paladin: level 1 spells a day'
+fields.spells.paladin.slots1.used.name: 'Paladin: level 1 spells cast (spontaneous)'
+fields.spells.paladin.slots1.prepared.name: 'Paladin: level 1 spells prepared'
+fields.spells.paladin.slots1.left.name: 'Paladin: level 1 spells left'
+constraints.spells-prepared-paladin-1: No more paladin level 1 spells prepared than the spells a day allow.
+fields.spells.paladin.known2.max.name: 'Paladin: level 2 spells known'
+fields.spells.paladin.slots2.max.name: 'Paladin: level 2 spells a day'
+fields.spells.paladin.slots2.used.name: 'Paladin: level 2 spells cast (spontaneous)'
+fields.spells.paladin.slots2.prepared.name: 'Paladin: level 2 spells prepared'
+fields.spells.paladin.slots2.left.name: 'Paladin: level 2 spells left'
+constraints.spells-prepared-paladin-2: No more paladin level 2 spells prepared than the spells a day allow.
+fields.spells.paladin.known3.max.name: 'Paladin: level 3 spells known'
+fields.spells.paladin.slots3.max.name: 'Paladin: level 3 spells a day'
+fields.spells.paladin.slots3.used.name: 'Paladin: level 3 spells cast (spontaneous)'
+fields.spells.paladin.slots3.prepared.name: 'Paladin: level 3 spells prepared'
+fields.spells.paladin.slots3.left.name: 'Paladin: level 3 spells left'
+constraints.spells-prepared-paladin-3: No more paladin level 3 spells prepared than the spells a day allow.
+fields.spells.paladin.known4.max.name: 'Paladin: level 4 spells known'
+fields.spells.paladin.slots4.max.name: 'Paladin: level 4 spells a day'
+fields.spells.paladin.slots4.used.name: 'Paladin: level 4 spells cast (spontaneous)'
+fields.spells.paladin.slots4.prepared.name: 'Paladin: level 4 spells prepared'
+fields.spells.paladin.slots4.left.name: 'Paladin: level 4 spells left'
+constraints.spells-prepared-paladin-4: No more paladin level 4 spells prepared than the spells a day allow.
+fields.spells.paladin.known5.max.name: 'Paladin: level 5 spells known'
+fields.spells.paladin.slots5.max.name: 'Paladin: level 5 spells a day'
+fields.spells.paladin.slots5.used.name: 'Paladin: level 5 spells cast (spontaneous)'
+fields.spells.paladin.slots5.prepared.name: 'Paladin: level 5 spells prepared'
+fields.spells.paladin.slots5.left.name: 'Paladin: level 5 spells left'
+fields.spells.paladin.known6.max.name: 'Paladin: level 6 spells known'
+fields.spells.paladin.slots6.max.name: 'Paladin: level 6 spells a day'
+fields.spells.paladin.slots6.used.name: 'Paladin: level 6 spells cast (spontaneous)'
+fields.spells.paladin.slots6.prepared.name: 'Paladin: level 6 spells prepared'
+fields.spells.paladin.slots6.left.name: 'Paladin: level 6 spells left'
+fields.spells.paladin.known7.max.name: 'Paladin: level 7 spells known'
+fields.spells.paladin.slots7.max.name: 'Paladin: level 7 spells a day'
+fields.spells.paladin.slots7.used.name: 'Paladin: level 7 spells cast (spontaneous)'
+fields.spells.paladin.slots7.prepared.name: 'Paladin: level 7 spells prepared'
+fields.spells.paladin.slots7.left.name: 'Paladin: level 7 spells left'
+fields.spells.paladin.known8.max.name: 'Paladin: level 8 spells known'
+fields.spells.paladin.slots8.max.name: 'Paladin: level 8 spells a day'
+fields.spells.paladin.slots8.used.name: 'Paladin: level 8 spells cast (spontaneous)'
+fields.spells.paladin.slots8.prepared.name: 'Paladin: level 8 spells prepared'
+fields.spells.paladin.slots8.left.name: 'Paladin: level 8 spells left'
+fields.spells.paladin.known9.max.name: 'Paladin: level 9 spells known'
+fields.spells.paladin.slots9.max.name: 'Paladin: level 9 spells a day'
+fields.spells.paladin.slots9.used.name: 'Paladin: level 9 spells cast (spontaneous)'
+fields.spells.paladin.slots9.prepared.name: 'Paladin: level 9 spells prepared'
+fields.spells.paladin.slots9.left.name: 'Paladin: level 9 spells left'
+fields.casting.ranger.casterLevel.name: 'Ranger: caster level'
+fields.casting.ranger.maxLevel.name: 'Ranger: highest spell level'
+fields.casting.ranger.concentration.name: 'Ranger: concentration'
+fields.casting.ranger.dcBase.name: 'Ranger: spell DC (+ spell level)'
+fields.spells.ranger.known0.max.name: 'Ranger: level 0 spells known'
+fields.spells.ranger.slots0.max.name: 'Ranger: level 0 spells a day'
+fields.spells.ranger.slots0.used.name: 'Ranger: level 0 spells cast (spontaneous)'
+fields.spells.ranger.slots0.prepared.name: 'Ranger: level 0 spells prepared'
+fields.spells.ranger.slots0.left.name: 'Ranger: level 0 spells left'
+fields.spells.ranger.known1.max.name: 'Ranger: level 1 spells known'
+fields.spells.ranger.slots1.max.name: 'Ranger: level 1 spells a day'
+fields.spells.ranger.slots1.used.name: 'Ranger: level 1 spells cast (spontaneous)'
+fields.spells.ranger.slots1.prepared.name: 'Ranger: level 1 spells prepared'
+fields.spells.ranger.slots1.left.name: 'Ranger: level 1 spells left'
+constraints.spells-prepared-ranger-1: No more ranger level 1 spells prepared than the spells a day allow.
+fields.spells.ranger.known2.max.name: 'Ranger: level 2 spells known'
+fields.spells.ranger.slots2.max.name: 'Ranger: level 2 spells a day'
+fields.spells.ranger.slots2.used.name: 'Ranger: level 2 spells cast (spontaneous)'
+fields.spells.ranger.slots2.prepared.name: 'Ranger: level 2 spells prepared'
+fields.spells.ranger.slots2.left.name: 'Ranger: level 2 spells left'
+constraints.spells-prepared-ranger-2: No more ranger level 2 spells prepared than the spells a day allow.
+fields.spells.ranger.known3.max.name: 'Ranger: level 3 spells known'
+fields.spells.ranger.slots3.max.name: 'Ranger: level 3 spells a day'
+fields.spells.ranger.slots3.used.name: 'Ranger: level 3 spells cast (spontaneous)'
+fields.spells.ranger.slots3.prepared.name: 'Ranger: level 3 spells prepared'
+fields.spells.ranger.slots3.left.name: 'Ranger: level 3 spells left'
+constraints.spells-prepared-ranger-3: No more ranger level 3 spells prepared than the spells a day allow.
+fields.spells.ranger.known4.max.name: 'Ranger: level 4 spells known'
+fields.spells.ranger.slots4.max.name: 'Ranger: level 4 spells a day'
+fields.spells.ranger.slots4.used.name: 'Ranger: level 4 spells cast (spontaneous)'
+fields.spells.ranger.slots4.prepared.name: 'Ranger: level 4 spells prepared'
+fields.spells.ranger.slots4.left.name: 'Ranger: level 4 spells left'
+constraints.spells-prepared-ranger-4: No more ranger level 4 spells prepared than the spells a day allow.
+fields.spells.ranger.known5.max.name: 'Ranger: level 5 spells known'
+fields.spells.ranger.slots5.max.name: 'Ranger: level 5 spells a day'
+fields.spells.ranger.slots5.used.name: 'Ranger: level 5 spells cast (spontaneous)'
+fields.spells.ranger.slots5.prepared.name: 'Ranger: level 5 spells prepared'
+fields.spells.ranger.slots5.left.name: 'Ranger: level 5 spells left'
+fields.spells.ranger.known6.max.name: 'Ranger: level 6 spells known'
+fields.spells.ranger.slots6.max.name: 'Ranger: level 6 spells a day'
+fields.spells.ranger.slots6.used.name: 'Ranger: level 6 spells cast (spontaneous)'
+fields.spells.ranger.slots6.prepared.name: 'Ranger: level 6 spells prepared'
+fields.spells.ranger.slots6.left.name: 'Ranger: level 6 spells left'
+fields.spells.ranger.known7.max.name: 'Ranger: level 7 spells known'
+fields.spells.ranger.slots7.max.name: 'Ranger: level 7 spells a day'
+fields.spells.ranger.slots7.used.name: 'Ranger: level 7 spells cast (spontaneous)'
+fields.spells.ranger.slots7.prepared.name: 'Ranger: level 7 spells prepared'
+fields.spells.ranger.slots7.left.name: 'Ranger: level 7 spells left'
+fields.spells.ranger.known8.max.name: 'Ranger: level 8 spells known'
+fields.spells.ranger.slots8.max.name: 'Ranger: level 8 spells a day'
+fields.spells.ranger.slots8.used.name: 'Ranger: level 8 spells cast (spontaneous)'
+fields.spells.ranger.slots8.prepared.name: 'Ranger: level 8 spells prepared'
+fields.spells.ranger.slots8.left.name: 'Ranger: level 8 spells left'
+fields.spells.ranger.known9.max.name: 'Ranger: level 9 spells known'
+fields.spells.ranger.slots9.max.name: 'Ranger: level 9 spells a day'
+fields.spells.ranger.slots9.used.name: 'Ranger: level 9 spells cast (spontaneous)'
+fields.spells.ranger.slots9.prepared.name: 'Ranger: level 9 spells prepared'
+fields.spells.ranger.slots9.left.name: 'Ranger: level 9 spells left'
+fields.casting.sorcerer.casterLevel.name: 'Sorcerer: caster level'
+fields.casting.sorcerer.maxLevel.name: 'Sorcerer: highest spell level'
+fields.casting.sorcerer.concentration.name: 'Sorcerer: concentration'
+fields.casting.sorcerer.dcBase.name: 'Sorcerer: spell DC (+ spell level)'
+fields.spells.sorcerer.known0.max.name: 'Sorcerer: level 0 spells known'
+fields.spells.sorcerer.slots0.max.name: 'Sorcerer: level 0 spells a day'
+fields.spells.sorcerer.slots0.used.name: 'Sorcerer: level 0 spells cast (spontaneous)'
+fields.spells.sorcerer.slots0.prepared.name: 'Sorcerer: level 0 spells prepared'
+fields.spells.sorcerer.slots0.left.name: 'Sorcerer: level 0 spells left'
+fields.spells.sorcerer.known1.max.name: 'Sorcerer: level 1 spells known'
+fields.spells.sorcerer.slots1.max.name: 'Sorcerer: level 1 spells a day'
+fields.spells.sorcerer.slots1.used.name: 'Sorcerer: level 1 spells cast (spontaneous)'
+fields.spells.sorcerer.slots1.prepared.name: 'Sorcerer: level 1 spells prepared'
+fields.spells.sorcerer.slots1.left.name: 'Sorcerer: level 1 spells left'
+fields.spells.sorcerer.known2.max.name: 'Sorcerer: level 2 spells known'
+fields.spells.sorcerer.slots2.max.name: 'Sorcerer: level 2 spells a day'
+fields.spells.sorcerer.slots2.used.name: 'Sorcerer: level 2 spells cast (spontaneous)'
+fields.spells.sorcerer.slots2.prepared.name: 'Sorcerer: level 2 spells prepared'
+fields.spells.sorcerer.slots2.left.name: 'Sorcerer: level 2 spells left'
+fields.spells.sorcerer.known3.max.name: 'Sorcerer: level 3 spells known'
+fields.spells.sorcerer.slots3.max.name: 'Sorcerer: level 3 spells a day'
+fields.spells.sorcerer.slots3.used.name: 'Sorcerer: level 3 spells cast (spontaneous)'
+fields.spells.sorcerer.slots3.prepared.name: 'Sorcerer: level 3 spells prepared'
+fields.spells.sorcerer.slots3.left.name: 'Sorcerer: level 3 spells left'
+fields.spells.sorcerer.known4.max.name: 'Sorcerer: level 4 spells known'
+fields.spells.sorcerer.slots4.max.name: 'Sorcerer: level 4 spells a day'
+fields.spells.sorcerer.slots4.used.name: 'Sorcerer: level 4 spells cast (spontaneous)'
+fields.spells.sorcerer.slots4.prepared.name: 'Sorcerer: level 4 spells prepared'
+fields.spells.sorcerer.slots4.left.name: 'Sorcerer: level 4 spells left'
+fields.spells.sorcerer.known5.max.name: 'Sorcerer: level 5 spells known'
+fields.spells.sorcerer.slots5.max.name: 'Sorcerer: level 5 spells a day'
+fields.spells.sorcerer.slots5.used.name: 'Sorcerer: level 5 spells cast (spontaneous)'
+fields.spells.sorcerer.slots5.prepared.name: 'Sorcerer: level 5 spells prepared'
+fields.spells.sorcerer.slots5.left.name: 'Sorcerer: level 5 spells left'
+fields.spells.sorcerer.known6.max.name: 'Sorcerer: level 6 spells known'
+fields.spells.sorcerer.slots6.max.name: 'Sorcerer: level 6 spells a day'
+fields.spells.sorcerer.slots6.used.name: 'Sorcerer: level 6 spells cast (spontaneous)'
+fields.spells.sorcerer.slots6.prepared.name: 'Sorcerer: level 6 spells prepared'
+fields.spells.sorcerer.slots6.left.name: 'Sorcerer: level 6 spells left'
+fields.spells.sorcerer.known7.max.name: 'Sorcerer: level 7 spells known'
+fields.spells.sorcerer.slots7.max.name: 'Sorcerer: level 7 spells a day'
+fields.spells.sorcerer.slots7.used.name: 'Sorcerer: level 7 spells cast (spontaneous)'
+fields.spells.sorcerer.slots7.prepared.name: 'Sorcerer: level 7 spells prepared'
+fields.spells.sorcerer.slots7.left.name: 'Sorcerer: level 7 spells left'
+fields.spells.sorcerer.known8.max.name: 'Sorcerer: level 8 spells known'
+fields.spells.sorcerer.slots8.max.name: 'Sorcerer: level 8 spells a day'
+fields.spells.sorcerer.slots8.used.name: 'Sorcerer: level 8 spells cast (spontaneous)'
+fields.spells.sorcerer.slots8.prepared.name: 'Sorcerer: level 8 spells prepared'
+fields.spells.sorcerer.slots8.left.name: 'Sorcerer: level 8 spells left'
+fields.spells.sorcerer.known9.max.name: 'Sorcerer: level 9 spells known'
+fields.spells.sorcerer.slots9.max.name: 'Sorcerer: level 9 spells a day'
+fields.spells.sorcerer.slots9.used.name: 'Sorcerer: level 9 spells cast (spontaneous)'
+fields.spells.sorcerer.slots9.prepared.name: 'Sorcerer: level 9 spells prepared'
+fields.spells.sorcerer.slots9.left.name: 'Sorcerer: level 9 spells left'
+fields.casting.wizard.casterLevel.name: 'Wizard: caster level'
+fields.casting.wizard.maxLevel.name: 'Wizard: highest spell level'
+fields.casting.wizard.concentration.name: 'Wizard: concentration'
+fields.casting.wizard.dcBase.name: 'Wizard: spell DC (+ spell level)'
+fields.spells.wizard.known0.max.name: 'Wizard: level 0 spells known'
+fields.spells.wizard.slots0.max.name: 'Wizard: level 0 spells a day'
+fields.spells.wizard.slots0.used.name: 'Wizard: level 0 spells cast (spontaneous)'
+fields.spells.wizard.slots0.prepared.name: 'Wizard: level 0 spells prepared'
+fields.spells.wizard.slots0.left.name: 'Wizard: level 0 spells left'
+constraints.spells-prepared-wizard-0: No more wizard level 0 spells prepared than the spells a day allow.
+fields.spells.wizard.known1.max.name: 'Wizard: level 1 spells known'
+fields.spells.wizard.slots1.max.name: 'Wizard: level 1 spells a day'
+fields.spells.wizard.slots1.used.name: 'Wizard: level 1 spells cast (spontaneous)'
+fields.spells.wizard.slots1.prepared.name: 'Wizard: level 1 spells prepared'
+fields.spells.wizard.slots1.left.name: 'Wizard: level 1 spells left'
+constraints.spells-prepared-wizard-1: No more wizard level 1 spells prepared than the spells a day allow.
+fields.spells.wizard.known2.max.name: 'Wizard: level 2 spells known'
+fields.spells.wizard.slots2.max.name: 'Wizard: level 2 spells a day'
+fields.spells.wizard.slots2.used.name: 'Wizard: level 2 spells cast (spontaneous)'
+fields.spells.wizard.slots2.prepared.name: 'Wizard: level 2 spells prepared'
+fields.spells.wizard.slots2.left.name: 'Wizard: level 2 spells left'
+constraints.spells-prepared-wizard-2: No more wizard level 2 spells prepared than the spells a day allow.
+fields.spells.wizard.known3.max.name: 'Wizard: level 3 spells known'
+fields.spells.wizard.slots3.max.name: 'Wizard: level 3 spells a day'
+fields.spells.wizard.slots3.used.name: 'Wizard: level 3 spells cast (spontaneous)'
+fields.spells.wizard.slots3.prepared.name: 'Wizard: level 3 spells prepared'
+fields.spells.wizard.slots3.left.name: 'Wizard: level 3 spells left'
+constraints.spells-prepared-wizard-3: No more wizard level 3 spells prepared than the spells a day allow.
+fields.spells.wizard.known4.max.name: 'Wizard: level 4 spells known'
+fields.spells.wizard.slots4.max.name: 'Wizard: level 4 spells a day'
+fields.spells.wizard.slots4.used.name: 'Wizard: level 4 spells cast (spontaneous)'
+fields.spells.wizard.slots4.prepared.name: 'Wizard: level 4 spells prepared'
+fields.spells.wizard.slots4.left.name: 'Wizard: level 4 spells left'
+constraints.spells-prepared-wizard-4: No more wizard level 4 spells prepared than the spells a day allow.
+fields.spells.wizard.known5.max.name: 'Wizard: level 5 spells known'
+fields.spells.wizard.slots5.max.name: 'Wizard: level 5 spells a day'
+fields.spells.wizard.slots5.used.name: 'Wizard: level 5 spells cast (spontaneous)'
+fields.spells.wizard.slots5.prepared.name: 'Wizard: level 5 spells prepared'
+fields.spells.wizard.slots5.left.name: 'Wizard: level 5 spells left'
+constraints.spells-prepared-wizard-5: No more wizard level 5 spells prepared than the spells a day allow.
+fields.spells.wizard.known6.max.name: 'Wizard: level 6 spells known'
+fields.spells.wizard.slots6.max.name: 'Wizard: level 6 spells a day'
+fields.spells.wizard.slots6.used.name: 'Wizard: level 6 spells cast (spontaneous)'
+fields.spells.wizard.slots6.prepared.name: 'Wizard: level 6 spells prepared'
+fields.spells.wizard.slots6.left.name: 'Wizard: level 6 spells left'
+constraints.spells-prepared-wizard-6: No more wizard level 6 spells prepared than the spells a day allow.
+fields.spells.wizard.known7.max.name: 'Wizard: level 7 spells known'
+fields.spells.wizard.slots7.max.name: 'Wizard: level 7 spells a day'
+fields.spells.wizard.slots7.used.name: 'Wizard: level 7 spells cast (spontaneous)'
+fields.spells.wizard.slots7.prepared.name: 'Wizard: level 7 spells prepared'
+fields.spells.wizard.slots7.left.name: 'Wizard: level 7 spells left'
+constraints.spells-prepared-wizard-7: No more wizard level 7 spells prepared than the spells a day allow.
+fields.spells.wizard.known8.max.name: 'Wizard: level 8 spells known'
+fields.spells.wizard.slots8.max.name: 'Wizard: level 8 spells a day'
+fields.spells.wizard.slots8.used.name: 'Wizard: level 8 spells cast (spontaneous)'
+fields.spells.wizard.slots8.prepared.name: 'Wizard: level 8 spells prepared'
+fields.spells.wizard.slots8.left.name: 'Wizard: level 8 spells left'
+constraints.spells-prepared-wizard-8: No more wizard level 8 spells prepared than the spells a day allow.
+fields.spells.wizard.known9.max.name: 'Wizard: level 9 spells known'
+fields.spells.wizard.slots9.max.name: 'Wizard: level 9 spells a day'
+fields.spells.wizard.slots9.used.name: 'Wizard: level 9 spells cast (spontaneous)'
+fields.spells.wizard.slots9.prepared.name: 'Wizard: level 9 spells prepared'
+fields.spells.wizard.slots9.left.name: 'Wizard: level 9 spells left'
+constraints.spells-prepared-wizard-9: No more wizard level 9 spells prepared than the spells a day allow.
 classes.bard.choices.spells-known-0.prompt: Cantrips known
 classes.bard.choices.spells-known-1.prompt: Level 1 spells known
 classes.bard.choices.spells-known-2.prompt: Level 2 spells known
