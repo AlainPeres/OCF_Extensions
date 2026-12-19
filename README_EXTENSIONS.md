@@ -1,13 +1,14 @@
 # Extensions
 
 Additions to the Open Character Format (OCF) repository: a pack for the _Rules of SagaS 0.995 LLL
-(OGL)_, with its bestiary, a Jazz Age Lovecraftian investigation pack from an OGL System Reference
-Document (with the creatures, rituals, tomes, artifacts and cults of the Open Cthulhu Mythos), a
-D100 heroic fantasy pack from a System Resource Document under Creative Commons Attribution 4.0, and
-a first edition d20 fantasy pack from an OGL Reference Document (its rules, bestiary and sheet
-pages), each with a sheet to create and play characters in the browser, and a universal sheet for
-any pack. This repository (<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote)
-keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of the additions is
+(OGL)_, with its bestiary and its psionics, magic and supers supplements, a Jazz Age Lovecraftian
+investigation pack from an OGL System Reference Document (with the creatures, rituals, tomes,
+artifacts and cults of the Open Cthulhu Mythos), a D100 heroic fantasy pack from a System Resource
+Document under Creative Commons Attribution 4.0, a first edition d20 fantasy pack from an OGL
+Reference Document (its rules, bestiary and sheet pages), an open superhero pack and a classical
+2d6 science-fiction pack, each from an OGL System Reference Document; each game with a sheet to
+create and play characters in the browser, and a universal sheet for any pack. This repository
+(<https://github.com/AlainPeres/OCF_Extensions>, the `origin` remote) keeps OCF's whole history, with OCF's repository as the `upstream` remote. None of the additions is
 part of OCF; the rest of the repo (spec, engine, other packs) is OCF's, unchanged.
 
 Everything runs from the repo's TypeScript sources, so nothing needs a build: the scripts import
@@ -17,8 +18,8 @@ Everything runs from the repo's TypeScript sources, so nothing needs a build: th
 
 | System          | Procedure                                                  | What you get                                      | Tested                             |
 | --------------- | ---------------------------------------------------------- | ------------------------------------------------- | ---------------------------------- |
-| Linux           | [Linux](#linux)                                            | Everything: 26 packs, ORC included                | Not yet                            |
-| macOS           | [macOS](#macos)                                            | Everything: 26 packs, ORC included                | Not yet                            |
+| Linux           | [Linux](#linux)                                            | Everything: 25 packs, ORC included                | Not yet                            |
+| macOS           | [macOS](#macos)                                            | Everything: 25 packs, ORC included                | Not yet                            |
 | Windows         | [Windows](#windows)                                        | 23 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
 | Windows via WSL | [Windows, cloned through WSL](#windows-cloned-through-wsl) | As Windows; a full clone stays in WSL             | Yes, 2026-11-24                    |
 
@@ -53,9 +54,9 @@ pnpm validate
 What you should get:
 
 - `pnpm install` ends with `Done in …`;
-- `pnpm validate` ends with `Validated 26 pack(s) […] 67 character file(s) and 1 export(s): 0
-  error(s), 0 warning(s)` (the 26 packs: OCF's 16, `orc-2e` and `orc-sf-2e` included, and our 10;
-  the 67 characters: OCF's 30 examples, the 19 ORC ones and our 18 in `extensions/`);
+- `pnpm validate` ends with `Validated 25 pack(s) […] 66 character file(s) and 1 export(s): 0
+  error(s), 0 warning(s)` (the 25 packs: OCF's 16, `orc-2e` and `orc-sf-2e` included, and our 9;
+  the 66 characters: OCF's 30 examples, the 19 ORC ones and our 17 in `extensions/`);
 - `git status` says `nothing to commit, working tree clean`.
 
 No sparse checkout and no `core.protectNTFS`: every file is on disk, and the universal tools read
@@ -121,7 +122,8 @@ never follows a link, and it is the fastest. A clone's links all point inside it
 `check-links.ts` confirms ([Deleting a folder that holds
 junctions](#deleting-a-folder-that-holds-junctions)).
 
-What works: the SagaS, Jazz Age, D100 heroic and first edition fantasy sheets, the universal sheet
+What works: the SagaS, Jazz Age, D100 heroic, first edition fantasy, superhero and classical SF
+sheets, the universal sheet
 (which even loads the ORC packs, from git: [PF2 in the universal
 tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 23 packs on disk, `pnpm typecheck`,
 and merges from `upstream`. What doesn't: `pnpm validate` and `pnpm test` on the ORC packs,
@@ -329,7 +331,7 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                                 |
 | `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                                   |
 | `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data (psionics and supers included), a random character                    |
-| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools                          |
+| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal tools and of every game's sheet                                                |
 | `scripts/extensions/display-lib.ts`                            | What a pack's display hints hide, for the SagaS and universal tools                                           |
 | `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                                 |
 | `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                                               |
