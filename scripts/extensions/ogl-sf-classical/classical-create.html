@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classical SF: create</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #deddd8;
+        --accent: #1f5f8b;
+        --accent-ink: #fff;
+        --bad: #b3261e;
+        --good: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181a;
+          --card: #222326;
+          --ink: #ececee;
+          --muted: #a0a0a6;
+          --line: #38393d;
+          --accent: #8cc4ec;
+          --accent-ink: #111;
+          --bad: #f2b8b5;
+          --good: #a5d6a7;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary,
+      button.rec {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 340px;
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 2px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .grid div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .grid small {
+        display: block;
+        color: var(--muted);
+      }
+      .grid b {
+        font-size: 18px;
+      }
+      .msg {
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 8px 16px 0;
+      }
+      .msg.err {
+        background: color-mix(in srgb, var(--bad) 15%, transparent);
+        color: var(--bad);
+      }
+      .msg.ok {
+        background: color-mix(in srgb, var(--good) 15%, transparent);
+      }
+      .issues li {
+        color: var(--bad);
+      }
+      .hidden {
+        display: none;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        margin-right: 10px;
+      }
+      .inputs td:first-child {
+        width: 40%;
+      }
+      .inputs input,
+      .inputs select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Classical SF: create</h1>
+      <button id="btnNew" class="primary">New character</button>
+      <select id="charList"></select>
+      <button id="btnLoad">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnYaml">YAML</button>
+    </header>
+    <div id="messages"></div>
+    <main id="main" class="hidden">
+      <div>
+        <section id="secStarts">
+          <h2>Start</h2>
+          <div id="starts" class="row"></div>
+          <p class="muted" id="startNote"></p>
+        </section>
+        <section id="secPause" class="hidden">
+          <h2 id="pauseTitle"></h2>
+          <div id="pauseBody"></div>
+        </section>
+        <section id="secIdentity">
+          <h2>Identity</h2>
+          <table class="inputs" id="identity"></table>
+        </section>
+        <section id="secYaml" class="hidden">
+          <h2>YAML</h2>
+          <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2 id="who"></h2>
+          <div id="summary" class="muted"></div>
+          <ul class="issues" id="issues"></ul>
+          <h3>Characteristics</h3>
+          <div class="grid" id="chars"></div>
+          <h3>Careers</h3>
+          <table id="careers"></table>
+          <h3>Skills</h3>
+          <div id="skills"></div>
+          <h3>Traits</h3>
+          <div id="traits"></div>
+          <h3>Money and benefits</h3>
+          <table id="money"></table>
+          <h3>Equipment</h3>
+          <div id="inventory"></div>
+          <h3>History</h3>
+          <ul id="history"></ul>
+        </section>
+      </div>
+    </main>
+    <script src="/classical-common.js"></script>
+    <script>
+      let state = null;
+
+      window.ocfCharacter = {
+        get: () => state && { sid: state.sid },
+        set: ({ sid }) => call('/api/mode', { sid, mode: 'create' }),
+        listed: () => listCharacters(),
+      };
+
+      function render(v) {
+        state = v;
+        $('main').classList.remove('hidden');
+        if (v.error) flash(v.error, 'err');
+        else if (v.message) flash(v.message);
+        // While a choice is pending, the server's preview: the answers so far, the rest as
+        // recommended (a paused action changes nothing until it finishes).
+        const sv = v.preview ?? v;
+        const c = sheetOf(sv);
+        $('who').textContent = c.val('identity.name') || 'Unnamed character';
+        $('summary').innerHTML = [
+          c.species ? `<b>${esc(c.species)}</b>` : '',
+          `UPP <b>${esc(c.upp)}</b>`,
+          `age ${esc(c.val('char.age'))}`,
+          `${esc(c.val('char.terms'))} term(s)`,
+          v.preview
+            ? '<b>preview</b>: the choices made so far, the rest as recommended'
+            : v.creating
+              ? '<b>being created</b>'
+              : 'finished',
+          c.val('char.diedInCreation') === 'true' || c.val('char.diedInCreation') === true
+            ? '<b>died in creation</b>'
+            : '',
+          v.pending ? `${v.pending} choice(s) pending` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        $('issues').innerHTML = sv.issues.map((i) => `<li>${esc(i)}</li>`).join('');
+        $('chars').innerHTML = renderChars(c);
+        $('careers').innerHTML = renderCareers(c);
+        $('skills').innerHTML = renderSkills(c) || '<span class="muted">None yet.</span>';
+        $('traits').innerHTML = c.traits.map(esc).join(', ') || '<span class="muted">None.</span>';
+        $('money').innerHTML = renderMoney(c);
+        $('inventory').innerHTML =
+          c.inventory
+            .map((x) => esc(x.name + (x.quantity > 1 ? ' ×' + x.quantity : '')))
+            .join(', ') || '<span class="muted">Nothing yet.</span>';
+        $('history').innerHTML =
+          c.history.map((h) => `<li>${esc(h)}</li>`).join('') ||
+          '<li class="muted">Nothing yet.</li>';
+        renderStarts(v);
+        renderIdentity(v);
+        renderPause(
+          v,
+          $('secPause'),
+          $('pauseTitle'),
+          $('pauseBody'),
+          $('secIdentity'),
+          $('identity'),
+        );
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      }
+
+      function renderStarts(v) {
+        $('secStarts').classList.toggle('hidden', !v.creating);
+        $('starts').innerHTML = (v.starts ?? [])
+          .map(
+            (s) =>
+              `<button data-start="${esc(s.id)}" title="${esc(s.description)}">${esc(s.name)}</button>`,
+          )
+          .join('');
+        $('startNote').textContent = v.pending
+          ? 'Answer the pending choices to finish (run a start again to go on).'
+          : '';
+        $('starts')
+          .querySelectorAll('[data-start]')
+          .forEach(
+            (b) => (b.onclick = () => call('/api/start', { sid: v.sid, start: b.dataset.start })),
+          );
+      }
+
+      function renderIdentity(v) {
+        $('identity').innerHTML = identityRows(v);
+        bindIdentity(v, $('identity'));
+      }
+
+      setupFiles();
+    </script>
+  </body>
+</html>

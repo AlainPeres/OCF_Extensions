@@ -1,0 +1,320 @@
+// What the classical SF sheet's two pages (classical-create.html, classical-play.html) share:
+// the server calls, the character as they read it (the UPP, careers and their rank titles,
+// skills, equipment, the creation history), the pause form and the file buttons. Each page
+// defines `render(view)`.
+//
+// A classic script: its functions are the pages' (they call them), and the pages re-render their
+// forms, replacing each handler (`onclick`), on every view.
+/* oxlint-disable no-unused-vars, unicorn/prefer-add-event-listener */
+
+const PACK = 'ogl-sf-classical';
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s ?? '').replace(
+    /[&<>"]/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+  );
+const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
+const qid = (id) => (String(id).includes(':') ? id : `${PACK}:${id}`);
+let DATA = { items: {} };
+
+async function api(path, body) {
+  const res = await fetch(
+    path,
+    body === undefined
+      ? {}
+      : {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        },
+  );
+  const type = res.headers.get('content-type') || '';
+  const data = type.includes('json') ? await res.json() : await res.text();
+  if (!res.ok) throw new Error(data.error || data || res.statusText);
+  return data;
+}
+const flash = (text, kind = 'ok') =>
+  ($('messages').innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : '');
+async function call(path, body) {
+  try {
+    const v = await api(path, body);
+    render(v);
+    return v;
+  } catch (e) {
+    flash(e.message, 'err');
+  }
+}
+const item = (id) => DATA.items[qid(id)] ?? { fields: {}, name: local(id), type: '' };
+
+// The pseudo-hexadecimal digit of a characteristic in the Universal Persona Profile (no I, no O).
+const HEX = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const CHARS = [
+  ['str', 'Str'],
+  ['dex', 'Dex'],
+  ['end', 'End'],
+  ['int', 'Int'],
+  ['edu', 'Edu'],
+  ['soc', 'Soc'],
+];
+// The creation history's entries ("3:mishap-2": the term, then what happened).
+const HISTORY = {
+  'mishap-1': 'Mishap: injured',
+  'mishap-2': 'Mishap: honorably discharged',
+  'mishap-3': 'Mishap: honorably discharged after a legal battle (Cr10,000 of debt)',
+  'mishap-4': 'Mishap: dishonorably discharged, no benefits',
+  'mishap-5': 'Mishap: dishonorably discharged after four years in prison, no benefits',
+  'mishap-6': 'Mishap: medically discharged',
+  'injury-1': 'Injury: nearly killed',
+  'injury-2': 'Injury: severely injured',
+  'injury-3': 'Injury: missing eye or limb',
+  'injury-4': 'Injury: scarred',
+  'injury-5': 'Injury: injured',
+  'injury-6': 'Injury: lightly injured',
+  crisis: 'Crisis: medical care paid for, qualifications fail from now on',
+};
+
+/** The character of a view as the pages show it. */
+function sheetOf(v) {
+  const raw = (k) => v.values?.[qid(k)];
+  const val = (k) => {
+    const x = raw(k);
+    return x === undefined || x === null ? '' : x;
+  };
+  const ch = v.character ?? {};
+  const feats = ch.features ?? [];
+  const inv = ch.inventory ?? [];
+  const ofType = (list, type) => list.filter((c) => item(c.item).type === type);
+  const chars = CHARS.map(([k, label]) => ({
+    k,
+    label,
+    score: Number(val(`characteristics.${k}.score`)) || 0,
+    dm: Number(val(`characteristics.${k}.dm`)) || 0,
+    damage: Number(val(`characteristics.${k}.damage`)) || 0,
+  }));
+  const species = ofType(feats, 'species')[0];
+  return {
+    val,
+    raw,
+    chars,
+    upp: chars.map((c) => HEX[Math.max(0, Math.min(HEX.length - 1, c.score))]).join(''),
+    species: species ? item(species.item).name : '',
+    careers: ofType(feats, 'career').map((c) => {
+      const it = item(c.item);
+      const rank = c.state?.rank ?? 0;
+      return {
+        id: c.id,
+        item: c.item,
+        name: it.name,
+        rank,
+        title: it.ranks?.[rank] ?? '',
+        terms: c.state?.terms ?? 0,
+        noBenefits: !!c.state?.noBenefits,
+      };
+    }),
+    skills: ofType(feats, 'skill')
+      .map((c) => ({ id: c.id, item: c.item, name: item(c.item).name, level: c.state?.level ?? 0 }))
+      .toSorted((a, b) => a.name.localeCompare(b.name)),
+    traits: ofType(feats, 'alienTrait').map((c) => item(c.item).name),
+    talents: ofType(feats, 'psionicTalent').map((c) => ({
+      id: c.id,
+      item: c.item,
+      name: item(c.item).name,
+      level: c.state?.level ?? 0,
+    })),
+    inventory: inv.map((c) => ({
+      id: c.id,
+      item: c.item,
+      type: item(c.item).type,
+      name: item(c.item).name,
+      quantity: c.quantity ?? 1,
+      equipped: !!c.equipped,
+      accessories: (c.state?.accessories ?? []).map((a) => item(a).name),
+    })),
+    history: (raw('char.history') ?? []).map((h) => {
+      const [term, code] = String(h).split(':');
+      return `Term ${term}: ${HISTORY[code] ?? code}`;
+    }),
+  };
+}
+
+const signed = (n) => (Number(n) >= 0 ? '+' : '') + n;
+/** The six characteristics (and Psionic Strength once tested): score, DM, damage. */
+function renderChars(c, clickable = false) {
+  const cells = c.chars.map(
+    (x) =>
+      `<div${clickable ? ` class="click" data-char="${x.k}" title="A ${x.label} check"` : ''}><small>${x.label}</small><b>${x.score}</b><small>${signed(x.dm)}${x.damage ? ` · −${x.damage}` : ''}</small></div>`,
+  );
+  const tested = c.val('psi.tested') === true;
+  cells.push(
+    `<div><small>Psi</small><b>${tested ? esc(c.val('psi.current')) : '—'}</b><small>${tested ? `of ${esc(c.val('psi.max'))} · ${signed(c.val('psi.dm'))}` : 'untested'}</small></div>`,
+  );
+  return cells.join('');
+}
+function renderCareers(c) {
+  return c.careers.length
+    ? c.careers
+        .map(
+          (x) =>
+            `<tr><td>${esc(x.name)}</td><td class="num">${esc(x.terms)} term(s)</td><td>${x.title ? esc(x.title) : ''} <span class="muted">rank ${esc(x.rank)}</span>${x.noBenefits ? ' <span class="muted">· no benefits</span>' : ''}</td></tr>`,
+        )
+        .join('')
+    : '<tr><td class="muted">None yet.</td></tr>';
+}
+function renderSkills(c) {
+  return c.skills.map((x) => `${esc(x.name)}-${esc(x.level)}`).join(', ');
+}
+const row = (label, value) => `<tr><td>${esc(label)}</td><td class="num">${esc(value)}</td></tr>`;
+const cr = (n) => `Cr${Number(n || 0).toLocaleString('en')}`;
+function renderMoney(c) {
+  const yes = (k) => c.val(k) === true;
+  const rows = [row('Cash', cr(c.val('money.cash')))];
+  if (Number(c.val('money.debt'))) rows.push(row('Debt', cr(c.val('money.debt'))));
+  if (Number(c.val('money.pension')))
+    rows.push(row('Retirement pay (a year)', cr(c.val('money.pension'))));
+  const passages = ['low', 'mid', 'high']
+    .map((p) => [p, Number(c.val(`benefits.${p}Passages`)) || 0])
+    .filter(([, n]) => n)
+    .map(([p, n]) => `${n} ${p}`);
+  if (passages.length) rows.push(row('Passages', passages.join(', ')));
+  if (Number(c.val('benefits.shipShares')))
+    rows.push(row('Ship shares', c.val('benefits.shipShares')));
+  const other = [
+    yes('benefits.explorersSociety') && "Explorers' Society",
+    yes('benefits.courierVessel') && 'Courier vessel',
+    yes('benefits.researchVessel') && 'Research vessel',
+  ].filter(Boolean);
+  if (other.length) rows.push(row('Benefits', other.join(', ')));
+  if (Number(c.val('char.anagathicTerms')))
+    rows.push(row('Terms on anagathics', c.val('char.anagathicTerms')));
+  return rows.join('');
+}
+
+// The identity: free text, set as it is typed.
+const IDENTITY = ['identity.name', 'identity.gender', 'char.homeworld'];
+function identityRows(v) {
+  const inputs = v.inputs.filter((i) => IDENTITY.includes(local(i.id)));
+  inputs.sort((a, b) => IDENTITY.indexOf(local(a.id)) - IDENTITY.indexOf(local(b.id)));
+  return inputs
+    .map(
+      (i) =>
+        `<tr><td>${esc(i.label)}</td><td><input data-field="${esc(i.id)}" value="${esc(i.value)}"></td></tr>`,
+    )
+    .join('');
+}
+function bindIdentity(v, el) {
+  el.querySelectorAll('[data-field]').forEach(
+    (x) =>
+      (x.onchange = () => call('/api/set', { sid: v.sid, field: x.dataset.field, value: x.value })),
+  );
+}
+
+/** A pause: a choice (the recommended one marked), points to spend, or dice to roll. */
+function renderPause(v, sec, title, body, identitySec, identity) {
+  const p = v.paused;
+  sec.classList.toggle('hidden', !p);
+  if (identitySec) {
+    identitySec.append(identity);
+    identitySec.classList.toggle('hidden', !!p?.identity);
+  }
+  if (!p) return;
+  title.textContent = p.title || p.action;
+  const answer = (a, auto = false) => call('/api/answer', { sid: v.sid, answer: a, auto });
+  const rest = `<button data-auto title="Take this recommendation and every later one">Recommended for the rest</button>`;
+  if (p.kind === 'choice') {
+    body.innerHTML = `${p.options.length > 12 ? '<input data-filter placeholder="filter…" style="width:100%;margin-bottom:6px">' : ''}
+      <div class="options">${p.options.map((o) => `<button data-id="${esc(o.id)}" class="${o.id === p.recommended ? 'rec' : ''}">${esc(o.id === '#done' ? 'Done' : o.label)}</button>`).join('')}</div>
+      <div class="row">${p.recommended ? rest : ''}<button data-cancel>Cancel</button></div>`;
+    body
+      .querySelectorAll('[data-id]')
+      .forEach((b) => (b.onclick = () => answer({ option: b.dataset.id })));
+    const filter = body.querySelector('[data-filter]');
+    if (filter)
+      filter.oninput = (e) => {
+        const q = e.target.value.toLowerCase();
+        body
+          .querySelectorAll('[data-id]')
+          .forEach((b) => b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q)));
+      };
+    const auto = body.querySelector('[data-auto]');
+    if (auto) auto.onclick = () => answer({ option: p.recommended }, true);
+    if (p.identity && identity) body.prepend(identity);
+  } else if (p.kind === 'allocate') {
+    const a = p.allocate;
+    const rec = a.recommended || {};
+    body.innerHTML = `<table>${a.fields.map((x) => `<tr><td>${esc(x.label)}</td><td class="num muted">${esc(x.value)}</td><td><input type="number" min="0" style="width:70px" value="${rec[x.id] ?? 0}" data-alloc="${esc(x.id)}"></td></tr>`).join('')}</table>
+      <div class="row"><button data-ok class="primary">Confirm</button><button data-rec>Recommended</button><button data-cancel>Cancel</button></div>`;
+    const amounts = () => {
+      const out = {};
+      body
+        .querySelectorAll('input[data-alloc]')
+        .forEach(
+          (i) => Number(i.value) > 0 && (out[i.dataset.alloc] = Math.trunc(Number(i.value))),
+        );
+      return out;
+    };
+    body.querySelector('[data-ok]').onclick = () => answer({ amounts: amounts() });
+    body.querySelector('[data-rec]').onclick = () => answer({ amounts: rec });
+  } else if (p.kind === 'dice') {
+    body.innerHTML = `<p>${esc(p.dice?.label ?? 'Roll the dice')}</p><div class="row"><button data-roll class="primary">Roll</button><button data-cancel>Cancel</button></div>`;
+    body.querySelector('[data-roll]').onclick = () => answer({ roll: 'auto' });
+  } else
+    body.innerHTML = `<p class="muted">This page can't answer a ${esc(p.kind)} pause.</p><div class="row"><button data-cancel>Cancel</button></div>`;
+  body.querySelector('[data-cancel]').onclick = () => call('/api/cancel', { sid: v.sid });
+}
+
+// The header's buttons: a new character, the saved ones, save (a new file's name asked), YAML.
+async function showYaml() {
+  $('yaml').textContent = await api('/api/yaml', { sid: state.sid });
+}
+async function listCharacters() {
+  const list = await api('/api/characters?pack=' + PACK);
+  $('charList').innerHTML = list.length
+    ? list.map((f) => `<option>${esc(f)}</option>`).join('')
+    : '<option value="">(no character yet)</option>';
+}
+async function saveNew() {
+  const suffix = prompt(
+    `File name: ${state.pack}-<suffix>.yaml\nWhich suffix?`,
+    state.suffix || '',
+  );
+  if (suffix === null) return null;
+  const r = await api('/api/save', { sid: state.sid, suffix }).catch(async (e) => {
+    if (!/already exists/.test(e.message) || !confirm(e.message + '. Overwrite?')) throw e;
+    return api('/api/save', { sid: state.sid, suffix, overwrite: true });
+  });
+  state.file = r.file;
+  state.character.id = r.file.replace(/^.*\/|\.yaml$/g, '');
+  return r;
+}
+function setupFiles() {
+  $('btnYaml').onclick = () => {
+    if (!state) return;
+    $('secYaml').classList.toggle('hidden');
+    if (!$('secYaml').classList.contains('hidden')) showYaml();
+  };
+  $('btnNew').onclick = () => call('/api/new', { pack: PACK });
+  $('btnSave').onclick = async () => {
+    if (!state) return;
+    try {
+      const r = state.file
+        ? await api('/api/save', { sid: state.sid, file: state.file })
+        : await saveNew();
+      if (!r) return;
+      flash('Saved: ' + r.saved);
+      listCharacters();
+    } catch (e) {
+      flash(e.message, 'err');
+    }
+  };
+  $('btnLoad').onclick = () =>
+    $('charList').value && call('/api/load', { pack: PACK, file: $('charList').value });
+  (async () => {
+    try {
+      DATA = await api('/api/data', {});
+    } catch (e) {
+      flash(e.message, 'err');
+    }
+    await listCharacters().catch((e) => flash(e.message, 'err'));
+  })();
+}

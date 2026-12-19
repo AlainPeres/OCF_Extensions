@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classical SF: play</title>
+    <style>
+      :root {
+        --bg: #f6f5f2;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #deddd8;
+        --accent: #1f5f8b;
+        --accent-ink: #fff;
+        --bad: #b3261e;
+        --good: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181a;
+          --card: #222326;
+          --ink: #ececee;
+          --muted: #a0a0a6;
+          --line: #38393d;
+          --accent: #8cc4ec;
+          --accent-ink: #111;
+          --bad: #f2b8b5;
+          --good: #a5d6a7;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary,
+      button.rec {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 340px;
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 2px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .grid div {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .grid small {
+        display: block;
+        color: var(--muted);
+      }
+      .grid b {
+        font-size: 18px;
+      }
+      .msg {
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 8px 16px 0;
+      }
+      .msg.err {
+        background: color-mix(in srgb, var(--bad) 15%, transparent);
+        color: var(--bad);
+      }
+      .msg.ok {
+        background: color-mix(in srgb, var(--good) 15%, transparent);
+      }
+      .issues li {
+        color: var(--bad);
+      }
+      .hidden {
+        display: none;
+      }
+      label.inline {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        margin-right: 10px;
+      }
+      .inputs td:first-child {
+        width: 40%;
+      }
+      .inputs input,
+      .inputs select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .click {
+        cursor: pointer;
+      }
+      .click:hover {
+        border-color: var(--accent) !important;
+      }
+      .badge {
+        display: inline-block;
+        padding: 1px 8px;
+        margin: 2px 4px 2px 0;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--bad) 18%, transparent);
+        color: var(--bad);
+        font-size: 12px;
+      }
+      .form label {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        margin: 2px 10px 2px 0;
+      }
+      .form input[type='number'] {
+        width: 64px;
+      }
+      td button {
+        padding: 1px 6px;
+      }
+      .log li {
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Classical SF: play</h1>
+      <button id="btnNew" class="primary">New character</button>
+      <select id="charList"></select>
+      <button id="btnLoad">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnYaml">YAML</button>
+    </header>
+    <div id="messages"></div>
+    <main id="main" class="hidden">
+      <div>
+        <section>
+          <h2 id="who"></h2>
+          <div id="summary" class="muted"></div>
+          <div id="badges"></div>
+          <ul class="issues" id="issues"></ul>
+          <h3>Characteristics <span class="muted">(a click: a check)</span></h3>
+          <div class="grid" id="chars"></div>
+          <div class="row form" id="checkOpts"></div>
+        </section>
+        <section id="secPause" class="hidden">
+          <h2 id="pauseTitle"></h2>
+          <div id="pauseBody"></div>
+        </section>
+        <section>
+          <h2>Last result</h2>
+          <ul class="log" id="log">
+            <li class="muted">Nothing rolled yet.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Skills <span class="muted">(a click: a check)</span></h2>
+          <table id="skills"></table>
+          <div class="row form" id="skillOpts"></div>
+        </section>
+        <section>
+          <h2>Damage, healing, rest</h2>
+          <div id="armor" class="muted"></div>
+          <div class="row form" id="damageForm"></div>
+          <div class="row form" id="healForm"></div>
+          <div class="row" id="restRow"></div>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Combat</h2>
+          <div class="row form" id="initRow"></div>
+          <div class="row form" id="attackForm"></div>
+        </section>
+        <section>
+          <h2>Equipment</h2>
+          <table id="inventory"></table>
+          <div class="row form" id="addForm"></div>
+        </section>
+        <section id="secPsi">
+          <h2>Psionics</h2>
+          <table id="talents"></table>
+          <div class="row" id="psiRow"></div>
+        </section>
+        <section>
+          <h2>Careers, money and benefits</h2>
+          <table id="careers"></table>
+          <table id="money"></table>
+          <table class="inputs" id="moneyInputs"></table>
+          <table class="inputs" id="identity"></table>
+        </section>
+        <section>
+          <h2>Other actions</h2>
+          <div id="rules"></div>
+          <div id="ruleForm"></div>
+        </section>
+        <section id="secYaml" class="hidden">
+          <h2>YAML</h2>
+          <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
+        </section>
+      </div>
+    </main>
+    <script src="/classical-common.js"></script>
+    <script>
+      let state = null;
+
+      window.ocfCharacter = {
+        get: () => state && { sid: state.sid },
+        set: ({ sid }) => call('/api/mode', { sid, mode: 'play' }),
+        listed: () => listCharacters(),
+      };
+
+      const DIFFICULTIES = [
+        ['simple', 'Simple +6'],
+        ['easy', 'Easy +4'],
+        ['routine', 'Routine +2'],
+        ['average', 'Average +0'],
+        ['difficult', 'Difficult −2'],
+        ['very-difficult', 'Very difficult −4'],
+        ['formidable', 'Formidable −6'],
+      ];
+      const select = (id, options, value) =>
+        `<select id="${id}">${options.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+      const keep = (id, fallback) => $(id)?.value ?? fallback;
+      const checked = (id) => !!$(id)?.checked;
+      const num = (id, fallback = 0) => {
+        const n = Number($(id)?.value);
+        return Number.isFinite(n) ? Math.trunc(n) : fallback;
+      };
+      const run = (action, params = {}, extra = {}) =>
+        call('/api/run', { sid: state.sid, action: qid(action), params, ...extra });
+      const changes = (list, message) =>
+        call('/api/changes', { sid: state.sid, changes: list, message });
+
+      function render(v) {
+        state = v;
+        $('main').classList.remove('hidden');
+        if (v.error) flash(v.error, 'err');
+        else if (v.message) flash(v.message);
+        const c = sheetOf(v);
+        $('who').textContent = c.val('identity.name') || 'Unnamed character';
+        $('summary').innerHTML = [
+          c.species && `<b>${esc(c.species)}</b>`,
+          `UPP <b>${esc(c.upp)}</b>`,
+          `age ${esc(c.val('char.age'))}`,
+          c.careers.length && c.careers.map((x) => esc(x.title || x.name)).join(', '),
+          v.creating && '<b>being created</b>',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        const yes = (k) => c.val(k) === true;
+        const drug = c.val('drugs.active');
+        $('badges').innerHTML = [
+          yes('state.dead') && 'Dead',
+          yes('state.unconscious') && 'Unconscious',
+          yes('state.seriouslyWounded') && 'Seriously wounded',
+          !yes('state.seriouslyWounded') && yes('state.wounded') && 'Wounded',
+          yes('combat.fatigued') && 'Fatigued',
+          drug && drug !== 'none' && (drug === 'combat' ? 'Combat drug' : 'Metabolic accelerator'),
+          yes('psi.inhibited') && 'Psionics inhibited',
+        ]
+          .filter(Boolean)
+          .map((b) => `<span class="badge">${esc(b)}</span>`)
+          .join('');
+        $('issues').innerHTML = v.issues.map((i) => `<li>${esc(i)}</li>`).join('');
+        $('chars').innerHTML = renderChars(c, true);
+        $('chars')
+          .querySelectorAll('[data-char]')
+          .forEach(
+            (d) =>
+              (d.onclick = () =>
+                run('characteristic-check', {
+                  characteristic: d.dataset.char,
+                  difficulty: keep('cDiff', 'average'),
+                  bonus: num('cBonus'),
+                })),
+          );
+        $('checkOpts').innerHTML =
+          `<label>Difficulty ${select('cDiff', DIFFICULTIES, keep('cDiff', 'average'))}</label><label>Bonus <input id="cBonus" type="number" value="${num('cBonus')}"></label>`;
+        renderSkillTable(c);
+        renderDamage(c);
+        renderCombat(c);
+        renderInventory(c);
+        renderPsi(c);
+        $('careers').innerHTML = renderCareers(c);
+        $('money').innerHTML = renderMoney(c);
+        renderInputs(v);
+        renderRules(v);
+        renderLog(v);
+        renderPause(v, $('secPause'), $('pauseTitle'), $('pauseBody'));
+        if (!$('secYaml').classList.contains('hidden')) showYaml();
+      }
+
+      // Skills: the held ones (a click: a check), any other by the list (untrained or a
+      // cascade's other specializations), an Expert program held.
+      function renderSkillTable(c) {
+        $('skills').innerHTML = c.skills.length
+          ? c.skills
+              .map(
+                (x) =>
+                  `<tr class="click" data-skill="${esc(x.item)}"><td>${esc(x.name)}</td><td class="num"><b>${esc(x.level)}</b></td></tr>`,
+              )
+              .join('')
+          : '<tr><td class="muted">No skill.</td></tr>';
+        const all = Object.entries(DATA.items)
+          .filter(([, it]) => it.type === 'skill')
+          .map(([id, it]) => [id, it.name])
+          .toSorted((a, b) => a[1].localeCompare(b[1]));
+        const experts = c.inventory
+          .filter((x) => /software-expert-\d$/.test(x.item))
+          .map((x) => [x.item, x.name]);
+        $('skillOpts').innerHTML =
+          `<label>Characteristic ${select('sChar', CHARS, keep('sChar', 'int'))}</label>
+          <label>Difficulty ${select('sDiff', DIFFICULTIES, keep('sDiff', 'average'))}</label>
+          ${experts.length ? `<label>Expert ${select('sExpert', [['', 'none'], ...experts], keep('sExpert', ''))}</label>` : ''}
+          <label>Bonus <input id="sBonus" type="number" value="${num('sBonus')}"></label>
+          <label>Other skill ${select('sOther', all, keep('sOther', all[0]?.[0]))}</label><button id="sOtherGo">Check</button>`;
+        const check = (skill) =>
+          run('skill-check', {
+            skill,
+            characteristic: keep('sChar', 'int'),
+            difficulty: keep('sDiff', 'average'),
+            bonus: num('sBonus'),
+            ...(keep('sExpert', '') ? { expert: keep('sExpert', '') } : {}),
+          });
+        $('skills')
+          .querySelectorAll('[data-skill]')
+          .forEach((r) => (r.onclick = () => check(r.dataset.skill)));
+        $('sOtherGo').onclick = () => check(keep('sOther'));
+      }
+
+      function renderDamage(c) {
+        $('armor').textContent =
+          `Armor ${c.val('combat.armorProtection')} (against lasers ${c.val('combat.armorProtectionLaser')})`;
+        const phys = [
+          ['end', 'Endurance'],
+          ['str', 'Strength'],
+          ['dex', 'Dexterity'],
+        ];
+        $('damageForm').innerHTML =
+          `<label>Damage <input id="dAmt" type="number" min="0" value="${num('dAmt', 0)}"></label>
+          <label>Effect <input id="dEff" type="number" value="${num('dEff', 0)}"></label>
+          <label><input id="dLaser" type="checkbox" ${checked('dLaser') ? 'checked' : ''}> laser</label>
+          <label>First ${select('dFirst', phys, keep('dFirst', 'end'))}</label>
+          <label>Then ${select('dThen', phys.slice(1).concat([phys[0]]), keep('dThen', 'str'))}</label>
+          <button id="dGo" class="primary">Take damage</button>`;
+        $('dGo').onclick = () =>
+          run('take-damage', {
+            amount: num('dAmt'),
+            effect: num('dEff'),
+            laser: checked('dLaser'),
+            first: keep('dFirst', 'end'),
+            then: keep('dThen', 'str'),
+          });
+        $('healForm').innerHTML =
+          `<label>Heal ${select('hChar', CHARS, keep('hChar', 'end'))}</label>
+          <label>by <input id="hAmt" type="number" min="0" value="${num('hAmt', 1) || 1}"></label><button id="hGo">Heal</button>`;
+        $('hGo').onclick = () =>
+          run('heal', { characteristic: keep('hChar', 'end'), amount: num('hAmt', 1) });
+        const drug = c.val('drugs.active');
+        $('restRow').innerHTML =
+          `${drug && drug !== 'none' ? '<button id="wearOff">The drug wears off</button>' : ''}<button id="sleep">Sleep</button>`;
+        if ($('wearOff')) $('wearOff').onclick = () => run('drug-wears-off');
+        $('sleep').onclick = () => run('sleep');
+      }
+
+      // Combat: initiative, then an attack with a weapon carried (or unarmed), its options, the
+      // aim actions taken (a field) and the situational choices.
+      function renderCombat(c) {
+        $('initRow').innerHTML =
+          `<span>Initiative <b>${esc(c.val('initiative.current'))}</b></span><button id="initGo">Roll initiative</button>
+          <label>Aim actions <input id="aim" type="number" min="0" max="6" value="${esc(c.val('combat.aiming'))}"></label>`;
+        $('initGo').onclick = () => run('roll-initiative');
+        $('aim').onchange = () =>
+          call('/api/set', { sid: state.sid, field: qid('combat.aiming'), value: num('aim') });
+        const weapons = [
+          ...c.inventory
+            .filter((x) => x.type === 'weapon')
+            .map((x) => [
+              x.item,
+              x.name + (x.accessories.length ? ` (${x.accessories.join(', ')})` : ''),
+            ]),
+          [qid('weapons.unarmed-strike'), 'Unarmed strike'],
+        ];
+        const ranges = ['personal', 'close', 'short', 'medium', 'long', 'very-long', 'distant'].map(
+          (r) => [r, r.replace('-', ' ')],
+        );
+        const covers = ['none', 'quarter', 'half', 'three-quarters', 'full'].map((r) => [
+          r,
+          r.replace('-', ' '),
+        ]);
+        const bursts = ['1', '3', '4', '10', '20', '100'].map((b) => [
+          b,
+          b === '1' ? 'single shot' : `${b} rounds`,
+        ]);
+        const sit = state.situational ?? [];
+        $('attackForm').innerHTML =
+          `<label>Weapon ${select('aWeapon', weapons, keep('aWeapon', weapons[0][0]))}</label>
+          <label>Range ${select('aRange', ranges, keep('aRange', 'close'))}</label>
+          <label>Melee with ${select(
+            'aChar',
+            [
+              ['dex', 'Dex'],
+              ['str', 'Str'],
+            ],
+            keep('aChar', 'dex'),
+          )}</label>
+          <label><input id="aThrown" type="checkbox" ${checked('aThrown') ? 'checked' : ''}> thrown</label>
+          <label>Cover ${select('aCover', covers, keep('aCover', 'none'))}</label>
+          <label>Target movement (m) <input id="aMove" type="number" min="0" value="${num('aMove')}"></label>
+          <label>Parry <input id="aParry" type="number" min="0" value="${num('aParry')}"></label>
+          <label><input id="aProne" type="checkbox" ${checked('aProne') ? 'checked' : ''}> target prone</label>
+          <label>Fire ${select('aBurst', bursts, keep('aBurst', '1'))}</label>
+          <label>Bonus <input id="aBonus" type="number" value="${num('aBonus')}"></label>
+          ${sit.map((s) => `<label><input type="checkbox" data-sit="${esc(s.id)}" ${$('main').querySelector(`[data-sit="${s.id}"]`)?.checked ? 'checked' : ''}> ${esc(s.label)}</label>`).join('')}
+          <button id="aGo" class="primary">Attack</button>`;
+        $('aGo').onclick = () => {
+          const situational = {};
+          $('attackForm')
+            .querySelectorAll('[data-sit]')
+            .forEach((x) => x.checked && (situational[x.dataset.sit] = true));
+          run(
+            'attack',
+            {
+              weapon: keep('aWeapon'),
+              range: keep('aRange', 'close'),
+              characteristic: keep('aChar', 'dex'),
+              thrown: checked('aThrown'),
+              cover: keep('aCover', 'none'),
+              targetMovement: num('aMove'),
+              parry: num('aParry'),
+              targetProne: checked('aProne'),
+              burst: keep('aBurst', '1'),
+              bonus: num('aBonus'),
+            },
+            { situational },
+          );
+        };
+      }
+
+      // Equipment: quantity, worn or not, accessories fitted, a drug taken, removed; an item
+      // added, or bought with the cash.
+      const CATEGORY = {
+        weapon: 'Weapons',
+        armor: 'Armor',
+      };
+      function renderInventory(c) {
+        const weapons = c.inventory.filter((x) => x.type === 'weapon');
+        $('inventory').innerHTML = c.inventory.length
+          ? c.inventory
+              .map((x) => {
+                const it = item(x.item);
+                const cat = it.fields.category;
+                const acts = [];
+                if (x.type === 'weapon' || x.type === 'armor')
+                  acts.push(
+                    `<label><input type="checkbox" data-equip="${esc(x.id)}" ${x.equipped ? 'checked' : ''}> ${x.type === 'armor' ? 'worn' : 'ready'}</label>`,
+                  );
+                if (cat === 'drug') acts.push(`<button data-drug="${esc(x.item)}">Take</button>`);
+                if (cat === 'weapon-accessory' && weapons.length)
+                  acts.push(
+                    `<select data-fitto="${esc(x.item)}">${weapons.map((w) => `<option value="${esc(w.item)}">${esc(w.name)}</option>`).join('')}</select><button data-fit="${esc(x.item)}">Fit</button>`,
+                  );
+                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}</td>
+                  <td class="num"><button data-qty="${esc(x.id)}" data-by="-1">−</button> ${esc(x.quantity)} <button data-qty="${esc(x.id)}" data-by="1">+</button></td>
+                  <td>${acts.join(' ')}</td><td><button data-remove="${esc(x.id)}" title="Remove">×</button></td></tr>`;
+              })
+              .join('')
+          : '<tr><td class="muted">Nothing carried.</td></tr>';
+        const tbl = $('inventory');
+        tbl
+          .querySelectorAll('[data-equip]')
+          .forEach(
+            (x) =>
+              (x.onchange = () =>
+                changes([{ type: 'equip', entry: x.dataset.equip, equipped: x.checked }])),
+          );
+        tbl
+          .querySelectorAll('[data-drug]')
+          .forEach((b) => (b.onclick = () => run('use-drug', { drug: b.dataset.drug })));
+        tbl.querySelectorAll('[data-fit]').forEach(
+          (b) =>
+            (b.onclick = () =>
+              run('fit-accessory', {
+                accessory: b.dataset.fit,
+                weapon: tbl.querySelector(`[data-fitto="${b.dataset.fit}"]`).value,
+              })),
+        );
+        tbl.querySelectorAll('[data-qty]').forEach((b) => {
+          b.onclick = () => {
+            const x = c.inventory.find((i) => i.id === b.dataset.qty);
+            const by = Number(b.dataset.by);
+            changes(
+              x.quantity + by <= 0
+                ? [{ type: 'removeItem', entry: x.id }]
+                : [{ type: 'adjustQuantity', entry: x.id, by }],
+            );
+          };
+        });
+        tbl
+          .querySelectorAll('[data-remove]')
+          .forEach(
+            (b) => (b.onclick = () => changes([{ type: 'removeItem', entry: b.dataset.remove }])),
+          );
+        // The list to add from: weapons, armor, then gear by category.
+        const kinds = [
+          ['weapon', 'Weapons'],
+          ['armor', 'Armor'],
+        ];
+        const cats = [
+          ...new Set(
+            Object.values(DATA.items)
+              .filter((it) => it.type === 'gear')
+              .map((it) => it.fields.category),
+          ),
+        ].toSorted();
+        for (const k of cats)
+          kinds.push([`gear:${k}`, k[0].toUpperCase() + k.slice(1).replace(/-/g, ' ')]);
+        const kind = keep('addKind', 'weapon');
+        const list = Object.entries(DATA.items)
+          .filter(([, it]) =>
+            kind.startsWith('gear:')
+              ? it.type === 'gear' && it.fields.category === kind.slice(5)
+              : it.type === kind,
+          )
+          .map(([id, it]) => [
+            id,
+            `${it.name}${it.fields.cost !== undefined ? ` (Cr${it.fields.cost.toLocaleString('en')})` : ''}${it.fields.technologyLevel !== undefined ? ` TL${it.fields.technologyLevel}` : ''}`,
+          ])
+          .toSorted((a, b) => a[1].localeCompare(b[1]));
+        $('addForm').innerHTML =
+          `${select('addKind', kinds, kind)}${select('addItem', list, keep('addItem', list[0]?.[0]))}
+          <button id="addBuy" class="primary" title="Pay its cost from the cash">Buy</button><button id="addFree" title="Add it without paying">Add</button>`;
+        $('addKind').onchange = () => renderInventory(sheetOf(state));
+        const add = (pay) => {
+          const id = keep('addItem');
+          if (!id) return;
+          const cost = Number(item(id).fields.cost ?? 0);
+          const held = c.inventory.find((x) => x.item === id);
+          if (pay && cost > Number(c.val('money.cash')))
+            return flash(`Not enough cash: ${item(id).name} costs Cr${cost}.`, 'err');
+          const list = [
+            held
+              ? { type: 'adjustQuantity', entry: held.id, by: 1 }
+              : { type: 'addItem', entry: { id: newEntryId(id), item: id } },
+          ];
+          if (pay && cost) list.push({ type: 'adjust', field: qid('money.cash'), by: -cost });
+          changes(list, `${pay ? 'Bought' : 'Added'}: ${item(id).name}`);
+        };
+        // A new entry's id: the item's local name, numbered when taken.
+        const newEntryId = (id) => {
+          const base = id.slice(id.lastIndexOf('.') + 1);
+          const taken = new Set(c.inventory.map((x) => x.id));
+          let n = base;
+          for (let i = 2; taken.has(n); i++) n = `${base}-${i}`;
+          return n;
+        };
+        $('addBuy').onclick = () => add(true);
+        $('addFree').onclick = () => add(false);
+      }
+
+      // Psionics: the talents learnt (a click: a check), learning one, recovery.
+      function renderPsi(c) {
+        const tested = c.val('psi.tested') === true;
+        $('secPsi').classList.toggle('hidden', !tested);
+        if (!tested) return;
+        $('talents').innerHTML =
+          c.talents
+            .map(
+              (t) =>
+                `<tr><td>${esc(t.name)}</td><td class="num">${esc(t.level)}</td><td><button data-talent="${esc(t.item)}">Use…</button></td></tr>`,
+            )
+            .join('') || '<tr><td class="muted">No talent learnt.</td></tr>';
+        $('talents')
+          .querySelectorAll('[data-talent]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                openForm(qid('psionic-talent-check'), { talent: b.dataset.talent })),
+          );
+        $('psiRow').innerHTML =
+          `<span>Psi <b>${esc(c.val('psi.current'))}</b> of ${esc(c.val('psi.max'))}</span>
+          <button id="psiLearn">Learn a talent…</button><button id="psiRecover">Recover…</button>`;
+        $('psiLearn').onclick = () => openForm(qid('learn-talent'));
+        $('psiRecover').onclick = () => openForm(qid('recover-psi'));
+      }
+
+      // Cash, debt and the identity: their inputs, set as they are typed.
+      function renderInputs(v) {
+        const MONEY = ['money.cash', 'money.debt', 'char.age'];
+        $('moneyInputs').innerHTML = v.inputs
+          .filter((i) => MONEY.includes(local(i.id)))
+          .map(
+            (i) =>
+              `<tr><td>${esc(i.label)}</td><td><input type="number" data-field="${esc(i.id)}" value="${esc(i.value)}"></td></tr>`,
+          )
+          .join('');
+        $('moneyInputs')
+          .querySelectorAll('[data-field]')
+          .forEach(
+            (x) =>
+              (x.onchange = () =>
+                call('/api/set', { sid: v.sid, field: x.dataset.field, value: Number(x.value) })),
+          );
+        $('identity').innerHTML = identityRows(v);
+        bindIdentity(v, $('identity'));
+      }
+
+      // Every other action of play, each a form from its parameters (describeAction).
+      const HANDLED = [
+        'attack',
+        'characteristic-check',
+        'skill-check',
+        'roll-initiative',
+        'take-damage',
+        'heal',
+        'fit-accessory',
+        'use-drug',
+        'drug-wears-off',
+        'sleep',
+      ];
+      function renderRules(v) {
+        const list = v.actions.filter(
+          (a) => !a.entry && !a.forCreation && !a.start && !HANDLED.includes(local(a.id)),
+        );
+        $('rules').innerHTML = list.length
+          ? `<div class="options">${list.map((a) => `<button data-rule="${esc(a.id)}">${esc(a.label)}</button>`).join('')}</div>`
+          : '<span class="muted">None now.</span>';
+        $('rules')
+          .querySelectorAll('[data-rule]')
+          .forEach((b) => (b.onclick = () => openForm(b.dataset.rule)));
+      }
+      async function openForm(action, preset = {}) {
+        const d = await api('/api/describe', { sid: state.sid, action }).catch((e) => ({
+          error: e.message,
+        }));
+        if (d.error) return flash(d.error, 'err');
+        const control = (p) => {
+          const v = preset[p.name] ?? p.default;
+          if (p.values)
+            return select(
+              `rf-${p.name}`,
+              p.values.map((x) => [x.id, x.label]),
+              v,
+            );
+          if (p.options)
+            return select(
+              `rf-${p.name}`,
+              p.options.map((x) => [x.id, x.label]),
+              v,
+            );
+          if (p.type === 'boolean')
+            return `<input type="checkbox" id="rf-${p.name}" ${v ? 'checked' : ''}>`;
+          return `<input type="number" id="rf-${p.name}" value="${esc(v ?? 0)}">`;
+        };
+        $('ruleForm').innerHTML =
+          `<h3>${esc(d.label)}</h3><div class="row form">${d.params.map((p) => `<label>${esc(p.label)} ${control(p)}</label>`).join('')}<button id="rfGo" class="primary">Run</button><button id="rfClose">Close</button></div>`;
+        $('rfClose').onclick = () => ($('ruleForm').innerHTML = '');
+        $('rfGo').onclick = () => {
+          const params = {};
+          for (const p of d.params) {
+            const el = $(`rf-${p.name}`);
+            params[p.name] =
+              p.type === 'boolean'
+                ? el.checked
+                : p.values || p.options
+                  ? el.value
+                  : Number(el.value);
+          }
+          call('/api/run', { sid: state.sid, action, params });
+        };
+        $('ruleForm').scrollIntoView({ block: 'nearest' });
+      }
+
+      // The last action: its result, data, rolls (dice, total, band) and what it changed.
+      function renderLog(v) {
+        const o = v.outcome;
+        if (!o) return;
+        const rolls = (o.rolls ?? [])
+          .map(
+            (r) =>
+              `${esc(r.label)}: ${esc(r.roll)} = <b>${esc(r.total)}</b>${r.band ? ` (${esc(r.band)})` : ''}`,
+          )
+          .join('<br>');
+        const data = (o.data ?? []).map((d) => `${esc(d.key)} ${esc(d.value)}`).join(', ');
+        const changed = (o.changed ?? [])
+          .map((x) => `${esc(x.label)} ${esc(x.from)} → ${esc(x.to)}`)
+          .join(', ');
+        $('log').innerHTML =
+          `<li><b>${esc(o.action)}</b>: ${esc(o.result || 'done')}${data ? ` <span class="muted">(${data})</span>` : ''}${rolls ? `<br>${rolls}` : ''}${changed ? `<br><span class="muted">${changed}</span>` : ''}</li>`;
+      }
+
+      setupFiles();
+    </script>
+  </body>
+</html>
