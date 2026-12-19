@@ -205,6 +205,15 @@
           <h2>Identity</h2>
           <table class="inputs" id="identity"></table>
         </section>
+        <section id="secHomeworld">
+          <h2>Homeworld</h2>
+          <p id="homeworldLine"></p>
+          <p class="muted">
+            Rolled at creation, or set here before choosing "The profile on the sheet" (the
+            referee's world). Its trade codes and law give the first two background skills.
+          </p>
+          <table class="inputs" id="homeworld"></table>
+        </section>
         <section id="secYaml" class="hidden">
           <h2>YAML</h2>
           <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
@@ -316,6 +325,9 @@
       function renderIdentity(v) {
         $('identity').innerHTML = identityRows(v);
         bindIdentity(v, $('identity'));
+        $('homeworldLine').innerHTML = homeworldLine(sheetOf(v.preview ?? v));
+        $('homeworld').innerHTML = homeworldRows(v);
+        bindHomeworld(v, $('homeworld'));
       }
 
       setupFiles();

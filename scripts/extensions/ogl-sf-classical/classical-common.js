@@ -16,7 +16,7 @@ const esc = (s) =>
   );
 const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
 const qid = (id) => (String(id).includes(':') ? id : `${PACK}:${id}`);
-let DATA = { items: {} };
+let DATA = { items: {}, law: {} };
 
 async function api(path, body) {
   const res = await fetch(
@@ -201,6 +201,52 @@ function identityRows(v) {
         `<tr><td>${esc(i.label)}</td><td><input data-field="${esc(i.id)}" value="${esc(i.value)}"></td></tr>`,
     )
     .join('');
+}
+// The homeworld: its profile (UWP) as inputs, then the profile, law and trade codes it gives.
+const HOMEWORLD = [
+  'homeworld.starport',
+  'homeworld.size',
+  'homeworld.atmosphere',
+  'homeworld.hydrographics',
+  'homeworld.population',
+  'homeworld.government',
+  'homeworld.lawLevel',
+  'homeworld.techLevel',
+];
+function homeworldLine(c) {
+  const d = (k) => HEX[Math.max(0, Math.min(HEX.length - 1, Number(c.val(k) ?? 0)))];
+  const uwp =
+    String(c.val('homeworld.starport') ?? '').toUpperCase() +
+    HOMEWORLD.slice(1, 7).map(d).join('') +
+    '-' +
+    d('homeworld.techLevel');
+  const law = DATA.law?.[c.raw('homeworld.law')] ?? c.raw('homeworld.law');
+  const codes = (c.val('homeworld.tradeCodes') ?? []).map((x) => x[0].toUpperCase() + x.slice(1));
+  return `UWP <b>${esc(uwp)}</b>${law ? ` · ${esc(law)}` : ''}${codes.length ? ` · ${esc(codes.join(' '))}` : ''}`;
+}
+function homeworldRows(v) {
+  return HOMEWORLD.map((k) => v.inputs.find((i) => local(i.id) === k))
+    .filter(Boolean)
+    .map(
+      (i) =>
+        `<tr><td>${esc(i.label)}</td><td>${
+          i.type === 'enum'
+            ? `<select data-hw="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
+            : `<input type="number" data-hw="${esc(i.id)}" data-num="1" value="${esc(i.value)}"${i.min !== undefined ? ` min="${i.min}"` : ''}${i.max !== undefined ? ` max="${i.max}"` : ''}>`
+        }</td></tr>`,
+    )
+    .join('');
+}
+function bindHomeworld(v, el) {
+  el.querySelectorAll('[data-hw]').forEach(
+    (x) =>
+      (x.onchange = () =>
+        call('/api/set', {
+          sid: v.sid,
+          field: x.dataset.hw,
+          value: x.dataset.num ? Number(x.value) : x.value,
+        })),
+  );
 }
 function bindIdentity(v, el) {
   el.querySelectorAll('[data-field]').forEach(

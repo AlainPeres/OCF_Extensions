@@ -276,6 +276,7 @@
           <table id="money"></table>
           <table class="inputs" id="moneyInputs"></table>
           <table class="inputs" id="identity"></table>
+          <p id="homeworldLine"></p>
         </section>
         <section>
           <h2>Other actions</h2>
@@ -692,6 +693,7 @@
           );
         $('identity').innerHTML = identityRows(v);
         bindIdentity(v, $('identity'));
+        $('homeworldLine').innerHTML = `Homeworld: ${homeworldLine(sheetOf(v))}`;
       }
 
       // Every other action of play, each a form from its parameters (describeAction).
