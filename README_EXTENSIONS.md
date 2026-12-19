@@ -2648,7 +2648,8 @@ the random treasure tables are left out.
       companion's link, +4 on wild empathy and Handle Animal checks regarding it
       (`companion.regarding`);
     - imports put right: swallow whole's AC and hit points (read again from the bestiary),
-      banishment and expeditious retreat (their headings badly formed), eyebite's levels;
+      banishment and expeditious retreat (their headings badly formed), eyebite's levels, the
+      planetar's spells the columns cut (cure moderate wounds and the rest of 2nd and 1st level);
     - Play: the damage's source, the familiar's and companion's boxes, the incorporeal line.
 
 ### Not yet modelled
@@ -2658,8 +2659,7 @@ the random treasure tables are left out.
 - The animal companion's and familiar's share spells, link and other powers with no number; the
   familiar's own sheet (its numbers are on the master's).
 - The creatures' special abilities without numbers (text in their description); a special
-  attack's effect on its target (grabbed, swallowed, frightened), set on the target's sheet; one
-  creature spell the source cuts (the planetar's "cure moderate"). The bestiary's text mixes the
+  attack's effect on its target (grabbed, swallowed, frightened), set on the target's sheet. The bestiary's text mixes the
   shocker lizard's and the dire shark's lines: the lizard has the shark's swallow whole.
 - What a template changes with no number: a ghost's fly speed (text). A creature's class levels give its stat block no spell level it didn't have, nor prepared
   spells: those are picked by the game master.
