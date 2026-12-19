@@ -385,6 +385,11 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `packs/ogl/sf-classical/`                                      | The `ogl-sf-classical` pack (characteristics, 70 skills, checks, combat, psionics, careers one after another)       |
 | `scripts/extensions/ogl-sf-classical/sources/rules/`           | The classical SF SRD the pack models (Markdown), and its OGL                                                        |
 | `scripts/extensions/ogl-sf-classical/srd-import.mjs`           | The SRD into the pack: skills, careers, species and traits, talents, weapons, armor                                 |
+| `scripts/extensions/ogl-sf-classical/classical.ts` + `.html`   | Classical SF sheet: Create and Play in one page                                                                     |
+| `scripts/extensions/ogl-sf-classical/classical-create.html`    | The classical SF sheet's Create mode                                                                                |
+| `scripts/extensions/ogl-sf-classical/classical-play.html`      | The classical SF sheet's Play mode                                                                                  |
+| `scripts/extensions/ogl-sf-classical/classical-common.js`      | What both modes share: the sheet read from the session, the UPP, careers, skills, pauses, files                     |
+| `scripts/extensions/ogl-sf-classical/classical-lib.ts`         | The classical SF pages' own route: the pack's data (skills, careers and their ranks, species, items…)               |
 | `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic, first edition, classic and classical SF example characters, and those the sheets save |
 | `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                                      |
 
@@ -407,16 +412,17 @@ Each starts a local server (127.0.0.1 only) and opens its page in the browser; C
 terminal stops it. `--port N` changes the port, `--no-open` doesn't open the browser. Run the
 `.ts` file, not the `.html`: the page needs its server.
 
-| Sheet                                 | Port | Command                                                                                              |
-| ------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
-| SagaS (Create and Play)               | 5180 | `node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/sagas.ts`        |
-| Jazz Age (Create and Play)            | 5182 | `node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/jazz.ts` |
-| D100 heroic (Create and Play)         | 5181 | `node --import tsx --conditions @opencharacter/source scripts/extensions/d100-heroic/d100.ts`        |
-| First edition fantasy (Create, Play)  | 5183 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/ogl-1e.ts`           |
-| Open superheroes (Create, Play)       | 5184 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl_supers/supers.ts`       |
-| Universal (any pack, Create and Play) | 5176 | `node --import tsx --conditions @opencharacter/source scripts/extensions/universal.ts`               |
+| Sheet                                 | Port | Command                                                                                                 |
+| ------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------- |
+| SagaS (Create and Play)               | 5180 | `node --import tsx --conditions @opencharacter/source scripts/extensions/sagas-core/sagas.ts`           |
+| Jazz Age (Create and Play)            | 5182 | `node --import tsx --conditions @opencharacter/source scripts/extensions/lovecraft-jazz-age/jazz.ts`    |
+| D100 heroic (Create and Play)         | 5181 | `node --import tsx --conditions @opencharacter/source scripts/extensions/d100-heroic/d100.ts`           |
+| First edition fantasy (Create, Play)  | 5183 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-1e/ogl-1e.ts`              |
+| Open superheroes (Create, Play)       | 5184 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl_supers/supers.ts`          |
+| Classical SF (Create, Play)           | 5185 | `node --import tsx --conditions @opencharacter/source scripts/extensions/ogl-sf-classical/classical.ts` |
+| Universal (any pack, Create and Play) | 5176 | `node --import tsx --conditions @opencharacter/source scripts/extensions/universal.ts`                  |
 
-The six can run at once, on their own ports. Two copies of one sheet need `--port` for the
+The seven can run at once, on their own ports. Two copies of one sheet need `--port` for the
 second.
 
 ### The command-line tools
@@ -476,7 +482,7 @@ Three ways, all from the repo folder opened in VS Code:
 - **The terminal** (Ctrl+ù, or Terminal → New Terminal): type the command, with any argument.
 
 Characters are saved to `examples/characters/extensions/` (an existing file is never overwritten
-without asking). The SagaS, Jazz Age, D100 heroic and first edition sheets list the characters
+without asking). The SagaS, Jazz Age, D100 heroic, first edition, superhero and classical SF sheets list the characters
 of `examples/characters/` that use their pack. The universal sheet lists OCF's example characters
 (`examples/characters/`) and ours
 (`extensions/…`); a loaded character is saved back where it was, and a new one, or one saved under
@@ -3340,6 +3346,39 @@ after changing the sources.
   `examples/characters/extensions/ogl-sf-classical-teo-varga.yaml` (a random start: a Belter's
   term ended by a mishap, then three as an Agent, an auto pistol from his benefit, his cash gone
   to his debt). 300 random and 100 guided starts finish in the engine.
+
+### The classical SF sheet
+
+**`classical.ts`** (port 5185) is the pack's sheet: one page with two modes, Create
+(`classical-create.html`) and Play (`classical-play.html`), switched in its header, as the
+superhero sheet's ([above](#the-superhero-sheet)): each mode its page, framed and kept loaded, the
+character the server's session passed from one to the other. The server is the universal tools'
+(`universal-lib.ts`) with the route of `classical-lib.ts`: `/api/data`, the pack's skills,
+careers (with their rank titles), species, alien traits, psionic talents, weapons, armor and gear,
+with their fields and descriptions. `classical-common.js`, served by the same server, holds what
+both modes share. It lists the characters of `examples/characters/` that use `ogl-sf-classical`
+and saves to `extensions/`.
+
+- **Create** (`classical-create.html`): a new character, then the guided or random start; each
+  pause as a form, the recommended choice marked, "Recommended for the rest" taking it and every
+  later one. Beside it, the character as it grows: species, UPP and age, the characteristics and
+  their DMs, the careers with their terms and rank titles, the skills, alien traits, cash and
+  debt, the equipment and the history (mishaps, injuries, crises in words). The identity (name,
+  gender, homeworld) and the YAML.
+- **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus);
+  a skill clicked rolls a skill check (characteristic, difficulty, an Expert program held, bonus),
+  any other skill from the list. Damage (its Effect, a laser) and healing, the drug wearing off,
+  sleep; the initiative and its roll, aiming, and the attack with all its parameters and the
+  pack's situational modifiers. The equipment: quantity, worn or ready, a drug taken, an accessory
+  fitted to a weapon, an item removed; a weapon, armor or piece of gear added, bought from the cash
+  or not. Psionics once the Psi is tested: a talent used, learned, the Psi recovered. The careers,
+  the cash, debt and age, the identity, any other action the pack offers as a form, and the last
+  result with its rolls and what it changed.
+
+Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
+Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
+damage stopped by the armor, the drug worn off and slept off), and the switch from one mode to
+the other.
 
 ### Not yet modelled
 

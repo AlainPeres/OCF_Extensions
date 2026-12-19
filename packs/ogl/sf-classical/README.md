@@ -44,6 +44,9 @@ The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` f
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
 and Material Benefits; the Drifter and the Draft's six careers among them.
 
+The sheet `scripts/extensions/ogl-sf-classical/classical.ts` (port 5185) creates and plays its
+characters in the browser.
+
 Not yet modelled: homeworld trade codes and law level (the player
 picks among the homeworld skills); connections; the
 alien traits' other effects, maturity and
