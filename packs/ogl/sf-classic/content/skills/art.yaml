@@ -1,0 +1,10 @@
+id: skills.art
+type: skill
+fields:
+  specialities:
+    - acting
+    - dance
+    - holography
+    - instrument
+    - sculpting
+    - writing

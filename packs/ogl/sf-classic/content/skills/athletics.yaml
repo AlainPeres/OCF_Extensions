@@ -1,0 +1,8 @@
+id: skills.athletics
+type: skill
+fields:
+  specialities:
+    - co-ordination
+    - endurance
+    - strength
+    - flying

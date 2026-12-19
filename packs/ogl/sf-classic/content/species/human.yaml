@@ -1,0 +1,11 @@
+id: species.human
+type: species
+fields:
+  strMod: 0
+  dexMod: 0
+  endMod: 0
+  intMod: 0
+  eduMod: 0
+  socMod: 0
+  psiMod: 0
+  traitList: []

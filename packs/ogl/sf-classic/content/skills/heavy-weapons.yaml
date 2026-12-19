@@ -1,0 +1,7 @@
+id: skills.heavy-weapons
+type: skill
+fields:
+  specialities:
+    - launchers
+    - man-portable-artillery
+    - field-artillery

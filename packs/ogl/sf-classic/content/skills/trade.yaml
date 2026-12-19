@@ -1,0 +1,9 @@
+id: skills.trade
+type: skill
+fields:
+  specialities:
+    - biologicals
+    - civil-engineering
+    - space-construction
+    - hydroponics
+    - polymers

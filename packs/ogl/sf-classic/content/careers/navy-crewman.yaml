@@ -1,0 +1,9 @@
+# Navy crewman (High Guard, Crewman): qualification by assignment, -2 DM from age 34;
+# commission Edu 8+.
+id: careers.navy-crewman
+type: career
+fields:
+  military: true
+  commissionChar: edu
+  commissionTarget: 8
+  qualificationAgeDm: -2

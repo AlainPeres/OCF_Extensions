@@ -1,0 +1,8 @@
+id: skills.melee
+type: skill
+fields:
+  specialities:
+    - unarmed-combat
+    - blade
+    - bludgeon
+    - natural-weapons

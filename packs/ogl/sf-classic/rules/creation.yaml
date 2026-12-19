@@ -1,0 +1,147 @@
+# Character creation for the Classic SF SRD: life-path creation with characteristics, species,
+# background skills, careers (enlistment, training, survival, events, advancement, mishaps),
+# ageing, injuries, mustering-out benefits, connections, and finishing.
+creation:
+  - { id: guided, action: create-character }
+  - { id: random, action: create-random-character, random: true }
+
+constraints:
+  - id: creation-species
+    check: '!character.creating || identity.species != ""'
+
+actions:
+  # Guided life-path creation.
+  - id: create-character
+    tags: [creation]
+    available: character.creating
+    steps:
+      # Roll 2d6 for each characteristic.
+      - id: rollStr
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 2d6 }]
+      - id: rollDex
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 2d6 }]
+      - id: rollEnd
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 2d6 }]
+      - id: rollInt
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 2d6 }]
+      - id: rollEdu
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 2d6 }]
+      - id: rollSoc
+        kind: roll
+        tags: [creation]
+        parts: [{ dice: 2d6 }]
+      # Apply rolled values.
+      - id: setCharacteristics
+        kind: changes
+        changes:
+          - { type: set, field: characteristics.str.base, value: steps.rollStr.total }
+          - { type: set, field: characteristics.dex.base, value: steps.rollDex.total }
+          - { type: set, field: characteristics.end.base, value: steps.rollEnd.total }
+          - { type: set, field: characteristics.int.base, value: steps.rollInt.total }
+          - { type: set, field: characteristics.edu.base, value: steps.rollEdu.total }
+          - { type: set, field: characteristics.soc.base, value: steps.rollSoc.total }
+      # Psionic Strength: tested only with the referee's permission (psionics), so the
+      # recommended pick is not to test it. 2d6 now; the terms served come off it (psi.max).
+      - id: psionics
+        kind: choice
+        tags: [creation.psionics]
+        options: [{ id: test }, { id: skip }]
+        recommend: "'skip'"
+      - id: psiTest
+        kind: branch
+        cases:
+          - when: "steps.psionics.picked == 'test'"
+            steps:
+              - { id: rollPsi, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+              - id: setPsi
+                kind: changes
+                changes:
+                  - { type: set, field: psi.base, value: steps.rollPsi.total }
+                  - { type: set, field: psi.tested, value: true }
+      # Choose species.
+      - id: species
+        kind: choice
+        tags: [creation.species]
+        options: { content: { type: species } }
+        recommend: 'options[0]'
+        changes:
+          - type: addItem
+            entry: { id: species, item: picked.id }
+      # Identity free text.
+      - id: identity
+        tags: [creation.identity]
+        kind: choice
+        options: [{ id: done }]
+        recommend: "'done'"
+      # Background skills: 3 + Edu DM (handled by pending choices).
+      - id: background
+        kind: choice
+        tags: [creation.background]
+        options: { pending: {} }
+      # Finish.
+      - id: finish
+        kind: changes
+        tags: [creation.finish]
+        changes:
+          - { type: finishCreation }
+
+  # Random start: rolls characteristics, draws species and first career.
+  - id: create-random-character
+    tags: [creation]
+    available: character.creating
+    steps:
+      - { id: rollStr, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollDex, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollEnd, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollInt, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollEdu, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollSoc, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - id: setCharacteristics
+        kind: changes
+        changes:
+          - { type: set, field: characteristics.str.base, value: steps.rollStr.total }
+          - { type: set, field: characteristics.dex.base, value: steps.rollDex.total }
+          - { type: set, field: characteristics.end.base, value: steps.rollEnd.total }
+          - { type: set, field: characteristics.int.base, value: steps.rollInt.total }
+          - { type: set, field: characteristics.edu.base, value: steps.rollEdu.total }
+          - { type: set, field: characteristics.soc.base, value: steps.rollSoc.total }
+      # Psionic Strength: tested only with the referee's permission (psionics), so the
+      # recommended pick is not to test it. 2d6 now; the terms served come off it (psi.max).
+      - id: psionics
+        kind: choice
+        tags: [creation.psionics]
+        options: [{ id: test }, { id: skip }]
+        recommend: "'skip'"
+      - id: psiTest
+        kind: branch
+        cases:
+          - when: "steps.psionics.picked == 'test'"
+            steps:
+              - { id: rollPsi, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+              - id: setPsi
+                kind: changes
+                changes:
+                  - { type: set, field: psi.base, value: steps.rollPsi.total }
+                  - { type: set, field: psi.tested, value: true }
+      - id: species
+        kind: choice
+        tags: [creation.species]
+        options: { content: { type: species } }
+        random: true
+        changes:
+          - type: addItem
+            entry: { id: species, item: picked.id }
+      - id: finish
+        kind: changes
+        changes:
+          - { type: finishCreation }

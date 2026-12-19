@@ -1,0 +1,4 @@
+id: armor.vacc-suit
+type: armor
+fields:
+  technologyLevel: 8

@@ -1,0 +1,6 @@
+id: weapons.unarmed-strike
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.melee
+  specialty: unarmed-combat

@@ -1,0 +1,6 @@
+id: skills.tactics
+type: skill
+fields:
+  specialities:
+    - military-tactics
+    - naval-tactics

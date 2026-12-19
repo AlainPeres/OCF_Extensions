@@ -1,0 +1,6 @@
+id: weapons.laser-carbine
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.gun-combat
+  specialty: energy-rifle

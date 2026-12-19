@@ -1,0 +1,6 @@
+# Scout (careers, Sample Career: Scout): enlistment Int 5+. The SRD gives no survival or
+# advancement roll for it (assignments: 0).
+id: careers.scout
+type: career
+fields:
+  military: false

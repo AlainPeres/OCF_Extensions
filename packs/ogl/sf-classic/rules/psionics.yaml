@@ -1,0 +1,109 @@
+# Psionics: the talents, their checks and costs, recovery, training, inhibitors and psi-drugs.
+# Psionic Strength itself (psi.*) is in core.yaml.
+fields:
+  # Psionic shield (a shielded mind resists a telepathic assault with an opposed check).
+  psi.shielded: { type: boolean, input: true, default: false }
+
+  # Training (Psionic Training): four months, Cr. 100,000.
+  psi.trained: { type: boolean, input: true, default: false }
+  psi.trainingCost:
+    type: integer
+    formula: 100000
+  psi.trainingMonths:
+    type: integer
+    formula: 4
+
+  # Inhibitor drug: -4 DM to every psionic check, and no Psionic Strength regained.
+  psi.inhibited: { type: boolean, input: true, default: false }
+  psi.inhibitorPenalty:
+    type: integer
+    formula: 'psi.inhibited ? -4 : 0'
+
+  # Psi-drugs: more than one dose (or one special dose) in a week risks a fever.
+  psi.drugLevel: { type: integer, input: true, default: 0 }
+  psi.drugDosesThisWeek: { type: integer, input: true, default: 0 }
+  psi.drugFeverRisk:
+    type: boolean
+    formula: 'psi.drugDosesThisWeek > 1 || psi.drugLevel >= 3'
+
+actions:
+  # Using a talent (Using A Psionic Talent): 2d6 + the talent + the Psi DM + the difficulty, 8+.
+  # Success spends the talent's cost plus its range cost, failure 1 point; points past 0 are
+  # Endurance damage. No talent can be used untrained, nor with no Psionic Strength left.
+  - id: psionic-talent-check
+    tags: [psionic]
+    available: psi.current > 0
+    params:
+      talent: { type: id, of: psionicTalent }
+      cost: { type: integer, default: 1, min: 0 }
+      rangeCost: { type: integer, default: 0, min: 0 }
+      difficulty:
+        type: enum
+        values: [simple, easy, routine, average, difficult, very-difficult, formidable]
+        default: average
+    results: [success, failure, untrained]
+    steps:
+      - id: untrained
+        kind: outcome
+        when: countCopies(copy.item == params.talent) == 0
+        result: "'untrained'"
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              target: 8
+              level: maxCopies(copy.state.level, copy.item == params.talent)
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [psionic]
+        parts:
+          - dice: 2d6
+          - value: flags.level
+          - value: psi.dm
+          - value: psi.inhibitorPenalty
+            when: psi.inhibited
+          - value: >-
+              params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4
+                : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2
+                : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0
+      - id: cost
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              pay: "steps.roll.band == 'success' ? params.cost + params.rangeCost : 1"
+      - id: spend
+        kind: changes
+        changes:
+          - { type: adjust, field: psi.spent, by: 'min(flags.pay, psi.current)' }
+          - type: adjust
+            field: characteristics.end.damage
+            by: flags.pay - psi.current
+            when: flags.pay > psi.current
+      - id: result
+        kind: outcome
+        result: steps.roll.band
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          spent: flags.pay
+
+  # Recovery: one point an hour, from three hours after the last use; none under an inhibitor.
+  - id: recover-psi
+    tags: [psionic]
+    available: psi.spent > 0 && !psi.inhibited
+    params:
+      hours: { type: integer, default: 4, min: 0 }
+    results: [recovered]
+    steps:
+      - id: recover
+        kind: changes
+        changes:
+          - { type: adjust, field: psi.spent, by: '-min(psi.spent, max(0, params.hours - 3))' }
+      - id: result
+        kind: outcome
+        result: "'recovered'"
+        data:
+          recovered: min(psi.spent, max(0, params.hours - 3))

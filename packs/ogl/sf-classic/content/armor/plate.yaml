@@ -1,0 +1,7 @@
+# Plate armour (Mercenary, New Armour): protection 3, Cr. 200, 20 kg.
+id: armor.plate
+type: armor
+fields:
+  protection: 3
+  cost: 200
+  technologyLevel: 1
