@@ -373,8 +373,22 @@
                   bonus: num('cBonus'),
                 })),
           );
+        const amphibious = (v.character.features ?? []).some(
+          (f) => item(f.item).fields?.landDexHalved,
+        );
         $('checkOpts').innerHTML =
-          `<label>Difficulty ${select('cDiff', DIFFICULTIES, keep('cDiff', 'average'))}</label><label>Bonus <input id="cBonus" type="number" value="${num('cBonus')}"></label>`;
+          `<label>Difficulty ${select('cDiff', DIFFICULTIES, keep('cDiff', 'average'))}</label><label>Bonus <input id="cBonus" type="number" value="${num('cBonus')}"></label>${
+            amphibious
+              ? `<label title="Amphibious: Dexterity halved on land"><input id="inWater" type="checkbox" ${c.val('state.inWater') ? 'checked' : ''}> in water</label>`
+              : ''
+          }`;
+        if ($('inWater'))
+          $('inWater').onchange = () =>
+            call('/api/set', {
+              sid: v.sid,
+              field: qid('state.inWater'),
+              value: $('inWater').checked,
+            });
         renderSkillTable(c);
         renderDamage(c);
         renderCombat(c);
@@ -412,15 +426,20 @@
           <label>Difficulty ${select('sDiff', DIFFICULTIES, keep('sDiff', 'average'))}</label>
           ${experts.length ? `<label>Expert ${select('sExpert', [['', 'none'], ...experts], keep('sExpert', ''))}</label>` : ''}
           <label>Bonus <input id="sBonus" type="number" value="${num('sBonus')}"></label>
+          <label><input id="sSwim" type="checkbox" ${checked('sSwim') ? 'checked' : ''}> swimming</label>
           <label>Other skill ${select('sOther', all, keep('sOther', all[0]?.[0]))}</label><button id="sOtherGo">Check</button>`;
         const check = (skill) =>
-          run('skill-check', {
-            skill,
-            characteristic: keep('sChar', 'int'),
-            difficulty: keep('sDiff', 'average'),
-            bonus: num('sBonus'),
-            ...(keep('sExpert', '') ? { expert: keep('sExpert', '') } : {}),
-          });
+          run(
+            'skill-check',
+            {
+              skill,
+              characteristic: keep('sChar', 'int'),
+              difficulty: keep('sDiff', 'average'),
+              bonus: num('sBonus'),
+              ...(keep('sExpert', '') ? { expert: keep('sExpert', '') } : {}),
+            },
+            { situational: { [qid('swimming')]: checked('sSwim') } },
+          );
         $('skills')
           .querySelectorAll('[data-skill]')
           .forEach((r) => (r.onclick = () => check(r.dataset.skill)));
@@ -467,8 +486,10 @@
       function renderCombat(c) {
         $('initRow').innerHTML =
           `<span>Initiative <b>${esc(c.val('initiative.current'))}</b></span><button id="initGo">Roll initiative</button>
+          <label><input id="iCold" type="checkbox" ${checked('iCold') ? 'checked' : ''}> extreme cold, unprotected</label>
           <label>Aim actions <input id="aim" type="number" min="0" max="6" value="${esc(c.val('combat.aiming'))}"></label>`;
-        $('initGo').onclick = () => run('roll-initiative');
+        $('initGo').onclick = () =>
+          run('roll-initiative', {}, { situational: { [qid('extremeCold')]: checked('iCold') } });
         $('aim').onchange = () =>
           call('/api/set', { sid: state.sid, field: qid('combat.aiming'), value: num('aim') });
         const weapons = [
@@ -491,7 +512,9 @@
           b,
           b === '1' ? 'single shot' : `${b} rounds`,
         ]);
-        const sit = state.situational ?? [];
+        const sit = (state.situational ?? []).filter(
+          (s) => !['swimming', 'extremeCold'].includes(local(s.id)),
+        );
         $('attackForm').innerHTML =
           `<label>Weapon ${select('aWeapon', weapons, keep('aWeapon', weapons[0][0]))}</label>
           <label>Range ${select('aRange', ranges, keep('aRange', 'close'))}</label>
