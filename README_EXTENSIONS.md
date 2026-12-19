@@ -2611,6 +2611,21 @@ the random treasure tables are left out.
       spell-like abilities and spells as buttons with their uses left, the class levels added and
       their adjustments; the companion's special attacks, the familiar; which class a prestige
       class advances.
+16. The templates' remaining numbers (done):
+    - `use-template-attack` takes the attack: the special one, the natural attacks a template
+      gives (Table 17 by size: a half-dragon's or half-fiend's claws and bite, a skeleton's
+      claws, a vampire's slam, a zombie's slam a size larger; to hit, damage), a ghost's
+      corrupting gaze, draining touch (heals 5), frightful moan, malevolence, telekinesis (one
+      for every 3 CR, picked: `creature.ghost.*`, checked);
+    - `use-template-sla`: a half-celestial's or half-fiend's spell-like abilities by Hit Dice,
+      their uses a day counted, caster level its Hit Dice, DC 10 + the spell's level + Charisma;
+    - `apply-acquired-template` (once): a skeleton or zombie drops its class levels, feats and
+      skill ranks (Improved Initiative, Toughness), a zombie gains its Hit Dice by size, a
+      skeletal champion 2, a creature without racial Hit Dice 1;
+    - Table 16's spellcasting classes are key only for the class the creature casts as
+      (`castsAs`, read by `monsters-import.mjs` from its spells' lists);
+    - Play: the template's attacks as buttons, the ghost's picks, the template spell-like
+      abilities with their uses, Apply its Hit Dice.
 
 ### Not yet modelled
 
@@ -2621,13 +2636,9 @@ the random treasure tables are left out.
 - The creatures' special abilities without numbers (text in their description); a special
   attack's effect beyond its dice and DC (grabbed, swallowed, frightened); 7 of the creatures'
   spells not in the SRD's list (banishment, expeditious retreat) and one the text cut.
-- What a template changes with no number, or the game master picks: a ghost's speed, its
-  special attacks past corrupting touch; a template's new natural attacks; a skeleton's or
-  zombie's dropped class levels, feats and skill ranks, a zombie's bonus Hit Dice (added with
-  Add Hit Dice), a skeletal champion's +2 racial Hit Dice; the template spell-like abilities'
-  uses (listed, not counted).
-- The classes Table 16 marks key only when their spellcasting stacks with the creature's
-  (taken as key when its role is spell).
+- What a template changes with no number: a ghost's incorporeal state and speed (text), a
+  racial Hit Die's new die type (the hit points already rolled stay); a creature's class levels
+  advancing its own spellcasting (the stat block's spells keep their caster level).
 - A poison's unconsciousness and other effects with no number.
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
