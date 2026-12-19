@@ -96,6 +96,13 @@
         color: var(--accent-ink);
         border-color: var(--accent);
       }
+      .conn {
+        margin-bottom: 6px;
+      }
+      .conn ul {
+        margin: 2px 0 4px 18px;
+        padding: 0;
+      }
       .row {
         display: flex;
         flex-wrap: wrap;
@@ -214,6 +221,11 @@
           </p>
           <table class="inputs" id="homeworld"></table>
         </section>
+        <section id="secConnections">
+          <h2>Connections</h2>
+          <p class="muted">The rules give none: the table's own, kept with the character.</p>
+          <div id="connections"></div>
+        </section>
         <section id="secYaml" class="hidden">
           <h2>YAML</h2>
           <pre id="yaml" style="white-space: pre-wrap; font-size: 12px"></pre>
@@ -328,6 +340,8 @@
         $('homeworldLine').innerHTML = homeworldLine(sheetOf(v.preview ?? v));
         $('homeworld').innerHTML = homeworldRows(v);
         bindHomeworld(v, $('homeworld'));
+        $('connections').innerHTML = connectionsHtml(sheetOf(v));
+        bindConnections(v, $('connections'), sheetOf(v));
       }
 
       setupFiles();

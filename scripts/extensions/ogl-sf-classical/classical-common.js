@@ -16,7 +16,7 @@ const esc = (s) =>
   );
 const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
 const qid = (id) => (String(id).includes(':') ? id : `${PACK}:${id}`);
-let DATA = { items: {}, law: {} };
+let DATA = { items: {}, law: {}, connections: [] };
 
 async function api(path, body) {
   const res = await fetch(
@@ -247,6 +247,41 @@ function bindHomeworld(v, el) {
           value: x.dataset.num ? Number(x.value) : x.value,
         })),
   );
+}
+// Connections (the SRD has none: the table's own, free text): each list with its entries, one
+// removed by its ×, one added by its field.
+function connectionsHtml(c) {
+  return DATA.connections
+    .map((k) => {
+      const list = c.val(k.id) || [];
+      return `<div class="conn"><b>${esc(k.label)}</b>${
+        list.length
+          ? `<ul>${list.map((x, i) => `<li>${esc(x)} <button data-conn-del="${esc(k.id)}" data-i="${i}" title="Remove">×</button></li>`).join('')}</ul>`
+          : ' <span class="muted">none</span>'
+      }<div class="row"><input data-conn-new="${esc(k.id)}" placeholder="Name, and what links you"><button data-conn-add="${esc(k.id)}">Add</button></div></div>`;
+    })
+    .join('');
+}
+function bindConnections(v, el, c) {
+  const save = (id, list) => call('/api/set', { sid: v.sid, field: qid(id), value: list });
+  el.querySelectorAll('[data-conn-del]').forEach(
+    (b) =>
+      (b.onclick = () =>
+        save(
+          b.dataset.connDel,
+          (c.val(b.dataset.connDel) || []).filter((_, i) => i !== Number(b.dataset.i)),
+        )),
+  );
+  el.querySelectorAll('[data-conn-add]').forEach((b) => {
+    const input = el.querySelector(`[data-conn-new="${b.dataset.connAdd}"]`);
+    const add = () => {
+      const text = input.value.trim();
+      const list = c.val(b.dataset.connAdd) || [];
+      if (text && !list.includes(text)) save(b.dataset.connAdd, [...list, text]);
+    };
+    b.onclick = add;
+    input.onkeydown = (e) => e.key === 'Enter' && add();
+  });
 }
 function bindIdentity(v, el) {
   el.querySelectorAll('[data-field]').forEach(

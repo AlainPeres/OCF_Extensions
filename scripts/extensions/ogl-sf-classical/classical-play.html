@@ -96,6 +96,13 @@
         color: var(--accent-ink);
         border-color: var(--accent);
       }
+      .conn {
+        margin-bottom: 6px;
+      }
+      .conn ul {
+        margin: 2px 0 4px 18px;
+        padding: 0;
+      }
       .row {
         display: flex;
         flex-wrap: wrap;
@@ -277,6 +284,8 @@
           <table class="inputs" id="moneyInputs"></table>
           <table class="inputs" id="identity"></table>
           <p id="homeworldLine"></p>
+          <h3>Connections</h3>
+          <div id="connections"></div>
         </section>
         <section>
           <h2>Other actions</h2>
@@ -694,6 +703,8 @@
         $('identity').innerHTML = identityRows(v);
         bindIdentity(v, $('identity'));
         $('homeworldLine').innerHTML = `Homeworld: ${homeworldLine(sheetOf(v))}`;
+        $('connections').innerHTML = connectionsHtml(sheetOf(v));
+        bindConnections(v, $('connections'), sheetOf(v));
       }
 
       // Every other action of play, each a form from its parameters (describeAction).
