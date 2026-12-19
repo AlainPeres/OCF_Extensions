@@ -3323,9 +3323,19 @@ after changing the sources.
   effect, a stim removing fatigue for 1 damage, one more each dose before sleep),
   `drug-wears-off` (fatigued after a combat drug, 2D6 damage and exhausted after a metabolic
   accelerator) and `sleep`;
+- **`core.yaml`**, the homeworld: its Universal World Profile as fields (starport, size,
+  atmosphere, hydrographics, population, government, law level, technology level), its law
+  descriptor and trade codes computed from it (UWP Values for Trade Codes), and its skills
+  (Homeworld Skills: Gun Combat up to Medium Law, Melee Combat at High Law, the pack counting
+  Extreme Law as High; then one per trade code). `roll-homeworld` rolls the profile with the
+  world rules (size, atmosphere, hydrographics, population with its DMs, starport, government,
+  law level, technology level with its DMs and minimums); a homeworld has people, so a population
+  of 0 is read as 1. A background pick offers a homeworld skill only if neither it nor one of its
+  specializations is held; once none is left, the education list;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
-  Psionic Strength, background skills (two from the homeworld list, the rest from education),
+  Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
+  sheet), background skills (the first two from the homeworld's, the rest from education),
   the rule for a failed survival roll (a mishap, the SRD's optional rule, recommended, or death),
   then careers one after another (`serve-career`, a sub-action, since groups don't nest):
   qualification (−2 a previous career, failed after a crisis), the Drifter or the Draft (once),
@@ -3364,7 +3374,8 @@ and saves to `extensions/`.
   later one. Beside it, the character as it grows: species, UPP and age, the characteristics and
   their DMs, the careers with their terms and rank titles, the skills, alien traits, cash and
   debt, the equipment and the history (mishaps, injuries, crises in words). The identity (name,
-  gender, homeworld) and the YAML.
+  gender, homeworld's name), the homeworld (its UWP, law and trade codes, and its profile as
+  inputs, for "The profile on the sheet") and the YAML.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus);
   a skill clicked rolls a skill check (characteristic, difficulty, an Expert program held, bonus),
   any other skill from the list. Damage (its Effect, a laser) and healing, the drug wearing off,
@@ -3372,19 +3383,18 @@ and saves to `extensions/`.
   pack's situational modifiers. The equipment: quantity, worn or ready, a drug taken, an accessory
   fitted to a weapon, an item removed; a weapon, armor or piece of gear added, bought from the cash
   or not. Psionics once the Psi is tested: a talent used, learned, the Psi recovered. The careers,
-  the cash, debt and age, the identity, any other action the pack offers as a form, and the last
+  the cash, debt and age, the identity and the homeworld's UWP, law and trade codes, any other action the pack offers as a form, and the last
   result with its rolls and what it changed.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
-damage stopped by the armor, the drug worn off and slept off), and the switch from one mode to
-the other.
+damage stopped by the armor, the drug worn off and slept off), the switch from one mode to
+the other, and a homeworld set to an asteroid (C000744-C, As Ht Na Va) whose skills the first
+background pick offers.
 
 ### Not yet modelled
 
-The homeworld's trade codes and law
-level (the player picks among the homeworld skills);
-connections; the other items' effects (narrative, in their text: panaceas, the telescopic
+Connections; the other items' effects (narrative, in their text: panaceas, the telescopic
 sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, the Intelligent
 Interface an Expert program needs); the alien traits' other effects and
 the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and

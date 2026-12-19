@@ -23,8 +23,10 @@ the license and its section 15).
   Expert program on an Intelligence or Education check, sleep;
 - Psionic Strength, tested with the referee's permission (2D6 less the terms served), learning
   the five talents, their checks and costs, recovery, inhibitors;
-- creation, guided and random: species, characteristics, background skills (homeworld and
-  education), then careers one after another up to seven terms: qualification (−2 a previous
+- the homeworld: its Universal World Profile, rolled with the world rules or entered, its law
+  and trade codes, and the skills they give;
+- creation, guided and random: species, characteristics, the homeworld, background skills
+  (homeworld and education), then careers one after another up to seven terms: qualification (−2 a previous
   career) or the Drifter or the Draft (once), basic training, survival (or a mishap: the SRD's
   optional rule, recommended), commission and advancement with the rank skills, Skills and
   Training (two rolls in a career without ranks), aging and its crisis, injuries and their
@@ -47,7 +49,6 @@ and Material Benefits; the Drifter and the Draft's six careers among them.
 The sheet `scripts/extensions/ogl-sf-classical/classical.ts` (port 5185) creates and plays its
 characters in the browser.
 
-Not yet modelled: homeworld trade codes and law level (the player
-picks among the homeworld skills); connections; the
+Not yet modelled: connections; the
 alien traits' other effects, maturity and
 aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.
