@@ -2626,6 +2626,16 @@ the random treasure tables are left out.
       (`castsAs`, read by `monsters-import.mjs` from its spells' lists);
     - Play: the template's attacks as buttons, the ghost's picks, the template spell-like
       abilities with their uses, Apply its Hit Dice.
+17. The creatures' last numbers (done):
+    - an undead template (ghost, lich, skeleton, skeletal champion, vampire, zombie) makes the
+      racial Hit Dice d8s: the hit points change by half the difference a die (a magical
+      beast's d10s: −1 a Hit Die; a half-dragon keeps its dice, as the SRD says);
+    - class levels added in the class a creature casts as (`creature.castsAsAdded`) stack with
+      its stat block's spells: their caster level rises, and a known spell's uses a day of each
+      level the creature has gain the class table's difference between the old and the new
+      caster level (`creature.spellsADay*`; a vampire sorcerer 8 made 10: caster level 10, 4th
+      level spells 5 → 7 a day);
+    - Play: the stat block's spells show the new caster level and uses a day.
 
 ### Not yet modelled
 
@@ -2636,9 +2646,9 @@ the random treasure tables are left out.
 - The creatures' special abilities without numbers (text in their description); a special
   attack's effect beyond its dice and DC (grabbed, swallowed, frightened); 7 of the creatures'
   spells not in the SRD's list (banishment, expeditious retreat) and one the text cut.
-- What a template changes with no number: a ghost's incorporeal state and speed (text), a
-  racial Hit Die's new die type (the hit points already rolled stay); a creature's class levels
-  advancing its own spellcasting (the stat block's spells keep their caster level).
+- What a template changes with no number: a ghost's incorporeal state and speed (text). A
+  creature's class levels give its stat block no spell level it didn't have, nor prepared
+  spells: those are picked by the game master.
 - A poison's unconsciousness and other effects with no number.
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
