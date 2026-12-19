@@ -1,0 +1,10 @@
+id: magic-items.orb-of-storms
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 48000
+  weight: 6
+  casterLevel: 18

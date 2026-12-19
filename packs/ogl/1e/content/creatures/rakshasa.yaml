@@ -54,8 +54,6 @@ fields:
     - 1
     - 1
     - 1
-  castsAs:
-    - classes.sorcerer
   roles:
     - combat
     - spell
@@ -162,6 +160,8 @@ fields:
     - -1
     - -1
     - -1
+  castsAs:
+    - classes.sorcerer
 effects:
   - target: proficiencies.weapons
     op: grant

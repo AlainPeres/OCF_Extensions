@@ -1506,7 +1506,7 @@
                   local(c.typeId) === 'magicItem' && fields.category === 'wand'
                     ? ` (${stateOf(c, 'charges') ?? 50} charges)`
                     : '';
-                return `<tr><td>${local(c.typeId) === 'magicItem' ? `<a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>` : esc(c.label)}${esc(extra)}${c.quantity > 1 ? ' ×' + c.quantity : ''}${esc(charges)}</td><td class="muted">${local(c.typeId) === 'magicItem' ? esc(fields.slot ?? '') : esc(c.type)}</td><td class="num">${local(c.typeId) === 'armor' || (local(c.typeId) === 'magicItem' && fields.slot !== 'none') ? `<button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Remove' : 'Wear'}</button>` : ''} ${acts.includes('use-magic-item') ? `<button class="small primary" data-act="use-magic-item" data-entry="${esc(c.id)}">Use</button>` : ''} ${acts.includes('set-item-bonus') ? `<button class="small" data-bonus="${esc(c.id)}" data-min="${fields.bonusMin}" data-max="${fields.bonusMax}">Bonus</button>` : ''} ${acts.includes('drop-item') ? `<button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
+                return `<tr><td>${local(c.typeId) === 'magicItem' ? `<a href="#" data-desc="${esc(c.item)}">${esc(c.label)}</a>` : esc(c.label)}${esc(extra)}${c.quantity > 1 ? ' ×' + c.quantity : ''}${esc(charges)}</td><td class="muted">${local(c.typeId) === 'magicItem' ? esc(fields.slot ?? '') : esc(c.type)}</td><td class="num">${local(c.typeId) === 'armor' || (local(c.typeId) === 'magicItem' && fields.slot !== 'none') ? `<button class="small" data-equip="${esc(c.id)}">${c.equipped ? 'Remove' : 'Wear'}</button>` : ''} ${acts.includes('use-magic-item') ? `<button class="small primary" data-act="use-magic-item" data-entry="${esc(c.id)}">Use</button>` : ''} ${acts.includes('throw-splash-weapon') ? `<button class="small primary" data-form="throw-splash-weapon" data-entry="${esc(c.id)}">Throw</button>` : ''} ${acts.includes('set-item-bonus') ? `<button class="small" data-bonus="${esc(c.id)}" data-min="${fields.bonusMin}" data-max="${fields.bonusMax}">Bonus</button>` : ''} ${acts.includes('drop-item') ? `<button class="small" data-drop="${esc(c.id)}" data-qty="${c.quantity ?? 1}">Drop</button>` : ''}</td></tr>`;
               })
               .join('')
           : '<tr><td class="muted">Nothing carried.</td></tr>';
@@ -1731,6 +1731,9 @@
           .querySelectorAll('[data-act]')
           .forEach((b) => (b.onclick = () => run(b.dataset.act, {}, b.dataset.entry)));
         bindDrops($('gear'));
+        $('gear')
+          .querySelectorAll('[data-form]')
+          .forEach((b) => (b.onclick = () => openForm(b.dataset.form, b.dataset.entry)));
         $('gear')
           .querySelectorAll('[data-bonus]')
           .forEach(

@@ -4954,7 +4954,23 @@ creatures.shark.description: |-
   Treasure: none
 creatures.dire-shark-megalodon.name: Dire Shark (Megalodon)
 creatures.dire-shark-megalodon.description: |-
+  Large as a dragon, this shark's jaws open to reveal a cavernous, tooth-lined gullet capable of swallowing a horse whole.
+
+  Special attacks: swallow whole (2d6+15 damage, AC 17, 11 hp)
+
+  Environment: any ocean
+
+  Organization: solitary
+
+  Treasure: none
+natural-attacks.bite-4d10.name: Bite (4d10)
+creatures.shocker-lizard.name: Shocker Lizard
+creatures.shocker-lizard.description: |-
+  This dog-sized lizard has two horns, one on either side of its head, and green scales that crackle with sparks of lightning.
+
   Immune: electricity
+
+  Special attacks: shock
 
   Environment: warm marshes
 
@@ -4965,18 +4981,6 @@ creatures.dire-shark-megalodon.description: |-
   Electricity Sense (Ex) Shocker lizards automatically detect any electrical discharges within 100 feet.
 
   Shock (Su) Shocker lizards can deliver an electrical shock to a single opponent within 5 feet. This attack deals 1d8 points of nonlethal electricity damage to living opponents (Reflex DC 12 half). This save DC is Constitution-based. Additionally, if two or more shocker lizards are within 20 feet of each other, they can work together to create a lethal shock once every 1d4 rounds. This effect has a radius of 20 feet, centered on any one contributing lizard. All creatures within that radius take 2d8 points of lethal electricity damage for each lizard contributing to the shock, to a maximum of 12d8. A Reflex save (DC 10 + the number of lizards contributing) halves the damage.
-natural-attacks.bite-4d10.name: Bite (4d10)
-creatures.shocker-lizard.name: Shocker Lizard
-creatures.shocker-lizard.description: |-
-  This dog-sized lizard has two horns, one on either side of its head, and green scales that crackle with sparks of lightning.
-
-  Special attacks: swallow whole (2d6+15 damage
-
-  Environment: cold aquatic or underground
-
-  Organization: solitary or tide (2-6)
-
-  Treasure: standard Shoggoth
 creatures.shoggoth.name: Shoggoth
 creatures.shoggoth.description: |-
   This immense mound of black slime thunders forward, eyes and mouths and even stranger things forming in its heaving bulk.

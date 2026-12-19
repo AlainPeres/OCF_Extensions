@@ -1,0 +1,10 @@
+id: magic-items.gauntlet-of-rust
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: hands
+  price: 11500
+  weight: 2
+  casterLevel: 7

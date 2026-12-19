@@ -76,8 +76,6 @@ fields:
     - natural-attacks.touch-1d8
   attackCounts:
     - 1
-  castsAs:
-    - classes.wizard
   spellKind: prepared
   spellCl: 11
   spellNames:
@@ -236,6 +234,8 @@ fields:
     - -1
     - -1
     - -1
+  castsAs:
+    - classes.wizard
 effects:
   - target: ac.armor
     op: add

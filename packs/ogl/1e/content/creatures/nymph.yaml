@@ -64,8 +64,6 @@ fields:
     - weapons.dagger
   attackCounts:
     - 1
-  castsAs:
-    - classes.druid
   roles:
     - spell
   slaCl: 8
@@ -180,6 +178,8 @@ fields:
     - -1
     - -1
     - -1
+  castsAs:
+    - classes.druid
 effects:
   - target: proficiencies.weapons
     op: grant

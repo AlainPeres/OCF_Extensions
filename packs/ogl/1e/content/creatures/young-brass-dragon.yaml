@@ -66,8 +66,6 @@ fields:
     - 1
     - 2
     - 2
-  castsAs:
-    - classes.sorcerer
   roles:
     - combat
     - spell
@@ -128,6 +126,8 @@ fields:
     - -1
     - -1
     - -1
+  castsAs:
+    - classes.sorcerer
   abilityKinds:
     - breath
   abilityCounts:

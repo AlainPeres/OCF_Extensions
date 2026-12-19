@@ -4,3 +4,5 @@ fields:
   category: substance
   cost: 20
   weight: 1
+  splash: fire
+  splashDice: 1d6

@@ -1,0 +1,10 @@
+id: magic-items.rapier-of-puncturing
+type: magicItem
+tags:
+  - weapon
+fields:
+  category: weapon
+  slot: none
+  price: 50320
+  weight: 2
+  casterLevel: 13

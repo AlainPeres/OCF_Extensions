@@ -55,22 +55,6 @@ fields:
     - 1
   roles:
     - none
-  abilityKinds:
-    - swallow-whole
-  abilityCounts:
-    - 2
-  abilitySides:
-    - 6
-  abilityBonuses:
-    - 15
-  abilityDcs:
-    - 0
-  abilitySaves:
-    - none
-  abilityEnergies:
-    - none
-  abilityNotes:
-    - 2d6+15 damage, AC 17, 11 hp
 effects:
   - target: skills.climb.bonus
     op: add

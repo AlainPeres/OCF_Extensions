@@ -1,0 +1,10 @@
+id: magic-items.gem-of-brightness
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 13000
+  weight: 0
+  casterLevel: 6

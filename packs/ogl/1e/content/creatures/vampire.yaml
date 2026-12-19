@@ -75,8 +75,6 @@ fields:
     - natural-attacks.slam-1d4
   attackCounts:
     - 1
-  castsAs:
-    - classes.sorcerer
   spellKind: known
   spellCl: 8
   spellNames:
@@ -205,6 +203,8 @@ fields:
     - -1
     - -1
     - -1
+  castsAs:
+    - classes.sorcerer
   fastHealing: 5
   abilityKinds:
     - energy-drain

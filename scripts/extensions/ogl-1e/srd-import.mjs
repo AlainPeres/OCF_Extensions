@@ -937,6 +937,12 @@ const GOODS = [
   ['Wagon', 35, 0, 'transport'],
   ['Warship', 25000, 0, 'transport'],
 ];
+// The splash weapons (chapter 6): what they are, their direct hit's dice.
+const SPLASH = {
+  'Acid (flask)': { splash: 'acid', splashDice: '1d6' },
+  "Alchemist's fire (flask)": { splash: 'fire', splashDice: '1d6' },
+  'Holy water (flask)': { splash: 'holy', splashDice: '2d4' },
+};
 for (const [name, cost, weight, category, text, copies] of GOODS) {
   const id = `gear.${slug(name)}`;
   if (gear.some((g) => g.id === id)) {
@@ -949,6 +955,7 @@ for (const [name, cost, weight, category, text, copies] of GOODS) {
   texts[`${id}.name`] = name;
   if (text) texts[`${id}.description`] = text;
 }
+for (const g of gear) Object.assign(g.fields, SPLASH[texts[`${g.id}.name`]] ?? {});
 
 // Weapon and armor proficiency (chapter 3): all simple, all martial, the weapons listed; armor by
 // category, shields, tower shields. Races (chapter 2): their familiar weapons, and their own
@@ -3305,6 +3312,21 @@ const SLOTS = [
   'wrist',
   'none',
 ];
+// Price (gp), slot, weight (lbs.) of the items the book's columns scramble (their lines in other
+// items' blocks), from the SRD's tables (and a category its place mistakes); a metamagic rod at
+// its lesser price.
+const ITEM_FIX = {
+  'Demon Armor': [52260, 'armor', 50, 'armor'],
+  'Rapier of Puncturing': [50320, 'none', 2],
+  'Ring of Invisibility': [20000, 'ring', 0],
+  'Ring of Djinni Calling': [125000, 'ring', 0],
+  'Rod of the Viper': [19000, 'none', 5],
+  'Bead of Force': [3000, 'none', 0],
+  'Crown of Blasting, Major': [23760, 'head', 1],
+  'Glove of Storing': [10000, 'hands', 0],
+  'Orb of Storms': [48000, 'none', 6],
+  'Metamagic, Extend': [3000, 'none', 5],
+};
 const magicItems = [];
 {
   const mark = (re) => itemLines.findIndex((l) => re.test(l));
@@ -3318,9 +3340,19 @@ const magicItems = [];
   const minorAt = mark(/^# \*\*Minor Artifacts\*\*/);
   const majorAt = mark(/^# \*\*Major Artifacts\*\*/);
   const heads = [];
+  // An item's heading: "## **<mark>Bag of Holding</mark>**", or four without the mark.
+  const UNMARKED = [
+    'Gauntlet of Rust',
+    'Gem of Brightness',
+    'Helm of Comprehend Languages and Read Magic',
+    'Rod of Flame Extinguishing',
+  ];
   for (let i = 0; i < itemLines.length; i++) {
-    const m = /^#+ \*\*<mark>(.+?)<\/mark>\*\*\s*$/.exec(itemLines[i].trim());
-    if (m) heads.push([i, clean(m[1])]);
+    const m =
+      /^#+ \*\*<mark>(.+?)<\/mark>\*\*\s*$/.exec(itemLines[i].trim()) ??
+      /^#+ \*\*([A-Z][^*<]+?)\*\*\s*$/.exec(itemLines[i].trim());
+    if (m && (m[0].includes('<mark>') || UNMARKED.includes(m[1].trim())))
+      heads.push([i, clean(m[1])]);
   }
   heads.forEach(([i, name], k) => {
     const end = heads[k + 1]?.[0] ?? itemLines.length;
@@ -3333,12 +3365,15 @@ const magicItems = [];
       clean(
         new RegExp(`\\*\\*${label}\\*\\*\\s*([^*]*?)\\s*(?=\\*\\*[A-Z]|$)`).exec(head)?.[1] ?? '',
       ).replace(/;$/, '');
-    const price = field('Price');
+    // The items whose price, slot and weight lines the book's columns put in other blocks: as
+    // the SRD's tables give them.
+    const fix = ITEM_FIX[name];
+    const price = fix ? `${fix[0].toLocaleString('en-US')} gp` : field('Price');
     const special = i > cursedAt;
     if (!price && !special) return;
     const id = `magic-items.${slug(name)}`;
     if (magicItems.some((x) => x.id === id)) return;
-    const slotText = field('Slot').toLowerCase();
+    const slotText = (fix?.[1] ?? field('Slot')).toLowerCase();
     const slot = SLOTS.find((s) => slotText.startsWith(s)) ?? 'none';
     let category =
       i < shieldsAt
@@ -3368,12 +3403,13 @@ const magicItems = [];
               : /Spear|Sword|Axe|Mace|Arrow|Blade/.test(name)
                 ? 'weapon'
                 : 'wondrous';
+    if (fix?.[3]) category = fix[3];
     const priceGp = Number((/([\d,]+)\s*gp/.exec(price)?.[1] ?? '0').replace(/,/g, ''));
     const fields = {
       category,
       slot,
       price: priceGp,
-      weight: lbs(field('Weight')) ?? 0,
+      weight: fix ? fix[2] : (lbs(field('Weight')) ?? 0),
       casterLevel: Number(/(\d+)/.exec(field('CL'))?.[1] ?? 0),
     };
     if (special && i < minorAt) fields.cursed = true;
@@ -3387,7 +3423,7 @@ const magicItems = [];
     magicItems.push({ id, type: 'magicItem', tags: [category], fields });
     texts[`${id}.name`] = name;
     texts[`${id}.description`] = [
-      `**Aura** ${field('Aura')}; **CL** ${field('CL')}; **Slot** ${field('Slot')}; **Price** ${price || '—'}; **Weight** ${field('Weight')}`,
+      `**Aura** ${field('Aura')}; **CL** ${field('CL')}; **Slot** ${fix?.[1] ?? field('Slot')}; **Price** ${price || '—'}; **Weight** ${fix ? (fix[2] ? `${fix[2]} lbs.` : '—') : field('Weight')}`,
       body.map(clean).join('\n\n').slice(0, 2000),
     ]
       .join('\n\n')

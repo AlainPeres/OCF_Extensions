@@ -74,8 +74,6 @@ fields:
   attackCounts:
     - 1
     - 2
-  castsAs:
-    - classes.cleric
   roles:
     - combat
     - spell
@@ -288,6 +286,8 @@ fields:
     - -1
     - -1
     - -1
+  castsAs:
+    - classes.cleric
 effects:
   - target: proficiencies.weapons
     op: grant

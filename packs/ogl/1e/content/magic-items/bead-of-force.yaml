@@ -1,0 +1,10 @@
+id: magic-items.bead-of-force
+type: magicItem
+tags:
+  - wondrous
+fields:
+  category: wondrous
+  slot: none
+  price: 3000
+  weight: 0
+  casterLevel: 10

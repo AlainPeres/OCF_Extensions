@@ -188,8 +188,12 @@ contentTypes:
       # How many units the book's price buys (arrows, 20 for 1 gp).
       bundle: { type: integer, default: 1, min: 1 }
       ammunition: { type: enum, values: [arrows, bolts, bullets, blowgun-darts] }
+      # A splash weapon (acid, alchemist's fire, holy water): its direct hit's dice.
+      splash: { type: enum, values: [none, acid, fire, holy], default: none }
+      splashDice: { type: dice, default: 1d6 }
     actions:
       - use: drop-item
+      - use: throw-splash-weapon
 
 fields:
   # Proficiencies: every simple or martial weapon, those listed, armor by category, shields.
@@ -585,6 +589,66 @@ actions:
         result: "'acquired'"
         data:
           cost: flags.cost
+
+  # A splash weapon thrown (chapter 8): a ranged touch attack (range increment 10 feet; no
+  # nonproficiency penalty), or one against AC 5 at a grid intersection (no direct hit). A hit:
+  # its direct hit's dice on the target, 1 point of splash within 5 feet (holy water only on
+  # undead and evil outsiders; alchemist's fire burns 1d6 more the next round, DC 15 Reflex to
+  # put out). A miss: 1d8 for where it lands (1 short, 2–8 clockwise), its splash there. One
+  # flask is spent.
+  - id: throw-splash-weapon
+    tags: [combat, attack]
+    available: item.splash != 'none'
+    params:
+      ac: { type: integer, optional: true }
+      intersection: { type: boolean, default: false }
+      # The target an undead creature or an evil outsider (holy water harms only those).
+      undead: { type: boolean, default: false }
+    results: [hit, miss, rolled]
+    steps:
+      - id: attack
+        kind: action
+        use: attack-roll
+        params:
+          kind: "'ranged'"
+          ac: 'params.intersection ? 5 : has(params.ac) ? params.ac : -1'
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              known: params.intersection || has(params.ac)
+              hit: steps.attack.result in ['hit', 'critical']
+              harms: "item.splash != 'holy' || params.undead"
+      - id: direct
+        kind: roll
+        when: '!params.intersection && flags.harms && (flags.hit || !flags.known)'
+        tags: [damage]
+        parts: [{ dice: item.splashDice }]
+      - id: burn
+        kind: roll
+        when: "item.splash == 'fire' && !params.intersection && (flags.hit || !flags.known)"
+        tags: [damage]
+        parts: [{ dice: 1d6 }]
+      - id: misdirection
+        kind: roll
+        when: flags.known && !flags.hit
+        parts: [{ dice: 1d8 }]
+      - id: spend
+        kind: changes
+        changes:
+          - { type: removeItem, entry: self, when: self.quantity <= 1 }
+          - { type: adjustQuantity, entry: self, by: -1, when: self.quantity > 1 }
+      - id: result
+        kind: outcome
+        result: "!flags.known ? 'rolled' : flags.hit ? 'hit' : 'miss'"
+        data:
+          total: steps.attack.data.total
+          damage: 'has(steps.direct) ? steps.direct.total : 0'
+          splash: 'flags.harms ? 1 : 0'
+          energy: "item.splash == 'acid' ? 'acid' : item.splash == 'fire' ? 'fire' : 'none'"
+          burnNextRound: 'has(steps.burn) ? steps.burn.total : 0'
+          landsAt: 'has(steps.misdirection) ? steps.misdirection.total : 0'
 
   - id: drop-item
     tags: [gear]

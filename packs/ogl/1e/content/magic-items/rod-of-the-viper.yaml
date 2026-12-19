@@ -1,0 +1,10 @@
+id: magic-items.rod-of-the-viper
+type: magicItem
+tags:
+  - rod
+fields:
+  category: rod
+  slot: none
+  price: 19000
+  weight: 5
+  casterLevel: 10

@@ -1,0 +1,10 @@
+id: magic-items.ring-of-djinni-calling
+type: magicItem
+tags:
+  - ring
+fields:
+  category: ring
+  slot: ring
+  price: 125000
+  weight: 0
+  casterLevel: 17

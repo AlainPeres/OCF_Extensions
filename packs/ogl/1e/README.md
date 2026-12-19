@@ -44,11 +44,11 @@ the creatures:
   rage, inspire courage and smite evil as toggles; sneak attack, weapon and armor training,
   bravery, the monk's AC, unarmed damage and speed, divine grace, trap sense, damage reduction;
   saves against fear, poison, spells and the like; the racial traits' numbers;
-- 614 spells with their school and levels by class; the spells a day of the seven casting
+- 616 spells with their school and levels by class; the spells a day of the seven casting
   classes (with the bonus spells of the ability and the cleric's domain slot), the spells known of
   the sorcerer and bard, the wizard's spellbook; preparing and casting (save DC, caster level,
   arcane spell failure), rest; each casting class with its own magic, as many as a character has;
-- 299 magic items with their slot, price and text, the common ones' numbers (ring of
+- 313 magic items with their slot, price and text, the common ones' numbers (ring of
   protection, cloak of resistance, amulet of natural armor, bracers of armor, belts and
   headbands, skill items), one item a body slot; masterwork and magic weapons and armor
   (enhancement +1 to +5); potions, scrolls and wands of a spell;
@@ -76,7 +76,7 @@ the creatures:
   levels added to a creature (its roles, Table 16; in the class it casts as, they advance its
   stat block's spells); the companion's special attacks; incorporeal creatures, frightful
   presence's rounds, unconsciousness from poisons, the familiar's Alertness, the companion's
-  link;
+  link; the splash weapons (acid, alchemist's fire, holy water);
 - a sheet of its own in the extensions (`scripts/extensions/ogl-1e/ogl-1e.ts`: Create and Play).
 
 Not yet modelled: the granted powers with no number; the familiar's and companion's powers
