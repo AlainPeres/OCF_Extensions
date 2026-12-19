@@ -8,8 +8,8 @@
 # The SRD's optional rule for a failed survival roll (a mishap instead of death) is the
 # recommended pick. A characteristic brought to 0 by an injury or by aging is a crisis: the
 # medical care (1D6 x Cr10,000) is added to the debt (an injury's less the employer's share), the
-# characteristic is back to 1, and every later qualification fails. Connections are left to the
-# table.
+# characteristic is back to 1, and every later qualification fails. The SRD gives no
+# connections: the sheet keeps the table's own (connections.*).
 creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-character, params: { random: true }, random: true }

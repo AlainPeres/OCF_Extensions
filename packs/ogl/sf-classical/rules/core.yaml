@@ -89,6 +89,13 @@ fields:
   # What befell the character in creation: each mishap and injury, as '<term>:<ID>'.
   char.history: { type: set, of: string, input: true, default: [] }
 
+  # Connections: the SRD has no rule for them; the pack keeps the table's own, free text, one entry
+  # each (a name, and what links them).
+  connections.contacts: { type: set, of: string, input: true, default: [] }
+  connections.allies: { type: set, of: string, input: true, default: [] }
+  connections.enemies: { type: set, of: string, input: true, default: [] }
+  connections.rivals: { type: set, of: string, input: true, default: [] }
+
   # The homeworld (Worlds): its Universal World Profile, rolled at creation (roll-homeworld) or
   # entered (the referee's world). Its trade codes and law descriptor follow from it, and give the
   # homeworld skills (Homeworld Skills); Extreme Law (10+) counts as High Law.

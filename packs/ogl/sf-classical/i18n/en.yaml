@@ -43,6 +43,10 @@ fields.homeworld.law.values.extreme.name: Extreme Law
 fields.homeworld.tradeCodes.name: Trade codes
 fields.homeworld.skills.name: Homeworld skills
 fields.homeworld.open.name: Homeworld skills not yet held
+fields.connections.contacts.name: Contacts
+fields.connections.allies.name: Allies
+fields.connections.enemies.name: Enemies
+fields.connections.rivals.name: Rivals
 fields.money.cash.name: Cash (Credits)
 fields.money.debt.name: Debt (Credits)
 fields.combat.stance.name: Stance
