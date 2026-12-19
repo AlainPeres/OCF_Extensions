@@ -361,7 +361,7 @@ own license where it has one; the imports, the sheet's server and its pages stay
 | `scripts/extensions/lovecraft-jazz-age/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                                 |
 | `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                              |
 | `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals (and their effects), tomes, artifacts, cults, creatures |
-| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 614 spells, 259 items, 357 creatures)                 |
+| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 616 spells, 259 items, 357 creatures)                 |
 | `scripts/extensions/ogl-1e/sources/rules/`                     | The first edition fantasy SRD the pack models (Markdown), and its OGL                                  |
 | `scripts/extensions/ogl-1e/ogl-1e.ts` + `.html`                | First edition fantasy sheet: Create and Play in one page                                               |
 | `scripts/extensions/ogl-1e/ogl-1e-create.html`                 | The first edition fantasy sheet's Create mode                                                          |
@@ -2400,7 +2400,7 @@ their levels: rage powers, rogue talents, mercies, weapon training, favored enem
 slot; domains, bloodline, school, bonds; the monk's bonus feats (by level), the ranger's combat
 style and its feats, the wizard's bonus feats; the feats a class gives (the monk's Improved Unarmed
 Strike and Stunning Fist, the ranger's Endurance, the sorcerer's Eschew Materials, the wizard's
-Scribe Scroll). The weapons carry their groups (Weapon Training). The 614 spells of the Spell List
+Scribe Scroll). The weapons carry their groups (Weapon Training). The 616 spells of the Spell List
 (their school and levels from their header, the rest of the header and the text as their
 description; 30 whose header lines the book's columns put in another spell's block have their school
 and levels written in the import, and the lines of ghost sound, giant form I and ghoul touch, which
@@ -2414,8 +2414,8 @@ level (80) with their descriptions, their hit die, ranks and class skills, and t
 the numbers as prerequisites the sheet checks (base attack, ranks, feats, race, sneak attack, spell
 levels, martial proficiency), the rest (alignment, languages, a special deed) in the class's
 description. The book's "Pathfinder chronicler" is the chronicler: the name is its publisher's
-Product Identity. The 259 magic items of chapter 16 (their category, slot, price, weight, caster
-level, aura and text; 6 whose entry the Markdown loses written in the import), and the potion,
+Product Identity. The 313 magic items of chapter 16 (their category, slot, price, weight, caster
+level, aura and text; 16 whose entry the Markdown loses written in the import), and the potion,
 scroll and wand of a spell. It also writes `rules/skills.yaml`, `rules/feat-slots.yaml` and
 `rules/spell-slots.yaml`, and the texts (`i18n/en/srd.yaml`). Run it again after changing the SRD:
 
@@ -2651,6 +2651,19 @@ the random treasure tables are left out.
       banishment and expeditious retreat (their headings badly formed), eyebite's levels, the
       planetar's spells the columns cut (cure moderate wounds and the rest of 2nd and 1st level);
     - Play: the damage's source, the familiar's and companion's boxes, the incorporeal line.
+19. Splash weapons and the last import gaps (done):
+    - the splash weapons (acid, alchemist's fire, holy water: `splash` and `splashDice` on the
+      gear): `throw-splash-weapon`, a ranged touch attack against the AC given (or a grid
+      intersection, AC 5), the direct hit's dice, 1 point of splash, alchemist's fire's 1d6 burn
+      the next round, holy water harming only undead and evil outsiders, a miss's 1d8 direction,
+      the flask spent; Play: a Throw button on the gear;
+    - 14 magic items the import missed (their heading not marked, or their price, slot and weight
+      lost in the Markdown): bead of force, crown of blasting (major), demon armor, gauntlet of
+      rust, gem of brightness, glove of storing, helm of comprehend languages and read magic,
+      metamagic rod (extend), orb of storms, rapier of puncturing, ring of djinni calling, ring of
+      invisibility, rod of flame extinguishing, rod of the viper;
+    - the shocker lizard's and the dire shark's descriptions, mixed in the bestiary's text, put
+      right: the shark has its swallow whole again, the lizard no longer.
 
 ### Not yet modelled
 
@@ -2659,8 +2672,7 @@ the random treasure tables are left out.
 - The animal companion's and familiar's share spells, link and other powers with no number; the
   familiar's own sheet (its numbers are on the master's).
 - The creatures' special abilities without numbers (text in their description); a special
-  attack's effect on its target (grabbed, swallowed, frightened), set on the target's sheet. The bestiary's text mixes the
-  shocker lizard's and the dire shark's lines: the lizard has the shark's swallow whole.
+  attack's effect on its target (grabbed, swallowed, frightened), set on the target's sheet.
 - What a template changes with no number: a ghost's fly speed (text). A creature's class levels give its stat block no spell level it didn't have, nor prepared
   spells: those are picked by the game master.
 - An affliction's other effects with no number (see text).
