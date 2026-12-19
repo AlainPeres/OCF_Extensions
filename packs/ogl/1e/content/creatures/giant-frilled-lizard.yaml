@@ -46,6 +46,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - none
 effects:
   - target: ac.armor
     op: add

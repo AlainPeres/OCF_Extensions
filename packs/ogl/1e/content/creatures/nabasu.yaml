@@ -69,6 +69,50 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
+    - skill
+  slaCl: 8
+  slaNames:
+    - deeper darkness
+    - greater teleport
+    - telekinesis
+    - enervation
+    - silence
+    - vampiric touch
+    - mass hold person
+    - regenerate
+    - summon
+  slaSpells:
+    - spells.deeper-darkness
+    - spells.teleport-greater
+    - spells.telekinesis
+    - spells.enervation
+    - spells.silence
+    - spells.vampiric-touch
+    - spells.hold-person-mass
+    - spells.regenerate
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 3
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 19
+    - 0
+    - 16
+    - 0
+    - 21
+    - 0
+    - 0
 effects:
   - target: ac.dodge
     op: add

@@ -52,3 +52,5 @@ fields:
     - natural-attacks.bite-2d8
   attackCounts:
     - 1
+  roles:
+    - none

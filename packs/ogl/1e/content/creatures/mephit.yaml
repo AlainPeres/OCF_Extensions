@@ -53,6 +53,15 @@ fields:
     - natural-attacks.claw-1d3
   attackCounts:
     - 2
+  slaCl: 6
+  slaNames:
+    - summon
+  slaSpells:
+    - ''
+  slaUses:
+    - 1
+  slaDcs:
+    - 0
   fastHealing: 2
   abilityKinds:
     - breath

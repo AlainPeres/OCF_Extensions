@@ -65,6 +65,8 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  roles:
+    - spell
 effects:
   - target: skills.knowledgeArcana.bonus
     op: add

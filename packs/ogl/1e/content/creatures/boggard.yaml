@@ -48,6 +48,8 @@ fields:
     - weapons.morningstar
   attackCounts:
     - 1
+  roles:
+    - combat
   ferocity: true
 effects:
   - target: proficiencies.weapons

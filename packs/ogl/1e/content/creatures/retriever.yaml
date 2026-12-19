@@ -57,4 +57,15 @@ fields:
   attackCounts:
     - 1
     - 4
+  roles:
+    - combat
+  slaCl: 20
+  slaNames:
+    - discern location
+  slaSpells:
+    - spells.discern-location
+  slaUses:
+    - 0
+  slaDcs:
+    - 0
   fastHealing: 5

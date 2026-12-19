@@ -72,6 +72,37 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  spellKind: known
+  spellCl: 1
+  spellNames:
+    - mage armor
+    - shield
+  spellIds:
+    - spells.mage-armor
+    - spells.shield
+  spellLevels:
+    - 1
+    - 1
+  spellCounts:
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+  spellPerDay:
+    - -1
+    - 4
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
   abilityCounts:

@@ -76,6 +76,104 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 16
+  slaNames:
+    - ghost sound
+    - minor image
+    - ventriloquism
+  slaSpells:
+    - spells.ghost-sound
+    - spells.minor-image
+    - spells.ventriloquism
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 13
+    - 14
+    - 14
+  spellKind: known
+  spellCl: 5
+  spellNames:
+    - invisibility
+    - resist energy
+    - alarm
+    - mage armor
+    - shield
+    - true strike
+    - arcane mark
+    - detect magic
+    - mage hand
+    - mending
+    - read magic
+    - resistance
+  spellIds:
+    - spells.invisibility
+    - spells.resist-energy
+    - spells.alarm
+    - spells.mage-armor
+    - spells.shield
+    - spells.true-strike
+    - spells.arcane-mark
+    - spells.detect-magic
+    - spells.mage-hand
+    - spells.mending
+    - spells.read-magic
+    - spells.resistance
+  spellLevels:
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 7
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

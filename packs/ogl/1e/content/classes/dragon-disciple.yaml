@@ -23,6 +23,7 @@ fields:
     - 7
     - 8
     - 10
+  castingKind: arcane
 effects:
   - target: skills.diplomacy.classSkill
     op: set

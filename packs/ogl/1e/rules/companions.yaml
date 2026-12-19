@@ -16,6 +16,76 @@ fields:
     values: [none, bat, cat, hawk, lizard, monkey, owl, rat, raven, toad, viper, weasel]
     input: true
     default: none
+  # The familiar itself (chapter 3, "Familiars"): the animal's statistics (the bestiary's),
+  # with its master's level in the classes that grant one (wizard, sorcerer; they stack): half
+  # the master's hit points, the master's base attack bonus, each save the better of its own
+  # (Fortitude +2, Reflex +2, Will +0) and the master's, the natural armor bonus and Intelligence
+  # of the table, spell resistance from 11th level (level + 5); its specials by level.
+  familiar.index:
+    type: integer
+    formula: "indexOf(['none', 'bat', 'cat', 'hawk', 'lizard', 'monkey', 'owl', 'rat', 'raven', 'toad', 'viper', 'weasel'], familiar.kind)"
+  familiar.creature:
+    type: string
+    formula: "familiar.index < 1 ? '' : ['', @creatures.bat, @creatures.cat, @creatures.hawk, @creatures.lizard, @creatures.monkey, @creatures.owl, @creatures.rat, @creatures.raven, @creatures.toad, @creatures.viper, @creatures.weasel][familiar.index]"
+  familiar.level:
+    type: integer
+    formula: 'familiar.index < 1 ? 0 : classes.wizard.level + classes.sorcerer.level'
+  familiar.naturalAdj:
+    { type: integer, formula: 'familiar.level < 1 ? 0 : floor((familiar.level + 1) / 2)' }
+  familiar.str:
+    { type: integer, formula: "familiar.index < 1 ? 0 : itemField(familiar.creature, 'str')" }
+  familiar.dex:
+    { type: integer, formula: "familiar.index < 1 ? 0 : itemField(familiar.creature, 'dex')" }
+  familiar.con:
+    { type: integer, formula: "familiar.index < 1 ? 0 : itemField(familiar.creature, 'con')" }
+  familiar.int:
+    type: integer
+    formula: "familiar.index < 1 ? 0 : max(itemField(familiar.creature, 'int'), 6 + floor((familiar.level - 1) / 2))"
+  familiar.wis:
+    { type: integer, formula: "familiar.index < 1 ? 0 : itemField(familiar.creature, 'wis')" }
+  familiar.cha:
+    { type: integer, formula: "familiar.index < 1 ? 0 : itemField(familiar.creature, 'cha')" }
+  familiar.hd:
+    type: integer
+    formula: "familiar.index < 1 ? 0 : max(level.total, itemField(familiar.creature, 'hitDice'))"
+  familiar.sizeMod:
+    type: integer
+    formula: >-
+      familiar.index < 1 ? 0
+        : [8, 4, 2, 1, 0, -1, -2, -4, -8][indexOf(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'], itemField(familiar.creature, 'size'))]
+  familiar.hp: { type: integer, formula: 'familiar.index < 1 ? 0 : floor(hp.max / 2)' }
+  familiar.ac:
+    type: integer
+    formula: >-
+      familiar.index < 1 ? 0
+        : 10 + floor((familiar.dex - 10) / 2) + familiar.sizeMod + itemField(familiar.creature, 'naturalArmor') + familiar.naturalAdj
+  familiar.fort:
+    type: integer
+    formula: 'familiar.index < 1 ? 0 : max(2, saves.fort.base) + floor((familiar.con - 10) / 2)'
+  familiar.ref:
+    type: integer
+    formula: 'familiar.index < 1 ? 0 : max(2, saves.ref.base) + floor((familiar.dex - 10) / 2)'
+  familiar.will:
+    type: integer
+    formula: 'familiar.index < 1 ? 0 : max(0, saves.will.base) + floor((familiar.wis - 10) / 2)'
+  familiar.attack:
+    type: integer
+    formula: >-
+      familiar.index < 1 ? 0
+        : combat.bab + max(floor((familiar.str - 10) / 2), floor((familiar.dex - 10) / 2)) + familiar.sizeMod
+  familiar.speed:
+    { type: string, formula: "familiar.index < 1 ? '' : itemField(familiar.creature, 'speeds')" }
+  familiar.sr: { type: integer, formula: 'familiar.level >= 11 ? familiar.level + 5 : 0' }
+  familiar.specials:
+    type: string
+    formula: >-
+      familiar.level < 1 ? ''
+        : 'Alertness (master), improved evasion, share spells, empathic link'
+          + (familiar.level >= 3 ? ', deliver touch spells' : '')
+          + (familiar.level >= 5 ? ', speak with master' : '')
+          + (familiar.level >= 7 ? ', speak with animals of its kind' : '')
+          + (familiar.level >= 11 ? ', spell resistance' : '')
+          + (familiar.level >= 13 ? ', scry on familiar' : '')
   # The light where the character is (chapter 7): bright, normal, dim (shadows), darkness.
   env.light: { type: enum, values: [bright, normal, dim, darkness], input: true, default: normal }
 
@@ -166,6 +236,23 @@ fields:
       type: string,
       formula: "['', '30 ft., climb 30 ft.', '30 ft., burrow 10 ft., climb 10 ft.', '40 ft.', '10 ft., fly 80 ft.', '40 ft.', '50 ft.', '40 ft.', '50 ft.', '20 ft., swim 30 ft.', '60 ft.', '40 ft.', '50 ft.', '40 ft.', 'swim 60 ft.', '20 ft., climb 20 ft., swim 20 ft.', '20 ft., climb 20 ft., swim 20 ft.', '50 ft.'][companion.index]",
     }
+  # Its combat maneuver bonus, and its special attacks (the SRD's list): trip on a bite (small
+  # cat, wolf), grab (+4 on its grapple: constrictor; big cat and crocodile advanced), rake (big
+  # cat, 2 at its attack: 1d4, advanced 1d6), constrict (constrictor advanced: 1d4), poison
+  # (viper: Fortitude DC 10 + half its Hit Dice + Constitution, 1d2 Constitution a round for 6
+  # rounds, 1 save), death roll (crocodile advanced: bite damage and a trip).
+  companion.cmb:
+    type: integer
+    formula: 'companion.bab + floor((companion.str - 10) / 2) - companion.sizeMod'
+  companion.specials:
+    type: string
+    formula: >-
+      companion.animal == 'cat-small' || companion.animal == 'wolf' ? 'trip'
+        : companion.animal == 'cat-big' ? (companion.advanced ? 'rake, grab, pounce' : 'rake')
+        : companion.animal == 'crocodile' ? (companion.advanced ? 'grab, death roll' : '')
+        : companion.animal == 'snake-constrictor' ? (companion.advanced ? 'grab, constrict' : 'grab')
+        : companion.animal == 'snake-viper' ? 'poison'
+        : companion.animal == 'dinosaur' && companion.advanced ? 'pounce' : ''
   # Evasion (3rd), devotion (6th: +4 on Will saves against enchantments), Multiattack (9th),
   # improved evasion (15th).
   companion.evasion: { type: boolean, formula: companion.level >= 3 }
@@ -254,3 +341,73 @@ actions:
         kind: outcome
         result: "'changed'"
         data: { rounds: 600 * flags.level }
+
+  # The companion's special attack: a trip or grab (its CMB, +4 to grab, against the foe's
+  # CMD), its rakes, constrict, poison or death roll (damage, DC).
+  - id: companion-special
+    tags: [combat]
+    available: companion.specials != ''
+    params:
+      kind:
+        type: enum
+        values: [trip, grab, rake, constrict, poison, death-roll]
+        default: trip
+    results: [maneuver, damage, poison, none]
+    steps:
+      - id: none
+        kind: outcome
+        when: >-
+          !(params.kind == 'trip' ? companion.animal in ['cat-small', 'wolf']
+            : params.kind == 'grab'
+              ? companion.animal == 'snake-constrictor'
+                || companion.advanced && companion.animal in ['cat-big', 'crocodile']
+            : params.kind == 'rake' ? companion.animal == 'cat-big'
+            : params.kind == 'constrict' ? companion.animal == 'snake-constrictor' && companion.advanced
+            : params.kind == 'poison' ? companion.animal == 'snake-viper'
+            : companion.animal == 'crocodile' && companion.advanced)
+        result: "'none'"
+      - id: maneuver
+        kind: roll
+        when: params.kind in ['trip', 'grab']
+        parts:
+          - dice: 1d20
+          - { value: "companion.cmb + (params.kind == 'grab' ? 4 : 0)" }
+      - id: rake1
+        kind: roll
+        when: params.kind == 'rake'
+        parts:
+          - dice: 1d20
+          - { value: companion.attack }
+      - id: rake2
+        kind: roll
+        when: params.kind == 'rake'
+        parts:
+          - dice: 1d20
+          - { value: companion.attack }
+      - id: damage
+        kind: roll
+        when: params.kind in ['rake', 'constrict', 'death-roll']
+        tags: [damage]
+        parts:
+          - dice: >-
+              params.kind == 'death-roll' ? 1d8 : params.kind == 'rake' && companion.advanced ? 1d6 : 1d4
+          - value: >-
+              params.kind == 'death-roll' ? floor(floor((companion.str - 10) / 2) * 3 / 2)
+                : floor((companion.str - 10) / 2)
+      - id: damage2
+        kind: roll
+        when: params.kind == 'rake'
+        tags: [damage]
+        parts:
+          - dice: 'companion.advanced ? 1d6 : 1d4'
+          - { value: 'floor((companion.str - 10) / 2)' }
+      - id: result
+        kind: outcome
+        result: >-
+          params.kind in ['trip', 'grab'] ? 'maneuver' : params.kind == 'poison' ? 'poison' : 'damage'
+        data:
+          check: 'has(steps.maneuver) ? steps.maneuver.total : has(steps.rake1) ? steps.rake1.total : 0'
+          check2: 'has(steps.rake2) ? steps.rake2.total : 0'
+          damage: 'has(steps.damage) ? steps.damage.total : 0'
+          damage2: 'has(steps.damage2) ? steps.damage2.total : 0'
+          dc: "params.kind == 'poison' ? 10 + floor(companion.hd / 2) + floor((companion.con - 10) / 2) : 0"

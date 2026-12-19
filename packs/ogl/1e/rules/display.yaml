@@ -221,7 +221,40 @@ display:
     casting.prepares: { hidden: true }
     casting.arcane: { hidden: true }
     spells.held: { hidden: true }
+    familiar.level: { groups: [companion] }
+    familiar.hp: { groups: [companion] }
+    familiar.ac: { groups: [companion] }
+    familiar.fort: { groups: [companion] }
+    familiar.ref: { groups: [companion] }
+    familiar.will: { groups: [companion] }
+    familiar.attack: { groups: [companion] }
+    familiar.speed: { groups: [companion] }
+    familiar.sr: { groups: [companion] }
+    familiar.specials: { groups: [companion] }
+    familiar.str: { groups: [companion] }
+    familiar.dex: { groups: [companion] }
+    familiar.con: { groups: [companion] }
+    familiar.int: { groups: [companion] }
+    familiar.wis: { groups: [companion] }
+    familiar.cha: { groups: [companion] }
+    familiar.hd: { groups: [companion] }
+    familiar.index: { hidden: true }
+    familiar.creature: { hidden: true }
+    familiar.naturalAdj: { hidden: true }
+    familiar.sizeMod: { hidden: true }
+    'creature.sla{slaSlot}.used': { hidden: true }
+    'creature.spell{creatureSpell}.used': { hidden: true }
+    'creature.spellLevel{spellLevel}.used': { hidden: true }
     spells.picked.sorcerer: { hidden: true }
+    'spells.{caster}.held': { hidden: true }
+    casting.prestigeArcane: { hidden: true }
+    casting.prestigeDivine: { hidden: true }
+    casting.prestigeTo: { hidden: true }
+    casting.prestigeArcaneTo: { hidden: true }
+    casting.prestigeDivineTo: { hidden: true }
+    casting.prestigeClass: { groups: [magic] }
+    casting.prestigeArcaneClass: { groups: [magic] }
+    casting.prestigeDivineClass: { groups: [magic] }
     spells.picked.bard: { hidden: true }
     spells.picked.wizard: { hidden: true }
     casting.casters: { hidden: true }
@@ -293,6 +326,8 @@ display:
     companion.attack: { groups: [companion] }
     companion.cmd: { groups: [companion] }
     companion.attacks: { groups: [companion] }
+    companion.cmb: { groups: [companion] }
+    companion.specials: { groups: [companion] }
     companion.speed: { groups: [companion] }
     companion.evasion: { groups: [companion] }
     companion.devotion: { groups: [companion] }
@@ -305,6 +340,27 @@ display:
     companion.ranksTop: { hidden: true }
     companion.tricksKnown: { groups: [companion] }
     creature.template: { groups: [identity] }
+    creature.acquired: { groups: [identity] }
+    creature.dragonKind: { groups: [identity] }
+    'creature.plus4.{ability}': { groups: [identity] }
+    creature.templateNotes: { groups: [identity] }
+    creature.templateSla: { groups: [identity] }
+    creature.templateDc: { groups: [identity] }
+    creature.racialHd: { groups: [identity] }
+    creature.channelResistance: { groups: [identity] }
+    creature.breathUsed: { groups: [identity] }
+    creature.breathEnergy: { groups: [identity] }
+    creature.acquiredUndead: { hidden: true }
+    creature.item: { hidden: true }
+    creature.noRole: { hidden: true }
+    creature.keyLevels: { groups: [identity] }
+    creature.otherLevels: { groups: [identity] }
+    creature.heroicLevels: { hidden: true }
+    creature.crFromClass: { hidden: true }
+    'creature.classAdjust.{ability}': { groups: [identity] }
+    creature.crTextIndex: { hidden: true }
+    creature.undeadCrIndex: { hidden: true }
+    creature.crAcquired: { hidden: true }
     creature.sizeSteps: { groups: [identity] }
     creature.addedHd: { groups: [identity] }
     creature.addedHp: { hidden: true }

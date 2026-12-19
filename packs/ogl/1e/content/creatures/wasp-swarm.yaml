@@ -48,6 +48,8 @@ fields:
     - natural-attacks.sting-1d8
   attackCounts:
     - 1
+  roles:
+    - none
 effects:
   - target: skills.perception.bonus
     op: add

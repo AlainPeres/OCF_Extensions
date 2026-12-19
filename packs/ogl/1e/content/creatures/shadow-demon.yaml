@@ -70,6 +70,45 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - skill
+  slaCl: 10
+  slaNames:
+    - deeper darkness
+    - fear
+    - greater teleport
+    - telekinesis
+    - shadow conjuration
+    - shadow evocation
+    - magic jar
+    - summon
+  slaSpells:
+    - spells.deeper-darkness
+    - spells.fear
+    - spells.teleport-greater
+    - spells.telekinesis
+    - spells.shadow-conjuration
+    - spells.shadow-evocation
+    - spells.magic-jar
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 18
+    - 0
+    - 19
+    - 18
+    - 19
+    - 19
+    - 0
 effects:
   - target: ac.deflection
     op: add

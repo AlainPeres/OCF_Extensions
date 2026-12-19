@@ -52,6 +52,21 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 4
+  slaNames:
+    - detect evil
+    - detect good
+  slaSpells:
+    - spells.detect-evil
+    - spells.detect-good
+  slaUses:
+    - -1
+    - -1
+  slaDcs:
+    - 0
+    - 0
 effects:
   - target: skills.perception.bonus
     op: add

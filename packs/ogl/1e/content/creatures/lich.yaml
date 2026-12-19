@@ -76,6 +76,164 @@ fields:
     - natural-attacks.touch-1d8
   attackCounts:
     - 1
+  spellKind: prepared
+  spellCl: 11
+  spellNames:
+    - circle of death
+    - globe of invulnerability
+    - maximized fireball
+    - cloudkill
+    - cone of cold
+    - quickened magic missile
+    - waves of fatigue
+    - dimension door
+    - enervation
+    - fire shield
+    - wall of ice
+    - dispel magic
+    - fireball
+    - suggestion
+    - vampiric touch
+    - darkness
+    - extended mage armor
+    - false life
+    - scorching ray
+    - see invisibility
+    - spectral hand
+    - magic missile
+    - ray of enfeeblement
+    - shield
+    - bleed
+    - detect magic
+    - ray of frost
+    - read magic
+  spellIds:
+    - spells.circle-of-death
+    - spells.globe-of-invulnerability
+    - spells.fireball
+    - spells.cloudkill
+    - spells.cone-of-cold
+    - spells.magic-missile
+    - spells.waves-of-fatigue
+    - spells.dimension-door
+    - spells.enervation
+    - spells.fire-shield
+    - spells.wall-of-ice
+    - spells.dispel-magic
+    - spells.fireball
+    - spells.suggestion
+    - spells.vampiric-touch
+    - spells.darkness
+    - spells.mage-armor
+    - spells.false-life
+    - spells.scorching-ray
+    - spells.see-invisibility
+    - spells.spectral-hand
+    - spells.magic-missile
+    - spells.ray-of-enfeeblement
+    - spells.shield
+    - spells.bleed
+    - spells.detect-magic
+    - spells.ray-of-frost
+    - spells.read-magic
+  spellLevels:
+    - 6
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 2
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 3
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+  spellDcs:
+    - 22
+    - 0
+    - 19
+    - 21
+    - 21
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 19
+    - 19
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 16
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
 effects:
   - target: ac.armor
     op: add

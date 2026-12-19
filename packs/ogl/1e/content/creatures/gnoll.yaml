@@ -46,6 +46,8 @@ fields:
     - weapons.spear
   attackCounts:
     - 1
+  roles:
+    - combat
 effects:
   - target: proficiencies.weapons
     op: grant

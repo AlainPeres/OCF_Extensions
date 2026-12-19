@@ -69,6 +69,18 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 10
+  slaNames:
+    - ghost sound
+  slaSpells:
+    - spells.ghost-sound
+  slaUses:
+    - 0
+  slaDcs:
+    - 11
   abilityKinds:
     - breath
   abilityCounts:

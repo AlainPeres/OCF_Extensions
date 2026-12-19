@@ -55,6 +55,55 @@ fields:
     - 1
     - 1
     - 1
+  slaCl: 9
+  slaNames:
+    - detect good
+    - detect law
+    - detect magic
+    - dancing lights
+    - darkness
+    - faerie fire
+    - clairaudience/clairvoyance
+    - deeper darkness
+    - dispel magic
+    - levitate
+    - suggestion
+  slaSpells:
+    - spells.detect-good
+    - spells.detect-law
+    - spells.detect-magic
+    - spells.dancing-lights
+    - spells.darkness
+    - spells.faerie-fire
+    - spells.clairaudience-clairvoyance
+    - spells.deeper-darkness
+    - spells.dispel-magic
+    - spells.levitate
+    - spells.suggestion
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 16
 effects:
   - target: proficiencies.weapons
     op: grant

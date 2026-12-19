@@ -92,6 +92,89 @@ fields:
     - 2
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 18
+  slaNames:
+    - blasphemy
+    - create undead
+    - fireball
+    - greater dispel magic
+    - greater teleport
+    - greater scrying
+    - invisibility
+    - magic circle against good
+    - mass hold monster
+    - persistent image
+    - power word stun
+    - scorching ray
+    - trap the soul
+    - unholy aura
+    - wall of fire
+    - quickened fireball
+    - meteor swarm
+    - summon
+    - wish
+  slaSpells:
+    - spells.blasphemy
+    - spells.create-undead
+    - spells.fireball
+    - spells.dispel-magic-greater
+    - spells.teleport-greater
+    - spells.scrying-greater
+    - spells.invisibility
+    - spells.magic-circle-against-good
+    - spells.hold-monster-mass
+    - spells.persistent-image
+    - spells.power-word-stun
+    - spells.scorching-ray
+    - spells.trap-the-soul
+    - spells.unholy-aura
+    - spells.wall-of-fire
+    - spells.fireball
+    - spells.meteor-swarm
+    - ''
+    - spells.wish
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 25
+    - 0
+    - 21
+    - 0
+    - 0
+    - 25
+    - 0
+    - 0
+    - 27
+    - 23
+    - 0
+    - 0
+    - 26
+    - 26
+    - 0
+    - 21
+    - 0
+    - 0
+    - 0
   regeneration: 5
 effects:
   - target: skills.diplomacy.bonus

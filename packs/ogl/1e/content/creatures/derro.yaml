@@ -53,6 +53,30 @@ fields:
     - 1
     - 1
     - 1
+  roles:
+    - combat
+    - skill
+  slaCl: 3
+  slaNames:
+    - darkness
+    - ghost sound
+    - daze
+    - sound burst
+  slaSpells:
+    - spells.darkness
+    - spells.ghost-sound
+    - spells.daze
+    - spells.sound-burst
+  slaUses:
+    - 0
+    - 0
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 13
+    - 13
+    - 15
 effects:
   - target: proficiencies.weapons
     op: grant

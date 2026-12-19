@@ -47,6 +47,69 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - special
+  slaCl: 6
+  slaNames:
+    - speak with plants
+    - entangle
+    - tree shape
+    - wood shape 1st— bless
+    - cause fear
+    - cure light wounds
+    - protection from lawD
+    - charm person
+    - deep slumber
+    - tree stride 0— bleed
+    - detect poison
+    - read magic
+    - resistance
+    - Death
+  slaSpells:
+    - spells.speak-with-plants
+    - spells.entangle
+    - spells.tree-shape
+    - ''
+    - spells.cause-fear
+    - spells.cure-light-wounds
+    - ''
+    - spells.charm-person
+    - spells.deep-slumber
+    - ''
+    - spells.detect-poison
+    - spells.read-magic
+    - spells.resistance
+    - ''
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 1
+  slaDcs:
+    - 15
+    - 15
+    - 0
+    - 0
+    - 14
+    - 0
+    - 0
+    - 15
+    - 17
+    - 13
+    - 0
+    - 0
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

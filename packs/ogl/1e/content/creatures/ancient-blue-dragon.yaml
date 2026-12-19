@@ -83,6 +83,212 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 24
+  slaNames:
+    - ghost sound
+    - hallucinatory terrain
+    - minor image
+    - veil
+    - ventriloquism
+  slaSpells:
+    - spells.ghost-sound
+    - spells.hallucinatory-terrain
+    - spells.minor-image
+    - spells.veil
+    - spells.ventriloquism
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 15
+    - 19
+    - 16
+    - 0
+    - 16
+  spellKind: known
+  spellCl: 13
+  spellNames:
+    - forceful hand
+    - mislead
+    - dream
+    - persistent image
+    - hold monster
+    - dimension door
+    - enervation
+    - fire shield
+    - stoneskin
+    - dispel magic
+    - displacement
+    - haste
+    - vampiric touch
+    - darkness
+    - false life
+    - invisibility
+    - resist energy
+    - shatter
+    - alarm
+    - mage armor
+    - shield
+    - true strike
+    - unseen servant
+    - arcane mark
+    - bleed
+    - detect magic
+    - light
+    - mage hand
+    - mending
+    - message
+    - read magic
+    - resistance
+  spellIds:
+    - spells.forceful-hand
+    - spells.mislead
+    - spells.dream
+    - spells.persistent-image
+    - spells.hold-monster
+    - spells.dimension-door
+    - spells.enervation
+    - spells.fire-shield
+    - spells.stoneskin
+    - spells.dispel-magic
+    - spells.displacement
+    - spells.haste
+    - spells.vampiric-touch
+    - spells.darkness
+    - spells.false-life
+    - spells.invisibility
+    - spells.resist-energy
+    - spells.shatter
+    - spells.alarm
+    - spells.mage-armor
+    - spells.shield
+    - spells.true-strike
+    - spells.unseen-servant
+    - spells.arcane-mark
+    - spells.bleed
+    - spells.detect-magic
+    - spells.light
+    - spells.mage-hand
+    - spells.mending
+    - spells.message
+    - spells.read-magic
+    - spells.resistance
+  spellLevels:
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 20
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 15
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 4
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

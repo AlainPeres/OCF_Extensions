@@ -71,6 +71,49 @@ fields:
     - natural-attacks.claw-2d8
   attackCounts:
     - 2
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - greater teleport
+    - hold person
+    - major image
+    - produce flame
+    - pyrotechnics
+    - scorching ray
+    - order's wrath
+    - summon
+    - unholy blight
+  slaSpells:
+    - spells.teleport-greater
+    - spells.hold-person
+    - spells.major-image
+    - spells.produce-flame
+    - spells.pyrotechnics
+    - spells.scorching-ray
+    - spells.order-s-wrath
+    - ''
+    - spells.unholy-blight
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 17
+    - 17
+    - 0
+    - 16
+    - 0
+    - 18
+    - 0
+    - 18
 effects:
   - target: skills.intimidate.bonus
     op: add

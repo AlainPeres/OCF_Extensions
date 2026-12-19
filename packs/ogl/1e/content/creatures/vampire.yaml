@@ -75,6 +75,134 @@ fields:
     - natural-attacks.slam-1d4
   attackCounts:
     - 1
+  spellKind: known
+  spellCl: 8
+  spellNames:
+    - greater invisibility
+    - dispel magic
+    - fireball
+    - vampiric touch
+    - false life
+    - invisibility
+    - scorching ray
+    - web
+    - burning hands
+    - chill touch
+    - disguise self
+    - expeditious retreat
+    - mage armor
+    - magic missile
+    - acid splash
+    - detect magic
+    - light
+    - mage hand
+    - mending
+    - message
+    - open/close
+    - read magic
+  spellIds:
+    - spells.invisibility-greater
+    - spells.dispel-magic
+    - spells.fireball
+    - spells.vampiric-touch
+    - spells.false-life
+    - spells.invisibility
+    - spells.scorching-ray
+    - spells.web
+    - spells.burning-hands
+    - spells.chill-touch
+    - spells.disguise-self
+    - ''
+    - spells.mage-armor
+    - spells.magic-missile
+    - spells.acid-splash
+    - spells.detect-magic
+    - spells.light
+    - spells.mage-hand
+    - spells.mending
+    - spells.message
+    - spells.open-close
+    - spells.read-magic
+  spellLevels:
+    - 4
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 21
+    - 0
+    - 0
+    - 0
+    - 0
+    - 20
+    - 19
+    - 19
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 8
+    - 8
+    - 5
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   fastHealing: 5
   abilityKinds:
     - energy-drain

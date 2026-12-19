@@ -80,6 +80,45 @@ fields:
     - 5
     - 1
     - 6
+  roles:
+    - combat
+  slaCl: 16
+  slaNames:
+    - true seeing
+    - unholy aura
+    - greater teleport
+    - project image
+    - telekinesis
+    - blade barrier
+    - fly
+    - summon
+  slaSpells:
+    - spells.true-seeing
+    - spells.unholy-aura
+    - spells.teleport-greater
+    - spells.project-image
+    - spells.telekinesis
+    - spells.blade-barrier
+    - spells.fly
+    - ''
+  slaUses:
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 1
+  slaDcs:
+    - 0
+    - 25
+    - 0
+    - 23
+    - 22
+    - 23
+    - 0
+    - 0
   abilityKinds:
     - constrict
   abilityCounts:

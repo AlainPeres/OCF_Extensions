@@ -48,6 +48,8 @@ fields:
     - natural-attacks.claw-1d4
   attackCounts:
     - 2
+  roles:
+    - none
   abilityKinds:
     - constrict
   abilityCounts:

@@ -72,6 +72,88 @@ fields:
     - natural-attacks.bite-1d8
   attackCounts:
     - 1
+  roles:
+    - spell
+  slaCl: 9
+  slaNames:
+    - detect chaos
+    - detect evil
+    - detect good
+    - detect law
+    - detect thoughts
+    - ethereal jaunt
+    - invisibility
+    - plane shift
+  slaSpells:
+    - spells.detect-chaos
+    - spells.detect-evil
+    - spells.detect-good
+    - spells.detect-law
+    - spells.detect-thoughts
+    - spells.ethereal-jaunt
+    - spells.invisibility
+    - spells.plane-shift
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 15
+    - 0
+    - 0
+    - 20
+  spellKind: known
+  spellCl: 9
+  spellNames:
+    - charm monster
+    - freedom of movement
+    - gaseous form
+    - magic circle against evil
+    - summon monster III
+  spellIds:
+    - spells.charm-monster
+    - spells.freedom-of-movement
+    - spells.gaseous-form
+    - spells.magic-circle-against-evil
+    - spells.summon-monster-iii
+  spellLevels:
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 17
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - 7
+    - 4
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - constrict
   abilityCounts:

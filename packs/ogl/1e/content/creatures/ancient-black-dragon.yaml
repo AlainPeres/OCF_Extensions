@@ -82,6 +82,9 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
   abilityKinds:
     - breath
     - frightful-presence

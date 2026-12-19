@@ -56,6 +56,21 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - invisibility
+    - plane shift Air Mastery
+  slaSpells:
+    - spells.invisibility
+    - ''
+  slaUses:
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
   abilityKinds:
     - whirlwind
   abilityCounts:

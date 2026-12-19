@@ -43,3 +43,5 @@ fields:
     - natural-attacks.tendril-1d4
   attackCounts:
     - 1
+  roles:
+    - none

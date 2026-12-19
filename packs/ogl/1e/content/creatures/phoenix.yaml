@@ -68,6 +68,65 @@ fields:
     - natural-attacks.talon-2d6
   attackCounts:
     - 2
+  roles:
+    - combat
+  slaCl: 18
+  slaNames:
+    - detect magic
+    - detect poison
+    - see invisibility
+    - continual flame
+    - cure critical wounds
+    - greater dispel magic
+    - remove curse
+    - wall of fire
+    - fire storm
+    - greater restoration
+    - heal
+    - mass cure critical wounds
+    - quickened wall of fire
+  slaSpells:
+    - spells.detect-magic
+    - spells.detect-poison
+    - spells.see-invisibility
+    - spells.continual-flame
+    - spells.cure-critical-wounds
+    - spells.dispel-magic-greater
+    - spells.remove-curse
+    - spells.wall-of-fire
+    - spells.fire-storm
+    - spells.restoration-greater
+    - spells.heal
+    - spells.cure-critical-wounds-mass
+    - spells.wall-of-fire
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 24
+    - 0
+    - 0
+    - 0
+    - 0
   regeneration: 10
 effects:
   - target: skills.fly.bonus

@@ -27,6 +27,7 @@ fields:
     - 8
     - 9
     - 10
+  castingKind: arcane
 effects:
   - target: skills.climb.classSkill
     op: set

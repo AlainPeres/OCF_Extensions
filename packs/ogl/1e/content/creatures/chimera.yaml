@@ -60,6 +60,8 @@ fields:
     - 1
     - 1
     - 2
+  roles:
+    - combat
   abilityKinds:
     - breath
   abilityCounts:

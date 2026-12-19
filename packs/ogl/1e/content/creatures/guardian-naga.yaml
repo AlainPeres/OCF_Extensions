@@ -61,6 +61,36 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  roles:
+    - spell
+  spellKind: known
+  spellCl: 9
+  spellNames:
+    - divine power
+    - greater invisibility
+  spellIds:
+    - spells.divine-power
+    - spells.invisibility-greater
+  spellLevels:
+    - 4
+    - 4
+  spellCounts:
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
 effects:
   - target: skills.knowledgeArcana.bonus
     op: add

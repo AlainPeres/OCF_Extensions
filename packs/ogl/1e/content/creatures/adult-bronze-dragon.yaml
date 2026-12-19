@@ -55,6 +55,9 @@ fields:
   ranksTotal: 76
   attacks: []
   attackCounts: []
+  roles:
+    - combat
+    - spell
   abilityKinds:
     - frightful-presence
   abilityCounts:

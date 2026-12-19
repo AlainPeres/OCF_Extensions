@@ -55,6 +55,25 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 2
+  slaNames:
+    - cause fear
+    - stinking cloud
+    - summon
+  slaSpells:
+    - spells.cause-fear
+    - spells.stinking-cloud
+    - ''
+  slaUses:
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 11
+    - 13
+    - 0
 effects:
   - target: skills.escapeArtist.bonus
     op: add

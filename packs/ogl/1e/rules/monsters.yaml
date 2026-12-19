@@ -4,7 +4,121 @@
 # changes of Table 14, its CR and XP after them; and the universal monster rules with numbers:
 # fast healing, regeneration, ferocity, and the special attacks read from its stat block
 # (monsters-import.mjs), each rolled with its DC (use-creature-ability).
+families:
+  slaSlot:
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+    ]
+  # A creature's spells from its stat block (prepared ones each, known ones by level).
+  creatureSpell:
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+    ]
+
 fields:
+  # The uses of each spell-like ability today (rest renews them).
+  'creature.sla{slaSlot}.used': { type: integer, input: true, default: 0, min: 0 }
+  # The creature's spells cast today: each prepared one's, each level's known ones.
+  'creature.spell{creatureSpell}.used': { type: integer, input: true, default: 0, min: 0 }
+  'creature.spellLevel{spellLevel}.used': { type: integer, input: true, default: 0, min: 0 }
   creature.template:
     type: enum
     values: [none, advanced, celestial, fiendish, giant, young]
@@ -47,7 +161,7 @@ fields:
   # Natural attacks' damage dice, a step up (giant) or down (young).
   creature.damageStep:
     type: integer
-    formula: "creature.template == 'giant' ? 1 : creature.template == 'young' ? -1 : 0"
+    formula: "creature.sizeSteps + (creature.template == 'giant' ? 1 : creature.template == 'young' ? -1 : 0)"
   # The CR: the item's (as a number; its XP), the CR steps the added hit points are worth (Table
   # 13: the hit points each step needs), the template's.
   creature.crText: { type: string, formula: "''" }
@@ -67,7 +181,24 @@ fields:
       creature.template in ['advanced', 'giant'] ? 1
         : creature.template == 'young' ? -1
         : creature.template in ['celestial', 'fiendish'] && level.total >= 5 ? 1 : 0
-  creature.crChange: { type: integer, formula: 'creature.crFromHd + creature.crTemplate' }
+  # Class levels added to a creature (the bestiary's chapter 4, Table 16): its key levels (1 CR
+  # each), its other levels (1 CR per 2 until the levels added reach its CR, then 1 each), its
+  # heroic (not NPC) levels and their ability adjustments (+4, +4, +2, +2, +0, −2).
+  creature.keyLevels: { type: integer, formula: 0 }
+  creature.otherLevels: { type: integer, formula: 0 }
+  creature.heroicLevels: { type: integer, formula: 0 }
+  creature.crFromClass:
+    type: integer
+    formula: >-
+      creature.keyLevels
+        + floor(min(creature.otherLevels, max(1, ceil(creature.crBase))) / 2)
+        + max(0, creature.otherLevels - max(1, ceil(creature.crBase)))
+  'creature.classAdjust.{ability}': { type: integer, input: true, default: 0, min: -2, max: 4 }
+  creature.noRole:
+    { type: boolean, formula: "creature.item != '' && 'none' in itemField(creature.item, 'roles')" }
+  creature.crChange:
+    type: integer
+    formula: 'creature.crFromHd + creature.crTemplate + creature.crAcquired + creature.crFromClass'
   # The new CR: the item's moved along the CRs (1/8 … 1/2, 1, 2 …) by the change; its XP (the
   # item's when unchanged).
   creature.crIndex:
@@ -92,6 +223,137 @@ fields:
   creature.regeneration: { type: integer, formula: 0 }
   creature.regenerationStopped: { type: boolean, input: true, default: false }
   creature.ferocity: { type: boolean, formula: 'false' }
+
+  # Acquired and inherited templates (the bestiary's ghost, half-celestial, half-dragon,
+  # half-fiend, lich, skeleton, skeletal champion, vampire and zombie): the template, a
+  # half-dragon's dragon (its breath's energy), the three abilities a half-celestial or half-fiend
+  # raises by 4 (the others by 2).
+  creature.acquired:
+    type: enum
+    values:
+      [
+        none,
+        ghost,
+        half-celestial,
+        half-dragon,
+        half-fiend,
+        lich,
+        skeleton,
+        skeletal-champion,
+        vampire,
+        zombie,
+      ]
+    input: true
+    default: none
+  creature.dragonKind:
+    type: enum
+    values: [black, blue, green, red, white, brass, bronze, copper, gold, silver]
+    input: true
+    default: red
+  'creature.plus4.{ability}': { type: boolean, input: true, default: false }
+  creature.acquiredUndead:
+    {
+      type: boolean,
+      formula: "creature.acquired in ['ghost', 'lich', 'skeleton', 'skeletal-champion', 'vampire', 'zombie']",
+    }
+  # Its racial Hit Dice (its creature type's levels) and its Hit Dice.
+  creature.racialHd:
+    type: integer
+    formula: "sumCopies(copy.state.level, copy.type == 'class' && itemField(copy.item, 'creatureType'))"
+  # The DC of the template's attacks: 10 + half its Hit Dice + Charisma (a half-dragon's breath:
+  # half its racial Hit Dice + Constitution).
+  creature.templateDc:
+    type: integer
+    formula: >-
+      creature.acquired == 'half-dragon'
+        ? 10 + floor(creature.racialHd / 2) + abilities.con.mod
+        : 10 + floor(level.total / 2) + abilities.cha.mod
+  # The item's CR as an index of the CRs (1/8 … 30).
+  creature.crTextIndex:
+    {
+      type: integer,
+      formula: "max(0, indexOf(['1/8', '1/6', '1/4', '1/3', '1/2', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'], creature.crText))",
+    }
+  # A skeleton's or zombie's CR by its Hit Dice (their tables), a skeletal champion's one more.
+  creature.undeadCrIndex:
+    type: integer
+    formula: >-
+      creature.acquired == 'zombie'
+        ? (level.total <= 1 ? 2 : level.total == 2 ? 4 : level.total <= 4 ? 5 : level.total <= 6 ? 6
+          : level.total <= 8 ? 7 : level.total <= 10 ? 8 : level.total <= 12 ? 9
+          : level.total <= 16 ? 10 : min(34, 11 + floor((level.total - 17) / 4)))
+        : (level.total <= 1 ? 3 : level.total <= 3 ? 5 : level.total <= 5 ? 6 : level.total <= 7 ? 7
+          : level.total <= 9 ? 8 : level.total <= 11 ? 9 : level.total <= 14 ? 10
+          : min(34, 11 + floor((level.total - 15) / 3)))
+          + (creature.acquired == 'skeletal-champion' ? 1 : 0)
+  # The steps the acquired template moves the CR.
+  creature.crAcquired:
+    type: integer
+    formula: >-
+      creature.acquired in ['ghost', 'lich', 'vampire'] ? 2
+        : creature.acquired == 'half-dragon' ? max(2, 7 - creature.crTextIndex)
+        : creature.acquired == 'half-celestial' ? (level.total <= 5 ? 1 : level.total <= 10 ? 2 : 3)
+        : creature.acquired == 'half-fiend' ? (level.total <= 4 ? 1 : level.total <= 10 ? 2 : 3)
+        : creature.acquired in ['skeleton', 'skeletal-champion', 'zombie']
+          ? creature.undeadCrIndex - creature.crTextIndex - creature.crFromHd
+        : 0
+  # Channel resistance (a ghost, lich, vampire, skeletal champion: +4).
+  creature.channelResistance:
+    type: integer
+    formula: "creature.acquired in ['ghost', 'lich', 'vampire', 'skeletal-champion'] ? 4 : 0"
+  # A half-dragon's breath (once a day: its racial Hit Dice in d6, Reflex half), a ghost's
+  # corrupting touch (its CR in d6, Fortitude half), a lich's touch (1d8 + half its Hit Dice
+  # negative energy, Will half; Fortitude or paralyzed), a vampire's slam (2 negative levels).
+  creature.breathUsed: { type: boolean, input: true, default: false }
+  creature.breathEnergy:
+    type: enum
+    values: [acid, cold, electricity, fire, sonic]
+    formula: >-
+      creature.dragonKind in ['black', 'green', 'copper'] ? 'acid'
+        : creature.dragonKind in ['blue', 'bronze'] ? 'electricity'
+        : creature.dragonKind in ['white', 'silver'] ? 'cold' : 'fire'
+  # A half-celestial's or half-fiend's spell-like abilities by Hit Dice (cumulative; 1/day unless
+  # noted; caster level its Hit Dice), if its Intelligence or Wisdom is 8 or more.
+  creature.templateSla:
+    type: string
+    formula: >-
+      !(creature.acquired in ['half-celestial', 'half-fiend'])
+        || (abilities.int.score < 8 && abilities.wis.score < 8) ? ''
+        : creature.acquired == 'half-celestial'
+          ? (level.total >= 1 ? 'protection from evil 3/day, bless' : '')
+            + (level.total >= 3 ? ', aid, detect evil' : '')
+            + (level.total >= 5 ? ', cure serious wounds, neutralize poison' : '')
+            + (level.total >= 7 ? ', holy smite, remove disease' : '')
+            + (level.total >= 9 ? ', dispel evil' : '')
+            + (level.total >= 11 ? ', holy word' : '')
+            + (level.total >= 13 ? ', holy aura 3/day, hallow' : '')
+            + (level.total >= 15 ? ', mass charm monster' : '')
+            + (level.total >= 17 ? ', summon monster IX (celestials only)' : '')
+            + (level.total >= 19 ? ', resurrection' : '')
+          : (level.total >= 1 ? 'darkness 3/day' : '')
+            + (level.total >= 3 ? ', desecrate' : '')
+            + (level.total >= 5 ? ', unholy blight' : '')
+            + (level.total >= 7 ? ', poison 3/day' : '')
+            + (level.total >= 9 ? ', contagion' : '')
+            + (level.total >= 11 ? ', blasphemy' : '')
+            + (level.total >= 13 ? ', unholy aura 3/day, unhallow' : '')
+            + (level.total >= 15 ? ', horrid wilting' : '')
+            + (level.total >= 17 ? ', summon monster IX (fiends only)' : '')
+            + (level.total >= 19 ? ', destruction' : '')
+  # What else the template gives, as the bestiary writes it (no numbers to apply).
+  creature.templateNotes:
+    type: string
+    formula: >-
+      creature.acquired == 'ghost' ? 'fly 30 ft. (perfect); incorporeal; rejuvenation; corrupting touch'
+        : creature.acquired == 'half-celestial' ? 'fly ' + string(speed.base * 2) + ' ft. (good); immune disease; +4 on saves vs poison; smite evil; spell-like abilities by Hit Dice'
+        : creature.acquired == 'half-fiend' ? 'fly ' + string(speed.base * 2) + ' ft. (good); immune poison; 2 claws and a bite; smite good; spell-like abilities by Hit Dice'
+        : creature.acquired == 'half-dragon' ? 'fly ' + string(speed.base * 2) + ' ft. (average); immune sleep, paralysis; 2 claws and a bite; breath (' + (creature.dragonKind in ['black', 'blue', 'bronze', 'copper', 'brass'] ? '60-ft. line' : '30-ft. cone') + ') once a day'
+        : creature.acquired == 'lich' ? 'touch (negative energy, paralysis); fear aura; rejuvenation'
+        : creature.acquired == 'vampire' ? 'slam (energy drain); blood drain; children of the night; dominate; gaseous form; spider climb; weaknesses'
+        : creature.acquired == 'skeleton' ? 'no class levels, feats (Improved Initiative) or skill ranks'
+        : creature.acquired == 'skeletal-champion' ? '+2 racial Hit Dice; Improved Initiative'
+        : creature.acquired == 'zombie' ? 'staggered; slam; no class levels, feats (Toughness) or skill ranks; bonus Hit Dice by size (Small or Medium +1, Large +2, Huge +4, Gargantuan +6, Colossal +10)'
+        : ''
 
 effects:
   # Templates: advanced (+4 to every ability score), giant (+4 Str and Con, −2 Dex), young (−4 Str
@@ -168,6 +430,217 @@ effects:
       op: atLeast,
       value: 1,
       when: "creature.template in ['celestial', 'fiendish']",
+    }
+  # Acquired and inherited templates: abilities, natural armor (creatures.yaml), defenses,
+  # racial skill bonuses (a skeleton's or zombie's saves and a zombie's base attack: core.yaml).
+  - { target: abilities.cha.score, op: add, value: 4, when: "creature.acquired == 'ghost'" }
+  - { target: abilities.str.score, op: add, value: 8, when: "creature.acquired == 'half-dragon'" }
+  - { target: abilities.con.score, op: add, value: 6, when: "creature.acquired == 'half-dragon'" }
+  - { target: abilities.int.score, op: add, value: 2, when: "creature.acquired == 'half-dragon'" }
+  - { target: abilities.cha.score, op: add, value: 2, when: "creature.acquired == 'half-dragon'" }
+  - { target: abilities.int.score, op: add, value: 2, when: "creature.acquired == 'lich'" }
+  - { target: abilities.wis.score, op: add, value: 2, when: "creature.acquired == 'lich'" }
+  - { target: abilities.cha.score, op: add, value: 2, when: "creature.acquired == 'lich'" }
+  - { target: abilities.dex.score, op: add, value: 2, when: "creature.acquired == 'skeleton'" }
+  - {
+      target: abilities.str.score,
+      op: add,
+      value: 2,
+      when: "creature.acquired == 'skeletal-champion'",
+    }
+  - {
+      target: abilities.dex.score,
+      op: add,
+      value: 2,
+      when: "creature.acquired == 'skeletal-champion'",
+    }
+  - { target: abilities.str.score, op: add, value: 6, when: "creature.acquired == 'vampire'" }
+  - { target: abilities.dex.score, op: add, value: 4, when: "creature.acquired == 'vampire'" }
+  - { target: abilities.int.score, op: add, value: 2, when: "creature.acquired == 'vampire'" }
+  - { target: abilities.wis.score, op: add, value: 2, when: "creature.acquired == 'vampire'" }
+  - { target: abilities.cha.score, op: add, value: 4, when: "creature.acquired == 'vampire'" }
+  - { target: abilities.str.score, op: add, value: 2, when: "creature.acquired == 'zombie'" }
+  - { target: abilities.dex.score, op: add, value: -2, when: "creature.acquired == 'zombie'" }
+  - {
+      target: abilities.str.score,
+      op: add,
+      value: 'creature.plus4.str ? 4 : 2',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: abilities.dex.score,
+      op: add,
+      value: 'creature.plus4.dex ? 4 : 2',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: abilities.con.score,
+      op: add,
+      value: 'creature.plus4.con ? 4 : 2',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: abilities.int.score,
+      op: add,
+      value: 'creature.plus4.int ? 4 : 2',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: abilities.wis.score,
+      op: add,
+      value: 'creature.plus4.wis ? 4 : 2',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: abilities.cha.score,
+      op: add,
+      value: 'creature.plus4.cha ? 4 : 2',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: abilities.wis.score,
+      op: set,
+      value: 10,
+      when: "creature.acquired in ['skeleton', 'zombie']",
+    }
+  - {
+      target: abilities.cha.score,
+      op: set,
+      value: 10,
+      when: "creature.acquired in ['skeleton', 'zombie']",
+    }
+  - { target: abilities.con.none, op: set, value: true, when: 'creature.acquiredUndead' }
+  - {
+      target: abilities.int.none,
+      op: set,
+      value: true,
+      when: "creature.acquired in ['skeleton', 'zombie']",
+    }
+  - { target: abilities.str.none, op: set, value: true, when: "creature.acquired == 'ghost'" }
+  - {
+      target: ac.deflection,
+      op: atLeast,
+      value: 'max(1, abilities.cha.mod)',
+      when: "creature.acquired == 'ghost'",
+    }
+  - { target: senses.vision, op: set, value: "'darkvision'", when: "creature.acquired != 'none'" }
+  - {
+      target: dr.value,
+      op: atLeast,
+      value: "creature.acquired == 'lich' ? 15 : creature.acquired == 'vampire' ? 10 : creature.acquired in ['half-celestial', 'half-fiend'] ? (level.total >= 12 ? 10 : 5) : 5",
+      when: "creature.acquired in ['half-celestial', 'half-fiend', 'lich', 'skeleton', 'skeletal-champion', 'vampire', 'zombie']",
+    }
+  - {
+      target: sr.value,
+      op: atLeast,
+      value: 'min(35, floor(creature.cr) + 11)',
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: resist.acid,
+      op: atLeast,
+      value: 10,
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  - {
+      target: resist.cold,
+      op: atLeast,
+      value: 10,
+      when: "creature.acquired in ['half-celestial', 'half-fiend', 'vampire']",
+    }
+  - {
+      target: resist.electricity,
+      op: atLeast,
+      value: 10,
+      when: "creature.acquired in ['half-celestial', 'half-fiend', 'vampire']",
+    }
+  - { target: resist.fire, op: atLeast, value: 10, when: "creature.acquired in ['half-fiend']" }
+  - { target: immune.cold, op: set, value: true, when: "creature.acquired == 'lich'" }
+  - { target: immune.electricity, op: set, value: true, when: "creature.acquired == 'lich'" }
+  - {
+      target: immune.cold,
+      op: set,
+      value: true,
+      when: "creature.acquired in ['skeleton', 'skeletal-champion']",
+    }
+  - target: immune.acid
+    op: set
+    value: true
+    when: "creature.acquired == 'half-dragon' && creature.dragonKind in ['black', 'green', 'copper']"
+  - target: immune.electricity
+    op: set
+    value: true
+    when: "creature.acquired == 'half-dragon' && creature.dragonKind in ['blue', 'bronze']"
+  - target: immune.cold
+    op: set
+    value: true
+    when: "creature.acquired == 'half-dragon' && creature.dragonKind in ['white', 'silver']"
+  - target: immune.fire
+    op: set
+    value: true
+    when: "creature.acquired == 'half-dragon' && creature.dragonKind in ['red', 'brass', 'gold']"
+  - {
+      target: skills.perception.bonus,
+      op: add,
+      value: 8,
+      when: "creature.acquired in ['ghost', 'lich', 'vampire']",
+    }
+  - {
+      target: skills.stealth.bonus,
+      op: add,
+      value: 8,
+      when: "creature.acquired in ['ghost', 'lich', 'vampire']",
+    }
+  - {
+      target: skills.senseMotive.bonus,
+      op: add,
+      value: 8,
+      when: "creature.acquired in ['lich', 'vampire']",
+    }
+  - { target: skills.bluff.bonus, op: add, value: 8, when: "creature.acquired in ['vampire']" }
+  - { target: creature.fastHealing, op: atLeast, value: 5, when: "creature.acquired == 'vampire'" }
+  - {
+      target: daily.smite.max,
+      op: atLeast,
+      value: 1,
+      when: "creature.acquired in ['half-celestial', 'half-fiend']",
+    }
+  # Class levels added to a creature: its ability adjustments.
+  - {
+      target: abilities.str.score,
+      op: add,
+      value: creature.classAdjust.str,
+      when: creature.heroicLevels > 0,
+    }
+  - {
+      target: abilities.dex.score,
+      op: add,
+      value: creature.classAdjust.dex,
+      when: creature.heroicLevels > 0,
+    }
+  - {
+      target: abilities.con.score,
+      op: add,
+      value: creature.classAdjust.con,
+      when: creature.heroicLevels > 0,
+    }
+  - {
+      target: abilities.int.score,
+      op: add,
+      value: creature.classAdjust.int,
+      when: creature.heroicLevels > 0,
+    }
+  - {
+      target: abilities.wis.score,
+      op: add,
+      value: creature.classAdjust.wis,
+      when: creature.heroicLevels > 0,
+    }
+  - {
+      target: abilities.cha.score,
+      op: add,
+      value: creature.classAdjust.cha,
+      when: creature.heroicLevels > 0,
     }
   # Table 14: the size steps of added Hit Dice.
   - { target: abilities.str.score, op: add, value: creature.sizeStr, when: creature.sizeSteps != 0 }
@@ -273,26 +746,145 @@ actions:
                     + (item.abilityKinds[params.which] == 'trample' ? abilities.str.mod
                       : item.abilityKinds[params.which] in ['frightful-presence', 'gaze']
                         ? abilities.cha.mod : creature.conMod)
+      # A natural attack's damage (constrict, rend, rake, trample, powerful charge) follows the
+      # creature's damage dice step (a template's, its size steps).
+      - id: step
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              key: >-
+                !(flags.kind in ['constrict', 'rend', 'rake', 'trample', 'powerful-charge'])
+                  || creature.damageStep == 0
+                  || indexOf([102, 103, 104, 106, 108, 110, 112, 204, 206, 208, 306, 308, 406, 408, 606, 608, 806, 808, 1206, 1208], flags.count * 100 + flags.sides) < 0
+                  ? flags.count * 100 + flags.sides
+                  : (creature.damageStep > 0 ? [103, 104, 106, 108, 206, 208, 306, 206, 306, 308, 406, 408, 606, 608, 806, 808, 1206, 1208, 1206, 1208] : [101, 102, 103, 104, 106, 108, 110, 106, 110, 206, 206, 208, 306, 308, 406, 408, 606, 608, 806, 808])[indexOf([102, 103, 104, 106, 108, 110, 112, 204, 206, 208, 306, 308, 406, 408, 606, 608, 806, 808, 1206, 1208], flags.count * 100 + flags.sides)]
+      - id: stepped
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              n: floor(flags.key / 100)
+              d: flags.key - floor(flags.key / 100) * 100
       - id: roll
         kind: roll
-        when: flags.count > 0 && flags.sides > 0
+        when: flags.n > 0 && flags.d > 0
         tags: [damage]
         parts:
           - dice: >-
-              dieOf(flags.sides == 2 ? 1d2 : flags.sides == 3 ? 1d3 : flags.sides == 4 ? 1d4
-                : flags.sides == 6 ? 1d6 : flags.sides == 8 ? 1d8 : flags.sides == 10 ? 1d10 : 1d12,
-                flags.count)
+              dieOf(flags.d == 2 ? 1d2 : flags.d == 3 ? 1d3 : flags.d == 4 ? 1d4
+                : flags.d == 6 ? 1d6 : flags.d == 8 ? 1d8 : flags.d == 10 ? 1d10 : 1d12,
+                flags.n)
           - { value: flags.bonus, when: flags.bonus != 0 }
       - id: result
         kind: outcome
         result: "'used'"
         data:
           kind: flags.kind
-          total: 'has(steps.roll) ? steps.roll.total : flags.count'
+          total: 'has(steps.roll) ? steps.roll.total : flags.n'
           dc: "item.abilitySaves[params.which] == 'none' ? 0 : flags.dc"
           save: item.abilitySaves[params.which]
           energy: item.abilityEnergies[params.which]
           note: item.abilityNotes[params.which]
+
+  # A spell-like ability (the bestiary's universal monster rules): its uses a day spent (at
+  # will and constant ones have none to spend), its caster level, its DC (the stat block's).
+  - id: use-spell-like
+    tags: [magic]
+    params:
+      which: { type: integer, default: 0, min: 0, max: 39 }
+    results: [cast, none-left, none]
+    steps:
+      - id: none
+        kind: outcome
+        when: params.which >= size(item.slaNames)
+        result: "'none'"
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              uses: item.slaUses[params.which]
+              used: "fieldOf('creature.sla{slaSlot}.used', params.which)"
+      - id: spent
+        kind: outcome
+        when: flags.uses > 0 && flags.used >= flags.uses
+        result: "'none-left'"
+      - id: spend
+        kind: changes
+        when: flags.uses > 0
+        changes:
+          - type: adjust
+            field: { formula: "fieldId('creature.sla{slaSlot}.used', params.which)" }
+            by: 1
+      - id: result
+        kind: outcome
+        result: "'cast'"
+        data:
+          name: item.slaNames[params.which]
+          spell: item.slaSpells[params.which]
+          casterLevel: item.slaCl
+          dc: item.slaDcs[params.which]
+          left: 'flags.uses > 0 ? flags.uses - flags.used - 1 : -1'
+
+  # A spell from the creature's stat block: a prepared one as many times as prepared, a known
+  # one within its level's spells a day (cantrips and orisons at will); its caster level and DC.
+  - id: cast-creature-spell
+    tags: [magic]
+    params:
+      which: { type: integer, default: 0, min: 0, max: 59 }
+    results: [cast, none-left, none]
+    steps:
+      - id: none
+        kind: outcome
+        when: params.which >= size(item.spellNames)
+        result: "'none'"
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: item.spellLevels[params.which]
+              prepared: "item.spellKind == 'prepared'"
+      - id: limits
+        kind: branch
+        cases:
+          - when: flags.prepared
+            flags:
+              uses: 'flags.level == 0 ? 0 : item.spellCounts[params.which]'
+              used: "fieldOf('creature.spell{creatureSpell}.used', params.which)"
+          - when: true
+            flags:
+              uses: 'max(0, item.spellPerDay[flags.level])'
+              used: "fieldOf('creature.spellLevel{spellLevel}.used', flags.level)"
+      - id: spent
+        kind: outcome
+        when: flags.uses > 0 && flags.used >= flags.uses
+        result: "'none-left'"
+      - id: spendPrepared
+        kind: changes
+        when: flags.uses > 0 && flags.prepared
+        changes:
+          - type: adjust
+            field: { formula: "fieldId('creature.spell{creatureSpell}.used', params.which)" }
+            by: 1
+      - id: spendKnown
+        kind: changes
+        when: flags.uses > 0 && !flags.prepared
+        changes:
+          - type: adjust
+            field: { formula: "fieldId('creature.spellLevel{spellLevel}.used', flags.level)" }
+            by: 1
+      - id: result
+        kind: outcome
+        result: "'cast'"
+        data:
+          name: item.spellNames[params.which]
+          spell: item.spellIds[params.which]
+          level: flags.level
+          casterLevel: item.spellCl
+          dc: item.spellDcs[params.which]
+          left: 'flags.uses > 0 ? flags.uses - flags.used - 1 : -1'
 
   # The start of the creature's turn: fast healing or regeneration heals; regeneration works again.
   - id: creature-turn
@@ -318,3 +910,70 @@ actions:
         kind: outcome
         result: "'healed'"
         data: { amount: flags.amount }
+
+  # An acquired template's attack: a half-dragon's breath (once a day), a ghost's corrupting
+  # touch, a lich's touch, a vampire's slam (energy drain); each with its save and DC.
+  - id: use-template-attack
+    tags: [combat]
+    available: "creature.acquired in ['ghost', 'half-dragon', 'lich', 'vampire']"
+    results: [breath, corrupting-touch, lich-touch, energy-drain, used-up]
+    steps:
+      - id: used
+        kind: outcome
+        when: "creature.acquired == 'half-dragon' && creature.breathUsed"
+        result: "'used-up'"
+      - id: breath
+        kind: roll
+        when: "creature.acquired == 'half-dragon'"
+        tags: [damage]
+        parts:
+          - dice: dieOf(1d6, max(1, creature.racialHd))
+      - id: spend
+        kind: changes
+        when: "creature.acquired == 'half-dragon'"
+        changes:
+          - { type: set, field: creature.breathUsed, value: true }
+      - id: corrupting
+        kind: roll
+        when: "creature.acquired == 'ghost'"
+        tags: [damage]
+        parts:
+          - dice: dieOf(1d6, max(1, floor(creature.cr)))
+      - id: touch
+        kind: roll
+        when: "creature.acquired == 'lich'"
+        tags: [damage]
+        parts:
+          - dice: 1d8
+          - { value: 'floor(level.total / 2)' }
+      - id: result
+        kind: outcome
+        result: >-
+          creature.acquired == 'half-dragon' ? 'breath'
+            : creature.acquired == 'ghost' ? 'corrupting-touch'
+            : creature.acquired == 'lich' ? 'lich-touch' : 'energy-drain'
+        data:
+          total: >-
+            has(steps.breath) ? steps.breath.total : has(steps.corrupting) ? steps.corrupting.total
+              : has(steps.touch) ? steps.touch.total : 2
+          dc: creature.templateDc
+          save: >-
+            creature.acquired == 'half-dragon' ? 'reflex' : creature.acquired == 'ghost' ? 'fort'
+              : creature.acquired == 'lich' ? 'will' : 'fort'
+          energy: "creature.acquired == 'half-dragon' ? creature.breathEnergy : 'none'"
+
+constraints:
+  # A half-celestial or half-fiend raises three abilities by 4.
+  - id: half-template-abilities
+    check: >-
+      !(creature.acquired in ['half-celestial', 'half-fiend'])
+        || (creature.plus4.str ? 1 : 0) + (creature.plus4.dex ? 1 : 0) + (creature.plus4.con ? 1 : 0)
+          + (creature.plus4.int ? 1 : 0) + (creature.plus4.wis ? 1 : 0) + (creature.plus4.cha ? 1 : 0) == 3
+  # Heroic class levels added to a creature: +4, +4, +2, +2, +0 and −2 on its abilities.
+  - id: creature-class-adjustments
+    check: >-
+      creature.heroicLevels == 0
+        || ((creature.classAdjust.str == 4 ? 1 : 0) + (creature.classAdjust.dex == 4 ? 1 : 0) + (creature.classAdjust.con == 4 ? 1 : 0) + (creature.classAdjust.int == 4 ? 1 : 0) + (creature.classAdjust.wis == 4 ? 1 : 0) + (creature.classAdjust.cha == 4 ? 1 : 0)) == 2 && ((creature.classAdjust.str == 2 ? 1 : 0) + (creature.classAdjust.dex == 2 ? 1 : 0) + (creature.classAdjust.con == 2 ? 1 : 0) + (creature.classAdjust.int == 2 ? 1 : 0) + (creature.classAdjust.wis == 2 ? 1 : 0) + (creature.classAdjust.cha == 2 ? 1 : 0)) == 2 && ((creature.classAdjust.str == -2 ? 1 : 0) + (creature.classAdjust.dex == -2 ? 1 : 0) + (creature.classAdjust.con == -2 ? 1 : 0) + (creature.classAdjust.int == -2 ? 1 : 0) + (creature.classAdjust.wis == -2 ? 1 : 0) + (creature.classAdjust.cha == -2 ? 1 : 0)) == 1 && ((creature.classAdjust.str == 0 ? 1 : 0) + (creature.classAdjust.dex == 0 ? 1 : 0) + (creature.classAdjust.con == 0 ? 1 : 0) + (creature.classAdjust.int == 0 ? 1 : 0) + (creature.classAdjust.wis == 0 ? 1 : 0) + (creature.classAdjust.cha == 0 ? 1 : 0)) == 1
+  # A creature with no role (mindless) gains no class levels.
+  - id: creature-no-class-levels
+    check: '!creature.noRole || creature.keyLevels + creature.otherLevels == 0'

@@ -67,6 +67,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
   abilityKinds:
     - constrict
   abilityCounts:

@@ -60,6 +60,8 @@ fields:
     - natural-attacks.slam-1d8
   attackCounts:
     - 1
+  roles:
+    - combat
 effects:
   - target: skills.climb.bonus
     op: add

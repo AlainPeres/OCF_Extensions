@@ -66,6 +66,17 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - any
+  slaCl: 1
+  slaNames:
+    - darkness
+  slaSpells:
+    - spells.darkness
+  slaUses:
+    - 1
+  slaDcs:
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

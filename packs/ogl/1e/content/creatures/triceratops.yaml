@@ -54,6 +54,8 @@ fields:
     - natural-attacks.gore-2d10
   attackCounts:
     - 1
+  roles:
+    - none
   abilityKinds:
     - trample
     - powerful-charge

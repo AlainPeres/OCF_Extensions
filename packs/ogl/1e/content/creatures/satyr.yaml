@@ -69,6 +69,41 @@ fields:
     - 1
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 8
+  slaNames:
+    - charm person
+    - dancing lights
+    - ghost sound
+    - sleep
+    - suggestion
+    - fear
+    - summon nature's ally III
+  slaSpells:
+    - spells.charm-person
+    - spells.dancing-lights
+    - spells.ghost-sound
+    - spells.sleep
+    - spells.suggestion
+    - spells.fear
+    - spells.summon-nature-s-ally-iii
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  slaDcs:
+    - 15
+    - 0
+    - 14
+    - 15
+    - 17
+    - 18
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

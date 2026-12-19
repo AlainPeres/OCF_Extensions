@@ -76,6 +76,129 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 17
+  slaNames:
+    - detect magic
+    - pyrotechnics
+    - suggestion
+  slaSpells:
+    - spells.detect-magic
+    - spells.pyrotechnics
+    - spells.suggestion
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 15
+    - 16
+  spellKind: known
+  spellCl: 7
+  spellNames:
+    - dispel magic
+    - haste
+    - invisibility
+    - resist energy
+    - see invisibility
+    - alarm
+    - grease
+    - magic missile
+    - shield
+    - true strike
+    - arcane mark
+    - light
+    - mage hand
+    - mending
+    - message
+    - prestidigitation
+    - read magic
+  spellIds:
+    - spells.dispel-magic
+    - spells.haste
+    - spells.invisibility
+    - spells.resist-energy
+    - spells.see-invisibility
+    - spells.alarm
+    - spells.grease
+    - spells.magic-missile
+    - spells.shield
+    - spells.true-strike
+    - spells.arcane-mark
+    - spells.light
+    - spells.mage-hand
+    - spells.mending
+    - spells.message
+    - spells.prestidigitation
+    - spells.read-magic
+  spellLevels:
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 14
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 7
+    - 7
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

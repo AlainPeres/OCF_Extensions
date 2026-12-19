@@ -70,6 +70,21 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 13
+  slaNames:
+    - chaos hammer
+    - greater teleport (self plus
+  slaSpells:
+    - spells.chaos-hammer
+    - ''
+  slaUses:
+    - 0
+    - 0
+  slaDcs:
+    - 18
+    - 0
   abilityKinds:
     - stench
   abilityCounts:

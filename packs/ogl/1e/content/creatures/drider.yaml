@@ -55,6 +55,9 @@ fields:
   ranksTotal: 54
   attacks: []
   attackCounts: []
+  roles:
+    - combat
+    - spell
 effects:
   - target: skills.climb.bonus
     op: add

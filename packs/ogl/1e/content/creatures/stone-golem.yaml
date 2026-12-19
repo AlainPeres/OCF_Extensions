@@ -44,3 +44,5 @@ fields:
     - natural-attacks.slam-2d10
   attackCounts:
     - 2
+  roles:
+    - none

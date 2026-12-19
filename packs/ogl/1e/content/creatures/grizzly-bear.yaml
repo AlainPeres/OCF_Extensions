@@ -50,6 +50,8 @@ fields:
   ranksTotal: 8
   attacks: []
   attackCounts: []
+  roles:
+    - none
 effects:
   - target: skills.swim.bonus
     op: add

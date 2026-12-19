@@ -55,6 +55,8 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
 effects:
   - target: skills.fly.bonus
     op: add

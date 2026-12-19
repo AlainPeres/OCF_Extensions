@@ -61,6 +61,25 @@ fields:
     - natural-attacks.claw-1d4
   attackCounts:
     - 2
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - pass without trace
+    - tongues
+    - water breathing Variant Gray Oozes
+  slaSpells:
+    - spells.pass-without-trace
+    - spells.tongues
+    - ''
+  slaUses:
+    - -1
+    - -1
+    - -1
+  slaDcs:
+    - 0
+    - 0
+    - 0
 effects:
   - target: skills.swim.bonus
     op: add

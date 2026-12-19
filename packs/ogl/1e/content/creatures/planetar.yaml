@@ -80,6 +80,240 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 16
+  slaNames:
+    - detect evil
+    - detect snares and pits
+    - discern lies
+    - true seeing
+    - continual flame
+    - dispel magic
+    - holy smite
+    - invisibility
+    - lesser restoration
+    - remove curse
+    - remove disease
+    - remove fear
+    - speak with dead
+    - blade barrier
+    - flame strike
+    - power word stun
+    - raise dead
+    - waves of fatigue
+    - earthquake
+    - greater restoration
+    - mass charm monster
+    - waves of exhaustion
+  slaSpells:
+    - spells.detect-evil
+    - spells.detect-snares-and-pits
+    - spells.discern-lies
+    - spells.true-seeing
+    - spells.continual-flame
+    - spells.dispel-magic
+    - spells.holy-smite
+    - spells.invisibility
+    - spells.restoration-lesser
+    - spells.remove-curse
+    - spells.remove-disease
+    - spells.remove-fear
+    - spells.speak-with-dead
+    - spells.blade-barrier
+    - spells.flame-strike
+    - spells.power-word-stun
+    - spells.raise-dead
+    - spells.waves-of-fatigue
+    - spells.earthquake
+    - spells.restoration-greater
+    - spells.charm-monster-mass
+    - spells.waves-of-exhaustion
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 20
+    - 0
+    - 0
+    - 0
+    - 21
+    - 0
+    - 0
+    - 0
+    - 0
+    - 18
+    - 20
+    - 21
+    - 22
+    - 0
+    - 0
+    - 0
+    - 25
+    - 0
+    - 25
+    - 0
+  spellKind: prepared
+  spellCl: 16
+  spellNames:
+    - earthquake
+    - fire storm
+    - holy word
+    - regenerate
+    - banishment
+    - greater dispel magic
+    - heal
+    - mass cure moderate wounds
+    - break enchantment
+    - dispel evil
+    - plane shift
+    - righteous might
+    - death ward
+    - dismissal
+    - neutralize poison
+    - summon monster IV
+    - cure serious wounds
+    - daylight
+    - invisibility purge
+    - summon monster III
+    - wind wall
+    - align weapon
+    - bear's endurance
+    - cure moderate
+  spellIds:
+    - spells.earthquake
+    - spells.fire-storm
+    - spells.holy-word
+    - spells.regenerate
+    - ''
+    - spells.dispel-magic-greater
+    - spells.heal
+    - spells.cure-moderate-wounds-mass
+    - spells.break-enchantment
+    - spells.dispel-evil
+    - spells.plane-shift
+    - spells.righteous-might
+    - spells.death-ward
+    - spells.dismissal
+    - spells.neutralize-poison
+    - spells.summon-monster-iv
+    - spells.cure-serious-wounds
+    - spells.daylight
+    - spells.invisibility-purge
+    - spells.summon-monster-iii
+    - spells.wind-wall
+    - spells.align-weapon
+    - spells.bear-s-endurance
+    - ''
+  spellLevels:
+    - 8
+    - 8
+    - 7
+    - 7
+    - 6
+    - 6
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+  spellCounts:
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 2
+    - 1
+  spellDcs:
+    - 25
+    - 25
+    - 24
+    - 0
+    - 23
+    - 0
+    - 0
+    - 23
+    - 0
+    - 22
+    - 22
+    - 0
+    - 0
+    - 21
+    - 21
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   regeneration: 10
   abilityKinds:
     - poison

@@ -63,6 +63,69 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 14
+  slaNames:
+    - true seeing
+    - chaos hammer
+    - confusion
+    - dispel magic
+    - mirror image
+    - reverse gravity
+    - greater teleport
+    - veil
+    - unholy blight
+    - power word stun
+    - summon
+    - power word stun
+    - summon (level 4
+    - 1 glabrezu 20%
+  slaSpells:
+    - spells.true-seeing
+    - spells.chaos-hammer
+    - spells.confusion
+    - spells.dispel-magic
+    - spells.mirror-image
+    - spells.reverse-gravity
+    - spells.teleport-greater
+    - spells.veil
+    - spells.unholy-blight
+    - spells.power-word-stun
+    - ''
+    - spells.power-word-stun
+    - ''
+    - ''
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 19
+    - 19
+    - 0
+    - 0
+    - 22
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
   abilityKinds:
     - rend
   abilityCounts:

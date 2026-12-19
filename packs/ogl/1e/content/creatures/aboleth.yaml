@@ -62,6 +62,45 @@ fields:
     - natural-attacks.tentacle-1d6
   attackCounts:
     - 4
+  roles:
+    - combat
+  slaCl: 16
+  slaNames:
+    - hypnotic pattern
+    - illusory wall
+    - mirage arcana
+    - persistent image
+    - programmed image
+    - project image
+    - veil
+    - dominate monster
+  slaSpells:
+    - spells.hypnotic-pattern
+    - spells.illusory-wall
+    - spells.mirage-arcana
+    - spells.persistent-image
+    - spells.programmed-image
+    - spells.project-image
+    - spells.veil
+    - spells.dominate-monster
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+  slaDcs:
+    - 15
+    - 17
+    - 18
+    - 18
+    - 19
+    - 20
+    - 19
+    - 22
 effects:
   - target: skills.knowledgeArcana.bonus
     op: add

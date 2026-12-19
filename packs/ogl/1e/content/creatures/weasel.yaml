@@ -43,3 +43,5 @@ fields:
     - natural-attacks.bite-1d3
   attackCounts:
     - 1
+  roles:
+    - none

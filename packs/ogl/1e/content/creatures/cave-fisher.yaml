@@ -45,6 +45,8 @@ fields:
     - natural-attacks.claw-1d4
   attackCounts:
     - 2
+  roles:
+    - none
 effects:
   - target: skills.climb.bonus
     op: add

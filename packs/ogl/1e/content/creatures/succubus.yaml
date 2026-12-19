@@ -70,6 +70,53 @@ fields:
     - natural-attacks.claw-1d6
   attackCounts:
     - 2
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - detect good
+    - tongues
+    - charm monster
+    - detect thoughts
+    - ethereal jaunt
+    - suggestion
+    - greater teleport
+    - vampiric touch
+    - dominate person
+    - summon
+  slaSpells:
+    - spells.detect-good
+    - spells.tongues
+    - spells.charm-monster
+    - spells.detect-thoughts
+    - spells.ethereal-jaunt
+    - spells.suggestion
+    - spells.teleport-greater
+    - spells.vampiric-touch
+    - spells.dominate-person
+    - ''
+  slaUses:
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 22
+    - 20
+    - 0
+    - 21
+    - 0
+    - 0
+    - 23
+    - 0
 effects:
   - target: skills.bluff.bonus
     op: add

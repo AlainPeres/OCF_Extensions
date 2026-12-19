@@ -58,6 +58,8 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - none
   abilityKinds:
     - constrict
   abilityCounts:

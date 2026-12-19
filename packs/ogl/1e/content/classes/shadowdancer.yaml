@@ -11,6 +11,7 @@ fields:
   skillPriority: []
   prestige: true
   castingLevels: []
+  castingKind: any
 effects: []
 prerequisites:
   - id: skill-stealth

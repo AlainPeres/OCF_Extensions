@@ -22,6 +22,7 @@ fields:
     - 7
     - 8
     - 10
+  castingKind: arcane
 effects:
   - target: skills.perception.classSkill
     op: set

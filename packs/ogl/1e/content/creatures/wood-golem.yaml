@@ -42,6 +42,8 @@ fields:
   ranksTotal: 0
   attacks: []
   attackCounts: []
+  roles:
+    - none
 effects:
   - target: saves.will.total
     op: add

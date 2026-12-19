@@ -57,6 +57,33 @@ fields:
     - 1
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 15
+  slaNames:
+    - freedom of movement
+    - control weather
+    - levitate
+    - call lightning
+    - chain lightning
+  slaSpells:
+    - spells.freedom-of-movement
+    - spells.control-weather
+    - spells.levitate
+    - spells.call-lightning
+    - spells.chain-lightning
+  slaUses:
+    - -1
+    - 2
+    - 2
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 15
+    - 18
 effects:
   - target: proficiencies.weapons
     op: grant

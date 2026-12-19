@@ -45,6 +45,8 @@ fields:
     - natural-attacks.slam-1d6
   attackCounts:
     - 2
+  roles:
+    - none
   abilityKinds:
     - breath
   abilityCounts:

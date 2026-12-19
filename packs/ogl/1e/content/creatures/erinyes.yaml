@@ -73,6 +73,8 @@ fields:
   ranksTotal: 78
   attacks: []
   attackCounts: []
+  roles:
+    - combat
 effects:
   - target: skills.acrobatics.bonus
     op: add

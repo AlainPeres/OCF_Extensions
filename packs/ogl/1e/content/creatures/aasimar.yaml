@@ -54,6 +54,65 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - any
+  slaCl: 1
+  slaNames:
+    - daylight
+  slaSpells:
+    - spells.daylight
+  slaUses:
+    - 1
+  slaDcs:
+    - 0
+  spellKind: prepared
+  spellCl: 1
+  spellNames:
+    - bless
+    - command
+    - protection from evil
+    - detect magic
+    - guidance
+    - stabilize
+  spellIds:
+    - spells.bless
+    - spells.command
+    - spells.protection-from-evil
+    - spells.detect-magic
+    - spells.guidance
+    - spells.stabilize
+  spellLevels:
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  spellDcs:
+    - 0
+    - 14
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
 effects:
   - target: proficiencies.weapons
     op: grant

@@ -66,6 +66,9 @@ fields:
     - natural-attacks.slam-2d6
   attackCounts:
     - 2
+  roles:
+    - combat
+    - skill
 effects:
   - target: skills.acrobatics.bonus
     op: add

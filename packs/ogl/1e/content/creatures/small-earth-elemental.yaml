@@ -62,6 +62,8 @@ fields:
     - natural-attacks.slam-1d6
   attackCounts:
     - 1
+  roles:
+    - combat
 effects:
   - target: skills.appraise.bonus
     op: add

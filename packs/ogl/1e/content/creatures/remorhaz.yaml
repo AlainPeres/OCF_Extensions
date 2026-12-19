@@ -50,3 +50,5 @@ fields:
     - natural-attacks.bite-3d6
   attackCounts:
     - 1
+  roles:
+    - combat

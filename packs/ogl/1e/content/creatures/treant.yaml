@@ -60,6 +60,8 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
   abilityKinds:
     - trample
   abilityCounts:

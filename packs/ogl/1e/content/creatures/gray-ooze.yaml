@@ -43,6 +43,8 @@ fields:
     - natural-attacks.slam-1d6
   attackCounts:
     - 1
+  roles:
+    - none
   abilityKinds:
     - constrict
   abilityCounts:

@@ -53,6 +53,17 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - spell
+  slaCl: 9
+  slaNames:
+    - entangle
+  slaSpells:
+    - spells.entangle
+  slaUses:
+    - 0
+  slaDcs:
+    - 12
   abilityKinds:
     - breath
   abilityCounts:

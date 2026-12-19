@@ -49,3 +49,5 @@ fields:
     - natural-attacks.bite-2d6-secondary
   attackCounts:
     - 1
+  roles:
+    - none

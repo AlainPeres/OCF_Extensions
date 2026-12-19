@@ -74,6 +74,54 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 17
+  slaNames:
+    - detect evil
+    - feather fall
+    - fog cloud
+  slaSpells:
+    - spells.detect-evil
+    - spells.feather-fall
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 0
+  spellKind: known
+  spellCl: 7
+  spellNames:
+    - dispel magic
+    - wind wall
+  spellIds:
+    - spells.dispel-magic
+    - spells.wind-wall
+  spellLevels:
+    - 3
+    - 3
+  spellCounts:
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

@@ -73,6 +73,45 @@ fields:
     - 1
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - fly
+    - dimensional anchor
+    - greater teleport
+    - invisibility
+    - major image
+    - wall of ice
+    - quickened invisibility
+    - summon
+  slaSpells:
+    - spells.fly
+    - spells.dimensional-anchor
+    - spells.teleport-greater
+    - spells.invisibility
+    - spells.major-image
+    - spells.wall-of-ice
+    - spells.invisibility
+    - ''
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 17
+    - 0
+    - 0
+    - 0
 effects:
   - target: skills.diplomacy.bonus
     op: add

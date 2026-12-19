@@ -71,6 +71,186 @@ fields:
     - weapons.greatsword
   attackCounts:
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 14
+  slaNames:
+    - magic circle against evil
+    - aid
+    - continual flame
+    - detect evil
+    - greater teleport
+    - message
+  slaSpells:
+    - spells.magic-circle-against-evil
+    - spells.aid
+    - spells.continual-flame
+    - spells.detect-evil
+    - spells.teleport-greater
+    - spells.message
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellKind: prepared
+  spellCl: 14
+  spellNames:
+    - mass cure serious wounds
+    - banishment
+    - heal
+    - dispel evil
+    - mass cure light wounds
+    - plane shift
+    - raise dead
+    - dismissal
+    - divine power
+    - neutralize poison
+    - spell immunity
+    - cure serious wounds
+    - daylight
+    - invisibility purge
+    - magic vestment
+    - protection from energy
+    - bull's strength
+    - consecrate
+    - cure moderate wounds
+    - lesser restoration
+    - owl's wisdom
+    - bless
+    - cure light wounds
+    - divine favor
+    - sanctuary
+    - shield of faith
+  spellIds:
+    - spells.cure-serious-wounds-mass
+    - ''
+    - spells.heal
+    - spells.dispel-evil
+    - spells.cure-light-wounds-mass
+    - spells.plane-shift
+    - spells.raise-dead
+    - spells.dismissal
+    - spells.divine-power
+    - spells.neutralize-poison
+    - spells.spell-immunity
+    - spells.cure-serious-wounds
+    - spells.daylight
+    - spells.invisibility-purge
+    - spells.magic-vestment
+    - spells.protection-from-energy
+    - spells.bull-s-strength
+    - spells.consecrate
+    - spells.cure-moderate-wounds
+    - spells.restoration-lesser
+    - spells.owl-s-wisdom
+    - spells.bless
+    - spells.cure-light-wounds
+    - spells.divine-favor
+    - spells.sanctuary
+    - spells.shield-of-faith
+  spellLevels:
+    - 7
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  spellCounts:
+    - 2
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 2
+    - 1
+    - 1
+    - 3
+    - 1
+    - 1
+    - 1
+  spellDcs:
+    - 0
+    - 21
+    - 0
+    - 20
+    - 0
+    - 20
+    - 0
+    - 19
+    - 0
+    - 19
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 16
+    - 0
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - poison
   abilityCounts:

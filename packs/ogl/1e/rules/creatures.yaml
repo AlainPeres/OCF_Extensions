@@ -12,6 +12,8 @@ fields:
   creature.present: { type: boolean, formula: "countCopies(copy.type == 'creature') > 0" }
   # The creature's type (its item's), whatever its Hit Dice.
   creature.ofType: { type: id, of: class, formula: '@creature-types.humanoid' }
+  # The creature's item (its roles, its stat block's class levels).
+  creature.item: { type: string, formula: "''" }
   # A creature sheet (set by the creature start): its class levels make no choices (their
   # domains, bloodline, spells are in its stat block).
   creature.sheet: { type: boolean, input: true, default: false }
@@ -104,8 +106,30 @@ contentTypes:
       abilitySaves: { type: list, of: string, default: [] }
       abilityEnergies: { type: list, of: string, default: [] }
       abilityNotes: { type: list, of: string, default: [] }
+      # Its spell-like abilities (monsters-import.mjs), in step: the caster level, each one's name,
+      # spell ('' when the list has none of that name), uses (0 at will, −1 constant, else a
+      # day), save DC (0: none).
+      # Its roles (the bestiary's chapter 14): any, combat, spell, skill, special, none.
+      roles: { type: list, of: string, default: [] }
+      # Its spells (prepared or known), their caster level; each spell's name, spell, level,
+      # times prepared, DC; known spells a day by level (−1 none, 0 at will).
+      spellKind: { type: enum, values: [none, known, prepared], default: none }
+      spellCl: { type: integer, default: 0 }
+      spellNames: { type: list, of: string, default: [] }
+      spellIds: { type: list, of: string, default: [] }
+      spellLevels: { type: list, of: integer, default: [] }
+      spellCounts: { type: list, of: integer, default: [] }
+      spellDcs: { type: list, of: integer, default: [] }
+      spellPerDay: { type: list, of: integer, default: [] }
+      slaCl: { type: integer, default: 0 }
+      slaNames: { type: list, of: string, default: [] }
+      slaSpells: { type: list, of: string, default: [] }
+      slaUses: { type: list, of: integer, default: [] }
+      slaDcs: { type: list, of: integer, default: [] }
     actions:
       - { use: use-creature-ability, available: size(item.abilityKinds) > 0 }
+      - { use: use-spell-like, available: size(item.slaNames) > 0 }
+      - { use: cast-creature-spell, available: size(item.spellNames) > 0 }
     effects:
       # Its size, moved by a template or added Hit Dice (rules/monsters.yaml).
       - target: creature.size
@@ -117,6 +141,7 @@ contentTypes:
           value: "indexOf(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'], item.size)",
         }
       - { target: creature.crText, op: set, value: item.cr }
+      - { target: creature.item, op: set, value: item.id }
       - { target: creature.xpBase, op: set, value: item.xp }
       - { target: creature.fastHealing, op: set, value: item.fastHealing }
       - { target: creature.regeneration, op: set, value: item.regeneration }
@@ -127,6 +152,20 @@ contentTypes:
         op: add
         value: "creature.template == 'advanced' ? 2 : creature.template == 'giant' ? 3 : -min(2, item.naturalArmor)"
         when: "creature.template in ['advanced', 'giant', 'young']"
+      # Acquired templates' natural armor: a ghost loses it; half-celestial, half-fiend +1,
+      # half-dragon +4, vampire +6; a lich at least +5; a skeleton's or zombie's by its size.
+      - target: ac.natural
+        op: add
+        value: >-
+          creature.acquired == 'ghost' ? -item.naturalArmor
+            : creature.acquired in ['half-celestial', 'half-fiend'] ? 1
+            : creature.acquired == 'half-dragon' ? 4
+            : creature.acquired == 'vampire' ? 6
+            : creature.acquired == 'lich' ? max(0, 5 - item.naturalArmor)
+            : creature.acquired in ['skeleton', 'skeletal-champion']
+              ? [0, 0, 0, 1, 2, 2, 3, 6, 10][size.index] - item.naturalArmor
+            : [0, 0, 0, 1, 2, 3, 4, 7, 11][size.index] - item.naturalArmor
+        when: "creature.acquired != 'none'"
       - { target: speed.base, op: set, value: item.speed }
       - { target: creature.ofType, op: set, value: item.creatureType }
 

@@ -50,6 +50,8 @@ fields:
   ranksTotal: 21
   attacks: []
   attackCounts: []
+  roles:
+    - skill
 effects:
   - target: ac.dodge
     op: add

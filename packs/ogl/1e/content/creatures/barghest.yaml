@@ -67,6 +67,37 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 6
+  slaNames:
+    - blink
+    - levitate
+    - misdirection
+    - charm monster
+    - crushing despair
+    - dimension door
+  slaSpells:
+    - spells.blink
+    - spells.levitate
+    - spells.misdirection
+    - spells.charm-monster
+    - spells.crushing-despair
+    - spells.dimension-door
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 16
+    - 16
+    - 0
 effects:
   - target: skills.acrobatics.bonus
     op: add

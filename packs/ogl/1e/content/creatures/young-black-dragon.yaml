@@ -65,6 +65,9 @@ fields:
     - 1
     - 2
     - 2
+  roles:
+    - combat
+    - spell
   abilityKinds:
     - breath
   abilityCounts:

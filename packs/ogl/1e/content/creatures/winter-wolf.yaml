@@ -53,6 +53,8 @@ fields:
     - natural-attacks.bite-1d8
   attackCounts:
     - 1
+  roles:
+    - combat
   abilityKinds:
     - breath
   abilityCounts:

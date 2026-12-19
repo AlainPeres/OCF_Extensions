@@ -41,3 +41,5 @@ fields:
   ranksTotal: 0
   attacks: []
   attackCounts: []
+  roles:
+    - none

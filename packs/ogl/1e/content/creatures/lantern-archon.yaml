@@ -57,6 +57,8 @@ fields:
     - natural-attacks.light-ray-1d6
   attackCounts:
     - 2
+  roles:
+    - special
 effects:
   - target: skills.diplomacy.bonus
     op: add

@@ -59,6 +59,8 @@ fields:
     - natural-attacks.slam-2d8
   attackCounts:
     - 2
+  roles:
+    - combat
   abilityKinds:
     - paralysis
   abilityCounts:

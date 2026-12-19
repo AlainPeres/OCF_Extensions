@@ -61,6 +61,17 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - plane shift
+  slaSpells:
+    - spells.plane-shift
+  slaUses:
+    - 0
+  slaDcs:
+    - 0
 effects:
   - target: skills.acrobatics.bonus
     op: add

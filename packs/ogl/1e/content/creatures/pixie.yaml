@@ -64,6 +64,57 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - skill
+  slaCl: 8
+  slaNames:
+    - detect chaos
+    - detect evil
+    - detect good
+    - detect law
+    - dancing lights
+    - detect thoughts
+    - dispel magic
+    - entangle
+    - lesser confusion
+    - permanent image
+    - shield
+  slaSpells:
+    - spells.detect-chaos
+    - spells.detect-evil
+    - spells.detect-good
+    - spells.detect-law
+    - spells.dancing-lights
+    - spells.detect-thoughts
+    - spells.dispel-magic
+    - spells.entangle
+    - spells.confusion-lesser
+    - spells.permanent-image
+    - spells.shield
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 15
+    - 0
+    - 14
+    - 14
+    - 19
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

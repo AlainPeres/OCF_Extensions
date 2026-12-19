@@ -48,6 +48,8 @@ fields:
   ranksTotal: 9
   attacks: []
   attackCounts: []
+  roles:
+    - none
 effects:
   - target: skills.fly.bonus
     op: add

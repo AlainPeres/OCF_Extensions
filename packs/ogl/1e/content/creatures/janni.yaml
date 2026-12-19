@@ -69,6 +69,33 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 8
+  slaNames:
+    - invisibility
+    - plane shift
+    - speak with animals
+    - create food and water
+    - ethereal jaunt
+  slaSpells:
+    - spells.invisibility
+    - spells.plane-shift
+    - spells.speak-with-animals
+    - spells.create-food-and-water
+    - spells.ethereal-jaunt
+  slaUses:
+    - 3
+    - 3
+    - 3
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

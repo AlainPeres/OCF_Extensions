@@ -65,6 +65,65 @@ fields:
     - natural-attacks.claw-2d6
   attackCounts:
     - 2
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - comprehend languages
+    - detect magic
+    - read magic
+    - see invisibility
+    - clairaudience/clairvoyance
+    - dispel magic
+    - locate object
+    - remove curse
+    - legend lore
+    - 'any one of the following: symbol of fear'
+    - symbol of pain
+    - symbol of persuasion
+    - symbol of sleep
+  slaSpells:
+    - spells.comprehend-languages
+    - spells.detect-magic
+    - spells.read-magic
+    - spells.see-invisibility
+    - spells.clairaudience-clairvoyance
+    - spells.dispel-magic
+    - spells.locate-object
+    - spells.remove-curse
+    - spells.legend-lore
+    - ''
+    - spells.symbol-of-pain
+    - spells.symbol-of-persuasion
+    - spells.symbol-of-sleep
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 3
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 20
+    - 19
+    - 20
+    - 19
   abilityKinds:
     - rake
   abilityCounts:

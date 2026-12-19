@@ -69,6 +69,66 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 11
+  slaNames:
+    - detect magic
+  slaSpells:
+    - spells.detect-magic
+  slaUses:
+    - 0
+  slaDcs:
+    - 0
+  spellKind: known
+  spellCl: 1
+  spellNames:
+    - shield
+    - true strike
+    - mage hand
+    - message
+    - prestidigitation
+    - read magic
+  spellIds:
+    - spells.shield
+    - spells.true-strike
+    - spells.mage-hand
+    - spells.message
+    - spells.prestidigitation
+    - spells.read-magic
+  spellLevels:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 3
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
   abilityCounts:

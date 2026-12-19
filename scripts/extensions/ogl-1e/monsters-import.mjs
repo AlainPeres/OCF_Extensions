@@ -2,7 +2,8 @@
 // (i18n/en/bestiary.yaml, written by bestiary-import.mjs): fast healing, regeneration, ferocity,
 // and the special attacks with numbers (constrict, trample, rend, breath weapon, frightful
 // presence, burn, powerful charge, rake, swallow whole, energy drain, stench, distraction, poison,
-// gaze, paralysis, whirlwind), each with its dice, save DC, save and energy, written into the
+// gaze, paralysis, whirlwind), each with its dice, save DC, save and energy, its spell-like
+// abilities, its roles (chapter 14), written into the
 // creature's item (content/creatures/). Run after bestiary-import.mjs, which runs it at its end:
 //
 //   node scripts/extensions/ogl-1e/monsters-import.mjs
@@ -12,6 +13,53 @@ import { parse, stringify } from 'yaml';
 
 const PACK = 'packs/ogl/1e';
 const texts = parse(readFileSync(`${PACK}/i18n/en/bestiary.yaml`, 'utf8'));
+// The spells by name (the bestiary writes "greater teleport", the list "teleport, greater").
+const spellIds = new Map(
+  Object.entries(parse(readFileSync(`${PACK}/i18n/en/srd.yaml`, 'utf8')))
+    .filter(([k]) => /^spells\.[^.]+\.name$/.test(k))
+    .map(([k, v]) => [String(v).toLowerCase(), k.slice(0, -'.name'.length)]),
+);
+const spellOf = (name) => {
+  const n = name
+    .toLowerCase()
+    .replace(
+      /^(quickened|maximized|extended|empowered|silent|still|heightened|widened|enlarged) /,
+      '',
+    )
+    .replace(/^(greater|lesser|mass) (.+)$/, '$2, $1');
+  return spellIds.get(n) ?? spellIds.get(name.toLowerCase()) ?? '';
+};
+// Its spell-like abilities (the "Spell-like abilities: (CL n) At will— a (DC 15), b 3/day— c"
+// line): each one's name, spell, uses (0 at will, −1 constant, else a day; a week's or a year's
+// as a day's), DC (0: none).
+const PERIOD = /(At will|Constant|\d+\/(?:day|week|month|year|hour))\s*—\s*/;
+const readSla = (text) => {
+  const line = /Spell-like abilities: \(CL (\d+)\w*[^)]*\)\s*(.*)/i.exec(text);
+  if (!line) return null;
+  const parts = line[2].split(new RegExp(`(${PERIOD.source})`)).filter((x) => x !== undefined);
+  const out = [];
+  let uses = null;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    const head = /^(At will|Constant|(\d+)\/\w+)\s*—\s*$/.exec(p);
+    if (head) {
+      uses = head[1] === 'At will' ? 0 : head[1] === 'Constant' ? -1 : Number(head[2]);
+      i++; // the captured period text repeats
+      continue;
+    }
+    if (uses === null) continue;
+    for (const raw of p.split(/,\s*(?![^(]*\))/)) {
+      const name = raw
+        .replace(/_/g, '')
+        .replace(/\s*\(.*?\)/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!name || name.length > 40 || /[.;]/.test(name)) continue;
+      out.push({ name, spell: spellOf(name), uses, dc: Number(/DC (\d+)/.exec(raw)?.[1] ?? 0) });
+    }
+  }
+  return out.length ? { cl: Number(line[1]), list: out.slice(0, 40) } : null;
+};
 
 // Each kind: how it is written (its parenthesis), its save when the text names none.
 const KINDS = [
@@ -55,8 +103,98 @@ const read = (kind, text, fallbackSave) => {
   };
 };
 
+// Its spells (the "Spells known: (CL 7th) 3rd (2/day)— a (DC 17) 2nd (4/day)— …" or "Spells
+// prepared: (CL 5th) 3rd— a (2), b (DC 16) …" line): each spell's name, spell, level, times
+// prepared (known: 0), DC; a day's spells of each level when known (−1: none; 0 at will).
+const readSpells = (text) => {
+  const line = /Spells (known|prepared): \(CL (\d+)\w*[^)]*\)\s*(.*)/i.exec(text);
+  if (!line) return null;
+  const head = /(\d)(?:st|nd|rd|th)?\s*(?:\((\d+)\/day\)|\(at will\))?\s*—/g;
+  const marks = [...line[3].matchAll(head)];
+  const list = [];
+  const perDay = Array(10).fill(-1);
+  for (let k = 0; k < marks.length; k++) {
+    const m = marks[k];
+    const level = Number(m[1]);
+    const from = m.index + m[0].length;
+    const to = k + 1 < marks.length ? marks[k + 1].index : line[3].length;
+    perDay[level] = m[2] ? Number(m[2]) : /at will/.test(m[0]) || level === 0 ? 0 : -1;
+    let body = line[3].slice(from, to);
+    // The list ends where the stat block goes on (a domain or bloodline note, the next block).
+    body = body.split(
+      /\s(?:D domain|Domains?|Bloodline|Opposition|S spirit|Patron|[A-Z][a-z]+ Characters|-\s*$)/,
+    )[0];
+    for (const raw of body.split(/,\s*(?![^(]*\))/)) {
+      const paren = /\(([^)]*)\)/.exec(raw)?.[1] ?? '';
+      const name = raw
+        .replace(/_/g, '')
+        .replace(/\s*\(.*?\)/g, '')
+        .replace(/\s+[A-Z](?:[a-z]+\b|\b(?![IVX])).*$/, '')
+        .replace(/\s+-\s*$/, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/D$/, '')
+        .trim();
+      if (!name || name.length > 40 || /[.;]/.test(name) || !/^[a-z]/.test(name)) continue;
+      list.push({
+        name,
+        spell: spellOf(name),
+        level,
+        count: line[1].toLowerCase() === 'prepared' ? Number(/^(\d+)/.exec(paren)?.[1] ?? 1) : 0,
+        dc: Number(/DC (\d+)/.exec(paren)?.[1] ?? 0),
+      });
+    }
+  }
+  return list.length
+    ? { kind: line[1].toLowerCase(), cl: Number(line[2]), list: list.slice(0, 60), perDay }
+    : null;
+};
+
+// Its roles (the bestiary's chapter 14: the key classes when it gains class levels): the lists
+// name a creature ("black dragon": every black dragon's age; "drow noble"), the longest match.
+const ROLES = {
+  'Any Role': 'any',
+  'Combat Role': 'combat',
+  'Spell Role': 'spell',
+  'Skill Role': 'skill',
+  'Special Role': 'special',
+  'No Role': 'none',
+};
+const roleNames = [];
+{
+  const md = readFileSync(
+    `${PACK}/../../../scripts/extensions/ogl-1e/sources/supplements/bestiary/15_14_Monster_Roles.md`,
+    'utf8',
+  );
+  let role = '';
+  for (const line of md.split(/\r?\n/)) {
+    const h = /^##\s*\**(?:<mark>)?([^<*]+?)(?:<\/mark>)?\**\s*$/.exec(line);
+    if (h) {
+      role = ROLES[h[1].trim()] ?? '';
+      continue;
+    }
+    if (!role || !line.trim() || /^Page \d+/.test(line.trim())) continue;
+    for (const part of line.split(',')) {
+      const n = part.replace(/[*_]/g, '').replace(/\d+/g, '').trim().toLowerCase();
+      if (n && !/^[a-z]$/.test(n)) roleNames.push([n, role]);
+    }
+  }
+}
+const rolesOf = (name) => {
+  const n = ` ${name.toLowerCase().replace(/[(),]/g, ' ').replace(/\s+/g, ' ')} `;
+  const hits = roleNames.filter(([r]) => n.includes(` ${r} `));
+  if (!hits.length) return [];
+  const longest = Math.max(...hits.map(([r]) => r.length));
+  return [...new Set(hits.filter(([r]) => r.length === longest).map(([, role]) => role))];
+};
+
 let total = 0;
 let withAny = 0;
+let slas = 0;
+let withSla = 0;
+let withRole = 0;
+let spells = 0;
+let withSpells = 0;
 for (const file of readdirSync(`${PACK}/content/creatures`)) {
   const path = `${PACK}/content/creatures/${file}`;
   const item = parse(readFileSync(path, 'utf8'));
@@ -69,7 +207,43 @@ for (const file of readdirSync(`${PACK}/content/creatures`)) {
   const fast = /\bfast healing (\d+)/i.exec(text);
   const regen = /\bregeneration (\d+)/i.exec(text);
   const f = item.fields;
-  for (const k of Object.keys(f)) if (k.startsWith('ability') || k === 'fastHealing') delete f[k];
+  for (const k of Object.keys(f))
+    if (
+      k.startsWith('ability') ||
+      k.startsWith('sla') ||
+      k === 'fastHealing' ||
+      k === 'roles' ||
+      k.startsWith('spell')
+    )
+      delete f[k];
+  const roles = rolesOf(texts[`${item.id}.name`] ?? '');
+  if (roles.length) {
+    f.roles = roles;
+    withRole++;
+  }
+  const sla = readSla(text);
+  if (sla) {
+    f.slaCl = sla.cl;
+    f.slaNames = sla.list.map((a) => a.name);
+    f.slaSpells = sla.list.map((a) => a.spell);
+    f.slaUses = sla.list.map((a) => a.uses);
+    f.slaDcs = sla.list.map((a) => a.dc);
+    slas += sla.list.length;
+    withSla++;
+  }
+  const sp = readSpells(text);
+  if (sp) {
+    f.spellKind = sp.kind;
+    f.spellCl = sp.cl;
+    f.spellNames = sp.list.map((a) => a.name);
+    f.spellIds = sp.list.map((a) => a.spell);
+    f.spellLevels = sp.list.map((a) => a.level);
+    f.spellCounts = sp.list.map((a) => a.count);
+    f.spellDcs = sp.list.map((a) => a.dc);
+    f.spellPerDay = sp.perDay;
+    spells += sp.list.length;
+    withSpells++;
+  }
   delete f.regeneration;
   delete f.ferocity;
   if (fast) f.fastHealing = Number(fast[1]);
@@ -90,3 +264,6 @@ for (const file of readdirSync(`${PACK}/content/creatures`)) {
   writeFileSync(path, stringify(item, { lineWidth: 100 }));
 }
 console.log(`${total} special attacks, ${withAny} creatures`);
+console.log(`${slas} spell-like abilities, ${withSla} creatures`);
+console.log(`${withRole} creatures with a role`);
+console.log(`${spells} spells, ${withSpells} creatures`);

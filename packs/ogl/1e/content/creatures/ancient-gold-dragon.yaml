@@ -75,6 +75,114 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 18
+  slaNames:
+    - bless
+    - daylight
+    - detect evil
+  slaSpells:
+    - spells.bless
+    - spells.daylight
+    - spells.detect-evil
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 0
+  spellKind: known
+  spellCl: 7
+  spellNames:
+    - dispel magic
+    - prayer
+    - aid
+    - cure moderate wounds
+    - resist energy
+    - alarm
+    - divine favor
+    - mage armor
+    - shield
+    - shield of faith
+    - detect magic
+    - light
+    - mending
+    - stabilize
+  spellIds:
+    - spells.dispel-magic
+    - spells.prayer
+    - spells.aid
+    - spells.cure-moderate-wounds
+    - spells.resist-energy
+    - spells.alarm
+    - spells.divine-favor
+    - spells.mage-armor
+    - spells.shield
+    - spells.shield-of-faith
+    - spells.detect-magic
+    - spells.light
+    - spells.mending
+    - spells.stabilize
+  spellLevels:
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 17
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 7
+    - 7
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

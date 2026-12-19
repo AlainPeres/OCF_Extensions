@@ -86,6 +86,26 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 23
+  slaNames:
+    - grease
+    - hideous laughter
+    - stone point of
+  slaSpells:
+    - spells.grease
+    - spells.hideous-laughter
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 17
+    - 18
+    - 0
   abilityKinds:
     - breath
     - frightful-presence

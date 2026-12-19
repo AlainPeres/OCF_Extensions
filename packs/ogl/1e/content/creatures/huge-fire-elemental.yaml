@@ -63,6 +63,8 @@ fields:
     - natural-attacks.slam-1d6-secondary
   attackCounts:
     - 1
+  roles:
+    - combat
   abilityKinds:
     - burn
   abilityCounts:

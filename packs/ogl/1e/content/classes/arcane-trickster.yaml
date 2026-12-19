@@ -35,6 +35,7 @@ fields:
     - 8
     - 9
     - 10
+  castingKind: any
 effects:
   - target: skills.acrobatics.classSkill
     op: set

@@ -62,6 +62,21 @@ fields:
     - 1
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 6
+  slaNames:
+    - desecrate
+    - unholy blight
+  slaSpells:
+    - spells.desecrate
+    - spells.unholy-blight
+  slaUses:
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 14
   abilityKinds:
     - powerful-charge
   abilityCounts:

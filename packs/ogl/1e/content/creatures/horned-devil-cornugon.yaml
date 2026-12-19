@@ -81,6 +81,45 @@ fields:
     - 1
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 16
+  slaNames:
+    - dispel chaos
+    - dispel good
+    - magic circle against good
+    - greater teleport
+    - persistent image
+    - fireball
+    - lightning bolt
+    - summon
+  slaSpells:
+    - spells.dispel-chaos
+    - spells.dispel-good
+    - spells.magic-circle-against-good
+    - spells.teleport-greater
+    - spells.persistent-image
+    - spells.fireball
+    - spells.lightning-bolt
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 1
+  slaDcs:
+    - 21
+    - 21
+    - 0
+    - 0
+    - 21
+    - 19
+    - 19
+    - 0
   regeneration: 5
 effects:
   - target: proficiencies.weapons

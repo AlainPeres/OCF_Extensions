@@ -45,6 +45,8 @@ fields:
     - natural-attacks.gore-1d8
   attackCounts:
     - 1
+  roles:
+    - none
   abilityKinds:
     - trample
   abilityCounts:

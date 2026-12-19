@@ -60,6 +60,8 @@ fields:
   ranksTotal: 27
   attacks: []
   attackCounts: []
+  roles:
+    - combat
   abilityKinds:
     - breath
   abilityCounts:

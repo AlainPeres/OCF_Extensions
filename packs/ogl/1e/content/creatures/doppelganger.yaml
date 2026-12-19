@@ -57,6 +57,18 @@ fields:
     - natural-attacks.claw-1d8
   attackCounts:
     - 2
+  roles:
+    - combat
+    - skill
+  slaCl: 18
+  slaNames:
+    - detect thoughts
+  slaSpells:
+    - spells.detect-thoughts
+  slaUses:
+    - 0
+  slaDcs:
+    - 13
   abilityKinds:
     - breath
     - frightful-presence

@@ -53,6 +53,8 @@ fields:
     - natural-attacks.claw-1d6
   attackCounts:
     - 2
+  roles:
+    - combat
   abilityKinds:
     - rend
   abilityCounts:

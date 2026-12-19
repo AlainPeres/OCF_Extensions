@@ -55,6 +55,8 @@ fields:
     - natural-attacks.incorporeal-touch-1d8
   attackCounts:
     - 1
+  roles:
+    - skill
 effects:
   - target: ac.dodge
     op: add

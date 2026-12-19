@@ -87,6 +87,61 @@ fields:
     - 1
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 20
+  slaNames:
+    - true seeing
+    - unholy aura
+    - dominate monster
+    - greater dispel magic
+    - greater teleport
+    - power word stun
+    - telekinesis
+    - quickened telekinesis
+    - blasphemy
+    - fire storm
+    - implosion
+    - summon
+  slaSpells:
+    - spells.true-seeing
+    - spells.unholy-aura
+    - spells.dominate-monster
+    - spells.dispel-magic-greater
+    - spells.teleport-greater
+    - spells.power-word-stun
+    - spells.telekinesis
+    - spells.telekinesis
+    - spells.blasphemy
+    - spells.fire-storm
+    - spells.implosion
+    - ''
+  slaUses:
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 26
+    - 27
+    - 0
+    - 0
+    - 0
+    - 23
+    - 23
+    - 25
+    - 26
+    - 27
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

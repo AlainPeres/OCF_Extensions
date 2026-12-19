@@ -74,6 +74,218 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+    - spell
+  slaCl: 13
+  slaNames:
+    - detect evil
+    - holy aura
+    - see invisibility
+    - aid
+    - charm monster
+    - continual flame
+    - cure light wounds
+    - dancing lights
+    - detect thoughts
+    - disguise self
+    - dispel magic
+    - hold monster
+    - greater invisibility
+    - major image
+    - greater teleport
+    - globe of invulnerability
+    - chain lightning
+    - prismatic spray
+    - wall of force
+  slaSpells:
+    - spells.detect-evil
+    - spells.holy-aura
+    - spells.see-invisibility
+    - spells.aid
+    - spells.charm-monster
+    - spells.continual-flame
+    - spells.cure-light-wounds
+    - spells.dancing-lights
+    - spells.detect-thoughts
+    - spells.disguise-self
+    - spells.dispel-magic
+    - spells.hold-monster
+    - spells.invisibility-greater
+    - spells.major-image
+    - spells.teleport-greater
+    - spells.globe-of-invulnerability
+    - spells.chain-lightning
+    - spells.prismatic-spray
+    - spells.wall-of-force
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 21
+    - 0
+    - 0
+    - 17
+    - 0
+    - 0
+    - 0
+    - 15
+    - 0
+    - 0
+    - 18
+    - 0
+    - 16
+    - 0
+    - 0
+    - 19
+    - 20
+    - 0
+  spellKind: prepared
+  spellCl: 13
+  spellNames:
+    - holy word
+    - banishment
+    - heal
+    - flame strike
+    - raise dead
+    - true seeing
+    - death ward
+    - dismissal
+    - divine power
+    - restoration
+    - cure serious wounds
+    - searing light
+    - aid
+    - align weapon
+    - bear's endurance
+    - lesser restoration
+    - bless
+    - command
+    - divine favor
+    - obscuring mist
+    - sanctuary
+    - shield of faith
+  spellIds:
+    - spells.holy-word
+    - ''
+    - spells.heal
+    - spells.flame-strike
+    - spells.raise-dead
+    - spells.true-seeing
+    - spells.death-ward
+    - spells.dismissal
+    - spells.divine-power
+    - spells.restoration
+    - spells.cure-serious-wounds
+    - spells.searing-light
+    - spells.aid
+    - spells.align-weapon
+    - spells.bear-s-endurance
+    - spells.restoration-lesser
+    - spells.bless
+    - spells.command
+    - spells.divine-favor
+    - spells.obscuring-mist
+    - spells.sanctuary
+    - spells.shield-of-faith
+  spellLevels:
+    - 7
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  spellCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 3
+    - 2
+    - 2
+    - 1
+    - 1
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  spellDcs:
+    - 21
+    - 20
+    - 20
+    - 19
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 15
+    - 0
+    - 0
+    - 15
+    - 0
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
 effects:
   - target: proficiencies.weapons
     op: grant

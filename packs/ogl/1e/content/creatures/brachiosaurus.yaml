@@ -59,6 +59,8 @@ fields:
     - natural-attacks.tail-3d6-secondary
   attackCounts:
     - 1
+  roles:
+    - none
   abilityKinds:
     - trample
   abilityCounts:

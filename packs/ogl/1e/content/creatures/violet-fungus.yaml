@@ -43,3 +43,5 @@ fields:
     - natural-attacks.tentacle-1d4
   attackCounts:
     - 4
+  roles:
+    - none

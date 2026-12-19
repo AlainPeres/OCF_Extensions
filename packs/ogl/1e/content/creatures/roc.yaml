@@ -59,3 +59,5 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - none

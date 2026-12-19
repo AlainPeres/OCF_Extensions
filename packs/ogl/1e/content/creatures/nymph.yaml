@@ -64,6 +64,120 @@ fields:
     - weapons.dagger
   attackCounts:
     - 1
+  roles:
+    - spell
+  slaCl: 8
+  slaNames:
+    - dimension door
+  slaSpells:
+    - spells.dimension-door
+  slaUses:
+    - 1
+  slaDcs:
+    - 0
+  spellKind: prepared
+  spellCl: 7
+  spellNames:
+    - summon nature's ally IV
+    - call lightning
+    - cure moderate wounds
+    - water breathing
+    - barkskin
+    - flame blade
+    - resist energy
+    - tree shape
+    - charm animal
+    - endure elements
+    - entangle
+    - obscuring mist
+    - produce flame
+    - detect magic
+    - guidance
+    - light
+    - stabilize
+  spellIds:
+    - spells.summon-nature-s-ally-iv
+    - spells.call-lightning
+    - spells.cure-moderate-wounds
+    - spells.water-breathing
+    - spells.barkskin
+    - spells.flame-blade
+    - spells.resist-energy
+    - spells.tree-shape
+    - spells.charm-animal
+    - spells.endure-elements
+    - spells.entangle
+    - spells.obscuring-mist
+    - spells.produce-flame
+    - spells.detect-magic
+    - spells.guidance
+    - spells.light
+    - spells.stabilize
+  spellLevels:
+    - 4
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  spellDcs:
+    - 0
+    - 16
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 14
+    - 0
+    - 14
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
 effects:
   - target: proficiencies.weapons
     op: grant

@@ -54,6 +54,26 @@ fields:
     - weapons.sword-short
   attackCounts:
     - 2
+  roles:
+    - combat
+    - skill
+  slaCl: 6
+  slaNames:
+    - deeper darkness
+    - detect magic
+    - fog cloud
+  slaSpells:
+    - spells.deeper-darkness
+    - spells.detect-magic
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

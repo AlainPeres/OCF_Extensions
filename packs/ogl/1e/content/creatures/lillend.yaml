@@ -68,6 +68,135 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+    - skill
+  slaCl: 7
+  slaNames:
+    - darkness
+    - hallucinatory terrain
+    - knock
+    - light
+    - charm person
+    - speak with animals
+    - speak with plants
+  slaSpells:
+    - spells.darkness
+    - spells.hallucinatory-terrain
+    - spells.knock
+    - spells.light
+    - spells.charm-person
+    - spells.speak-with-animals
+    - spells.speak-with-plants
+  slaUses:
+    - 3
+    - 3
+    - 3
+    - 3
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 18
+    - 0
+    - 0
+    - 15
+    - 0
+    - 0
+  spellKind: known
+  spellCl: 7
+  spellNames:
+    - charm monster
+    - hold person
+    - invisibility
+    - sound burst
+    - suggestion
+    - charm person
+    - cure light wounds
+    - identify
+    - sleep
+    - dancing lights
+    - daze
+    - detect magic
+    - lullaby
+    - mage hand
+    - read magic
+  spellIds:
+    - spells.charm-monster
+    - spells.hold-person
+    - spells.invisibility
+    - spells.sound-burst
+    - spells.suggestion
+    - spells.charm-person
+    - spells.cure-light-wounds
+    - spells.identify
+    - spells.sleep
+    - spells.dancing-lights
+    - spells.daze
+    - spells.detect-magic
+    - spells.lullaby
+    - spells.mage-hand
+    - spells.read-magic
+  spellLevels:
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 17
+    - 16
+    - 0
+    - 16
+    - 16
+    - 15
+    - 0
+    - 0
+    - 15
+    - 0
+    - 14
+    - 0
+    - 14
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 5
+    - 4
+    - 2
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
   abilityKinds:
     - constrict
   abilityCounts:

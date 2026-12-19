@@ -58,6 +58,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
   ferocity: true
 effects:
   - target: proficiencies.weapons

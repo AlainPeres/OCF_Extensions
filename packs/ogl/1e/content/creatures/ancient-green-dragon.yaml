@@ -83,6 +83,33 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - spell
+  slaCl: 23
+  slaNames:
+    - charm person
+    - dominate person
+    - entangle
+    - plant growth
+    - suggestion
+  slaSpells:
+    - spells.charm-person
+    - spells.dominate-person
+    - spells.entangle
+    - spells.plant-growth
+    - spells.suggestion
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 16
+    - 20
+    - 16
+    - 0
+    - 18
   abilityKinds:
     - breath
     - frightful-presence

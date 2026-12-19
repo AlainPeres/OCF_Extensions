@@ -50,6 +50,8 @@ fields:
     - weapons.rapier
   attackCounts:
     - 1
+  roles:
+    - any
 effects:
   - target: proficiencies.weapons
     op: grant

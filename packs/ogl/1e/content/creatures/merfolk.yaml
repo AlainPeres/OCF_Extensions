@@ -53,6 +53,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - any
 effects:
   - target: proficiencies.weapons
     op: grant

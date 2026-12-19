@@ -14,7 +14,8 @@
 #   cast.
 contentTypes:
   spell:
-    copies: { perItem: 1 }
+    # One copy a class that has it (a sorcerer's known spell also in the spellbook).
+    copies: { perItem: 7 }
     fields:
       school:
         type: enum
@@ -52,6 +53,34 @@ contentTypes:
       caster: { type: string, default: '' }
     effects:
       - { target: spells.held, op: grant, value: { formula: item.id } }
+      - target: spells.bard.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'bard'"
+      - target: spells.cleric.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'cleric'"
+      - target: spells.druid.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'druid'"
+      - target: spells.paladin.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'paladin'"
+      - target: spells.ranger.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'ranger'"
+      - target: spells.sorcerer.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'sorcerer'"
+      - target: spells.wizard.held
+        op: grant
+        value: { formula: item.id }
+        when: "(self.caster != '' ? self.caster : classes.sorcerer.level > 0 && item.id in spells.picked.sorcerer ? 'sorcerer' : classes.bard.level > 0 && item.id in spells.picked.bard ? 'bard' : classes.wizard.level > 0 && item.id in spells.picked.wizard ? 'wizard' : casting.class) == 'wizard'"
       - target:
           {
             formula: "fieldId('spells.cleric.slots{spellLevel}.prepared', max(0, min(9, item.levelCleric)))",
@@ -205,6 +234,8 @@ families:
 
 fields:
   spells.held: { type: set, of: spell }
+  # The spells each class holds.
+  'spells.{caster}.held': { type: set, of: spell }
   # The spells a sorcerer's or bard's choices picked (known), a wizard's (its spellbook).
   spells.picked.sorcerer:
     type: set
@@ -229,7 +260,46 @@ fields:
   # arcane spell failure (a bard casts freely in light armor).
   'casting.{caster}.level':
     type: integer
-    formula: "classes.{caster}.level + (casting.class == '{caster}' ? casting.prestige : 0)"
+    formula: >-
+      classes.{caster}.level + (casting.prestigeTo == '{caster}' ? casting.prestige : 0)
+        + (casting.prestigeArcaneTo == '{caster}' ? casting.prestigeArcane : 0)
+        + (casting.prestigeDivineTo == '{caster}' ? casting.prestigeDivine : 0)
+  # The prestige classes' spellcasting levels (chapter 11): those that advance any casting class
+  # (casting.prestige), an arcane one, an arcane and a divine one (the mystic theurge's go to
+  # both); the class each goes to, the player's (auto: the highest-level one of its kind).
+  casting.prestigeArcane: { type: integer, formula: 0 }
+  casting.prestigeDivine: { type: integer, formula: 0 }
+  casting.prestigeClass:
+    type: enum
+    values: [auto, bard, cleric, druid, paladin, ranger, sorcerer, wizard]
+    input: true
+    default: auto
+  casting.prestigeArcaneClass:
+    { type: enum, values: [auto, bard, sorcerer, wizard], input: true, default: auto }
+  casting.prestigeDivineClass:
+    { type: enum, values: [auto, cleric, druid, paladin, ranger], input: true, default: auto }
+  casting.prestigeTo:
+    type: string
+    formula: >-
+      casting.prestigeClass != 'auto' && fieldOf('classes.{class}.level', casting.prestigeClass) > 0
+        ? casting.prestigeClass : casting.class
+  casting.prestigeArcaneTo:
+    type: string
+    formula: >-
+      casting.prestigeArcaneClass != 'auto'
+          && fieldOf('classes.{class}.level', casting.prestigeArcaneClass) > 0 ? casting.prestigeArcaneClass
+        : classes.wizard.level > 0 && classes.wizard.level >= max(classes.sorcerer.level, classes.bard.level) ? 'wizard'
+        : classes.sorcerer.level > 0 && classes.sorcerer.level >= classes.bard.level ? 'sorcerer'
+        : classes.bard.level > 0 ? 'bard' : 'none'
+  casting.prestigeDivineTo:
+    type: string
+    formula: >-
+      casting.prestigeDivineClass != 'auto'
+          && fieldOf('classes.{class}.level', casting.prestigeDivineClass) > 0 ? casting.prestigeDivineClass
+        : classes.cleric.level > 0 && classes.cleric.level >= max(classes.druid.level, classes.paladin.level, classes.ranger.level) ? 'cleric'
+        : classes.druid.level > 0 && classes.druid.level >= max(classes.paladin.level, classes.ranger.level) ? 'druid'
+        : classes.paladin.level > 0 && classes.paladin.level >= classes.ranger.level ? 'paladin'
+        : classes.ranger.level > 0 ? 'ranger' : 'none'
   'casting.{caster}.active':
     type: boolean
     formula: "'{caster}' in ['paladin', 'ranger'] ? casting.{caster}.level >= 4 : casting.{caster}.level > 0"
@@ -892,7 +962,7 @@ actions:
         options:
           content:
             type: spell
-            where: 'item.levelWizard >= 0 && item.levelWizard <= casting.wizard.maxLevel && !(item.id in spells.held)'
+            where: 'item.levelWizard >= 0 && item.levelWizard <= casting.wizard.maxLevel && !(item.id in spells.wizard.held)'
         recommend: options[0]
       - id: setup
         kind: branch
@@ -948,7 +1018,7 @@ actions:
           - when: true
             flags:
               max: "fieldOf('casting.{caster}.maxLevel', flags.class)"
-              held: spells.held
+              held: "fieldOf('spells.{caster}.held', flags.class)"
       - id: bard
         kind: choice
         when: "flags.class == 'bard'"

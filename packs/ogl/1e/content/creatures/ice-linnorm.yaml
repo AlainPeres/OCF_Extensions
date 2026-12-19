@@ -64,6 +64,8 @@ fields:
     - 1
     - 2
     - 1
+  roles:
+    - combat
   regeneration: 10
   abilityKinds:
     - constrict

@@ -60,6 +60,29 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - detect evil
+    - light
+    - cure light wounds
+    - protection from evil
+  slaSpells:
+    - spells.detect-evil
+    - spells.light
+    - spells.cure-light-wounds
+    - spells.protection-from-evil
+  slaUses:
+    - 0
+    - 0
+    - 3
+    - 3
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
   abilityKinds:
     - powerful-charge
   abilityCounts:

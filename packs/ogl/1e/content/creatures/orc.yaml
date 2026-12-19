@@ -50,6 +50,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - any
   ferocity: true
 effects:
   - target: proficiencies.weapons

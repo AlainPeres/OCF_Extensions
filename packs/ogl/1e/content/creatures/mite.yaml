@@ -57,6 +57,21 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 1
+  slaNames:
+    - prestidigitation
+    - doom
+  slaSpells:
+    - spells.prestidigitation
+    - spells.doom
+  slaUses:
+    - 0
+    - 1
+  slaDcs:
+    - 0
+    - 10
 effects:
   - target: proficiencies.weapons
     op: grant

@@ -65,6 +65,8 @@ fields:
     - natural-attacks.slam-2d10
   attackCounts:
     - 2
+  roles:
+    - combat
 effects:
   - target: skills.climb.bonus
     op: add

@@ -53,6 +53,21 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - any
+  slaCl: 3
+  slaNames:
+    - enlarge person
+    - invisibility
+  slaSpells:
+    - spells.enlarge-person
+    - spells.invisibility
+  slaUses:
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

@@ -46,3 +46,5 @@ fields:
     - natural-attacks.hoof-1d3-secondary
   attackCounts:
     - 2
+  roles:
+    - none

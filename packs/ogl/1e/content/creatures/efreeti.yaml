@@ -70,6 +70,53 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 11
+  slaNames:
+    - detect magic At Will— plane shift
+    - produce flame
+    - pyrotechnics
+    - scorching ray
+    - invisibility
+    - quickened scorching ray
+    - wall of fire
+    - grant up to 3 wishes
+    - gaseous form
+    - permanent image
+  slaSpells:
+    - ''
+    - spells.produce-flame
+    - spells.pyrotechnics
+    - spells.scorching-ray
+    - spells.invisibility
+    - spells.scorching-ray
+    - spells.wall-of-fire
+    - ''
+    - spells.gaseous-form
+    - spells.permanent-image
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 3
+    - 3
+    - 3
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 14
+    - 0
+    - 0
+    - 0
+    - 16
+    - 0
+    - 0
+    - 18
 effects:
   - target: proficiencies.weapons
     op: grant

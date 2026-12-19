@@ -83,6 +83,232 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 25
+  slaNames:
+    - control weather
+    - control winds
+    - detect evil
+    - feather fall
+    - fog cloud
+  slaSpells:
+    - spells.control-weather
+    - spells.control-winds
+    - spells.detect-evil
+    - spells.feather-fall
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellKind: known
+  spellCl: 15
+  spellNames:
+    - holy word
+    - repulsion
+    - banishment
+    - greater dispel magic
+    - heal
+    - break enchantment
+    - flame strike
+    - plane shift
+    - wall of force
+    - dimension door
+    - freedom of movement
+    - restoration
+    - solid fog
+    - cure serious wounds
+    - dispel magic
+    - hold person
+    - wind wall
+    - augury
+    - calm emotions
+    - cure moderate wounds
+    - invisibility
+    - web
+    - bless
+    - divine favor
+    - protection from evil
+    - shield
+    - true strike
+    - detect magic
+    - flare
+    - light
+    - message
+    - prestidigitation
+    - read magic
+    - stabilize
+    - resistance
+    - virtue
+  spellIds:
+    - spells.holy-word
+    - spells.repulsion
+    - ''
+    - spells.dispel-magic-greater
+    - spells.heal
+    - spells.break-enchantment
+    - spells.flame-strike
+    - spells.plane-shift
+    - spells.wall-of-force
+    - spells.dimension-door
+    - spells.freedom-of-movement
+    - spells.restoration
+    - spells.solid-fog
+    - spells.cure-serious-wounds
+    - spells.dispel-magic
+    - spells.hold-person
+    - spells.wind-wall
+    - spells.augury
+    - spells.calm-emotions
+    - spells.cure-moderate-wounds
+    - spells.invisibility
+    - spells.web
+    - spells.bless
+    - spells.divine-favor
+    - spells.protection-from-evil
+    - spells.shield
+    - spells.true-strike
+    - spells.detect-magic
+    - spells.flare
+    - spells.light
+    - spells.message
+    - spells.prestidigitation
+    - spells.read-magic
+    - spells.stabilize
+    - spells.resistance
+    - spells.virtue
+  spellLevels:
+    - 7
+    - 7
+    - 6
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 24
+    - 24
+    - 23
+    - 0
+    - 0
+    - 0
+    - 22
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 20
+    - 0
+    - 0
+    - 19
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 17
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 8
+    - 8
+    - 7
+    - 7
+    - 7
+    - 7
+    - 5
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

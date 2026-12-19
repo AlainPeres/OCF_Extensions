@@ -48,3 +48,5 @@ fields:
     - natural-attacks.gore-2d6
   attackCounts:
     - 1
+  roles:
+    - none

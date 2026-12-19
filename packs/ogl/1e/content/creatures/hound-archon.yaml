@@ -67,6 +67,33 @@ fields:
     - 1
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 6
+  slaNames:
+    - detect evil
+    - magic circle against evil At Will—aid
+    - continual flame
+    - greater teleport
+    - message
+  slaSpells:
+    - spells.detect-evil
+    - ''
+    - spells.continual-flame
+    - spells.teleport-greater
+    - spells.message
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

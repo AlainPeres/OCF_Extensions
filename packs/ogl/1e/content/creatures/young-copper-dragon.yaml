@@ -66,3 +66,126 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+    - spell
+  slaCl: 15
+  slaNames:
+    - grease
+    - hideous laughter
+    - stone shape
+  slaSpells:
+    - spells.grease
+    - spells.hideous-laughter
+    - spells.stone-shape
+  slaUses:
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 15
+    - 16
+    - 0
+  spellKind: known
+  spellCl: 7
+  spellNames:
+    - dispel magic
+    - major image
+    - glitterdust
+    - invisibility
+    - phantom trap
+    - alarm
+    - identify
+    - magic missile
+    - shield
+    - silent image
+    - detect magic
+    - ghost sound
+    - light
+    - message
+    - open/close
+    - prestidigitation
+    - read magic
+  spellIds:
+    - spells.dispel-magic
+    - spells.major-image
+    - spells.glitterdust
+    - spells.invisibility
+    - spells.phantom-trap
+    - spells.alarm
+    - spells.identify
+    - spells.magic-missile
+    - spells.shield
+    - spells.silent-image
+    - spells.detect-magic
+    - spells.ghost-sound
+    - spells.light
+    - spells.message
+    - spells.open-close
+    - spells.prestidigitation
+    - spells.read-magic
+  spellLevels:
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 17
+    - 16
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 15
+    - 0
+    - 14
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 7
+    - 7
+    - 5
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1

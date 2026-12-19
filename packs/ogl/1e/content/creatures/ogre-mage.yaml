@@ -70,6 +70,41 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - fly
+    - darkness
+    - invisibility
+    - charm monster
+    - cone of cold
+    - gaseous form
+    - deeper slumber
+  slaSpells:
+    - spells.fly
+    - spells.darkness
+    - spells.invisibility
+    - spells.charm-monster
+    - spells.cone-of-cold
+    - spells.gaseous-form
+    - ''
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 17
+    - 18
+    - 0
+    - 16
   regeneration: 5
 effects:
   - target: proficiencies.weapons

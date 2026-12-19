@@ -69,6 +69,49 @@ fields:
     - natural-attacks.tongue-3d6
   attackCounts:
     - 4
+  roles:
+    - combat
+  slaCl: 20
+  slaNames:
+    - fly
+    - detect thoughts
+    - charm monster
+    - clairvoyance/clairaudience
+    - suggestion
+    - telekinesis
+    - teleport
+    - poison
+    - quickened suggestion
+  slaSpells:
+    - spells.fly
+    - spells.detect-thoughts
+    - spells.charm-monster
+    - ''
+    - spells.suggestion
+    - spells.telekinesis
+    - spells.teleport
+    - spells.poison
+    - spells.suggestion
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+  slaDcs:
+    - 0
+    - 17
+    - 19
+    - 0
+    - 18
+    - 20
+    - 0
+    - 19
+    - 18
   abilityKinds:
     - breath
     - swallow-whole

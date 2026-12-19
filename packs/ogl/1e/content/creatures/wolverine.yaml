@@ -51,6 +51,8 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - none
 effects:
   - target: skills.climb.bonus
     op: add

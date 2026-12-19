@@ -62,6 +62,17 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - greater teleport
+  slaSpells:
+    - spells.teleport-greater
+  slaUses:
+    - 0
+  slaDcs:
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

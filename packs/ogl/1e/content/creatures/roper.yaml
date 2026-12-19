@@ -60,6 +60,8 @@ fields:
   attackCounts:
     - 1
     - 6
+  roles:
+    - special
 effects:
   - target: skills.knowledgeDungeoneering.bonus
     op: add

@@ -32,6 +32,7 @@ fields:
     - 7
     - 8
     - 10
+  castingKind: any
 effects:
   - target: skills.appraise.classSkill
     op: set

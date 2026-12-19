@@ -82,6 +82,184 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 20
+  slaNames:
+    - detect evil
+    - detect snares and pits
+    - discern lies
+    - true seeing At Will— aid
+    - animate objects
+    - commune
+    - continual flame
+    - dimensional anchor
+    - greater dispel magic
+    - holy smite
+    - imprisonment
+    - invisibility
+    - lesser restoration
+    - remove curse
+    - remove disease
+    - remove fear
+    - resist energy
+    - summon monster VII
+    - speak with dead
+    - waves of fatigue
+    - blade barrier
+    - earthquake
+    - heal
+    - mass charm monster
+    - permanency
+    - resurrection
+    - waves of exhaustion
+    - greater restoration
+    - power word blind
+    - power word kill
+    - power word stun
+    - prismatic spray
+    - wish
+  slaSpells:
+    - spells.detect-evil
+    - spells.detect-snares-and-pits
+    - spells.discern-lies
+    - ''
+    - spells.animate-objects
+    - spells.commune
+    - spells.continual-flame
+    - spells.dimensional-anchor
+    - spells.dispel-magic-greater
+    - spells.holy-smite
+    - spells.imprisonment
+    - spells.invisibility
+    - spells.restoration-lesser
+    - spells.remove-curse
+    - spells.remove-disease
+    - spells.remove-fear
+    - spells.resist-energy
+    - spells.summon-monster-vii
+    - spells.speak-with-dead
+    - spells.waves-of-fatigue
+    - spells.blade-barrier
+    - spells.earthquake
+    - spells.heal
+    - spells.charm-monster-mass
+    - spells.permanency
+    - spells.resurrection
+    - spells.waves-of-exhaustion
+    - spells.restoration-greater
+    - spells.power-word-blind
+    - spells.power-word-kill
+    - spells.power-word-stun
+    - spells.prismatic-spray
+    - spells.wish
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 21
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 21
+    - 26
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 20
+    - 0
+    - 23
+    - 25
+    - 0
+    - 25
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 24
+    - 0
+  spellKind: prepared
+  spellCl: 20
+  spellNames:
+    - etherealness
+    - mass heal
+    - miracle
+    - storm of vengeance
+  spellIds:
+    - spells.etherealness
+    - spells.heal-mass
+    - spells.miracle
+    - spells.storm-of-vengeance
+  spellLevels:
+    - 9
+    - 9
+    - 9
+    - 9
+  spellCounts:
+    - 1
+    - 1
+    - 1
+    - 1
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 27
+  spellPerDay:
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
 effects:
   - target: proficiencies.weapons
     op: grant

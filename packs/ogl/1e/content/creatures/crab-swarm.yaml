@@ -45,6 +45,8 @@ fields:
   ranksTotal: 7
   attacks: []
   attackCounts: []
+  roles:
+    - none
   abilityKinds:
     - distraction
   abilityCounts:

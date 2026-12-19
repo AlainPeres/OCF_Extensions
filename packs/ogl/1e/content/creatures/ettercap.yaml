@@ -52,6 +52,9 @@ fields:
     - natural-attacks.bite-1d6
   attackCounts:
     - 1
+  roles:
+    - combat
+    - skill
 effects:
   - target: skills.climb.bonus
     op: add

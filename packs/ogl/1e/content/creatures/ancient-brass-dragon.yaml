@@ -78,6 +78,9 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+    - spell
   abilityKinds:
     - breath
     - frightful-presence

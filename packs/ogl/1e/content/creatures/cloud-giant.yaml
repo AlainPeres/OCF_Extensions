@@ -67,6 +67,25 @@ fields:
     - 1
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 16
+  slaNames:
+    - levitate
+    - obscuring mist
+    - fog cloud
+  slaSpells:
+    - spells.levitate
+    - spells.obscuring-mist
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

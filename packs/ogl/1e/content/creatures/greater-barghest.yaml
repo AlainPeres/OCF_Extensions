@@ -73,6 +73,49 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - blink
+    - invisibility sphere
+    - levitate
+    - misdirection
+    - charm monster
+    - crushing despair
+    - dimension door
+    - mass bull's strength
+    - mass enlarge
+  slaSpells:
+    - spells.blink
+    - spells.invisibility-sphere
+    - spells.levitate
+    - spells.misdirection
+    - spells.charm-monster
+    - spells.crushing-despair
+    - spells.dimension-door
+    - spells.bull-s-strength-mass
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 16
+    - 16
+    - 0
+    - 0
+    - 0
 effects:
   - target: skills.acrobatics.bonus
     op: add

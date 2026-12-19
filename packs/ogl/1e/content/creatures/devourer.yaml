@@ -71,6 +71,33 @@ fields:
     - natural-attacks.claw-1d8
   attackCounts:
     - 2
+  roles:
+    - combat
+  slaCl: 18
+  slaNames:
+    - animate dead4th
+    - bestow curse4th
+    - confusion4th
+    - control undead7th
+    - death
+  slaSpells:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 19
+    - 19
+    - 22
+    - 0
   abilityKinds:
     - energy-drain
   abilityCounts:

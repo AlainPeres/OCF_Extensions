@@ -54,6 +54,8 @@ fields:
     - 1
     - 1
     - 1
+  roles:
+    - combat
   abilityKinds:
     - stench
   abilityCounts:

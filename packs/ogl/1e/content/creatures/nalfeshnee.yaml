@@ -78,6 +78,45 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - true seeing
+    - unholy aura
+    - call lightning
+    - feeblemind
+    - greater dispel magic
+    - slow
+    - greater teleport
+    - summon
+  slaSpells:
+    - spells.true-seeing
+    - spells.unholy-aura
+    - spells.call-lightning
+    - spells.feeblemind
+    - spells.dispel-magic-greater
+    - spells.slow
+    - spells.teleport-greater
+    - ''
+  slaUses:
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+  slaDcs:
+    - 0
+    - 23
+    - 18
+    - 20
+    - 0
+    - 18
+    - 0
+    - 0
 effects:
   - target: ac.deflection
     op: add

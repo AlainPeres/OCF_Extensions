@@ -68,6 +68,53 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - meld into stone
+    - plane shift
+    - soften earth and stone
+    - stone shape
+    - veil
+    - quickened glitterdust
+    - stoneskin
+    - rusting grasp
+    - stone tell
+    - wall of stone
+  slaSpells:
+    - spells.meld-into-stone
+    - spells.plane-shift
+    - spells.soften-earth-and-stone
+    - spells.stone-shape
+    - spells.veil
+    - spells.glitterdust
+    - spells.stoneskin
+    - spells.rusting-grasp
+    - spells.stone-tell
+    - spells.wall-of-stone
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 14
+    - 0
+    - 0
+    - 0
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

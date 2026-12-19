@@ -62,6 +62,8 @@ fields:
     - natural-attacks.slam-2d6
   attackCounts:
     - 2
+  roles:
+    - combat
 effects:
   - target: skills.stealth.bonus
     op: add

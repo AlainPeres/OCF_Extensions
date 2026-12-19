@@ -47,6 +47,8 @@ fields:
     - natural-attacks.bite-1d3
   attackCounts:
     - 1
+  roles:
+    - none
 effects:
   - target: skills.fly.bonus
     op: add

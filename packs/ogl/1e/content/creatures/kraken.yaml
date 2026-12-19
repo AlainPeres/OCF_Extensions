@@ -72,6 +72,29 @@ fields:
     - 2
     - 8
     - 1
+  roles:
+    - combat
+  slaCl: 15
+  slaNames:
+    - control weather
+    - control winds
+    - dominate monster
+    - resist energy
+  slaSpells:
+    - spells.control-weather
+    - spells.control-winds
+    - spells.dominate-monster
+    - spells.resist-energy
+  slaUses:
+    - 1
+    - 1
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 24
+    - 0
   abilityKinds:
     - constrict
   abilityCounts:

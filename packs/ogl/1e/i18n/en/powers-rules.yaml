@@ -96,6 +96,20 @@ fields.companion.will.name: 'Companion: Will'
 fields.companion.attack.name: 'Companion: melee attack'
 fields.companion.cmd.name: 'Companion: CMD'
 fields.companion.attacks.name: 'Companion: attacks'
+fields.companion.cmb.name: 'Companion: CMB'
+fields.companion.specials.name: 'Companion: special attacks'
+actions.companion-special.name: Companion's special attack
+actions.companion-special.params.kind.name: Which
+actions.companion-special.params.kind.values.trip.name: Trip (on a bite)
+actions.companion-special.params.kind.values.grab.name: Grab
+actions.companion-special.params.kind.values.rake.name: Rake
+actions.companion-special.params.kind.values.constrict.name: Constrict
+actions.companion-special.params.kind.values.poison.name: Poison
+actions.companion-special.params.kind.values.death-roll.name: Death roll
+actions.companion-special.results.maneuver.name: Combat maneuver (against the foe's CMD)
+actions.companion-special.results.damage.name: Damage
+actions.companion-special.results.poison.name: Poison (Fortitude save)
+actions.companion-special.results.none.name: The companion has no such attack
 fields.companion.speed.name: 'Companion: speed'
 fields.companion.evasion.name: 'Companion: evasion'
 fields.companion.devotion.name: 'Companion: devotion (+4 Will vs enchantments)'

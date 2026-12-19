@@ -55,6 +55,8 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - none
   abilityKinds:
     - rake
   abilityCounts:

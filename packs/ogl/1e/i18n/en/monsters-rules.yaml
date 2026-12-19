@@ -69,3 +69,87 @@ types.magicItem.state.power3Spell.name: Power 3's spell
 types.magicItem.state.power1Used.name: Power 1 used today
 types.magicItem.state.power2Used.name: Power 2 used today
 types.magicItem.state.power3Used.name: Power 3 used today
+actions.use-spell-like.name: Spell-like ability
+actions.use-spell-like.params.which.name: Which one (0 the first)
+actions.use-spell-like.results.cast.name: Cast
+actions.use-spell-like.results.none-left.name: No use left today
+actions.use-spell-like.results.none.name: No such spell-like ability
+types.creature.fields.slaCl.name: Spell-like abilities' caster level
+types.creature.fields.slaNames.name: Spell-like abilities
+types.creature.fields.slaSpells.name: Their spells
+types.creature.fields.slaUses.name: Their uses a day (0 at will, −1 constant)
+types.creature.fields.slaDcs.name: Their save DCs
+fields.creature.acquired.name: Acquired or inherited template
+fields.creature.acquired.values.none.name: None
+fields.creature.acquired.values.ghost.name: Ghost
+fields.creature.acquired.values.half-celestial.name: Half-celestial
+fields.creature.acquired.values.half-dragon.name: Half-dragon
+fields.creature.acquired.values.half-fiend.name: Half-fiend
+fields.creature.acquired.values.lich.name: Lich
+fields.creature.acquired.values.skeleton.name: Skeleton
+fields.creature.acquired.values.skeletal-champion.name: Skeletal champion
+fields.creature.acquired.values.vampire.name: Vampire
+fields.creature.acquired.values.zombie.name: Zombie
+fields.creature.dragonKind.name: Half-dragon's dragon kind
+fields.creature.dragonKind.values.black.name: Black
+fields.creature.dragonKind.values.blue.name: Blue
+fields.creature.dragonKind.values.green.name: Green
+fields.creature.dragonKind.values.red.name: Red
+fields.creature.dragonKind.values.white.name: White
+fields.creature.dragonKind.values.brass.name: Brass
+fields.creature.dragonKind.values.bronze.name: Bronze
+fields.creature.dragonKind.values.copper.name: Copper
+fields.creature.dragonKind.values.gold.name: Gold
+fields.creature.dragonKind.values.silver.name: Silver
+fields.creature.plus4.str.name: 'Half-celestial or half-fiend: +4 Strength (else +2)'
+fields.creature.plus4.dex.name: 'Half-celestial or half-fiend: +4 Dexterity (else +2)'
+fields.creature.plus4.con.name: 'Half-celestial or half-fiend: +4 Constitution (else +2)'
+fields.creature.plus4.int.name: 'Half-celestial or half-fiend: +4 Intelligence (else +2)'
+fields.creature.plus4.wis.name: 'Half-celestial or half-fiend: +4 Wisdom (else +2)'
+fields.creature.plus4.cha.name: 'Half-celestial or half-fiend: +4 Charisma (else +2)'
+fields.creature.templateNotes.name: Template's other traits
+fields.creature.templateSla.name: Template's spell-like abilities (1/day unless noted)
+fields.creature.templateDc.name: Template attacks' DC
+fields.creature.racialHd.name: Racial Hit Dice
+fields.creature.channelResistance.name: Channel resistance
+fields.creature.breathUsed.name: Half-dragon's breath used today
+fields.creature.breathEnergy.name: Half-dragon's breath energy
+fields.creature.breathEnergy.values.acid.name: Acid
+fields.creature.breathEnergy.values.cold.name: Cold
+fields.creature.breathEnergy.values.electricity.name: Electricity
+fields.creature.breathEnergy.values.fire.name: Fire
+fields.creature.breathEnergy.values.sonic.name: Sonic
+actions.use-template-attack.name: Template attack
+actions.use-template-attack.results.breath.name: Breath weapon
+actions.use-template-attack.results.corrupting-touch.name: Corrupting touch
+actions.use-template-attack.results.lich-touch.name: Lich's touch
+actions.use-template-attack.results.energy-drain.name: Energy drain (negative levels)
+actions.use-template-attack.results.used-up.name: Already used today
+constraints.half-template-abilities: A half-celestial or half-fiend raises three abilities by 4.
+fields.creature.keyLevels.name: Class levels added (key classes)
+fields.creature.otherLevels.name: Class levels added (other classes)
+fields.creature.classAdjust.str.name: 'Class levels added: Strength adjustment (+4, +4, +2, +2, +0, −2)'
+fields.creature.classAdjust.dex.name: 'Class levels added: Dexterity adjustment (+4, +4, +2, +2, +0, −2)'
+fields.creature.classAdjust.con.name: 'Class levels added: Constitution adjustment (+4, +4, +2, +2, +0, −2)'
+fields.creature.classAdjust.int.name: 'Class levels added: Intelligence adjustment (+4, +4, +2, +2, +0, −2)'
+fields.creature.classAdjust.wis.name: 'Class levels added: Wisdom adjustment (+4, +4, +2, +2, +0, −2)'
+fields.creature.classAdjust.cha.name: 'Class levels added: Charisma adjustment (+4, +4, +2, +2, +0, −2)'
+constraints.creature-class-adjustments: A creature given heroic class levels adjusts its abilities by +4, +4, +2, +2, +0 and −2.
+constraints.creature-no-class-levels: A creature with no role (mindless) gains no class levels.
+types.creature.fields.roles.name: Roles
+actions.cast-creature-spell.name: Spell (stat block)
+actions.cast-creature-spell.params.which.name: Which one (0 the first)
+actions.cast-creature-spell.results.cast.name: Cast
+actions.cast-creature-spell.results.none-left.name: None left today
+actions.cast-creature-spell.results.none.name: No such spell
+types.creature.fields.spellKind.name: Spells
+types.creature.fields.spellKind.values.none.name: None
+types.creature.fields.spellKind.values.known.name: Known
+types.creature.fields.spellKind.values.prepared.name: Prepared
+types.creature.fields.spellCl.name: Spells' caster level
+types.creature.fields.spellNames.name: Spell names
+types.creature.fields.spellIds.name: Spell entries
+types.creature.fields.spellLevels.name: Spell levels
+types.creature.fields.spellCounts.name: Times prepared
+types.creature.fields.spellDcs.name: Spell DCs
+types.creature.fields.spellPerDay.name: Known spells a day by level

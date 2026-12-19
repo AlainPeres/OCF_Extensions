@@ -49,6 +49,9 @@ fields:
     - natural-attacks.tentacle-1d4
   attackCounts:
     - 2
+  roles:
+    - combat
+    - skill
   abilityKinds:
     - constrict
   abilityCounts:

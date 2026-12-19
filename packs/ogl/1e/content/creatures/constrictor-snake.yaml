@@ -55,6 +55,8 @@ fields:
     - natural-attacks.bite-1d4
   attackCounts:
     - 1
+  roles:
+    - none
   abilityKinds:
     - constrict
   abilityCounts:

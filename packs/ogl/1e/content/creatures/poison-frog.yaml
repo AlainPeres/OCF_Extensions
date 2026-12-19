@@ -47,6 +47,8 @@ fields:
   ranksTotal: 3
   attacks: []
   attackCounts: []
+  roles:
+    - none
 effects:
   - target: cmd.total
     op: add

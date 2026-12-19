@@ -54,6 +54,8 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  roles:
+    - combat
   abilityKinds:
     - constrict
     - breath

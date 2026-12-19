@@ -52,6 +52,8 @@ fields:
   attackCounts:
     - 1
     - 4
+  roles:
+    - none
   abilityKinds:
     - rend
   abilityCounts:

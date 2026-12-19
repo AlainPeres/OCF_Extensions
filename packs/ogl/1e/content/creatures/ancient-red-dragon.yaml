@@ -85,6 +85,212 @@ fields:
     - 2
     - 2
     - 1
+  roles:
+    - combat
+    - spell
+  slaCl: 25
+  slaNames:
+    - detect magic
+    - find the path
+    - pyrotechnics
+    - suggestion
+    - wall of fire
+  slaSpells:
+    - spells.detect-magic
+    - spells.find-the-path
+    - spells.pyrotechnics
+    - spells.suggestion
+    - spells.wall-of-fire
+  slaUses:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  slaDcs:
+    - 0
+    - 0
+    - 17
+    - 18
+    - 0
+  spellKind: known
+  spellCl: 15
+  spellNames:
+    - limited wish
+    - spell turning
+    - antimagic field
+    - contingency
+    - greater dispel magic
+    - polymorph
+    - telekinesis
+    - teleport
+    - wall of force
+    - fear
+    - fire shield
+    - greater invisibility
+    - stoneskin
+    - dispel magic
+    - displacement
+    - haste
+    - tongues
+    - alter self
+    - detect thoughts
+    - misdirection
+    - resist energy
+    - see invisibility
+    - alarm
+    - grease
+    - magic missile
+    - shield
+    - true strike
+    - arcane mark
+    - bleed
+    - light
+    - mage hand
+    - mending
+  spellIds:
+    - spells.limited-wish
+    - spells.spell-turning
+    - spells.antimagic-field
+    - spells.contingency
+    - spells.dispel-magic-greater
+    - spells.polymorph
+    - spells.telekinesis
+    - spells.teleport
+    - spells.wall-of-force
+    - spells.fear
+    - spells.fire-shield
+    - spells.invisibility-greater
+    - spells.stoneskin
+    - spells.dispel-magic
+    - spells.displacement
+    - spells.haste
+    - spells.tongues
+    - spells.alter-self
+    - spells.detect-thoughts
+    - spells.misdirection
+    - spells.resist-energy
+    - spells.see-invisibility
+    - spells.alarm
+    - spells.grease
+    - spells.magic-missile
+    - spells.shield
+    - spells.true-strike
+    - spells.arcane-mark
+    - spells.bleed
+    - spells.light
+    - spells.mage-hand
+    - spells.mending
+  spellLevels:
+    - 7
+    - 7
+    - 6
+    - 6
+    - 6
+    - 5
+    - 5
+    - 5
+    - 5
+    - 4
+    - 4
+    - 4
+    - 4
+    - 3
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 2
+    - 2
+    - 2
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellCounts:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 20
+    - 0
+    - 0
+    - 19
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 16
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  spellPerDay:
+    - 0
+    - 8
+    - 7
+    - 7
+    - 7
+    - 7
+    - 6
+    - 4
+    - -1
+    - -1
   abilityKinds:
     - breath
     - frightful-presence

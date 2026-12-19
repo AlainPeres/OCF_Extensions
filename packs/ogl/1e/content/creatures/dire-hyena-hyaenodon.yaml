@@ -44,6 +44,8 @@ fields:
   ranksTotal: 8
   attacks: []
   attackCounts: []
+  roles:
+    - none
 effects:
   - target: skills.stealth.bonus
     op: add

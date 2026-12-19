@@ -53,6 +53,8 @@ fields:
     - natural-attacks.tail-4d6-secondary
   attackCounts:
     - 1
+  roles:
+    - none
   abilityKinds:
     - swallow-whole
   abilityCounts:

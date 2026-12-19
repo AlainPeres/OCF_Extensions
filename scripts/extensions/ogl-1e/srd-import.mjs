@@ -3234,6 +3234,13 @@ prestigeNames.forEach((name, k) => {
       skillPriority: classSkills,
       prestige: true,
       castingLevels,
+      // The class its spellcasting levels advance: an arcane one (arcane archer, dragon
+      // disciple, eldritch knight), an arcane and a divine one (mystic theurge), any one.
+      castingKind: /Mystic Theurge/.test(name)
+        ? 'both'
+        : /Arcane Archer|Dragon Disciple|Eldritch Knight/.test(name)
+          ? 'arcane'
+          : 'any',
     },
     effects: classSkills.map((sk) => ({
       target: `skills.${sk}.classSkill`,

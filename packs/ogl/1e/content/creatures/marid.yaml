@@ -69,6 +69,77 @@ fields:
   attackCounts:
     - 2
     - 1
+  roles:
+    - combat
+  slaCl: 12
+  slaNames:
+    - detect evil
+    - detect good
+    - detect magic
+    - water walk
+    - create water
+    - invisibility
+    - plane shift
+    - purify food and drink
+    - quench
+    - control water
+    - gaseous form
+    - obscuring mist
+    - water breathing
+    - see invisibility
+    - persistent image
+    - grant 1 wish
+  slaSpells:
+    - spells.detect-evil
+    - spells.detect-good
+    - spells.detect-magic
+    - spells.water-walk
+    - spells.create-water
+    - spells.invisibility
+    - spells.plane-shift
+    - spells.purify-food-and-drink
+    - spells.quench
+    - spells.control-water
+    - spells.gaseous-form
+    - spells.obscuring-mist
+    - spells.water-breathing
+    - spells.see-invisibility
+    - spells.persistent-image
+    - ''
+  slaUses:
+    - -1
+    - -1
+    - -1
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 5
+    - 5
+    - 5
+    - 5
+    - 3
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 18
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

@@ -25,6 +25,7 @@ fields:
     - 8
     - 9
     - 10
+  castingKind: both
 effects:
   - target: skills.knowledgeArcana.classSkill
     op: set

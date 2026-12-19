@@ -53,6 +53,8 @@ fields:
     - natural-attacks.bite-1d6
   attackCounts:
     - 1
+  roles:
+    - any
 effects:
   - target: ac.armor
     op: add

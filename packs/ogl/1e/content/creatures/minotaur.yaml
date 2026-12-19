@@ -53,6 +53,8 @@ fields:
     - creature-weapons.greataxe-3d6
   attackCounts:
     - 1
+  roles:
+    - combat
   abilityKinds:
     - powerful-charge
   abilityCounts:

@@ -54,3 +54,5 @@ fields:
   ranksTotal: 30
   attacks: []
   attackCounts: []
+  roles:
+    - combat

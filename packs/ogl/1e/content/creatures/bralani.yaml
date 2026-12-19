@@ -66,6 +66,21 @@ fields:
     - natural-attacks.slam-1d6
   attackCounts:
     - 1
+  roles:
+    - combat
+  slaCl: 6
+  slaNames:
+    - lightning bolt
+    - cure serious wounds
+  slaSpells:
+    - spells.lightning-bolt
+    - spells.cure-serious-wounds
+  slaUses:
+    - 2
+    - 2
+  slaDcs:
+    - 15
+    - 0
 effects:
   - target: skills.fly.bonus
     op: add

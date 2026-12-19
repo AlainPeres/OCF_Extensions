@@ -17,6 +17,7 @@ fields:
     - senseMotive
   prestige: true
   castingLevels: []
+  castingKind: any
 effects:
   - target: skills.acrobatics.classSkill
     op: set

@@ -471,6 +471,33 @@
       };
 
       const TEMPLATES = ['none', 'advanced', 'celestial', 'fiendish', 'giant', 'young'];
+      const ACQUIRED = [
+        'none',
+        'ghost',
+        'half-celestial',
+        'half-dragon',
+        'half-fiend',
+        'lich',
+        'skeleton',
+        'skeletal-champion',
+        'vampire',
+        'zombie',
+      ];
+      const DRAGONS = [
+        'black',
+        'blue',
+        'green',
+        'red',
+        'white',
+        'brass',
+        'bronze',
+        'copper',
+        'gold',
+        'silver',
+      ];
+      const ABIL = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+      // An input's raw value (its id, not the view's label), or the default.
+      const rawIn = (field, dflt) => state.character?.values?.[P(field)] ?? dflt;
       // A CR as the bestiary writes it (0.5: "1/2").
       const crText = (cr) =>
         ({ 0.125: '1/8', 0.166667: '1/6', 0.25: '1/4', 0.333333: '1/3', 0.5: '1/2' })[Number(cr)] ??
@@ -515,10 +542,72 @@
             ((cf.abilityKinds ?? []).length
               ? `<div><span class="muted">Special attacks</span> ${cf.abilityKinds.map((k, i) => `<button class="small" data-cab="${i}" title="${esc(cf.abilityNotes?.[i] ?? '')}">${esc(k.replace(/-/g, ' '))}</button>`).join(' ')}</div>`
               : '') +
+            // Its acquired or inherited template (a half-dragon's dragon, a half-celestial's or
+            // half-fiend's +4 abilities), the template's attack and its other traits.
+            `<div><span class="muted">Acquired template</span> <select data-acquired>${ACQUIRED.map((t) => `<option value="${t}" ${rawIn('creature.acquired', 'none') === t ? 'selected' : ''}>${t.replace(/-/g, ' ')}</option>`).join('')}</select>${
+              rawIn('creature.acquired', 'none') === 'half-dragon'
+                ? ` <select data-dragon>${DRAGONS.map((d) => `<option ${rawIn('creature.dragonKind', 'red') === d ? 'selected' : ''}>${d}</option>`).join('')}</select>`
+                : ''
+            }${
+              ['half-celestial', 'half-fiend'].includes(rawIn('creature.acquired', 'none'))
+                ? ` <span class="muted">+4 on:</span> ${ABIL.map((a) => `<label><input type="checkbox" data-plus4="${a}" ${rawIn(`creature.plus4.${a}`, false) === true ? 'checked' : ''}>${a}</label>`).join(' ')}`
+                : ''
+            }${has(v, 'use-template-attack') ? ` <button class="small" data-tattack>Template attack (DC ${esc(f['creature.templateDc']?.value ?? '')})</button>` : ''}${Number(f['creature.channelResistance']?.value) > 0 ? ` · channel resistance +${esc(f['creature.channelResistance'].value)}` : ''}</div>` +
+            line('Template', f['creature.templateNotes']?.value) +
+            line('Template spell-like abilities', f['creature.templateSla']?.value) +
+            // Its spell-like abilities and spells (a click: one cast, its uses a day counted).
+            ((cf.slaNames ?? []).length
+              ? `<div><span class="muted">Spell-like (CL ${esc(cf.slaCl)})</span> ${cf.slaNames.map((nm, i) => `<button class="small" data-sla="${i}">${esc(nm)}${cf.slaUses[i] > 0 ? ` ${Math.max(0, cf.slaUses[i] - Number(rawIn(`creature.sla${i}.used`, 0)))}/${cf.slaUses[i]}` : cf.slaUses[i] < 0 ? ' (constant)' : ''}</button>`).join(' ')}</div>`
+              : '') +
+            ((cf.spellNames ?? []).length
+              ? `<div><span class="muted">Spells ${esc(cf.spellKind)} (CL ${esc(cf.spellCl)})</span> ${cf.spellNames.map((nm, i) => `<button class="small" data-cspell="${i}" title="level ${cf.spellLevels[i]}${cf.spellDcs[i] ? `, DC ${cf.spellDcs[i]}` : ''}">${esc(nm)} <span class="muted">${cf.spellLevels[i]}${cf.spellKind === 'prepared' && cf.spellLevels[i] > 0 ? ` ${Math.max(0, cf.spellCounts[i] - Number(rawIn(`creature.spell${i}.used`, 0)))}/${cf.spellCounts[i]}` : ''}</span></button>`).join(' ')}${
+                  cf.spellKind === 'known'
+                    ? `<div class="muted">a day: ${cf.spellPerDay
+                        .map((d, l) =>
+                          d > 0
+                            ? `${l}: ${Math.max(0, d - Number(rawIn(`creature.spellLevel${l}.used`, 0)))}/${d}`
+                            : '',
+                        )
+                        .filter(Boolean)
+                        .join(', ')}</div>`
+                    : ''
+                }</div>`
+              : '') +
+            // Class levels past its stat block's: the CR they add, the ability adjustments.
+            (Number(f['creature.keyLevels']?.value) + Number(f['creature.otherLevels']?.value) > 0
+              ? `<div><span class="muted">Class levels added</span> ${esc(f['creature.keyLevels']?.value)} key, ${esc(f['creature.otherLevels']?.value)} other · adjustments ${ABIL.map((a) => `${a} <select data-cadj="${a}">${[4, 2, 0, -2].map((x) => `<option ${Number(rawIn(`creature.classAdjust.${a}`, 0)) === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`).join(' ')}</div>`
+              : '') +
             // Its description (its stat block's text, ecology, special abilities), on demand.
             `<details id="creatureDesc" data-item="${esc(creature.item)}"><summary>Description</summary><div class="desc muted">…</div></details>`;
           $('identity').querySelector('[data-template]').onchange = (e) =>
             setField('creature.template', e.target.value);
+          const idq = (sel) => $('identity').querySelectorAll(sel);
+          idq('[data-acquired]').forEach(
+            (el) => (el.onchange = () => setField('creature.acquired', el.value)),
+          );
+          idq('[data-dragon]').forEach(
+            (el) => (el.onchange = () => setField('creature.dragonKind', el.value)),
+          );
+          idq('[data-plus4]').forEach(
+            (el) =>
+              (el.onchange = () => setField(`creature.plus4.${el.dataset.plus4}`, el.checked)),
+          );
+          idq('[data-cadj]').forEach(
+            (el) =>
+              (el.onchange = () =>
+                setField(`creature.classAdjust.${el.dataset.cadj}`, Number(el.value))),
+          );
+          idq('[data-tattack]').forEach((el) => (el.onclick = () => run('use-template-attack')));
+          idq('[data-sla]').forEach(
+            (el) =>
+              (el.onclick = () =>
+                run('use-spell-like', { which: Number(el.dataset.sla) }, creature.id)),
+          );
+          idq('[data-cspell]').forEach(
+            (el) =>
+              (el.onclick = () =>
+                run('cast-creature-spell', { which: Number(el.dataset.cspell) }, creature.id)),
+          );
           $('identity').querySelector('[data-advance]').onclick = () => {
             const hd = Number(prompt('Racial Hit Dice to add', '1'));
             if (!hd) return;
@@ -975,13 +1064,59 @@
                     ]
                       .filter((k) => String(cv(k)) === 'true')
                       .map((k) => `; ${k}`)
-                      .join('')}</p>${companionPicks(v)}`
+                      .join('')}</p>${
+                      cv('specials')
+                        ? `<p><span class="muted">Special attacks</span> ${String(cv('specials'))
+                            .split(', ')
+                            .filter((k) => k !== 'pounce')
+                            .map(
+                              (k) =>
+                                `<button class="small" data-cspecial="${k.replace(' ', '-')}">${esc(k)}</button>`,
+                            )
+                            .join(' ')} <span class="muted">CMB +${esc(cv('cmb'))}</span></p>`
+                        : ''
+                    }${companionPicks(v)}`
                   : '</p>'
               }`
             : '';
         $('companion')
           .querySelectorAll('[data-companion]')
           .forEach((sel) => (sel.onchange = () => setField('companion.animal', sel.value)));
+        $('companion')
+          .querySelectorAll('[data-cspecial]')
+          .forEach(
+            (b) => (b.onclick = () => run('companion-special', { kind: b.dataset.cspecial })),
+          );
+        // The familiar (a wizard's, a sorcerer's): its kind and what the rules compute for it.
+        const FAMILIARS = [
+          'none',
+          'bat',
+          'cat',
+          'hawk',
+          'lizard',
+          'monkey',
+          'owl',
+          'rat',
+          'raven',
+          'toad',
+          'viper',
+          'weasel',
+        ];
+        const fam = rawIn('familiar.kind', 'none');
+        const fmv = (k) => f[`familiar.${k}`]?.value;
+        if (fv('classes.wizard.level') > 0 || fv('classes.sorcerer.level') > 0 || fam !== 'none') {
+          $('companion').insertAdjacentHTML(
+            'beforeend',
+            `<p><b>Familiar</b> <select data-familiar>${FAMILIARS.map((a) => `<option ${a === fam ? 'selected' : ''}>${a}</option>`).join('')}</select>${
+              fam !== 'none'
+                ? ` <span class="muted">master level ${esc(fmv('level'))}</span></p><p>HD ${esc(fmv('hd'))}, hp ${esc(fmv('hp'))}, AC ${esc(fmv('ac'))}, Fort +${esc(fmv('fort'))}, Ref +${esc(fmv('ref'))}, Will +${esc(fmv('will'))}; attack +${esc(fmv('attack'))}; speed ${esc(fmv('speed'))}${Number(fmv('sr')) > 0 ? `; SR ${esc(fmv('sr'))}` : ''}</p><p class="muted">Str ${esc(fmv('str'))}, Dex ${esc(fmv('dex'))}, Con ${esc(fmv('con'))}, Int ${esc(fmv('int'))}, Wis ${esc(fmv('wis'))}, Cha ${esc(fmv('cha'))}; ${esc(fmv('specials'))}</p>`
+                : '</p>'
+            }`,
+          );
+          $('companion')
+            .querySelector('[data-familiar]')
+            .addEventListener('change', (e) => setField('familiar.kind', e.target.value));
+        }
         // Its picks: feats (a list), ranks by skill, tricks.
         const craw = (k) => v.character.values?.[`ogl-1e:companion.${k}`];
         $('companion')
@@ -1136,6 +1271,29 @@
         $('casting').innerHTML = casters.length
           ? `${casters.map(cap).join(', ')}${failure && failure !== '0' ? ` · arcane spell failure ${esc(failure)}%` : ''}`
           : 'No spellcasting class.';
+        // A prestige class's caster levels: which class they advance (the highest by default).
+        const PRESTIGE = [
+          ['casting.prestige', 'casting.prestigeClass', ['auto', ...CASTERS]],
+          [
+            'casting.prestigeArcane',
+            'casting.prestigeArcaneClass',
+            ['auto', 'bard', 'sorcerer', 'wizard'],
+          ],
+          [
+            'casting.prestigeDivine',
+            'casting.prestigeDivineClass',
+            ['auto', 'cleric', 'druid', 'paladin', 'ranger'],
+          ],
+        ].filter(([lv]) => n(lv) > 0);
+        if (PRESTIGE.length) {
+          $('casting').insertAdjacentHTML(
+            'beforeend',
+            ` · ${PRESTIGE.map(([lv, sel, opts]) => `prestige +${n(lv)}${lv.endsWith('Arcane') ? ' arcane' : lv.endsWith('Divine') ? ' divine' : ''} to <select data-prestige="${sel}">${opts.map((o) => `<option ${rawIn(sel, 'auto') === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`).join(' · ')}`,
+          );
+          $('casting')
+            .querySelectorAll('[data-prestige]')
+            .forEach((el) => (el.onchange = () => setField(el.dataset.prestige, el.value)));
+        }
         $('btnAddSpell').classList.toggle('hidden', !has(v, 'add-spell'));
         $('btnAddSpell').onclick = () =>
           casters.length > 1 ? openForm('add-spell') : run('add-spell');

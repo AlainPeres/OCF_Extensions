@@ -45,3 +45,5 @@ fields:
     - natural-attacks.talon-1d4
   attackCounts:
     - 2
+  roles:
+    - none

@@ -82,6 +82,41 @@ fields:
     - 1
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 13
+  slaNames:
+    - fly
+    - cone of cold
+    - ice storm
+    - greater teleport
+    - persistent image
+    - wall of ice
+    - summon
+  slaSpells:
+    - spells.fly
+    - spells.cone-of-cold
+    - spells.ice-storm
+    - spells.teleport-greater
+    - spells.persistent-image
+    - spells.wall-of-ice
+    - ''
+  slaUses:
+    - -1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+  slaDcs:
+    - 0
+    - 20
+    - 0
+    - 0
+    - 20
+    - 19
+    - 0
   regeneration: 5
 effects:
   - target: proficiencies.weapons

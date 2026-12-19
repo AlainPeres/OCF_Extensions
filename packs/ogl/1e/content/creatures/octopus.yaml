@@ -49,6 +49,8 @@ fields:
   ranksTotal: 6
   attacks: []
   attackCounts: []
+  roles:
+    - none
   abilityKinds:
     - constrict
   abilityCounts:

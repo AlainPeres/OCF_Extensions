@@ -46,6 +46,8 @@ fields:
   ranksTotal: 10
   attacks: []
   attackCounts: []
+  roles:
+    - none
   abilityKinds:
     - trample
   abilityCounts:

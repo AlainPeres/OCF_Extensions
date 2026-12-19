@@ -62,6 +62,8 @@ fields:
     - 1
     - 4
     - 1
+  roles:
+    - none
   abilityKinds:
     - constrict
     - swallow-whole

@@ -78,6 +78,29 @@ fields:
   attackCounts:
     - 1
     - 1
+  roles:
+    - combat
+  slaCl: 13
+  slaNames:
+    - cure light wounds
+    - see invisibility
+    - blade barrier
+    - heal
+  slaSpells:
+    - spells.cure-light-wounds
+    - spells.see-invisibility
+    - spells.blade-barrier
+    - spells.heal
+  slaUses:
+    - 7
+    - 7
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 22
+    - 0
 effects:
   - target: proficiencies.weapons
     op: grant

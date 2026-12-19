@@ -60,6 +60,8 @@ fields:
     - natural-attacks.bite-2d6-secondary
   attackCounts:
     - 1
+  roles:
+    - skill
 effects:
   - target: skills.bluff.bonus
     op: add

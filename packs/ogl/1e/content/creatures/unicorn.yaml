@@ -53,6 +53,33 @@ fields:
   attackCounts:
     - 1
     - 2
+  roles:
+    - combat
+  slaCl: 9
+  slaNames:
+    - detect evil
+    - light
+    - cure light wounds
+    - cure moderate wounds
+    - greater teleport
+  slaSpells:
+    - spells.detect-evil
+    - spells.light
+    - spells.cure-light-wounds
+    - spells.cure-moderate-wounds
+    - spells.teleport-greater
+  slaUses:
+    - 0
+    - 0
+    - 3
+    - 1
+    - 1
+  slaDcs:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
   abilityKinds:
     - powerful-charge
     - poison
