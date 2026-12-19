@@ -2636,6 +2636,20 @@ the random treasure tables are left out.
       caster level (`creature.spellsADay*`; a vampire sorcerer 8 made 10: caster level 10, 4th
       level spells 5 → 7 a day);
     - Play: the stat block's spells show the new caster level and uses a day.
+18. The SRD's last numbers, checked again (done):
+    - incorporeal (its subtype, or a ghost: `creature.incorporeal`): `take-damage` takes the
+      damage's source (mundane: none, magic: half, force, incorporeal or ghost touch: all), and
+      its attacks are touch attacks (`vsTouch` in the attack's result);
+    - frightful presence: its 5d6 rounds rolled, and the most Hit Dice a foe may have;
+    - the condition unconscious (helpless), and an affliction's condition for rolled rounds
+      (`conditionDice` × `conditionTimes`) or for the first failed save (`firstRounds`): drow
+      poison (1 minute, then 2d4 hours), oil of taggit and blue whinnis (1d3 hours);
+    - the familiar within arm's reach gives its master Alertness (`familiar.near`); the animal
+      companion's link, +4 on wild empathy and Handle Animal checks regarding it
+      (`companion.regarding`);
+    - imports put right: swallow whole's AC and hit points (read again from the bestiary),
+      banishment and expeditious retreat (their headings badly formed), eyebite's levels;
+    - Play: the damage's source, the familiar's and companion's boxes, the incorporeal line.
 
 ### Not yet modelled
 
@@ -2644,12 +2658,12 @@ the random treasure tables are left out.
 - The animal companion's and familiar's share spells, link and other powers with no number; the
   familiar's own sheet (its numbers are on the master's).
 - The creatures' special abilities without numbers (text in their description); a special
-  attack's effect beyond its dice and DC (grabbed, swallowed, frightened); 7 of the creatures'
-  spells not in the SRD's list (banishment, expeditious retreat) and one the text cut.
-- What a template changes with no number: a ghost's incorporeal state and speed (text). A
-  creature's class levels give its stat block no spell level it didn't have, nor prepared
+  attack's effect on its target (grabbed, swallowed, frightened), set on the target's sheet; one
+  creature spell the source cuts (the planetar's "cure moderate"). The bestiary's text mixes the
+  shocker lizard's and the dire shark's lines: the lizard has the shark's swallow whole.
+- What a template changes with no number: a ghost's fly speed (text). A creature's class levels give its stat block no spell level it didn't have, nor prepared
   spells: those are picked by the game master.
-- A poison's unconsciousness and other effects with no number.
+- An affliction's other effects with no number (see text).
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
 - A universalist still picks opposition schools (they count for nothing): a choice's condition
