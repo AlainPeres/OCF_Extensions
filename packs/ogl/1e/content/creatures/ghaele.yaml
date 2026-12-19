@@ -74,6 +74,8 @@ fields:
   attackCounts:
     - 1
     - 2
+  castsAs:
+    - classes.cleric
   roles:
     - combat
     - spell

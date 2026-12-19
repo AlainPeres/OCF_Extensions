@@ -517,6 +517,21 @@ actions:
           - { type: set, field: performance.courage, value: false }
           - { type: set, field: smite.active, value: false }
           - { type: set, field: creature.breathUsed, value: false }
+          - { type: set, field: creature.tsla0.used, value: 0 }
+          - { type: set, field: creature.tsla1.used, value: 0 }
+          - { type: set, field: creature.tsla2.used, value: 0 }
+          - { type: set, field: creature.tsla3.used, value: 0 }
+          - { type: set, field: creature.tsla4.used, value: 0 }
+          - { type: set, field: creature.tsla5.used, value: 0 }
+          - { type: set, field: creature.tsla6.used, value: 0 }
+          - { type: set, field: creature.tsla7.used, value: 0 }
+          - { type: set, field: creature.tsla8.used, value: 0 }
+          - { type: set, field: creature.tsla9.used, value: 0 }
+          - { type: set, field: creature.tsla10.used, value: 0 }
+          - { type: set, field: creature.tsla11.used, value: 0 }
+          - { type: set, field: creature.tsla12.used, value: 0 }
+          - { type: set, field: creature.tsla13.used, value: 0 }
+          - { type: set, field: creature.tsla14.used, value: 0 }
           - { type: set, field: creature.sla0.used, value: 0 }
           - { type: set, field: creature.sla1.used, value: 0 }
           - { type: set, field: creature.sla2.used, value: 0 }

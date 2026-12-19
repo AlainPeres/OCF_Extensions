@@ -70,6 +70,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  castsAs:
+    - classes.sorcerer
   roles:
     - spell
   spellKind: known

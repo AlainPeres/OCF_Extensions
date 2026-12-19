@@ -78,6 +78,6 @@ the creatures:
 
 Not yet modelled: the granted powers with no number; the familiar's and companion's powers
 with no number, the familiar's own sheet; the creatures' abilities without numbers, what a
-template changes with no number (a ghost's other attacks, new natural attacks, dropped levels and
-feats); a cursed item's or an artifact's effects; a universalist's opposition schools still
+template changes with no number (a ghost's incorporeal state, a racial Hit Die's new die type); a
+cursed item's or an artifact's effects; a universalist's opposition schools still
 picked; beyond 20th level, and what the game master decides at the table.

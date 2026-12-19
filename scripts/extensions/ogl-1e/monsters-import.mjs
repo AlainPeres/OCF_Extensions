@@ -150,6 +150,29 @@ const readSpells = (text) => {
     : null;
 };
 
+// The class a creature casts as (Table 16: a spellcasting class is key only when its spells
+// stack): known spells a sorcerer's (a bard's when most are on the bard's list only), prepared
+// ones the list most of them are on (cleric, druid, wizard).
+const spellLists = new Map(
+  readdirSync(`${PACK}/content/spells`).map((f) => {
+    const it = parse(readFileSync(`${PACK}/content/spells/${f}`, 'utf8'));
+    return [it.id, it.fields ?? {}];
+  }),
+);
+const castsAsOf = (sp) => {
+  const on = (key) => sp.list.filter((a) => spellLists.get(a.spell)?.[key] !== undefined).length;
+  if (sp.kind === 'known') {
+    const bard = on('levelBard');
+    return bard > on('levelWizard') ? 'classes.bard' : 'classes.sorcerer';
+  }
+  const counts = [
+    ['classes.cleric', on('levelCleric')],
+    ['classes.druid', on('levelDruid')],
+    ['classes.wizard', on('levelWizard')],
+  ].toSorted((a, b) => b[1] - a[1]);
+  return counts[0][0];
+};
+
 // Its roles (the bestiary's chapter 14: the key classes when it gains class levels): the lists
 // name a creature ("black dragon": every black dragon's age; "drow noble"), the longest match.
 const ROLES = {
@@ -241,6 +264,7 @@ for (const file of readdirSync(`${PACK}/content/creatures`)) {
     f.spellCounts = sp.list.map((a) => a.count);
     f.spellDcs = sp.list.map((a) => a.dc);
     f.spellPerDay = sp.perDay;
+    f.castsAs = [castsAsOf(sp)];
     spells += sp.list.length;
     withSpells++;
   }

@@ -61,6 +61,8 @@ fields:
     - natural-attacks.bite-2d6
   attackCounts:
     - 1
+  castsAs:
+    - classes.sorcerer
   roles:
     - spell
   spellKind: known

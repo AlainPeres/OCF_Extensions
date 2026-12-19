@@ -119,12 +119,6 @@ fields.creature.breathEnergy.values.cold.name: Cold
 fields.creature.breathEnergy.values.electricity.name: Electricity
 fields.creature.breathEnergy.values.fire.name: Fire
 fields.creature.breathEnergy.values.sonic.name: Sonic
-actions.use-template-attack.name: Template attack
-actions.use-template-attack.results.breath.name: Breath weapon
-actions.use-template-attack.results.corrupting-touch.name: Corrupting touch
-actions.use-template-attack.results.lich-touch.name: Lich's touch
-actions.use-template-attack.results.energy-drain.name: Energy drain (negative levels)
-actions.use-template-attack.results.used-up.name: Already used today
 constraints.half-template-abilities: A half-celestial or half-fiend raises three abilities by 4.
 fields.creature.keyLevels.name: Class levels added (key classes)
 fields.creature.otherLevels.name: Class levels added (other classes)
@@ -153,3 +147,43 @@ types.creature.fields.spellLevels.name: Spell levels
 types.creature.fields.spellCounts.name: Times prepared
 types.creature.fields.spellDcs.name: Spell DCs
 types.creature.fields.spellPerDay.name: Known spells a day by level
+fields.creature.ghost.corruptingGaze.name: 'Ghost: corrupting gaze'
+fields.creature.ghost.drainingTouch.name: 'Ghost: draining touch'
+fields.creature.ghost.frightfulMoan.name: 'Ghost: frightful moan'
+fields.creature.ghost.malevolence.name: 'Ghost: malevolence'
+fields.creature.ghost.telekinesis.name: 'Ghost: telekinesis'
+fields.creature.ghostPowers.name: Ghost's special attacks (corrupting touch included)
+fields.creature.templateHd.name: Hit Dice the template adds
+fields.creature.templateApplied.name: Template's Hit Dice applied
+constraints.ghost-powers: A ghost has one special attack for every 3 CR, corrupting touch the first.
+actions.use-template-attack.name: Template attack
+actions.use-template-attack.params.attack.name: Which
+actions.use-template-attack.params.attack.values.special.name: Special (breath, corrupting touch, lich's touch, energy drain)
+actions.use-template-attack.params.attack.values.claw.name: Claw
+actions.use-template-attack.params.attack.values.bite.name: Bite
+actions.use-template-attack.params.attack.values.slam.name: Slam
+actions.use-template-attack.params.attack.values.draining-touch.name: Draining touch
+actions.use-template-attack.params.attack.values.frightful-moan.name: Frightful moan
+actions.use-template-attack.params.attack.values.corrupting-gaze.name: Corrupting gaze
+actions.use-template-attack.params.attack.values.malevolence.name: Malevolence
+actions.use-template-attack.params.attack.values.telekinesis.name: Telekinesis
+actions.use-template-attack.results.breath.name: Breath weapon
+actions.use-template-attack.results.corrupting-touch.name: Corrupting touch
+actions.use-template-attack.results.lich-touch.name: Lich's touch
+actions.use-template-attack.results.energy-drain.name: Energy drain (negative levels)
+actions.use-template-attack.results.natural.name: Natural attack
+actions.use-template-attack.results.draining-touch.name: Draining touch (1d4 from an ability; heals 5)
+actions.use-template-attack.results.frightful-moan.name: Frightful moan (panicked for the rounds rolled)
+actions.use-template-attack.results.corrupting-gaze.name: Corrupting gaze (damage and Charisma damage)
+actions.use-template-attack.results.malevolence.name: Malevolence (magic jar)
+actions.use-template-attack.results.telekinesis.name: Telekinesis (again in the rounds rolled)
+actions.use-template-attack.results.used-up.name: Already used today
+actions.use-template-attack.results.none.name: The creature has no such attack
+actions.use-template-sla.name: Template spell-like ability
+actions.use-template-sla.params.which.name: Which one (0 the first)
+actions.use-template-sla.results.cast.name: Cast
+actions.use-template-sla.results.none-left.name: No use left today
+actions.use-template-sla.results.none.name: Not gained at its Hit Dice
+actions.apply-acquired-template.name: Apply the template's Hit Dice
+actions.apply-acquired-template.results.applied.name: Applied
+types.creature.fields.castsAs.name: Casts spells as

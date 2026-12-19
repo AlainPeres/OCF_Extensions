@@ -66,6 +66,8 @@ fields:
     - 1
     - 2
     - 2
+  castsAs:
+    - classes.sorcerer
   roles:
     - combat
     - spell

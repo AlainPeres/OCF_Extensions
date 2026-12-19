@@ -496,6 +496,37 @@
         'silver',
       ];
       const ABIL = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+      const GHOST = [
+        ['corruptingGaze', 'corrupting gaze'],
+        ['drainingTouch', 'draining touch'],
+        ['frightfulMoan', 'frightful moan'],
+        ['malevolence', 'malevolence'],
+        ['telekinesis', 'telekinesis'],
+      ];
+      // The acquired template's attacks: its special one, its natural ones, a ghost's picked.
+      const templateAttacks = () => {
+        const t = rawIn('creature.acquired', 'none');
+        const special = {
+          ghost: 'corrupting touch',
+          'half-dragon': 'breath',
+          lich: 'touch',
+          vampire: 'energy drain',
+        }[t];
+        return [
+          ...(special ? [['special', special]] : []),
+          ...(['half-dragon', 'half-fiend', 'skeleton', 'skeletal-champion'].includes(t)
+            ? [['claw', 'claw']]
+            : []),
+          ...(['half-dragon', 'half-fiend'].includes(t) ? [['bite', 'bite']] : []),
+          ...(['vampire', 'zombie'].includes(t) ? [['slam', 'slam']] : []),
+          ...(t === 'ghost'
+            ? GHOST.filter(([k]) => rawIn(`creature.ghost.${k}`, false) === true).map(([k, l]) => [
+                k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()),
+                l,
+              ])
+            : []),
+        ];
+      };
       // An input's raw value (its id, not the view's label), or the default.
       const rawIn = (field, dflt) => state.character?.values?.[P(field)] ?? dflt;
       // A CR as the bestiary writes it (0.5: "1/2").
@@ -552,9 +583,32 @@
               ['half-celestial', 'half-fiend'].includes(rawIn('creature.acquired', 'none'))
                 ? ` <span class="muted">+4 on:</span> ${ABIL.map((a) => `<label><input type="checkbox" data-plus4="${a}" ${rawIn(`creature.plus4.${a}`, false) === true ? 'checked' : ''}>${a}</label>`).join(' ')}`
                 : ''
-            }${has(v, 'use-template-attack') ? ` <button class="small" data-tattack>Template attack (DC ${esc(f['creature.templateDc']?.value ?? '')})</button>` : ''}${Number(f['creature.channelResistance']?.value) > 0 ? ` · channel resistance +${esc(f['creature.channelResistance'].value)}` : ''}</div>` +
+            }${Number(f['creature.channelResistance']?.value) > 0 ? ` · channel resistance +${esc(f['creature.channelResistance'].value)}` : ''}${has(v, 'apply-acquired-template') ? ` <button class="small" data-tapply>Apply its Hit Dice (+${esc(f['creature.templateHd']?.value ?? 0)})</button>` : ''}</div>` +
+            // The template's attacks (DC 10 + half its HD + Charisma), a ghost's picked ones.
+            (has(v, 'use-template-attack')
+              ? `<div><span class="muted">Template attacks (DC ${esc(f['creature.templateDc']?.value ?? '')})</span> ${templateAttacks()
+                  .map(
+                    ([k, label]) => `<button class="small" data-tattack="${k}">${label}</button>`,
+                  )
+                  .join(' ')}${
+                  rawIn('creature.acquired', 'none') === 'ghost'
+                    ? ` <span class="muted">· ${esc(f['creature.ghostPowers']?.value ?? 1)} in all:</span> ${GHOST.map(([k, label]) => `<label><input type="checkbox" data-ghost="${k}" ${rawIn(`creature.ghost.${k}`, false) === true ? 'checked' : ''}>${label}</label>`).join(' ')}`
+                    : ''
+                }</div>`
+              : '') +
             line('Template', f['creature.templateNotes']?.value) +
-            line('Template spell-like abilities', f['creature.templateSla']?.value) +
+            // A half-celestial's or half-fiend's spell-like abilities (its Hit Dice reached).
+            (f['creature.templateSla']?.value
+              ? `<div><span class="muted">Template spell-like</span> ${String(
+                  f['creature.templateSla'].value,
+                )
+                  .split(', ')
+                  .map(
+                    (nm, i) =>
+                      `<button class="small" data-tsla="${i}">${esc(nm)} <span class="muted">${Number(rawIn(`creature.tsla${i}.used`, 0))} used</span></button>`,
+                  )
+                  .join(' ')}</div>`
+              : '') +
             // Its spell-like abilities and spells (a click: one cast, its uses a day counted).
             ((cf.slaNames ?? []).length
               ? `<div><span class="muted">Spell-like (CL ${esc(cf.slaCl)})</span> ${cf.slaNames.map((nm, i) => `<button class="small" data-sla="${i}">${esc(nm)}${cf.slaUses[i] > 0 ? ` ${Math.max(0, cf.slaUses[i] - Number(rawIn(`creature.sla${i}.used`, 0)))}/${cf.slaUses[i]}` : cf.slaUses[i] < 0 ? ' (constant)' : ''}</button>`).join(' ')}</div>`
@@ -597,7 +651,18 @@
               (el.onchange = () =>
                 setField(`creature.classAdjust.${el.dataset.cadj}`, Number(el.value))),
           );
-          idq('[data-tattack]').forEach((el) => (el.onclick = () => run('use-template-attack')));
+          idq('[data-tattack]').forEach(
+            (el) => (el.onclick = () => run('use-template-attack', { attack: el.dataset.tattack })),
+          );
+          idq('[data-ghost]').forEach(
+            (el) =>
+              (el.onchange = () => setField(`creature.ghost.${el.dataset.ghost}`, el.checked)),
+          );
+          idq('[data-tsla]').forEach(
+            (el) =>
+              (el.onclick = () => run('use-template-sla', { which: Number(el.dataset.tsla) })),
+          );
+          idq('[data-tapply]').forEach((el) => (el.onclick = () => run('apply-acquired-template')));
           idq('[data-sla]').forEach(
             (el) =>
               (el.onclick = () =>

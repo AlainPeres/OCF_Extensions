@@ -64,6 +64,8 @@ fields:
     - weapons.dagger
   attackCounts:
     - 1
+  castsAs:
+    - classes.druid
   roles:
     - spell
   slaCl: 8

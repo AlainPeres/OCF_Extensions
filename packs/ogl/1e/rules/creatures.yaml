@@ -121,6 +121,8 @@ contentTypes:
       spellCounts: { type: list, of: integer, default: [] }
       spellDcs: { type: list, of: integer, default: [] }
       spellPerDay: { type: list, of: integer, default: [] }
+      # The class it casts as (its spells stack with that class's: Table 16).
+      castsAs: { type: list, of: class, default: [] }
       slaCl: { type: integer, default: 0 }
       slaNames: { type: list, of: string, default: [] }
       slaSpells: { type: list, of: string, default: [] }

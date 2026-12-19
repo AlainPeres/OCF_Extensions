@@ -66,6 +66,8 @@ fields:
   attackCounts:
     - 1
     - 2
+  castsAs:
+    - classes.sorcerer
   roles:
     - combat
     - spell

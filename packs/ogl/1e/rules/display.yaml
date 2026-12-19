@@ -361,6 +361,11 @@ display:
     creature.crTextIndex: { hidden: true }
     creature.undeadCrIndex: { hidden: true }
     creature.crAcquired: { hidden: true }
+    'creature.ghost.{ghostPower}': { groups: [identity] }
+    creature.ghostPowers: { groups: [identity] }
+    'creature.tsla{slaSlot}.used': { hidden: true }
+    creature.templateHd: { groups: [identity] }
+    creature.templateApplied: { groups: [identity] }
     creature.sizeSteps: { groups: [identity] }
     creature.addedHd: { groups: [identity] }
     creature.addedHp: { hidden: true }

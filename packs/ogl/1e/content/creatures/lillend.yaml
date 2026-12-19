@@ -68,6 +68,8 @@ fields:
   attackCounts:
     - 1
     - 1
+  castsAs:
+    - classes.bard
   roles:
     - combat
     - skill

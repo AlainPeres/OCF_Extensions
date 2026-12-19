@@ -71,6 +71,8 @@ fields:
     - weapons.greatsword
   attackCounts:
     - 1
+  castsAs:
+    - classes.cleric
   roles:
     - combat
     - spell
