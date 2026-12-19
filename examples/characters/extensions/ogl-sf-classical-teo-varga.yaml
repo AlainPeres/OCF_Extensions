@@ -82,14 +82,6 @@ inventory:
   - id: auto-pistol
     item: ogl-sf-classical:weapons.auto-pistol
     equipped: true
-  - id: ammunition-auto-pistol
-    item: ogl-sf-classical:gear.ammunition-auto-pistol
-    quantity: 3
-  - id: mesh
-    item: ogl-sf-classical:armor.mesh
-    equipped: true
-  - id: personal-communicator
-    item: ogl-sf-classical:gear.personal-communicator
 values:
   ogl-sf-classical:characteristics.str.base: 6
   ogl-sf-classical:characteristics.dex.base: 7
@@ -101,9 +93,9 @@ values:
   ogl-sf-classical:char.history:
     - 1:mishap-3
     - 4:mishap-3
-  ogl-sf-classical:money.debt: 20000
+  ogl-sf-classical:money.debt: 10000
   ogl-sf-classical:char.terms: 4
-  ogl-sf-classical:money.cash: 9570
+  ogl-sf-classical:money.cash: 0
   ogl-sf-classical:benefits.cashRolls: 1
   ogl-sf-classical:benefits.weapons: 1
   ogl-sf-classical:benefits.weapon: ogl-sf-classical:weapons.auto-pistol
