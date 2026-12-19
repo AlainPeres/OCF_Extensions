@@ -189,6 +189,16 @@ fields:
   creature.keyLevels: { type: integer, formula: 0 }
   creature.otherLevels: { type: integer, formula: 0 }
   creature.heroicLevels: { type: integer, formula: 0 }
+  # Class levels added in the class the creature casts as: they stack with its spells (caster
+  # level, a known spell's uses a day by the class's table).
+  creature.castsAsAdded: { type: integer, formula: 0 }
+  # A creature casting known spells: its uses a day of each spell level, with the class levels
+  # added in the class it casts as (the class's table at its new caster level, less at its old).
+  'creature.spellsADay{spellLevel}':
+    type: integer
+    formula: >-
+      creature.item == '' || {spellLevel} >= size(itemField(creature.item, 'spellPerDay')) ? 0 :
+      max(0, itemField(creature.item, 'spellPerDay')[{spellLevel}]) + ({spellLevel} > 0 && creature.castsAsAdded > 0 && itemField(creature.item, 'spellPerDay')[{spellLevel}] > 0 ? ((@classes.bard in itemField(creature.item, 'castsAs') ? [[1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], [0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5], [0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 5, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] : [[3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 6]])[{spellLevel} - 1][min(20, itemField(creature.item, 'spellCl') + creature.castsAsAdded) - 1] - (@classes.bard in itemField(creature.item, 'castsAs') ? [[1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], [0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5], [0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 5, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] : [[3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 5, 6, 6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 6]])[{spellLevel} - 1][min(20, max(1, itemField(creature.item, 'spellCl'))) - 1]) : 0)
   creature.crFromClass:
     type: integer
     formula: >-
@@ -621,6 +631,11 @@ effects:
       value: 1,
       when: "creature.acquired in ['half-celestial', 'half-fiend']",
     }
+  # An undead template's racial Hit Dice become d8s (their average: 4.5 a die).
+  - target: hp.max
+    op: add
+    value: "floor(creature.racialHd * (8 - maxOf(itemField(creature.ofType, 'hitDie', 1d8))) / 2)"
+    when: "creature.acquired in ['ghost', 'lich', 'skeleton', 'skeletal-champion', 'vampire', 'zombie']"
   # Class levels added to a creature: its ability adjustments.
   - {
       target: abilities.str.score,
@@ -871,7 +886,7 @@ actions:
               used: "fieldOf('creature.spell{creatureSpell}.used', params.which)"
           - when: true
             flags:
-              uses: 'max(0, item.spellPerDay[flags.level])'
+              uses: "fieldOf('creature.spellsADay{spellLevel}', flags.level)"
               used: "fieldOf('creature.spellLevel{spellLevel}.used', flags.level)"
       - id: spent
         kind: outcome
@@ -898,7 +913,7 @@ actions:
           name: item.spellNames[params.which]
           spell: item.spellIds[params.which]
           level: flags.level
-          casterLevel: item.spellCl
+          casterLevel: item.spellCl + creature.castsAsAdded
           dc: item.spellDcs[params.which]
           left: 'flags.uses > 0 ? flags.uses - flags.used - 1 : -1'
 

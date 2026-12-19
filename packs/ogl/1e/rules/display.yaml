@@ -357,6 +357,8 @@ display:
     creature.otherLevels: { groups: [identity] }
     creature.heroicLevels: { hidden: true }
     creature.crFromClass: { hidden: true }
+    creature.castsAsAdded: { groups: [identity] }
+    'creature.spellsADay{spellLevel}': { hidden: true }
     'creature.classAdjust.{ability}': { groups: [identity] }
     creature.crTextIndex: { hidden: true }
     creature.undeadCrIndex: { hidden: true }

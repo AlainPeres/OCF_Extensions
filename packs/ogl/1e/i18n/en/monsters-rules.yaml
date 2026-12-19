@@ -187,3 +187,4 @@ actions.use-template-sla.results.none.name: Not gained at its Hit Dice
 actions.apply-acquired-template.name: Apply the template's Hit Dice
 actions.apply-acquired-template.results.applied.name: Applied
 types.creature.fields.castsAs.name: Casts spells as
+fields.creature.castsAsAdded.name: Class levels added that stack with its spells
