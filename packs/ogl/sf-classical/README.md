@@ -28,9 +28,12 @@ the license and its section 15).
   career) or the Drifter or the Draft (once), basic training, survival (or a mishap: the SRD's
   optional rule, recommended), commission and advancement with the rank skills, Skills and
   Training (two rolls in a career without ranks), aging and its crisis, injuries and their
-  crisis (the medical care added to the debt), reenlistment (a 12 must stay), mustering out
+  crisis (the medical care added to the debt, less the employer's share; lost points bought back
+  at Cr5,000), anagathics (a second Survival check, their cost, a DM on aging, the shock of
+  stopping), reenlistment (a 12 must stay), mustering out
   (Cash, three at most, and Material Benefits: a Weapon benefit a weapon of the player's choice,
-  later ones a level of its skill) and retirement pay, then the starting equipment bought with
+  later ones a level of its skill) and retirement pay, then the debt paid and the starting
+  equipment bought with
   the cash held;
 - 6 species and 33 alien traits (natural armor, initiative, a skill at 0, psionic and
   anti-psionic applied); 39 weapons, 9 armors and 131 pieces of gear (communicators,
@@ -42,6 +45,6 @@ Markdown: the 24 careers, each with its checks, ranks and rank skills, four skil
 and Material Benefits; the Drifter and the Draft's six careers among them.
 
 Not yet modelled: homeworld trade codes and law level (the player
-picks among the homeworld skills); medical bills paid by an employer, anagathics; connections; the
+picks among the homeworld skills); connections; the
 alien traits' other effects, maturity and
 aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.

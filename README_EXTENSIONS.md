@@ -3323,23 +3323,28 @@ after changing the sources.
   the rule for a failed survival roll (a mishap, the SRD's optional rule, recommended, or death),
   then careers one after another (`serve-career`, a sub-action, since groups don't nest):
   qualification (−2 a previous career, failed after a crisis), the Drifter or the Draft (once),
-  basic training, the rank 0 skill, then terms: survival, commission or advancement and the rank
-  skill, Skills and Training (`training-roll`, one to three a term), aging (`creation-aging`),
-  reenlistment; mustering out, a Weapon benefit a weapon of the player's choice, gun or blade
+  basic training, the rank 0 skill, then terms: anagathics or not (a second Survival check, 1D6 x
+  Cr2,500 of debt, a DM on aging of the terms taken in a row; stopping is an aging roll at once),
+  survival, commission or advancement and the rank skill, Skills and Training (`training-roll`,
+  one to three a term), aging (`creation-aging`), reenlistment (a 12 must stay, within seven
+  terms); mustering out, a Weapon benefit a weapon of the player's choice, gun or blade
   (`benefit-weapon`: later ones a level of its skill, or another weapon); then the starting
   equipment (`buy-equipment`: weapons, armor and gear one at a time with the cash held, only what
-  it pays for, one already held adding to its quantity; the random start buys nothing).
+  it pays for, one already held adding to its quantity; the random start buys nothing), the
+  debt paid from the cash first (Medical Debt). An injury's lost points may be bought back at
+  Cr5,000 each, and the employer pays a share of that care and of an injury crisis
+  (`creation-medical`: 2D6 + rank on the career's Medical Bills line, `medicalBills`).
   `gain-skill` picks a cascade's specialization; `creation-mishap`, `creation-injury` and
   `creation-crisis` (a characteristic at 0 costs 1D6 x Cr10,000 of debt and comes back to 1) do
   the rest. The example character is
   `examples/characters/extensions/ogl-sf-classical-teo-varga.yaml` (a random start: a Belter's
-  term ended by a mishap, then three as an Agent, an auto pistol from his benefit, mesh, ammunition
-  and a communicator bought). 300 random and 100 guided starts finish in the engine.
+  term ended by a mishap, then three as an Agent, an auto pistol from his benefit, his cash gone
+  to his debt). 300 random and 100 guided starts finish in the engine.
 
 ### Not yet modelled
 
 The homeworld's trade codes and law
-level (the player picks among the homeworld skills); medical bills an employer pays, anagathics;
+level (the player picks among the homeworld skills);
 connections; the other items' effects (narrative, in their text: panaceas, the telescopic
 sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, the Intelligent
 Interface an Expert program needs); the alien traits' other effects and
