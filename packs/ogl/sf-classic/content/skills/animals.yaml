@@ -1,8 +1,0 @@
-id: skills.animals
-type: skill
-fields:
-  specialities:
-    - riding
-    - veterinary
-    - training
-    - farming

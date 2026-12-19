@@ -1,8 +1,0 @@
-id: skills.seafarer
-type: skill
-fields:
-  specialities:
-    - sail
-    - submarine
-    - ocean-ships
-    - motorboats

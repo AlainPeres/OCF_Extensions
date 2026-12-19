@@ -1,8 +1,0 @@
-id: skills.flyer
-type: skill
-fields:
-  specialities:
-    - airship
-    - grav
-    - rotor
-    - wing

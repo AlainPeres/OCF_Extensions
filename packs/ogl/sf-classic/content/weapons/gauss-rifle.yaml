@@ -1,6 +1,0 @@
-id: weapons.gauss-rifle
-type: weapon
-fields:
-  weaponType: ranged
-  skill: skills.gun-combat
-  specialty: slug-rifle

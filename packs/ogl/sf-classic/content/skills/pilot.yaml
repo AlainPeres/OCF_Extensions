@@ -1,7 +1,0 @@
-id: skills.pilot
-type: skill
-fields:
-  specialities:
-    - small-craft
-    - spacecraft
-    - capital-ships

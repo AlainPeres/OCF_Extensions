@@ -1,6 +1,0 @@
-id: weapons.shotgun
-type: weapon
-fields:
-  weaponType: ranged
-  skill: skills.gun-combat
-  specialty: shotgun

@@ -1,9 +1,0 @@
-id: skills.gun-combat
-type: skill
-fields:
-  specialities:
-    - slug-rifle
-    - slug-pistol
-    - shotgun
-    - energy-rifle
-    - energy-pistol

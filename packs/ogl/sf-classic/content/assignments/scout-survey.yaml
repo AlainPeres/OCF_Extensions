@@ -1,6 +1,0 @@
-id: assignments.scout-survey
-type: assignment
-fields:
-  career: careers.scout
-  qualificationChar: int
-  qualificationTarget: 5

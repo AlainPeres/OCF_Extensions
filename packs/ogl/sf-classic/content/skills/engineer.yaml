@@ -1,9 +1,0 @@
-id: skills.engineer
-type: skill
-fields:
-  specialities:
-    - m-drive
-    - j-drive
-    - electronics
-    - life-support
-    - power

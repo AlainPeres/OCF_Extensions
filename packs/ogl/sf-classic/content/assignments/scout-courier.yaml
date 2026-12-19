@@ -1,6 +1,0 @@
-id: assignments.scout-courier
-type: assignment
-fields:
-  career: careers.scout
-  qualificationChar: int
-  qualificationTarget: 5

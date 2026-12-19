@@ -1,8 +1,0 @@
-id: skills.gunner
-type: skill
-fields:
-  specialities:
-    - turrets
-    - ortillery
-    - screens
-    - capital-weapons

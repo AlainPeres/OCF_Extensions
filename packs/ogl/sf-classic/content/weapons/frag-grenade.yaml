@@ -1,8 +1,0 @@
-# Frag grenade (equipment, Grenades): 5d6 at 3 metres, 3d6 at 6, 1d6 at 9.
-id: weapons.frag-grenade
-type: weapon
-fields:
-  weaponType: thrown
-  skill: skills.athletics
-  specialty: co-ordination
-  damage: 5d6
