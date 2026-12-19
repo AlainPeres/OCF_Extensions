@@ -3227,7 +3227,11 @@ after changing the sources.
   heading: one table holding every section or a table a section, under a bold caption), with
   their checks, ranks (titles as texts, `rank0`…`rank6`) and rank skills, their four skill
   tables, Cash and Material Benefits, their Draft roll. Pilot, in rank skills, is Piloting;
-- 6 species (characteristic dice, traits, what the pack applies of them), 33 alien traits, the 5
+- 6 species (characteristic dice, traits, what the pack applies of them), 33 alien traits with
+  the numbers the pack applies (natural armor, initiative, a skill at 0, psionic or anti-psionic,
+  Natural Pilot's +2 to Piloting and Navigation checks, Natural Swimmer's +2 to swimming checks,
+  Natural Weapon's +1 damage with the unarmed strike, Cold-Blooded's −2 to initiative in extreme
+  cold, Amphibious's Dexterity halved out of water, Great Leaper's Athletics 0 and leap), the 5
   psionic talents with their learning DM;
 - 39 weapons (skill, range category, damage dice, rate of fire, recoil, cost, weight, TL) and 9
   armors (rating, against lasers, skill, cost, weight, TL);
@@ -3268,6 +3272,12 @@ after changing the sources.
   specializations is held; once none is left, the education list. Connections: the SRD has no
   rule for them, so the pack keeps the table's own as four free-text lists (contacts, allies,
   enemies, rivals), with no rule reading them;
+- the alien traits' effects, read from the trait copies: a skill check adds Natural Pilot's DM
+  (Piloting, Navigation) and, with the `swimming` situational choice, Natural Swimmer's; an
+  attack with the unarmed strike adds Natural Weapon's damage; `roll-initiative` adds
+  Cold-Blooded's −2 with `extremeCold`; Amphibious halves the Dexterity (rounded down) unless
+  `state.inWater`; `great-leap` (Great Leaper only) is an Athletics check (Dex), a success
+  jumping four squares plus the Effect;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3313,16 +3323,16 @@ and saves to `extensions/`.
   gender, homeworld's name), the homeworld (its UWP, law and trade codes, and its profile as
   inputs, for "The profile on the sheet"), the connections (each list's entries, one added by its
   field or removed by its ×) and the YAML.
-- **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus);
-  a skill clicked rolls a skill check (characteristic, difficulty, an Expert program held, bonus),
-  any other skill from the list. Damage (its Effect, a laser) and healing, the drug wearing off,
-  sleep; the initiative and its roll, aiming, and the attack with all its parameters and the
-  pack's situational modifiers. The equipment: quantity, worn or ready, a drug taken, an accessory
-  fitted to a weapon, an item removed; a weapon, armor or piece of gear added, bought from the
-  cash or not. Psionics once the Psi is tested: a talent used, learned, the Psi recovered. The
-  careers, the cash, debt and age, the identity, the homeworld's UWP, law and trade codes, the
-  connections, any other action the pack offers as a form, and the last result with its rolls and
-  what it changed.
+- **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
+  in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
+  difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
+  Effect, a laser) and healing, the drug wearing off, sleep; the initiative and its roll (extreme
+  cold), aiming, and the attack with all its parameters and the pack's situational modifiers. The
+  equipment: quantity, worn or ready, a drug taken, an accessory fitted to a weapon, an item
+  removed; a weapon, armor or piece of gear added, bought from the cash or not. Psionics once the
+  Psi is tested: a talent used, learned, the Psi recovered. The careers, the cash, debt and age,
+  the identity, the homeworld's UWP, law and trade codes, the connections, any other action the
+  pack offers as a form, and the last result with its rolls and what it changed.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
@@ -3334,8 +3344,10 @@ background pick offers.
 
 The other items' effects (narrative, in their text: panaceas, the telescopic
 sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, the Intelligent
-Interface an Expert program needs); the alien traits' other effects and
-the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
+Interface an Expert program needs); the alien traits that only describe (an environment, a
+reaction, a check the referee calls for: Caste's halved social DMs, Engineered's medical DM, Fast
+Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak's racial maximum,
+speeds) and the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
 encounters.
 
 ## The universal tools

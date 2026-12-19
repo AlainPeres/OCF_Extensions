@@ -38,7 +38,8 @@ the license and its section 15).
   equipment bought with
   the cash held;
 - 6 species and 33 alien traits (natural armor, initiative, a skill at 0, psionic and
-  anti-psionic applied); 39 weapons, 9 armors and 131 pieces of gear (communicators,
+  anti-psionic, Natural Pilot, Natural Swimmer, Natural Weapon, Cold-Blooded, Amphibious and Great
+  Leaper applied); 39 weapons, 9 armors and 131 pieces of gear (communicators,
   computers and software, drugs, explosives, devices, survival equipment, tools, ammunition,
   weapon accessories) with their numbers, carried in the inventory.
 
@@ -52,6 +53,5 @@ characters in the browser.
 Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet: the SRD has no
 rule for them.
 
-Not yet modelled: the
-alien traits' other effects, maturity and
-aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.
+Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
+referee calls for), the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.
