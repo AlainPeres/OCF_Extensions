@@ -3,6 +3,7 @@
 # alien traits, careers, skills, psionic talents, weapons, armor, gear).
 tags:
   - characteristic
+  - equipment
   - characteristic-dm
   - characteristic-base
   - creation
@@ -247,6 +248,9 @@ contentTypes:
     carried: true
     equippable: true
     copies: { perItem: 1 }
+    # The accessories fitted to it (`fit-accessory`).
+    state:
+      accessories: { type: set, of: gear, default: [] }
     fields:
       weaponType: { type: enum, values: [melee, ranged, thrown, heavy], default: ranged }
       skill: { type: id, of: skill }

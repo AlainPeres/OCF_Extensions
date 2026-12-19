@@ -1,0 +1,151 @@
+# Using equipment (Equipment) for the Classical SF SRD: fitting accessories to a weapon (their
+# effects are read by the attack), taking drugs and their wearing off, sleep.
+
+actions:
+  # Fit an accessory (Ranged Weapon Options) the character carries to a weapon it carries: the
+  # accessory leaves the inventory (one of its quantity) and is noted on the weapon's copy. Laser
+  # sights and telescopic sights give +1 each to an aimed attack (laser telescopic sights both);
+  # a gyrostabilizer reduces the recoil penalty by one.
+  - id: fit-accessory
+    tags: [equipment]
+    params:
+      weapon: { type: id, of: weapon }
+      accessory: { type: id, of: gear }
+    results: [fitted, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              weapon: 'filterList(character.inventory, x.item == params.weapon)'
+              accessory: 'filterList(character.inventory, x.item == params.accessory)'
+              ok: >-
+                countCopies(copy.item == params.weapon) > 0
+                  && countCopies(copy.item == params.accessory) > 0
+                  && itemField(params.accessory, 'category', '') == 'weapon-accessory'
+                  && countCopies(copy.item == params.weapon && params.accessory in copy.state.accessories) == 0
+      - id: refused
+        kind: outcome
+        when: '!flags.ok'
+        result: "'refused'"
+      - id: fit
+        kind: changes
+        changes:
+          - type: setState
+            entry: { formula: 'flags.weapon[0].id' }
+            key: accessories
+            value: 'flags.weapon[0].state.accessories + [params.accessory]'
+          - type: adjustQuantity
+            when: '(has(flags.accessory[0].quantity) ? flags.accessory[0].quantity : 1) > 1'
+            entry: { formula: 'flags.accessory[0].id' }
+            by: -1
+          - type: removeItem
+            when: '(has(flags.accessory[0].quantity) ? flags.accessory[0].quantity : 1) <= 1'
+            entry: { formula: 'flags.accessory[0].id' }
+      - id: result
+        kind: outcome
+        result: "'fitted'"
+
+  # Take a drug the character carries (Drugs): one of its quantity is used. A combat drug: +4
+  # initiative and 2 less damage from every hit until it wears off; a metabolic accelerator: +8
+  # initiative. A stim removes fatigue for a point of damage, one more each dose before sleep.
+  # The others' effects are the referee's (their text).
+  - id: use-drug
+    tags: [equipment]
+    params:
+      drug: { type: id, of: gear }
+    results: [taken, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.inventory, x.item == params.drug)'
+              ok: >-
+                countCopies(copy.item == params.drug) > 0
+                  && itemField(params.drug, 'category', '') == 'drug'
+      - id: refused
+        kind: outcome
+        when: '!flags.ok'
+        result: "'refused'"
+      - id: stimDamage
+        kind: action
+        when: 'params.drug == @gear.stim-drugs'
+        use: take-damage
+        params: { amount: 'drugs.stims + 1', armor: 0 }
+      - id: take
+        kind: changes
+        changes:
+          - type: adjustQuantity
+            when: '(has(flags.copy[0].quantity) ? flags.copy[0].quantity : 1) > 1'
+            entry: { formula: 'flags.copy[0].id' }
+            by: -1
+          - type: removeItem
+            when: '(has(flags.copy[0].quantity) ? flags.copy[0].quantity : 1) <= 1'
+            entry: { formula: 'flags.copy[0].id' }
+          - type: set
+            when: 'params.drug == @gear.combat-drug'
+            field: drugs.active
+            value: "'combat'"
+          - type: set
+            when: 'params.drug == @gear.metabolic-accelerator'
+            field: drugs.active
+            value: "'metabolic'"
+          - type: set
+            when: 'params.drug == @gear.stim-drugs'
+            field: combat.fatigued
+            value: false
+          - type: adjust
+            when: 'params.drug == @gear.stim-drugs'
+            field: drugs.stims
+            by: 1
+      - id: result
+        kind: outcome
+        result: "'taken'"
+
+  # A combat drug or a metabolic accelerator wears off (Drugs): after a combat drug the user is
+  # fatigued; after a metabolic accelerator the system crashes, 2D6 damage, and the user is
+  # exhausted (fatigued here).
+  - id: drug-wears-off
+    tags: [equipment]
+    results: [worn-off, none]
+    steps:
+      - id: none
+        kind: outcome
+        when: "drugs.active == 'none'"
+        result: "'none'"
+      - id: crash
+        kind: roll
+        when: "drugs.active == 'metabolic'"
+        parts: [{ dice: 2d6 }]
+      - id: crashDamage
+        kind: action
+        when: has(steps.crash)
+        use: take-damage
+        params: { amount: steps.crash.total, armor: 0 }
+      - id: off
+        kind: changes
+        changes:
+          - { type: set, field: combat.fatigued, value: true }
+          - { type: set, field: drugs.active, value: "'none'" }
+      - id: result
+        kind: outcome
+        result: "'worn-off'"
+        data:
+          damage: 'has(steps.crash) ? steps.crash.total : 0'
+
+  # A night's sleep: fatigue goes, and the stim doses count from zero again.
+  - id: sleep
+    tags: [equipment]
+    results: [rested]
+    steps:
+      - id: rest
+        kind: changes
+        changes:
+          - { type: set, field: combat.fatigued, value: false }
+          - { type: set, field: drugs.stims, value: 0 }
+      - id: result
+        kind: outcome
+        result: "'rested'"

@@ -36,6 +36,15 @@ fields:
         copy.type == 'armor' && copy.equipped && copy.item != @armor.reflec)
         + (countCopies(copy.item == @armor.reflec && copy.equipped) > 0 ? 14 : 0)
 
+  # A combat drug or a metabolic accelerator taking effect (Drugs), until it wears off; the stim
+  # doses taken since the last sleep.
+  drugs.active:
+    type: enum
+    values: [none, combat, metabolic]
+    input: true
+    default: none
+  drugs.stims: { type: integer, input: true, default: 0, min: 0 }
+
   # What every check takes this round: -1 a reaction, -2 when fatigued.
   check.dmPenalty:
     type: integer
@@ -90,6 +99,18 @@ actions:
               category: >-
                 params.thrown ? 'thrown' : itemField(params.weapon, 'range', 'close-quarters')
               skill: "params.thrown ? @skills.athletics : itemField(params.weapon, 'skill', '')"
+              # The accessories fitted to the weapon carried (Ranged Weapon Options).
+              laserSight: >-
+                situational.laserSight || countCopies(copy.item == params.weapon
+                  && (@gear.accessory-laser-sights in copy.state.accessories
+                    || @gear.accessory-laser-telescopic-sights in copy.state.accessories)) > 0
+              telescopic: >-
+                countCopies(copy.item == params.weapon
+                  && (@gear.accessory-telescopic-sights in copy.state.accessories
+                    || @gear.accessory-laser-telescopic-sights in copy.state.accessories)) > 0
+              gyrostabilizer: >-
+                countCopies(copy.item == params.weapon
+                  && @gear.accessory-gyrostabilizer in copy.state.accessories) > 0
       - id: difficulty
         kind: branch
         cases:
@@ -131,14 +152,16 @@ actions:
           - value: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
           - value: flags.rangeDm
           - value: combat.aiming
-          - value: 'situational.laserSight && combat.aiming > 0 ? 1 : 0'
+          - value: 'combat.aiming > 0 ? (flags.laserSight ? 1 : 0) + (flags.telescopic ? 1 : 0) : 0'
           - value: "params.cover == 'half' ? -1 : params.cover == 'three-quarters' ? -2 : params.cover == 'full' ? -4 : 0"
           - value: -floor(params.targetMovement / 10)
           - value: 'situational.targetDodgingInCover ? -2 : situational.targetDodging ? -1 : 0'
           - value: -params.parry
           - value: "params.targetProne ? (params.range == 'personal' ? 2 : params.range == 'close' || params.range == 'short' ? 0 : -2) : 0"
           - value: "params.burst == '3' || params.burst == '4' ? 1 : params.burst == '10' ? 2 : params.burst == '20' ? 3 : params.burst == '100' ? 4 : 0"
-          - value: "situational.zeroGravityRecoil && itemField(params.weapon, 'recoil', false) ? -2 : 0"
+          - value: >-
+              situational.zeroGravityRecoil && itemField(params.weapon, 'recoil', false)
+                ? (flags.gyrostabilizer ? -1 : -2) : 0
           - value: check.dmPenalty
           - value: params.bonus
       - id: damage
@@ -189,7 +212,9 @@ actions:
 
   # A skill check (Skills, Skill Checks): 2d6 + the skill level + a characteristic DM + the
   # difficulty. A specialization of a cascade the character holds another specialization of is
-  # at level 0; a skill not held at all is untrained (-3, less Jack of All Trades).
+  # at level 0; a skill not held at all is untrained (-3, less Jack of All Trades). An Expert
+  # program the character holds (Computer Software), on an Intelligence or Education check: the
+  # skill at the program's Rating -1, or +1 when the character's level is higher.
   - id: skill-check
     tags: [check]
     params:
@@ -199,6 +224,7 @@ actions:
         type: enum
         values: [simple, easy, routine, average, difficult, very-difficult, formidable]
         default: average
+      expert: { type: id, of: gear, optional: true }
       bonus: { type: integer, default: 0 }
     results: [success, failure]
     steps:
@@ -207,6 +233,11 @@ actions:
         cases:
           - when: true
             flags:
+              expert: >-
+                has(params.expert) && countCopies(copy.item == params.expert) > 0
+                  && params.expert in [@gear.software-expert-1, @gear.software-expert-2, @gear.software-expert-3]
+                  && params.characteristic in ['int', 'edu']
+                  ? itemField(params.expert, 'rating', 0) - 1 : -99
               owned: countCopies(copy.item == params.skill) > 0
               level: maxCopies(copy.state.level, copy.item == params.skill)
               groups: "itemField(params.skill, 'groups', [])"
@@ -222,6 +253,12 @@ actions:
                   && flags.groups[0] in itemField(copy.item, 'groups', [])) > 0)
                 || (size(flags.groups) > 1 && countCopies(copy.type == 'skill'
                   && flags.groups[1] in itemField(copy.item, 'groups', [])) > 0)
+      - id: base
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              base: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
       - id: roll
         kind: roll
         bands: check
@@ -229,7 +266,9 @@ actions:
         parts:
           - dice: 2d6
           - field: "'characteristics.' + params.characteristic + '.dm'"
-          - value: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
+          - value: >-
+              flags.expert == -99 ? flags.base
+                : flags.base > flags.expert ? flags.base + 1 : flags.expert
           - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
           - value: check.dmPenalty
           - value: params.bonus
@@ -252,6 +291,7 @@ actions:
           - dice: 2d6
           - value: characteristics.dex.dm
           - value: initiative.mod
+          - value: "drugs.active == 'combat' ? 4 : drugs.active == 'metabolic' ? 8 : 0"
       - id: apply
         kind: changes
         changes:
@@ -284,7 +324,8 @@ actions:
             flags:
               after: >-
                 max(params.effect >= 6 ? 1 : 0, params.amount - (has(params.armor) ? params.armor
-                  : params.laser ? combat.armorProtectionLaser : combat.armorProtection))
+                  : params.laser ? combat.armorProtectionLaser : combat.armorProtection)
+                  - (drugs.active == 'combat' ? 2 : 0))
               third: >-
                 filterList(['end', 'str', 'dex'], x != params.first && x != params.then)[0]
       - id: spread
