@@ -2576,20 +2576,58 @@ the random treasure tables are left out.
     - Play: one block a casting class (caster level, DC, concentration, its slots, its spells by
       level), a spell's class changed from a list (the classes casting that have it on their
       list), Add a spell asks for the class when there are several.
+15. The last numeric rules of the SRD and the bestiary (done):
+    - prestige classes advance two classes: a class's `castingKind` (`any`, `arcane`, `both`:
+      the mystic theurge, written by `srd-import.mjs`) gives `casting.prestige`,
+      `casting.prestigeArcane`, `casting.prestigeDivine`; each goes to the class the player
+      picks (`casting.prestigeClass`, `…ArcaneClass`, `…DivineClass`), else the highest of its
+      kind; a spell can be held by up to seven classes (one copy a class, `spells.<class>.held`);
+    - the familiar (`companions.yaml`, `familiar.kind`): the bestiary's animal at its master's
+      level (wizard and sorcerer levels): Hit Dice, half the master's hit points, natural armor
+      and Intelligence by level, the master's base saves and attack, spell resistance from 11th,
+      its abilities by level;
+    - the creatures' spell-like abilities and spells (`monsters-import.mjs` reads them from the
+      stat block: 503 spell-like abilities on 83 creatures, 397 spells on 27): `use-spell-like`
+      and `cast-creature-spell` spend a use (a day's, a prepared spell's, a known level's), give
+      the caster level and DC; rest renews them;
+    - a template's or size's damage dice step on constrict, rend, rake, trample and powerful
+      charge (`creature.damageStep`);
+    - the acquired and inherited templates (`creature.acquired`): ghost, half-celestial,
+      half-dragon (its dragon, `creature.dragonKind`), half-fiend (three abilities +4,
+      `creature.plus4.*`), lich, skeleton, skeletal champion, vampire, zombie: CR (the skeleton's
+      and zombie's by Hit Dice), abilities, undead (Charisma for hit points and Fortitude),
+      natural armor, deflection, darkvision, DR, SR, resistances and immunities, racial skill
+      bonuses, fast healing, smite, a skeleton's and zombie's saves and a zombie's base attack,
+      channel resistance, a half-celestial's or half-fiend's spell-like abilities by Hit Dice;
+      `use-template-attack` rolls a half-dragon's breath (once a day), a ghost's corrupting touch,
+      a lich's touch, a vampire's energy drain, with the DC;
+    - class levels added to a creature (Table 16): the creature's roles (chapter 14, read by
+      `monsters-import.mjs`, 332 creatures) make a class key; key levels add 1 CR each, others 1
+      per 2 until they reach its CR; heroic levels adjust its abilities by +4, +4, +2, +2, +0, −2
+      (`creature.classAdjust.*`, checked); a creature with no role gains none;
+    - the animal companion's special attacks (`companion-special`): trip, grab (+4), rake,
+      constrict, poison (its DC), death roll, with its CMB;
+    - Play: the acquired template, the dragon and the +4 abilities, the template attack, the
+      spell-like abilities and spells as buttons with their uses left, the class levels added and
+      their adjustments; the companion's special attacks, the familiar; which class a prestige
+      class advances.
 
 ### Not yet modelled
 
-- A spell held by two classes (a sorcerer's known spell also in the spellbook) is one copy, of
-  one class (the sheet switches it); a prestige class's spellcasting levels go to the casting
-  class tracked only (the mystic theurge's two classes aren't both advanced).
 - The powers with no number (their effect is in their name only, their description isn't
   imported).
-- The animal companion's special attacks (text in its attacks), share spells and link; the
-  familiar as a creature of its own (its bonus to the master is modelled).
-- The creatures' special abilities without numbers, spell-like abilities and spells (text in
-  their description); a special attack's effect beyond its dice and DC (grabbed, swallowed,
-  frightened); the acquired and inherited templates (half-dragon, lich…: text); a template's
-  dice step on special attacks; class levels added to a creature.
+- The animal companion's and familiar's share spells, link and other powers with no number; the
+  familiar's own sheet (its numbers are on the master's).
+- The creatures' special abilities without numbers (text in their description); a special
+  attack's effect beyond its dice and DC (grabbed, swallowed, frightened); 7 of the creatures'
+  spells not in the SRD's list (banishment, expeditious retreat) and one the text cut.
+- What a template changes with no number, or the game master picks: a ghost's speed, its
+  special attacks past corrupting touch; a template's new natural attacks; a skeleton's or
+  zombie's dropped class levels, feats and skill ranks, a zombie's bonus Hit Dice (added with
+  Add Hit Dice), a skeletal champion's +2 racial Hit Dice; the template spell-like abilities'
+  uses (listed, not counted).
+- The classes Table 16 marks key only when their spellcasting stacks with the creature's
+  (taken as key when its role is spell).
 - A poison's unconsciousness and other effects with no number.
 - Protection from evil's other parts (the mental control it blocks, the summoned creatures it
   keeps away).
