@@ -119,6 +119,8 @@ fields:
   benefits.midPassages: { type: integer, input: true, default: 0, min: 0 }
   benefits.highPassages: { type: integer, input: true, default: 0, min: 0 }
   benefits.weapons: { type: integer, input: true, default: 0, min: 0 }
+  # The first weapon a Weapon benefit gave (its skill is the one later receipts may raise).
+  benefits.weapon: { type: string, input: true, default: '' }
   benefits.shipShares: { type: integer, input: true, default: 0, min: 0 }
   benefits.explorersSociety: { type: boolean, input: true, default: false }
   benefits.courierVessel: { type: boolean, input: true, default: false }

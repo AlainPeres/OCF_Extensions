@@ -175,6 +175,12 @@ actions:
               - when: true
                 flags:
                   more: "has(steps.another) && steps.another.picked == 'another'"
+      # Buy starting equipment (Character Creation Checklist, 12) with the cash held.
+      - id: shopping
+        kind: action
+        when: '!char.diedInCreation'
+        use: buy-equipment
+        params: { random: params.random }
       - id: finish
         kind: changes
         tags: [creation.finish]
@@ -555,6 +561,11 @@ actions:
                   entry: >-
                     steps.benefitTable.picked == 'material'
                       ? itemField(flags.career, 'benefits', [])[min(7, steps.benefitRoll.total) - 1] : ''
+          - id: weapon
+            kind: action
+            when: "flags.entry == 'weapon'"
+            use: benefit-weapon
+            params: { random: params.random }
           - id: shares
             kind: roll
             when: "flags.entry == '1d6-ship-shares'"
@@ -615,6 +626,168 @@ actions:
         kind: outcome
         result: "'served'"
         data: { career: flags.career }
+
+  # A Weapon benefit (Material Benefits): a weapon of the character's choice, gun or blade. Once
+  # one is received, a later receipt may be a level of that weapon's skill instead, or another
+  # weapon (a second of the same one adds to its quantity).
+  - id: benefit-weapon
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    results: [weapon, skill]
+    steps:
+      - id: form
+        kind: choice
+        sheet: proposed
+        options:
+          - { id: weapon }
+          - { id: skill, when: "benefits.weapon != ''" }
+        recommend: "benefits.weapon != '' ? 'skill' : 'weapon'"
+      - id: weapon
+        kind: choice
+        when: "steps.form.picked == 'weapon'"
+        options:
+          content:
+            type: weapon
+            where: >-
+              (item.weaponType == 'melee' || item.weaponType == 'ranged')
+                && itemField(item.id, 'cost', 0) > 0
+        random: params.random
+        recommend: options[0]
+      - id: held
+        kind: branch
+        sheet: proposed
+        when: has(steps.weapon)
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.inventory, x.item == steps.weapon.picked)'
+      - id: add
+        kind: changes
+        sheet: proposed
+        when: has(steps.weapon)
+        changes:
+          - type: addItem
+            when: size(flags.copy) == 0
+            entry: { item: steps.weapon.picked }
+          - type: adjustQuantity
+            when: size(flags.copy) > 0
+            entry: { formula: 'flags.copy[0].id' }
+            by: 1
+          - type: set
+            when: "benefits.weapon == ''"
+            field: benefits.weapon
+            value: steps.weapon.picked
+      - id: skill
+        kind: action
+        sheet: proposed
+        when: "steps.form.picked == 'skill'"
+        use: gain-skill
+        params:
+          skill: "itemField(benefits.weapon, 'skill', '')"
+          random: params.random
+      - id: result
+        kind: outcome
+        result: 'steps.form.picked'
+
+  # Starting equipment (Character Creation Checklist, 12): weapons, armor and gear bought one at
+  # a time with the cash held, only what it can pay for; one already held adds to its quantity.
+  # The random start buys nothing.
+  - id: buy-equipment
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    results: [bought]
+    steps:
+      - id: start
+        kind: branch
+        cases:
+          - when: true
+            flags: { shopping: true }
+      - id: purchases
+        kind: group
+        repeat: { while: flags.shopping, max: 100 }
+        steps:
+          - id: kind
+            kind: choice
+            sheet: proposed
+            options:
+              - { id: weapon, when: money.cash > 0 }
+              - { id: armor, when: money.cash > 0 }
+              - { id: gear, when: money.cash > 0 }
+              - { id: done }
+            recommend: "'done'"
+          - id: weapon
+            kind: choice
+            sheet: proposed
+            when: "steps.kind.picked == 'weapon'"
+            options:
+              content:
+                type: weapon
+                where: "itemField(item.id, 'cost', 0) > 0 && itemField(item.id, 'cost', 0) <= money.cash"
+            repeat: { max: 1, min: 0 }
+            recommend: "'#done'"
+          - id: armor
+            kind: choice
+            sheet: proposed
+            when: "steps.kind.picked == 'armor'"
+            options:
+              content:
+                type: armor
+                where: "itemField(item.id, 'cost', 0) > 0 && itemField(item.id, 'cost', 0) <= money.cash"
+            repeat: { max: 1, min: 0 }
+            recommend: "'#done'"
+          - id: gear
+            kind: choice
+            sheet: proposed
+            when: "steps.kind.picked == 'gear'"
+            options:
+              content:
+                type: gear
+                where: "itemField(item.id, 'cost', 0) > 0 && itemField(item.id, 'cost', 0) <= money.cash"
+            repeat: { max: 1, min: 0 }
+            recommend: "'#done'"
+          - id: bought
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  item: >-
+                    has(steps.weapon) && size(steps.weapon.picked) > 0 ? steps.weapon.picked[0]
+                      : has(steps.armor) && size(steps.armor.picked) > 0 ? steps.armor.picked[0]
+                      : has(steps.gear) && size(steps.gear.picked) > 0 ? steps.gear.picked[0] : ''
+          - id: held
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  copy: "flags.item == '' ? [] : filterList(character.inventory, x.item == flags.item)"
+          - id: pay
+            kind: changes
+            when: "flags.item != ''"
+            changes:
+              - type: addItem
+                when: size(flags.copy) == 0
+                entry: { item: flags.item }
+              - type: adjustQuantity
+                when: size(flags.copy) > 0
+                entry: { formula: 'flags.copy[0].id' }
+                by: 1
+              - type: adjust
+                field: money.cash
+                by: "-itemField(flags.item, 'cost', 0)"
+          - id: next
+            kind: branch
+            cases:
+              - when: true
+                flags: { shopping: "steps.kind.picked != 'done'" }
+      - id: result
+        kind: outcome
+        result: "'bought'"
 
   # A roll on a Skills and Training table (Skills and Training): the player picks the table
   # (Advanced Education at Edu 8+), then 1D6. A characteristic rises by 1; a skill is gained.
