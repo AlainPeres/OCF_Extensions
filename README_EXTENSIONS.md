@@ -3304,10 +3304,19 @@ after changing the sources.
   Psionic Strength, injury states (unconscious with two physical characteristics at 0, dead
   with three), money, retirement pay and the material benefits, the untrained DM, the content
   types (weapons, armor and gear carried, weapons and armor equippable);
-- **`combat.yaml`**: checks (a cascade's other specializations at 0), an attack with a weapon
-  (the difficulty its range category gives at each band, out of range beyond, aiming, cover,
-  movement, dodge, parry, stance, bursts; its damage dice plus the Effect), initiative, damage
-  (where it starts and goes next, armor and Reflec against lasers) and healing;
+- **`combat.yaml`**: checks (a cascade's other specializations at 0; an Expert program on an
+  Intelligence or Education check: the skill at its Rating −1, or +1 above it), an attack with a
+  weapon (the difficulty its range category gives at each band, out of range beyond, aiming,
+  cover, movement, dodge, parry, stance, bursts; the accessories fitted to it: +1 each for laser
+  and telescopic sights when aimed, laser telescopic sights both, the gyrostabilizer's recoil
+  penalty one less; its damage dice plus the Effect), initiative (+4 on a combat drug, +8 on a
+  metabolic accelerator), damage (where it starts and goes next, armor and Reflec against
+  lasers, 2 less on a combat drug) and healing;
+- **`equipment.yaml`**: `fit-accessory` (an accessory carried onto a weapon carried, noted on
+  its copy), `use-drug` (one of the quantity used; a combat drug or a metabolic accelerator in
+  effect, a stim removing fatigue for 1 damage, one more each dose before sleep),
+  `drug-wears-off` (fatigued after a combat drug, 2D6 damage and exhausted after a metabolic
+  accelerator) and `sleep`;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, background skills (two from the homeworld list, the rest from education),
@@ -3331,7 +3340,9 @@ after changing the sources.
 
 The homeworld's trade codes and law
 level (the player picks among the homeworld skills); medical bills an employer pays, anagathics;
-connections; the alien traits' other effects and
+connections; the other items' effects (narrative, in their text: panaceas, the telescopic
+sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, the Intelligent
+Interface an Expert program needs); the alien traits' other effects and
 the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
 encounters.
 

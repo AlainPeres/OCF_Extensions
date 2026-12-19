@@ -17,6 +17,10 @@ the license and its section 15).
   the Effect; initiative; damage to Endurance then Strength or Dexterity, the armor (Reflec
   against lasers, worn with other armor), an Effect of 6+ dealing at least 1; wounded, seriously
   wounded, unconscious (two at 0), dead (three); healing;
+- equipment in use: accessories fitted to a weapon (laser and telescopic sights +1 each to an
+  aimed attack, the gyrostabilizer's recoil penalty one less), drugs (a combat drug +4 initiative
+  and 2 less damage, a metabolic accelerator +8, their wearing off, stims against fatigue), an
+  Expert program on an Intelligence or Education check, sleep;
 - Psionic Strength, tested with the referee's permission (2D6 less the terms served), learning
   the five talents, their checks and costs, recovery, inhibitors;
 - creation, guided and random: species, characteristics, background skills (homeworld and
