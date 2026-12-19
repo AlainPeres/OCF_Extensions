@@ -1,0 +1,6 @@
+id: gear.electromagnetic-probe
+type: gear
+fields:
+  category: personal-device
+  cost: 1000
+  technologyLevel: 10

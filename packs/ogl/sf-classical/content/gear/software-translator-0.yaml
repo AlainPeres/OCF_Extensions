@@ -1,0 +1,7 @@
+id: gear.software-translator-0
+type: gear
+fields:
+  category: software
+  rating: 0
+  cost: 50
+  technologyLevel: 9

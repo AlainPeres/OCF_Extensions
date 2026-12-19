@@ -9,4 +9,5 @@ fields:
   recoil: true
   damageType: P
   cost: 150
+  weight: 0.9
   technologyLevel: 4

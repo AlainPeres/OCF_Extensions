@@ -1,0 +1,6 @@
+id: gear.metabolic-accelerator
+type: gear
+fields:
+  category: drug
+  cost: 500
+  technologyLevel: 10

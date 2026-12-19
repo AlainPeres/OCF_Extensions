@@ -1,0 +1,9 @@
+id: gear.ammunition-assault-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.assault-rifle
+  rounds: '30'
+  cost: 20
+  weight: 0.33
+  technologyLevel: 7

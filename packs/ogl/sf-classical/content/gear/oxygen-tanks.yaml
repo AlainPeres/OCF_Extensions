@@ -1,0 +1,7 @@
+id: gear.oxygen-tanks
+type: gear
+fields:
+  category: survival
+  cost: 500
+  weight: 5
+  technologyLevel: 5

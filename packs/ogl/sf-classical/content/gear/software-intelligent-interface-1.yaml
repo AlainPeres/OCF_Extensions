@@ -1,0 +1,7 @@
+id: gear.software-intelligent-interface-1
+type: gear
+fields:
+  category: software
+  rating: 1
+  cost: 100
+  technologyLevel: 11

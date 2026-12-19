@@ -1,0 +1,7 @@
+id: gear.pre-fabricated-cabin
+type: gear
+fields:
+  category: shelter
+  cost: 10000
+  weight: 4000
+  technologyLevel: 6

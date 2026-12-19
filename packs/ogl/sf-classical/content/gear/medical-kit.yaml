@@ -1,0 +1,7 @@
+id: gear.medical-kit
+type: gear
+fields:
+  category: tool
+  cost: 1000
+  weight: 10
+  technologyLevel: 7

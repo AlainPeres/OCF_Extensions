@@ -1,0 +1,6 @@
+id: gear.medicinal-slow-drug
+type: gear
+fields:
+  category: drug
+  cost: 500
+  technologyLevel: 11

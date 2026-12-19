@@ -1,0 +1,7 @@
+id: gear.accessory-laser-sights
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 100
+  weight: 1.5
+  technologyLevel: 8

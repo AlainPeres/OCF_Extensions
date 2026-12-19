@@ -1,0 +1,7 @@
+id: gear.advanced-base
+type: gear
+fields:
+  category: shelter
+  cost: 50000
+  weight: 6000
+  technologyLevel: 8

@@ -1,0 +1,7 @@
+id: gear.holographic-projector
+type: gear
+fields:
+  category: personal-device
+  cost: 1000
+  weight: 1
+  technologyLevel: 11

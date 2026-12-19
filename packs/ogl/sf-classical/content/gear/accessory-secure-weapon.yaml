@@ -1,0 +1,6 @@
+id: gear.accessory-secure-weapon
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 100
+  technologyLevel: 10

@@ -1,0 +1,6 @@
+id: gear.lock-pick-set
+type: gear
+fields:
+  category: tool
+  cost: 10
+  technologyLevel: 5

@@ -1,0 +1,9 @@
+id: gear.ammunition-laser-pistol
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.laser-pistol
+  rounds: '25'
+  cost: 100
+  weight: 0.5
+  technologyLevel: 12

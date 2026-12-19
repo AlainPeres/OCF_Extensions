@@ -1,0 +1,7 @@
+id: gear.tent
+type: gear
+fields:
+  category: shelter
+  cost: 200
+  weight: 3
+  technologyLevel: 2

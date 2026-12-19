@@ -1,0 +1,7 @@
+id: gear.hand-computer
+type: gear
+fields:
+  category: personal-device
+  cost: 1000
+  weight: 0.5
+  technologyLevel: 11

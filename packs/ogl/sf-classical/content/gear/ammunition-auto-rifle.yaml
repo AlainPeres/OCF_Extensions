@@ -1,0 +1,9 @@
+id: gear.ammunition-auto-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.auto-rifle
+  rounds: '20'
+  cost: 20
+  weight: 0.5
+  technologyLevel: 6

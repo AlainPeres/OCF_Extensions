@@ -1,0 +1,6 @@
+id: gear.combination-mask
+type: gear
+fields:
+  category: survival
+  cost: 150
+  technologyLevel: 5

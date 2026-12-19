@@ -1,0 +1,7 @@
+id: gear.underwater-air-tanks
+type: gear
+fields:
+  category: survival
+  cost: 800
+  weight: 5
+  technologyLevel: 5

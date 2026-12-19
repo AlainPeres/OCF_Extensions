@@ -1,0 +1,6 @@
+id: gear.stim-drugs
+type: gear
+fields:
+  category: drug
+  cost: 50
+  technologyLevel: 8

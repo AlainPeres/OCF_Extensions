@@ -1,0 +1,6 @@
+id: gear.environment-suit
+type: gear
+fields:
+  category: survival
+  cost: 500
+  technologyLevel: 8

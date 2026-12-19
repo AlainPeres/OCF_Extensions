@@ -1,0 +1,7 @@
+id: gear.hand-calculator
+type: gear
+fields:
+  category: personal-device
+  cost: 10
+  weight: 0.1
+  technologyLevel: 7

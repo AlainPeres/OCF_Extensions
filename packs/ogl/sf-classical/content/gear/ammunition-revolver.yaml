@@ -1,0 +1,9 @@
+id: gear.ammunition-revolver
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.revolver
+  rounds: '6'
+  cost: 5
+  weight: 0.1
+  technologyLevel: 4

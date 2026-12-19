@@ -1,0 +1,6 @@
+id: gear.anagathics
+type: gear
+fields:
+  category: drug
+  cost: 2000
+  technologyLevel: 11

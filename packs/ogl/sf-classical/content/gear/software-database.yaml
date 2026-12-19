@@ -1,0 +1,6 @@
+id: gear.software-database
+type: gear
+fields:
+  category: software
+  cost: 10
+  technologyLevel: 7

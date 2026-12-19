@@ -1,0 +1,7 @@
+id: gear.cold-light-lantern
+type: gear
+fields:
+  category: sensory-aid
+  cost: 20
+  weight: 0.25
+  technologyLevel: 6

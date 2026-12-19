@@ -1,0 +1,9 @@
+id: gear.ammunition-gauss-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.gauss-rifle
+  rounds: '40'
+  cost: 30
+  weight: 0.4
+  technologyLevel: 12

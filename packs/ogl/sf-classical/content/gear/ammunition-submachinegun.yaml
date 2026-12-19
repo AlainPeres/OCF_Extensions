@@ -1,0 +1,9 @@
+id: gear.ammunition-submachinegun
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.submachinegun
+  rounds: '30'
+  cost: 20
+  weight: 0.5
+  technologyLevel: 5

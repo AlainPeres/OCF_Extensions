@@ -1,0 +1,7 @@
+id: gear.neural-activity-sensor
+type: gear
+fields:
+  category: personal-device
+  cost: 35000
+  weight: 10
+  technologyLevel: 15

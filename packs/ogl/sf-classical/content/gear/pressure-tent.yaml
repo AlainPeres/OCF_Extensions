@@ -1,0 +1,7 @@
+id: gear.pressure-tent
+type: gear
+fields:
+  category: shelter
+  cost: 2000
+  weight: 25
+  technologyLevel: 7

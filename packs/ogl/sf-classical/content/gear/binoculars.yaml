@@ -1,0 +1,7 @@
+id: gear.binoculars
+type: gear
+fields:
+  category: sensory-aid
+  cost: 75
+  weight: 1
+  technologyLevel: 3

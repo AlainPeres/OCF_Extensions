@@ -1,0 +1,7 @@
+id: gear.metal-detector
+type: gear
+fields:
+  category: personal-device
+  cost: 300
+  weight: 1
+  technologyLevel: 6

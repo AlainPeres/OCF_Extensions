@@ -1,0 +1,5 @@
+id: gear.data-display-recorder
+type: gear
+fields:
+  category: computer-option
+  technologyLevel: 13

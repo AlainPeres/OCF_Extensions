@@ -1,0 +1,6 @@
+id: gear.respirator
+type: gear
+fields:
+  category: survival
+  cost: 100
+  technologyLevel: 5

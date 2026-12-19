@@ -1,0 +1,9 @@
+id: gear.ammunition-fgmp
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.fgmp
+  rounds: '40'
+  cost: 65000
+  weight: 9
+  technologyLevel: 14

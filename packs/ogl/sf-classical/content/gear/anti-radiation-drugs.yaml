@@ -1,0 +1,6 @@
+id: gear.anti-radiation-drugs
+type: gear
+fields:
+  category: drug
+  cost: 1000
+  technologyLevel: 8

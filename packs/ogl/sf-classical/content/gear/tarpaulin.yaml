@@ -1,0 +1,7 @@
+id: gear.tarpaulin
+type: gear
+fields:
+  category: shelter
+  cost: 10
+  weight: 2
+  technologyLevel: 1

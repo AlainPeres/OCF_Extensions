@@ -1,0 +1,7 @@
+id: gear.oil-lamp
+type: gear
+fields:
+  category: sensory-aid
+  cost: 10
+  weight: 0.5
+  technologyLevel: 2

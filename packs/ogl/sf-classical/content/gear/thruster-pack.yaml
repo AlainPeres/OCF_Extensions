@@ -1,0 +1,7 @@
+id: gear.thruster-pack
+type: gear
+fields:
+  category: survival
+  cost: 2000
+  weight: 5
+  technologyLevel: 9

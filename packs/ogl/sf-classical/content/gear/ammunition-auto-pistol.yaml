@@ -1,0 +1,9 @@
+id: gear.ammunition-auto-pistol
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.auto-pistol
+  rounds: '15'
+  cost: 10
+  weight: 0.25
+  technologyLevel: 5

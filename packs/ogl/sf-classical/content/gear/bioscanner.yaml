@@ -1,0 +1,7 @@
+id: gear.bioscanner
+type: gear
+fields:
+  category: personal-device
+  cost: 350000
+  weight: 3.5
+  technologyLevel: 15

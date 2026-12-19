@@ -1,0 +1,6 @@
+id: gear.infrared-goggles
+type: gear
+fields:
+  category: sensory-aid
+  cost: 500
+  technologyLevel: 6

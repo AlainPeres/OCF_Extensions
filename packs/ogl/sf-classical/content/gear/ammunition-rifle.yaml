@@ -1,0 +1,9 @@
+id: gear.ammunition-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.rifle
+  rounds: '10'
+  cost: 20
+  weight: 0.5
+  technologyLevel: 5

@@ -1,0 +1,6 @@
+id: gear.magnetic-compass
+type: gear
+fields:
+  category: personal-device
+  cost: 10
+  technologyLevel: 3

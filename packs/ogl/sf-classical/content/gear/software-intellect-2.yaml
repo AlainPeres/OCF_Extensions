@@ -1,0 +1,7 @@
+id: gear.software-intellect-2
+type: gear
+fields:
+  category: software
+  rating: 2
+  cost: 50000
+  technologyLevel: 13

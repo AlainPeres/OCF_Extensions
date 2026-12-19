@@ -1,0 +1,9 @@
+id: gear.ammunition-laser-carbine
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.laser-carbine
+  rounds: '50'
+  cost: 200
+  weight: 3
+  technologyLevel: 8

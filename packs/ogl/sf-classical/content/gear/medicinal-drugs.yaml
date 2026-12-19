@@ -1,0 +1,6 @@
+id: gear.medicinal-drugs
+type: gear
+fields:
+  category: drug
+  cost: 5
+  technologyLevel: 5

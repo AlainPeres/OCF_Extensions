@@ -1,0 +1,6 @@
+id: gear.combat-drug
+type: gear
+fields:
+  category: drug
+  cost: 1000
+  technologyLevel: 10

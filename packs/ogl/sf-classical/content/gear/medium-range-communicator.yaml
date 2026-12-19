@@ -1,0 +1,7 @@
+id: gear.medium-range-communicator
+type: gear
+fields:
+  category: communicator
+  cost: 200
+  weight: 10
+  technologyLevel: 5

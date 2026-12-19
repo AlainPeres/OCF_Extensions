@@ -1,0 +1,6 @@
+id: gear.wrist-watch
+type: gear
+fields:
+  category: personal-device
+  cost: 100
+  technologyLevel: 4

@@ -1,0 +1,7 @@
+id: gear.mechanical-toolkit
+type: gear
+fields:
+  category: tool
+  cost: 1000
+  weight: 12
+  technologyLevel: 4

@@ -1,0 +1,7 @@
+id: gear.software-security-1
+type: gear
+fields:
+  category: software
+  rating: 1
+  cost: 200
+  technologyLevel: 9

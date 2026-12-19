@@ -1,0 +1,7 @@
+id: gear.personal-communicator
+type: gear
+fields:
+  category: communicator
+  cost: 250
+  weight: 0.3
+  technologyLevel: 8

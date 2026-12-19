@@ -1,0 +1,9 @@
+id: gear.ammunition-body-pistol
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.body-pistol
+  rounds: '6'
+  cost: 20
+  weight: 0.05
+  technologyLevel: 7

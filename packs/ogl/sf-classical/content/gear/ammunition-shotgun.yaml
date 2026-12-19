@@ -1,0 +1,9 @@
+id: gear.ammunition-shotgun
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.shotgun
+  rounds: '10'
+  cost: 10
+  weight: 0.75
+  technologyLevel: 5

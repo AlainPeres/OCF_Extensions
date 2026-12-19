@@ -3,4 +3,5 @@ type: armor
 fields:
   protection: 9
   cost: 250
+  weight: 2
   technologyLevel: 6

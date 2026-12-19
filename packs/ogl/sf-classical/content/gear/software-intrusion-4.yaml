@@ -1,0 +1,6 @@
+id: gear.software-intrusion-4
+type: gear
+fields:
+  category: software
+  rating: 4
+  technologyLevel: 15

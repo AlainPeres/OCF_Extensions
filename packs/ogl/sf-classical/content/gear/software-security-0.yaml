@@ -1,0 +1,7 @@
+id: gear.software-security-0
+type: gear
+fields:
+  category: software
+  rating: 0
+  cost: 0
+  technologyLevel: 7

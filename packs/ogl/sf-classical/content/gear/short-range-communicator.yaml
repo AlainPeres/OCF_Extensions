@@ -1,0 +1,7 @@
+id: gear.short-range-communicator
+type: gear
+fields:
+  category: communicator
+  cost: 100
+  weight: 5
+  technologyLevel: 5

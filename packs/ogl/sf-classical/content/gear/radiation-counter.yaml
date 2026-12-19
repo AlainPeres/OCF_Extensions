@@ -1,0 +1,7 @@
+id: gear.radiation-counter
+type: gear
+fields:
+  category: personal-device
+  cost: 250
+  weight: 1
+  technologyLevel: 5

@@ -1,0 +1,8 @@
+id: gear.computer-tl8
+type: gear
+fields:
+  category: computer
+  rating: 1
+  cost: 100
+  weight: 5
+  technologyLevel: 8

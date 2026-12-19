@@ -1,0 +1,7 @@
+id: gear.artificial-gill
+type: gear
+fields:
+  category: survival
+  cost: 4000
+  weight: 4
+  technologyLevel: 8

@@ -1,0 +1,7 @@
+id: gear.accessory-shoulder-stocks
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 75
+  weight: 1
+  technologyLevel: 5

@@ -1,0 +1,6 @@
+id: gear.accessory-grenade-launcher
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 1000
+  technologyLevel: 8

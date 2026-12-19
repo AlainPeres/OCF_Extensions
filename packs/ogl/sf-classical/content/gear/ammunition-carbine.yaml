@@ -1,0 +1,9 @@
+id: gear.ammunition-carbine
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.carbine
+  rounds: '20'
+  cost: 10
+  weight: 0.125
+  technologyLevel: 5

@@ -1,0 +1,9 @@
+id: gear.ammunition-grenade-launcher
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.grenade-launcher
+  rounds: '6'
+  cost: 180
+  weight: 0.5
+  technologyLevel: 7

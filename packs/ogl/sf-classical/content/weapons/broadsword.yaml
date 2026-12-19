@@ -8,4 +8,5 @@ fields:
   thrown: false
   damageType: S
   cost: 300
+  weight: 3
   technologyLevel: 2

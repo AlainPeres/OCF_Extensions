@@ -1,0 +1,9 @@
+id: gear.pocket-nuke
+type: gear
+fields:
+  category: explosive
+  damage: 2d6
+  damageMultiplier: 20
+  radius: 15d6
+  cost: 20000
+  technologyLevel: 12

@@ -1,0 +1,7 @@
+id: gear.portable-generator
+type: gear
+fields:
+  category: survival
+  cost: 500000
+  weight: 15
+  technologyLevel: 10

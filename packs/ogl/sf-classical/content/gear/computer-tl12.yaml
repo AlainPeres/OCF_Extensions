@@ -1,0 +1,8 @@
+id: gear.computer-tl12
+type: gear
+fields:
+  category: computer
+  rating: 3
+  cost: 1000
+  weight: 0.5
+  technologyLevel: 12

@@ -1,0 +1,6 @@
+id: gear.fast-drug
+type: gear
+fields:
+  category: drug
+  cost: 200
+  technologyLevel: 10

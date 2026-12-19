@@ -1,0 +1,9 @@
+id: gear.ammunition-bow
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.bow
+  rounds: '1'
+  cost: 1
+  weight: 0.025
+  technologyLevel: 1

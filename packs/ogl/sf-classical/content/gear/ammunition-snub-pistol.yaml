@@ -1,0 +1,9 @@
+id: gear.ammunition-snub-pistol
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.snub-pistol
+  rounds: 6/15
+  cost: 10
+  weight: 0.03
+  technologyLevel: 8

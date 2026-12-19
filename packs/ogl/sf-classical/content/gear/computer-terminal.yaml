@@ -1,0 +1,5 @@
+id: gear.computer-terminal
+type: gear
+fields:
+  category: computer
+  technologyLevel: 7

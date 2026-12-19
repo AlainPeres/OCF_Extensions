@@ -1,0 +1,7 @@
+id: gear.software-agent-3
+type: gear
+fields:
+  category: software
+  rating: 3
+  cost: 250000
+  technologyLevel: 14

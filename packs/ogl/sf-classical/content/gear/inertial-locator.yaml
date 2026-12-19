@@ -1,0 +1,7 @@
+id: gear.inertial-locator
+type: gear
+fields:
+  category: personal-device
+  cost: 1200
+  weight: 1.5
+  technologyLevel: 9

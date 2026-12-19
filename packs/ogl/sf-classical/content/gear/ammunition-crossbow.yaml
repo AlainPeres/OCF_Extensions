@@ -1,0 +1,9 @@
+id: gear.ammunition-crossbow
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.crossbow
+  rounds: '1'
+  cost: 2
+  weight: 0.02
+  technologyLevel: 2

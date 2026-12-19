@@ -1,0 +1,6 @@
+id: gear.light-intensifier-goggles
+type: gear
+fields:
+  category: sensory-aid
+  cost: 500
+  technologyLevel: 7

@@ -4,4 +4,5 @@ fields:
   protection: 18
   skill: skills.battle-dress
   cost: 200000
+  weight: 60
   technologyLevel: 13

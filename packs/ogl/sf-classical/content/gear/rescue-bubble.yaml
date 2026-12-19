@@ -1,0 +1,7 @@
+id: gear.rescue-bubble
+type: gear
+fields:
+  category: survival
+  cost: 600
+  weight: 3
+  technologyLevel: 9

@@ -13,6 +13,8 @@
 // - content/psionic-talents (Psionics): the five talents and their learning DMs;
 // - content/weapons and content/armor (Equipment): melee and ranged weapons, grenades, heavy
 //   weapons and armor with their numbers;
+// - content/gear (Equipment): communicators, computers, software, drugs, explosives, personal
+//   devices, sensory aids, shelters, survival equipment, tools, ammunition, weapon accessories;
 // - their texts (i18n/en/srd.yaml).
 // Run it again after changing the sources; it replaces
 // those folders and that file.
@@ -362,6 +364,12 @@ const credits = (s) => {
   return /^\d+$/.test(v) ? Number(v) : undefined;
 };
 const tl = (s) => (/^\d+$/.test(s) ? Number(s) : undefined);
+// A weight in kg: "1.5", "15 kg", "250g", "3kg"; "—" for none.
+const kg = (s = '') => {
+  const m = s.replace(/,/g, '').match(/^([\d.]+)\s*(kg|g)?$/);
+  if (!m) return undefined;
+  return m[2] === 'g' ? Number(m[1]) / 1000 : Number(m[1]);
+};
 const dice = (s) => {
   const m = s.match(/^(\d+)D6$/i);
   return m ? `${m[1]}d6` : undefined;
@@ -400,7 +408,7 @@ const MELEE_SKILL = {
   const text = read('005_');
   const desc = descriptions(text);
   for (const r of tableRows(text, 'Common Melee Personal Weapons')) {
-    const [name, t, cost, , range, dmg, type] = r;
+    const [name, t, cost, wgt, range, dmg, type] = r;
     const thrown = /thrown/.test(range);
     weapons.push({
       id: slug(name),
@@ -414,12 +422,13 @@ const MELEE_SKILL = {
         thrown,
         damageType: type,
         cost: credits(cost),
+        weight: kg(wgt),
         technologyLevel: tl(t),
       },
     });
   }
   for (const r of tableRows(text, 'Common Personal Ranged Weapons')) {
-    const [name, t, cost, , rof, range, dmg, type, recoil] = r;
+    const [name, t, cost, wgt, rof, range, dmg, type, recoil] = r;
     weapons.push({
       id: slug(name),
       name,
@@ -433,6 +442,7 @@ const MELEE_SKILL = {
         recoil: recoil === 'Yes',
         damageType: type,
         cost: credits(cost),
+        weight: kg(wgt),
         technologyLevel: tl(t),
       },
     });
@@ -440,7 +450,7 @@ const MELEE_SKILL = {
   // Grenades: thrown (Athletics) or from a launcher; the frag grenade's damage at 3 m.
   const g = text.slice(text.indexOf('### Grenades'));
   for (const r of tableRows(g, 'Ranged Weapon Accessories')) {
-    const [name, t, cost, , dmg] = r;
+    const [name, t, cost, wgt, dmg] = r;
     weapons.push({
       id: `${slug(name)}-grenade`,
       name: `${name} Grenade`,
@@ -451,12 +461,13 @@ const MELEE_SKILL = {
         damage: dice(dmg.split('/')[0]) ?? (/^(\d+)D6 stun/.test(dmg) ? undefined : undefined),
         range: 'thrown',
         cost: credits(cost),
+        weight: kg(wgt),
         technologyLevel: tl(t),
       },
     });
   }
   for (const r of tableRows(text, 'Common Heavy Weapons')) {
-    const [name, t, cost, , rof, range, dmg, recoil] = r;
+    const [name, t, cost, wgt, rof, range, dmg, recoil] = r;
     const key = Object.keys(desc).find((k) => k === name || k.startsWith(`${name} (`));
     weapons.push({
       id: slug(name),
@@ -470,6 +481,7 @@ const MELEE_SKILL = {
         rateOfFire: rof,
         recoil: recoil === 'Yes',
         cost: credits(cost),
+        weight: kg(wgt),
         technologyLevel: tl(t),
       },
     });
@@ -478,7 +490,7 @@ const MELEE_SKILL = {
   for (const [k, v] of Object.entries(desc)) adesc[k.replace(/ \(TL \d+\)$/, '')] = v;
   adesc['Hostile Env Vacc Suit'] = adesc['Hostile Environment Vacc Suit'];
   for (const r of tableRows(text, 'Common Personal Armor')) {
-    const [name, t, ar, cost, , skill] = r;
+    const [name, t, ar, cost, wgt, skill] = r;
     const [p, l] = ar.replace(/\\?\*/g, '').split('/');
     armor.push({
       id: slug(name),
@@ -489,9 +501,185 @@ const MELEE_SKILL = {
         ...(l === undefined ? {} : { protectionLaser: Number(l) }),
         skill: skill === '—' ? undefined : `skills.${skillId(skill)}`,
         cost: credits(cost),
+        weight: kg(wgt),
         technologyLevel: tl(t),
       },
     });
+  }
+}
+
+// --- Equipment ----------------------------------------------------------------------------------
+// The chapter's other tables, as gear: each section's first table and its described items. The
+// robots (stat blocks) and the vehicles (their own step) are left out.
+// A described item by its table name: exact, without a plural's s, or the description's name
+// a prefix of it ("Medicinal Slow" for Medicinal Slow Drug).
+const findDesc = (desc, name) =>
+  desc[name] ??
+  desc[name.replace(/s$/, '')] ??
+  Object.entries(desc).find(([k]) => name.startsWith(`${k} `))?.[1];
+const gear = [];
+{
+  const text = read('005_');
+  // A section (## or ###) up to the next heading of its level or above.
+  const section = (heading) => {
+    const i = text.indexOf(`\n${heading}\n`);
+    if (i < 0) throw new Error(`no section ${heading}`);
+    const level = heading.match(/^#+/)[0].length;
+    const rest = text.slice(i + heading.length + 2);
+    const end = rest.search(new RegExp(`\\n#{1,${level}} `));
+    return end < 0 ? rest : rest.slice(0, end);
+  };
+  // A section's first table: its rows as cells, an empty first cell continuing the row above.
+  const firstTable = (body) => {
+    const lines = body.split('\n');
+    const start = lines.findIndex((l) => l.startsWith('|'));
+    const rows = [];
+    for (const l of lines.slice(start + 2)) {
+      if (!l.startsWith('|')) break;
+      rows.push(cells(l));
+    }
+    return rows;
+  };
+  // Described items, "- **Name** text", by name; a name's "(TL n)" or "(abbreviation)" dropped.
+  const described = (body) => {
+    const out = {};
+    for (const m of body.matchAll(/^- \*\*(.+?):?\*\*:? (.*)$/gm)) {
+      out[m[1].replace(/\s*\(.*\)$/, '')] = {
+        text: plain(m[2]),
+        tl: m[1].match(/\(TL (\d+)\)/)?.[1],
+      };
+    }
+    return out;
+  };
+  const add = (category, name, fields, desc, id = slug(name)) => {
+    const d = findDesc(desc, name);
+    if (!d) report.push(`gear without a description: ${name}`);
+    gear.push({ id, name, description: d?.text ?? '', fields: { category, ...fields } });
+  };
+  // Name, TL, cost, weight tables.
+  for (const [heading, category] of [
+    ['## Communicators', 'communicator'],
+    ['## Drugs', 'drug'],
+    ['## Personal Devices', 'personal-device'],
+    ['## Sensory Aids', 'sensory-aid'],
+    ['## Shelters', 'shelter'],
+    ['## Survival Equipment', 'survival'],
+    ['## Tools', 'tool'],
+  ]) {
+    const body = section(heading);
+    const desc = described(body);
+    for (const [name, t, cost, wgt] of firstTable(body)) {
+      add(
+        category,
+        name,
+        { cost: credits(cost.replace(/\+$/, '')), weight: kg(wgt), technologyLevel: tl(t) },
+        desc,
+      );
+    }
+  }
+  // Computers: one by TL (its Model the rating), the terminal and the options.
+  {
+    const body = section('## Computers');
+    for (const [t, model, mass, cost] of firstTable(body)) {
+      const n = t.replace('TL ', '');
+      gear.push({
+        id: `computer-tl${n}`,
+        name: `Computer (${t})`,
+        description: '',
+        fields: {
+          category: 'computer',
+          rating: Number(model.replace('Model ', '')),
+          cost: credits(cost),
+          weight: kg(mass),
+          technologyLevel: Number(n),
+        },
+      });
+    }
+    const desc = described(body);
+    add(
+      'computer',
+      'Computer Terminal',
+      { technologyLevel: tl(desc['Computer Terminal'].tl) },
+      desc,
+    );
+    const opts = described(section('### Computer Options'));
+    for (const name of ['Data Display/Recorder', 'Data Wafer'])
+      add('computer-option', name, { technologyLevel: tl(opts[name].tl) }, opts);
+  }
+  // Software: one item a rating ("Security/1"), its description the program's and the rating's.
+  {
+    let program = '';
+    let general = '';
+    for (const [name, rating, t, cost, about] of firstTable(section('### Computer Software'))) {
+      if (name) [program, general] = [name, plain(about)];
+      const r = rating.replace('+', '');
+      const own = name ? '' : plain(about);
+      const fullName = /^\d+$/.test(r) ? `${program}/${r}` : program;
+      gear.push({
+        id: `software-${slug(fullName)}`,
+        name: fullName,
+        description: [general, own].filter(Boolean).join('\n\n'),
+        fields: {
+          category: 'software',
+          rating: /^\d+$/.test(r) ? Number(r) : undefined,
+          cost: cost === 'Included' ? 0 : credits(cost.replace(/ to .*/, '')),
+          technologyLevel: tl(t),
+        },
+      });
+    }
+  }
+  // Explosives: damage dice (times a multiplier) and radius.
+  {
+    const body = section('## Explosives');
+    const desc = described(body);
+    for (const [name, t, dmg, radius, cost] of firstTable(body)) {
+      const m = dmg.match(/^(\d+D6)(?: x (\d+))?$/);
+      add(
+        'explosive',
+        name,
+        {
+          damage: dice(m[1]),
+          damageMultiplier: m[2] ? Number(m[2]) : undefined,
+          radius: dice(radius.replace(/ meters$/, '')),
+          cost: credits(cost),
+          technologyLevel: tl(t),
+        },
+        desc,
+      );
+    }
+  }
+  // Ammunition: a weapon's, its rounds.
+  const weaponIds = new Set(weapons.map((w) => w.id));
+  for (const title of ['Common Ranged Ammunition', 'Common Heavy Weapon Ammunition']) {
+    for (const [name, t, cost, wgt, rounds] of tableRows(text, title)) {
+      const w = slug(name);
+      if (!weaponIds.has(w)) report.push(`ammunition for an unknown weapon: ${name}`);
+      gear.push({
+        id: `ammunition-${w}`,
+        name: `${name} Ammunition`,
+        description: '',
+        fields: {
+          category: 'ammunition',
+          weapon: weaponIds.has(w) ? `weapons.${w}` : undefined,
+          rounds,
+          cost: credits(cost),
+          weight: kg(wgt),
+          technologyLevel: tl(t),
+        },
+      });
+    }
+  }
+  // Ranged weapon accessories (the first table of that title: the grenades share it).
+  {
+    const desc = described(section('#### Ranged Weapon Options'));
+    for (const [name, t, cost, wgt] of tableRows(text, 'Ranged Weapon Accessories'))
+      add(
+        'weapon-accessory',
+        name,
+        { cost: credits(cost), weight: kg(wgt), technologyLevel: tl(t) },
+        desc,
+        `accessory-${slug(name)}`,
+      );
   }
 }
 
@@ -521,6 +709,7 @@ for (const dir of [
   'psionic-talents',
   'weapons',
   'armor',
+  'gear',
   'assignments',
 ]) {
   rmSync(`${PACK}/content/${dir}`, { recursive: true, force: true });
@@ -582,6 +771,11 @@ for (const a of armor) {
   text(`armor.${a.id}.name`, a.name);
   text(`armor.${a.id}.description`, a.description);
 }
+for (const g of gear) {
+  write('gear', g.id, 'gear', clean(g.fields));
+  text(`gear.${g.id}.name`, g.name);
+  text(`gear.${g.id}.description`, g.description);
+}
 mkdirSync(`${PACK}/i18n/en`, { recursive: true });
 writeFileSync(
   `${PACK}/i18n/en/srd.yaml`,
@@ -590,6 +784,6 @@ writeFileSync(
 );
 console.log(
   `${skills.size} skills, ${careers.length} careers, ${SPECIES.length} species, ${traits.size} traits, ` +
-    `${Object.keys(TALENTS).length} talents, ${weapons.length} weapons, ${armor.length} armor`,
+    `${Object.keys(TALENTS).length} talents, ${weapons.length} weapons, ${armor.length} armor, ${gear.length} gear`,
 );
 for (const r of report) console.log(`- ${r}`);

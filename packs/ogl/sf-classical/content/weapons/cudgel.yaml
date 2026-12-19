@@ -8,4 +8,5 @@ fields:
   thrown: false
   damageType: B
   cost: 10
+  weight: 1
   technologyLevel: 0

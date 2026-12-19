@@ -6,4 +6,5 @@ fields:
   damage: 5d6
   range: thrown
   cost: 180
+  weight: 0.5
   technologyLevel: 6

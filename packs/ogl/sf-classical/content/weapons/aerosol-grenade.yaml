@@ -5,4 +5,5 @@ fields:
   skill: skills.athletics
   range: thrown
   cost: 90
+  weight: 0.5
   technologyLevel: 9

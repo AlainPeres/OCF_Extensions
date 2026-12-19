@@ -1,0 +1,9 @@
+id: gear.ammunition-pgmp
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.pgmp
+  rounds: '40'
+  cost: 2500
+  weight: 6
+  technologyLevel: 12

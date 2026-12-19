@@ -1,0 +1,9 @@
+id: gear.ammunition-advanced-combat-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.advanced-combat-rifle
+  rounds: '20'
+  cost: 15
+  weight: 0.5
+  technologyLevel: 10

@@ -1,0 +1,7 @@
+id: gear.accessory-telescopic-sights
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 200
+  weight: 0.8
+  technologyLevel: 6

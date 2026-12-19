@@ -1,0 +1,7 @@
+id: gear.cold-weather-clothing
+type: gear
+fields:
+  category: survival
+  cost: 200
+  weight: 2
+  technologyLevel: 1

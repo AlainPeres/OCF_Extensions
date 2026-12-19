@@ -1,0 +1,9 @@
+id: gear.ammunition-rocket-launcher
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.rocket-launcher
+  rounds: '1'
+  cost: 300
+  weight: 1
+  technologyLevel: 7

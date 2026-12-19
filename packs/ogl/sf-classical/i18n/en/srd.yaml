@@ -934,3 +934,457 @@ armor.vacc-suit.description: The vacc suit or space suit is the spacer’s best 
   support and protection when in space. A vacc suit provides a breathable atmosphere and protection
   from the extremes of temperature, low pressure and radiation typically found in a hard vacuum
   (decreasing exposure by up to 40 rads), for six hours.
+gear.long-range-communicator.name: Long Range Communicator
+gear.long-range-communicator.description: Back-pack mounted radio capable of ranges up to 500 km and
+  contact with ships in orbit. Ten separate channels. At tech level 7 reduce the weight to 1.5 kg
+  and it becomes belt or sling mounted.
+gear.medium-range-communicator.name: Medium Range Communicator
+gear.medium-range-communicator.description: Belt-mounted or sling carried radio set capable of up to
+  30 km range, and contact with official radio channels. Five separate channels. At tech level 7,
+  reduce the weight to 500 grams.
+gear.short-range-communicator.name: Short Range Communicator
+gear.short-range-communicator.description: Belt-mounted radio capable of 10 km range (much shorter
+  underground or underwater). Three separate channels. At tech level 7 reduce the weight to 300
+  grams and it becomes hand-held.
+gear.personal-communicator.name: Personal Communicator
+gear.personal-communicator.description: A hand-held, single channel communication device. On world
+  with a tech level of 8 or higher a personal communicator is able to tap into the world’s satellite
+  communication network and with the proper address, contact any other communicator in the world
+  (for a fee). The channel is private, but not secure and may be monitored on some worlds. Usually
+  network access can be arranged at the local starport for a small fee. On worlds with a tech level
+  of 7 or less, personal communicators will not work.
+gear.medicinal-drugs.name: Medicinal Drugs
+gear.medicinal-drugs.description: These medications include vaccines, antitoxins and antibiotics.
+  They range in cost from Cr5 to 1D6x1,000 Credits, depending on the rarity and complexity of the
+  drug. Medicinal drugs require the Medic skill to use properly – using the wrong drug can be worse
+  than doing nothing. With a successful Medic check the correct drug can counteract most poisons or
+  diseases, or at the very least give a positive DM towards resisting them. If the wrong drug is
+  administered, treat it as a Difficult (–2 DM) poison with a damage of 1D6.
+gear.anti-radiation-drugs.name: Anti-Radiation Drugs
+gear.anti-radiation-drugs.description: Must be administered before or immediately after (within ten
+  minutes) radiation exposure. They absorb up to 100 rads per dose. A character may only use
+  anti-rad drugs once per day – taking any more causes permanent Endurance damage of 1D6 per dose.
+gear.panaceas.name: Panaceas
+gear.panaceas.description: Wide-spectrum medicinal drugs that are specifically designed not to
+  interact harmfully. They can therefore be used on any wound or illness and are guaranteed not to
+  make things worse. A character using panaceas may make a Medic check as if he had Medic 0 when
+  treating an infection or disease.
+gear.stim-drugs.name: Stim Drugs
+gear.stim-drugs.description: Removes fatigue, at a cost. A character who uses stim may remove the
+  effects of fatigue but suffers one point of damage. If stims are used to remove fatigue again
+  without an intervening period of sleep, the character suffers two points of damage the second
+  time, three points the third time, and so on.
+gear.combat-drug.name: Combat Drug
+gear.combat-drug.description: This drug increases reaction time and improves the body’s ability to
+  cope with trauma, aiding the user in combat. A character using a combat drug adds +4 to his
+  initiative total at the start of combat (or whenever the drug takes effect). He may also dodge
+  once each round with no effect on his initiative score and reduces all damage suffered by two
+  points. The drug kicks in twenty seconds (four rounds) after injection, and lasts around ten
+  minutes. When the drug wears off, the user is fatigued.
+gear.fast-drug.name: Fast Drug
+gear.fast-drug.description: Also known as ‘Hibernation’, this drug puts the user into a state akin
+  to suspended animation, slowing his metabolic rate down to a ratio of 60 to 1 – a subjective day
+  for the user is actually two months. Fast drug is normally used to prolong life support reserves
+  or as a cheap substitute for a cryoberth.
+gear.metabolic-accelerator.name: Metabolic Accelerator
+gear.metabolic-accelerator.description: Also known as ‘Slow Drug’, this drug boosts the user’s
+  reaction time to superhuman levels. A character using slow drug in combat adds +8 to his
+  initiative total at the start of combat (or whenever the drug takes effect). He may also dodge up
+  to twice each round with no effect on his initiative score. The drug kicks in 45 seconds (eight
+  rounds) after ingestion or injection and lasts for around ten minutes. When the drug wears off,
+  the user’s system crashes. He suffers 2D6 points of damage and is exhausted.
+gear.medicinal-slow-drug.name: Medicinal Slow Drug
+gear.medicinal-slow-drug.description: A variant of the slow drug. It can only be applied safely in a
+  medical facility where life-support and cryo-technology is available as it increases the
+  metabolism to around thirty times normal, allowing a patient to undergo a month of healing in a
+  single day.
+gear.anagathics.name: Anagathics
+gear.anagathics.description: Slow the user’s aging process. Synthetic anagathics become possible at
+  TL 15, but there are natural spices and other rare compounds that have comparable effects at all
+  Technology Levels. Anagathics are illegal or heavily controlled on many worlds. One dose must be
+  taken each month to maintain the anti-aging effect – if the character taking anagathics misses a
+  dose they must make an immediate roll on the aging table as their body reacts badly to the
+  interrupted supply.
+gear.magnetic-compass.name: Magnetic Compass
+gear.magnetic-compass.description: Indicates direction of magnetic north, if any exists.
+gear.wrist-watch.name: Wrist Watch
+gear.wrist-watch.description: Allows the user to tell time. At teck level 9, can be configured to
+  multiple worlds, as well as standard time, and allows the user to configure alarms based on
+  specific times.
+gear.radiation-counter.name: Radiation Counter
+gear.radiation-counter.description: Indicates presence and intensity of radioactivity within a
+  30-meter radius. The indicating signal will grow stronger as it gets closer to the source.
+gear.metal-detector.name: Metal Detector
+gear.metal-detector.description: Indicates presence of metal within a 3 meter radius (including
+  underground), with the indicating signal growing stronger as it gets closer to the source.
+gear.hand-calculator.name: Hand Calculator
+gear.hand-calculator.description: Allows the user to perform mathematical calculations quickly.
+gear.inertial-locator.name: Inertial Locator
+gear.inertial-locator.description: Indicates direction and distance traveled from the starting location.
+gear.electromagnetic-probe.name: Electromagnetic Probe
+gear.electromagnetic-probe.description: This handy device detects the electromagnetic emissions of
+  technological devices, and can be used as a diagnostic tool when examining equipment (+1 DM to
+  work out what’s wrong with it) or when searching for hidden bugs or devices. The Comms skill can
+  be used to sweep a room for bugs.
+gear.hand-computer.name: Hand Computer
+gear.hand-computer.description: The ‘handcomp’ provides services of a small computer, plus serves as
+  a computer terminal when linked (by its integral radio, network interface jack, or by other
+  circuit) to a standard computer.
+gear.holographic-projector.name: Holographic Projector
+gear.holographic-projector.description: A holographic projector is a toaster-sized box that, when
+  activated, creates a three-dimensional image in the space around it or nearby – the range is
+  approximately three meters in all directions. The image can be given pre-programmed animations
+  within a limited range and the projector includes speakers for making sound. The projected
+  holograms are obviously not real so this device is mostly used for communication. The TL 12
+  version can produce holograms real enough to fool anyone who fails an Intelligence check (made
+  upon first seeing the hologram), at double the cost, and the TL 13 version can produce holograms
+  that are true-to-life images, at ten times the cost.
+gear.densitometer.name: Densitometer
+gear.densitometer.description: The remote densitometer uses an object’s natural gravity to measure
+  its density, building up a three-dimensional image of the inside and outside of an object.
+gear.bioscanner.name: Bioscanner
+gear.bioscanner.description: The bioscanner ‘sniffs’ for organic molecules and tests chemical
+  samples, analysing the make-up of whatever it is focussed on. It can be used to detect poisons or
+  bacteria, analyse organic matter, search for life signs and classify unfamiliar organisms. The
+  data from a bioscanner can be interpreted using the Comms or the Life Sciences skill.
+gear.neural-activity-sensor.name: Neural Activity Sensor
+gear.neural-activity-sensor.description: This device consists of a backpack and detachable handheld
+  unit, and can detect neural activity up to 500 meters away. The device can also give a rough
+  estimation of the intelligence level of organisms based on brainwave patterns. The data from a
+  neural activity scanner can be interpreted using the Comms, the Life Sciences or the Social
+  Sciences skills.
+gear.torch.name: Torch
+gear.torch.description: A torch burns for 1 hour, clearly illuminating a 6 meter radius and
+  providing shadowy illumination out to a 12 meter radius.
+gear.lamp-oil.name: Lamp Oil
+gear.oil-lamp.name: Oil Lamp
+gear.oil-lamp.description: A lamp clearly illuminates a 4.5 meter radius, provides shadowy
+  illumination out to a 9 meter radius, and burns for 6 hours on a pint of oil. You can carry a lamp
+  in one hand.
+gear.binoculars.name: Binoculars
+gear.binoculars.description: Allows the user to see further. At TL 8 electronic enhancement allows
+  images to be captured; light-intensification allows them to be used in the dark. Cr750. At TL 12
+  PRIS (Portable Radiation Imaging System) allows the user to observe a large section of the
+  EM-spectrum, from infrared to gamma rays. Cr3,500.
+gear.electric-torch.name: Electric Torch
+gear.electric-torch.description: The common flashlight. It is battery powered and will last for
+  about 6 hours of continuous use. A torch produces a wide cone of light up to 18 meters long with a
+  radius of 6 meters at the end of the beam. Later TL models have adjustable beams allowing them to
+  also produce a tight beam of light up to 36 meters long, with a 1 meter radius, or be used to
+  illuminate a circle of 10 meter radius.
+gear.cold-light-lantern.name: Cold Light Lantern
+gear.cold-light-lantern.description: A fuel cell powered version of the electric torch, but will
+  last 3 days with continuous use. Produces a wide cone of light up to 18 meters away with a radius
+  of 6 meters at the end of the beam. Also capable of producing a tight beam of light up to 36
+  meters away with a 1 meter radius or be used to illuminate a 10 meter radius.
+gear.infrared-goggles.name: Infrared Goggles
+gear.infrared-goggles.description: Permits the user to see exothermic (heat-emitting) sources in the dark.
+gear.light-intensifier-goggles.name: Light Intensifier Goggles
+gear.light-intensifier-goggles.description: Permits the user to see normally in anything less than
+  total darkness by electronically intensifying any available light.
+gear.tarpaulin.name: Tarpaulin
+gear.tarpaulin.description: A heavy hard-wearing waterproof fabric made of canvas or similar, for
+  outdoor use as a temporary shelter or protective covering against moisture. Measures 4 meters long
+  by 2 meters wide.
+gear.tent.name: Tent
+gear.tent.description: Basic shelter for two persons offering protection from precipitation, storms,
+  and temperatures down to 0º Celsius, and withstanding light to moderate winds. Larger, more
+  elaborate tents capable of sheltering more people, higher winds or colder temperatures weigh and
+  cost more.
+gear.pre-fabricated-cabin.name: Pre-Fabricated Cabin
+gear.pre-fabricated-cabin.description: Modular unpressurized quarters for 6 persons and capable of
+  withstanding light to severe winds. Offers excellent shelter from precipitation, storms, and
+  temperatures down to -10º Celsius. Requires 8 man-hours to erect or dismantle. There are 16
+  modules, each, 1.5m wide by 1.5m long by 2m high that can be organized into any layout required.
+  Dismantled and ready for shipment, the cabin weighs 4 tons.
+gear.basic-life-support-supplies.name: Basic Life Support Supplies
+gear.basic-life-support-supplies.description: Basic life support supplies (waste reclamation
+  chemicals, oxygen supply, CO2 scrubbers, etc.) necessary to support one person for one day in an
+  enclosed, pressurized environment, such as a pressure tent or an advanced base.
+gear.pressure-tent.name: Pressure Tent
+gear.pressure-tent.description: 'Basic pressurized shelter for two persons, providing standard
+  atmosphere and conditions, along with protection from precipitation, storms, and up to strong
+  winds. There is no airlock: the tent must be depressurized to enter or leave it.'
+gear.advanced-base.name: Advanced Base
+gear.advanced-base.description: Modular pressurized quarters for 6 persons and capable of
+  withstanding anything less than hurricane force winds. Offers excellent shelter from precipitation
+  and all but the most extreme of temperature ranges. Requires 12 man-hours to erect or dismantle.
+  There are 16 modules, each, 1.5m wide by 1.5m long by 2m high that can be organized into any
+  layout required. Dismantled and ready for shipment, the advanced base weighs 6 tons. The cost
+  includes life-support for six people for 7 days.
+gear.cold-weather-clothing.name: Cold Weather Clothing
+gear.cold-weather-clothing.description: Protects against frigid weather (-20º Celsius or below).
+  Adds a DM+2 to all Endurance checks made to resist the effects of cold weather exposure. Reduce
+  the weight by 1kg for every 5 TL.
+gear.filter-mask.name: Filter Mask
+gear.filter-mask.description: A filter set that allows an individual to breathe tainted atmospheres
+  (types 4, 7, and 9). Also protects against the inhalation of heavy smoke or dust.
+gear.swimming-equipment.name: Swimming Equipment
+gear.swimming-equipment.description: Includes swim fins, wet suit, face mask. Protects against the
+  effects of cold (5º Celsius or below), along with improving speed and maneuverability underwater;
+  add DM +1 to all Athletics skill checks in these situations when wearing proper swimming
+  equipment.
+gear.combination-mask.name: Combination Mask
+gear.combination-mask.description: A combination of both filter mask and respirator, which allows
+  breathing of very thin, tainted atmospheres (type 2), plus all atmospheres listed under filter and
+  respirator masks.
+gear.oxygen-tanks.name: Oxygen Tanks
+gear.oxygen-tanks.description: A complete set of compressed oxygen tanks, which allow independent
+  breathing in smoke, dust, gas, or exotic (type A) atmosphere. Two tanks last 6 hours. Refill of
+  proper atmospheric mixture for race cost Cr20.
+gear.respirator.name: Respirator
+gear.respirator.description: A small compressor that allows an individual to breathe in very thin atmospheres (type 3).
+gear.underwater-air-tanks.name: Underwater Air Tanks
+gear.underwater-air-tanks.description: Equivalent to oxygen tanks but designed for use underwater.
+  Two tanks last 6 hours. Refill of proper atmospheric mixture for race and expected depth cost
+  Cr20.
+gear.artificial-gill.name: Artificial Gill
+gear.artificial-gill.description: Extracts oxygen from water to allowing the wearer to breathe for
+  an unlimited time while submerged under water. Functions only on worlds with thin, standard, or
+  dense (type 4 through 9) atmospheres.
+gear.environment-suit.name: Environment Suit
+gear.environment-suit.description: Designed to protect the wearer from extreme cold or heat, the
+  environment suit has a hood, gloves and boots but leaves the face exposed in normal operations.
+gear.rescue-bubble.name: Rescue Bubble
+gear.rescue-bubble.description: A large (2m diameter) pressurized plastic bubble. Piezoelectric
+  layers in the bubble wall translate the user’s movements into electricity to recharge the bubble’s
+  batteries and power its distress beacon, and a small oxygen tank both inflates the bubble and
+  provides two person/hours of life support. A self-repairing plastic seal serves as an emergency
+  airlock. Rescue bubbles are found on both space vessels and water craft as emergency lifeboats.
+gear.thruster-pack.name: Thruster Pack
+gear.thruster-pack.description: A simple thruster pack gives the user the ability to maneuver in
+  zero-gravity. A Zero-G check is required to use a thruster pack accurately. Thruster packs can
+  only be used in microgravity environments and are only practical for journeys between spacecraft
+  at Adjacent range.
+gear.portable-generator.name: Portable Generator
+gear.portable-generator.description: This is a heavy-duty portable fusion generator, capable of
+  recharging weapons and other equipment for up to one month of use.
+gear.mechanical-toolkit.name: Mechanical Toolkit
+gear.mechanical-toolkit.description: Required for repairs and construction. This kit contains
+  diagnostic sensors, hand tools, computer analysis programs (at appropriate tech levels) and spare
+  parts.
+gear.electronics-toolkit.name: Electronics Toolkit
+gear.electronics-toolkit.description: Required for electrical repairs and installations. This kit
+  contains diagnostic sensors, hand tools, computer analysis programs (at appropriate tech levels)
+  and spare parts.
+gear.lock-pick-set.name: Lock Pick Set
+gear.lock-pick-set.description: Allows picking of ordinary mechanical locks. Lock pick sets are
+  illegal on worlds of law level 8+; on such worlds the cost rises to Cr100 or more.
+gear.medical-kit.name: Medical Kit
+gear.medical-kit.description: This medical kit contains diagnostic devices and scanners, surgical
+  tools and a plethora of drugs and antibiotics, allowing a medic to practice his art in the field.
+gear.forensics-toolkit.name: Forensics Toolkit
+gear.forensics-toolkit.description: Required for investigating crime scenes and testing samples.
+  This kit contains diagnostic sensors, hand tools, computer analysis programs (at appropriate tech
+  levels) and spare parts.
+gear.engineering-toolkit.name: Engineering Toolkit
+gear.engineering-toolkit.description: Required for performing repairs and installing new equipment.
+  This kit contains diagnostic sensors, hand tools, computer analysis programs (at appropriate tech
+  levels) and spare parts.
+gear.scientific-toolkit.name: Scientific Toolkit
+gear.scientific-toolkit.description: Required for scientific testing and analysis. This kit contains
+  diagnostic sensors, hand tools, computer analysis programs (at appropriate tech levels) and spare
+  parts.
+gear.surveying-toolkit.name: Surveying Toolkit
+gear.surveying-toolkit.description: Required for planetary surveys or mapping. This kit contains
+  diagnostic sensors, hand tools, computer analysis programs (at appropriate tech levels) and spare
+  parts.
+gear.computer-tl7.name: Computer (TL 7)
+gear.computer-tl8.name: Computer (TL 8)
+gear.computer-tl9.name: Computer (TL 9)
+gear.computer-tl10.name: Computer (TL 10)
+gear.computer-tl11.name: Computer (TL 11)
+gear.computer-tl12.name: Computer (TL 12)
+gear.computer-tl13.name: Computer (TL 13)
+gear.computer-tl14.name: Computer (TL 14)
+gear.computer-terminal.name: Computer Terminal
+gear.computer-terminal.description: This is a ‘dumb terminal’, with only limited processing power.
+  It serves as an interface to a more powerful computer such as a ship’s computer or planetary
+  network. Terminals range in size depending on their control method – a holographic display
+  terminal can be much smaller than one with a physical keyboard and screen. A computer terminal has
+  Model 0, and costs Cr200.
+gear.data-display-recorder.name: Data Display/Recorder
+gear.data-display-recorder.description: This headpiece worn over one or both eyes provides a
+  continuous heads-up display for the user, allowing him to view computer data from any linked
+  system. Because of the transparent screen vision is not obscured while using a DD/R headset. DD/Rs
+  can display data from any system, not just computers – they can display vacc suit oxygen reserves,
+  grav belt status, neural activity scanner results and so forth. Cr5,000.
+gear.data-wafer.name: Data Wafer
+gear.data-wafer.description: The principle medium of information storage is the standard data wafer,
+  a rectangle of hardened plastic about the size of a credit card. A TL 10 data wafer is memory
+  diamond, with information encoded in structures of carbon atoms; more advanced wafers use more
+  exotic means of data storage. Cr5.
+gear.software-database.name: Database
+gear.software-database.description: A database is a large store of information on a topic that can
+  be searched with a Computer check or using an Agent.
+gear.software-interface-0.name: Interface/0
+gear.software-interface-0.description: Displays data. Using a computer without an interface is a Formidable (–6 DM) task.
+gear.software-security-0.name: Security/0
+gear.software-security-0.description: Security programs defend against intrusion. Rating 0 is Average (+0 DM).
+gear.software-security-1.name: Security/1
+gear.software-security-1.description: |-
+  Security programs defend against intrusion. Rating 0 is Average (+0 DM).
+
+  Difficult (–2 DM) difficulty
+gear.software-security-2.name: Security/2
+gear.software-security-2.description: |-
+  Security programs defend against intrusion. Rating 0 is Average (+0 DM).
+
+  Very Difficult (–4 DM) difficulty
+gear.software-security-3.name: Security/3
+gear.software-security-3.description: |-
+  Security programs defend against intrusion. Rating 0 is Average (+0 DM).
+
+  Formidable (–6 DM) difficulty
+gear.software-translator-0.name: Translator/0
+gear.software-translator-0.description: Translators are specialized Expert systems that only have
+  Language skills. Provides a near-real-time translation.
+gear.software-translator-1.name: Translator/1
+gear.software-translator-1.description: |-
+  Translators are specialized Expert systems that only have Language skills. Provides a near-real-time translation.
+
+  Works in real-time and has a much better understanding of the nuances of language.
+gear.software-intrusion-1.name: Intrusion/1
+gear.software-intrusion-1.description: Intrusion programs aid hacking attempts, giving a bonus equal
+  to their Rating. Intrusion software is often illegal.
+gear.software-intrusion-2.name: Intrusion/2
+gear.software-intrusion-2.description: Intrusion programs aid hacking attempts, giving a bonus equal
+  to their Rating. Intrusion software is often illegal.
+gear.software-intrusion-3.name: Intrusion/3
+gear.software-intrusion-3.description: Intrusion programs aid hacking attempts, giving a bonus equal
+  to their Rating. Intrusion software is often illegal.
+gear.software-intrusion-4.name: Intrusion/4
+gear.software-intrusion-4.description: Intrusion programs aid hacking attempts, giving a bonus equal
+  to their Rating. Intrusion software is often illegal.
+gear.software-intelligent-interface-1.name: Intelligent Interface/1
+gear.software-intelligent-interface-1.description: “Low autonomous” artificial intelligence allows
+  voice control and displays data intelligently. Required for using Expert programs.
+gear.software-intelligent-interface-2.name: Intelligent Interface/2
+gear.software-intelligent-interface-2.description: |-
+  “Low autonomous” artificial intelligence allows voice control and displays data intelligently. Required for using Expert programs.
+
+  “High autonomous” artificial intelligence allows a primitive artificial intelligence to self-initiate and learn on its own.
+gear.software-intelligent-interface-3.name: Intelligent Interface/3
+gear.software-intelligent-interface-3.description: |-
+  “Low autonomous” artificial intelligence allows voice control and displays data intelligently. Required for using Expert programs.
+
+  True artificial intelligence capable of independent creative thought.
+gear.software-expert-1.name: Expert/1
+gear.software-expert-1.description: Expert programs mimic skills. A character using an expert system
+  may make a skill check as if he had the skill at the program’s Rating -1. Only Intelligence and
+  Education-based checks can be attempted. If the character already has the skill at a higher level,
+  then an Expert program grants a +1 DM instead.
+gear.software-expert-2.name: Expert/2
+gear.software-expert-2.description: Expert programs mimic skills. A character using an expert system
+  may make a skill check as if he had the skill at the program’s Rating -1. Only Intelligence and
+  Education-based checks can be attempted. If the character already has the skill at a higher level,
+  then an Expert program grants a +1 DM instead.
+gear.software-expert-3.name: Expert/3
+gear.software-expert-3.description: Expert programs mimic skills. A character using an expert system
+  may make a skill check as if he had the skill at the program’s Rating -1. Only Intelligence and
+  Education-based checks can be attempted. If the character already has the skill at a higher level,
+  then an Expert program grants a +1 DM instead.
+gear.software-agent-0.name: Agent/0
+gear.software-agent-0.description: Agent programs have a Computer skill equal to their Rating, and
+  can carry out tasks assigned to them with a modicum of intelligence. For example, an agent program
+  might be commanded to hack into an enemy computer system and steal a particular data file. They
+  are effectively specialized combinations of Computer Expert and Intellect programs.
+gear.software-agent-1.name: Agent/1
+gear.software-agent-1.description: Agent programs have a Computer skill equal to their Rating, and
+  can carry out tasks assigned to them with a modicum of intelligence. For example, an agent program
+  might be commanded to hack into an enemy computer system and steal a particular data file. They
+  are effectively specialized combinations of Computer Expert and Intellect programs.
+gear.software-agent-2.name: Agent/2
+gear.software-agent-2.description: Agent programs have a Computer skill equal to their Rating, and
+  can carry out tasks assigned to them with a modicum of intelligence. For example, an agent program
+  might be commanded to hack into an enemy computer system and steal a particular data file. They
+  are effectively specialized combinations of Computer Expert and Intellect programs.
+gear.software-agent-3.name: Agent/3
+gear.software-agent-3.description: Agent programs have a Computer skill equal to their Rating, and
+  can carry out tasks assigned to them with a modicum of intelligence. For example, an agent program
+  might be commanded to hack into an enemy computer system and steal a particular data file. They
+  are effectively specialized combinations of Computer Expert and Intellect programs.
+gear.software-intellect-1.name: Intellect/1
+gear.software-intellect-1.description: Intellects are improved agents, who can use Expert systems.
+  For example, a robot doctor might be running Intellect/1 and Expert Medic/3, giving it a Medic
+  skill of 2. An Intellect program can use a number of skills simultaneously equal to its Rating.
+gear.software-intellect-2.name: Intellect/2
+gear.software-intellect-2.description: Intellects are improved agents, who can use Expert systems.
+  For example, a robot doctor might be running Intellect/1 and Expert Medic/3, giving it a Medic
+  skill of 2. An Intellect program can use a number of skills simultaneously equal to its Rating.
+gear.software-intellect-3.name: Intellect/3
+gear.software-intellect-3.description: Intellects are improved agents, who can use Expert systems.
+  For example, a robot doctor might be running Intellect/1 and Expert Medic/3, giving it a Medic
+  skill of 2. An Intellect program can use a number of skills simultaneously equal to its Rating.
+gear.plastic.name: Plastic
+gear.plastic.description: This generic, multi-purpose plastic explosive is a favorite of military
+  units, terrorists, demolition teams and adventurers across known space.
+gear.pocket-nuke.name: Pocket Nuke
+gear.pocket-nuke.description: Hideously illegal on many worlds, the pocket nuke is actually the size
+  of a briefcase and so is too large to fit into a grenade launcher.
+gear.tdx.name: TDX
+gear.tdx.description: An advanced gravity-polarized explosive, TDX explodes only along the horizontal axis.
+gear.ammunition-bow.name: Bow Ammunition
+gear.ammunition-crossbow.name: Crossbow Ammunition
+gear.ammunition-revolver.name: Revolver Ammunition
+gear.ammunition-auto-pistol.name: Auto Pistol Ammunition
+gear.ammunition-body-pistol.name: Body Pistol Ammunition
+gear.ammunition-snub-pistol.name: Snub Pistol Ammunition
+gear.ammunition-shotgun.name: Shotgun Ammunition
+gear.ammunition-rifle.name: Rifle Ammunition
+gear.ammunition-carbine.name: Carbine Ammunition
+gear.ammunition-auto-rifle.name: Auto Rifle Ammunition
+gear.ammunition-assault-rifle.name: Assault Rifle Ammunition
+gear.ammunition-accelerator-rifle.name: Accelerator Rifle Ammunition
+gear.ammunition-advanced-combat-rifle.name: Advanced Combat Rifle Ammunition
+gear.ammunition-gauss-rifle.name: Gauss Rifle Ammunition
+gear.ammunition-submachinegun.name: Submachinegun Ammunition
+gear.ammunition-laser-pistol.name: Laser Pistol Ammunition
+gear.ammunition-laser-carbine.name: Laser Carbine Ammunition
+gear.ammunition-laser-rifle.name: Laser Rifle Ammunition
+gear.ammunition-grenade-launcher.name: Grenade Launcher Ammunition
+gear.ammunition-rocket-launcher.name: Rocket Launcher Ammunition
+gear.ammunition-ram-grenade-launcher.name: RAM Grenade Launcher Ammunition
+gear.ammunition-pgmp.name: PGMP Ammunition
+gear.ammunition-fgmp.name: FGMP Ammunition
+gear.accessory-shoulder-stocks.name: Shoulder Stocks
+gear.accessory-shoulder-stocks.description: It is possible to produce a shoulder stock which may be
+  attached temporarily to a pistol or revolver, resulting in a crude carbine arrangement and some
+  greater accuracy at longer ranges. When firing a pistol or revolver equipped with such a stock,
+  treat the weapon as ranged (shotgun). The overall length of the pistol is increased by the length
+  of the stock, and the pistol cannot be holstered. Attaching the stock (or detaching it) requires
+  five combat rounds.
+gear.accessory-folding-stocks.name: Folding Stocks
+gear.accessory-folding-stocks.description: Carbines, rifles, and shotguns can be equipped with
+  folding stocks which make it possible to reduce the overall length of the weapon by 300mm.
+gear.accessory-telescopic-sights.name: Telescopic Sights
+gear.accessory-telescopic-sights.description: High-quality telescopic sights for attachment to
+  weapons, for increasing their accuracy, especially at longer ranges. A weapon equipped with such
+  sights gains an extra +1 DM bonus to any attack that has been aimed. Telescopic sights are
+  delicate, however, and may be jarred out of alignment by any violent action (such as being left
+  untended in a moving truck, a close explosion, or being dropped) on an 8+ on 2D6. When the sights
+  go out of adjustment, the firer will always miss.
+gear.accessory-grenade-launcher.name: Grenade Launcher
+gear.accessory-grenade-launcher.description: An underslung RAM grenade launcher can be added to any
+  rifle. This grenade launcher has a magazine of one grenade, cannot fire on automatic and takes
+  four minor actions to reload.
+gear.accessory-laser-sights.name: Laser Sights
+gear.accessory-laser-sights.description: Integrated optics and laser sights give an extra +1 DM
+  bonus to any attack that has been aimed. At TL 10, x-ray lasers and improved display technology
+  removes the tell-tale ‘red dot’ of a vislight laser. Cr200.
+gear.accessory-silencer.name: Silencer
+gear.accessory-silencer.description: A silencer can be added to any slug thrower with ROF 4 or less,
+  masking the sound produced by firing. (–4 DM to detect.)
+gear.accessory-gyrostabilizer.name: Gyrostabilizer
+gear.accessory-gyrostabilizer.description: Stabilizers can be added to any weapon with recoil,
+  reducing the recoil penalty by one point (to DM-1).
+gear.accessory-laser-telescopic-sights.name: Laser Telescopic Sights
+gear.accessory-laser-telescopic-sights.description: Electronic sights combining the capabilities of
+  both electronic and telescopic sights. They are still rather fragile.
+gear.accessory-secure-weapon.name: Secure Weapon
+gear.accessory-secure-weapon.description: A secure weapon requires authentication in some fashion
+  (scanning the user’s DNA or iris patterns, entering a password, transmission of an unlocking code
+  from a comm) before it can be fired.
+gear.accessory-intelligent-weapon.name: Intelligent Weapon
+gear.accessory-intelligent-weapon.description: This adds a Model/ 0 computer to any weapon. The TL
+  13 upgrade adds Model /1 to any weapon, for Cr5,000.

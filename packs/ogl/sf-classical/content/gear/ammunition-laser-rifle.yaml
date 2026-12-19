@@ -1,0 +1,9 @@
+id: gear.ammunition-laser-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.laser-rifle
+  rounds: '100'
+  cost: 300
+  weight: 4
+  technologyLevel: 9

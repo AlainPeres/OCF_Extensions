@@ -1,0 +1,9 @@
+id: gear.ammunition-ram-grenade-launcher
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.ram-grenade-launcher
+  rounds: '6'
+  cost: 180
+  weight: 0.5
+  technologyLevel: 8

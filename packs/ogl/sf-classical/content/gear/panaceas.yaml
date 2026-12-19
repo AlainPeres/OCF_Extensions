@@ -1,0 +1,6 @@
+id: gear.panaceas
+type: gear
+fields:
+  category: drug
+  cost: 200
+  technologyLevel: 8

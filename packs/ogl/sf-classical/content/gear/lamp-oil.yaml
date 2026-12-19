@@ -1,0 +1,6 @@
+id: gear.lamp-oil
+type: gear
+fields:
+  category: sensory-aid
+  cost: 2
+  technologyLevel: 2

@@ -1,0 +1,9 @@
+id: gear.ammunition-accelerator-rifle
+type: gear
+fields:
+  category: ammunition
+  weapon: weapons.accelerator-rifle
+  rounds: '15'
+  cost: 25
+  weight: 0.5
+  technologyLevel: 9

@@ -1,0 +1,7 @@
+id: gear.software-intrusion-3
+type: gear
+fields:
+  category: software
+  rating: 3
+  cost: 100000
+  technologyLevel: 13

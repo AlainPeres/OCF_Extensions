@@ -1,0 +1,7 @@
+id: gear.basic-life-support-supplies
+type: gear
+fields:
+  category: shelter
+  cost: 100
+  weight: 2
+  technologyLevel: 7

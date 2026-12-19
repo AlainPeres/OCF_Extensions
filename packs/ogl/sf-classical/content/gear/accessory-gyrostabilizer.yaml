@@ -1,0 +1,6 @@
+id: gear.accessory-gyrostabilizer
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 300
+  technologyLevel: 9

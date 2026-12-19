@@ -1,0 +1,7 @@
+id: gear.long-range-communicator
+type: gear
+fields:
+  category: communicator
+  cost: 500
+  weight: 15
+  technologyLevel: 6

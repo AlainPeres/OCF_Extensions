@@ -1,0 +1,7 @@
+id: gear.densitometer
+type: gear
+fields:
+  category: personal-device
+  cost: 20000
+  weight: 5
+  technologyLevel: 14

@@ -9,4 +9,5 @@ fields:
   recoil: false
   damageType: E
   cost: 3500
+  weight: 6
   technologyLevel: 9

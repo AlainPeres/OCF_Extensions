@@ -7,4 +7,5 @@ fields:
   rateOfFire: '1'
   recoil: true
   cost: 400
+  weight: 6
   technologyLevel: 7

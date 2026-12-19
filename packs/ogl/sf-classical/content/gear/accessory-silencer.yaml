@@ -1,0 +1,6 @@
+id: gear.accessory-silencer
+type: gear
+fields:
+  category: weapon-accessory
+  cost: 250
+  technologyLevel: 8

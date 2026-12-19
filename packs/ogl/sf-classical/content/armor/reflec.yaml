@@ -4,4 +4,5 @@ fields:
   protection: 0
   protectionLaser: 14
   cost: 1500
+  weight: 1
   technologyLevel: 10

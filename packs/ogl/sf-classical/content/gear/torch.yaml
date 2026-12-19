@@ -1,0 +1,7 @@
+id: gear.torch
+type: gear
+fields:
+  category: sensory-aid
+  cost: 1
+  weight: 0.25
+  technologyLevel: 1

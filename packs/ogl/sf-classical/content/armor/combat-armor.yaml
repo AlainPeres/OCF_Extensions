@@ -4,4 +4,5 @@ fields:
   protection: 11
   skill: skills.zero-g
   cost: 20000
+  weight: 18
   technologyLevel: 11
