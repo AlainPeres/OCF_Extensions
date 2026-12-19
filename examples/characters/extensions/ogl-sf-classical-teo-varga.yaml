@@ -1,0 +1,98 @@
+specVersion: 0.4.0
+id: ogl-sf-classical-teo-varga
+packs:
+  - id: ogl-sf-classical
+    version: 0.1.0
+features:
+  - id: species
+    item: ogl-sf-classical:species.human
+  - id: skills-ocean-ships-1
+    item: ogl-sf-classical:skills.ocean-ships
+    state:
+      level: 0
+  - id: skills-piercing-weapons-1
+    item: ogl-sf-classical:skills.piercing-weapons
+    state:
+      level: 1
+  - id: skills-engineering-1
+    item: ogl-sf-classical:skills.engineering
+    state:
+      level: 0
+  - id: careers-belter-1
+    item: ogl-sf-classical:careers.belter
+    state:
+      rank: 0
+      terms: 1
+      benefitTerms: 0
+  - id: skills-comms-1
+    item: ogl-sf-classical:skills.comms
+    state:
+      level: 0
+  - id: skills-demolitions-1
+    item: ogl-sf-classical:skills.demolitions
+    state:
+      level: 0
+  - id: skills-energy-rifle-1
+    item: ogl-sf-classical:skills.energy-rifle
+    state:
+      level: 0
+  - id: skills-bay-weapons-1
+    item: ogl-sf-classical:skills.bay-weapons
+    state:
+      level: 0
+  - id: skills-prospecting-1
+    item: ogl-sf-classical:skills.prospecting
+    state:
+      level: 0
+  - id: skills-piloting-1
+    item: ogl-sf-classical:skills.piloting
+    state:
+      level: 0
+  - id: skills-zero-g-1
+    item: ogl-sf-classical:skills.zero-g
+    state:
+      level: 1
+  - id: careers-agent-1
+    item: ogl-sf-classical:careers.agent
+    state:
+      rank: 2
+      terms: 3
+      benefitTerms: 2
+  - id: skills-bribery-1
+    item: ogl-sf-classical:skills.bribery
+    state:
+      level: 0
+  - id: skills-streetwise-1
+    item: ogl-sf-classical:skills.streetwise
+    state:
+      level: 1
+  - id: skills-advocate-1
+    item: ogl-sf-classical:skills.advocate
+    state:
+      level: 1
+  - id: skills-leadership-1
+    item: ogl-sf-classical:skills.leadership
+    state:
+      level: 1
+  - id: skills-medicine-1
+    item: ogl-sf-classical:skills.medicine
+    state:
+      level: 1
+values:
+  ogl-sf-classical:characteristics.str.base: 6
+  ogl-sf-classical:characteristics.dex.base: 7
+  ogl-sf-classical:characteristics.end.base: 9
+  ogl-sf-classical:characteristics.int.base: 6
+  ogl-sf-classical:characteristics.edu.base: 8
+  ogl-sf-classical:characteristics.soc.base: 9
+  ogl-sf-classical:char.age: 30
+  ogl-sf-classical:char.history:
+    - 1:mishap-3
+    - 4:mishap-3
+  ogl-sf-classical:money.debt: 20000
+  ogl-sf-classical:char.terms: 4
+  ogl-sf-classical:money.cash: 10000
+  ogl-sf-classical:benefits.cashRolls: 1
+  ogl-sf-classical:benefits.weapons: 1
+  ogl-sf-classical:identity.name: Teo Varga
+  ogl-sf-classical:identity.gender: Male
