@@ -49,6 +49,9 @@ and Material Benefits; the Drifter and the Draft's six careers among them.
 The sheet `scripts/extensions/ogl-sf-classical/classical.ts` (port 5185) creates and plays its
 characters in the browser.
 
-Not yet modelled: connections; the
+Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet: the SRD has no
+rule for them.
+
+Not yet modelled: the
 alien traits' other effects, maturity and
 aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.

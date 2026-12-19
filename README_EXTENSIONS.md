@@ -3265,7 +3265,9 @@ after changing the sources.
   world rules (size, atmosphere, hydrographics, population with its DMs, starport, government,
   law level, technology level with its DMs and minimums); a homeworld has people, so a population
   of 0 is read as 1. A background pick offers a homeworld skill only if neither it nor one of its
-  specializations is held; once none is left, the education list;
+  specializations is held; once none is left, the education list. Connections: the SRD has no
+  rule for them, so the pack keeps the table's own as four free-text lists (contacts, allies,
+  enemies, rivals), with no rule reading them;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3309,16 +3311,18 @@ and saves to `extensions/`.
   their DMs, the careers with their terms and rank titles, the skills, alien traits, cash and
   debt, the equipment and the history (mishaps, injuries, crises in words). The identity (name,
   gender, homeworld's name), the homeworld (its UWP, law and trade codes, and its profile as
-  inputs, for "The profile on the sheet") and the YAML.
+  inputs, for "The profile on the sheet"), the connections (each list's entries, one added by its
+  field or removed by its ×) and the YAML.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus);
   a skill clicked rolls a skill check (characteristic, difficulty, an Expert program held, bonus),
   any other skill from the list. Damage (its Effect, a laser) and healing, the drug wearing off,
   sleep; the initiative and its roll, aiming, and the attack with all its parameters and the
   pack's situational modifiers. The equipment: quantity, worn or ready, a drug taken, an accessory
-  fitted to a weapon, an item removed; a weapon, armor or piece of gear added, bought from the cash
-  or not. Psionics once the Psi is tested: a talent used, learned, the Psi recovered. The careers,
-  the cash, debt and age, the identity and the homeworld's UWP, law and trade codes, any other action the pack offers as a form, and the last
-  result with its rolls and what it changed.
+  fitted to a weapon, an item removed; a weapon, armor or piece of gear added, bought from the
+  cash or not. Psionics once the Psi is tested: a talent used, learned, the Psi recovered. The
+  careers, the cash, debt and age, the identity, the homeworld's UWP, law and trade codes, the
+  connections, any other action the pack offers as a form, and the last result with its rolls and
+  what it changed.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
@@ -3328,7 +3332,7 @@ background pick offers.
 
 ### Not yet modelled
 
-Connections; the other items' effects (narrative, in their text: panaceas, the telescopic
+The other items' effects (narrative, in their text: panaceas, the telescopic
 sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, the Intelligent
 Interface an Expert program needs); the alien traits' other effects and
 the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
