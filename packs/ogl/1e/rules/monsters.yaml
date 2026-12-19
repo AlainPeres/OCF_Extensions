@@ -191,6 +191,12 @@ fields:
   creature.heroicLevels: { type: integer, formula: 0 }
   # Class levels added in the class the creature casts as: they stack with its spells (caster
   # level, a known spell's uses a day by the class's table).
+  # Incorporeal: its subtype, or a ghost (take-damage halves or ignores corporeal damage).
+  creature.incorporeal:
+    type: boolean
+    formula: >-
+      creature.acquired == 'ghost'
+        || (creature.item != '' && 'incorporeal' in itemField(creature.item, 'subtypes'))
   creature.castsAsAdded: { type: integer, formula: 0 }
   # A creature casting known spells: its uses a day of each spell level, with the class levels
   # added in the class it casts as (the class's table at its new caster level, less at its old).
@@ -807,12 +813,20 @@ actions:
                 : flags.d == 6 ? 1d6 : flags.d == 8 ? 1d8 : flags.d == 10 ? 1d10 : 1d12,
                 flags.n)
           - { value: flags.bonus, when: flags.bonus != 0 }
+      # Frightful presence: its effect (frightened or shaken) lasts 5d6 rounds, on foes with fewer
+      # Hit Dice than the creature (maxHd: the most they may have).
+      - id: duration
+        kind: roll
+        when: "flags.kind == 'frightful-presence'"
+        parts: [{ dice: 5d6 }]
       - id: result
         kind: outcome
         result: "'used'"
         data:
           kind: flags.kind
           total: 'has(steps.roll) ? steps.roll.total : flags.n'
+          rounds: 'has(steps.duration) ? steps.duration.total : 0'
+          maxHd: "flags.kind == 'frightful-presence' ? level.total - 1 : 0"
           dc: "item.abilitySaves[params.which] == 'none' ? 0 : flags.dc"
           save: item.abilitySaves[params.which]
           energy: item.abilityEnergies[params.which]

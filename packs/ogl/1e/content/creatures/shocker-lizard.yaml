@@ -70,7 +70,7 @@ fields:
   abilityEnergies:
     - none
   abilityNotes:
-    - '2d6+15 damage Environment: cold aquatic or underground Organization: solitary or tide (2-6'
+    - 2d6+15 damage, AC 17, 11 hp
 effects:
   - target: skills.climb.bonus
     op: add

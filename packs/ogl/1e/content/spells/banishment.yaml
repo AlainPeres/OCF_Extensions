@@ -1,0 +1,8 @@
+id: spells.banishment
+type: spell
+tags:
+  - abjuration
+fields:
+  school: abjuration
+  levelCleric: 6
+  levelWizard: 7

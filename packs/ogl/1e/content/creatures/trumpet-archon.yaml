@@ -136,7 +136,7 @@ fields:
     - shield of faith
   spellIds:
     - spells.cure-serious-wounds-mass
-    - ''
+    - spells.banishment
     - spells.heal
     - spells.dispel-evil
     - spells.cure-light-wounds-mass

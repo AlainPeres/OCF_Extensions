@@ -300,6 +300,7 @@ display:
     living.lifestyle: { groups: [equipment] }
     env.buried: { groups: [conditions] }
     companion.animal: { groups: [companion] }
+    companion.regarding: { groups: [companion] }
     companion.fromDomain: { hidden: true }
     companion.index: { hidden: true }
     companion.level: { groups: [companion] }
@@ -358,6 +359,7 @@ display:
     creature.heroicLevels: { hidden: true }
     creature.crFromClass: { hidden: true }
     creature.castsAsAdded: { groups: [identity] }
+    creature.incorporeal: { groups: [identity] }
     'creature.spellsADay{spellLevel}': { hidden: true }
     'creature.classAdjust.{ability}': { groups: [identity] }
     creature.crTextIndex: { hidden: true }
@@ -447,6 +449,7 @@ display:
     hp.base: { groups: [health] }
     'abilities.{ability}.base': { groups: [abilities] }
     familiar.kind: { groups: [class-features] }
+    familiar.near: { groups: [class-features] }
     wizard.school: { groups: [magic] }
     wizard.opposition: { groups: [magic] }
     'abilities.{ability}.size': { groups: [abilities] }

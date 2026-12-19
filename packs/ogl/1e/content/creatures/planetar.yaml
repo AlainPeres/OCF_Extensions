@@ -210,7 +210,7 @@ fields:
     - spells.fire-storm
     - spells.holy-word
     - spells.regenerate
-    - ''
+    - spells.banishment
     - spells.dispel-magic-greater
     - spells.heal
     - spells.cure-moderate-wounds-mass

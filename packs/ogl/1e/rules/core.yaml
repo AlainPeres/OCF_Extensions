@@ -143,6 +143,7 @@ fields:
     type: boolean
     formula: >-
       hp.nonlethal > max(0, hp.current) || abilities.knockedOut || (hp.current < 0 && state.stable)
+        || condition.unconscious
 
   # A feat at every odd level, plus the race's (human); an ability score increase every 4th level.
   feats.bonus: { type: integer, formula: 0 }

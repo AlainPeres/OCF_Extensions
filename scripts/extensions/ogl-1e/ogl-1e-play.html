@@ -292,6 +292,11 @@
           <div class="row">
             <input type="number" id="hAmount" value="1" min="0" />
             <label class="inline"><input type="checkbox" id="hNonlethal" /> nonlethal</label>
+            <select id="hSource" title="Its source, against an incorporeal creature">
+              <option value="mundane">mundane</option>
+              <option value="magic">magic</option>
+              <option value="incorporeal">force, incorporeal, ghost touch</option>
+            </select>
             <button id="btnDamage">Take damage</button>
             <button id="btnHeal">Heal</button>
             <button id="btnRest">Rest (8 hours)</button>
@@ -597,6 +602,12 @@
                 }</div>`
               : '') +
             line('Template', f['creature.templateNotes']?.value) +
+            line(
+              'Incorporeal',
+              String(f['creature.incorporeal']?.value) === 'true'
+                ? 'immune to mundane attacks, half damage from corporeal magic; its attacks are touch attacks'
+                : '',
+            ) +
             // A half-celestial's or half-fiend's spell-like abilities (its Hit Dice reached).
             (f['creature.templateSla']?.value
               ? `<div><span class="muted">Template spell-like</span> ${String(
@@ -1122,6 +1133,10 @@
           entitled || kind !== 'none'
             ? `<p><b>Animal companion</b> <select data-companion>${ANIMALS.map((a) => `<option ${a === kind ? 'selected' : ''}>${a}</option>`).join('')}</select>${
                 kind !== 'none'
+                  ? ` <label class="inline"><input type="checkbox" data-cregard ${rawIn('companion.regarding', false) === true ? 'checked' : ''}/> a check regarding it (link +4)</label>`
+                  : ''
+              }${
+                kind !== 'none'
                   ? ` <span class="muted">level ${esc(cv('level'))}${String(cv('advanced')) === 'true' ? ', advanced' : ''}</span></p><p>HD ${esc(cv('hd'))}, hp ${esc(cv('hp'))}, AC ${esc(cv('ac'))}, Fort +${esc(cv('fort'))}, Ref +${esc(cv('ref'))}, Will +${esc(cv('will'))}; melee +${esc(cv('attack'))} (${esc(cv('attacks'))}); CMD ${esc(cv('cmd'))}; speed ${esc(cv('speed'))}</p><p class="muted">Str ${esc(cv('str'))}, Dex ${esc(cv('dex'))}, Con ${esc(cv('con'))}, Int ${esc(cv('int'))}, Wis ${esc(cv('wis'))}, Cha ${esc(cv('cha'))}; skills ${esc(cv('skills'))}, feats ${esc(cv('feats'))}, bonus tricks ${esc(cv('tricks'))}, +1s to place ${esc(cv('increases'))}${[
                       'evasion',
                       'devotion',
@@ -1149,6 +1164,9 @@
           .querySelectorAll('[data-companion]')
           .forEach((sel) => (sel.onchange = () => setField('companion.animal', sel.value)));
         $('companion')
+          .querySelectorAll('[data-cregard]')
+          .forEach((c) => (c.onchange = () => setField('companion.regarding', c.checked)));
+        $('companion')
           .querySelectorAll('[data-cspecial]')
           .forEach(
             (b) => (b.onclick = () => run('companion-special', { kind: b.dataset.cspecial })),
@@ -1175,13 +1193,16 @@
             'beforeend',
             `<p><b>Familiar</b> <select data-familiar>${FAMILIARS.map((a) => `<option ${a === fam ? 'selected' : ''}>${a}</option>`).join('')}</select>${
               fam !== 'none'
-                ? ` <span class="muted">master level ${esc(fmv('level'))}</span></p><p>HD ${esc(fmv('hd'))}, hp ${esc(fmv('hp'))}, AC ${esc(fmv('ac'))}, Fort +${esc(fmv('fort'))}, Ref +${esc(fmv('ref'))}, Will +${esc(fmv('will'))}; attack +${esc(fmv('attack'))}; speed ${esc(fmv('speed'))}${Number(fmv('sr')) > 0 ? `; SR ${esc(fmv('sr'))}` : ''}</p><p class="muted">Str ${esc(fmv('str'))}, Dex ${esc(fmv('dex'))}, Con ${esc(fmv('con'))}, Int ${esc(fmv('int'))}, Wis ${esc(fmv('wis'))}, Cha ${esc(fmv('cha'))}; ${esc(fmv('specials'))}</p>`
+                ? ` <label class="inline"><input type="checkbox" data-famnear ${rawIn('familiar.near', false) === true ? 'checked' : ''}/> within arm's reach (Alertness)</label> <span class="muted">master level ${esc(fmv('level'))}</span></p><p>HD ${esc(fmv('hd'))}, hp ${esc(fmv('hp'))}, AC ${esc(fmv('ac'))}, Fort +${esc(fmv('fort'))}, Ref +${esc(fmv('ref'))}, Will +${esc(fmv('will'))}; attack +${esc(fmv('attack'))}; speed ${esc(fmv('speed'))}${Number(fmv('sr')) > 0 ? `; SR ${esc(fmv('sr'))}` : ''}</p><p class="muted">Str ${esc(fmv('str'))}, Dex ${esc(fmv('dex'))}, Con ${esc(fmv('con'))}, Int ${esc(fmv('int'))}, Wis ${esc(fmv('wis'))}, Cha ${esc(fmv('cha'))}; ${esc(fmv('specials'))}</p>`
                 : '</p>'
             }`,
           );
           $('companion')
             .querySelector('[data-familiar]')
             .addEventListener('change', (e) => setField('familiar.kind', e.target.value));
+          $('companion')
+            .querySelectorAll('[data-famnear]')
+            .forEach((c) => (c.onchange = () => setField('familiar.near', c.checked)));
         }
         // Its picks: feats (a list), ranks by skill, tricks.
         const craw = (k) => v.character.values?.[`ogl-1e:companion.${k}`];
@@ -1785,6 +1806,7 @@
         'shaken',
         'sickened',
         'stunned',
+        'unconscious',
       ];
       const cap = (s) => (s === 'flatfooted' ? 'Flat-footed' : s[0].toUpperCase() + s.slice(1));
       function renderEffects(v, f) {
@@ -2092,7 +2114,11 @@
         });
       $('btnInit').onclick = () => run('initiative');
       $('btnDamage').onclick = () =>
-        run('take-damage', { amount: num('hAmount') ?? 0, nonlethal: $('hNonlethal').checked });
+        run('take-damage', {
+          amount: num('hAmount') ?? 0,
+          nonlethal: $('hNonlethal').checked,
+          source: $('hSource').value,
+        });
       $('btnHeal').onclick = () => run('heal', { amount: num('hAmount') ?? 0 });
       $('btnRest').onclick = () => run('rest');
       $('btnLevel').onclick = () => run('level-up');

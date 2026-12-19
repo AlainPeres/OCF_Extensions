@@ -70,8 +70,7 @@ fields:
   abilityEnergies:
     - none
   abilityNotes:
-    - '2d8+11 Special qualities: powerful bite Environment: warm plains Organization: solitary,
-      pair, or herd (3-12'
+    - 2d8+11, AC 17, hp 15
 effects:
   - target: skills.perception.bonus
     op: add

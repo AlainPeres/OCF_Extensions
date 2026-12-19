@@ -288,6 +288,9 @@ actions:
             : steps.attack.band
         data:
           total: steps.attack.total
+          # An incorporeal attacker's attacks ignore armor, natural armor and shields: the target's
+          # touch AC.
+          vsTouch: creature.incorporeal
 
   # A combat maneuver (bull rush, disarm, grapple, trip…) against the target's CMD.
   - id: combat-maneuver
@@ -357,8 +360,19 @@ actions:
       energy: { type: enum, values: [none, acid, cold, electricity, fire, sonic], default: none }
       # Something that bypasses the damage reduction (its material, magic, alignment).
       bypassDr: { type: boolean, default: false }
+      # Its source, against an incorporeal creature (immune to mundane attacks, half damage from
+      # a corporeal magic one; full from a force effect, an incorporeal attacker, ghost touch).
+      source: { type: enum, values: [mundane, magic, incorporeal], default: mundane }
     results: [damaged, resisted]
     steps:
+      - id: incorporeal
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              amount: >-
+                !creature.incorporeal || params.source == 'incorporeal' ? params.amount
+                  : params.source == 'magic' ? floor(params.amount / 2) : 0
       - id: reduce
         kind: branch
         cases:
@@ -368,12 +382,12 @@ actions:
               after: >-
                 fieldOf('immune.{energy}', params.energy) ? 0
                   : max(0, (fieldOf('vulnerable.{energy}', params.energy)
-                    ? floor(params.amount * 3 / 2) : params.amount)
+                    ? floor(flags.amount * 3 / 2) : flags.amount)
                     - fieldOf('resist.{energy}', params.energy))
           - when: true
             flags:
-              immune: false
-              after: 'params.bypassDr ? params.amount : max(0, params.amount - dr.value)'
+              immune: creature.incorporeal && flags.amount == 0 && params.amount > 0
+              after: 'params.bypassDr ? flags.amount : max(0, flags.amount - dr.value)'
       - id: temporary
         kind: branch
         cases:

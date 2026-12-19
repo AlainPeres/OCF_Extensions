@@ -86,8 +86,7 @@ fields:
     - none
   abilityNotes:
     - 3d6+18
-    - '4d8+18 bludgeoning damage Environment: any ocean Organization: solitary Shadow Treasure: none
-      Capsize (Ex'
+    - 4d8+18 bludgeoning damage, AC 18, hp 18
 effects:
   - target: ac.armor
     op: add

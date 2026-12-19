@@ -212,6 +212,26 @@ const rolesOf = (name) => {
 };
 
 let total = 0;
+// Swallow whole: the description cut its parenthesis at the line's end (its AC and hit points
+// lost); the bestiary's text gives them back, the occurrence nearest the creature's "Name CR".
+const SOURCE = readFileSync(
+  'scripts/extensions/ogl-1e/sources/supplements/bestiary/03_2_Monsters_A_Z.md',
+  'utf8',
+)
+  .replace(/<br>/g, ' ')
+  .split('\n');
+const SWALLOWS = SOURCE.flatMap((l, i) =>
+  [...l.matchAll(/swallow whole \(([^)]*)\)/gi)].map((m) => ({
+    i,
+    inner: m[1].replace(/\s+/g, ' ').trim(),
+  })),
+);
+const swallowOf = (name, prefix) => {
+  const found = SWALLOWS.filter((s) => s.inner.startsWith(prefix));
+  if (found.length <= 1) return found[0];
+  const at = SOURCE.findIndex((l) => l.includes(`${name} CR`));
+  return found.toSorted((a, b) => Math.abs(a.i - at) - Math.abs(b.i - at))[0];
+};
 let withAny = 0;
 let slas = 0;
 let withSla = 0;
@@ -225,7 +245,10 @@ for (const file of readdirSync(`${PACK}/content/creatures`)) {
   const found = [];
   for (const [kind, re, save] of KINDS) {
     const m = re.exec(text);
-    if (m) found.push(read(kind, m[1], save));
+    if (!m) continue;
+    const cut = kind === 'swallow-whole' ? /swallow whole \(([^\n)]*)/i.exec(text)[1].trim() : '';
+    const whole = cut && swallowOf(texts[`${item.id}.name`] ?? '', cut);
+    found.push(read(kind, whole ? whole.inner : m[1], save));
   }
   const fast = /\bfast healing (\d+)/i.exec(text);
   const regen = /\bregeneration (\d+)/i.exec(text);

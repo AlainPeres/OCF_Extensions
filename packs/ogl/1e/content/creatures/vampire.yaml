@@ -114,7 +114,7 @@ fields:
     - spells.burning-hands
     - spells.chill-touch
     - spells.disguise-self
-    - ''
+    - spells.expeditious-retreat
     - spells.mage-armor
     - spells.magic-missile
     - spells.acid-splash

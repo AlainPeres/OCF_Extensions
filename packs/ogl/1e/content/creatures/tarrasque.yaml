@@ -96,8 +96,7 @@ fields:
     - none
   abilityNotes:
     - 300 ft., DC 27
-    - '6d6+22 plus 6d6 acid Special qualities: carapace, powerful leaper Environment: any
-      Organization: solitary Treasure: none'
+    - 6d6+22 plus 6d6 acid, AC 27, hp 52
 effects:
   - target: skills.perception.bonus
     op: add

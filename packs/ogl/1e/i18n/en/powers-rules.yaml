@@ -55,6 +55,7 @@ types.power.state.energyPick.values.sonic.name: 'Sonic'
 # The animal companion (rules/companions.yaml).
 groups.companion.label: 'Animal companion'
 fields.companion.animal.name: 'Animal companion'
+fields.companion.regarding.name: 'A check regarding the companion (link: +4)'
 fields.companion.animal.values.ape.name: 'Ape'
 fields.companion.animal.values.badger.name: 'Badger (wolverine)'
 fields.companion.animal.values.bear.name: 'Bear'

@@ -3599,11 +3599,12 @@ spells.baleful-polymorph.description: |-
   Any polymorph effects on the target are automatically dispelled when a target fails to resist the effects of baleful polymorph , and as long as baleful polymorph remains in effect, the target cannot use other polymorph spells or effects to assume a new form. Incorporeal or gaseous creatures are immune to baleful polymorph , and a creature with the shapechanger subtype can revert to its natural form as a standard action.
 spells.bane.name: Bane
 spells.bane.description: |-
-  **School** enchantment (compulsion) [fear, mind-affecting]; **Level** cleric 1; **Casting time** 1 standard action; **Components** V, S, DF; **Range** 50 ft.; **Targets** one or more extraplanar creatures, no two of which can be more than 30 ft. apart; **Area** 50-ft.-radius burst, centered on you; **Duration** 1 min./level; **Saving throw** Will negates; **Spell resistance** yes
+  **School** enchantment (compulsion) [fear, mind-affecting]; **Level** cleric 1; **Casting time** 1 standard action; **Components** V, S, DF; **Range** 50 ft.; **Area** 50-ft.-radius burst, centered on you; **Duration** 1 min./level; **Saving throw** Will negates; **Spell resistance** yes
 
   Bane fills your enemies with fear and doubt. Each affected creature takes a –1 penalty on attack rolls and a –1 penalty on saving throws against fear effects. Bane counters and dispels bless .
-
-  Banishment
+spells.banishment.name: Banishment
+spells.banishment.description: |-
+  **School** abjuration; **Level** cleric 6, sorcerer/wizard 7; **Casting time** 1 standard action; **Components** V, S, F (see text); **Range** close (25 ft. + 5 ft./2 levels); **Targets** one or more extraplanar creatures, no two of which can be more than 30 ft. apart; **Duration** instantaneous; **Saving throw** Will negates; **Spell resistance** yes
 
   A banishment spell is a more powerful version of the dismissal spell. It enables you to force extraplanar creatures out of your home plane. As many as 2 Hit Dice of creatures per caster level can be banished.
 
@@ -5041,11 +5042,14 @@ spells.ethereal-jaunt.description: |-
   If you end the spell and become material while inside a material object (such as a solid wall), you are shunted off to the nearest open space and take 1d6 points of damage per 5 feet that you so travel.
 spells.etherealness.name: Etherealness
 spells.etherealness.description: |-
-  **School** transmutation; **Level** cleric 9, sorcerer/wizard 9; **Range** touch; see text; **Target** you; **Targets** you and one other touched creature per three levels; **Duration** 1 min./level (D); **Spell resistance** yes
+  **School** transmutation; **Level** cleric 9, sorcerer/wizard 9; **Range** touch; see text; **Targets** you and one other touched creature per three levels; **Duration** 1 min./level (D); **Spell resistance** yes
 
   This spell functions like ethereal jaunt, except that you and other willing creatures joined by linked hands (along with their equipment) become ethereal. Besides yourself, you can bring one creature per three caster levels to the Ethereal Plane. Once ethereal, the subjects need not stay together.
 
   When the spell expires, all affected creatures on the Ethereal Plane return to material existence.
+spells.expeditious-retreat.name: Expeditious Retreat
+spells.expeditious-retreat.description: |-
+  **School** transmutation; **Level** bard 1, sorcerer/wizard 1; **Casting time** 1 standard action; **Components** V, S; **Range** personal; **Target** you; **Duration** 1 min./level (D)
 
   This spell increases your base land speed by 30 feet. This adjustment is treated as an enhancement bonus. There is no effect on other modes of movement, such as burrow, climb, fly, or swim. As with any effect that increases your speed, this spell affects your jumping distance (see the Acrobatics skill).
 spells.explosive-runes.name: Explosive Runes
@@ -5059,7 +5063,7 @@ spells.explosive-runes.description: |-
   Magic traps such as explosive runes are hard to detect and disable. A character with the trapfinding class feature (only) can use Disable Device to thwart explosive runes . The DC to find magic traps using Perception and to disable them is 25 + spell level, or 28 for explosive runes .
 spells.eyebite.name: Eyebite
 spells.eyebite.description: |-
-  **School** necromancy; **Level** bard 1, sorcerer/wizard 1; **Casting time** 1 standard action; **Components** V, S; **Range** close (25 ft. + 5 ft./2 levels); **Target** one living creature; **Duration** 1 round/level; **Saving throw** : Fortitude negates; **Spell resistance** : yes
+  **School** necromancy; **Level** bard 6, sorcerer/wizard 6; **Casting time** 1 standard action; **Components** V, S; **Range** close (25 ft. + 5 ft./2 levels); **Target** one living creature; **Duration** 1 round/level; **Saving throw** : Fortitude negates; **Spell resistance** : yes
 
   Each round, you can target a single living creature, striking it with waves of power. Depending on the target's HD, this attack has as many as three effects.
 

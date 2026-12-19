@@ -68,8 +68,7 @@ fields:
   abilityEnergies:
     - none
   abilityNotes:
-    - '1d4 bludgeoning damage Environment: temperate or warm marshes and aquatic Organization:
-      solitary, pair, or army (3-8'
+    - 1d4 bludgeoning damage, AC 10, 1 hp
 effects:
   - target: skills.acrobatics.bonus
     op: add

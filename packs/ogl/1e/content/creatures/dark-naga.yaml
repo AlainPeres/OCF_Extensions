@@ -100,7 +100,7 @@ fields:
     - spells.cat-s-grace
     - spells.invisibility
     - spells.scorching-ray
-    - ''
+    - spells.expeditious-retreat
     - spells.magic-missile
     - spells.ray-of-enfeeblement
     - spells.shield

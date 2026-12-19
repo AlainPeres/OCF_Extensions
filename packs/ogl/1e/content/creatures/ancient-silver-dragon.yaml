@@ -155,7 +155,7 @@ fields:
   spellIds:
     - spells.holy-word
     - spells.repulsion
-    - ''
+    - spells.banishment
     - spells.dispel-magic-greater
     - spells.heal
     - spells.break-enchantment

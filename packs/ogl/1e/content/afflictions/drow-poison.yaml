@@ -9,3 +9,7 @@ fields:
   times: 2
   cure: 1
   cost: 75
+  condition: unconscious
+  conditionDice: 2d4
+  conditionTimes: 600
+  firstRounds: 10

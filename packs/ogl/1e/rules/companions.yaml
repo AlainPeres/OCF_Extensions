@@ -122,6 +122,10 @@ fields:
     default: none
   'companion.{ability}.increase': { type: integer, input: true, default: 0, min: 0, max: 4 }
   companion.fromDomain: { type: integer, formula: 0 }
+  # A check regarding the companion: its link's +4 on wild empathy and Handle Animal.
+  companion.regarding: { type: boolean, input: true, default: false }
+  # The familiar within arm's reach: its master has Alertness.
+  familiar.near: { type: boolean, input: true, default: false }
   companion.index:
     {
       type: integer,
@@ -290,6 +294,25 @@ constraints:
     check: size(companion.trickList) <= companion.tricksKnown
 
 effects:
+  # The familiar within arm's reach: Alertness (+2 on Perception and Sense Motive, +4 with 10
+  # ranks), unless the master has the feat.
+  - target: skills.perception.bonus
+    op: add
+    value: 'skills.perception.ranks >= 10 ? 4 : 2'
+    when: "familiar.kind != 'none' && familiar.near && countCopies(copy.item == @feats.alertness) == 0"
+  - target: skills.senseMotive.bonus
+    op: add
+    value: 'skills.senseMotive.ranks >= 10 ? 4 : 2'
+    when: "familiar.kind != 'none' && familiar.near && countCopies(copy.item == @feats.alertness) == 0"
+  # The animal companion's link: +4 on wild empathy and Handle Animal checks regarding it.
+  - target: skills.handleAnimal.bonus
+    op: add
+    value: 4
+    when: "companion.animal != 'none' && companion.regarding"
+  - target: wildEmpathy.bonus
+    op: add
+    value: 4
+    when: "companion.animal != 'none' && companion.regarding && classes.druid.level + classes.ranger.level > 0"
   - target: skills.perception.bonus
     op: add
     value: 3

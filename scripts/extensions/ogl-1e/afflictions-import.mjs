@@ -1,7 +1,8 @@
 // The glossary's sample afflictions (Table 17-2 and the curses and diseases before it) as
 // `affliction` content (rules/afflictions.yaml): content/afflictions and their names
 // (i18n/en/afflictions.yaml). The numbers are kept in the tables below (the glossary's Markdown
-// mixes its diseases' lines); a "see text" or an unconsciousness stays in the name's text. Run
+// mixes its diseases' lines); a "see text" stays in the name's text; an unconsciousness's hours
+// are rolled (1d3 × 600 rounds). Run
 // it again after changing the tables; it replaces those files.
 //
 //   node scripts/extensions/ogl-1e/afflictions-import.mjs
@@ -35,12 +36,36 @@ const POISONS = [
   ['Black adder venom', 'injury', 11, 6, '1d2 Con', 1, 120],
   ['Black lotus extract', 'contact', 20, 6, '1d6 Con', 2, 4500],
   ['Bloodroot', 'injury', 12, 4, '1 Con and 1 Wis', 1, 100],
-  ['Blue whinnis', 'injury', 14, 2, '1 Con', 1, 120],
+  [
+    'Blue whinnis',
+    'injury',
+    14,
+    2,
+    '',
+    1,
+    120,
+    {
+      first: 'con',
+      firstDice: '1d1',
+      condition: 'unconscious',
+      conditionDice: '1d3',
+      conditionTimes: 600,
+    },
+  ],
   ['Burnt othur fumes', 'inhaled', 18, 6, '1 Con drain/1d3 Con', 2, 2100],
   ['Dark reaver powder', 'ingested', 18, 6, '1d3 Con and 1 Str', 2, 800],
   ['Deathblade', 'injury', 20, 6, '1d3 Con', 2, 1800],
   ['Dragon bile', 'contact', 26, 6, '1d3 Str', 0, 1500],
-  ['Drow poison', 'injury', 13, 2, '', 1, 75],
+  [
+    'Drow poison',
+    'injury',
+    13,
+    2,
+    '',
+    1,
+    75,
+    { condition: 'unconscious', conditionDice: '2d4', conditionTimes: 600, firstRounds: 10 },
+  ],
   ['Giant wasp poison', 'injury', 18, 6, '1d2 Dex', 1, 210],
   ['Greenblood oil', 'injury', 13, 4, '1 Con', 1, 100],
   ['Hemlock', 'ingested', 18, 6, '1d6 Dex', 2, 2500],
@@ -62,7 +87,16 @@ const POISONS = [
     { condition: 'confused', conditionRounds: 1 },
   ],
   ['Nitharit', 'contact', 13, 6, '1d3 Con', 1, 650],
-  ['Oil of taggit', 'ingested', 15, 1, '', 1, 90],
+  [
+    'Oil of taggit',
+    'ingested',
+    15,
+    1,
+    '',
+    1,
+    90,
+    { condition: 'unconscious', conditionDice: '1d3', conditionTimes: 600 },
+  ],
   ['Purple worm poison', 'injury', 24, 6, '1d3 Str', 2, 700],
   ['Sassone leaf residue', 'contact', 16, 6, '1 Con', 1, 300, { hp: '2d12', hasHp: true }],
   ['Shadow essence', 'injury', 17, 6, '1 Str drain/1d2 Str', 1, 250],

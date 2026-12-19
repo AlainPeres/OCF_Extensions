@@ -362,6 +362,10 @@ actions.stabilize.params.aided.name: Aided (Heal check)
 actions.stabilize.results.bleeding.name: Still dying
 actions.stabilize.results.stable.name: Stable
 actions.take-damage.params.bypassDr.name: Bypasses damage reduction
+actions.take-damage.params.source.name: Source (against an incorporeal creature)
+actions.take-damage.params.source.values.mundane.name: Mundane
+actions.take-damage.params.source.values.magic.name: Magic (corporeal)
+actions.take-damage.params.source.values.incorporeal.name: Force, incorporeal or ghost touch
 actions.take-damage.params.energy.name: Energy
 actions.take-damage.params.energy.values.acid.name: Acid
 actions.take-damage.params.energy.values.cold.name: Cold
@@ -562,6 +566,7 @@ fields.env.smoke.checks.name: Smoke checks so far
 fields.env.thirst.checks.name: Thirst checks so far
 fields.env.water.checks.name: Deep water checks so far
 fields.familiar.kind.name: Familiar
+fields.familiar.near.name: Familiar within arm's reach (Alertness)
 fields.familiar.kind.values.bat.name: Bat
 fields.familiar.kind.values.cat.name: Cat
 fields.familiar.kind.values.hawk.name: Hawk
@@ -644,6 +649,9 @@ types.affliction.fields.ability1.name: Ability1
 types.affliction.fields.ability2.name: Ability2
 types.affliction.fields.condition.name: Condition
 types.affliction.fields.conditionRounds.name: Condition rounds
+types.affliction.fields.conditionDice.name: Condition dice (rolled)
+types.affliction.fields.conditionTimes.name: Rounds a point of the condition dice
+types.affliction.fields.firstRounds.name: 'First failed save: condition rounds'
 types.affliction.fields.cost.name: Cost
 types.affliction.fields.cure.name: Saves to cure
 types.affliction.fields.dc.name: DC
@@ -701,3 +709,6 @@ groups.act-buffs.label: Spell effects
 groups.act-environment.label: Environment, traps and travel
 groups.act-crafting.label: Crafting
 groups.conditions.label: Conditions and effects
+fields.condition.unconscious.name: Unconscious
+fields.condition.unconscious.rounds.name: 'Unconscious: rounds'
+actions.set-condition.params.condition.values.unconscious.name: Unconscious

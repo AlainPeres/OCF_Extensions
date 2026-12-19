@@ -37,8 +37,14 @@ contentTypes:
       drain2: { type: boolean, default: false }
       hp: { type: dice, default: 1d1 }
       hasHp: { type: boolean, default: false }
-      condition: { type: enum, values: [none, fatigued, confused, paralyzed], default: none }
+      condition:
+        { type: enum, values: [none, fatigued, confused, paralyzed, unconscious], default: none }
       conditionRounds: { type: integer, default: 0 }
+      # A condition's rounds rolled instead (conditionTimes > 0): dice × rounds (1d3 hours:
+      # 1d3 × 600); and the first failed save's condition for some rounds (drow poison's minute).
+      conditionDice: { type: dice, default: 1d1 }
+      conditionTimes: { type: integer, default: 0, min: 0 }
+      firstRounds: { type: integer, default: 0, min: 0 }
       # The first failed save's effect instead (none: the same).
       first: { type: enum, values: [none, str, dex, con, int, wis, cha], default: none }
       firstDice: { type: dice, default: 1d1 }
@@ -101,7 +107,7 @@ actions:
               now: >-
                 steps.save.result != 'success' && steps.affliction.item.onsetUnit == 'none'
                   && params.delay == 0
-              initial: steps.affliction.item.first != 'none'
+              initial: steps.affliction.item.first != 'none' || steps.affliction.item.firstRounds > 0
               left: >-
                 has(steps.onset) ? steps.onset.total * steps.affliction.item.onsetTimes
                   : steps.save.result != 'success' ? params.delay : 0
@@ -109,9 +115,16 @@ actions:
               over: steps.affliction.item.times == 1
       - id: first
         kind: roll
-        when: flags.now && flags.initial
+        when: "flags.now && flags.initial && steps.affliction.item.first != 'none'"
         tags: [affliction]
         parts: [{ dice: steps.affliction.item.firstDice }]
+      - id: condRounds
+        kind: roll
+        when: >-
+          flags.now && !flags.initial && steps.affliction.item.condition != 'none'
+            && steps.affliction.item.conditionTimes > 0
+        tags: [affliction]
+        parts: [{ dice: steps.affliction.item.conditionDice }]
       - id: one
         kind: roll
         when: "flags.now && !flags.initial && steps.affliction.item.ability1 != 'none'"
@@ -166,11 +179,18 @@ actions:
           - type: set
             field: { formula: "'condition.' + steps.affliction.item.condition" }
             value: true
-            when: "flags.now && !flags.initial && steps.affliction.item.condition != 'none'"
+            when: >-
+              flags.now && steps.affliction.item.condition != 'none'
+                && (!flags.initial || steps.affliction.item.firstRounds > 0)
           - type: set
             field: { formula: "'condition.' + steps.affliction.item.condition + '.rounds'" }
-            value: steps.affliction.item.conditionRounds
-            when: "flags.now && !flags.initial && steps.affliction.item.condition != 'none'"
+            value: >-
+              flags.initial ? steps.affliction.item.firstRounds
+                : has(steps.condRounds) ? steps.condRounds.total * steps.affliction.item.conditionTimes
+                : steps.affliction.item.conditionRounds
+            when: >-
+              flags.now && steps.affliction.item.condition != 'none'
+                && (!flags.initial || steps.affliction.item.firstRounds > 0)
       - id: result
         kind: outcome
         result: "steps.save.result == 'success' ? 'resisted' : 'contracted'"
@@ -214,13 +234,18 @@ actions:
             flags:
               made: steps.save.result == 'success'
               cured: steps.save.result == 'success' && item.cure > 0 && self.streak + 1 >= item.cure
-              initial: self.failed == 0 && item.first != 'none'
+              initial: self.failed == 0 && (item.first != 'none' || item.firstRounds > 0)
               over: item.times > 0 && self.times + 1 >= item.times
       - id: first
         kind: roll
-        when: '!flags.made && flags.initial'
+        when: "!flags.made && flags.initial && item.first != 'none'"
         tags: [affliction]
         parts: [{ dice: item.firstDice }]
+      - id: condRounds
+        kind: roll
+        when: "!flags.made && !flags.initial && item.condition != 'none' && item.conditionTimes > 0"
+        tags: [affliction]
+        parts: [{ dice: item.conditionDice }]
       - id: one
         kind: roll
         when: "!flags.made && !flags.initial && item.ability1 != 'none'"
@@ -258,11 +283,14 @@ actions:
           - type: set
             field: { formula: "'condition.' + item.condition" }
             value: true
-            when: "!flags.made && !flags.initial && item.condition != 'none'"
+            when: "!flags.made && item.condition != 'none' && (!flags.initial || item.firstRounds > 0)"
           - type: set
             field: { formula: "'condition.' + item.condition + '.rounds'" }
-            value: item.conditionRounds
-            when: "!flags.made && !flags.initial && item.condition != 'none'"
+            value: >-
+              flags.initial ? item.firstRounds
+                : has(steps.condRounds) ? steps.condRounds.total * item.conditionTimes
+                : item.conditionRounds
+            when: "!flags.made && item.condition != 'none' && (!flags.initial || item.firstRounds > 0)"
           - { type: adjustState, entry: self, key: times, by: 1 }
           - { type: adjustState, entry: self, key: failed, by: 1, when: '!flags.made' }
           - type: setState

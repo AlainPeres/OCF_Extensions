@@ -2455,6 +2455,29 @@ const spellLines = readFileSync(`${SRD}/11_10_Spells.md`, 'utf8')
     } else report.push('spells: the ghoul touch block moved');
   } else report.push('spells: the ghost sound blocks moved');
 }
+// Expeditious retreat: its header is mixed into eyebite's (eyebite then took its levels), its
+// text ends etherealness's block. Eyebite's header put right, expeditious retreat's heading and
+// header put before its text.
+{
+  const at = (name) => spellLines.findIndex((l) => l.trim() === `# **<mark>${name}</mark>**`);
+  const [eth, runes, eye] = ['Etherealness', 'Explosive Runes', 'Eyebite'].map(at);
+  const range = spellLines.findIndex(
+    (l, i) => i > eth && i < runes && l.trim() === '## **Range** personal',
+  );
+  const eyeHead = spellLines.findIndex(
+    (l, i) => i > eye && l.includes('<mark>Expeditious Retreat</mark>'),
+  );
+  if (eth > 0 && runes > eth && range > 0 && eye > runes && eyeHead > eye) {
+    spellLines[eyeHead] =
+      '**School** necromancy; **Level** bard 6, sorcerer/wizard 6 **Casting Time** 1 standard action **Components** V, S **Range** close (25 ft. + 5 ft./2 levels) **Target** one living creature';
+    spellLines.splice(
+      range,
+      0,
+      '# **<mark>Expeditious Retreat</mark>**',
+      '**School** transmutation; **Level** bard 1, sorcerer/wizard 1 **Casting Time** 1 standard action **Components** V, S',
+    );
+  } else report.push('spells: the expeditious retreat blocks moved');
+}
 const SPELL_CLASS = {
   'sorcerer/wizard': 'levelWizard',
   wizard: 'levelWizard',
@@ -2508,7 +2531,10 @@ const SPELL_FIX = {
   const FIELD =
     /\*\*(School|Level|Casting Time|Components|Range|Target|Targets|Area|Effect|Duration|Saving Throw|Spell Resistance)\*\*/;
   for (let i = start + 1; i < spellLines.length; i++) {
-    const m = /^#+ \*\*(?:<mark>)?([^*<]+?)(?:<\/mark>)?\*\*\s*$/.exec(spellLines[i].trim());
+    // (Banishment's heading lacks the bold: "## <mark>Banishment</mark>".)
+    const m =
+      /^#+ \*\*(?:<mark>)?([^*<]+?)(?:<\/mark>)?\*\*\s*$/.exec(spellLines[i].trim()) ??
+      /^#+ <mark>([^*<]+?)<\/mark>\s*$/.exec(spellLines[i].trim());
     if (m && !FIELD.test(spellLines[i]) && /^[A-Z]/.test(m[1])) heads.push([i, clean(m[1])]);
   }
   heads.forEach(([i, name], k) => {

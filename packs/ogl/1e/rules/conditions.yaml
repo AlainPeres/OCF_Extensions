@@ -29,6 +29,7 @@ families:
       shaken,
       sickened,
       stunned,
+      unconscious,
     ]
   energy: [acid, cold, electricity, fire, sonic]
 
@@ -193,6 +194,7 @@ actions:
             prone,
             sickened,
             stunned,
+            unconscious,
           ]
       on: { type: boolean, default: true }
       rounds: { type: integer, default: 0, min: 0 }
@@ -462,6 +464,14 @@ actions:
             field: condition.stunned.rounds
             value: max(0, condition.stunned.rounds - params.rounds)
             when: condition.stunned.rounds > 0
+          - type: set
+            field: condition.unconscious
+            value: false
+            when: condition.unconscious.rounds > 0 && condition.unconscious.rounds <= params.rounds
+          - type: set
+            field: condition.unconscious.rounds
+            value: max(0, condition.unconscious.rounds - params.rounds)
+            when: condition.unconscious.rounds > 0
       # The buffs (buffs.yaml): those whose rounds run out end, the others count down.
       - id: buffs
         kind: changes

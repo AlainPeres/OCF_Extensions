@@ -9,5 +9,8 @@ fields:
   times: 2
   cure: 1
   cost: 120
-  ability1: con
-  dice1: 1d1
+  first: con
+  firstDice: 1d1
+  condition: unconscious
+  conditionDice: 1d3
+  conditionTimes: 600
