@@ -1,0 +1,75 @@
+id: careers.scientist
+type: career
+fields:
+  qualificationChar: edu
+  qualificationTarget: 6
+  survivalChar: edu
+  survivalTarget: 5
+  commissionChar: int
+  commissionTarget: 7
+  advancementChar: int
+  advancementTarget: 6
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.sciences
+    - ''
+    - ''
+    - skills.computer
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - int
+    - edu
+    - skills.gun-combat
+  service:
+    - skills.admin
+    - skills.computer
+    - skills.electronics
+    - skills.medicine
+    - skills.bribery
+    - skills.sciences
+  specialist:
+    - skills.navigation
+    - skills.admin
+    - skills.sciences
+    - skills.sciences
+    - skills.animals
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.jack-of-all-trades
+    - skills.linguistics
+    - skills.medicine
+    - skills.sciences
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - int
+    - mid-passage
+    - soc
+    - high-passage
+    - research-vessel

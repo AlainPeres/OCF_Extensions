@@ -1,0 +1,75 @@
+id: careers.entertainer
+type: career
+fields:
+  qualificationChar: soc
+  qualificationTarget: 8
+  survivalChar: int
+  survivalTarget: 4
+  commissionChar: edu
+  commissionTarget: 0
+  advancementChar: edu
+  advancementTarget: 0
+  reenlistTarget: 6
+  draftRoll: 0
+  drifter: false
+  maxRank: 0
+  rankSkill:
+    - skills.carousing
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - dex
+    - int
+    - edu
+    - soc
+    - skills.carousing
+    - skills.melee-combat
+  service:
+    - skills.athletics
+    - skills.admin
+    - skills.carousing
+    - skills.bribery
+    - skills.gambling
+    - skills.vehicle
+  specialist:
+    - skills.computer
+    - skills.carousing
+    - skills.bribery
+    - skills.liaison
+    - skills.gambling
+    - skills.recon
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.carousing
+    - skills.linguistics
+    - skills.medicine
+    - skills.sciences
+  cash:
+    - 2000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+    - 100000
+  benefits:
+    - low-passage
+    - edu
+    - soc
+    - high-passage
+    - explorers-society
+    - high-passage
+    - ''

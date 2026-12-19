@@ -1,0 +1,75 @@
+id: careers.rogue
+type: career
+fields:
+  qualificationChar: dex
+  qualificationTarget: 5
+  survivalChar: dex
+  survivalTarget: 4
+  commissionChar: str
+  commissionTarget: 6
+  advancementChar: int
+  advancementTarget: 7
+  reenlistTarget: 4
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.streetwise
+    - ''
+    - skills.gun-combat
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.melee-combat
+    - skills.bribery
+    - skills.gambling
+  service:
+    - skills.streetwise
+    - skills.mechanics
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.recon
+    - skills.vehicle
+  specialist:
+    - skills.computer
+    - skills.electronics
+    - skills.bribery
+    - skills.broker
+    - skills.recon
+    - skills.vehicle
+  advanced:
+    - skills.computer
+    - skills.gravitics
+    - skills.jack-of-all-trades
+    - skills.medicine
+    - skills.advocate
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 5000
+    - 5000
+    - 10000
+    - 20000
+    - 50000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - mid-passage
+    - weapon
+    - high-passage
+    - soc

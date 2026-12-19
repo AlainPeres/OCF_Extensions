@@ -1,0 +1,75 @@
+id: careers.noble
+type: career
+fields:
+  qualificationChar: soc
+  qualificationTarget: 8
+  survivalChar: soc
+  survivalTarget: 4
+  commissionChar: edu
+  commissionTarget: 5
+  advancementChar: int
+  advancementTarget: 8
+  reenlistTarget: 6
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.carousing
+    - ''
+    - ''
+    - ''
+    - skills.advocate
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+  personal:
+    - dex
+    - int
+    - edu
+    - soc
+    - skills.carousing
+    - skills.melee-combat
+  service:
+    - skills.athletics
+    - skills.admin
+    - skills.carousing
+    - skills.leadership
+    - skills.gambling
+    - skills.vehicle
+  specialist:
+    - skills.computer
+    - skills.carousing
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.liaison
+    - skills.animals
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.liaison
+    - skills.linguistics
+    - skills.medicine
+    - skills.sciences
+  cash:
+    - 2000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+    - 100000
+  benefits:
+    - high-passage
+    - edu
+    - int
+    - high-passage
+    - explorers-society
+    - high-passage
+    - 1d6-ship-shares

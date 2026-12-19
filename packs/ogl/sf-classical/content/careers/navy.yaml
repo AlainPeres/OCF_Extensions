@@ -1,0 +1,75 @@
+id: careers.navy
+type: career
+fields:
+  qualificationChar: int
+  qualificationTarget: 6
+  survivalChar: int
+  survivalTarget: 5
+  commissionChar: soc
+  commissionTarget: 7
+  advancementChar: edu
+  advancementTarget: 6
+  reenlistTarget: 5
+  draftRoll: 4
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.zero-g
+    - ''
+    - ''
+    - skills.tactics
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - int
+    - edu
+    - skills.melee-combat
+  service:
+    - skills.comms
+    - skills.engineering
+    - skills.gun-combat
+    - skills.gunnery
+    - skills.melee-combat
+    - skills.vehicle
+  specialist:
+    - skills.gravitics
+    - skills.jack-of-all-trades
+    - skills.melee-combat
+    - skills.navigation
+    - skills.leadership
+    - skills.piloting
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.engineering
+    - skills.medicine
+    - skills.navigation
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - weapon
+    - mid-passage
+    - soc
+    - high-passage
+    - explorers-society

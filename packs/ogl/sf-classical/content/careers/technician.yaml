@@ -1,0 +1,75 @@
+id: careers.technician
+type: career
+fields:
+  qualificationChar: edu
+  qualificationTarget: 6
+  survivalChar: dex
+  survivalTarget: 4
+  commissionChar: edu
+  commissionTarget: 5
+  advancementChar: int
+  advancementTarget: 8
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.computer
+    - ''
+    - ''
+    - ''
+    - skills.admin
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - int
+    - edu
+    - skills.gun-combat
+  service:
+    - skills.admin
+    - skills.computer
+    - skills.mechanics
+    - skills.medicine
+    - skills.electronics
+    - skills.sciences
+  specialist:
+    - skills.computer
+    - skills.electronics
+    - skills.gravitics
+    - skills.linguistics
+    - skills.engineering
+    - skills.animals
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.jack-of-all-trades
+    - skills.linguistics
+    - skills.medicine
+    - skills.sciences
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - int
+    - mid-passage
+    - mid-passage
+    - high-passage
+    - soc

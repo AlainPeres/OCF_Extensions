@@ -1,0 +1,75 @@
+id: careers.colonist
+type: career
+fields:
+  qualificationChar: end
+  qualificationTarget: 5
+  survivalChar: end
+  survivalTarget: 6
+  commissionChar: int
+  commissionTarget: 7
+  advancementChar: edu
+  advancementTarget: 6
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.survival
+    - ''
+    - ''
+    - skills.liaison
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - int
+    - skills.athletics
+    - skills.gun-combat
+  service:
+    - skills.mechanics
+    - skills.gun-combat
+    - skills.animals
+    - skills.electronics
+    - skills.survival
+    - skills.vehicle
+  specialist:
+    - skills.athletics
+    - skills.carousing
+    - skills.jack-of-all-trades
+    - skills.engineering
+    - skills.animals
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.linguistics
+    - skills.medicine
+    - skills.liaison
+    - skills.admin
+    - skills.animals
+  cash:
+    - 1000
+    - 5000
+    - 5000
+    - 5000
+    - 10000
+    - 20000
+    - 50000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - mid-passage
+    - mid-passage
+    - high-passage
+    - soc

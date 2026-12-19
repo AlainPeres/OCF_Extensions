@@ -4,7 +4,8 @@
 //   and every skill with the cascades it belongs to (`groups`: Grav Vehicle is in Aircraft and
 //   Vehicle); a skill a career table names but the skill list doesn't (Prospecting) by name only;
 // - content/careers (Character Creation, Career Tables): every career whose table the sources
-//   hold (any file with a `| Career | …` table), with its checks, ranks and rank skills, skill
+//   hold (a `| Career | …` table, then its sections up to the next heading: rows of that table or
+//   tables of their own under a bold caption), with its checks, ranks and rank skills, skill
 //   tables, Cash and Material Benefits; the Draft's roll (The Draft) and the Drifter;
 // - content/species and content/alien-traits (On Alien Species): the human and the five sample
 //   species, their characteristic dice and traits; the traits, with the few numbers the pack
@@ -13,7 +14,7 @@
 // - content/weapons and content/armor (Equipment): melee and ranged weapons, grenades, heavy
 //   weapons and armor with their numbers;
 // - their texts (i18n/en/srd.yaml).
-// Run it again after changing the sources (adding the career pages, for instance); it replaces
+// Run it again after changing the sources; it replaces
 // those folders and that file.
 //
 //   node scripts/extensions/ogl-sf-classical/srd-import.mjs
@@ -73,6 +74,7 @@ const CHARS = { Str: 'str', Dex: 'dex', End: 'end', Int: 'int', Edu: 'edu', Soc:
 // --- Skills -------------------------------------------------------------------------------------
 const SKILL_ALIASES = {
   'jack-o-trades': 'jack-of-all-trades',
+  pilot: 'piloting',
   'jack-of-all-trades-jack-o-trades-or-jot': 'jack-of-all-trades',
 };
 const skillId = (name) => {
@@ -113,7 +115,7 @@ const careerNames = new Map();
 const draft = new Map();
 {
   const text = read('003_');
-  for (const m of text.matchAll(/^- \*\*(.+?)\*\* (.*)$/gm)) {
+  for (const m of text.matchAll(/^- \*\*(.+?):?\*\*:? (.*)$/gm)) {
     if (text.indexOf(m[0]) > text.indexOf('### Career Descriptions')) careerNames.set(m[1], m[2]);
     if (careerNames.size >= 24) break;
   }
@@ -146,37 +148,56 @@ const tableEntry = (s) => {
   return `skills.${id}`;
 };
 const benefit = (s) => {
-  if (s === '—' || s === '') return '';
+  if (s === '—' || s === '--' || s === '') return '';
   const c = s.match(/^\+1 (Str|Dex|End|Int|Edu|Soc)$/);
   if (c) return CHARS[c[1]];
   return slug(s);
 };
 const CHECKS = ['Qualifications', 'Survival', 'Commission', 'Advancement', 'Re-enlistment'];
+// A table's section, whatever its wording: a row label ("Adv Education") in the one-table layout,
+// a bold caption ("**Skills and Training — Personal Development**") when each section has its table.
+const SECTIONS = [
+  ['Ranks', 'Ranks and Skills'],
+  ['Material', 'Material Benefits'],
+  ['Cash', 'Cash Benefits'],
+  ['Personal Development', 'Personal Development'],
+  ['Service', 'Service Skills'],
+  ['Specialist', 'Specialist'],
+  ['Adv', 'Adv Education'],
+];
+const sectionOf = (label) => SECTIONS.find(([k]) => label.includes(k))?.[1] ?? label;
+// An empty cell: "—" or "--".
+const empty = (v) => (v === '--' || v === '' ? '—' : v);
 const careers = [];
 for (const file of readdirSync(SRD)) {
   const lines = readFileSync(`${SRD}/${file}`, 'utf8').replace(/\r\n/g, '\n').split('\n');
   for (let i = 0; i < lines.length; i++) {
     // Cells, not the raw line: a formatter may pad the columns.
-    if (cells(lines[i])[0] !== 'Career' || cells(lines[i + 2] ?? '')[0] !== 'Qualifications')
+    if (
+      cells(lines[i])[0] !== 'Career' ||
+      plain(cells(lines[i + 2] ?? '')[0] ?? '') !== 'Qualifications'
+    )
       continue;
     const cols = cells(lines[i]).slice(1);
-    const rows = [];
-    for (let j = i + 2; j < lines.length && lines[j].startsWith('|'); j++)
-      rows.push(cells(lines[j]));
     const list = cols.map((col) => {
       const name = fullCareer(col);
       return { id: slug(name), name, description: careerNames.get(name) ?? '', col };
     });
+    // Every row up to the next heading: one table holding every section, or a table a section.
     let section = '';
     const tables = {};
-    for (const r of rows) {
-      const [label, ...vals] = r;
-      if (/^\d+$/.test(label)) {
-        (tables[section] ??= []).push(vals);
-      } else {
-        section = label;
-        if (CHECKS.includes(label)) tables[label] = [vals];
+    for (let j = i + 1; j < lines.length && !/^#{1,3} /.test(lines[j]); j++) {
+      const l = lines[j].trim();
+      const caption = l.match(/^\*\*(.+?)\*\*/);
+      if (caption && !l.startsWith('|')) {
+        section = sectionOf(caption[1]);
+        continue;
       }
+      if (!l.startsWith('|') || /^\|[\s|:-]+\|$/.test(l)) continue;
+      const [label, ...vals] = cells(l).map(plain).map(empty);
+      if (/^\d+$/.test(label)) (tables[section] ??= []).push(vals);
+      else if (CHECKS.includes(label)) tables[label] = [vals];
+      else if (!['Career', 'Rank', 'Roll'].includes(label)) section = sectionOf(label);
     }
     list.forEach((c, k) => {
       const get = (label) => (tables[label]?.[0]?.[k] ?? '—').trim();
@@ -235,7 +256,7 @@ const traits = new Map();
 {
   const text = read('003_');
   const t = text.slice(text.indexOf('### Alien Species Trait Descriptions'));
-  for (const m of t.matchAll(/^- \*\*(.+?)\*\*:[\s\u00a0]+(.*)$/gm)) {
+  for (const m of t.matchAll(/^- \*\*(.+?):?\*\*:?[\s\u00a0]+(.*)$/gm)) {
     const id = slug(m[1].replace(/\(Characteristic\)/, ''));
     traits.set(id, { id, name: m[1], description: plain(m[2]) });
   }

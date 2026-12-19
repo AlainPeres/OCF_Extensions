@@ -1,0 +1,75 @@
+id: careers.drifter
+type: career
+fields:
+  qualificationChar: dex
+  qualificationTarget: 5
+  survivalChar: end
+  survivalTarget: 5
+  commissionChar: edu
+  commissionTarget: 0
+  advancementChar: edu
+  advancementTarget: 0
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: true
+  maxRank: 0
+  rankSkill:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.melee-combat
+    - skills.bribery
+    - skills.gambling
+  service:
+    - skills.streetwise
+    - skills.mechanics
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.recon
+    - skills.vehicle
+  specialist:
+    - skills.electronics
+    - skills.melee-combat
+    - skills.bribery
+    - skills.streetwise
+    - skills.gambling
+    - skills.recon
+  advanced:
+    - skills.computer
+    - skills.engineering
+    - skills.jack-of-all-trades
+    - skills.medicine
+    - skills.liaison
+    - skills.tactics
+  cash:
+    - 0
+    - 1000
+    - 2000
+    - 5000
+    - 5000
+    - 10000
+    - 10000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - weapon
+    - mid-passage
+    - mid-passage
+    - ''

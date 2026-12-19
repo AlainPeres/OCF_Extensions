@@ -1,0 +1,75 @@
+id: careers.mercenary
+type: career
+fields:
+  qualificationChar: int
+  qualificationTarget: 4
+  survivalChar: end
+  survivalTarget: 6
+  commissionChar: int
+  commissionTarget: 7
+  advancementChar: int
+  advancementTarget: 6
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.gun-combat
+    - ''
+    - ''
+    - skills.tactics
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.zero-g
+    - skills.melee-combat
+    - skills.gambling
+  service:
+    - skills.comms
+    - skills.mechanics
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.gambling
+    - skills.battle-dress
+  specialist:
+    - skills.gravitics
+    - skills.gun-combat
+    - skills.gunnery
+    - skills.melee-combat
+    - skills.recon
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.engineering
+    - skills.medicine
+    - skills.navigation
+    - skills.sciences
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - high-passage
+    - soc
+    - high-passage
+    - 1d6-ship-shares

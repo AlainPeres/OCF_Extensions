@@ -319,9 +319,10 @@ skills.zero-g.description: The character is acclimated to working and living in 
 careers.athlete.name: Athlete
 careers.athlete.description: Individual that has achieved celebrity status for their proficiency in
   sports and other forms of physical exercise.
+careers.athlete.texts.rank0: Athlete
 careers.aerospace-system-defense.name: Aerospace System Defense
 careers.aerospace-system-defense.description: Member of a planetary armed military force operating
-  within a world’s atmosphere and close orbit. Also known as the “planetary air force”.
+  within a world's atmosphere and close orbit. Also known as the "planetary air force".
 careers.aerospace-system-defense.texts.rank0: Airman
 careers.aerospace-system-defense.texts.rank1: Flight Officer
 careers.aerospace-system-defense.texts.rank2: Flight Lieutenant
@@ -338,14 +339,16 @@ careers.agent.texts.rank1: Special Agent
 careers.agent.texts.rank2: Sp Agent in Charge
 careers.agent.texts.rank3: Unit Chief
 careers.agent.texts.rank4: Section Chief
-careers.agent.texts.rank5: Assistant Directory
+careers.agent.texts.rank5: Assistant Director
 careers.agent.texts.rank6: Director
 careers.barbarian.name: Barbarian
 careers.barbarian.description: Individual from a primitive world (TL4 or less) capable of surviving
   on their world without support from a technologically advanced civilization.
+careers.barbarian.texts.rank0: Barbarian
 careers.belter.name: Belter
 careers.belter.description: Individual that explores asteroid belts in search of mineral deposits
   and salvageable material for profit.
+careers.belter.texts.rank0: Belter
 careers.bureaucrat.name: Bureaucrat
 careers.bureaucrat.description: Official in a government department, charged with following the details of administrative process.
 careers.bureaucrat.texts.rank0: Assistant
@@ -355,13 +358,164 @@ careers.bureaucrat.texts.rank3: Manager
 careers.bureaucrat.texts.rank4: Chief
 careers.bureaucrat.texts.rank5: Director
 careers.bureaucrat.texts.rank6: Minister
+careers.colonist.name: Colonist
+careers.colonist.description: Individual that moves to a new world or settles in a new planetary colony.
+careers.colonist.texts.rank0: Citizen
+careers.colonist.texts.rank1: District Leader
+careers.colonist.texts.rank2: District Delegate
+careers.colonist.texts.rank3: Council Advisor
+careers.colonist.texts.rank4: Councilor
+careers.colonist.texts.rank5: Lieutenant Governor
+careers.colonist.texts.rank6: Governor
+careers.diplomat.name: Diplomat
+careers.diplomat.description: Individual that is appointed by a planetary or interstellar government
+  to conduct official negotiations and maintain political, economic and social relations with
+  another polity or polities.
+careers.diplomat.texts.rank0: Attaché
+careers.diplomat.texts.rank1: Third Secretary
+careers.diplomat.texts.rank2: Second Secretary
+careers.diplomat.texts.rank3: First Secretary
+careers.diplomat.texts.rank4: Counselor
+careers.diplomat.texts.rank5: Minister
+careers.diplomat.texts.rank6: Ambassador
+careers.drifter.name: Drifter
+careers.drifter.description: Individual that continually moves from place to place, without any fixed home or job.
+careers.entertainer.name: Entertainer
+careers.entertainer.description: Individual that has achieved celebrity status for their proficiency
+  in publicly entertaining others.
+careers.entertainer.texts.rank0: Entertainer
+careers.hunter.name: Hunter
+careers.hunter.description: Individual that kills or traps large game, almost always large
+  terrestrial mammals, for meat, other animal by-products (such as horn or bone), trophy or sport.
+careers.hunter.texts.rank0: Hunter
+careers.marine.name: Marine
+careers.marine.description: Member of an interstellar armed military force trained to serve in a
+  variety of environments, often carried on board starships as an adjunct to an interstellar navy.
+  Also known as the "space marines".
+careers.marine.texts.rank0: Trooper
+careers.marine.texts.rank1: Lieutenant
+careers.marine.texts.rank2: Captain
+careers.marine.texts.rank3: Major
+careers.marine.texts.rank4: Lt Colonel
+careers.marine.texts.rank5: Colonel
+careers.marine.texts.rank6: Brigadier
+careers.maritime-system-defense.name: Maritime System Defense
+careers.maritime-system-defense.description: Member of a planetary armed military force operating
+  within and on the surface of a world's oceans. Also known as the "planetary wet navy".
+careers.maritime-system-defense.texts.rank0: Seaman
+careers.maritime-system-defense.texts.rank1: Ensign
+careers.maritime-system-defense.texts.rank2: Lieutenant
+careers.maritime-system-defense.texts.rank3: Lt Commander
+careers.maritime-system-defense.texts.rank4: Commander
+careers.maritime-system-defense.texts.rank5: Captain
+careers.maritime-system-defense.texts.rank6: Admiral
+careers.mercenary.name: Mercenary
+careers.mercenary.description: Professional soldier hired to serve in a foreign military force or
+  perform a specific military action.
+careers.mercenary.texts.rank0: Private
+careers.mercenary.texts.rank1: Lieutenant
+careers.mercenary.texts.rank2: Captain
+careers.mercenary.texts.rank3: Major
+careers.mercenary.texts.rank4: Lt Colonel
+careers.mercenary.texts.rank5: Colonel
+careers.mercenary.texts.rank6: Brigadier
+careers.merchant.name: Merchant
+careers.merchant.description: Individual involved in wholesale interstellar trade, particularly
+  between individual worlds or polities.
+careers.merchant.texts.rank0: Crewman
+careers.merchant.texts.rank1: Deck Cadet
+careers.merchant.texts.rank2: Fourth Officer
+careers.merchant.texts.rank3: Third Officer
+careers.merchant.texts.rank4: Second Officer
+careers.merchant.texts.rank5: First Officer
+careers.merchant.texts.rank6: Captain
+careers.navy.name: Navy
+careers.navy.description: Member of an interstellar armed military force that conducts military
+  operations in interplanetary or interstellar space. Also known as the "space navy".
+careers.navy.texts.rank0: Starman
+careers.navy.texts.rank1: Midshipman
+careers.navy.texts.rank2: Lieutenant
+careers.navy.texts.rank3: Lt Commander
+careers.navy.texts.rank4: Commander
+careers.navy.texts.rank5: Captain
+careers.navy.texts.rank6: Commodore
+careers.noble.name: Noble
+careers.noble.description: Member of an elite upper class, having high social or political status.
+careers.noble.texts.rank0: Courtier
+careers.noble.texts.rank1: Knight
+careers.noble.texts.rank2: Baron
+careers.noble.texts.rank3: Marquis
+careers.noble.texts.rank4: Count
+careers.noble.texts.rank5: Duke
+careers.noble.texts.rank6: Archduke
+careers.physician.name: Physician
+careers.physician.description: Individual that is skilled in the science of medicine and is trained
+  and licensed to treat sick and injured people.
+careers.physician.texts.rank0: Intern
+careers.physician.texts.rank1: Resident
+careers.physician.texts.rank2: Senior Resident
+careers.physician.texts.rank3: Chief Resident
+careers.physician.texts.rank4: Attending Phys.
+careers.physician.texts.rank5: Service Chief
+careers.physician.texts.rank6: Hospital Admin.
+careers.pirate.name: Pirate
+careers.pirate.description: Individual that attacks and steals from interplanetary and interstellar ships in space.
+careers.pirate.texts.rank0: Crewman
+careers.pirate.texts.rank1: Corporal
+careers.pirate.texts.rank2: Lieutenant
+careers.pirate.texts.rank3: Lt Commander
+careers.pirate.texts.rank4: Commander
+careers.pirate.texts.rank5: Captain
+careers.pirate.texts.rank6: Commodore
+careers.rogue.name: Rogue
+careers.rogue.description: Individual that makes their living through illicit means.
+careers.rogue.texts.rank0: Independent
+careers.rogue.texts.rank1: Associate
+careers.rogue.texts.rank2: Soldier
+careers.rogue.texts.rank3: Lieutenant
+careers.rogue.texts.rank4: Underboss
+careers.rogue.texts.rank5: Consigliere
+careers.rogue.texts.rank6: Boss
+careers.scientist.name: Scientist
+careers.scientist.description: Individual that is engaged in and has expert knowledge of a science,
+  especially a biological or physical science.
+careers.scientist.texts.rank0: Instructor
+careers.scientist.texts.rank1: Adjunct Professor
+careers.scientist.texts.rank2: Research Professor
+careers.scientist.texts.rank3: Assistant Professor
+careers.scientist.texts.rank4: Associate Professor
+careers.scientist.texts.rank5: Professor
+careers.scientist.texts.rank6: Distinguished Professor
+careers.scout.name: Scout
+careers.scout.description: Member of an interplanetary exploratory service, surveying unfamiliar territory in space.
+careers.scout.texts.rank0: Scout
+careers.surface-system-defense.name: Surface System Defense
+careers.surface-system-defense.description: Member of a planetary armed military force operating on
+  the non-hydrographic surface of a world. Also known as the "planetary army".
+careers.surface-system-defense.texts.rank0: Private
+careers.surface-system-defense.texts.rank1: Lieutenant
+careers.surface-system-defense.texts.rank2: Captain
+careers.surface-system-defense.texts.rank3: Major
+careers.surface-system-defense.texts.rank4: Lt Colonel
+careers.surface-system-defense.texts.rank5: Colonel
+careers.surface-system-defense.texts.rank6: General
+careers.technician.name: Technician
+careers.technician.description: Individual that is skilled in mechanical or industrial techniques or
+  in a particular technical field.
+careers.technician.texts.rank0: Technician
+careers.technician.texts.rank1: Team Lead
+careers.technician.texts.rank2: Supervisor
+careers.technician.texts.rank3: Manager
+careers.technician.texts.rank4: Director
+careers.technician.texts.rank5: Vice-President
+careers.technician.texts.rank6: Executive Officer
 alien-traits.amphibious.name: Amphibious
 alien-traits.amphibious.description: A member of this species is adapted to life underwater as well
   as on land. It can breathe underwater, or hold its breath for a long period (Endurancex10 minutes
   on average). Its Dexterity is halved on land.
 alien-traits.anti-psionic.name: Anti-Psionic
 alien-traits.anti-psionic.description: Members of this species are innately anti-psionic. The
-  character’s Psionic Strength rating always equals zero, and they cannot be trained in psionics. In
+  character's Psionic Strength rating always equals zero, and they cannot be trained in psionics. In
   addition, the character cannot suffer the mental effects of psionics, including telepathy and
   psionic assault. A species cannot have this alien trait if they already have the Psionic alien
   trait.
@@ -381,7 +535,7 @@ alien-traits.bad-first-impression.description: Members of this species possess a
   unpleasant appearance or physical trait that invokes an instinctive reaction in races other than
   their own. Most races will automatically have an Unfriendly attitude towards these characters,
   although this is overcome after an individual has interacted with the character for a few minutes,
-  based on the character’s personality and the circumstances of their interaction.
+  based on the character's personality and the circumstances of their interaction.
 alien-traits.caste.name: Caste
 alien-traits.caste.description: Members of this species have a genetic structure for social
   hierarchy. When dealing with races that use Social Standing or Charisma, all social attribute DMs,
@@ -409,7 +563,7 @@ alien-traits.flyer.description: This species can fly using wings. Characters of 
   the Athletics skill at Level 0 and can travel at a speed noted in their description. Flying
   creatures that are aloft must spend one minor action every round on movement or stall and fall out
   of the air. Winged flight is tiring and can only be sustained for a number of hours equal to the
-  creature’s Endurance before requiring a like amount of rest.
+  creature's Endurance before requiring a like amount of rest.
 alien-traits.great-leaper.name: Great Leaper
 alien-traits.great-leaper.description: Members of this species can jump great distances. As a
   significant action, a member of this species may make an Athletics skill check. If successful, it
@@ -453,7 +607,7 @@ alien-traits.natural-weapon.description: The species has a natural weapon, such 
 alien-traits.naturally-curious.name: Naturally Curious
 alien-traits.naturally-curious.description: Members of this species are driven by a natural sense of
   curiosity, and are easily dragged into any adventure. They have to check out everything and always
-  want to know what’s behind a potential mystery. Characters must make an Intelligence check to
+  want to know what's behind a potential mystery. Characters must make an Intelligence check to
   avoid acting on their curious impulses. The difficulty of the Intelligence check varies based on
   the degree of perceived mystery (this is usually an Average task (DM+0), although circumstances
   can arise where the difficulty ranges from Routine (DM+2) to Difficult (DM–2).)
@@ -506,7 +660,7 @@ species.esper.description: |-
   Espers follow the standard rules for human characters. In addition, Espers possess the Psionic trait.
 species.insectan.name: Insectan
 species.insectan.description: |-
-  Descended from Carnivore/Chaser stock, the Insectans are an insectoid race that is hard for most other races to understand. Averaging 1.8 meters in height, and massing around 90 kilograms, the poikilothermic Insectans are very community-conscious, putting the needs of the “colony” before the needs of the individual. They have a very limited ability of individual identity, and more often consider themselves as an extension of the “queen.” With improved nutrition impacting intelligence, as well as exposure to other cultures, a growing minority of Insectans have begun to establish a stronger sense of a personal Self, but remain heavily influenced by their communal instincts. Insectans often serve the greater whole of interstellar society in service-oriented roles, depending on their particular gender, those being “worker” (sterile female), “soldier” (sterile female), “drone” (fertile male), or “queen” (fertile female). While there is little in the way of gross anatomical differences between the genders, carapace coloration and bearing help non-Insectans distinguish one from another.
+  Descended from Carnivore/Chaser stock, the Insectans are an insectoid race that is hard for most other races to understand. Averaging 1.8 meters in height, and massing around 90 kilograms, the poikilothermic Insectans are very community-conscious, putting the needs of the "colony" before the needs of the individual. They have a very limited ability of individual identity, and more often consider themselves as an extension of the "queen." With improved nutrition impacting intelligence, as well as exposure to other cultures, a growing minority of Insectans have begun to establish a stronger sense of a personal Self, but remain heavily influenced by their communal instincts. Insectans often serve the greater whole of interstellar society in service-oriented roles, depending on their particular gender, those being "worker" (sterile female), "soldier" (sterile female), "drone" (fertile male), or "queen" (fertile female). While there is little in the way of gross anatomical differences between the genders, carapace coloration and bearing help non-Insectans distinguish one from another.
 
   Insectans have Notable Dexterity (2D6+2). Insectans also have the Armored, Bad First Impression, Caste, Cold-blooded, Fast Speed (9m), Great Leaper and Hive Mentality traits. Insectans reach maturity at 18 and start aging at 34 (much like humans), stand 160+(2D6x5) centimeters tall, and have a mass of 60+(2D6x5) kilograms.
 species.merfolk.name: Merfolk

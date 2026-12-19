@@ -1,0 +1,75 @@
+id: careers.diplomat
+type: career
+fields:
+  qualificationChar: soc
+  qualificationTarget: 6
+  survivalChar: edu
+  survivalTarget: 5
+  commissionChar: int
+  commissionTarget: 7
+  advancementChar: soc
+  advancementTarget: 7
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.liaison
+    - ''
+    - ''
+    - skills.admin
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - dex
+    - end
+    - int
+    - edu
+    - skills.athletics
+    - skills.carousing
+  service:
+    - skills.admin
+    - skills.computer
+    - skills.carousing
+    - skills.bribery
+    - skills.liaison
+    - skills.vehicle
+  specialist:
+    - skills.carousing
+    - skills.linguistics
+    - skills.bribery
+    - skills.liaison
+    - skills.steward
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.liaison
+    - skills.linguistics
+    - skills.medicine
+    - skills.leadership
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+  benefits:
+    - low-passage
+    - edu
+    - mid-passage
+    - high-passage
+    - soc
+    - high-passage
+    - explorers-society

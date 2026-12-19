@@ -1,0 +1,75 @@
+id: careers.scout
+type: career
+fields:
+  qualificationChar: int
+  qualificationTarget: 6
+  survivalChar: end
+  survivalTarget: 7
+  commissionChar: edu
+  commissionTarget: 0
+  advancementChar: edu
+  advancementTarget: 0
+  reenlistTarget: 6
+  draftRoll: 5
+  drifter: false
+  maxRank: 0
+  rankSkill:
+    - skills.piloting
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.jack-of-all-trades
+    - edu
+    - skills.melee-combat
+  service:
+    - skills.comms
+    - skills.electronics
+    - skills.gun-combat
+    - skills.gunnery
+    - skills.recon
+    - skills.piloting
+  specialist:
+    - skills.engineering
+    - skills.gunnery
+    - skills.demolitions
+    - skills.navigation
+    - skills.medicine
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.linguistics
+    - skills.medicine
+    - skills.navigation
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - weapon
+    - mid-passage
+    - explorers-society
+    - courier-vessel
+    - ''

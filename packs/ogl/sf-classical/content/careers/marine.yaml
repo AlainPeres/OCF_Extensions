@@ -1,0 +1,75 @@
+id: careers.marine
+type: career
+fields:
+  qualificationChar: int
+  qualificationTarget: 6
+  survivalChar: end
+  survivalTarget: 6
+  commissionChar: edu
+  commissionTarget: 6
+  advancementChar: soc
+  advancementTarget: 7
+  reenlistTarget: 6
+  draftRoll: 2
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.zero-g
+    - ''
+    - ''
+    - skills.tactics
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - int
+    - edu
+    - skills.melee-combat
+  service:
+    - skills.comms
+    - skills.demolitions
+    - skills.gun-combat
+    - skills.gunnery
+    - skills.melee-combat
+    - skills.battle-dress
+  specialist:
+    - skills.electronics
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.survival
+    - skills.recon
+    - skills.vehicle
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.gravitics
+    - skills.medicine
+    - skills.navigation
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - weapon
+    - mid-passage
+    - soc
+    - high-passage
+    - explorers-society

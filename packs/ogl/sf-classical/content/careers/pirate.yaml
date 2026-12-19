@@ -1,0 +1,75 @@
+id: careers.pirate
+type: career
+fields:
+  qualificationChar: dex
+  qualificationTarget: 5
+  survivalChar: dex
+  survivalTarget: 6
+  commissionChar: str
+  commissionTarget: 7
+  advancementChar: int
+  advancementTarget: 6
+  reenlistTarget: 5
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.gunnery
+    - ''
+    - skills.piloting
+    - ''
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.melee-combat
+    - skills.bribery
+    - skills.gambling
+  service:
+    - skills.streetwise
+    - skills.electronics
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.recon
+    - skills.vehicle
+  specialist:
+    - skills.zero-g
+    - skills.comms
+    - skills.engineering
+    - skills.gunnery
+    - skills.navigation
+    - skills.piloting
+  advanced:
+    - skills.computer
+    - skills.gravitics
+    - skills.jack-of-all-trades
+    - skills.medicine
+    - skills.advocate
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+  benefits:
+    - low-passage
+    - int
+    - weapon
+    - high-passage
+    - soc
+    - high-passage
+    - 1d6-ship-shares

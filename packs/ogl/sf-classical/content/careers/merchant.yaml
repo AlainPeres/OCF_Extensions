@@ -1,0 +1,75 @@
+id: careers.merchant
+type: career
+fields:
+  qualificationChar: int
+  qualificationTarget: 4
+  survivalChar: int
+  survivalTarget: 5
+  commissionChar: int
+  commissionTarget: 5
+  advancementChar: edu
+  advancementTarget: 8
+  reenlistTarget: 4
+  draftRoll: 0
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.steward
+    - ''
+    - ''
+    - skills.piloting
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.zero-g
+    - skills.melee-combat
+    - skills.steward
+  service:
+    - skills.comms
+    - skills.engineering
+    - skills.gun-combat
+    - skills.melee-combat
+    - skills.broker
+    - skills.vehicle
+  specialist:
+    - skills.carousing
+    - skills.gunnery
+    - skills.jack-of-all-trades
+    - skills.medicine
+    - skills.navigation
+    - skills.piloting
+  advanced:
+    - skills.advocate
+    - skills.engineering
+    - skills.medicine
+    - skills.navigation
+    - skills.sciences
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 20000
+    - 20000
+    - 50000
+    - 100000
+  benefits:
+    - low-passage
+    - edu
+    - weapon
+    - high-passage
+    - 1d6-ship-shares
+    - high-passage
+    - explorers-society

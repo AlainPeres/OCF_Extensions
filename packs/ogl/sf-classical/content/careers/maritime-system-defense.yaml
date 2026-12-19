@@ -1,0 +1,75 @@
+id: careers.maritime-system-defense
+type: career
+fields:
+  qualificationChar: end
+  qualificationTarget: 5
+  survivalChar: end
+  survivalTarget: 5
+  commissionChar: int
+  commissionTarget: 6
+  advancementChar: edu
+  advancementTarget: 7
+  reenlistTarget: 5
+  draftRoll: 3
+  drifter: false
+  maxRank: 6
+  rankSkill:
+    - skills.watercraft
+    - ''
+    - ''
+    - skills.leadership
+    - ''
+    - ''
+    - ''
+  rankLevel:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+  personal:
+    - str
+    - dex
+    - end
+    - skills.athletics
+    - skills.melee-combat
+    - skills.vehicle
+  service:
+    - skills.mechanics
+    - skills.gun-combat
+    - skills.gunnery
+    - skills.melee-combat
+    - skills.survival
+    - skills.watercraft
+  specialist:
+    - skills.comms
+    - skills.electronics
+    - skills.gun-combat
+    - skills.demolitions
+    - skills.recon
+    - skills.watercraft
+  advanced:
+    - skills.advocate
+    - skills.computer
+    - skills.jack-of-all-trades
+    - skills.medicine
+    - skills.leadership
+    - skills.tactics
+  cash:
+    - 1000
+    - 5000
+    - 10000
+    - 10000
+    - 20000
+    - 50000
+    - 50000
+  benefits:
+    - low-passage
+    - edu
+    - weapon
+    - mid-passage
+    - weapon
+    - high-passage
+    - soc
