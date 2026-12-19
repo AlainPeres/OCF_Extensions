@@ -8,6 +8,9 @@ tags:
   - creation
   - creation.species
   - creation.psionics
+  - creation.career
+  - creation.training
+  - creation.benefits
   - creation.identity
   - creation.background
   - creation.finish
@@ -97,6 +100,24 @@ fields:
   # Cash (credits).
   money.cash: { type: integer, input: true, default: 0, min: 0 }
   money.debt: { type: integer, input: true, default: 0, min: 0 }
+  # Retirement pay (careers, Retirement Pay): from the end of the 5th term, Cr. 10,000 a year,
+  # plus 2,000 a term beyond.
+  money.pension:
+    type: integer
+    formula: >-
+      sumCopies(copy.state.terms, copy.type == 'career') >= 5
+        ? 10000 + 2000 * (sumCopies(copy.state.terms, copy.type == 'career') - 5) : 0
+
+  # Mustering-out benefits that are not money or characteristics.
+  benefits.contacts: { type: integer, input: true, default: 0, min: 0 }
+  benefits.weapons: { type: integer, input: true, default: 0, min: 0 }
+  benefits.shipShares: { type: integer, input: true, default: 0, min: 0 }
+  # Rolls on the Cash tables so far: three at most, whatever the careers.
+  benefits.cashRolls: { type: integer, input: true, default: 0, min: 0, max: 3 }
+
+  # What befell the character in creation: each event, mishap and injury rolled, as
+  # '<term>:<ID>' (a set keeps no order; the term restores it).
+  char.history: { type: set, of: string, input: true, default: [] }
 
   # Identity.
   identity.name: { type: string, input: true, default: '' }
@@ -156,11 +177,41 @@ contentTypes:
       commissionTarget: { type: integer, default: 0 }
       # A DM to qualify from age 34 (the navy's -2).
       qualificationAgeDm: { type: integer, default: 0 }
+      # The Skills and Training tables (1d6), each entry a skill ID or a characteristic (str,
+      # dex…, +1), with its speciality beside it ('' none, 'any' the player's pick).
+      personal: { type: list, of: string, default: [] }
+      personalSpec: { type: list, of: string, default: [] }
+      service: { type: list, of: string, default: [] }
+      serviceSpec: { type: list, of: string, default: [] }
+      advanced: { type: list, of: string, default: [] }
+      advancedSpec: { type: list, of: string, default: [] }
+      advancedMinEdu: { type: integer, default: 8 }
+      # The skill each rank brings (enlisted from rank 0, officer from O1 at 1), with an
+      # alternative where the player picks one of two.
+      maxRank: { type: integer, default: 6 }
+      rankSkill: { type: list, of: string, default: [] }
+      rankSkillAlt: { type: list, of: string, default: [] }
+      rankSpec: { type: list, of: string, default: [] }
+      rankLevel: { type: list, of: integer, default: [] }
+      maxOfficerRank: { type: integer, default: 0 }
+      officerSkill: { type: list, of: string, default: [] }
+      officerSpec: { type: list, of: string, default: [] }
+      officerLevel: { type: list, of: integer, default: [] }
+      # Mishaps: their dice; the injury each result brings (0 none, 1 the Injury table, 2 twice
+      # and the lower result) and a loss to every physical characteristic, by result from 1.
+      mishapDice: { type: dice, default: 1d6 }
+      mishapInjury: { type: list, of: integer, default: [] }
+      mishapPhysicalLoss: { type: list, of: integer, default: [] }
+      # Mustering out (1d6, up to 7 with DMs): the Cash table and the Benefits table (an entry is
+      # '', edu or soc (+1), contact, weapon, ship-share or ship-shares-2).
+      cash: { type: list, of: integer, default: [] }
+      benefits: { type: list, of: string, default: [] }
     state:
       level: { type: integer, default: 0, min: 0 }
       rank: { type: integer, default: 0, min: 0, max: 6 }
       terms: { type: integer, default: 0, min: 0 }
       commissioned: { type: boolean, default: false }
+      officerRank: { type: integer, default: 0, min: 0 }
       survived: { type: boolean, default: true }
       assignment: { type: string, default: '' }
 
@@ -175,6 +226,9 @@ contentTypes:
       survivalTarget: { type: integer, default: 0 }
       advancementChar: { type: enum, values: [str, dex, end, int, edu, soc], default: edu }
       advancementTarget: { type: integer, default: 0 }
+      # The Specialist table (1d6) of the assignment, as the career's tables.
+      specialist: { type: list, of: string, default: [] }
+      specialistSpec: { type: list, of: string, default: [] }
 
   # A skill. One copy per speciality the character holds: the copy without a speciality is the
   # skill itself (Engineer 0), each other copy one speciality (Engineer (j-drive) 1). A check

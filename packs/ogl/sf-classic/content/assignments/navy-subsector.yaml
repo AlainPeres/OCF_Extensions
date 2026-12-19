@@ -8,3 +8,6 @@ fields:
   survivalTarget: 6
   advancementChar: edu
   advancementTarget: 7
+  specialist:
+    [skills.pilot, skills.mechanic, skills.sensors, skills.comms, skills.gunner, skills.vacc-suit]
+  specialistSpec: [any, '', '', '', any, '']

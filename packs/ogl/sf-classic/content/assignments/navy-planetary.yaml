@@ -8,3 +8,13 @@ fields:
   survivalTarget: 5
   advancementChar: edu
   advancementTarget: 7
+  specialist:
+    [
+      skills.pilot,
+      skills.space-sciences,
+      skills.sensors,
+      skills.comms,
+      skills.gunner,
+      skills.mechanic,
+    ]
+  specialistSpec: [any, any, '', '', turrets, '']
