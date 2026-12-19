@@ -1,0 +1,94 @@
+specVersion: 0.4.0
+id: ogl-sf-classic-mara-vance
+packs:
+  - id: ogl-sf-classic
+    version: 0.1.0
+values:
+  ogl-sf-classic:characteristics.str.base: 7
+  ogl-sf-classic:characteristics.dex.base: 6
+  ogl-sf-classic:characteristics.end.base: 11
+  ogl-sf-classic:characteristics.int.base: 5
+  ogl-sf-classic:characteristics.edu.base: 8
+  ogl-sf-classic:characteristics.soc.base: 9
+  ogl-sf-classic:char.age: 30
+  ogl-sf-classic:char.history:
+    - 1:navy-crewman-event-13
+    - 2:navy-crewman-event-22
+    - 3:navy-crewman-event-24
+  ogl-sf-classic:char.terms: 3
+  ogl-sf-classic:money.cash: 11000
+  ogl-sf-classic:benefits.cashRolls: 3
+  ogl-sf-classic:benefits.weapons: 1
+  ogl-sf-classic:identity.name: Mara Vance
+  ogl-sf-classic:identity.gender: Female
+features:
+  - id: species
+    item: ogl-sf-classic:species.human
+  - id: skills-drive-1
+    item: ogl-sf-classic:skills.drive
+    state:
+      level: 0
+      specialty: ''
+  - id: skills-vacc-suit-1
+    item: ogl-sf-classic:skills.vacc-suit
+    state:
+      level: 0
+      specialty: ''
+  - id: skills-zero-g-1
+    item: ogl-sf-classic:skills.zero-g
+    state:
+      level: 0
+      specialty: ''
+  - id: career
+    item: ogl-sf-classic:careers.navy-crewman
+    state:
+      assignment: ogl-sf-classic:assignments.navy-subsector
+      commissioned: true
+      officerRank: 2
+      terms: 3
+      survived: true
+  - id: skills-pilot-1
+    item: ogl-sf-classic:skills.pilot
+    state:
+      level: 0
+      specialty: ''
+  - id: skills-discipline-1
+    item: ogl-sf-classic:skills.discipline
+    state:
+      level: 0
+      specialty: ''
+  - id: skills-mechanic-1
+    item: ogl-sf-classic:skills.mechanic
+    state:
+      level: 0
+      specialty: ''
+  - id: skills-gun-combat-1
+    item: ogl-sf-classic:skills.gun-combat
+    state:
+      level: 0
+      specialty: ''
+  - id: skills-melee-1
+    item: ogl-sf-classic:skills.melee
+    state:
+      level: 1
+      specialty: blade
+  - id: skills-leadership-1
+    item: ogl-sf-classic:skills.leadership
+    state:
+      level: 1
+      specialty: ''
+  - id: skills-engineer-1
+    item: ogl-sf-classic:skills.engineer
+    state:
+      level: 1
+      specialty: power
+  - id: skills-pilot-2
+    item: ogl-sf-classic:skills.pilot
+    state:
+      level: 1
+      specialty: small-craft
+  - id: skills-sensors-1
+    item: ogl-sf-classic:skills.sensors
+    state:
+      level: 2
+      specialty: ''
