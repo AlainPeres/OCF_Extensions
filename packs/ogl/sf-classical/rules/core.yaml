@@ -14,6 +14,7 @@ tags:
   - creation.benefits
   - creation.identity
   - creation.background
+  - creation.homeworld
   - creation.finish
   - combat
   - attack
@@ -87,6 +88,78 @@ fields:
   char.diedInCreation: { type: boolean, input: true, default: false }
   # What befell the character in creation: each mishap and injury, as '<term>:<ID>'.
   char.history: { type: set, of: string, input: true, default: [] }
+
+  # The homeworld (Worlds): its Universal World Profile, rolled at creation (roll-homeworld) or
+  # entered (the referee's world). Its trade codes and law descriptor follow from it, and give the
+  # homeworld skills (Homeworld Skills); Extreme Law (10+) counts as High Law.
+  homeworld.starport: { type: enum, values: [a, b, c, d, e, x], input: true, default: c }
+  homeworld.size: { type: integer, input: true, default: 8, min: 0, max: 10 }
+  homeworld.atmosphere: { type: integer, input: true, default: 6, min: 0, max: 15 }
+  homeworld.hydrographics: { type: integer, input: true, default: 7, min: 0, max: 10 }
+  homeworld.population: { type: integer, input: true, default: 7, min: 0, max: 10 }
+  homeworld.government: { type: integer, input: true, default: 4, min: 0, max: 15 }
+  homeworld.lawLevel: { type: integer, input: true, default: 4, min: 0, max: 20 }
+  homeworld.techLevel: { type: integer, input: true, default: 8, min: 0, max: 30 }
+  homeworld.law:
+    type: enum
+    values: [no, low, medium, high, extreme]
+    formula: >-
+      homeworld.lawLevel == 0 ? 'no' : homeworld.lawLevel <= 3 ? 'low' : homeworld.lawLevel <= 6
+      ? 'medium' : homeworld.lawLevel <= 9 ? 'high' : 'extreme'
+  # Trade codes (UWP Values for Trade Codes).
+  homeworld.tradeCodes:
+    type: set
+    of: string
+    formula: >-
+      (homeworld.atmosphere >= 4 && homeworld.atmosphere <= 9 && homeworld.hydrographics >= 4 &&
+      homeworld.hydrographics <= 8 && homeworld.population >= 5 && homeworld.population <= 7 ?
+      ['ag'] : []) + (homeworld.size == 0 && homeworld.atmosphere == 0 && homeworld.hydrographics
+      == 0 ? ['as'] : []) + (homeworld.population == 0 && homeworld.government == 0 &&
+      homeworld.lawLevel == 0 ? ['ba'] : []) + (homeworld.atmosphere >= 2 &&
+      homeworld.hydrographics == 0 ? ['de'] : []) + (homeworld.atmosphere >= 10 &&
+      homeworld.hydrographics >= 1 ? ['fl'] : []) + (homeworld.atmosphere in [5, 6, 8] &&
+      homeworld.hydrographics >= 4 && homeworld.hydrographics <= 9 && homeworld.population >= 4 &&
+      homeworld.population <= 8 ? ['ga'] : []) + (homeworld.population >= 9 ? ['hi'] : []) +
+      (homeworld.techLevel >= 12 ? ['ht'] : []) + (homeworld.atmosphere <= 1 &&
+      homeworld.hydrographics >= 1 ? ['ic'] : []) + (homeworld.atmosphere in [0, 1, 2, 4, 7, 9] &&
+      homeworld.population >= 9 ? ['in'] : []) + (homeworld.population >= 1 &&
+      homeworld.population <= 3 ? ['lo'] : []) + (homeworld.techLevel <= 5 ? ['lt'] : []) +
+      (homeworld.atmosphere <= 3 && homeworld.hydrographics <= 3 && homeworld.population >= 6 ?
+      ['na'] : []) + (homeworld.population >= 4 && homeworld.population <= 6 ? ['ni'] : []) +
+      (homeworld.atmosphere >= 2 && homeworld.atmosphere <= 5 && homeworld.hydrographics <= 3 ?
+      ['po'] : []) + (homeworld.atmosphere in [6, 8] && homeworld.population >= 6 &&
+      homeworld.population <= 8 ? ['ri'] : []) + (homeworld.hydrographics == 10 ? ['wa'] : []) +
+      (homeworld.atmosphere == 0 ? ['va'] : [])
+  # Homeworld skills (by planetary description, then by trade code).
+  homeworld.skills:
+    type: set
+    of: string
+    formula: >-
+      (homeworld.law in ['high', 'extreme'] ? [@skills.melee-combat] : [@skills.gun-combat]) +
+      ('ag' in homeworld.tradeCodes || 'ga' in homeworld.tradeCodes || 'po' in
+      homeworld.tradeCodes ? [@skills.animals] : []) + ('as' in homeworld.tradeCodes || 'ic' in
+      homeworld.tradeCodes || 'va' in homeworld.tradeCodes ? [@skills.zero-g] : []) + ('de' in
+      homeworld.tradeCodes || 'lt' in homeworld.tradeCodes ? [@skills.survival] : []) + ('fl' in
+      homeworld.tradeCodes || 'wa' in homeworld.tradeCodes ? [@skills.watercraft] : []) + ('ht'
+      in homeworld.tradeCodes ? [@skills.computer] : []) + ('hi' in homeworld.tradeCodes ?
+      [@skills.streetwise] : []) + ('in' in homeworld.tradeCodes ? [@skills.broker] : []) +
+      ('ri' in homeworld.tradeCodes ? [@skills.carousing] : [])
+  # The homeworld skills not yet held, nor any of their specializations: the background picks
+  # offer them first.
+  homeworld.open:
+    type: set
+    of: string
+    formula: >-
+      (@skills.gun-combat in homeworld.skills && countCopies(copy.item == @skills.gun-combat || copy.item in itemField(@skills.gun-combat, 'cascade', [])) == 0 ? [@skills.gun-combat] : [])
+      + (@skills.melee-combat in homeworld.skills && countCopies(copy.item == @skills.melee-combat || copy.item in itemField(@skills.melee-combat, 'cascade', [])) == 0 ? [@skills.melee-combat] : [])
+      + (@skills.animals in homeworld.skills && countCopies(copy.item == @skills.animals || copy.item in itemField(@skills.animals, 'cascade', [])) == 0 ? [@skills.animals] : [])
+      + (@skills.zero-g in homeworld.skills && countCopies(copy.item == @skills.zero-g || copy.item in itemField(@skills.zero-g, 'cascade', [])) == 0 ? [@skills.zero-g] : [])
+      + (@skills.survival in homeworld.skills && countCopies(copy.item == @skills.survival || copy.item in itemField(@skills.survival, 'cascade', [])) == 0 ? [@skills.survival] : [])
+      + (@skills.watercraft in homeworld.skills && countCopies(copy.item == @skills.watercraft || copy.item in itemField(@skills.watercraft, 'cascade', [])) == 0 ? [@skills.watercraft] : [])
+      + (@skills.computer in homeworld.skills && countCopies(copy.item == @skills.computer || copy.item in itemField(@skills.computer, 'cascade', [])) == 0 ? [@skills.computer] : [])
+      + (@skills.streetwise in homeworld.skills && countCopies(copy.item == @skills.streetwise || copy.item in itemField(@skills.streetwise, 'cascade', [])) == 0 ? [@skills.streetwise] : [])
+      + (@skills.broker in homeworld.skills && countCopies(copy.item == @skills.broker || copy.item in itemField(@skills.broker, 'cascade', [])) == 0 ? [@skills.broker] : [])
+      + (@skills.carousing in homeworld.skills && countCopies(copy.item == @skills.carousing || copy.item in itemField(@skills.carousing, 'cascade', [])) == 0 ? [@skills.carousing] : [])
 
   # Injury (Damage Results): wounded with a characteristic damaged, seriously wounded with all
   # three, unconscious with two at 0, dead with three.

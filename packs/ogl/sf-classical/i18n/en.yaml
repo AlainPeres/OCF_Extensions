@@ -20,6 +20,29 @@ fields.identity.species.name: Species
 fields.char.age.name: Age
 fields.char.terms.name: Terms Served
 fields.char.homeworld.name: Homeworld
+fields.homeworld.starport.name: Starport
+fields.homeworld.starport.values.a.name: A (Excellent)
+fields.homeworld.starport.values.b.name: B (Good)
+fields.homeworld.starport.values.c.name: C (Routine)
+fields.homeworld.starport.values.d.name: D (Poor)
+fields.homeworld.starport.values.e.name: E (Frontier)
+fields.homeworld.starport.values.x.name: X (None)
+fields.homeworld.size.name: Size
+fields.homeworld.atmosphere.name: Atmosphere
+fields.homeworld.hydrographics.name: Hydrographics
+fields.homeworld.population.name: Population
+fields.homeworld.government.name: Government
+fields.homeworld.lawLevel.name: Law Level
+fields.homeworld.techLevel.name: Technology Level
+fields.homeworld.law.name: Law
+fields.homeworld.law.values.no.name: No Law
+fields.homeworld.law.values.low.name: Low Law
+fields.homeworld.law.values.medium.name: Medium Law
+fields.homeworld.law.values.high.name: High Law
+fields.homeworld.law.values.extreme.name: Extreme Law
+fields.homeworld.tradeCodes.name: Trade codes
+fields.homeworld.skills.name: Homeworld skills
+fields.homeworld.open.name: Homeworld skills not yet held
 fields.money.cash.name: Cash (Credits)
 fields.money.debt.name: Debt (Credits)
 fields.combat.stance.name: Stance
@@ -123,6 +146,7 @@ tags.psionic.name: Psionic
 tags.creation.species.name: Species
 tags.creation.identity.name: Identity
 tags.creation.background.name: Background skills
+tags.creation.homeworld.name: Homeworld
 tags.creation.finish.name: Finish
 types.career.name: Career
 types.armor.fields.cost.name: Cost (Cr)
@@ -482,6 +506,11 @@ actions.create-character.options.death.name: 'Death'
 actions.create-character.options.another.name: 'Another career'
 actions.create-character.options.finish.name: 'Finish the character'
 actions.create-character.steps.backgroundPick.prompt: 'Pick a background skill (the first two from your homeworld, the rest from your education).'
+actions.create-character.steps.homeworld.prompt: "Your homeworld: roll its profile with the world rules, or keep the one set on the sheet (the referee's world)."
+actions.create-character.options.roll.name: Roll the homeworld
+actions.create-character.options.given.name: The profile on the sheet
+actions.roll-homeworld.name: Roll a homeworld
+actions.roll-homeworld.results.rolled.name: Rolled
 actions.create-character.steps.survivalRule.prompt: 'What does a failed survival roll do?'
 actions.serve-career.name: 'Serve a career'
 actions.serve-career.params.random.name: 'Random'

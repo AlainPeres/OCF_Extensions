@@ -1,9 +1,9 @@
 # Character creation (Character Creation Checklist): species, characteristics, Psionic Strength
-# (with the referee's permission), background skills (homeworld and education), then careers one
-# after another (serve-career: qualification or the Drifter or the Draft, basic training, terms
-# of anagathics, survival, commission and advancement, skills and training, aging and
-# reenlistment, then mustering out), up to seven terms, the debt paid and the starting equipment
-# bought. One action serves the guided start and the random one (params.random).
+# (with the referee's permission), the homeworld (rolled or entered), background skills (homeworld
+# and education), then careers one after another (serve-career: qualification or the Drifter or
+# the Draft, basic training, terms of anagathics, survival, commission and advancement, skills and
+# training, aging and reenlistment, then mustering out), up to seven terms, the debt paid and the
+# starting equipment bought. One action serves the guided start and the random one (params.random).
 #
 # The SRD's optional rule for a failed survival roll (a mishap instead of death) is the
 # recommended pick. A characteristic brought to 0 by an injury or by aging is a crisis: the
@@ -111,8 +111,20 @@ actions:
               skill: "itemField(steps.species.picked, 'skills', [])[size(steps.speciesSkills)]"
               level: 0
               random: params.random
+      # The homeworld (Homeworld): rolled with the world rules, or the profile set on the sheet
+      # (the referee's world).
+      - id: homeworld
+        kind: choice
+        tags: [creation.homeworld]
+        options: [{ id: roll }, { id: given }]
+        recommend: "'roll'"
+      - id: rollHomeworld
+        kind: action
+        when: "steps.homeworld.picked == 'roll'"
+        use: roll-homeworld
       # Background skills (Background Skills): 3 + Edu DM at level 0, the first two from the
-      # homeworld's skills (its law level and trade codes), the rest from the education list.
+      # homeworld's skills (its law level and trade codes) while it has one not held, the rest from
+      # the education list.
       - id: backgroundCount
         kind: branch
         sheet: proposed
@@ -130,16 +142,18 @@ actions:
             options:
               values:
                 formula: >-
-                  size(steps.background) < 2
-                    ? [@skills.gun-combat, @skills.melee-combat, @skills.animals, @skills.zero-g,
-                      @skills.survival, @skills.watercraft, @skills.computer, @skills.streetwise,
-                      @skills.broker, @skills.carousing]
+                  size(steps.background) < 2 && size(homeworld.open) > 0
+                    ? homeworld.open
                     : [@skills.admin, @skills.advocate, @skills.animals, @skills.carousing,
                       @skills.comms, @skills.computer, @skills.electronics, @skills.engineering,
                       @skills.life-sciences, @skills.linguistics, @skills.mechanics,
                       @skills.medicine, @skills.physical-sciences, @skills.social-sciences,
                       @skills.space-sciences]
-              where: "size(itemField(value, 'cascade', [])) > 0 || countCopies(copy.item == value) == 0"
+              # A homeworld skill not held (homeworld.open); an education skill once, a cascade
+              # skill for another specialization.
+              where: >-
+                size(steps.background) < 2 && size(homeworld.open) > 0 ||
+                size(itemField(value, 'cascade', [])) > 0 || countCopies(copy.item == value) == 0
             random: params.random
             recommend: options[0]
           - id: backgroundSkill
@@ -1288,3 +1302,99 @@ actions:
         data:
           paid: floor(params.cost * flags.percent / 100)
           owed: params.cost - floor(params.cost * flags.percent / 100)
+
+  # A homeworld rolled (Worlds): its Universal World Profile, each value from those before it. A
+  # homeworld has people: a population of 0 is read as 1, so its government, law and technology
+  # follow their rolls.
+  - id: roll-homeworld
+    tags: [creation]
+    available: character.creating
+    results: [rolled]
+    steps:
+      - { id: rollSize, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollAtmosphere, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollHydrographics, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollPopulation, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollStarport, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollGovernment, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollLaw, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollTech, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - id: size
+        kind: branch
+        cases: [{ when: true, flags: { size: steps.rollSize.total - 2 } }]
+      - id: atmosphere
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              atm: 'flags.size == 0 ? 0 : min(15, max(0, steps.rollAtmosphere.total - 7 + flags.size))'
+      - id: hydrographics
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              hydro: >-
+                flags.size <= 1 ? 0 : min(10, max(0, steps.rollHydrographics.total - 7 + flags.size
+                + (flags.atm in [0, 1, 10, 11, 12] ? -4 : flags.atm == 14 ? -2 : 0)))
+      - id: population
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              pop: >-
+                min(10, max(1, steps.rollPopulation.total - 2 + (flags.size <= 2 ? -1 : 0) +
+                (flags.atm >= 10 ? -2 : 0) + (flags.atm == 6 ? 3 : 0) + (flags.atm in [5, 8] ? 1 : 0)
+                + (flags.hydro == 0 && flags.atm < 3 ? -2 : 0)))
+      - id: starport
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              port: >-
+                steps.rollStarport.total - 7 + flags.pop >= 11 ? 'a' : steps.rollStarport.total - 7
+                + flags.pop >= 9 ? 'b' : steps.rollStarport.total - 7 + flags.pop >= 7 ? 'c' :
+                steps.rollStarport.total - 7 + flags.pop >= 5 ? 'd' : steps.rollStarport.total - 7 +
+                flags.pop >= 3 ? 'e' : 'x'
+              gov: min(15, max(0, steps.rollGovernment.total - 7 + flags.pop))
+      - id: law
+        kind: branch
+        cases:
+          - when: true
+            flags: { law: 'flags.gov == 0 ? 0 : max(0, steps.rollLaw.total - 7 + flags.gov)' }
+      # Technology Level DMs by UWP Values, then the minimums.
+      - id: tech
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              tech: >-
+                max(0, steps.rollTech.total + (flags.port == 'a' ? 6 : flags.port == 'b' ? 4 :
+                flags.port == 'c' ? 2 : flags.port == 'x' ? -4 : 0) + (flags.size <= 1 ? 2 :
+                flags.size <= 4 ? 1 : 0) + (flags.atm <= 3 || flags.atm >= 10 ? 1 : 0) + (flags.hydro
+                == 0 || flags.hydro == 9 ? 1 : flags.hydro == 10 ? 2 : 0) + (flags.pop <= 5 ? 1 :
+                flags.pop == 9 ? 1 : flags.pop == 10 ? 2 : 0) + (flags.gov == 0 || flags.gov == 5 ? 1
+                : flags.gov == 7 ? 2 : flags.gov == 13 || flags.gov == 14 ? -2 : 0))
+      - id: techMinimum
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              tech: >-
+                max(max(flags.tech, (flags.hydro == 0 || flags.hydro == 10) && flags.pop >= 6 ? 4 :
+                0), max(flags.atm in [4, 7, 9] ? 5 : 0, flags.atm <= 3 || (flags.atm >= 10 &&
+                flags.atm <= 12) || (flags.atm >= 13 && flags.atm <= 14 && flags.hydro == 10) ? 7 :
+                0))
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: homeworld.starport, value: flags.port }
+          - { type: set, field: homeworld.size, value: flags.size }
+          - { type: set, field: homeworld.atmosphere, value: flags.atm }
+          - { type: set, field: homeworld.hydrographics, value: flags.hydro }
+          - { type: set, field: homeworld.population, value: flags.pop }
+          - { type: set, field: homeworld.government, value: flags.gov }
+          - { type: set, field: homeworld.lawLevel, value: flags.law }
+          - { type: set, field: homeworld.techLevel, value: flags.tech }
+      - id: done
+        kind: outcome
+        result: "'rolled'"
