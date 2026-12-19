@@ -73,3 +73,7 @@ fields:
     - explorers-society
     - courier-vessel
     - ''
+  medicalBills:
+    - 75
+    - 100
+    - 100

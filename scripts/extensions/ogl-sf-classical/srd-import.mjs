@@ -247,6 +247,25 @@ for (const file of readdirSync(SRD)) {
     });
   }
 }
+// The share of medical care an employer pays (Medical Care, Table: Medical Bills): the percent on
+// 2D6 + rank of 4+, 8+ and 12+, by career.
+{
+  const text = read('003_');
+  const rows = text
+    .slice(text.indexOf('Table: Medical Bills'))
+    .split('\n')
+    .filter((l) => l.startsWith('|'));
+  for (const l of rows.slice(2)) {
+    const [names, ...pcts] = cells(l);
+    const share = pcts.map((p) => Number(p.replace('%', '')));
+    for (const name of names.split(/,\s*/)) {
+      const c = careers.find((x) => x.name === name);
+      if (c) c.fields.medicalBills = share;
+      else report.push(`medical bills for an unknown career: ${name}`);
+    }
+  }
+  for (const c of careers) if (!c.fields.medicalBills) report.push(`no medical bills: ${c.name}`);
+}
 for (const name of unknownSkills) {
   const id = skillId(name);
   skills.set(id, { id, name, description: '', cascade: [], groups: [] });

@@ -73,3 +73,7 @@ fields:
     - mid-passage
     - high-passage
     - soc
+  medicalBills:
+    - 0
+    - 50
+    - 75

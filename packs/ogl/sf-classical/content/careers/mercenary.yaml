@@ -73,3 +73,7 @@ fields:
     - soc
     - high-passage
     - 1d6-ship-shares
+  medicalBills:
+    - 50
+    - 75
+    - 100

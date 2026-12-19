@@ -73,3 +73,7 @@ fields:
     - soc
     - high-passage
     - research-vessel
+  medicalBills:
+    - 50
+    - 75
+    - 100

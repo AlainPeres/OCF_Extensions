@@ -73,3 +73,7 @@ fields:
     - explorers-society
     - high-passage
     - ''
+  medicalBills:
+    - 50
+    - 75
+    - 100

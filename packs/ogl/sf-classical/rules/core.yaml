@@ -107,6 +107,8 @@ fields:
   # Money (Currency): credits, and debts (medical care, legal costs, anagathics).
   money.cash: { type: integer, input: true, default: 0, min: 0 }
   money.debt: { type: integer, input: true, default: 0, min: 0 }
+  # Terms on anagathics in a row (Anagathics): a DM on aging rolls; 0 once stopped.
+  char.anagathicTerms: { type: integer, input: true, default: 0, min: 0 }
   # Retirement pay (Reenlistment and Retirement): 5 or more terms in one career, Cr10,000 a
   # year and Cr2,000 a term beyond the fifth.
   money.pension:
@@ -212,6 +214,8 @@ contentTypes:
       # characteristic, low-passage, mid-passage, high-passage, weapon, explorers-society,
       # 1d6-ship-shares, courier-vessel, research-vessel…).
       cash: { type: list, of: integer, default: [] }
+      # The percent of medical care the employer pays on 2D6 + rank of 4+, 8+ and 12+.
+      medicalBills: { type: list, of: integer, default: [0, 0, 0] }
       benefits: { type: list, of: string, default: [] }
     state:
       rank: { type: integer, default: 0, min: 0, max: 6 }

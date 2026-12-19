@@ -73,3 +73,7 @@ fields:
     - weapon
     - high-passage
     - soc
+  medicalBills:
+    - 0
+    - 50
+    - 75

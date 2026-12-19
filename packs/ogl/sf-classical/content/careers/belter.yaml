@@ -73,3 +73,7 @@ fields:
     - 1d6-ship-shares
     - high-passage
     - ''
+  medicalBills:
+    - 0
+    - 50
+    - 75

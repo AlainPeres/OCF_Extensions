@@ -73,3 +73,7 @@ fields:
     - mid-passage
     - mid-passage
     - ''
+  medicalBills:
+    - 0
+    - 50
+    - 75
