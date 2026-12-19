@@ -242,6 +242,8 @@ contentTypes:
   # damage dice, rate of fire, recoil, damage type, cost and TL. A number the SRD doesn't give
   # is left out.
   weapon:
+    carried: true
+    equippable: true
     copies: { perItem: 1 }
     fields:
       weaponType: { type: enum, values: [melee, ranged, thrown, heavy], default: ranged }
@@ -257,21 +259,54 @@ contentTypes:
       recoil: { type: boolean, default: false }
       damageType: { type: string }
       cost: { type: integer }
+      weight: { type: decimal }
       technologyLevel: { type: integer }
 
   # Armor (Armor): its rating (and against lasers, where it differs), the skill it needs, cost
   # and TL. One suit at a time, Reflec aside.
   armor:
+    carried: true
+    equippable: true
     copies: { perItem: 1 }
     fields:
       protection: { type: integer, default: 0 }
       protectionLaser: { type: integer }
       skill: { type: id, of: skill }
       cost: { type: integer }
+      weight: { type: decimal }
       technologyLevel: { type: integer }
 
+  # Equipment (Equipment): its category, cost (Cr, the least where the SRD gives a range or a
+  # floor), weight (kg) and TL; a computer's or a program's rating; an explosive's damage (times
+  # a multiplier) and radius (meters); ammunition's weapon and rounds. A number the SRD doesn't
+  # give is left out. One copy, its quantity counting several.
   gear:
+    carried: true
     copies: { perItem: 1 }
     fields:
+      category:
+        type: enum
+        values:
+          - communicator
+          - computer
+          - computer-option
+          - software
+          - drug
+          - explosive
+          - personal-device
+          - sensory-aid
+          - shelter
+          - survival
+          - tool
+          - ammunition
+          - weapon-accessory
+        default: personal-device
       cost: { type: integer }
+      weight: { type: decimal }
       technologyLevel: { type: integer }
+      rating: { type: integer }
+      damage: { type: dice }
+      damageMultiplier: { type: integer }
+      radius: { type: dice }
+      weapon: { type: id, of: weapon }
+      rounds: { type: string }
