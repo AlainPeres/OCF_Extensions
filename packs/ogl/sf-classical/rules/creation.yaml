@@ -131,14 +131,14 @@ actions:
               values:
                 formula: >-
                   size(steps.background) < 2
-                    ? ['skills.gun-combat', 'skills.melee-combat', 'skills.animals', 'skills.zero-g',
-                      'skills.survival', 'skills.watercraft', 'skills.computer', 'skills.streetwise',
-                      'skills.broker', 'skills.carousing']
-                    : ['skills.admin', 'skills.advocate', 'skills.animals', 'skills.carousing',
-                      'skills.comms', 'skills.computer', 'skills.electronics', 'skills.engineering',
-                      'skills.life-sciences', 'skills.linguistics', 'skills.mechanics',
-                      'skills.medicine', 'skills.physical-sciences', 'skills.social-sciences',
-                      'skills.space-sciences']
+                    ? [@skills.gun-combat, @skills.melee-combat, @skills.animals, @skills.zero-g,
+                      @skills.survival, @skills.watercraft, @skills.computer, @skills.streetwise,
+                      @skills.broker, @skills.carousing]
+                    : [@skills.admin, @skills.advocate, @skills.animals, @skills.carousing,
+                      @skills.comms, @skills.computer, @skills.electronics, @skills.engineering,
+                      @skills.life-sciences, @skills.linguistics, @skills.mechanics,
+                      @skills.medicine, @skills.physical-sciences, @skills.social-sciences,
+                      @skills.space-sciences]
               where: "size(itemField(value, 'cascade', [])) > 0 || countCopies(copy.item == value) == 0"
             random: params.random
             recommend: options[0]
