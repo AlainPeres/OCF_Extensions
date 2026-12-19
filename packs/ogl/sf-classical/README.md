@@ -30,12 +30,10 @@ the license and its section 15).
   anti-psionic applied); 39 weapons and 9 armors with their numbers.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
-Markdown. The sources hold the tables of six careers (Athlete, Aerospace System Defense, Agent,
-Barbarian, Belter, Bureaucrat); the other eighteen, the Drifter among them, are on pages the
-sources don't have yet: the import takes them when they are added. Until then a failed
-qualification leads to the Draft (Aerospace System Defense) or ends the creation.
+Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
+and Material Benefits; the Drifter and the Draft's six careers among them.
 
-Not yet modelled: the other eighteen careers; homeworld trade codes and law level (the player
+Not yet modelled: homeworld trade codes and law level (the player
 picks among the homeworld skills); medical bills paid by an employer, anagathics; connections
 and starting equipment; the alien traits' other effects, maturity and aging ages; vehicles,
 spacecraft, trade, worlds and encounters.

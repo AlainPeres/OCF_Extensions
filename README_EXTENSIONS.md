@@ -3283,17 +3283,14 @@ after changing the sources.
 - 70 skills: a cascade skill lists its specializations (`cascade`), every skill the cascades it
   belongs to (`groups`: Grav Vehicle is in Aircraft and in Vehicle). Prospecting and Perception,
   which career tables name but the skill list doesn't, by name only;
-- the careers whose tables the sources hold: any file's `| Career | …` table, with its checks,
-  ranks (titles as texts, `rank0`…`rank6`) and rank skills, its four skill tables, Cash and
-  Material Benefits, its Draft roll;
+- the 24 careers (any file's `| Career | …` table, and the tables after it up to the next
+  heading: one table holding every section or a table a section, under a bold caption), with
+  their checks, ranks (titles as texts, `rank0`…`rank6`) and rank skills, their four skill
+  tables, Cash and Material Benefits, their Draft roll. Pilot, in rank skills, is Piloting;
 - 6 species (characteristic dice, traits, what the pack applies of them), 33 alien traits, the 5
   psionic talents with their learning DM;
 - 39 weapons (skill, range category, damage dice, rate of fire, recoil, cost, TL) and 9 armors
   (rating, against lasers, skill, cost, TL).
-
-The sources hold six careers' tables (Athlete, Aerospace System Defense, Agent, Barbarian,
-Belter, Bureaucrat); the other eighteen, the Drifter among them, are on three pages the sources
-don't have yet.
 
 ### Rules (`rules/`)
 
@@ -3322,8 +3319,7 @@ don't have yet.
 
 ### Not yet modelled
 
-The eighteen careers whose pages the sources lack (until then a failed qualification leads to
-the Draft's Aerospace System Defense, or ends the creation); the homeworld's trade codes and law
+The homeworld's trade codes and law
 level (the player picks among the homeworld skills); medical bills an employer pays, anagathics;
 connections and starting equipment; the alien traits' other effects and the species' maturity
 and aging ages; vehicles, spacecraft, trade, worlds and encounters.
