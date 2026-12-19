@@ -487,7 +487,7 @@ actions:
             sheet: proposed
             when: flags.survived
             cases:
-              - when: steps.reenlist.total == 12
+              - when: steps.reenlist.total == 12 && char.terms < 7
                 flags: { mustStay: true, canStay: true }
               - when: "steps.reenlist.total >= itemField(flags.career, 'reenlistTarget', 13) && char.terms < 7"
                 flags: { canStay: true }
