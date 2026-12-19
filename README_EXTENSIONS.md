@@ -17,9 +17,9 @@ Everything runs from the repo's TypeScript sources, so nothing needs a build: th
 
 | System          | Procedure                                                  | What you get                                      | Tested                             |
 | --------------- | ---------------------------------------------------------- | ------------------------------------------------- | ---------------------------------- |
-| Linux           | [Linux](#linux)                                            | Everything: 24 packs, ORC included                | Not yet                            |
-| macOS           | [macOS](#macos)                                            | Everything: 24 packs, ORC included                | Not yet                            |
-| Windows         | [Windows](#windows)                                        | 22 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
+| Linux           | [Linux](#linux)                                            | Everything: 25 packs, ORC included                | Not yet                            |
+| macOS           | [macOS](#macos)                                            | Everything: 25 packs, ORC included                | Not yet                            |
+| Windows         | [Windows](#windows)                                        | 23 packs on disk; ORC only in the universal tools | Yes, clone from GitHub, 2026-11-23 |
 | Windows via WSL | [Windows, cloned through WSL](#windows-cloned-through-wsl) | As Windows; a full clone stays in WSL             | Yes, 2026-11-24                    |
 
 Linux and macOS take the same commands. Windows needs a few more (no checkout at first,
@@ -53,9 +53,9 @@ pnpm validate
 What you should get:
 
 - `pnpm install` ends with `Done in …`;
-- `pnpm validate` ends with `Validated 24 pack(s) […] 65 character file(s) and 1 export(s): 0
-  error(s), 0 warning(s)` (the 24 packs: OCF's 16, `orc-2e` and `orc-sf-2e` included, and our 8;
-  the 65 characters: OCF's 30 examples, the 19 ORC ones and our 16 in `extensions/`);
+- `pnpm validate` ends with `Validated 25 pack(s) […] 66 character file(s) and 1 export(s): 0
+  error(s), 0 warning(s)` (the 25 packs: OCF's 16, `orc-2e` and `orc-sf-2e` included, and our 9;
+  the 66 characters: OCF's 30 examples, the 19 ORC ones and our 17 in `extensions/`);
 - `git status` says `nothing to commit, working tree clean`.
 
 No sparse checkout and no `core.protectNTFS`: every file is on disk, and the universal tools read
@@ -108,7 +108,7 @@ Step by step:
    esbuild` is pnpm 10's default and harmless.
 7. **The two `rmdir`** remove the links pnpm makes to the missing ORC packs
    ([pnpm's links to the ORC packs](#pnpms-links-to-the-orc-packs)). They print nothing.
-8. **`pnpm validate`** takes a few seconds, then ends with `Validated 22 pack(s) […] 46 character
+8. **`pnpm validate`** takes a few seconds, then ends with `Validated 23 pack(s) […] 47 character
    file(s) and 1 export(s): 0 error(s), 0 warning(s)`.
 
 `git status` then says `nothing to commit, working tree clean`, with `You are in a sparse checkout
@@ -123,7 +123,7 @@ junctions](#deleting-a-folder-that-holds-junctions)).
 
 What works: the SagaS, Jazz Age, D100 heroic and first edition fantasy sheets, the universal sheet
 (which even loads the ORC packs, from git: [PF2 in the universal
-tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 22 packs on disk, `pnpm typecheck`,
+tools](#pf2-in-the-universal-tools)), `pnpm validate` on the 23 packs on disk, `pnpm typecheck`,
 and merges from `upstream`. What doesn't: `pnpm validate` and `pnpm test` on the ORC packs,
 editing them, and `pnpm lint` on OCF's files ([GitHub setup](#github-setup)).
 
@@ -249,7 +249,7 @@ git status                             # nothing to commit, working tree clean, 
 pnpm install --frozen-lockfile
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-2e
 cmd /c rmdir packages\packs\node_modules\@opencharacter\orc-sf-2e
-pnpm validate                          # Validated 22 pack(s) […] 46 character file(s) […] 0 error(s)
+pnpm validate                          # Validated 23 pack(s) […] 47 character file(s) […] 0 error(s)
 ```
 
 - The copied `.git` comes from Linux, without a sparse checkout, so git first sees the left-out
@@ -322,66 +322,68 @@ Each game's folder in `scripts/extensions/` keeps what its pack is made from apa
 `sources/supplements/<name>/` each supplement's (a bestiary, the Open Cthulhu Mythos, SagaS's psionics, super powers and magic), with its
 own license where it has one; the imports, the sheet's server and its pages stay beside `sources/`.
 
-| Path                                                           | What                                                                                                   |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `packs/sagas/core/`                                            | The `sagas-core` pack (rules, 119 skills, 187 weapons, 14 armor, 15 species, 123 creatures)            |
-| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page, for SagaS, SagaS Psionics, Magic and Supers                  |
-| `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                          |
-| `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                            |
-| `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data (psionics and supers included), a random character             |
-| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools                   |
-| `scripts/extensions/display-lib.ts`                            | What a pack's display hints hide, for the SagaS and universal tools                                    |
-| `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                          |
-| `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                                        |
-| `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                               |
-| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL), for `sagas-psionics`                     |
-| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL), for `sagas-supers`                          |
-| `scripts/extensions/sagas-core/sources/supplements/magic/`     | The SagaS magic supplement in English (OGL), for `sagas-magic` (its tarot part left out)               |
-| `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                              |
-| `packs/sagas/psionics/`                                        | The `sagas-psionics` pack (9 disciplines, 23 powers, 99 effects), on `sagas-core`                      |
-| `scripts/extensions/sagas-core/psionics-import.mjs`            | The psionics supplement into the pack: disciplines, powers, effects                                    |
-| `packs/sagas/magic/`                                           | The `sagas-magic` pack (16 domains, 200 spells, 4 magic blades), on `sagas-core`                       |
-| `scripts/extensions/sagas-core/magic-import.mjs`               | The magic supplement into the pack: domains, spells, their casting data                                |
-| `packs/sagas/supers/`                                          | The `sagas-supers` pack (68 super powers, 19 advantages and disadvantages, packages), on `sagas-core`  |
-| `scripts/extensions/sagas-core/supers-import.mjs`              | The super powers supplement into the pack: powers, prices                                              |
-| `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)            |
-| `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                                      |
-| `scripts/extensions/d100-heroic/d100.ts` + `.html`             | D100 heroic sheet: Create and Play in one page                                                         |
-| `scripts/extensions/d100-heroic/d100-create.html`              | The D100 heroic sheet's Create mode                                                                    |
-| `scripts/extensions/d100-heroic/d100-play.html`                | The D100 heroic sheet's Play mode                                                                      |
-| `scripts/extensions/validate-pack.ts`                          | `pnpm validate`'s checks on one pack and its characters                                                |
-| `scripts/extensions/check-links.ts`                            | Before deleting a folder: where its links point, without following                                     |
-| `scripts/extensions/interface_postgresql.md`                   | A study: storing the sheets' characters in PostgreSQL (not implemented)                                |
-| `packs/lovecraft/jazz-age/`                                    | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)              |
-| `scripts/extensions/lovecraft-jazz-age/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                               |
-| `scripts/extensions/lovecraft-jazz-age/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                          |
-| `scripts/extensions/lovecraft-jazz-age/jazz.ts` + `.html`      | Jazz Age sheet: Create and Play in one page                                                            |
-| `scripts/extensions/lovecraft-jazz-age/jazz-create.html`       | The Jazz Age sheet's Create mode                                                                       |
-| `scripts/extensions/lovecraft-jazz-age/jazz-play.html`         | The Jazz Age sheet's Play mode                                                                         |
-| `scripts/extensions/lovecraft-jazz-age/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                                 |
-| `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                              |
-| `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals (and their effects), tomes, artifacts, cults, creatures |
-| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 616 spells, 259 items, 357 creatures)                 |
-| `scripts/extensions/ogl-1e/sources/rules/`                     | The first edition fantasy SRD the pack models (Markdown), and its OGL                                  |
-| `scripts/extensions/ogl-1e/ogl-1e.ts` + `.html`                | First edition fantasy sheet: Create and Play in one page                                               |
-| `scripts/extensions/ogl-1e/ogl-1e-create.html`                 | The first edition fantasy sheet's Create mode                                                          |
-| `scripts/extensions/ogl-1e/ogl-1e-play.html`                   | The first edition fantasy sheet's Play mode                                                            |
-| `scripts/extensions/ogl-1e/ogl-1e-lib.ts`                      | The first edition fantasy pages' own routes: the pack's data, an item's description                    |
-| `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                        |
-| `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                   |
-| `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                  |
-| `packs/ogl/supers/`                                            | The `ogl-supers` pack (core, advantages, powers, modifiers, combat, equipment, archetypes)             |
-| `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                              |
-| `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                             |
-| `scripts/extensions/ogl_supers/powers-import.mjs`              | The SRD into the pack: effects, sample powers, extras and flaws, the cost formulas                     |
-| `scripts/extensions/ogl_supers/equipment-import.mjs`           | The SRD into the pack: gear, vehicles, headquarters and their features                                 |
-| `scripts/extensions/ogl_supers/archetypes-import.ts`           | The SRD's archetypes, constructs and sample characters into the pack, checked in the engine            |
-| `scripts/extensions/ogl_supers/supers.ts` + `.html`            | Open superhero sheet: Create and Play in one page                                                      |
-| `scripts/extensions/ogl_supers/supers-create.html`             | The superhero sheet's Create mode                                                                      |
-| `scripts/extensions/ogl_supers/supers-play.html`               | The superhero sheet's Play mode                                                                        |
-| `scripts/extensions/ogl_supers/supers-lib.ts`                  | The superhero pages' own route: the pack's data (effects, extras and flaws, advantages, gear…)         |
-| `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic and first edition example characters, and those the sheets save           |
-| `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                         |
+| Path                                                           | What                                                                                                           |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `packs/sagas/core/`                                            | The `sagas-core` pack (rules, 119 skills, 187 weapons, 14 armor, 15 species, 123 creatures)                    |
+| `scripts/extensions/sagas-core/sagas.ts` + `.html`             | SagaS sheet: Create and Play in one page, for SagaS, SagaS Psionics, Magic and Supers                          |
+| `scripts/extensions/sagas-core/sagas-create.html`              | The SagaS sheet's Create mode                                                                                  |
+| `scripts/extensions/sagas-core/sagas-play.html`                | The SagaS sheet's Play mode                                                                                    |
+| `scripts/extensions/sagas-core/sagas-lib.ts`                   | The SagaS pages' own routes: their data (psionics and supers included), a random character                     |
+| `scripts/extensions/universal-lib.ts`                          | Shared server of the universal, SagaS, Jazz Age, D100 heroic and first edition tools                           |
+| `scripts/extensions/display-lib.ts`                            | What a pack's display hints hide, for the SagaS and universal tools                                            |
+| `scripts/extensions/universal.ts` + `.html`                    | Universal sheet for any pack: Create and Play                                                                  |
+| `scripts/extensions/sagas-core/sources/rules/`                 | The rules the pack models (OGL)                                                                                |
+| `scripts/extensions/sagas-core/sources/supplements/creatures/` | The bestiary the creatures come from (Open Game Content)                                                       |
+| `scripts/extensions/sagas-core/sources/supplements/psionics/`  | _Psioniques 0.6_ in English, adapted to the base rules (OGL), for `sagas-psionics`                             |
+| `scripts/extensions/sagas-core/sources/supplements/supers/`    | _Supers3_ (1999) in English, adapted to SagaS 0.995 (OGL), for `sagas-supers`                                  |
+| `scripts/extensions/sagas-core/sources/supplements/magic/`     | The SagaS magic supplement in English (OGL), for `sagas-magic` (its tarot part left out)                       |
+| `scripts/extensions/sagas-core/bestiary-import.mjs`            | The bestiary into the pack: creatures, species (`--check`: each creature)                                      |
+| `packs/sagas/psionics/`                                        | The `sagas-psionics` pack (9 disciplines, 23 powers, 99 effects), on `sagas-core`                              |
+| `scripts/extensions/sagas-core/psionics-import.mjs`            | The psionics supplement into the pack: disciplines, powers, effects                                            |
+| `packs/sagas/magic/`                                           | The `sagas-magic` pack (16 domains, 200 spells, 4 magic blades), on `sagas-core`                               |
+| `scripts/extensions/sagas-core/magic-import.mjs`               | The magic supplement into the pack: domains, spells, their casting data                                        |
+| `packs/sagas/supers/`                                          | The `sagas-supers` pack (68 super powers, 19 advantages and disadvantages, packages), on `sagas-core`          |
+| `scripts/extensions/sagas-core/supers-import.mjs`              | The super powers supplement into the pack: powers, prices                                                      |
+| `packs/d100/heroic/`                                           | The `d100-heroic` pack (rules, 33 skills, 93 weapons, 163 spells, 14 species, 72 creatures)                    |
+| `scripts/extensions/d100-heroic/sources/rules/`                | The SRD chapters the pack models (Markdown), and its terms of use                                              |
+| `scripts/extensions/d100-heroic/d100.ts` + `.html`             | D100 heroic sheet: Create and Play in one page                                                                 |
+| `scripts/extensions/d100-heroic/d100-create.html`              | The D100 heroic sheet's Create mode                                                                            |
+| `scripts/extensions/d100-heroic/d100-play.html`                | The D100 heroic sheet's Play mode                                                                              |
+| `scripts/extensions/validate-pack.ts`                          | `pnpm validate`'s checks on one pack and its characters                                                        |
+| `scripts/extensions/check-links.ts`                            | Before deleting a folder: where its links point, without following                                             |
+| `scripts/extensions/interface_postgresql.md`                   | A study: storing the sheets' characters in PostgreSQL (not implemented)                                        |
+| `packs/lovecraft/jazz-age/`                                    | The `lovecraft-jazz-age` pack (rules, 44 skills, 11 archetypes, 26 rituals, 41 creatures)                      |
+| `scripts/extensions/lovecraft-jazz-age/sources/rules/`         | The Jazz Age SRD the pack models (Markdown), and its OGL                                                       |
+| `scripts/extensions/lovecraft-jazz-age/sources/supplements/`   | The Open Cthulhu Mythos (`open-cthulhu-mythos/`), and its OGL                                                  |
+| `scripts/extensions/lovecraft-jazz-age/jazz.ts` + `.html`      | Jazz Age sheet: Create and Play in one page                                                                    |
+| `scripts/extensions/lovecraft-jazz-age/jazz-create.html`       | The Jazz Age sheet's Create mode                                                                               |
+| `scripts/extensions/lovecraft-jazz-age/jazz-play.html`         | The Jazz Age sheet's Play mode                                                                                 |
+| `scripts/extensions/lovecraft-jazz-age/jazz-lib.ts`            | The Jazz Age pages' own routes: the pack's data, an item's description                                         |
+| `scripts/extensions/lovecraft-jazz-age/srd-import.mjs`         | The SRD into the pack: skills, archetypes, weapons, armor                                                      |
+| `scripts/extensions/lovecraft-jazz-age/bestiary-import.mjs`    | The Open Cthulhu Mythos into the pack: rituals (and their effects), tomes, artifacts, cults, creatures         |
+| `packs/ogl/1e/`                                                | The `ogl-1e` pack (rules, 26 classes, 176 feats, 616 spells, 259 items, 357 creatures)                         |
+| `scripts/extensions/ogl-1e/sources/rules/`                     | The first edition fantasy SRD the pack models (Markdown), and its OGL                                          |
+| `scripts/extensions/ogl-1e/ogl-1e.ts` + `.html`                | First edition fantasy sheet: Create and Play in one page                                                       |
+| `scripts/extensions/ogl-1e/ogl-1e-create.html`                 | The first edition fantasy sheet's Create mode                                                                  |
+| `scripts/extensions/ogl-1e/ogl-1e-play.html`                   | The first edition fantasy sheet's Play mode                                                                    |
+| `scripts/extensions/ogl-1e/ogl-1e-lib.ts`                      | The first edition fantasy pages' own routes: the pack's data, an item's description                            |
+| `scripts/extensions/ogl-1e/srd-import.mjs`                     | The SRD into the pack: races, classes, feats, spells, equipment and magic items                                |
+| `scripts/extensions/ogl-1e/sources/supplements/bestiary/`      | The bestiary the pack models (Markdown), and its OGL                                                           |
+| `scripts/extensions/ogl-1e/bestiary-import.mjs`                | The bestiary into the pack: creature types, creatures, natural attacks, monster feats                          |
+| `packs/ogl/supers/`                                            | The `ogl-supers` pack (core, advantages, powers, modifiers, combat, equipment, archetypes)                     |
+| `scripts/extensions/ogl_supers/sources/`                       | The superhero SRD the pack models (Markdown), and its OGL                                                      |
+| `scripts/extensions/ogl_supers/srd-import.mjs`                 | The SRD into the pack: the advantages (names, kind, ranks)                                                     |
+| `scripts/extensions/ogl_supers/powers-import.mjs`              | The SRD into the pack: effects, sample powers, extras and flaws, the cost formulas                             |
+| `scripts/extensions/ogl_supers/equipment-import.mjs`           | The SRD into the pack: gear, vehicles, headquarters and their features                                         |
+| `scripts/extensions/ogl_supers/archetypes-import.ts`           | The SRD's archetypes, constructs and sample characters into the pack, checked in the engine                    |
+| `scripts/extensions/ogl_supers/supers.ts` + `.html`            | Open superhero sheet: Create and Play in one page                                                              |
+| `scripts/extensions/ogl_supers/supers-create.html`             | The superhero sheet's Create mode                                                                              |
+| `scripts/extensions/ogl_supers/supers-play.html`               | The superhero sheet's Play mode                                                                                |
+| `scripts/extensions/ogl_supers/supers-lib.ts`                  | The superhero pages' own route: the pack's data (effects, extras and flaws, advantages, gear…)                 |
+| `packs/ogl/sf-classic/`                                        | The `ogl-sf-classic` pack (characteristics, 49 skills, checks, combat, psionics, the Navy Crewman's life path) |
+| `scripts/extensions/ogl-sf-classic/sources/rules/`             | The classic SF SRD the pack models (Markdown), and its OGL                                                     |
+| `examples/characters/extensions/`                              | SagaS, Jazz Age, D100 heroic, first edition and classic SF example characters, and those the sheets save       |
+| `.vscode/launch.json`, `.vscode/settings.json`                 | Run and debug the current TS file from VS Code                                                                 |
 
 Our files stay apart from OCF's: scripts in `scripts/extensions/`, characters in
 `examples/characters/extensions/`. `pnpm validate` reads `examples/characters/` with its
@@ -3193,6 +3195,70 @@ Combine rank shown); the options that are only a choice of descriptor (the
 Energy Controller's energy), the Gimmick option (a 10-point device of
 powers the player picks); the Duplicator's and the Mob Boss's minions; the Craftsman (advantages
 outside the SRD) and the slime creature (defenses beyond its power level).
+
+## The classic SF pack (`packs/ogl/sf-classic`)
+
+The character rules of a classic science-fiction 2d6 game, from its OGL System Reference Documents
+(`scripts/extensions/ogl-sf-classic/sources/rules/`, Markdown): the core rules, and the navy of
+the starship supplement. The pack's ID is `ogl-sf-classic`, its license OGL 1.0a (`pack.yaml` and
+`LICENSE` hold the full text and the documents' section 15). The trademarks section 15 names are
+their owners': the pack uses generic names (the Interstellar Navy, no setting's language or
+polity).
+
+### Rules (`rules/`)
+
+- **`core.yaml`**: the six characteristics (`characteristics.{str…soc}`: base, racial, damage,
+  score, DM on the SRD's table: 0 −3, 1-2 −2, 3-5 −1, 6-8 +0, 9-11 +1, 12-14 +2, 15 +3); Psionic
+  Strength (`psi.*`: tested or not, 2d6 less the terms served, spent, its DM); age, terms, history
+  (`char.*`); the states (unconscious at 0 Strength or Dexterity, dead at 0 in all three); money,
+  retirement pay (Cr 10,000 and Cr 2,000 a term past the fifth) and the mustering-out benefits;
+  Jack of All Trades and the untrained DM (−3, less a level of Jack each); the content types.
+  A skill is a copy a speciality (Engineer 0, Engineer (j-drive) 1), and a check takes the higher.
+- **`combat.yaml`**: characteristic and skill checks (2d6 + DMs, 8+, Simple +6 to Formidable
+  −6, the Effect), melee and ranged attacks (cover, stance, aiming, range, dodge, parry),
+  initiative (2d6 + Dex DM), damage (armour first, an Effect 6+ deals at least 1, then
+  Endurance, then Strength or Dexterity, then the other), healing.
+- **`psionics.yaml`**: a talent's check (2d6 + its level + Psi DM + difficulty, −4 under an
+  inhibitor; a success costs the talent's cost and the range's, a failure 1 point; past 0 the
+  points come off Endurance), recovery (1 point an hour after the third), inhibitors, psi-drugs.
+- **`creation.yaml`**: the guided and the random start (`create-character`, `random: true`).
+  Characteristics on 2d6, Psionic Strength if the referee allows it (recommended: not tested),
+  species and identity, background skills at 0 (3 + Edu DM, from the SRD's list), then the career:
+  an assignment, qualification or the Draft, basic training, then terms until the character
+  leaves or must leave (12 at most). A term: a roll on a skill table (Personal Development, Service
+  Skills, the assignment's Specialist, Advanced Education at Edu 8+), survival (a natural 2 fails)
+  or a mishap (and its injury), an event (the d66 table, the naval events), a commission try
+  (enlisted), advancement (a total under the terms served ejects, a 12 keeps), the rank's skills,
+  4 years of age and ageing from the fourth term. Then mustering out: a roll a term (less one if
+  ejected, more for rank), Cash (3 at most, +1 with Gambler) or Benefits, retirement pay.
+  `gain-skill` adds a skill or raises it (it asks the speciality when one is needed),
+  `creation-injury` applies the Injury table. The mishaps, events and injuries rolled go in
+  `char.history` (`<term>:<id>`), their texts in the i18n.
+
+### Content (`content/`)
+
+- 49 skills and their specialities (`content/skills/`), with Discipline;
+- 2 careers: the Navy Crewman (its six tables, ranks, mishaps, events, cash and benefits) and the
+  Scout (its tables and qualifications only); 6 assignments (Courier, Survey, Exploration; the
+  Planetary, Subsector and Interstellar Navies, with their checks and Specialist tables);
+- the Human species; 14 alien traits (by name and description); 5 psionic talents;
+- 7 weapons (by name, skill and speciality, TL; the frag grenade's damage) and 7 armours (TL; the
+  Plate's protection and cost, from the mercenary supplement).
+
+Descriptions are the SRD's, in `i18n/en.yaml`; content holds no text. The example character is
+`examples/characters/extensions/ogl-sf-classic-mara-vance.yaml` (a random start: three terms in
+the Subsector Navy, commissioned). 300 random starts and 150 long careers finish in the engine.
+
+### Not yet modelled
+
+The Scout's survival, advancement and benefits (the SRD gives none: the creation offers only the
+Navy Crewman, whose assignments have them); the other careers the Draft names; the Life Events
+table (not in the SRD); the events' and mishaps' other effects (contacts, enemies, a DM to a later
+roll: kept in the history for the player); connections and skill packages; the alien traits'
+effects and the Notable and Weak traits; one armour at a time (Reflec aside); the weapons'
+damage roll and the statistics the documents don't give; vehicles, spacecraft, trade and world
+creation. No import script (the pack was written by hand from the sources) and no sheet of its
+own: the universal sheet opens it.
 
 ## The universal tools
 
