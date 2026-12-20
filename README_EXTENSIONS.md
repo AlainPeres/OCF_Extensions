@@ -3325,7 +3325,14 @@ after changing the sources.
   roll, -2 for a dodge; its damage and radiation hit), `ship-initiative` (2D6, +1 for the greater
   Thrust, the Captain's Tactics Effect; the reactions it gives), `crew-damage` (the Crew Damage
   table, Normal or Radiation, with a DM) and `ship-repair` (an Education-based Mechanics check
-  repairing one to three hits of a system on a ship carried);
+  repairing one to three hits of a system on a ship carried); the reactions `fire-sand` (a
+  Turret Weapons check: 1D6 off an incoming beam, one call per beam, or 8D6 to each boarder),
+  `point-defense` (a turret laser against a missile, destroyed, or a boarder, at the laser's
+  personal-scale damage; -1 per further shot) and `trigger-screens` (Screens at level 0 or more,
+  the matching screen: 2D6 + the level off the damage, the damper's removed radiation hit, the
+  meson screens' radiation DM); `boarding-round`, a round of the abstract boarding rules (opposed
+  Intelligence-based Tactics, the opponent's total given; a tie to the higher Intelligence; the
+  degree, the internal hit or 2D6 internal damage, the next round's DM+2);
 - **`vehicles.yaml`**, vehicle combat: `drive-vehicle` (the vehicle's skill, Dex, its Agility,
   -1 per drive hit, disabled at three; control, evasive action whose Effect is the attackers'
   negative DM, ramming, a stunt, weaving at a penalty, a failed weave a crash) and `collision`
@@ -3402,7 +3409,8 @@ background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, S
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
-radiation hit) and the crew. A vehicular machine gun added and fired, a ground car driven, then a
+radiation hit) and the crew. The Fire Sand, Point Defense, Trigger Screens and Boarding Action
+forms run. A vehicular machine gun added and fired, a ground car driven, then a
 collision at 45 kph: its damage on the ground car's cockpit.
 
 ### Not yet modelled
@@ -3416,9 +3424,9 @@ speeds) and the species' maturity and aging ages; the robots' traits and options
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's, and the
 Vehicle Design System (its weapons are in, not mounting them); the rest of space combat (range and positions
-are the referee's, the pilot's and sensor operator's actions are skill checks whose DMs go to the
-attack; screens, point defense and fired sand against an attack, boarding), the radiation hit's
-armor DM applied by hand, ship design and a dreadnought's two sections; trade, worlds and
+are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
+whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
+damage is applied by hand), the radiation hit's armor DM applied by hand, ship design and a dreadnought's two sections; trade, worlds and
 encounters.
 
 ## The universal tools

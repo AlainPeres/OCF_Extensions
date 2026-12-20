@@ -47,8 +47,8 @@ the license and its section 15).
   skill that drives it), carried, their damage noted on the vehicle; 24 spacecraft (vessels and
   small craft: tons, Hull, Structure, armor, jump, thrust, fuel, cargo, hardpoints, crew, cost),
   carried, their space combat damage noted on the ship; 12 ship weapons and missiles, with a
-  gunner's attack, a missile's impact, a ship's initiative, the Crew Damage table and battlefield
-  repairs; vehicle combat: driving (evasive action, ramming, stunts, weaving) and collisions,
+  gunner's attack, a missile's impact, a ship's initiative, the Crew Damage table, battlefield
+  repairs, sand, point defense, screens and abstract boarding; vehicle combat: driving (evasive action, ramming, stunts, weaving) and collisions,
   with the Vehicle Design System's longer range bands.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
@@ -63,5 +63,4 @@ rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
 referee calls for), the species' maturity and aging ages; the robots' options and the effects of
-a system's hits; vehicle movement and vehicle design; screens, point defense, sand and
-boarding in space combat, ship design; trade, worlds and encounters.
+a system's hits; vehicle movement and vehicle design; ship design; trade, worlds and encounters.
