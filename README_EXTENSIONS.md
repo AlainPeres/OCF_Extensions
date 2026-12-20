@@ -3352,6 +3352,16 @@ after changing the sources.
   drive performance on the chassis, speed, cruising speed and range, fuel, agility and
   initiative, the cargo left, price, construction time and TL, and the design's problems (a power
   plant smaller than the propulsion, no movement, more parts than spaces, no cockpit);
+- **`ship-design.yaml`**, Ship Design and Construction as a design sheet, made by the `ship` start
+  (`create-ship`): hull (100 to 5,000 tons, or a small craft of 10 to 95 tons with its own
+  tables), configuration, armor steps, the Thrust and Jump wanted (drive codes `auto` or set; the
+  power plant at least the larger), jumps and weeks of fuel, bridge or cockpit, computer and its
+  options, electronics, staterooms, berths and barracks, the additional components, turrets
+  (single, double, triple, pop-up, fixed), turret and bay weapons, screens, missiles and sand, the
+  standard design discount. Formulas give the Hull and Structure, armor, drive performance, each
+  part's tons and price (MCr), fuel, hardpoints, minimum crew, cargo, price, construction weeks
+  and TL, and the design's problems (power plant too small, more parts than tons, mounts or
+  weapons, a small craft's limits, too little fuel, scoops on a distributed hull);
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3399,7 +3409,8 @@ and saves to `extensions/`.
   field or removed by its ×) and the YAML. A robot (the Robot start) shows its model, Hull,
   Structure, armor (with its upgrades) and price. A vehicle design (the Vehicle design start) shows
   its editor instead of the homeworld and connections: every choice, recomputed at once, and what
-  it gives (speed, agility, spaces, cargo, price, problems); Play shows the same summary.
+  it gives (speed, agility, spaces, cargo, price, problems); Play shows the same summary. A ship
+  design (the Ship design start) shows its own editor and summary the same way.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
   in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
   difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
@@ -3424,6 +3435,8 @@ background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, S
 robot made with armor +5 and an integral dagger: armor 5, Cr22,510, the dagger marked integral. A
 vehicle design changed to a 5-ton grav vehicle (fusion, two steps of bonded superdense, advanced
 controls, +1 agility): armor 18, 300 kph, Cr260,006, then Cr234,006 as a standard design. A
+ship design set as the Merchant Trader: 85 tons of cargo and MCr34.84 (the SRD's, 85 tons and
+MCr34.929); then a 10-ton small craft with a pulse laser, its problems listed. A
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
@@ -3446,7 +3459,9 @@ communications, sensors, computers, life support, additional components, mountin
 non-powered vehicles and the 25% price floor, and a designed vehicle's damage; the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
-damage is applied by hand), the radiation hit's armor DM applied by hand, ship design and a dreadnought's two sections; trade, worlds and
+damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, the armor
+options, software, hangars and launch tubes, the alternative drives and power plants, the beam
+laser (unpriced), and a designed ship's damage; trade, worlds and
 encounters.
 
 ## The universal tools

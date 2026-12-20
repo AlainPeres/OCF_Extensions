@@ -51,7 +51,10 @@ the license and its section 15).
   repairs, sand, point defense, screens and abstract boarding; vehicle combat: driving (evasive action, ramming, stunts, weaving) and collisions,
   with the Vehicle Design System's longer range bands; the Vehicle Design System itself, as a
   design sheet made by the Vehicle design start (chassis, armor, drives, controls,
-  accommodations; speed, agility, cargo and price computed).
+  accommodations; speed, agility, cargo and price computed); ship design the same way, made by the
+  Ship design start (hull or small craft, armor, drives, fuel, bridge, computer, electronics,
+  quarters, components, turrets, bays, screens and ammunition; performance, crew, cargo and price
+  computed).
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -64,4 +67,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship design; trade, worlds and encounters.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship software, hangars and the alternative drives; trade, worlds and encounters.
