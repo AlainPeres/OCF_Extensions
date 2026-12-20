@@ -704,16 +704,14 @@
                 amount: Number(tbl.querySelector(`[data-vamt="${b.dataset.vdmg}"]`).value) || 0,
               })),
         );
-        tbl
-          .querySelectorAll('[data-tsell]')
-          .forEach(
-            (b) =>
-              (b.onclick = () =>
-                openForm(qid('sell-goods'), {
-                  good: b.dataset.tsell,
-                  tons: Number(b.dataset.tons),
-                })),
-          );
+        tbl.querySelectorAll('[data-tsell]').forEach(
+          (b) =>
+            (b.onclick = () =>
+              openForm(qid('sell-goods'), {
+                good: b.dataset.tsell,
+                tons: Number(b.dataset.tons),
+              })),
+        );
         tbl
           .querySelectorAll('[data-drug]')
           .forEach((b) => (b.onclick = () => run('use-drug', { drug: b.dataset.drug })));
@@ -853,7 +851,9 @@
 
       // Speculative trade (Trade and Commerce): the world the character is on (its profile, as
       // inputs), the attempts this month and the black market, finding a supplier or a buyer, the
-      // goods the supplier has (each to buy), and the offer on the table (accept or refuse).
+      // goods the supplier has (each to buy), and the offer on the table (accept or refuse). A
+      // starship's business: the freight and passengers on offer, a trip's revenue, a charter,
+      // the month's expenses (the first ship carried by default) and skipped maintenance.
       function renderTrade(v, c) {
         $('secTrade').classList.toggle(
           'hidden',
@@ -879,10 +879,22 @@
           });
         $('tradeRow').innerHTML = `<button id="tFindS">Find a supplier…</button>
           <button id="tFindB">Find a buyer…</button>
-          <button id="tGoods">Goods available</button>`;
+          <button id="tGoods">Goods available</button>
+          <button id="tFreight">Freight and passengers</button>
+          <button id="tRevenue">Revenue…</button>
+          <button id="tCharter">Charter…</button>
+          <button id="tExpenses">Expenses…</button>
+          <button id="tMaint">Skipped maintenance…</button>`;
         $('tFindS').onclick = () => openForm(qid('find-trader'), { role: 'supplier' });
         $('tFindB').onclick = () => openForm(qid('find-trader'), { role: 'buyer' });
         $('tGoods').onclick = () => run('goods-available');
+        $('tFreight').onclick = () => run('available-freight');
+        $('tRevenue').onclick = () => openForm(qid('ship-revenue'));
+        $('tCharter').onclick = () => openForm(qid('charter'));
+        const ship = c.inventory.find((x) => x.type === 'ship');
+        $('tExpenses').onclick = () =>
+          openForm(qid('ship-expenses'), ship ? { ship: ship.item } : {});
+        $('tMaint').onclick = () => openForm(qid('maintenance-check'));
         const lots = Object.entries(DATA.items)
           .filter(([, it]) => it.type === 'tradeGood')
           .map(([id, it]) => ({
@@ -937,6 +949,11 @@
         'sell-goods',
         'trade-price',
         'close-deal',
+        'available-freight',
+        'ship-revenue',
+        'charter',
+        'ship-expenses',
+        'maintenance-check',
       ];
       function renderRules(v) {
         const list = v.actions.filter(
@@ -965,8 +982,8 @@
           if (p.options)
             return select(
               `rf-${p.name}`,
-              p.options.map((x) => [x.id, x.label]),
-              v,
+              [...(!p.required ? [['', 'none']] : []), ...p.options.map((x) => [x.id, x.label])],
+              v ?? (!p.required ? '' : undefined),
             );
           if (p.type === 'boolean')
             return `<input type="checkbox" id="rf-${p.name}" ${v ? 'checked' : ''}>`;
@@ -979,6 +996,7 @@
           const params = {};
           for (const p of d.params) {
             const el = $(`rf-${p.name}`);
+            if (!p.required && p.options && el.value === '') continue;
             params[p.name] =
               p.type === 'boolean'
                 ? el.checked
