@@ -3343,6 +3343,15 @@ after changing the sources.
   (1D6 per 10 kph to the vehicle through `vehicle-damage`, a quarter to secured passengers, the
   others thrown 3 m per 10 kph). The attack reads the Vehicle Design System's range bands (very
   long to continental), a weapon's own DM and +1 against a vehicle (`targetVehicle`);
+- **`design.yaml`**, the Vehicle Design System as a design sheet, made by the `vehicle` start
+  (`create-vehicle`): its choices are input fields (chassis 1 to Q, open or closed, armor material
+  and 5% steps, reinforced Hull and Structure, propulsion and power plant with their drive codes,
+  `auto` taking the smallest reaching the performance wanted, fuel hours, controls, agility bought
+  or given up, accommodations, the standard design discount), and formulas give the rest from the
+  SRD's tables: tons and spaces, Hull, Structure and armor, each part's spaces and price, the
+  drive performance on the chassis, speed, cruising speed and range, fuel, agility and
+  initiative, the cargo left, price, construction time and TL, and the design's problems (a power
+  plant smaller than the propulsion, no movement, more parts than spaces, no cockpit);
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3388,7 +3397,9 @@ and saves to `extensions/`.
   gender, homeworld's name), the homeworld (its UWP, law and trade codes, and its profile as
   inputs, for "The profile on the sheet"), the connections (each list's entries, one added by its
   field or removed by its ×) and the YAML. A robot (the Robot start) shows its model, Hull,
-  Structure, armor (with its upgrades) and price.
+  Structure, armor (with its upgrades) and price. A vehicle design (the Vehicle design start) shows
+  its editor instead of the homeworld and connections: every choice, recomputed at once, and what
+  it gives (speed, agility, spaces, cargo, price, problems); Play shows the same summary.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
   in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
   difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
@@ -3411,6 +3422,8 @@ the other, and a homeworld set to an asteroid (C000744-C, As Ht Na Va) whose ski
 background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, Structure 2, armor
 8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5. A repair
 robot made with armor +5 and an integral dagger: armor 5, Cr22,510, the dagger marked integral. A
+vehicle design changed to a 5-ton grav vehicle (fusion, two steps of bonded superdense, advanced
+controls, +1 agility): armor 18, 300 kph, Cr260,006, then Cr234,006 as a standard design. A
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
@@ -3427,8 +3440,10 @@ reaction, a check the referee calls for: Caste's halved social DMs, Engineered's
 Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak's racial maximum,
 speeds) and the species' maturity and aging ages; the robots' traits, the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
-sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's, and the
-Vehicle Design System (its weapons are in, not mounting them); the rest of space combat (range and positions
+sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's; in the
+Vehicle Design System, the chassis, armor and drive options but agility and reinforcement,
+communications, sensors, computers, life support, additional components, mounting weapons,
+non-powered vehicles and the 25% price floor, and a designed vehicle's damage; the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, ship design and a dreadnought's two sections; trade, worlds and
