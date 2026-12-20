@@ -1,0 +1,284 @@
+# A starship's business (Off-World Travel: Starship Revenue, Starship Expenses) for the Classical
+# SF SRD: the freight and passengers a port offers, a trip's revenue (bulk cargo, passages, mail,
+# low passengers revived), a charter, the monthly expenses (mortgage, salaries, life support,
+# fuel, port fees, maintenance) and the roll for skipped maintenance. The money goes to the
+# character's cash (what it can't pay, to the debt). The world is the current one (world.*).
+
+actions:
+  # Available Freight and Passengers, by the starport's class: freight in tons (A 3D6x10, B 3D6x5,
+  # C 3D6x2, D 3D6, E 1D6, X none), high (A 3D6, B 2D6, C 1D6-1), middle (A and B 3D6, C 2D6,
+  # D 1D6-1, E 1D3-1) and low passengers (A and B 3D6x3, C 3D6, D 2D6, E 1D6-1). Roll again every
+  # 3 days in port.
+  - id: available-freight
+    tags: [trade]
+    results: [available, none]
+    steps:
+      - id: none
+        kind: outcome
+        when: "world.starport == 'x'"
+        result: "'none'"
+      - id: freight
+        kind: roll
+        parts:
+          - dice: "world.starport == 'e' ? 1d6 : 3d6"
+      - id: high
+        kind: roll
+        when: "world.starport in ['a', 'b', 'c']"
+        parts:
+          - dice: "world.starport == 'a' ? 3d6 : world.starport == 'b' ? 2d6 : 1d6"
+      - id: middle
+        kind: roll
+        parts:
+          - dice: >-
+              world.starport in ['a', 'b'] ? 3d6 : world.starport == 'c' ? 2d6
+                : world.starport == 'd' ? 1d6 : 1d3
+      - id: low
+        kind: roll
+        parts:
+          - dice: >-
+              world.starport in ['a', 'b', 'c'] ? 3d6 : world.starport == 'd' ? 2d6 : 1d6
+      - id: result
+        kind: outcome
+        result: "'available'"
+        data:
+          freight: >-
+            steps.freight.total * (world.starport == 'a' ? 10 : world.starport == 'b' ? 5
+              : world.starport == 'c' ? 2 : 1)
+          high: >-
+            !has(steps.high) ? 0 : world.starport == 'c' ? max(0, steps.high.total - 1)
+              : steps.high.total
+          middle: >-
+            world.starport in ['d', 'e'] ? max(0, steps.middle.total - 1) : steps.middle.total
+          low: >-
+            world.starport in ['a', 'b'] ? steps.low.total * 3
+              : world.starport == 'e' ? max(0, steps.low.total - 1) : steps.low.total
+
+  # A trip's revenue (Bulk Cargo, Ship's Passage, Mail and Incidentals), on delivery: Cr1,000 a
+  # ton of freight; high passage Cr10,000 (a pair in double occupancy Cr16,000), middle Cr8,000
+  # (a pair Cr13,000), low Cr1,000; a mail contract Cr25,000 a trip (five tons of hold given over
+  # to it, the ship armed and a gunner aboard; 1D6-1 tons of mail). Each level of Steward,
+  # level 0 included, looks after two high passengers or five middle ones; each ton of luxuries
+  # counts as a level (`steward`: the steward's level, -1 the character's own, none without
+  # the skill). A low passenger revived rolls Endurance, Easy (+4), with the medic's assistance
+  # (`medicDm`, Aid Another): a failure dies in revival.
+  - id: ship-revenue
+    tags: [trade]
+    params:
+      freight: { type: integer, default: 0, min: 0 }
+      high: { type: integer, default: 0, min: 0 }
+      highPairs: { type: integer, default: 0, min: 0 }
+      middle: { type: integer, default: 0, min: 0 }
+      middlePairs: { type: integer, default: 0, min: 0 }
+      low: { type: integer, default: 0, min: 0, max: 100 }
+      mail: { type: boolean, default: false }
+      steward: { type: integer, default: -1, min: -1 }
+      luxuries: { type: integer, default: 0, min: 0 }
+      medicDm: { type: integer, default: 0 }
+    results: [paid, refused]
+    steps:
+      - id: steward
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              levels: >-
+                (params.steward >= 0 ? params.steward + 1
+                  : countCopies(copy.item == @skills.steward) > 0
+                    ? maxCopies(copy.state.level, copy.item == @skills.steward) + 1 : 0)
+                + params.luxuries
+      - id: refused
+        kind: outcome
+        when: >-
+          params.high + 2 * params.highPairs > 2 * flags.levels
+            || params.middle + 2 * params.middlePairs > 5 * flags.levels
+        result: "'refused'"
+      - id: mail
+        kind: roll
+        when: params.mail
+        parts:
+          - dice: 1d6
+          - value: -1
+      - id: revive
+        kind: group
+        when: params.low > 0
+        repeat: { max: params.low, while: 'true' }
+        steps:
+          - id: survive
+            kind: roll
+            bands: check
+            parts:
+              - dice: 2d6
+              - value: 4
+              - value: params.medicDm
+      - id: money
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              revenue: >-
+                1000 * params.freight + 10000 * params.high + 16000 * params.highPairs + 8000 *
+                params.middle + 13000 * params.middlePairs + 1000 * params.low
+                + (params.mail ? 25000 : 0)
+      - id: pay
+        kind: changes
+        changes:
+          - { type: adjust, field: money.cash, by: flags.revenue }
+      - id: result
+        kind: outcome
+        result: "'paid'"
+        data:
+          revenue: flags.revenue
+          mailTons: 'has(steps.mail) ? max(0, steps.mail.total) : 0'
+          lowDead: "params.low > 0 ? countList(steps.revive, x.survive.band != 'success') : 0"
+
+  # A charter (Charters): a non-starship at Cr1 a ton an hour (12 hours at least); a starship in
+  # blocks of two weeks, Cr900 a ton of hold, Cr9,000 a high passage berth, Cr900 a low berth.
+  # The owner pays the overhead and the crew.
+  - id: charter
+    tags: [trade]
+    params:
+      starship: { type: boolean, default: true }
+      tons: { type: integer, default: 0, min: 0 }
+      hours: { type: integer, default: 12, min: 0 }
+      blocks: { type: integer, default: 1, min: 1 }
+      staterooms: { type: integer, default: 0, min: 0 }
+      lowBerths: { type: integer, default: 0, min: 0 }
+    results: [paid]
+    steps:
+      - id: money
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              fee: >-
+                params.starship ? params.blocks * (900 * params.tons + 9000 * params.staterooms +
+                900 * params.lowBerths) : params.tons * max(12, params.hours)
+      - id: pay
+        kind: changes
+        changes:
+          - { type: adjust, field: money.cash, by: flags.fee }
+      - id: result
+        kind: outcome
+        result: "'paid'"
+        data:
+          fee: flags.fee
+
+  # A month's expenses (Starship Expenses): the mortgage, 1/240 of the cash price (the ship's
+  # cost, less the ship shares); the salaries (Pilot Cr6,000, Navigator Cr5,000, Engineer
+  # Cr4,000, Steward and Purser Cr3,000, Medic Cr2,000, Gunner and any other crew Cr1,000, the
+  # Master Cr6,000); life support, Cr2,000 a stateroom and Cr100 a low berth; fuel, refined
+  # Cr500 a ton at a class A or B starport, unrefined Cr100 at A, B or C, Cr100 a ton more ferried
+  # out; port fees, Cr100 for 6 days and Cr100 a day after; maintenance, 1/12 of 0.1% of the
+  # cost (a shipyard's). Paid from the cash, the rest added to the debt. Fuel a starport doesn't
+  # sell is refused.
+  - id: ship-expenses
+    tags: [trade]
+    params:
+      ship: { type: id, of: ship, optional: true }
+      price: { type: integer, default: 0, min: 0 }
+      shares: { type: integer, default: 0, min: 0 }
+      mortgage: { type: boolean, default: true }
+      master: { type: integer, default: 0, min: 0 }
+      pilots: { type: integer, default: 1, min: 0 }
+      navigators: { type: integer, default: 0, min: 0 }
+      engineers: { type: integer, default: 1, min: 0 }
+      stewards: { type: integer, default: 0, min: 0 }
+      pursers: { type: integer, default: 0, min: 0 }
+      medics: { type: integer, default: 0, min: 0 }
+      gunners: { type: integer, default: 0, min: 0 }
+      others: { type: integer, default: 0, min: 0 }
+      staterooms: { type: integer, default: 0, min: 0 }
+      lowBerths: { type: integer, default: 0, min: 0 }
+      refinedFuel: { type: integer, default: 0, min: 0 }
+      unrefinedFuel: { type: integer, default: 0, min: 0 }
+      ferried: { type: boolean, default: false }
+      portDays: { type: integer, default: 0, min: 0 }
+      maintenance: { type: boolean, default: true }
+    results: [paid, refused]
+    steps:
+      - id: refused
+        kind: outcome
+        when: >-
+          (params.refinedFuel > 0 && !(world.starport in ['a', 'b']))
+            || (params.unrefinedFuel > 0 && !(world.starport in ['a', 'b', 'c']))
+        result: "'refused'"
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              price: >-
+                params.price > 0 ? params.price
+                  : has(params.ship) ? itemField(params.ship, 'cost', 0) : 0
+      - id: costs
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mortgage: 'params.mortgage ? floor(max(0, flags.price - params.shares) / 240) : 0'
+              salaries: >-
+                6000 * (params.master + params.pilots) + 5000 * params.navigators + 4000 *
+                params.engineers + 3000 * (params.stewards + params.pursers) + 2000 *
+                params.medics + 1000 * (params.gunners + params.others)
+              lifeSupport: 2000 * params.staterooms + 100 * params.lowBerths
+              fuel: >-
+                (500 + (params.ferried ? 100 : 0)) * params.refinedFuel + (100 + (params.ferried ?
+                100 : 0)) * params.unrefinedFuel
+              port: 'params.portDays > 0 ? 100 + 100 * max(0, params.portDays - 6) : 0'
+              maintenance: 'params.maintenance ? floor(flags.price / 12000) : 0'
+      - id: total
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              total: >-
+                flags.mortgage + flags.salaries + flags.lifeSupport + flags.fuel + flags.port +
+                flags.maintenance
+      - id: pay
+        kind: changes
+        changes:
+          - type: adjust
+            when: flags.total > 0
+            field: money.cash
+            by: -min(money.cash, flags.total)
+          - type: adjust
+            when: flags.total > money.cash
+            field: money.debt
+            by: flags.total - money.cash
+      - id: result
+        kind: outcome
+        result: "'paid'"
+        data:
+          total: flags.total
+          mortgage: flags.mortgage
+          salaries: flags.salaries
+          lifeSupport: flags.lifeSupport
+          fuel: flags.fuel
+          port: flags.port
+          maintenance: flags.maintenance
+
+  # Skipped maintenance (Routine Maintenance): each month, 2D6 + the months skipped; on 8+ a
+  # random system takes hits, 1D6 on the System Degradation table (1-3: 1, 4-5: 2, 6: 3). The
+  # system is the referee's, the hits noted with `ship-damage` or on the ship.
+  - id: maintenance-check
+    tags: [trade]
+    params:
+      months: { type: integer, default: 1, min: 1 }
+    results: [fine, degraded]
+    steps:
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: params.months
+      - id: hits
+        kind: roll
+        when: steps.roll.total >= 8
+        parts:
+          - dice: 1d6
+      - id: result
+        kind: outcome
+        result: "steps.roll.total >= 8 ? 'degraded' : 'fine'"
+        data:
+          hits: >-
+            !has(steps.hits) ? 0 : steps.hits.total <= 3 ? 1 : steps.hits.total <= 5 ? 2 : 3
