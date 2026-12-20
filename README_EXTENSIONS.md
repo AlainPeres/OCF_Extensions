@@ -3233,7 +3233,10 @@ after changing the sources.
   Natural Weapon's +1 damage with the unarmed strike, Cold-Blooded's −2 to initiative in extreme
   cold, Amphibious's Dexterity halved out of water, Great Leaper's Athletics 0 and leap), the 5
   psionic talents with their learning DM;
-- 39 weapons (skill, range category, damage dice, rate of fire, recoil, cost, weight, TL) and 9
+- 39 weapons (skill, range category, damage dice, rate of fire, recoil, cost, weight, TL), 75
+  vehicular turret weapons (`vehicle-…`, Heavy Weapons, their range category, damage, rate of
+  fire, blast radius, the pulse lasers' -2, the meson guns ignoring armor; not on sale at creation)
+  and 9
   armors (rating, against lasers, skill, cost, weight, TL);
 - 131 pieces of gear (`category`, cost, weight, TL): communicators, computers by TL (their Model
   as `rating`), the terminal and two options, software a rating each (Security/2), drugs,
@@ -3323,6 +3326,12 @@ after changing the sources.
   Thrust, the Captain's Tactics Effect; the reactions it gives), `crew-damage` (the Crew Damage
   table, Normal or Radiation, with a DM) and `ship-repair` (an Education-based Mechanics check
   repairing one to three hits of a system on a ship carried);
+- **`vehicles.yaml`**, vehicle combat: `drive-vehicle` (the vehicle's skill, Dex, its Agility,
+  -1 per drive hit, disabled at three; control, evasive action whose Effect is the attackers'
+  negative DM, ramming, a stunt, weaving at a penalty, a failed weave a crash) and `collision`
+  (1D6 per 10 kph to the vehicle through `vehicle-damage`, a quarter to secured passengers, the
+  others thrown 3 m per 10 kph). The attack reads the Vehicle Design System's range bands (very
+  long to continental), a weapon's own DM and +1 against a vehicle (`targetVehicle`);
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3393,7 +3402,8 @@ background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, S
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
-radiation hit) and the crew.
+radiation hit) and the crew. A vehicular machine gun added and fired, a ground car driven, then a
+collision at 45 kph: its damage on the ground car's cockpit.
 
 ### Not yet modelled
 
@@ -3404,8 +3414,8 @@ reaction, a check the referee calls for: Caste's halved social DMs, Engineered's
 Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak's racial maximum,
 speeds) and the species' maturity and aging ages; the robots' traits and options, and the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
-sensors hit stays a sensors hit); vehicle combat (speeds, evasive action, ramming, collisions),
-the Vehicle Design System and vehicle weapons; the rest of space combat (range and positions
+sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's, and the
+Vehicle Design System (its weapons are in, not mounting them); the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions are skill checks whose DMs go to the
 attack; screens, point defense and fired sand against an attack, boarding), the radiation hit's
 armor DM applied by hand, ship design and a dreadnought's two sections; trade, worlds and

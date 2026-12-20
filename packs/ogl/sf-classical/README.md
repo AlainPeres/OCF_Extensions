@@ -39,7 +39,7 @@ the license and its section 15).
   the cash held;
 - 6 species and 33 alien traits (natural armor, initiative, a skill at 0, psionic and
   anti-psionic, Natural Pilot, Natural Swimmer, Natural Weapon, Cold-Blooded, Amphibious and Great
-  Leaper applied); 39 weapons, 9 armors and 131 pieces of gear (communicators,
+  Leaper applied); 39 weapons, 75 vehicular turret weapons, 9 armors and 131 pieces of gear (communicators,
   computers and software, drugs, explosives, devices, survival equipment, tools, ammunition,
   weapon accessories) with their numbers, carried in the inventory; 7 robots and drones, made by
   the Robot start as their own sheet (Hull, Structure, damage by location as a vehicle) or
@@ -48,7 +48,8 @@ the license and its section 15).
   small craft: tons, Hull, Structure, armor, jump, thrust, fuel, cargo, hardpoints, crew, cost),
   carried, their space combat damage noted on the ship; 12 ship weapons and missiles, with a
   gunner's attack, a missile's impact, a ship's initiative, the Crew Damage table and battlefield
-  repairs.
+  repairs; vehicle combat: driving (evasive action, ramming, stunts, weaving) and collisions,
+  with the Vehicle Design System's longer range bands.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -62,5 +63,5 @@ rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
 referee calls for), the species' maturity and aging ages; the robots' options and the effects of
-a system's hits; vehicle combat, vehicle design and weapons; screens, point defense, sand and
+a system's hits; vehicle movement and vehicle design; screens, point defense, sand and
 boarding in space combat, ship design; trade, worlds and encounters.
