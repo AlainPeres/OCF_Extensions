@@ -246,6 +246,47 @@ fields:
   world.government: { type: integer, input: true, default: 4, min: 0, max: 15 }
   world.lawLevel: { type: integer, input: true, default: 4, min: 0, max: 20 }
   world.techLevel: { type: integer, input: true, default: 8, min: 0, max: 30 }
+  # The rest of the world's profile (Worlds): its name and hex, bases (Base Codes: A naval and
+  # scout, G scout and pirate, N naval, P pirate, S scout), travel zone, the system's Population
+  # Modifier, planetoid belts and gas giants, and allegiance; entered or rolled (roll-world).
+  world.name: { type: string, input: true, default: '' }
+  world.hex: { type: string, input: true, default: '' }
+  world.bases: { type: enum, values: [none, a, g, n, p, s], input: true, default: none }
+  world.zone: { type: enum, values: [green, amber, red], input: true, default: green }
+  world.popModifier: { type: integer, input: true, default: 0, min: 0, max: 9 }
+  world.belts: { type: integer, input: true, default: 0, min: 0 }
+  world.gasGiants: { type: integer, input: true, default: 0, min: 0 }
+  world.allegiance: { type: string, input: true, default: '' }
+  # What each value of the profile means (World Size, Atmosphere, Hydrographics, World
+  # Population, World Government, Law Level, Starport Class Services): their texts in i18n.
+  world.sizeText:
+    type: enum
+    values: [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
+    formula: "'s' + string(min(10, world.size))"
+  world.atmosphereText:
+    type: enum
+    values: [a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15]
+    formula: "'a' + string(min(15, world.atmosphere))"
+  world.hydrographicsText:
+    type: enum
+    values: [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10]
+    formula: "'h' + string(min(10, world.hydrographics))"
+  world.populationText:
+    type: enum
+    values: [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
+    formula: "'p' + string(min(10, world.population))"
+  world.governmentText:
+    type: enum
+    values: [g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15]
+    formula: "'g' + string(min(15, world.government))"
+  world.lawText:
+    type: enum
+    values: [l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10]
+    formula: "'l' + string(min(10, world.lawLevel))"
+  world.starportText:
+    type: enum
+    values: [a, b, c, d, e, x]
+    formula: world.starport
   # Trade codes (UWP Values for Trade Codes).
   world.tradeCodes:
     type: set

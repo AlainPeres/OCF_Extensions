@@ -1,4 +1,89 @@
 # The SRD's texts for the content srd-import.mjs writes (generated: run the script again).
+fields.world.sizeText.values.s0.name: 800 km (typically an asteroid), gravity Negligible
+fields.world.sizeText.values.s1.name: 1,600 km, gravity 0.05
+fields.world.sizeText.values.s2.name: 3,200 km, gravity 0.15
+fields.world.sizeText.values.s3.name: 4,800 km, gravity 0.25
+fields.world.sizeText.values.s4.name: 6,400 km, gravity 0.35
+fields.world.sizeText.values.s5.name: 8,000 km, gravity 0.45
+fields.world.sizeText.values.s6.name: 9,600 km, gravity 0.7
+fields.world.sizeText.values.s7.name: 11,200 km, gravity 0.9
+fields.world.sizeText.values.s8.name: 12,800 km, gravity 1.0
+fields.world.sizeText.values.s9.name: 14,400 km, gravity 1.25
+fields.world.sizeText.values.s10.name: 16,000 km, gravity 1.4
+fields.world.atmosphereText.values.a0.name: None, pressure 0.00, needs Vacc Suit
+fields.world.atmosphereText.values.a1.name: Trace, pressure 0.001 to 0.09, needs Vacc Suit
+fields.world.atmosphereText.values.a2.name: Very Thin, Tainted, pressure 0.1 to 0.42, needs Respirator, Filter
+fields.world.atmosphereText.values.a3.name: Very Thin, pressure 0.1 to 0.42, needs Respirator
+fields.world.atmosphereText.values.a4.name: Thin, Tainted, pressure 0.43 to 0.7, needs Filter
+fields.world.atmosphereText.values.a5.name: Thin, pressure 0.43 to 0.7
+fields.world.atmosphereText.values.a6.name: Standard, pressure 0.71–1.49
+fields.world.atmosphereText.values.a7.name: Standard, Tainted, pressure 0.71–1.49, needs Filter
+fields.world.atmosphereText.values.a8.name: Dense, pressure 1.5 to 2.49
+fields.world.atmosphereText.values.a9.name: Dense, Tainted, pressure 1.5 to 2.49, needs Filter
+fields.world.atmosphereText.values.a10.name: Exotic, pressure Varies, needs Air Supply
+fields.world.atmosphereText.values.a11.name: Corrosive, pressure Varies, needs Vacc Suit
+fields.world.atmosphereText.values.a12.name: Insidious, pressure Varies, needs Vacc Suit
+fields.world.atmosphereText.values.a13.name: Dense, High, pressure 2.5+
+fields.world.atmosphereText.values.a14.name: Thin, Low, pressure 0.5 or less
+fields.world.atmosphereText.values.a15.name: Unusual, pressure Varies, needs Varies
+fields.world.hydrographicsText.values.h0.name: 0%–5%, Desert world
+fields.world.hydrographicsText.values.h1.name: 6%–15%, Dry world
+fields.world.hydrographicsText.values.h2.name: 16%–25%, A few small seas.
+fields.world.hydrographicsText.values.h3.name: 26%–35%, Small seas and oceans.
+fields.world.hydrographicsText.values.h4.name: 36%–45%, Wet world
+fields.world.hydrographicsText.values.h5.name: 46%–55%, Large oceans
+fields.world.hydrographicsText.values.h6.name: 56%–65%
+fields.world.hydrographicsText.values.h7.name: 66%–75%, Earth-like world
+fields.world.hydrographicsText.values.h8.name: 76%–85%, Water world
+fields.world.hydrographicsText.values.h9.name: 86%–95%, Only a few small islands and archipelagos.
+fields.world.hydrographicsText.values.h10.name: 96–100%, Almost entirely water.
+fields.world.populationText.values.p0.name: None
+fields.world.populationText.values.p1.name: Few, 10+, A tiny farmstead or a single family
+fields.world.populationText.values.p2.name: Hundreds, 100+, A village
+fields.world.populationText.values.p3.name: Thousands, 1,000+
+fields.world.populationText.values.p4.name: Tens of thousands, 10,000+, Small town
+fields.world.populationText.values.p5.name: Hundreds of thousands, 100,000+, Average city
+fields.world.populationText.values.p6.name: Millions, 1,000,000+
+fields.world.populationText.values.p7.name: Tens of millions, 10,000,000+, Large city
+fields.world.populationText.values.p8.name: Hundreds of millions, 100,000,000+
+fields.world.populationText.values.p9.name: Billions, 1,000,000,000+, Present day Earth
+fields.world.populationText.values.p10.name: Tens of billions, 10,000,000,000+
+fields.world.governmentText.values.g0.name: None
+fields.world.governmentText.values.g1.name: Company/Corporation
+fields.world.governmentText.values.g2.name: Participating Democracy
+fields.world.governmentText.values.g3.name: Self-Perpetuating Oligarchy
+fields.world.governmentText.values.g4.name: Representative Democracy
+fields.world.governmentText.values.g5.name: Feudal Technocracy
+fields.world.governmentText.values.g6.name: Captive Government
+fields.world.governmentText.values.g7.name: Balkanization
+fields.world.governmentText.values.g8.name: Civil Service Bureaucracy
+fields.world.governmentText.values.g9.name: Impersonal Bureaucracy
+fields.world.governmentText.values.g10.name: Charismatic Dictator
+fields.world.governmentText.values.g11.name: Non-Charismatic Leader
+fields.world.governmentText.values.g12.name: Charismatic Oligarchy
+fields.world.governmentText.values.g13.name: Religious Dictatorship
+fields.world.governmentText.values.g14.name: Religious Autocracy
+fields.world.governmentText.values.g15.name: Totalitarian Oligarchy
+fields.world.lawText.values.l0.name: 'No Law: No restrictions; candidate for Amber Zone status'
+fields.world.lawText.values.l1.name: 'Low Law: Poison gas, explosives, undetectable weapons, weapons or mass destruction'
+fields.world.lawText.values.l2.name: 'Low Law: Portable energy weapons (except ship-mounted weapons)'
+fields.world.lawText.values.l3.name: 'Low Law: Heavy weapons'
+fields.world.lawText.values.l4.name: 'Medium Law: Light assault weapons and submachine guns'
+fields.world.lawText.values.l5.name: 'Medium Law: Personal concealable weapons'
+fields.world.lawText.values.l6.name: 'Medium Law: All firearms except shotguns and stunners; carrying weapons discouraged'
+fields.world.lawText.values.l7.name: 'High Law: Shotguns'
+fields.world.lawText.values.l8.name: 'High Law: All bladed weapons, stunners'
+fields.world.lawText.values.l9.name: 'High Law: Any weapons outside one’s residence; candidate for Amber Zone status'
+fields.world.lawText.values.l10.name: 'Extreme Law: Any weapons allowed at all; candidate for Amber Zone status'
+fields.world.starportText.values.a.name: 'A (Excellent): fuel refined, annual maintenance yes,
+  shipyard: Can construct starships and non-starships, bases: Naval, Scout'
+fields.world.starportText.values.b.name: 'B (Good): fuel refined, annual maintenance yes, shipyard:
+  Can construct non-starships, bases: Naval, Scout'
+fields.world.starportText.values.c.name: 'C (Routine): fuel unrefined, annual maintenance no,
+  shipyard: Can perform reasonable repairs, bases: Scout'
+fields.world.starportText.values.d.name: 'D (Poor): fuel unrefined, annual maintenance no, shipyard: None, bases: Scout'
+fields.world.starportText.values.e.name: 'E (Frontier): fuel none, annual maintenance no, shipyard: None, bases: None'
+fields.world.starportText.values.x.name: 'X (None): fuel none, annual maintenance no, shipyard: None, bases: None'
 skills.admin.name: Admin
 skills.admin.description: |-
   The character has experience with bureaucratic agencies, and understands the requirements of dealing with and managing them. When attempting tasks like avoiding police harassment, ensuring the prompt issuance of licenses, approval of applications, avoidance of close inspection of papers, etc., a successful Admin skill check (with a Difficulty based on Base Difficulty by Law Level table), will provide a positive outcome to the situation.

@@ -24,6 +24,7 @@
 //   armor, jump, thrust, fuel, cargo, hardpoints, crew, cost and TL;
 // - content/ship-weapons (Armaments, Space Combat): turret and bay weapons and missiles, their
 //   damage, radiation, cost, TL and attack difficulty by range;
+// - the texts of a world's profile values (Worlds: World Size to Starport Class Services);
 // - content/trade-goods (Trade and Commerce): the Common Goods and the Trade Goods, their lot
 //   (D66), base price, tons available and Purchase and Sale DMs by trade code;
 // - their texts (i18n/en/srd.yaml).
@@ -1182,6 +1183,51 @@ const tradeGoods = [];
   const unusual = tradeGoods.find((g) => g.fields.unusual);
   if (unusual && note) unusual.description = plain(note[1]);
   if (tradeGoods.length !== 42) report.push(`trade goods: ${tradeGoods.length} read, 42 expected`);
+}
+
+// Non-empty parts, joined by commas.
+const joinParts = (parts) => parts.filter((x) => x && x !== '—').join(', ');
+
+// --- Worlds -------------------------------------------------------------------------------------
+// What each value of a world's profile means (Worlds): World Size (diameter, gravity),
+// Atmosphere (pressure, survival gear), Hydrographics (percentage, description), World
+// Population (range, comparison), World Government, Law Level (descriptor, what isn't allowed)
+// and Starport Class Services, as the texts of the world.*Text fields' values.
+{
+  const src = read('024_');
+  const lines = src.split('\n');
+  const table = (caption) => {
+    const at = lines.findIndex((l) => l.trim() === `Table: ${caption}`);
+    const rows = [];
+    for (let i = at + 1; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (!l) {
+        if (rows.length) break;
+        continue;
+      }
+      if (!l.startsWith('|')) break;
+      if (/^\|[\s|:-]+\|$/.test(l)) continue;
+      rows.push(cells(l).map(plain));
+    }
+    return rows.slice(1);
+  };
+  const put = (field, pre, rows, f) => {
+    rows.forEach((r, n) => (texts[`fields.world.${field}.values.${pre}${n}.name`] = f(r)));
+    if (!rows.length) report.push(`worlds: no rows for ${field}`);
+  };
+  put('sizeText', 's', table('World Size'), ([, km, g]) => `${km}, gravity ${g}`);
+  put('atmosphereText', 'a', table('Atmosphere'), ([, name, pressure, needs]) =>
+    joinParts([name, `pressure ${pressure}`, needs ? `needs ${needs}` : '']),
+  );
+  put('hydrographicsText', 'h', table('Hydrographics'), ([, pct, d]) => joinParts([pct, d]));
+  put('populationText', 'p', table('World Population'), ([, name, range, cmp]) =>
+    joinParts([name, range !== '0' ? range : '', cmp]),
+  );
+  put('governmentText', 'g', table('World Government'), ([, name]) => name);
+  put('lawText', 'l', table('Law Level'), ([, d, banned]) => `${d}: ${banned}`);
+  for (const [cls, d, fuel, maint, yard, bases] of table('Starport Class Services'))
+    texts[`fields.world.starportText.values.${cls.toLowerCase()}.name`] =
+      `${cls} (${d}): fuel ${fuel.toLowerCase()}, annual maintenance ${maint.toLowerCase()}, shipyard: ${yard}, bases: ${bases}`;
 }
 
 // --- Write --------------------------------------------------------------------------------------

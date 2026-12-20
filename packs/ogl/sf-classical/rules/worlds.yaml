@@ -1,0 +1,171 @@
+# Worlds (Worlds) for the Classical SF SRD: a world's Universal World Profile rolled, each value
+# from those before it (Size, Atmosphere, Hydrographics, Population, Starport, Government, Law
+# Level, Technology Level with its DMs and minimums), then for the current world the system's
+# Population Modifier (2D6-2, 1 to 9: the profile writes it as one digit), planetoid belts and
+# gas giants, its bases (naval, scout, pirate: the base code) and the travel zone it is a
+# candidate for. The homeworld is rolled the same way (roll-homeworld, creation.yaml).
+
+actions:
+  # A world rolled (`target`: the current world, `world.*`, or the homeworld). An uninhabited
+  # world (Population 0) has Government, Law Level and Technology Level 0; `inhabited` reads a
+  # Population of 0 as 1. The current world's name and hex stay as they are.
+  - id: roll-world
+    tags: [trade]
+    params:
+      target: { type: enum, values: [world, homeworld], default: world }
+      inhabited: { type: boolean, default: false }
+    results: [rolled]
+    steps:
+      - { id: rollSize, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollAtmosphere, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollHydrographics, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollPopulation, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollStarport, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollGovernment, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollLaw, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollTech, kind: roll, parts: [{ dice: 1d6 }] }
+      - id: size
+        kind: branch
+        cases: [{ when: true, flags: { size: steps.rollSize.total - 2 } }]
+      - id: atmosphere
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              atm: 'flags.size == 0 ? 0 : min(15, max(0, steps.rollAtmosphere.total - 7 + flags.size))'
+      - id: hydrographics
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              hydro: >-
+                flags.size <= 1 ? 0 : min(10, max(0, steps.rollHydrographics.total - 7 + flags.size
+                + (flags.atm in [0, 1, 10, 11, 12] ? -4 : flags.atm == 14 ? -2 : 0)))
+      - id: population
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              pop: >-
+                min(10, max(params.inhabited ? 1 : 0, steps.rollPopulation.total - 2 + (flags.size <= 2 ? -1 : 0) +
+                (flags.atm >= 10 ? -2 : 0) + (flags.atm == 6 ? 3 : 0) + (flags.atm in [5, 8] ? 1 : 0)
+                + (flags.hydro == 0 && flags.atm < 3 ? -2 : 0)))
+      - id: starport
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              port: >-
+                steps.rollStarport.total - 7 + flags.pop >= 11 ? 'a' : steps.rollStarport.total - 7
+                + flags.pop >= 9 ? 'b' : steps.rollStarport.total - 7 + flags.pop >= 7 ? 'c' :
+                steps.rollStarport.total - 7 + flags.pop >= 5 ? 'd' : steps.rollStarport.total - 7 +
+                flags.pop >= 3 ? 'e' : 'x'
+              gov: 'flags.pop == 0 ? 0 : min(15, max(0, steps.rollGovernment.total - 7 + flags.pop))'
+      - id: law
+        kind: branch
+        cases:
+          - when: true
+            flags: { law: 'flags.gov == 0 ? 0 : max(0, steps.rollLaw.total - 7 + flags.gov)' }
+      # Technology Level DMs by UWP Values, then the minimums.
+      - id: tech
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              tech: >-
+                max(0, steps.rollTech.total + (flags.port == 'a' ? 6 : flags.port == 'b' ? 4 :
+                flags.port == 'c' ? 2 : flags.port == 'x' ? -4 : 0) + (flags.size <= 1 ? 2 :
+                flags.size <= 4 ? 1 : 0) + (flags.atm <= 3 || flags.atm >= 10 ? 1 : 0) + (flags.hydro
+                == 0 || flags.hydro == 9 ? 1 : flags.hydro == 10 ? 2 : 0) + (flags.pop <= 5 ? 1 :
+                flags.pop == 9 ? 1 : flags.pop == 10 ? 2 : 0) + (flags.gov == 0 || flags.gov == 5 ? 1
+                : flags.gov == 7 ? 2 : flags.gov == 13 || flags.gov == 14 ? -2 : 0))
+      - id: techMinimum
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              tech: >-
+                max(max(flags.tech, (flags.hydro == 0 || flags.hydro == 10) && flags.pop >= 6 ? 4 :
+                0), max(flags.atm in [4, 7, 9] ? 5 : 0, flags.atm <= 3 || (flags.atm >= 10 &&
+                flags.atm <= 12) || (flags.atm >= 13 && flags.atm <= 14 && flags.hydro == 10) ? 7 :
+                0))
+      - id: uninhabited
+        kind: branch
+        cases:
+          - when: flags.pop == 0
+            flags: { tech: 0 }
+      - { id: rollModifier, kind: roll, parts: [{ dice: 2d6 }, { value: -2 }] }
+      - { id: rollBelts, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollBeltCount, kind: roll, parts: [{ dice: 1d6 }, { value: -3 }] }
+      - { id: rollGiants, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollGiantCount, kind: roll, parts: [{ dice: 1d6 }, { value: -2 }] }
+      - { id: rollNaval, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollScout, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollPirate, kind: roll, parts: [{ dice: 2d6 }] }
+      # Planetoid belts (4+, 1D6-3 at least 1; one at least around a Size 0 world), gas giants
+      # (5+, 1D6-2 at least 1); a naval base (class A or B, 8+), a scout base (not E or X, 7+, DM
+      # -1 at C, -2 at B, -3 at A), a pirate base (not A, no naval base, 12+).
+      - id: system
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              modifier: 'flags.pop == 0 ? 0 : min(9, max(1, steps.rollModifier.total))'
+              belts: >-
+                steps.rollBelts.total >= 4 ? max(1, steps.rollBeltCount.total)
+                  : flags.size == 0 ? 1 : 0
+              giants: 'steps.rollGiants.total >= 5 ? max(1, steps.rollGiantCount.total) : 0'
+              naval: "flags.port in ['a', 'b'] && steps.rollNaval.total >= 8"
+              scout: >-
+                !(flags.port in ['e', 'x']) && steps.rollScout.total + (flags.port == 'a' ? -3
+                  : flags.port == 'b' ? -2 : flags.port == 'c' ? -1 : 0) >= 7
+      - id: pirate
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              pirate: "flags.port != 'a' && !flags.naval && steps.rollPirate.total >= 12"
+      - id: bases
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              bases: >-
+                flags.naval && flags.scout ? 'a' : flags.scout && flags.pirate ? 'g' : flags.naval
+                  ? 'n' : flags.pirate ? 'p' : flags.scout ? 's' : 'none'
+              # Amber Zone candidates (Travel Zones): Atmosphere 10+, Government 0, 7 or 10, Law
+              # Level 0 or 9+.
+              amber: >-
+                flags.atm >= 10 || flags.gov in [0, 7, 10] || flags.law == 0 || flags.law >= 9
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: { formula: "params.target + '.starport'" }, value: flags.port }
+          - { type: set, field: { formula: "params.target + '.size'" }, value: flags.size }
+          - { type: set, field: { formula: "params.target + '.atmosphere'" }, value: flags.atm }
+          - type: set
+            field: { formula: "params.target + '.hydrographics'" }
+            value: flags.hydro
+          - { type: set, field: { formula: "params.target + '.population'" }, value: flags.pop }
+          - { type: set, field: { formula: "params.target + '.government'" }, value: flags.gov }
+          - { type: set, field: { formula: "params.target + '.lawLevel'" }, value: flags.law }
+          - { type: set, field: { formula: "params.target + '.techLevel'" }, value: flags.tech }
+          - type: set
+            when: "params.target == 'world'"
+            field: world.popModifier
+            value: flags.modifier
+          - { type: set, when: "params.target == 'world'", field: world.belts, value: flags.belts }
+          - type: set
+            when: "params.target == 'world'"
+            field: world.gasGiants
+            value: flags.giants
+          - { type: set, when: "params.target == 'world'", field: world.bases, value: flags.bases }
+          - type: set
+            when: "params.target == 'world'"
+            field: world.zone
+            value: "flags.amber ? 'amber' : 'green'"
+      - id: done
+        kind: outcome
+        result: "'rolled'"
+        data:
+          amberCandidate: flags.amber
