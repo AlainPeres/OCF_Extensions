@@ -367,6 +367,7 @@
         ]
           .filter(Boolean)
           .join(' · ');
+        if (c.animal) $('summary').innerHTML = animalSummary(c);
         if (c.design) $('summary').innerHTML = designSummary(c);
         if (c.shipDesign) $('summary').innerHTML = shipDesignSummary(c);
         const yes = (k) => c.val(k) === true;
@@ -913,7 +914,10 @@
       function renderTrade(v, c) {
         $('secTrade').classList.toggle(
           'hidden',
-          !!c.val('design.active') || !!c.val('shipDesign.active') || !!c.val('robot.model'),
+          !!c.val('design.active') ||
+            !!c.val('shipDesign.active') ||
+            !!c.val('robot.model') ||
+            c.animal,
         );
         $('secWorld').classList.toggle('hidden', $('secTrade').classList.contains('hidden'));
         renderWorld(v, c);

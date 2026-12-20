@@ -81,7 +81,19 @@ function sheetData() {
       ),
     };
   });
-  return { pack: PACK, items, law, connections, world };
+  // An animal's terrain, type, subtype, locomotion, weapons and number appearing, by value.
+  const animal = Object.fromEntries(
+    ['terrain', 'kind', 'subtype', 'locomotion', 'weapons', 'appearing'].map((k) => [
+      k,
+      Object.fromEntries(
+        (R.fields[`${PACK}:animal.${k}`]?.values ?? []).map((v: string) => [
+          v,
+          msg(`fields.animal.${k}.values.${v}.name`) ?? v,
+        ]),
+      ),
+    ]),
+  );
+  return { pack: PACK, items, law, connections, world, animal };
 }
 
 let cached: Any;

@@ -16,7 +16,7 @@ const esc = (s) =>
   );
 const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
 const qid = (id) => (String(id).includes(':') ? id : `${PACK}:${id}`);
-let DATA = { items: {}, law: {}, connections: [], world: [] };
+let DATA = { items: {}, law: {}, connections: [], world: [], animal: {} };
 
 async function api(path, body) {
   const res = await fetch(
@@ -85,9 +85,11 @@ function sheetOf(v) {
   const feats = ch.features ?? [];
   const inv = ch.inventory ?? [];
   const ofType = (list, type) => list.filter((c) => item(c.item).type === type);
+  // An animal's Education is its Instinct, its Social Standing its Pack.
+  const isAnimal = !!val('animal.kind') && val('animal.kind') !== 'none';
   const chars = CHARS.map(([k, label]) => ({
     k,
-    label,
+    label: isAnimal && k === 'edu' ? 'Ins' : isAnimal && k === 'soc' ? 'Pack' : label,
     score: Number(val(`characteristics.${k}.score`)) || 0,
     dm: Number(val(`characteristics.${k}.dm`)) || 0,
     damage: Number(val(`characteristics.${k}.damage`)) || 0,
@@ -101,6 +103,8 @@ function sheetOf(v) {
     species: species ? item(species.item).name : '',
     // A robot or drone's sheet: its model, from robot.model (an item id).
     robot: val('robot.model') ? item(val('robot.model')).name : '',
+    // An animal's sheet (animal.kind).
+    animal: isAnimal,
     // A vehicle design's sheet (design.active).
     design: val('design.active') === true,
     shipDesign: val('shipDesign.active') === true,
@@ -310,6 +314,22 @@ function bindDesign(v, el) {
         })),
   );
 }
+// An animal in the Universal Animal Format: weight, subtype (type), terrain and locomotion, its
+// profile (Instinct and Pack in Education's and Social Standing's places), the number appearing,
+// then its weapons and their damage, armor and speed.
+function animalSummary(c) {
+  const t = (k) => DATA.animal?.[k]?.[c.val(`animal.${k}`)] ?? c.val(`animal.${k}`);
+  return [
+    `<b>${esc(Number(c.val('animal.weight') || 0).toLocaleString('en'))}kg ${esc(t('subtype'))} (${esc(t('kind'))})</b>`,
+    `${esc(t('terrain'))} ${esc(t('locomotion'))}`,
+    `<b>${esc(c.upp)}</b>`,
+    `#App: ${esc(t('appearing'))}`,
+    `${esc(t('weapons'))} (${esc(c.val('animal.damageDice'))}D6)`,
+    `armor ${esc(c.val('animal.armor'))}`,
+    `speed ${esc(c.val('animal.speed'))} m`,
+  ].join(' · ');
+}
+
 function designSummary(c) {
   const n = (k) => Number(c.val(k) ?? 0);
   const yes = (k) => c.val(k) === true;

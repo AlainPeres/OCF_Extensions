@@ -314,6 +314,7 @@
         ]
           .filter(Boolean)
           .join(' · ');
+        if (c.animal) $('summary').innerHTML = animalSummary(c);
         if (c.shipDesign)
           $('summary').innerHTML =
             `<b>Ship design</b> · ${esc(c.val('shipDesign.tons'))} tons · MCr${esc(Math.round(Number(c.val('shipDesign.price') || 0) * 1000) / 1000)}`;
@@ -375,8 +376,8 @@
         const shipping = dc.val('shipDesign.active') === true;
         $('secDesign').classList.toggle('hidden', !designing);
         $('secShipDesign').classList.toggle('hidden', !shipping);
-        $('secHomeworld').classList.toggle('hidden', designing || shipping);
-        $('secConnections').classList.toggle('hidden', designing || shipping);
+        $('secHomeworld').classList.toggle('hidden', designing || shipping || dc.animal);
+        $('secConnections').classList.toggle('hidden', designing || shipping || dc.animal);
         if (shipping) {
           $('shipDesignSummary').innerHTML = shipDesignSummary(dc);
           $('shipDesign').innerHTML = designRows(v, SHIP_DESIGN, '');
