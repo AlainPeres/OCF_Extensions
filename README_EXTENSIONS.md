@@ -3379,6 +3379,17 @@ after changing the sources.
   5% a level, paid at once) through `trade-price`, and leave the offer on the table
   (`trade.offer*`); `close-deal` accepts it (the cash paid or received, the tons into or out of
   the hold, a sale's profit on their cost) or refuses it;
+- **`starship.yaml`**, a starship's business (Starship Revenue, Starship Expenses):
+  `available-freight` rolls the freight and passengers the current world's starport offers
+  (Available Freight and Passengers); `ship-revenue` pays a trip (Cr1,000 a ton of freight, the
+  high, middle and low passages, double occupancy, a mail contract and its 1D6-1 tons), within
+  what the steward can look after (two high or five middle passengers a level of Steward, level 0
+  included, a ton of luxuries a level), each low passenger revived on Endurance, Easy (+4), with
+  the medic's assistance; `charter` (a non-starship by the ton and hour, a starship by the
+  two-week block); `ship-expenses`, a month's mortgage (1/240 of the cash price, less the ship
+  shares), salaries, life support, fuel (refused where the starport doesn't sell it), port fees
+  and maintenance, paid from the cash, the rest to the debt; `maintenance-check`, skipped
+  maintenance (2D6 + the months, a system degraded on 8+, 1 to 3 hits);
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3445,7 +3456,9 @@ and saves to `extensions/`.
   world the character is on (its UWP and trade codes, its profile as inputs), the attempts this
   month and the black market; a supplier or a buyer found, the supplier's goods listed (tons,
   base price, each to buy), the offer on the table to accept or refuse; the cargo in the
-  inventory with what it cost, each to sell.
+  inventory with what it cost, each to sell. A starship's business: the freight and passengers on
+  offer, a trip's revenue, a charter, the month's expenses (the first ship carried by default)
+  and skipped maintenance. A form's optional choice (a ship, an Expert program) may be "none".
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
@@ -3465,7 +3478,9 @@ radiation hit) and the crew. The Fire Sand, Point Defense, Trigger Screens and B
 forms run. A vehicular machine gun added and fired, a ground car driven, then a
 collision at 45 kph: its damage on the ground car's cockpit. Teo Varga on a world set to
 A875944-D (Hi Ht In): a supplier looked for, the goods listed, a ton of Basic Consumable Goods
-bought for Cr2,000, a sale offer refused, then a sale at Cr600 (a loss of Cr1,400).
+bought for Cr2,000, a sale offer refused, then a sale at Cr600 (a loss of Cr1,400). At a class B
+starport: the freight and passengers on offer, 40 tons and 5 low passengers delivered (Cr45,000,
+the five revived), a month's salaries without a ship (Cr10,000), skipped maintenance, a charter.
 
 ### Not yet modelled
 
@@ -3484,8 +3499,7 @@ are the referee's, the pilot's and sensor operator's actions, docking among them
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, the armor
 options, software, hangars and launch tubes, the alternative drives and power plants, the beam
-laser (unpriced), and a designed ship's damage; in trade, the starship's revenue (freight,
-passengers, mail, charters) and expenses, the time a search or a deal takes, the law level's
+laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
 restrictions (the referee's) and unusual cargo; worlds and encounters.
 
 ## The universal tools

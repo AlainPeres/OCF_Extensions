@@ -56,7 +56,9 @@ the license and its section 15).
   quarters, components, turrets, bays, screens and ammunition; performance, crew, cargo and price
   computed); speculative trade: 42 trade goods, a supplier or a buyer found, the goods a
   supplier has, a purchase or sale price (Modified Price Table, local brokers), the deal closed
-  or refused, the cargo carried with its cost.
+  or refused, the cargo carried with its cost; a starship's business: the freight and passengers
+  a port offers, a trip's revenue (freight, passages, mail, low passengers revived), charters,
+  the monthly expenses and skipped maintenance.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -69,4 +71,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship software, hangars and the alternative drives; the starship's revenue (freight, passengers, mail, charters) and expenses; worlds and encounters.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship software, hangars and the alternative drives; worlds and encounters.
