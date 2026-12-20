@@ -99,6 +99,8 @@ function sheetOf(v) {
     chars,
     upp: chars.map((c) => HEX[Math.max(0, Math.min(HEX.length - 1, c.score))]).join(''),
     species: species ? item(species.item).name : '',
+    // A robot or drone's sheet: its model, from robot.model (an item id).
+    robot: val('robot.model') ? item(val('robot.model')).name : '',
     careers: ofType(feats, 'career').map((c) => {
       const it = item(c.item);
       const rank = c.state?.rank ?? 0;

@@ -274,10 +274,12 @@
         const c = sheetOf(sv);
         $('who').textContent = c.val('identity.name') || 'Unnamed character';
         $('summary').innerHTML = [
+          c.robot ? `<b>${esc(c.robot)}</b>` : '',
           c.species ? `<b>${esc(c.species)}</b>` : '',
           `UPP <b>${esc(c.upp)}</b>`,
-          `age ${esc(c.val('char.age'))}`,
-          `${esc(c.val('char.terms'))} term(s)`,
+          c.robot
+            ? `Hull ${esc(c.val('robot.hull'))} · Structure ${esc(c.val('robot.structure'))}`
+            : `age ${esc(c.val('char.age'))} · ${esc(c.val('char.terms'))} term(s)`,
           v.preview
             ? '<b>preview</b>: the choices made so far, the rest as recommended'
             : v.creating

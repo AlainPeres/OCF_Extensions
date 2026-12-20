@@ -338,9 +338,12 @@
         const c = sheetOf(v);
         $('who').textContent = c.val('identity.name') || 'Unnamed character';
         $('summary').innerHTML = [
+          c.robot && `<b>${esc(c.robot)}</b>`,
           c.species && `<b>${esc(c.species)}</b>`,
           `UPP <b>${esc(c.upp)}</b>`,
-          `age ${esc(c.val('char.age'))}`,
+          c.robot
+            ? `Hull ${esc(c.val('robot.hull'))} · Structure ${esc(c.val('robot.structure'))}`
+            : `age ${esc(c.val('char.age'))}`,
           c.careers.length && c.careers.map((x) => esc(x.title || x.name)).join(', '),
           v.creating && '<b>being created</b>',
         ]
@@ -349,6 +352,8 @@
         const yes = (k) => c.val(k) === true;
         const drug = c.val('drugs.active');
         $('badges').innerHTML = [
+          yes('robot.exploded') && 'Exploded',
+          !yes('robot.exploded') && yes('robot.destroyed') && 'Destroyed',
           yes('state.dead') && 'Dead',
           yes('state.unconscious') && 'Unconscious',
           yes('state.seriouslyWounded') && 'Seriously wounded',
@@ -446,7 +451,29 @@
         $('sOtherGo').onclick = () => check(keep('sOther'));
       }
 
+      // A robot or drone takes damage as a vehicle: Hull, then Structure, and hits by location.
+      const SYSTEMS = [
+        ['powerPlant', 'Power plant'],
+        ['sensors', 'Sensors'],
+        ['weaponLimb', 'Weapon or limb'],
+        ['drive', 'Drive'],
+        ['computer', 'Computer'],
+      ];
+      function renderRobotDamage(c) {
+        const hits = SYSTEMS.filter(([k]) => Number(c.val(`robot.hits.${k}`)))
+          .map(([k, l]) => `${l} ${c.val(`robot.hits.${k}`)}`)
+          .join(', ');
+        $('armor').innerHTML =
+          `Hull <b>${esc(c.val('robot.hullLeft'))}</b> of ${esc(c.val('robot.hull'))} · Structure <b>${esc(c.val('robot.structureLeft'))}</b> of ${esc(c.val('robot.structure'))} · Armor ${esc(c.val('combat.armorProtection'))}${hits ? ` · hits: ${esc(hits)}` : ''}`;
+        $('damageForm').innerHTML =
+          `<label>Damage <input id="dAmt" type="number" min="0" value="${num('dAmt', 0)}"></label>
+          <button id="dGo" class="primary">Take damage</button>`;
+        $('dGo').onclick = () => run('robot-damage', { amount: num('dAmt') });
+        $('healForm').innerHTML = '';
+        $('restRow').innerHTML = '';
+      }
       function renderDamage(c) {
+        if (c.robot) return renderRobotDamage(c);
         $('armor').textContent =
           `Armor ${c.val('combat.armorProtection')} (against lasers ${c.val('combat.armorProtectionLaser')})`;
         const phys = [
@@ -627,6 +654,7 @@
         const kinds = [
           ['weapon', 'Weapons'],
           ['armor', 'Armor'],
+          ['robot', 'Robots and drones'],
         ];
         const cats = [
           ...new Set(
@@ -642,7 +670,7 @@
           .filter(([, it]) =>
             kind.startsWith('gear:')
               ? it.type === 'gear' && it.fields.category === kind.slice(5)
-              : it.type === kind,
+              : it.type === kind && !it.fields.integral,
           )
           .map(([id, it]) => [
             id,
@@ -737,6 +765,7 @@
         'skill-check',
         'roll-initiative',
         'take-damage',
+        'robot-damage',
         'heal',
         'fit-accessory',
         'use-drug',
