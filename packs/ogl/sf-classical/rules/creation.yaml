@@ -14,10 +14,11 @@ creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-character, params: { random: true }, random: true }
   - { id: robot, action: create-robot }
+  - { id: vehicle, action: create-vehicle }
 
 constraints:
   - id: creation-species
-    check: '!character.creating || identity.species != "" || robot.model != ""'
+    check: '!character.creating || identity.species != "" || robot.model != "" || design.active'
 
 actions:
   - id: create-character
@@ -287,6 +288,24 @@ actions:
       - id: finish
         kind: changes
         changes:
+          - { type: finishCreation }
+      - id: done
+        kind: outcome
+        result: "'made'"
+
+  # A vehicle design's sheet (Vehicle Design System): a 4-ton closed chassis on wheels with an
+  # internal combustion engine, basic controls and a basic cockpit, to change on the sheet.
+  - id: create-vehicle
+    tags: [creation]
+    available: character.creating
+    results: [made]
+    steps:
+      - id: make
+        kind: changes
+        tags: [creation.vehicle]
+        changes:
+          - { type: set, field: design.active, value: true }
+          - { type: set, field: design.accommodation.cockpitBasic, value: 1 }
           - { type: finishCreation }
       - id: done
         kind: outcome

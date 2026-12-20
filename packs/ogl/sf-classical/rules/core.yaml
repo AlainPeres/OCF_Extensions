@@ -16,6 +16,7 @@ tags:
   - creation.background
   - creation.homeworld
   - creation.robot
+  - creation.vehicle
   - creation.finish
   - combat
   - attack
@@ -29,6 +30,22 @@ settings:
 families:
   characteristic: [str, dex, end, int, edu, soc]
   robotSystem: [powerPlant, sensors, weaponLimb, drive, computer]
+  # A vehicle design's accommodations (Vehicle Accommodations).
+  vdsAccommodation:
+    [
+      militaryBunk,
+      controlCabinBasic,
+      controlCabinExtended,
+      controlCabinStandard,
+      lowBerth,
+      stateroomEconomy,
+      stateroomElite,
+      stateroomStandard,
+      cockpitBasic,
+      cockpitExtended,
+      seatCramped,
+      seatStandard,
+    ]
 
 fields:
   # Characteristics (Characteristics): rolled on 2D6 (a species may roll others), each up to the

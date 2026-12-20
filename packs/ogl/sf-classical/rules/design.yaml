@@ -1,0 +1,339 @@
+# The Vehicle Design System (Vehicle Design Checklist) as a design sheet: the choices are input
+# fields, edited on the sheet; formulas give the rest. The tables are the SRD's (Vehicle Chassis
+# by Displacement, Vehicle Armor by Type, Vehicle Hull and Structure, Vehicle Power Plant Types,
+# Vehicle Propulsion Types, Vehicle Drive Costs, Drive Performance by Chassis Code, Vehicle Base
+# Speed by Drive Performance, Power Plant Fuel Requirements, Vehicle Fuel Consumption by Power
+# Plant Type, Vehicle Agility Modifiers, Vehicle Control Systems, Vehicle Accommodations; Vehicle
+# Drive Options' increased and decreased agility; Vehicle Armor Options' reinforced Hull and
+# Structure). Left out: the other chassis, armor and drive options (environmental protection,
+# streamlining, submersibles, Reflec, stealth…), communications, sensors, computers, life
+# support, additional components, armaments, non-powered vehicles and the 25% price floor.
+# Drive Costs as printed: code D's power plant and drive cost the same as C's.
+
+fields:
+  design.active: { type: boolean, input: true, default: false }
+  design.chassis:
+    {
+      type: enum,
+      input: true,
+      values:
+        [
+          c1,
+          c2,
+          c3,
+          c4,
+          c5,
+          c6,
+          c7,
+          c8,
+          c9,
+          ca,
+          cb,
+          cc,
+          cd,
+          ce,
+          cf,
+          cg,
+          ch,
+          cj,
+          ck,
+          cl,
+          cm,
+          cn,
+          cp,
+          cq,
+        ],
+      default: c8,
+    }
+  design.open: { type: boolean, input: true, default: false }
+  design.armor:
+    {
+      type: enum,
+      input: true,
+      values:
+        [
+          wood,
+          iron,
+          titanium-steel,
+          crystaliron,
+          superdense,
+          bonded-superdense,
+          coherent-superdense,
+        ],
+      default: titanium-steel,
+    }
+  design.armorSteps: { type: integer, input: true, default: 0, min: 0, max: 4 }
+  design.reinforcedHull: { type: integer, input: true, default: 0, min: 0, max: 2 }
+  design.reinforcedStructure: { type: integer, input: true, default: 0, min: 0, max: 2 }
+  design.plant:
+    {
+      type: enum,
+      input: true,
+      values:
+        [
+          external-combustion,
+          internal-combustion,
+          fission,
+          fuel-cell-closed,
+          fuel-cell-open,
+          gas-turbine,
+          early-fusion,
+          fusion,
+          advanced-fusion,
+          antimatter,
+        ],
+      default: internal-combustion,
+    }
+  design.plantCode:
+    {
+      type: enum,
+      input: true,
+      values: [auto, a, b, c, d, e, f, g, h, j, k, l, m, n, p, q, r, s, t, u, v, w, x, y, z],
+      default: auto,
+    }
+  design.propulsion:
+    {
+      type: enum,
+      input: true,
+      values:
+        [
+          rails,
+          screw-propeller,
+          airship,
+          rotor-horizontal,
+          rotor-vertical,
+          tracks,
+          wheels,
+          jet,
+          mole,
+          air-cushion,
+          hypersonic,
+          legs,
+          grav,
+          advanced-grav,
+          extreme-grav,
+        ],
+      default: wheels,
+    }
+  design.propulsionCode:
+    {
+      type: enum,
+      input: true,
+      values: [auto, a, b, c, d, e, f, g, h, j, k, l, m, n, p, q, r, s, t, u, v, w, x, y, z],
+      default: auto,
+    }
+  design.performance: { type: integer, input: true, default: 2, min: 1, max: 6 }
+  design.control:
+    {
+      type: enum,
+      input: true,
+      values: [primitive, basic, advanced, exo-skeleton, neural],
+      default: basic,
+    }
+  design.agilityMod: { type: integer, input: true, default: 0, min: -2, max: 3 }
+  design.fuelHours: { type: integer, input: true, default: 8, min: 0 }
+  design.standard: { type: boolean, input: true, default: false }
+  'design.accommodation.{vdsAccommodation}': { type: integer, input: true, default: 0, min: 0 }
+
+  # The chassis: its tons, spaces (12 a ton), price and hours; open, x0.9. Hull and Structure on
+  # the personal combat scale: a point per 5 tons, rounded down and up (at least 1 Structure),
+  # each reinforcement +1 for 20% of the chassis price.
+  design.chassisIndex:
+    {
+      type: integer,
+      formula: "indexOf(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'ca', 'cb', 'cc', 'cd', 'ce', 'cf', 'cg', 'ch', 'cj', 'ck', 'cl', 'cm', 'cn', 'cp', 'cq'], design.chassis)",
+    }
+  design.tons:
+    {
+      type: decimal,
+      formula: '[0.1, 0.25, 0.5, 0.75, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20][design.chassisIndex]',
+    }
+  design.spaces:
+    type: integer
+    formula: '[1, 3, 6, 9, 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168, 180, 192, 204, 216, 228, 240][design.chassisIndex]'
+  design.chassisPrice:
+    type: integer
+    formula: >-
+      [1450, 1600, 1850, 2100, 2400, 3550, 4850, 6250, 7800, 9550, 11350, 13350, 15450, 17750, 20150, 22650, 23350, 28150, 31100, 34200, 37400, 40750, 44250, 47900][design.chassisIndex]
+  design.hull: { type: integer, formula: 'floor(design.tons / 5) + design.reinforcedHull' }
+  design.structure:
+    type: integer
+    formula: 'max(1, ceil(design.tons / 5)) + design.reinforcedStructure'
+
+  # Armor: the material's base protection, plus as much again per step (5% of the spaces, at
+  # least one space) for 10%, 20% or 50% of the chassis price; four steps at most (20%).
+  design.armorIndex:
+    {
+      type: integer,
+      formula: "indexOf(['wood', 'iron', 'titanium-steel', 'crystaliron', 'superdense', 'bonded-superdense', 'coherent-superdense'], design.armor)",
+    }
+  design.armorValue:
+    type: integer
+    formula: '[1, 2, 3, 4, 5, 6, 8][design.armorIndex] * (1 + design.armorSteps)'
+  design.armorSpaces:
+    type: integer
+    formula: 'design.armorSteps * max(1, ceil(design.spaces * 0.05))'
+  design.armorPrice:
+    type: integer
+    formula: >-
+      round(design.armorSteps * [10, 10, 10, 20, 20, 50, 50][design.armorIndex]
+        * design.chassisPrice / 100)
+
+  # Drives. The propulsion's code gives its performance on the chassis; `auto`, the smallest code
+  # reaching the performance asked for (or the most it can reach), Z if none moves it. The power
+  # plant's code must be at least the propulsion's (`auto`: the same). Spaces and price: the
+  # code's, times the type's modifiers; a contact or thrust drive's own column.
+  design.propIndex:
+    {
+      type: integer,
+      formula: "indexOf(['rails', 'screw-propeller', 'airship', 'rotor-horizontal', 'rotor-vertical', 'tracks', 'wheels', 'jet', 'mole', 'air-cushion', 'hypersonic', 'legs', 'grav', 'advanced-grav', 'extreme-grav'], design.propulsion)",
+    }
+  design.plantIndex:
+    {
+      type: integer,
+      formula: "indexOf(['external-combustion', 'internal-combustion', 'fission', 'fuel-cell-closed', 'fuel-cell-open', 'gas-turbine', 'early-fusion', 'fusion', 'advanced-fusion', 'antimatter'], design.plant)",
+    }
+  design.contact:
+    type: boolean
+    formula: "design.propulsion in ['rails', 'tracks', 'wheels', 'mole', 'legs']"
+  design.maxPerformance:
+    type: integer
+    formula: >-
+      maxList([[4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [1, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [0, 2, 3, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 2, 3, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 1, 2, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 0, 0, 1, 2, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 2, 2, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6, 6, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6]][design.chassisIndex], x)
+  design.propCodeIndex:
+    type: integer
+    formula: >-
+      design.propulsionCode != 'auto' ? indexOf(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'], design.propulsionCode)
+        : (indexOf(mapList([[4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [1, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [0, 2, 3, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 2, 3, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 1, 2, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 0, 0, 1, 2, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 2, 2, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6, 6, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6]][design.chassisIndex],
+          x >= max(1, min(design.performance, design.maxPerformance))), true) + 24) % 24
+  design.plantCodeIndex:
+    type: integer
+    formula: >-
+      design.plantCode != 'auto' ? indexOf(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'], design.plantCode) : design.propCodeIndex
+  design.drivePerformance:
+    type: integer
+    formula: >-
+      max(0, [[4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [1, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [0, 2, 3, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 2, 3, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 1, 2, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 0, 0, 1, 2, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 2, 2, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6, 6, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6]][design.chassisIndex][design.propCodeIndex])
+  design.plantSpaces:
+    type: decimal
+    formula: >-
+      [0.11, 0.26, 0.4, 0.4, 1.25, 1.75, 2.25, 2.75, 3.5, 4, 4.5, 5.25, 6.75, 7.5, 8.5, 9.5, 10.5, 12, 13.5, 15.5, 18.5, 21.5, 25.5, 31][design.plantCodeIndex]
+        * [15, 6, 2, 1, 2, 1, 1, 0.75, 0.5, 1][design.plantIndex]
+  design.plantPrice:
+    type: integer
+    formula: >-
+      round([125, 300, 450, 450, 1425, 1975, 2550, 3100, 3950, 4500, 5075, 5925, 7600, 8450, 9575, 10700, 11825, 13500, 15200, 17450, 20825, 24200, 28700, 34875][design.plantCodeIndex]
+        * [0.2, 0.05, 2, 1, 0.25, 1, 1, 1, 2, 1][design.plantIndex])
+  design.propSpaces:
+    type: decimal
+    formula: >-
+      (design.contact ? [0.15, 0.4, 0.55, 0.55, 1.6, 2.3, 3, 3.5, 4.5, 5.25, 6, 7, 9, 10, 11, 13, 14, 16, 18, 21, 25, 29, 34, 41]
+        : [0.12, 0.3, 0.5, 0.5, 1.4, 2, 2.5, 3, 4, 4.5, 5.25, 6.25, 8, 8.5, 10, 11.5, 12, 13.5, 16, 18, 22, 26, 30, 36])[design.propCodeIndex]
+        * [2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1.5, 2, 1, 0.75, 0.5][design.propIndex]
+  design.propPrice:
+    type: integer
+    formula: >-
+      round((design.contact ? [150, 400, 550, 550, 1575, 2250, 2925, 3425, 4400, 5125, 5850, 6825, 8775, 9750, 10725, 12675, 13650, 15600, 17550, 20475, 24375, 28275, 33150, 39975]
+        : [6000, 15000, 25000, 25000, 70000, 100000, 125000, 150000, 200000, 225000, 262500, 312500, 400000, 425000, 500000, 575000, 600000, 675000, 800000, 900000, 1100000, 1300000, 1500000, 1800000])[design.propCodeIndex]
+        * [1, 0.1, 0.5, 0.5, 0.5, 2, 1, 2, 8, 0.5, 4, 4, 1, 2, 4][design.propIndex])
+
+  # Speed (Vehicle Base Speed by Drive Performance): the type's speed per point of performance (a
+  # mole's in meters an hour); cruising at 75%. Fuel: the power plant code's per hour, times the
+  # type's fuel modifier (external combustion: wood's), for the hours asked; its price per space.
+  # Range at top speed, and at cruising speed half as far again.
+  design.speed:
+    type: integer
+    formula: >-
+      design.plantCodeIndex < design.propCodeIndex ? 0
+        : [40, 20, 30, 100, 50, 25, 50, 150, 50, 50, 300, 50, 100, 200, 400][design.propIndex]
+          * design.drivePerformance
+  design.cruise: { type: integer, formula: 'floor(design.speed * 0.75)' }
+  design.fuelSpaces:
+    type: decimal
+    formula: >-
+      [0.00018, 0.00052, 0.00077, 0.0015, 0.0024, 0.0035, 0.0047, 0.0054, 0.0069, 0.0079, 0.0089, 0.01, 0.013, 0.015, 0.017, 0.019, 0.021, 0.024, 0.027, 0.031, 0.037, 0.043, 0.051, 0.061][design.plantCodeIndex]
+        * [9, 3, 0.04, 20, 2, 3, 1, 0.75, 0.5, 0][design.plantIndex] * design.fuelHours
+  design.fuelPrice:
+    type: integer
+    formula: >-
+      round(design.fuelSpaces * [540, 830, 8300, 40, 40, 830, 40, 40, 40, 0][design.plantIndex])
+  design.range: { type: integer, formula: 'design.speed * design.fuelHours' }
+  design.cruiseRange: { type: integer, formula: 'floor(design.cruise * design.fuelHours * 1.5)' }
+
+  # Controls and accommodations: their spaces and price (primitive controls take 20% off the
+  # chassis price).
+  design.controlIndex:
+    {
+      type: integer,
+      formula: "indexOf(['primitive', 'basic', 'advanced', 'exo-skeleton', 'neural'], design.control)",
+    }
+  design.controlSpaces:
+    type: decimal
+    formula: '[0.5, 1, 2, 3, 4][design.controlIndex]'
+  design.controlPrice:
+    type: integer
+    formula: >-
+      design.control == 'primitive' ? -round(design.chassisPrice * 0.2)
+        : [0, 0, 10000, 100000, 200000][design.controlIndex]
+  design.accommodationSpaces:
+    type: integer
+    formula: >-
+      design.accommodation.militaryBunk * 24 + design.accommodation.controlCabinBasic * 36 + design.accommodation.controlCabinExtended * 18 + design.accommodation.controlCabinStandard * 72 + design.accommodation.lowBerth * 6 + design.accommodation.stateroomEconomy * 24 + design.accommodation.stateroomElite * 72 + design.accommodation.stateroomStandard * 48 + design.accommodation.cockpitBasic * 2 + design.accommodation.cockpitExtended * 4 + design.accommodation.seatCramped * 4 + design.accommodation.seatStandard * 2
+  design.accommodationPrice:
+    type: integer
+    formula: >-
+      design.accommodation.militaryBunk * 100000 + design.accommodation.controlCabinBasic * 10000 + design.accommodation.controlCabinExtended * 5000 + design.accommodation.controlCabinStandard * 20000 + design.accommodation.lowBerth * 50000 + design.accommodation.stateroomEconomy * 250000 + design.accommodation.stateroomElite * 750000 + design.accommodation.stateroomStandard * 500000 + design.accommodation.cockpitBasic * 1000 + design.accommodation.cockpitExtended * 2000 + design.accommodation.seatCramped * 2000 + design.accommodation.seatStandard * 1000
+
+  # Agility: the vehicle type (train, motorboat, airship, helicopter, airplane, tracked, wheeled,
+  # jet, mole, hovercraft, hypersonic, walker, grav), its size (2 tons or less +1; 10 or more -1;
+  # 20, -2), the controls, and the agility bought (+1 for 50% of the chassis price, up to +3) or
+  # given up (-1 for 25% off, down to -2). Initiative: the controls'.
+  design.agility:
+    type: integer
+    formula: >-
+      [-2, 1, -4, -1, -2, -1, 2, -1, -4, 0, -2, 1, 0, 0, 0][design.propIndex]
+        + (design.tons <= 2 ? 1 : design.tons >= 20 ? -2 : design.tons >= 10 ? -1 : 0)
+        + [-1, 0, 1, 1, 2][design.controlIndex] + design.agilityMod
+  design.initiative: { type: integer, formula: '[0, 0, 0, 1, 2][design.controlIndex]' }
+
+  # What is left: the cargo, in spaces and tons. The price: the chassis (open: x0.9), armor,
+  # reinforcement, agility, drives, controls and accommodations, less 10% for a standard design;
+  # then the fuel. Construction: the chassis' hours, times the additional armor. Its TL: the
+  # highest of its parts'.
+  design.usedSpaces:
+    type: decimal
+    formula: >-
+      design.armorSpaces + design.plantSpaces + design.propSpaces + design.fuelSpaces
+        + design.controlSpaces + design.accommodationSpaces
+  design.cargoSpaces: { type: decimal, formula: 'design.spaces - design.usedSpaces' }
+  design.cargoTons: { type: decimal, formula: 'design.cargoSpaces / 12' }
+  design.price:
+    type: integer
+    formula: >-
+      round((design.chassisPrice * (design.open ? 0.9 : 1) + design.armorPrice
+        + (design.reinforcedHull + design.reinforcedStructure) * design.chassisPrice * 0.2
+        + (design.agilityMod > 0 ? design.agilityMod * 0.5 : design.agilityMod * 0.25)
+          * design.chassisPrice
+        + design.plantPrice + design.propPrice + design.controlPrice + design.accommodationPrice)
+        * (design.standard ? 0.9 : 1) + design.fuelPrice)
+  design.buildHours:
+    type: integer
+    formula: >-
+      [1, 2, 5, 7, 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 99, 108, 117, 126, 135, 144, 153, 162, 171, 180][design.chassisIndex]
+        * max(1, design.armorSteps * [1, 2, 3, 4, 5, 6, 8][design.armorIndex])
+  design.techLevel:
+    type: integer
+    formula: >-
+      max(max([1, 4, 7, 10, 12, 14, 17][design.armorIndex],
+        [3, 5, 6, 7, 7, 7, 9, 12, 15, 17][design.plantIndex]),
+        max([3, 3, 4, 4, 4, 4, 4, 5, 5, 7, 8, 8, 9, 12, 15][design.propIndex], [1, 4, 8, 10, 12][design.controlIndex]))
+  # A design's problems: a power plant smaller than the propulsion, no movement, more parts than
+  # spaces, no seat for its driver.
+  design.underpowered: { type: boolean, formula: 'design.plantCodeIndex < design.propCodeIndex' }
+  design.immobile: { type: boolean, formula: 'design.drivePerformance < 1' }
+  design.overloaded: { type: boolean, formula: 'design.cargoSpaces < 0' }
+  design.noCrew:
+    type: boolean
+    formula: >-
+      design.accommodation.cockpitBasic + design.accommodation.cockpitExtended
+        + design.accommodation.controlCabinBasic + design.accommodation.controlCabinStandard == 0
