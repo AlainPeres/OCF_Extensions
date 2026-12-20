@@ -15,10 +15,11 @@ creation:
   - { id: random, action: create-character, params: { random: true }, random: true }
   - { id: robot, action: create-robot }
   - { id: vehicle, action: create-vehicle }
+  - { id: ship, action: create-ship }
 
 constraints:
   - id: creation-species
-    check: '!character.creating || identity.species != "" || robot.model != "" || design.active'
+    check: '!character.creating || identity.species != "" || robot.model != "" || design.active || shipDesign.active'
 
 actions:
   - id: create-character
@@ -306,6 +307,23 @@ actions:
         changes:
           - { type: set, field: design.active, value: true }
           - { type: set, field: design.accommodation.cockpitBasic, value: 1 }
+          - { type: finishCreation }
+      - id: done
+        kind: outcome
+        result: "'made'"
+
+  # A ship design's sheet (Ship Design and Construction): a streamlined 200-ton hull, Thrust 1 and
+  # Jump 1, a model 1 computer, to change on the sheet.
+  - id: create-ship
+    tags: [creation]
+    available: character.creating
+    results: [made]
+    steps:
+      - id: make
+        kind: changes
+        tags: [creation.ship]
+        changes:
+          - { type: set, field: shipDesign.active, value: true }
           - { type: finishCreation }
       - id: done
         kind: outcome
