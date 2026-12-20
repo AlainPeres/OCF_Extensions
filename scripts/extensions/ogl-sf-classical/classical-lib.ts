@@ -21,6 +21,7 @@ const TYPES = [
   'armor',
   'gear',
   'robot',
+  'vehicle',
 ];
 
 /** The pack's items of the types the pages show, by qualified ID. */

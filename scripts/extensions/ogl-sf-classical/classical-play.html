@@ -592,6 +592,27 @@
         weapon: 'Weapons',
         armor: 'Armor',
       };
+      // A vehicle's condition, from its copy's state (vehicle-damage): Hull and Structure left,
+      // armor, the hits by location, destroyed or exploded.
+      function vehicleStatus(x) {
+        const f = item(x.item).fields;
+        const s = x.state;
+        const n = (k) => Number(s[k] ?? 0);
+        const hull = Math.max(0, Number(f.hull ?? 0) - n('hullDamage'));
+        const structure = Number(f.structure ?? 1) - n('structureDamage');
+        const hits = [
+          ['drive', 'drive'],
+          ['sensors', 'sensors'],
+          ['weapon', 'weapon'],
+          ['cockpit', 'cockpit'],
+        ]
+          .filter(([k]) => n(k))
+          .map(([k, l]) => `${l} ${n(k)}`)
+          .join(', ');
+        const state =
+          structure < 0 ? ' · <b>exploded</b>' : structure <= 0 ? ' · <b>destroyed</b>' : '';
+        return `Hull ${hull}/${esc(f.hull ?? 0)} · Structure ${structure}/${esc(f.structure ?? 1)} · Armor ${Math.max(0, Number(f.armor ?? 0) - n('armorDamage'))}${hits ? ` · hits: ${esc(hits)}` : ''}${state}`;
+      }
       function renderInventory(c) {
         const weapons = c.inventory.filter((x) => x.type === 'weapon');
         $('inventory').innerHTML = c.inventory.length
@@ -605,11 +626,15 @@
                     `<label><input type="checkbox" data-equip="${esc(x.id)}" ${x.equipped ? 'checked' : ''}> ${x.type === 'armor' ? 'worn' : 'ready'}</label>`,
                   );
                 if (cat === 'drug') acts.push(`<button data-drug="${esc(x.item)}">Take</button>`);
+                if (x.type === 'vehicle')
+                  acts.push(
+                    `<input type="number" min="0" value="0" style="width: 4em" data-vamt="${esc(x.item)}"><button data-vdmg="${esc(x.item)}">Damage</button>`,
+                  );
                 if (cat === 'weapon-accessory' && weapons.length)
                   acts.push(
                     `<select data-fitto="${esc(x.item)}">${weapons.map((w) => `<option value="${esc(w.item)}">${esc(w.name)}</option>`).join('')}</select><button data-fit="${esc(x.item)}">Fit</button>`,
                   );
-                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}</td>
+                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' ? `<br><small class="muted">${vehicleStatus(x)}</small>` : ''}</td>
                   <td class="num"><button data-qty="${esc(x.id)}" data-by="-1">−</button> ${esc(x.quantity)} <button data-qty="${esc(x.id)}" data-by="1">+</button></td>
                   <td>${acts.join(' ')}</td><td><button data-remove="${esc(x.id)}" title="Remove">×</button></td></tr>`;
               })
@@ -623,6 +648,14 @@
               (x.onchange = () =>
                 changes([{ type: 'equip', entry: x.dataset.equip, equipped: x.checked }])),
           );
+        tbl.querySelectorAll('[data-vdmg]').forEach(
+          (b) =>
+            (b.onclick = () =>
+              run('vehicle-damage', {
+                vehicle: b.dataset.vdmg,
+                amount: Number(tbl.querySelector(`[data-vamt="${b.dataset.vdmg}"]`).value) || 0,
+              })),
+        );
         tbl
           .querySelectorAll('[data-drug]')
           .forEach((b) => (b.onclick = () => run('use-drug', { drug: b.dataset.drug })));
@@ -655,6 +688,7 @@
           ['weapon', 'Weapons'],
           ['armor', 'Armor'],
           ['robot', 'Robots and drones'],
+          ['vehicle', 'Vehicles'],
         ];
         const cats = [
           ...new Set(
@@ -766,6 +800,7 @@
         'roll-initiative',
         'take-damage',
         'robot-damage',
+        'vehicle-damage',
         'heal',
         'fit-accessory',
         'use-drug',

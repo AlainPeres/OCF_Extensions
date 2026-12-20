@@ -132,6 +132,7 @@ function sheetOf(v) {
       quantity: c.quantity ?? 1,
       equipped: !!c.equipped,
       accessories: (c.state?.accessories ?? []).map((a) => item(a).name),
+      state: c.state ?? {},
     })),
     history: (raw('char.history') ?? []).map((h) => {
       const [term, code] = String(h).split(':');
