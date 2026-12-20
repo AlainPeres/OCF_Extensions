@@ -287,6 +287,14 @@
           <h3>Connections</h3>
           <div id="connections"></div>
         </section>
+        <section id="secTrade">
+          <h2>Trade</h2>
+          <p id="worldLine"></p>
+          <table class="inputs" id="worldInputs"></table>
+          <div class="row" id="tradeRow"></div>
+          <table id="tradeGoods"></table>
+          <div class="row" id="tradeOffer"></div>
+        </section>
         <section>
           <h2>Other actions</h2>
           <div id="rules"></div>
@@ -408,6 +416,7 @@
         $('careers').innerHTML = renderCareers(c);
         $('money').innerHTML = renderMoney(c);
         renderInputs(v);
+        renderTrade(v, c);
         renderRules(v);
         renderLog(v);
         renderPause(v, $('secPause'), $('pauseTitle'), $('pauseBody'));
@@ -661,6 +670,10 @@
                     `<label><input type="checkbox" data-equip="${esc(x.id)}" ${x.equipped ? 'checked' : ''}> ${x.type === 'armor' ? 'worn' : 'ready'}</label>`,
                   );
                 if (cat === 'drug') acts.push(`<button data-drug="${esc(x.item)}">Take</button>`);
+                if (x.type === 'tradeGood')
+                  acts.push(
+                    `<button data-tsell="${esc(x.item)}" data-tons="${esc(x.quantity)}">Sell…</button>`,
+                  );
                 if (x.type === 'vehicle' || x.type === 'ship')
                   acts.push(
                     `<input type="number" min="0" value="0" style="width: 4em" data-vamt="${esc(x.item)}"><button data-vdmg="${esc(x.item)}" data-kind="${x.type}">Damage</button>`,
@@ -669,7 +682,7 @@
                   acts.push(
                     `<select data-fitto="${esc(x.item)}">${weapons.map((w) => `<option value="${esc(w.item)}">${esc(w.name)}</option>`).join('')}</select><button data-fit="${esc(x.item)}">Fit</button>`,
                   );
-                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${integral.has(x.item) ? ' <span class="muted">(integral)</span>' : ''}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' || x.type === 'ship' ? `<br><small class="muted">${vehicleStatus(x)}</small>` : ''}</td>
+                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${integral.has(x.item) ? ' <span class="muted">(integral)</span>' : ''}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' || x.type === 'ship' ? `<br><small class="muted">${vehicleStatus(x)}</small>` : ''}${x.type === 'tradeGood' ? ` <span class="muted">(tons; paid Cr${Number(x.state.paid ?? 0).toLocaleString('en')})</span>` : ''}</td>
                   <td class="num"><button data-qty="${esc(x.id)}" data-by="-1">−</button> ${esc(x.quantity)} <button data-qty="${esc(x.id)}" data-by="1">+</button></td>
                   <td>${acts.join(' ')}</td><td><button data-remove="${esc(x.id)}" title="Remove">×</button></td></tr>`;
               })
@@ -691,6 +704,16 @@
                 amount: Number(tbl.querySelector(`[data-vamt="${b.dataset.vdmg}"]`).value) || 0,
               })),
         );
+        tbl
+          .querySelectorAll('[data-tsell]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                openForm(qid('sell-goods'), {
+                  good: b.dataset.tsell,
+                  tons: Number(b.dataset.tons),
+                })),
+          );
         tbl
           .querySelectorAll('[data-drug]')
           .forEach((b) => (b.onclick = () => run('use-drug', { drug: b.dataset.drug })));
@@ -828,6 +851,71 @@
         bindConnections(v, $('connections'), sheetOf(v));
       }
 
+      // Speculative trade (Trade and Commerce): the world the character is on (its profile, as
+      // inputs), the attempts this month and the black market, finding a supplier or a buyer, the
+      // goods the supplier has (each to buy), and the offer on the table (accept or refuse).
+      function renderTrade(v, c) {
+        $('secTrade').classList.toggle(
+          'hidden',
+          !!c.val('design.active') || !!c.val('shipDesign.active') || !!c.val('robot.model'),
+        );
+        $('worldLine').innerHTML = `World: ${homeworldLine(c, 'world')}`;
+        const extra = v.inputs.filter((i) => ['trade.attempts'].includes(local(i.id)));
+        $('worldInputs').innerHTML =
+          homeworldRows(v, 'world') +
+          extra
+            .map(
+              (i) =>
+                `<tr><td>${esc(i.label)}</td><td><input type="number" min="0" data-hw="${esc(i.id)}" data-num="1" value="${esc(i.value)}"></td></tr>`,
+            )
+            .join('') +
+          `<tr><td>Black market</td><td><input type="checkbox" id="tradeBm" ${c.val('trade.blackMarket') ? 'checked' : ''}></td></tr>`;
+        bindHomeworld(v, $('worldInputs'));
+        $('tradeBm').onchange = () =>
+          call('/api/set', {
+            sid: v.sid,
+            field: qid('trade.blackMarket'),
+            value: $('tradeBm').checked,
+          });
+        $('tradeRow').innerHTML = `<button id="tFindS">Find a supplier…</button>
+          <button id="tFindB">Find a buyer…</button>
+          <button id="tGoods">Goods available</button>`;
+        $('tFindS').onclick = () => openForm(qid('find-trader'), { role: 'supplier' });
+        $('tFindB').onclick = () => openForm(qid('find-trader'), { role: 'buyer' });
+        $('tGoods').onclick = () => run('goods-available');
+        const lots = Object.entries(DATA.items)
+          .filter(([, it]) => it.type === 'tradeGood')
+          .map(([id, it]) => ({
+            id,
+            it,
+            tons: Number(c.val(`trade.available.lot${it.fields.lot}`) || 0),
+          }))
+          .filter((x) => x.tons > 0)
+          .toSorted((a, b) => a.it.fields.lot - b.it.fields.lot);
+        $('tradeGoods').innerHTML = lots.length
+          ? `<tr><th>Goods</th><th class="num">Tons</th><th class="num">Base (Cr/t)</th><th></th></tr>` +
+            lots
+              .map(
+                (x) =>
+                  `<tr><td title="${esc(x.it.description)}">${esc(x.it.name)}${x.it.fields.illegal ? ' <span class="muted">(illegal)</span>' : ''}</td><td class="num">${x.tons}</td><td class="num">${x.it.fields.basePrice ? Number(x.it.fields.basePrice).toLocaleString('en') : '—'}</td><td>${x.it.fields.unusual ? '<span class="muted">referee</span>' : `<button data-tbuy="${esc(x.id)}">Buy…</button>`}</td></tr>`,
+              )
+              .join('')
+          : '<tr><td class="muted">No supplier\'s goods listed.</td></tr>';
+        $('tradeGoods')
+          .querySelectorAll('[data-tbuy]')
+          .forEach((b) => (b.onclick = () => openForm(qid('buy-goods'), { good: b.dataset.tbuy })));
+        const role = c.raw('trade.offerRole');
+        if (role === 'buy' || role === 'sell') {
+          const tons = Number(c.val('trade.offerTons'));
+          const price = Number(c.val('trade.offerPrice'));
+          $('tradeOffer').innerHTML =
+            `<span>Offer: ${role === 'buy' ? 'buy' : 'sell'} <b>${tons}</b> t of ${esc(item(c.raw('trade.offerGood')).name)} at Cr${price.toLocaleString('en')} a ton (<b>Cr${(price * tons).toLocaleString('en')}</b>)</span>
+            <button id="tAccept" class="primary">Accept</button><button id="tRefuse">Refuse</button>`;
+          $('tAccept').onclick = () => run('close-deal', { accept: true });
+          $('tRefuse').onclick = () => run('close-deal', { accept: false });
+        } else $('tradeOffer').innerHTML = '';
+      }
+
       // Every other action of play, each a form from its parameters (describeAction).
       const HANDLED = [
         'attack',
@@ -843,6 +931,12 @@
         'use-drug',
         'drug-wears-off',
         'sleep',
+        'find-trader',
+        'goods-available',
+        'buy-goods',
+        'sell-goods',
+        'trade-price',
+        'close-deal',
       ];
       function renderRules(v) {
         const list = v.actions.filter(

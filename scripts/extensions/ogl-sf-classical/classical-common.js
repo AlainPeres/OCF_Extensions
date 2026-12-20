@@ -219,19 +219,24 @@ const HOMEWORLD = [
   'homeworld.lawLevel',
   'homeworld.techLevel',
 ];
-function homeworldLine(c) {
-  const d = (k) => HEX[Math.max(0, Math.min(HEX.length - 1, Number(c.val(k) ?? 0)))];
+function homeworldLine(c, pre = 'homeworld') {
+  const k = (f) => f.replace(/^homeworld\./, `${pre}.`);
+  const d = (f) => HEX[Math.max(0, Math.min(HEX.length - 1, Number(c.val(k(f)) ?? 0)))];
   const uwp =
-    String(c.val('homeworld.starport') ?? '').toUpperCase() +
+    String(c.val(k('homeworld.starport')) ?? '').toUpperCase() +
     HOMEWORLD.slice(1, 7).map(d).join('') +
     '-' +
     d('homeworld.techLevel');
-  const law = DATA.law?.[c.raw('homeworld.law')] ?? c.raw('homeworld.law');
-  const codes = (c.val('homeworld.tradeCodes') ?? []).map((x) => x[0].toUpperCase() + x.slice(1));
+  const law = DATA.law?.[c.raw(k('homeworld.law'))] ?? c.raw(k('homeworld.law'));
+  const codes = (c.val(k('homeworld.tradeCodes')) ?? []).map(
+    (x) => x[0].toUpperCase() + x.slice(1),
+  );
   return `UWP <b>${esc(uwp)}</b>${law ? ` · ${esc(law)}` : ''}${codes.length ? ` · ${esc(codes.join(' '))}` : ''}`;
 }
-function homeworldRows(v) {
-  return HOMEWORLD.map((k) => v.inputs.find((i) => local(i.id) === k))
+function homeworldRows(v, pre = 'homeworld') {
+  return HOMEWORLD.map((k) =>
+    v.inputs.find((i) => local(i.id) === k.replace(/^homeworld\./, `${pre}.`)),
+  )
     .filter(Boolean)
     .map(
       (i) =>

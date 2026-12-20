@@ -1,6 +1,6 @@
 // What only the classical SF sheet's pages need from the server, as routes of the universal
 // tools' server (universal-lib.ts): the pack's items the pages list (skills, careers and their
-// rank titles, species, alien traits, psionic talents, weapons, armor, gear) with their names,
+// rank titles, species, alien traits, psionic talents, weapons, armor, gear, trade goods) with their names,
 // descriptions and fields, the homeworld's law descriptors and the connection lists (/api/data). Everything else (computing the sheet, running actions,
 // files) is the universal server's session calls.
 
@@ -23,6 +23,7 @@ const TYPES = [
   'robot',
   'vehicle',
   'ship',
+  'tradeGood',
 ];
 
 /** The pack's items of the types the pages show, by qualified ID. */
