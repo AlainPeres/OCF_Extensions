@@ -84,6 +84,196 @@ fields.world.starportText.values.c.name: 'C (Routine): fuel unrefined, annual ma
 fields.world.starportText.values.d.name: 'D (Poor): fuel unrefined, annual maintenance no, shipyard: None, bases: Scout'
 fields.world.starportText.values.e.name: 'E (Frontier): fuel none, annual maintenance no, shipyard: None, bases: None'
 fields.world.starportText.values.x.name: 'X (None): fuel none, annual maintenance no, shipyard: None, bases: None'
+actions.starship-encounter.results.alien-vessel-1.name: 'Alien Vessel: Alien courier'
+actions.starship-encounter.results.alien-vessel-2.name: 'Alien Vessel: Alien frontier trader'
+actions.starship-encounter.results.alien-vessel-3.name: 'Alien Vessel: Alien merchant freighter'
+actions.starship-encounter.results.alien-vessel-4.name: 'Alien Vessel: Alien military vessel'
+actions.starship-encounter.results.alien-vessel-5.name: 'Alien Vessel: Alien raider'
+actions.starship-encounter.results.alien-vessel-6.name: 'Alien Vessel: Alien research vessel'
+actions.starship-encounter.results.astrogation-1.name: 'Astrogation: Asteroid (inhabited)'
+actions.starship-encounter.results.astrogation-2.name: 'Astrogation: Asteroid (uninhabited)'
+actions.starship-encounter.results.astrogation-3.name: 'Astrogation: Comet'
+actions.starship-encounter.results.astrogation-4.name: 'Astrogation: Interplanetary dust cloud'
+actions.starship-encounter.results.astrogation-5.name: 'Astrogation: Micrometeorite storm'
+actions.starship-encounter.results.astrogation-6.name: 'Astrogation: Solar flares'
+actions.starship-encounter.results.derelict-1.name: 'Derelict: Escape pod or life boat'
+actions.starship-encounter.results.derelict-2.name: 'Derelict: Merchant vessel'
+actions.starship-encounter.results.derelict-3.name: 'Derelict: Military vessel'
+actions.starship-encounter.results.derelict-4.name: 'Derelict: Personal vessel'
+actions.starship-encounter.results.derelict-5.name: 'Derelict: Research vessel'
+actions.starship-encounter.results.derelict-6.name: 'Derelict: Space habitat'
+actions.starship-encounter.results.hostile-vessel-1.name: 'Hostile Vessel: Captured merchant vessel'
+actions.starship-encounter.results.hostile-vessel-2.name: 'Hostile Vessel: Captured military vessel'
+actions.starship-encounter.results.hostile-vessel-3.name: 'Hostile Vessel: Enemy military vessel'
+actions.starship-encounter.results.hostile-vessel-4.name: 'Hostile Vessel: Raider'
+actions.starship-encounter.results.hostile-vessel-5.name: 'Hostile Vessel: Ship in distress (false)'
+actions.starship-encounter.results.hostile-vessel-6.name: 'Hostile Vessel: Ship in distress (true)'
+actions.starship-encounter.results.merchant-vessel-1.name: 'Merchant Vessel: Frontier trader'
+actions.starship-encounter.results.merchant-vessel-2.name: 'Merchant Vessel: Frontier trader'
+actions.starship-encounter.results.merchant-vessel-3.name: 'Merchant Vessel: Merchant freighter'
+actions.starship-encounter.results.merchant-vessel-4.name: 'Merchant Vessel: Merchant liner'
+actions.starship-encounter.results.merchant-vessel-5.name: 'Merchant Vessel: Merchant trader'
+actions.starship-encounter.results.merchant-vessel-6.name: 'Merchant Vessel: Merchant trader'
+actions.starship-encounter.results.military-vessel-1.name: 'Military Vessel: Corvette'
+actions.starship-encounter.results.military-vessel-2.name: 'Military Vessel: Destroyer'
+actions.starship-encounter.results.military-vessel-3.name: 'Military Vessel: Patrol frigate'
+actions.starship-encounter.results.military-vessel-4.name: 'Military Vessel: System defense boat'
+actions.starship-encounter.results.military-vessel-5.name: 'Military Vessel: System monitor'
+actions.starship-encounter.results.warship-dreadnought.name: 'Military Vessel: Warship, dreadnought'
+actions.starship-encounter.results.warship-heavy-cruiser.name: 'Military Vessel: Warship, heavy cruiser'
+actions.starship-encounter.results.warship-light-cruiser.name: 'Military Vessel: Warship, light cruiser'
+actions.starship-encounter.results.personal-vessel-1.name: 'Personal Vessel: Asteroid miner'
+actions.starship-encounter.results.personal-vessel-2.name: 'Personal Vessel: Courier'
+actions.starship-encounter.results.personal-vessel-3.name: 'Personal Vessel: Research vessel'
+actions.starship-encounter.results.personal-vessel-4.name: 'Personal Vessel: Survey vessel'
+actions.starship-encounter.results.personal-vessel-5.name: 'Personal Vessel: Unusual ship'
+actions.starship-encounter.results.personal-vessel-6.name: 'Personal Vessel: Yacht'
+actions.starship-encounter.results.spacecraft-1.name: 'Spacecraft: Cutter'
+actions.starship-encounter.results.spacecraft-2.name: 'Spacecraft: Launch or life boat'
+actions.starship-encounter.results.spacecraft-3.name: 'Spacecraft: Fighter'
+actions.starship-encounter.results.spacecraft-4.name: 'Spacecraft: Pinnace'
+actions.starship-encounter.results.spacecraft-5.name: 'Spacecraft: Ship’s boat'
+actions.starship-encounter.results.spacecraft-6.name: 'Spacecraft: Shuttle'
+actions.starship-encounter.results.space-habitat-1.name: 'Space Habitat: Medical facility'
+actions.starship-encounter.results.space-habitat-2.name: 'Space Habitat: Military facility'
+actions.starship-encounter.results.space-habitat-3.name: 'Space Habitat: Orbital factory'
+actions.starship-encounter.results.space-habitat-4.name: 'Space Habitat: Orbital habitat'
+actions.starship-encounter.results.space-habitat-5.name: 'Space Habitat: Refueling station or spaceport'
+actions.starship-encounter.results.space-habitat-6.name: 'Space Habitat: Research facility'
+actions.starship-encounter.results.space-junk-1.name: 'Space Junk: Astrogational buoy or beacon'
+actions.starship-encounter.results.space-junk-2.name: 'Space Junk: Communications satellite'
+actions.starship-encounter.results.space-junk-3.name: 'Space Junk: Debris from collision or attack'
+actions.starship-encounter.results.space-junk-4.name: 'Space Junk: Defense satellite'
+actions.starship-encounter.results.space-junk-5.name: 'Space Junk: Jettisoned cargo pod'
+actions.starship-encounter.results.space-junk-6.name: 'Space Junk: Lost or abandoned equipment or garbage'
+actions.starship-encounter.results.referees-choice.name: Referee’s Choice
+actions.social-encounter.results.random-11.name: Adventurers
+actions.social-encounter.results.random-12.name: Alien Starship Crew
+actions.social-encounter.results.random-13.name: Ambushing Brigands
+actions.social-encounter.results.random-14.name: Bandits
+actions.social-encounter.results.random-15.name: Beggars
+actions.social-encounter.results.random-16.name: Belters
+actions.social-encounter.results.random-21.name: Drunken Crew
+actions.social-encounter.results.random-22.name: Fugitives
+actions.social-encounter.results.random-23.name: Government Officials
+actions.social-encounter.results.random-24.name: Guards
+actions.social-encounter.results.random-25.name: Hunters and Guides
+actions.social-encounter.results.random-26.name: Law Enforcers on Patrol
+actions.social-encounter.results.random-31.name: Local Performers
+actions.social-encounter.results.random-32.name: Maintenance Robots
+actions.social-encounter.results.random-33.name: Merchants
+actions.social-encounter.results.random-34.name: Military Personnel on Leave
+actions.social-encounter.results.random-35.name: Noble with Retinue
+actions.social-encounter.results.random-36.name: Peasants
+actions.social-encounter.results.random-41.name: Political Dissident
+actions.social-encounter.results.random-42.name: Potential Patron
+actions.social-encounter.results.random-43.name: Public Demonstration
+actions.social-encounter.results.random-44.name: Religious Pilgrims
+actions.social-encounter.results.random-45.name: Reporters
+actions.social-encounter.results.random-46.name: Researchers
+actions.social-encounter.results.random-51.name: Riotous Mob
+actions.social-encounter.results.random-52.name: Security Troops
+actions.social-encounter.results.random-53.name: Servant Robots
+actions.social-encounter.results.random-54.name: Soldiers on Patrol
+actions.social-encounter.results.random-55.name: Street Vendors
+actions.social-encounter.results.random-56.name: Technicians
+actions.social-encounter.results.random-61.name: Thugs
+actions.social-encounter.results.random-62.name: Tourists
+actions.social-encounter.results.random-63.name: Traders
+actions.social-encounter.results.random-64.name: Vigilantes
+actions.social-encounter.results.random-65.name: Workers
+actions.social-encounter.results.random-66.name: Referee’s Choice
+actions.social-encounter.results.patron-11.name: Agent
+actions.social-encounter.results.patron-12.name: Athlete
+actions.social-encounter.results.patron-13.name: Barbarian
+actions.social-encounter.results.patron-14.name: Belter
+actions.social-encounter.results.patron-15.name: Broker
+actions.social-encounter.results.patron-16.name: Bureaucrat
+actions.social-encounter.results.patron-21.name: Celebrity
+actions.social-encounter.results.patron-22.name: Colonist
+actions.social-encounter.results.patron-23.name: Con Artist
+actions.social-encounter.results.patron-24.name: Corporate Executive
+actions.social-encounter.results.patron-25.name: Courier
+actions.social-encounter.results.patron-26.name: Diplomat
+actions.social-encounter.results.patron-31.name: Drifter
+actions.social-encounter.results.patron-32.name: Educator
+actions.social-encounter.results.patron-33.name: Entertainer
+actions.social-encounter.results.patron-34.name: Financier
+actions.social-encounter.results.patron-35.name: Fugitive
+actions.social-encounter.results.patron-36.name: Hijacker
+actions.social-encounter.results.patron-41.name: Hunter
+actions.social-encounter.results.patron-42.name: Marine
+actions.social-encounter.results.patron-43.name: Mercenary
+actions.social-encounter.results.patron-44.name: Merchant
+actions.social-encounter.results.patron-45.name: Navy
+actions.social-encounter.results.patron-46.name: Noble
+actions.social-encounter.results.patron-51.name: Physician
+actions.social-encounter.results.patron-52.name: Pirate
+actions.social-encounter.results.patron-53.name: Politician
+actions.social-encounter.results.patron-54.name: Rogue
+actions.social-encounter.results.patron-55.name: Scientist
+actions.social-encounter.results.patron-56.name: Scout
+actions.social-encounter.results.patron-61.name: Smuggler
+actions.social-encounter.results.patron-62.name: System Defense Officer
+actions.social-encounter.results.patron-63.name: Technician
+actions.social-encounter.results.patron-64.name: Terrorist
+actions.social-encounter.results.patron-65.name: Tourist
+actions.social-encounter.results.patron-66.name: Referee’s Choice
+actions.social-encounter.results.rumor-11.name: Background information
+actions.social-encounter.results.rumor-12.name: Background information
+actions.social-encounter.results.rumor-13.name: Broad background information
+actions.social-encounter.results.rumor-14.name: Broad background information
+actions.social-encounter.results.rumor-15.name: Broad background information
+actions.social-encounter.results.rumor-16.name: Completely false information
+actions.social-encounter.results.rumor-21.name: General location data
+actions.social-encounter.results.rumor-22.name: General location data
+actions.social-encounter.results.rumor-23.name: General location data
+actions.social-encounter.results.rumor-24.name: Helpful data
+actions.social-encounter.results.rumor-25.name: Important fact
+actions.social-encounter.results.rumor-26.name: Information leading to trap
+actions.social-encounter.results.rumor-31.name: Library data reference
+actions.social-encounter.results.rumor-32.name: Library data reference (general information)
+actions.social-encounter.results.rumor-33.name: Library data reference (general information)
+actions.social-encounter.results.rumor-34.name: Major fact
+actions.social-encounter.results.rumor-35.name: Major fact
+actions.social-encounter.results.rumor-36.name: Minor fact
+actions.social-encounter.results.rumor-41.name: Minor fact
+actions.social-encounter.results.rumor-42.name: Misleading background data
+actions.social-encounter.results.rumor-43.name: Misleading background data
+actions.social-encounter.results.rumor-44.name: Misleading background information
+actions.social-encounter.results.rumor-45.name: Misleading background information
+actions.social-encounter.results.rumor-46.name: Misleading background information
+actions.social-encounter.results.rumor-51.name: Misleading clue
+actions.social-encounter.results.rumor-52.name: Obvious clue
+actions.social-encounter.results.rumor-53.name: Partial (potentially misleading) fact
+actions.social-encounter.results.rumor-54.name: Reliable recommendation to action
+actions.social-encounter.results.rumor-55.name: Specific background data
+actions.social-encounter.results.rumor-56.name: Specific background data
+actions.social-encounter.results.rumor-61.name: Specific location data
+actions.social-encounter.results.rumor-62.name: Specific location data
+actions.social-encounter.results.rumor-63.name: Terminology
+actions.social-encounter.results.rumor-64.name: Veiled clue
+actions.social-encounter.results.rumor-65.name: Veiled clue
+actions.social-encounter.results.rumor-66.name: Referee’s Choice
+fields.animal.weapons.values.w1.name: Hooves
+fields.animal.weapons.values.w2.name: Hooves and Horns
+fields.animal.weapons.values.w3.name: Horns
+fields.animal.weapons.values.w4.name: Hooves and Teeth
+fields.animal.weapons.values.w5.name: Horns and Teeth
+fields.animal.weapons.values.w6.name: Thrasher
+fields.animal.weapons.values.w7.name: Claws
+fields.animal.weapons.values.w8.name: Teeth
+fields.animal.weapons.values.w9.name: Claws and Teeth
+fields.animal.weapons.values.w10.name: Claws +1
+fields.animal.weapons.values.w11.name: Stinger
+fields.animal.weapons.values.w12.name: Teeth +1
+fields.animal.weapons.values.w13.name: Claws +1 and Teeth +1
+fields.animal.weapons.values.w14.name: Claws +1 and Stinger +1
+fields.animal.weapons.values.w15.name: Claws +2
+fields.animal.weapons.values.w16.name: Teeth +2
+fields.animal.weapons.values.w17.name: Claws +2 and Teeth +2
+fields.animal.weapons.values.w18.name: Claws +2 and Stinger +2
+fields.animal.weapons.values.w19.name: Projectile
 skills.admin.name: Admin
 skills.admin.description: |-
   The character has experience with bureaucratic agencies, and understands the requirements of dealing with and managing them. When attempting tasks like avoiding police harassment, ensuring the prompt issuance of licenses, approval of applications, avoidance of close inspection of papers, etc., a successful Admin skill check (with a Difficulty based on Base Difficulty by Law Level table), will provide a positive outcome to the situation.
@@ -1057,6 +1247,13 @@ weapons.vehicle-mass-driver-tl-18.name: Mass Driver-TL 18
 weapons.vehicle-meson-accelerator-tl-18.name: Meson Accelerator-TL 18
 weapons.vehicle-railgun-tl-18.name: Railgun-TL 18
 weapons.vehicle-rapid-pulse-fusion-gun-tl-18.name: Rapid Pulse Fusion Gun-TL 18
+weapons.animal-claws.name: Claws (animal)
+weapons.animal-hooves.name: Hooves (animal)
+weapons.animal-horns.name: Horns (animal)
+weapons.animal-projectile.name: Projectile (animal)
+weapons.animal-stinger.name: Stinger (animal)
+weapons.animal-teeth.name: Teeth (animal)
+weapons.animal-thrasher.name: Thrasher (animal)
 ship-weapons.missile-rack.name: Missile Rack
 ship-weapons.pulse-laser.name: Pulse Laser
 ship-weapons.sandcaster.name: Sandcaster

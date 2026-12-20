@@ -1,0 +1,526 @@
+# Encounters for the Classical SF SRD: starship encounters (Starship Encounters) and their
+# hazards, social encounters (Social Encounters: legal, random, patron, rumor), characters and the
+# law (Off-World Travel: law enforcement, sentencing), influencing attitudes, and the wilderness
+# (Planetary Wilderness Encounters: whether an animal turns up, an animal's reaction). An animal's
+# sheet is made by create-animal (creation.yaml). The tables' texts are the SRD's (srd.yaml).
+
+actions:
+  # A space encounter (Starship Encounters): on entering or leaving a region where people gather,
+  # 1D6, an encounter on a 6 (`check`: false skips that roll); its type on 2D6, then 1D6 on the
+  # type's table (a warship on 1D6 more). Two vessels meet at Very Long range in deep space, at
+  # Medium near a planet, one category closer when the characters fail a Comms check (Int; the
+  # other vessel's IFF transponder: DM+4; `commsDm`: stealth, a comet's tail…).
+  - id: starship-encounter
+    tags: [encounter]
+    params:
+      location: { type: enum, values: [near-planet, deep-space], default: near-planet }
+      check: { type: boolean, default: true }
+      iff: { type: boolean, default: true }
+      commsDm: { type: integer, default: 0 }
+    results:
+      [
+        none,
+        referees-choice,
+        alien-vessel-1,
+        alien-vessel-2,
+        alien-vessel-3,
+        alien-vessel-4,
+        alien-vessel-5,
+        alien-vessel-6,
+        astrogation-1,
+        astrogation-2,
+        astrogation-3,
+        astrogation-4,
+        astrogation-5,
+        astrogation-6,
+        derelict-1,
+        derelict-2,
+        derelict-3,
+        derelict-4,
+        derelict-5,
+        derelict-6,
+        hostile-vessel-1,
+        hostile-vessel-2,
+        hostile-vessel-3,
+        hostile-vessel-4,
+        hostile-vessel-5,
+        hostile-vessel-6,
+        merchant-vessel-1,
+        merchant-vessel-2,
+        merchant-vessel-3,
+        merchant-vessel-4,
+        merchant-vessel-5,
+        merchant-vessel-6,
+        military-vessel-1,
+        military-vessel-2,
+        military-vessel-3,
+        military-vessel-4,
+        military-vessel-5,
+        warship-dreadnought,
+        warship-heavy-cruiser,
+        warship-light-cruiser,
+        personal-vessel-1,
+        personal-vessel-2,
+        personal-vessel-3,
+        personal-vessel-4,
+        personal-vessel-5,
+        personal-vessel-6,
+        spacecraft-1,
+        spacecraft-2,
+        spacecraft-3,
+        spacecraft-4,
+        spacecraft-5,
+        spacecraft-6,
+        space-habitat-1,
+        space-habitat-2,
+        space-habitat-3,
+        space-habitat-4,
+        space-habitat-5,
+        space-habitat-6,
+        space-junk-1,
+        space-junk-2,
+        space-junk-3,
+        space-junk-4,
+        space-junk-5,
+        space-junk-6,
+      ]
+    steps:
+      - { id: rollCheck, kind: roll, parts: [{ dice: 1d6 }] }
+      - id: none
+        kind: outcome
+        when: params.check && steps.rollCheck.total != 6
+        result: "'none'"
+      - { id: rollType, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: rollSub, kind: roll, parts: [{ dice: 1d6 }] }
+      - { id: rollWarship, kind: roll, parts: [{ dice: 1d6 }] }
+      - id: type
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              type: >-
+                ['alien-vessel', 'derelict', 'space-habitat', 'astrogation', 'space-junk',
+                'merchant-vessel', 'personal-vessel', 'hostile-vessel', 'military-vessel',
+                'spacecraft', 'referees-choice'][steps.rollType.total - 2]
+      - id: entry
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              entry: >-
+                flags.type == 'referees-choice' ? 'referees-choice'
+                  : flags.type == 'military-vessel' && steps.rollSub.total == 6
+                    ? (steps.rollWarship.total == 1 ? 'warship-dreadnought'
+                      : steps.rollWarship.total <= 3 ? 'warship-heavy-cruiser' : 'warship-light-cruiser')
+                    : flags.type + '-' + string(steps.rollSub.total)
+      - id: comms
+        kind: action
+        use: skill-check
+        params:
+          skill: '@skills.comms'
+          characteristic: "'int'"
+          bonus: '(params.iff ? 4 : 0) + params.commsDm'
+      - id: result
+        kind: outcome
+        result: flags.entry
+        data:
+          range: >-
+            params.location == 'deep-space'
+              ? (steps.comms.data.effect >= 0 ? 'very-long' : 'long')
+              : (steps.comms.data.effect >= 0 ? 'medium' : 'short')
+          # Debris, lost equipment or garbage, a micrometeorite storm: see space-hazard. A comet's
+          # tail or a dust cloud: DM-2 on Comms checks. A jettisoned cargo pod: trade goods.
+          hazard: "flags.entry in ['space-junk-3', 'space-junk-6', 'astrogation-5']"
+          commsDm: "flags.entry in ['astrogation-3', 'astrogation-4'] ? -2 : 0"
+          cargoPod: "flags.entry == 'space-junk-5'"
+
+  # Debris, lost equipment or garbage, a micrometeorite storm (Space Encounter Descriptions): the
+  # vessel takes 1D6 damage per point of its Thrust unless the pilot succeeds in a Piloting check
+  # (Dex). The damage goes to a ship carried (ship-damage); otherwise `thrust` gives the rating.
+  - id: space-hazard
+    tags: [encounter]
+    params:
+      ship: { type: id, of: ship, optional: true }
+      thrust: { type: integer, default: 1, min: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [avoided, struck]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              owned: 'has(params.ship) && countCopies(copy.item == params.ship) > 0'
+              thrust: "has(params.ship) ? itemField(params.ship, 'thrust', 0) : params.thrust"
+      - id: piloting
+        kind: action
+        use: skill-check
+        params: { skill: '@skills.piloting', characteristic: "'dex'", bonus: params.bonus }
+      - id: avoided
+        kind: outcome
+        when: steps.piloting.data.effect >= 0 || flags.thrust <= 0
+        result: "'avoided'"
+        data: { damage: 0 }
+      - id: damage
+        kind: roll
+        tags: [damage]
+        parts: [{ dice: '(flags.thrust)d6' }]
+      - id: toShip
+        kind: action
+        when: flags.owned
+        use: ship-damage
+        params: { ship: params.ship, amount: steps.damage.total }
+      - id: result
+        kind: outcome
+        result: "'struck'"
+        data: { damage: steps.damage.total }
+
+  # A social encounter (Encounter Types Overview): legal, daily, on the world's Law Level or less on
+  # 2D6; random, daily, 8+; patron, weekly, 9+; rumor, weekly, 7+ (`check`: false skips that
+  # roll). A random encounter, a patron or a rumor comes from its D66 table.
+  - id: social-encounter
+    tags: [encounter]
+    params:
+      kind: { type: enum, values: [random, patron, rumor, legal], default: random }
+      check: { type: boolean, default: true }
+    results:
+      [
+        none,
+        legal,
+        random-11,
+        random-12,
+        random-13,
+        random-14,
+        random-15,
+        random-16,
+        random-21,
+        random-22,
+        random-23,
+        random-24,
+        random-25,
+        random-26,
+        random-31,
+        random-32,
+        random-33,
+        random-34,
+        random-35,
+        random-36,
+        random-41,
+        random-42,
+        random-43,
+        random-44,
+        random-45,
+        random-46,
+        random-51,
+        random-52,
+        random-53,
+        random-54,
+        random-55,
+        random-56,
+        random-61,
+        random-62,
+        random-63,
+        random-64,
+        random-65,
+        random-66,
+        patron-11,
+        patron-12,
+        patron-13,
+        patron-14,
+        patron-15,
+        patron-16,
+        patron-21,
+        patron-22,
+        patron-23,
+        patron-24,
+        patron-25,
+        patron-26,
+        patron-31,
+        patron-32,
+        patron-33,
+        patron-34,
+        patron-35,
+        patron-36,
+        patron-41,
+        patron-42,
+        patron-43,
+        patron-44,
+        patron-45,
+        patron-46,
+        patron-51,
+        patron-52,
+        patron-53,
+        patron-54,
+        patron-55,
+        patron-56,
+        patron-61,
+        patron-62,
+        patron-63,
+        patron-64,
+        patron-65,
+        patron-66,
+        rumor-11,
+        rumor-12,
+        rumor-13,
+        rumor-14,
+        rumor-15,
+        rumor-16,
+        rumor-21,
+        rumor-22,
+        rumor-23,
+        rumor-24,
+        rumor-25,
+        rumor-26,
+        rumor-31,
+        rumor-32,
+        rumor-33,
+        rumor-34,
+        rumor-35,
+        rumor-36,
+        rumor-41,
+        rumor-42,
+        rumor-43,
+        rumor-44,
+        rumor-45,
+        rumor-46,
+        rumor-51,
+        rumor-52,
+        rumor-53,
+        rumor-54,
+        rumor-55,
+        rumor-56,
+        rumor-61,
+        rumor-62,
+        rumor-63,
+        rumor-64,
+        rumor-65,
+        rumor-66,
+      ]
+    steps:
+      - { id: rollCheck, kind: roll, parts: [{ dice: 2d6 }] }
+      - id: none
+        kind: outcome
+        when: >-
+          params.check && !(params.kind == 'legal' ? steps.rollCheck.total <= world.lawLevel
+            : steps.rollCheck.total >= (params.kind == 'random' ? 8 : params.kind == 'patron' ? 9 : 7))
+        result: "'none'"
+      - id: legal
+        kind: outcome
+        when: "params.kind == 'legal'"
+        result: "'legal'"
+      - { id: tens, kind: roll, parts: [{ dice: 1d6 }] }
+      - { id: ones, kind: roll, parts: [{ dice: 1d6 }] }
+      - id: result
+        kind: outcome
+        result: "params.kind + '-' + string(steps.tens.total * 10 + steps.ones.total)"
+
+  # Potential Law Enforcement Encounters: 2D6 + the situation's DM; below the world's Law Level, the
+  # characters are checked (their documents and identities: a successful Admin or Streetwise check
+  # allays suspicion, a failed one leads to an investigation), investigated, or met by police ready
+  # for a fight.
+  - id: law-enforcement
+    tags: [encounter]
+    params:
+      situation:
+        type: enum
+        values:
+          [
+            first-approach,
+            wandering,
+            suspicious,
+            bar-fight,
+            shots-fired,
+            breaking-and-entering,
+            firefight,
+            murder,
+          ]
+        default: first-approach
+    results: [none, check, investigate, combat]
+    steps:
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: >-
+              params.situation in ['suspicious', 'bar-fight'] ? -1
+                : params.situation in ['shots-fired', 'breaking-and-entering'] ? -2
+                : params.situation in ['firefight', 'murder'] ? -4 : 0
+      - id: result
+        kind: outcome
+        result: >-
+          steps.roll.total >= world.lawLevel ? 'none'
+            : params.situation in ['first-approach', 'wandering', 'suspicious'] ? 'check'
+            : params.situation in ['breaking-and-entering', 'murder'] ? 'investigate' : 'combat'
+        data: { total: steps.roll.total, lawLevel: world.lawLevel }
+
+  # Arrests and Sentencing: 2D6 + the crime's DM (Sentencing Modifiers by Crime, from the world's
+  # Law Level; smuggling banned goods: the Law Level less the goods' `goodsLaw`). With `advocate`, an
+  # Advocate check (Edu): a success takes its Effect off the DM. Fines for smuggling are per ton
+  # seized. Exile: the character leaves the planet at once and never comes back.
+  - id: sentencing
+    tags: [encounter]
+    params:
+      crime:
+        type: enum
+        values: [assault, destruction-of-property, false-identity, manslaughter, murder, smuggling]
+        default: assault
+      goodsLaw: { type: integer, default: 0, min: 0 }
+      advocate: { type: boolean, default: false }
+    results:
+      [
+        dismissed,
+        fine-small,
+        fine,
+        exile-or-fine,
+        months-or-exile,
+        years-or-exile,
+        long-years-or-exile,
+        life,
+        death,
+      ]
+    steps:
+      - id: advocacy
+        kind: action
+        when: params.advocate
+        use: skill-check
+        params: { skill: '@skills.advocate', characteristic: "'edu'" }
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: >-
+              world.lawLevel + (params.crime == 'assault' ? -5 : params.crime == 'destruction-of-property'
+                ? -3 : params.crime == 'false-identity' ? -2 : params.crime == 'manslaughter' ? -1
+                : params.crime == 'smuggling' ? -params.goodsLaw : 0)
+          - value: 'has(steps.advocacy) ? -max(0, steps.advocacy.data.effect) : 0'
+      - { id: fineSmall, kind: roll, parts: [{ dice: 1d6 }] }
+      - { id: fineRoll, kind: roll, parts: [{ dice: 2d6 }] }
+      - { id: termShort, kind: roll, parts: [{ dice: 1d6 }] }
+      - { id: termLong, kind: roll, parts: [{ dice: 2d6 }] }
+      - id: band
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              band: >-
+                steps.roll.total <= 0 ? 'dismissed' : steps.roll.total <= 2 ? 'fine-small'
+                  : steps.roll.total <= 4 ? 'fine' : steps.roll.total <= 6 ? 'exile-or-fine'
+                  : steps.roll.total <= 8 ? 'months-or-exile' : steps.roll.total <= 10 ? 'years-or-exile'
+                  : steps.roll.total <= 12 ? 'long-years-or-exile' : steps.roll.total <= 14 ? 'life' : 'death'
+      - id: result
+        kind: outcome
+        result: flags.band
+        data:
+          total: steps.roll.total
+          fine: >-
+            flags.band == 'fine-small' ? steps.fineSmall.total * 1000
+              : flags.band == 'fine' ? steps.fineRoll.total * 5000
+              : flags.band == 'exile-or-fine' ? steps.fineRoll.total * 10000
+              : flags.band == 'months-or-exile' ? steps.fineRoll.total * 20000 : 0
+          months: "flags.band == 'months-or-exile' ? steps.termShort.total : 0"
+          years: >-
+            flags.band == 'years-or-exile' ? steps.termShort.total
+              : flags.band == 'long-years-or-exile' ? steps.termLong.total : 0
+
+  # Influencing Attitudes: a Difficult (-2) Social Standing check with an interaction skill (Liaison
+  # by default); a success improves the other character's attitude one step, an exceptional success
+  # (Effect 6+) two, an exceptional failure (Effect -6 or less) worsens it one. Once per scene.
+  - id: influence-attitude
+    tags: [encounter]
+    params:
+      attitude:
+        type: enum
+        values: [hostile, unfriendly, indifferent, friendly, helpful]
+        default: indifferent
+      skill: { type: id, of: skill, optional: true }
+      bonus: { type: integer, default: 0 }
+    results: [hostile, unfriendly, indifferent, friendly, helpful]
+    steps:
+      - id: check
+        kind: action
+        use: skill-check
+        params:
+          skill: 'has(params.skill) ? params.skill : @skills.liaison'
+          characteristic: "'soc'"
+          difficulty: "'difficult'"
+          bonus: params.bonus
+      - id: result
+        kind: outcome
+        result: >-
+          ['hostile', 'unfriendly', 'indifferent', 'friendly', 'helpful'][min(4, max(0,
+            indexOf(['hostile', 'unfriendly', 'indifferent', 'friendly', 'helpful'], params.attitude)
+            + (steps.check.data.effect >= 6 ? 2 : steps.check.data.effect >= 0 ? 1
+              : steps.check.data.effect <= -6 ? -1 : 0)))]
+        data: { effect: steps.check.data.effect }
+
+  # Animal encounters in the wilderness (Using the Encounter Tables): checked once while the band
+  # travels and once while it halts, an encounter on 5+ on 1D6 (`check`: false skips that roll);
+  # the animal's type from the 1D6 or the 2D6 Animal Encounter Table Template (on the 2D6 one, an
+  # event: a feature of the world and terrain the referee makes up).
+  - id: wilderness-encounter
+    tags: [encounter]
+    params:
+      table: { type: enum, values: [two-dice, one-die], default: two-dice }
+      check: { type: boolean, default: true }
+    results: [none, event, herbivore, omnivore, carnivore, scavenger]
+    steps:
+      - { id: rollCheck, kind: roll, parts: [{ dice: 1d6 }] }
+      - id: none
+        kind: outcome
+        when: params.check && steps.rollCheck.total < 5
+        result: "'none'"
+      - { id: rollOne, kind: roll, parts: [{ dice: 1d6 }] }
+      - { id: rollTwo, kind: roll, parts: [{ dice: 2d6 }] }
+      - id: result
+        kind: outcome
+        result: >-
+          params.table == 'one-die'
+            ? ['scavenger', 'herbivore', 'herbivore', 'herbivore', 'omnivore', 'carnivore'][steps.rollOne.total - 1]
+            : ['scavenger', 'omnivore', 'scavenger', 'omnivore', 'herbivore', 'herbivore', 'herbivore',
+              'carnivore', 'event', 'carnivore', 'carnivore'][steps.rollTwo.total - 2]
+
+  # An animal's reaction (Animal Reactions by Subtype), on an animal's sheet: 2D6 when the
+  # characters disturb it; neither attack nor flight, it stands still until provoked again. Some
+  # subtypes go by the situation: chasers attack when they outnumber the characters, pouncers,
+  # sirens and trappers when they have surprise (a surprised pouncer flees), a hunter bigger than
+  # one of the characters attacks on 6+ (otherwise 10+).
+  - id: animal-reaction
+    tags: [encounter]
+    available: "animal.kind != 'none'"
+    params:
+      outnumber: { type: boolean, default: false }
+      surprise: { type: boolean, default: false }
+      surprised: { type: boolean, default: false }
+      bigger: { type: boolean, default: false }
+    results: [attack, flee, stand]
+    steps:
+      - { id: roll, kind: roll, parts: [{ dice: 2d6 }] }
+      - id: thresholds
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # The attack's 2D6 at least (99: by the situation), the flight's at most (0: never).
+              attack: >-
+                animal.subtype == 'killer' ? 6 : animal.subtype == 'filter' ? 10
+                  : animal.subtype == 'grazer' ? 8 : animal.subtype == 'intermittent' ? 10
+                  : animal.subtype == 'eater' ? 5 : animal.subtype == 'gatherer' ? 9
+                  : animal.subtype == 'hunter' ? (params.bigger ? 6 : 10)
+                  : animal.subtype == 'carrion-eater' ? 11 : animal.subtype == 'hijacker' ? 7
+                  : animal.subtype == 'intimidator' ? 8 : animal.subtype == 'reducer' ? 10 : 99
+              flee: >-
+                animal.subtype in ['chaser', 'trapper', 'filter', 'hunter'] ? 5
+                  : animal.subtype in ['killer'] ? 3
+                  : animal.subtype in ['siren', 'intermittent', 'eater'] ? 4
+                  : animal.subtype in ['grazer', 'hijacker'] ? 6
+                  : animal.subtype in ['gatherer', 'carrion-eater', 'intimidator', 'reducer'] ? 7 : 0
+              bySituation: >-
+                (animal.subtype == 'chaser' && params.outnumber)
+                  || (animal.subtype in ['pouncer', 'siren', 'trapper'] && params.surprise)
+      - id: result
+        kind: outcome
+        result: >-
+          flags.bySituation || steps.roll.total >= flags.attack ? 'attack'
+            : (animal.subtype == 'pouncer' && params.surprised) || steps.roll.total <= flags.flee
+              ? 'flee' : 'stand'
+        data: { total: steps.roll.total }

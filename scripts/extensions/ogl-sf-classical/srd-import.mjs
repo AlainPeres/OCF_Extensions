@@ -1230,6 +1230,95 @@ const joinParts = (parts) => parts.filter((x) => x && x !== '—').join(', ');
       `${cls} (${d}): fuel ${fuel.toLowerCase()}, annual maintenance ${maint.toLowerCase()}, shipyard: ${yard}, bases: ${bases}`;
 }
 
+// An action's result text key.
+const resultKey = (action, result) => `actions.${action}.results.${result}.name`;
+
+// --- Encounters ---------------------------------------------------------------------------------
+// The encounter tables' entries as the texts of the encounter actions' results (Starship
+// Encounters: each type's 1D6 table, the warships; Social Encounters: Random Encounters, Patron
+// Encounters, Random Rumor Content), and the animals' weapons (Animal Weapon Ranges) as weapons.
+{
+  const rowsOf = (src, caption) => {
+    const lines = src.split('\n');
+    const at = lines.findIndex((l) => l.trim() === `Table: ${caption}`);
+    const rows = [];
+    if (at < 0) return rows;
+    for (let i = at + 1; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (!l) {
+        if (rows.length) break;
+        continue;
+      }
+      if (!l.startsWith('|')) break;
+      if (/^\|[\s|:-]+\|$/.test(l)) continue;
+      rows.push(cells(l).map(plain));
+    }
+    return rows.slice(1);
+  };
+  const starship = read('023_');
+  const types = {
+    'alien-vessel': 'Alien Vessel',
+    astrogation: 'Astrogation',
+    derelict: 'Derelict',
+    'hostile-vessel': 'Hostile Vessel',
+    'merchant-vessel': 'Merchant Vessel',
+    'military-vessel': 'Military Vessel',
+    'personal-vessel': 'Personal Vessel',
+    spacecraft: 'Spacecraft',
+    'space-habitat': 'Space Habitat',
+    'space-junk': 'Space Junk',
+  };
+  for (const [id, caption] of Object.entries(types)) {
+    const rows = rowsOf(starship, `${caption} Encounter Type`);
+    if (rows.length !== 6) report.push(`starship encounters: ${caption}: ${rows.length} rows`);
+    for (const [n, entry] of rows) {
+      const warship = /^(Warship) \((.*)\)$/.exec(entry);
+      if (warship) {
+        for (const part of warship[2].split(';')) {
+          const name = part.replace(/^\s*[\d-]+:\s*/, '').trim();
+          texts[resultKey('starship-encounter', `warship-${name.toLowerCase().replace(/\s+/g, '-')}`)] =
+            `${caption}: ${warship[1]}, ${name.toLowerCase()}`;
+        }
+      } else texts[resultKey('starship-encounter', `${id}-${n}`)] = `${caption}: ${entry}`;
+    }
+  }
+  texts[resultKey('starship-encounter', 'referees-choice')] =
+    rowsOf(starship, 'Starship Encounters').find(([n]) => n === '12')?.[1] ?? "Referee's Choice";
+  const social = read('021_');
+  for (const [kind, caption] of [
+    ['random', 'Random Encounters'],
+    ['patron', 'Patron Encounters'],
+    ['rumor', 'Random Rumor Content'],
+  ]) {
+    const rows = rowsOf(social, caption);
+    if (rows.length !== 36) report.push(`social encounters: ${caption}: ${rows.length} rows`);
+    for (const [n, entry] of rows) texts[resultKey('social-encounter', `${kind}-${n}`)] = entry;
+  }
+  const wilderness = read('017_');
+  rowsOf(wilderness, 'Animal Weapons').forEach(([, entry], n) => {
+    texts[`fields.animal.weapons.values.w${n + 1}.name`] = entry;
+  });
+  for (const [name, range] of rowsOf(wilderness, 'Animal Weapon Ranges')) {
+    const id = `animal-${name.toLowerCase()}`;
+    weapons.push({
+      id,
+      name: `${name} (animal)`,
+      fields: {
+        weaponType: range.startsWith('ranged') ? 'ranged' : 'melee',
+        skill: 'skills.natural-weapons',
+        damage: '1d6',
+        range: range.includes('extended')
+          ? 'extended-reach'
+          : range.includes('thrown')
+            ? 'thrown'
+            : 'close-quarters',
+        integral: true,
+        animal: true,
+      },
+    });
+  }
+}
+
 // --- Write --------------------------------------------------------------------------------------
 const clean = (o) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));

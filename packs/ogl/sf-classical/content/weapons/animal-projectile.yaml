@@ -1,0 +1,9 @@
+id: weapons.animal-projectile
+type: weapon
+fields:
+  weaponType: ranged
+  skill: skills.natural-weapons
+  damage: 1d6
+  range: thrown
+  integral: true
+  animal: true

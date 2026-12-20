@@ -1,0 +1,9 @@
+id: weapons.animal-stinger
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.natural-weapons
+  damage: 1d6
+  range: close-quarters
+  integral: true
+  animal: true

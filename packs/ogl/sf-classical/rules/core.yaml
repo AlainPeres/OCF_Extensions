@@ -16,6 +16,7 @@ tags:
   - creation.background
   - creation.homeworld
   - creation.robot
+  - creation.animal
   - creation.vehicle
   - creation.ship
   - creation.finish
@@ -25,6 +26,7 @@ tags:
   - check
   - psionic
   - trade
+  - encounter
 
 settings:
   rounding: floor
@@ -98,13 +100,13 @@ families:
 
 fields:
   # Characteristics (Characteristics): rolled on 2D6 (a species may roll others), each up to the
-  # pseudo-hex's Z (33).
+  # pseudo-hex's Z (33); an animal's Strength and Endurance up to 9D6 (Animal Size).
   'characteristics.{characteristic}.base':
     type: integer
     input: true
     default: 7
     min: 0
-    max: 33
+    max: 54
     tags: [characteristic-base]
   'characteristics.{characteristic}.racial': { type: integer, formula: 0 }
   # Damage (Damage; Injury and Recovery): physical damage, or mental trauma.
@@ -113,7 +115,7 @@ fields:
     type: integer
     formula: 'max(0, characteristics.{characteristic}.base + characteristics.{characteristic}.racial - characteristics.{characteristic}.damage)'
     min: 0
-    max: 40
+    max: 60
     tags: [characteristic]
   # The characteristic modifier (Characteristic Modifiers): the score divided by three, less 2:
   # 0-2 -2, 3-5 -1, 6-8 +0, 9-11 +1 … 33 or higher +9.
@@ -341,6 +343,87 @@ fields:
   # Endurance (its End is 7, a DM of 0). Damage is taken as a vehicle's (robot-damage): hits on
   # Hull, then Structure; armor hits; the other locations' hits counted (their effects are the
   # referee's). Destroyed at Structure 0; below it, it explodes.
+  # An animal (Planetary Wilderness Encounters; create-animal): its terrain, type and subtype,
+  # locomotion (amphibious, flyer, swimmer, walker), Size roll and weight in kg, weapons (Animal
+  # Weapons: the dice they add to the damage by Strength), armor and speed in meters. Its Education
+  # is its Instinct and its Social Standing its Pack.
+  animal.terrain:
+    type: enum
+    input: true
+    values:
+      [
+        none,
+        clear,
+        plain,
+        desert,
+        hills,
+        mountain,
+        forest,
+        woods,
+        jungle,
+        rainforest,
+        rough,
+        swamp,
+        beach,
+        riverbank,
+        shallows,
+        open-ocean,
+        deep-ocean,
+      ]
+    default: none
+  animal.kind:
+    type: enum
+    input: true
+    values: [none, herbivore, omnivore, carnivore, scavenger]
+    default: none
+  animal.subtype:
+    type: enum
+    input: true
+    values:
+      [
+        none,
+        carrion-eater,
+        chaser,
+        eater,
+        filter,
+        gatherer,
+        grazer,
+        hijacker,
+        hunter,
+        intermittent,
+        intimidator,
+        killer,
+        pouncer,
+        reducer,
+        siren,
+        trapper,
+      ]
+    default: none
+  animal.locomotion: { type: enum, input: true, values: [none, a, f, s, w], default: none }
+  animal.size: { type: integer, input: true, default: 0, min: 0, max: 20 }
+  animal.weight: { type: integer, input: true, default: 0, min: 0 }
+  animal.weapons:
+    type: enum
+    input: true
+    values:
+      [none, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19]
+    default: none
+  animal.weaponDice: { type: integer, input: true, default: 0, min: 0 }
+  animal.armor: { type: integer, input: true, default: 0, min: 0 }
+  animal.speed: { type: integer, input: true, default: 0, min: 0 }
+  # Number Appearing by Pack Characteristic Score.
+  animal.appearing:
+    type: enum
+    formula: >-
+      animal.kind == 'none' ? 'none' : characteristics.soc.score == 0 ? 'one'
+        : characteristics.soc.score <= 2 ? 'd3' : characteristics.soc.score <= 5 ? 'd6'
+        : characteristics.soc.score <= 8 ? 'two-d6' : characteristics.soc.score <= 11 ? 'three-d6'
+        : characteristics.soc.score <= 14 ? 'four-d6' : 'five-d6'
+    values: [none, one, d3, d6, two-d6, three-d6, four-d6, five-d6]
+  # Damage by Strength: 1D6 per 10 points of Strength (up to 10D6), plus the weapons' dice.
+  animal.damageDice:
+    type: integer
+    formula: "animal.kind == 'none' ? 0 : min(10, max(1, ceil(characteristics.str.score / 10))) + animal.weaponDice"
   robot.model: { type: string, input: true, default: '' }
   robot.hull: { type: integer, input: true, default: 0, min: 0 }
   robot.structure: { type: integer, input: true, default: 0, min: 0 }
@@ -674,6 +757,8 @@ contentTypes:
       technologyLevel: { type: integer }
       # A robot's integral weapon (Robots and Drones), not sold on its own.
       integral: { type: boolean, default: false }
+      # An animal's weapon (Animal Weapons): its damage by the animal's Strength.
+      animal: { type: boolean, default: false }
       # A vehicular weapon (Vehicle Design System): mounted on a vehicle, its blast radius in
       # meters, a pulse weapon's attack DM -2, a meson weapon ignoring armor.
       vehicleMounted: { type: boolean, default: false }

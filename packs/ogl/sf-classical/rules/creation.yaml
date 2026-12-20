@@ -14,12 +14,13 @@ creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-character, params: { random: true }, random: true }
   - { id: robot, action: create-robot }
+  - { id: animal, action: create-animal }
   - { id: vehicle, action: create-vehicle }
   - { id: ship, action: create-ship }
 
 constraints:
   - id: creation-species
-    check: '!character.creating || identity.species != "" || robot.model != "" || design.active || shipDesign.active'
+    check: '!character.creating || identity.species != "" || robot.model != "" || animal.kind != "none" || design.active || shipDesign.active'
 
 actions:
   - id: create-character
@@ -289,6 +290,223 @@ actions:
       - id: finish
         kind: changes
         changes:
+          - { type: finishCreation }
+      - id: done
+        kind: outcome
+        result: "'made'"
+
+  # An animal's sheet (Planetary Wilderness Encounters, Animal Encounters): its terrain, then its
+  # type (or the 1D6 Animal Encounter Table Template's), its locomotion on 1D6 (Terrain DM
+  # Chart), its subtype on 2D6 + the terrain's DM (Subtype by Animal Type) with the subtype's
+  # characteristic modifiers and skills, its Size on 2D6 + the terrain's and the locomotion's DMs
+  # (Animal Size: weight, Strength, Dexterity, Endurance), Intelligence 0 or 1, Instinct (in Edu's
+  # place) and Pack (in Soc's) on 2D6, the number appearing by Pack, its weapons (Animal Weapons,
+  # damage by Strength), armor (Animal Armor) and speed (Animal Speed Multiplier by Subtype).
+  # Athletics, Recon and Survival 0 and Natural Weapons, with 1D6 ranks spread among them, the
+  # subtype's skills first.
+  - id: create-animal
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    results: [made]
+    steps:
+      - id: terrain
+        kind: choice
+        tags: [creation.animal]
+        options:
+          - { id: clear }
+          - { id: plain }
+          - { id: desert }
+          - { id: hills }
+          - { id: mountain }
+          - { id: forest }
+          - { id: woods }
+          - { id: jungle }
+          - { id: rainforest }
+          - { id: rough }
+          - { id: swamp }
+          - { id: beach }
+          - { id: riverbank }
+          - { id: shallows }
+          - { id: open-ocean }
+          - { id: deep-ocean }
+        random: params.random
+        recommend: "'clear'"
+      - id: kind
+        kind: choice
+        tags: [creation.animal]
+        options:
+          - { id: roll-type }
+          - { id: herbivore }
+          - { id: omnivore }
+          - { id: carnivore }
+          - { id: scavenger }
+        recommend: "'roll-type'"
+      - { id: rollType, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - { id: rollMove, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - { id: rollSubtype, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollSize, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - id: base
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              terrain: >-
+                indexOf(['clear', 'plain', 'desert', 'hills', 'mountain', 'forest', 'woods', 'jungle',
+                'rainforest', 'rough', 'swamp', 'beach', 'riverbank', 'shallows', 'open-ocean',
+                'deep-ocean'], steps.terrain.picked)
+              kind: >-
+                steps.kind.picked != 'roll-type' ? steps.kind.picked : ['scavenger', 'herbivore',
+                'herbivore', 'herbivore', 'omnivore', 'carnivore'][steps.rollType.total - 1]
+      - id: terrainDms
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # Terrain DM Chart: the subtype and size DMs, the locomotion on 1D6 and its size DM.
+              subtypeDm: '[3, 4, 3, 0, 0, -4, -2, -4, -2, -3, -2, 3, 1, 4, 4, 4][flags.terrain]'
+              sizeDm: '[0, 0, -3, 0, 0, -4, -1, -3, -2, -3, 4, 2, 1, 1, -4, 2][flags.terrain]'
+              move: >-
+                [['w', 'w', 'w', 'w', 'w', 'f'], ['w', 'w', 'w', 'w', 'w', 'f'], ['w', 'w', 'w', 'w', 'f', 'f'],
+                ['w', 'w', 'w', 'w', 'f', 'f'], ['w', 'w', 'w', 'f', 'f', 'f'], ['w', 'w', 'w', 'w', 'f', 'f'],
+                ['w', 'w', 'w', 'w', 'w', 'f'], ['w', 'w', 'w', 'w', 'w', 'f'], ['w', 'w', 'w', 'w', 'w', 'f'],
+                ['w', 'w', 'w', 'w', 'f', 'f'], ['s', 'a', 'w', 'w', 'f', 'f'], ['s', 'a', 'w', 'w', 'f', 'f'],
+                ['s', 'a', 'w', 'w', 'w', 'f'], ['s', 's', 's', 's', 'f', 'f'], ['s', 's', 's', 's', 'f', 'f'],
+                ['s', 's', 's', 's', 's', 's']][flags.terrain][steps.rollMove.total - 1]
+              moveDm: >-
+                [[0, 0, 0, 0, 2, -6], [0, 0, 0, 2, 4, -6], [0, 0, 0, 0, -4, -6], [0, 0, 0, 2, -4, -6],
+                [0, 0, 0, -2, -4, -6], [0, 0, 0, 0, -4, -6], [0, 0, 0, 0, 0, -6], [0, 0, 0, 0, 2, -6],
+                [0, 0, 0, 2, 4, -6], [0, 0, 0, 2, -4, -6], [-6, 2, 0, 0, -4, -6], [1, 2, 0, 0, -4, -6],
+                [-4, 0, 0, 0, 0, -6], [4, 2, 0, 0, -4, -6], [6, 4, 2, 0, -4, -6],
+                [8, 6, 4, 2, 0, -2]][flags.terrain][steps.rollMove.total - 1]
+      - id: subtype
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # Subtype by Animal Type: 1 or less to 13 or more.
+              subtype: >-
+                (flags.kind == 'herbivore' ? ['filter', 'filter', 'intermittent', 'intermittent',
+                  'intermittent', 'intermittent', 'grazer', 'grazer', 'grazer', 'grazer', 'grazer',
+                  'grazer', 'grazer']
+                : flags.kind == 'omnivore' ? ['gatherer', 'eater', 'gatherer', 'eater', 'gatherer',
+                  'hunter', 'hunter', 'hunter', 'gatherer', 'eater', 'hunter', 'gatherer', 'gatherer']
+                : flags.kind == 'carnivore' ? ['pouncer', 'siren', 'pouncer', 'killer', 'trapper',
+                  'pouncer', 'chaser', 'chaser', 'chaser', 'killer', 'chaser', 'siren', 'chaser']
+                : ['carrion-eater', 'reducer', 'hijacker', 'carrion-eater', 'intimidator', 'reducer',
+                  'carrion-eater', 'reducer', 'hijacker', 'intimidator', 'reducer', 'hijacker',
+                  'intimidator'])[min(13, max(1, steps.rollSubtype.total + flags.subtypeDm)) - 1]
+              size: 'min(20, max(1, steps.rollSize.total + flags.sizeDm + flags.moveDm))'
+      - id: dice
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # Animal Size: weight; Strength and Endurance 1, 2, then 1D6 to 9D6; Dexterity's dice.
+              weight: >-
+                [1, 3, 6, 12, 25, 50, 100, 200, 400, 800, 1600, 3200, 5000, 10000, 15000, 20000, 25000,
+                30000, 35000, 40000][flags.size - 1]
+              strDice: 'max(1, min(9, ceil((flags.size - 2) / 2)))'
+              dexDice: '[1, 1, 2, 2, 3, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1][flags.size - 1]'
+      - { id: rollStr, kind: roll, tags: [creation], parts: [{ dice: '(flags.strDice)d6' }] }
+      - { id: rollDex, kind: roll, tags: [creation], parts: [{ dice: '(flags.dexDice)d6' }] }
+      - { id: rollEnd, kind: roll, tags: [creation], parts: [{ dice: '(flags.strDice)d6' }] }
+      - { id: rollInt, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - { id: rollInstinct, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollPack, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollKiller, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - { id: rollWeapons, kind: roll, tags: [creation], parts: [{ dice: 2d6 }] }
+      - { id: rollArmor, kind: roll, tags: [creation], parts: [{ dice: 2d6 }, { value: -7 }] }
+      - { id: rollSpeed, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - { id: rollRanks, kind: roll, tags: [creation], parts: [{ dice: 1d6 }] }
+      - id: scores
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # The subtype's modifiers (a killer's +4 to Strength or Dexterity: 1-3 Strength).
+              str: >-
+                max(1, (flags.size <= 2 ? flags.size : steps.rollStr.total)
+                  + (flags.subtype == 'hijacker' ? 2 : 0)
+                  + (flags.subtype == 'killer' && steps.rollKiller.total <= 3 ? 4 : 0))
+              dex: >-
+                max(1, steps.rollDex.total + (flags.subtype in ['chaser', 'pouncer'] ? 4 : 0)
+                  + (flags.subtype == 'killer' && steps.rollKiller.total > 3 ? 4 : 0))
+              end: >-
+                max(1, (flags.size <= 2 ? flags.size : steps.rollEnd.total)
+                  + (flags.subtype in ['eater', 'filter'] ? 4 : 0))
+              instinct: >-
+                max(0, steps.rollInstinct.total + (flags.subtype in ['carrion-eater', 'chaser',
+                  'grazer', 'hunter'] ? 2 : flags.subtype in ['killer', 'pouncer'] ? 4 : 0))
+              pack: >-
+                max(0, steps.rollPack.total + (flags.subtype in ['chaser', 'eater', 'gatherer',
+                  'hijacker'] ? 2 : flags.subtype in ['grazer', 'intermittent', 'reducer'] ? 4
+                  : flags.subtype in ['killer', 'trapper'] ? -2 : flags.subtype == 'siren' ? -4 : 0))
+              weapons: >-
+                min(19, max(1, steps.rollWeapons.total + (flags.kind == 'carnivore' ? 8
+                  : flags.kind == 'omnivore' ? 4 : flags.kind == 'herbivore' ? -6 : 0)))
+              armor: >-
+                min(17, max(1, steps.rollArmor.total + flags.size + (flags.kind == 'herbivore' ? 4
+                  : flags.kind == 'scavenger' ? 2 : flags.kind == 'carnivore' ? -2 : 0)
+                  + (flags.move == 'f' ? -2 : 0)))
+              # Animal Speed Multiplier by Subtype: 1D6 less the subtype's, at least its minimum.
+              speed: >-
+                6 * max(flags.subtype in ['chaser', 'grazer'] ? 2 : flags.subtype in ['siren', 'trapper',
+                  'filter'] ? 0 : 1, steps.rollSpeed.total - (flags.subtype in ['chaser', 'grazer'] ? 2
+                  : flags.subtype in ['killer', 'eater', 'gatherer', 'carrion-eater'] ? 3
+                  : flags.subtype in ['trapper', 'filter'] ? 5 : 4))
+              # The subtype's skills first, then the others.
+              skills: >-
+                flags.subtype in ['carrion-eater', 'gatherer'] ? [@skills.recon, @skills.natural-weapons, @skills.athletics, @skills.survival]
+                  : flags.subtype == 'chaser' ? [@skills.athletics, @skills.natural-weapons, @skills.recon, @skills.survival]
+                  : flags.subtype == 'hunter' ? [@skills.survival, @skills.natural-weapons, @skills.athletics, @skills.recon]
+                  : flags.subtype == 'pouncer' ? [@skills.recon, @skills.athletics, @skills.natural-weapons, @skills.survival]
+                  : [@skills.natural-weapons, @skills.athletics, @skills.recon, @skills.survival]
+      - id: arms
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              # Animal Weapons, 1 or less to 19+; a scavenger has teeth as well.
+              arms: >-
+                [['hooves'], ['hooves', 'horns'], ['horns'], ['hooves', 'teeth'], ['horns', 'teeth'],
+                ['thrasher'], ['claws'], ['teeth'], ['claws', 'teeth'], ['claws'], ['stinger'], ['teeth'],
+                ['claws', 'teeth'], ['claws', 'stinger'], ['claws'], ['teeth'], ['claws', 'teeth'],
+                ['claws', 'stinger'], ['projectile']][flags.weapons - 1]
+              weaponDice: '[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 2, 2, 2, 2, 0][flags.weapons - 1]'
+      - id: make
+        kind: changes
+        changes:
+          - { type: set, field: animal.terrain, value: steps.terrain.picked }
+          - { type: set, field: animal.kind, value: flags.kind }
+          - { type: set, field: animal.subtype, value: flags.subtype }
+          - { type: set, field: animal.locomotion, value: flags.move }
+          - { type: set, field: animal.size, value: flags.size }
+          - { type: set, field: animal.weight, value: flags.weight }
+          - { type: set, field: animal.weapons, value: "'w' + string(flags.weapons)" }
+          - { type: set, field: animal.weaponDice, value: flags.weaponDice }
+          - type: set
+            field: animal.armor
+            value: 'max(0, floor((flags.armor - 2) / 2))'
+          - { type: set, field: animal.speed, value: flags.speed }
+          - { type: set, field: characteristics.str.base, value: flags.str }
+          - { type: set, field: characteristics.dex.base, value: flags.dex }
+          - { type: set, field: characteristics.end.base, value: flags.end }
+          - type: set
+            field: characteristics.int.base
+            value: 'steps.rollInt.total <= 3 ? 0 : 1'
+          - { type: set, field: characteristics.edu.base, value: flags.instinct }
+          - { type: set, field: characteristics.soc.base, value: flags.pack }
+          - type: addItem
+            forEach: "flags.kind == 'scavenger' && !('teeth' in flags.arms) ? flags.arms + ['teeth'] : flags.arms"
+            entry: { item: "'weapons.animal-' + x", equipped: true }
+          - type: addItem
+            forEach: flags.skills
+            entry:
+              item: x
+              state:
+                level: 'floor(steps.rollRanks.total / 4) + (indexOf(flags.skills, x) < steps.rollRanks.total % 4 ? 1 : 0)'
           - { type: finishCreation }
       - id: done
         kind: outcome

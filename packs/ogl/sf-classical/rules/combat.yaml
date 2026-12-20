@@ -23,10 +23,10 @@ fields:
   # Natural armor (an alien trait), and the armor worn: the highest protection among the armor
   # carried as equipped, Reflec counted apart (it can be worn with other armor). Its laser
   # protection is the armor's laser value where it has one.
-  # Natural armor: a species' (its effects add it), a robot's (less its armor hits).
+  # Natural armor: a species' (its effects add it), a robot's (less its armor hits), an animal's.
   combat.naturalArmor:
     type: integer
-    formula: "robot.model != '' ? max(0, robot.armor - robot.armorDamage) : 0"
+    formula: "(robot.model != '' ? max(0, robot.armor - robot.armorDamage) : 0) + animal.armor"
   combat.armorProtection:
     type: integer
     formula: >-
@@ -204,7 +204,8 @@ actions:
         when: "steps.roll.band == 'success' && countOf(itemField(params.weapon, 'damage', 0d6)) > 0"
         tags: [damage]
         parts:
-          - dice: "itemField(params.weapon, 'damage', 1d6)"
+          # An animal's weapon: its damage by Strength (Damage by Strength).
+          - dice: "itemField(params.weapon, 'animal', false) ? (animal.damageDice)d6 : itemField(params.weapon, 'damage', 1d6)"
           - value: steps.roll.total - 8
           - value: "params.burst == '3' ? 1 : 0"
           - dice: "params.burst == '4' ? 1d6 : params.burst == '10' ? 2d6 : params.burst == '20' ? 3d6 : params.burst == '100' ? 4d6 : 0d6"

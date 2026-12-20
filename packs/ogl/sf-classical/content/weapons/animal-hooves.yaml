@@ -1,0 +1,9 @@
+id: weapons.animal-hooves
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.natural-weapons
+  damage: 1d6
+  range: extended-reach
+  integral: true
+  animal: true
