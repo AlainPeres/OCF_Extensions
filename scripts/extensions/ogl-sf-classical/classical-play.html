@@ -528,9 +528,18 @@
             ]),
           [qid('weapons.unarmed-strike'), 'Unarmed strike'],
         ];
-        const ranges = ['personal', 'close', 'short', 'medium', 'long', 'very-long', 'distant'].map(
-          (r) => [r, r.replace('-', ' ')],
-        );
+        const ranges = [
+          'personal',
+          'close',
+          'short',
+          'medium',
+          'long',
+          'very-long',
+          'distant',
+          'very-distant',
+          'extreme',
+          'continental',
+        ].map((r) => [r, r.replace('-', ' ')]);
         const covers = ['none', 'quarter', 'half', 'three-quarters', 'full'].map((r) => [
           r,
           r.replace('-', ' '),
