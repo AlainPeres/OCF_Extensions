@@ -278,7 +278,11 @@
           c.species ? `<b>${esc(c.species)}</b>` : '',
           `UPP <b>${esc(c.upp)}</b>`,
           c.robot
-            ? `Hull ${esc(c.val('robot.hull'))} · Structure ${esc(c.val('robot.structure'))}`
+            ? `Hull ${esc(c.val('robot.hull'))} · Structure ${esc(c.val('robot.structure'))} · armor ${esc(c.val('robot.armor'))}${
+                Number(c.val('robot.armorUpgrades'))
+                  ? ` (+${5 * Number(c.val('robot.armorUpgrades'))})`
+                  : ''
+              } · Cr${Number(c.val('robot.price') || 0).toLocaleString('en')}`
             : `age ${esc(c.val('char.age'))} · ${esc(c.val('char.terms'))} term(s)`,
           v.preview
             ? '<b>preview</b>: the choices made so far, the rest as recommended'

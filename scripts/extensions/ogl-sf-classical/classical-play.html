@@ -342,7 +342,11 @@
           c.species && `<b>${esc(c.species)}</b>`,
           `UPP <b>${esc(c.upp)}</b>`,
           c.robot
-            ? `Hull ${esc(c.val('robot.hull'))} · Structure ${esc(c.val('robot.structure'))}`
+            ? `Hull ${esc(c.val('robot.hull'))} · Structure ${esc(c.val('robot.structure'))} · armor ${esc(c.val('robot.armor'))}${
+                Number(c.val('robot.armorUpgrades'))
+                  ? ` (+${5 * Number(c.val('robot.armorUpgrades'))})`
+                  : ''
+              } · Cr${Number(c.val('robot.price') || 0).toLocaleString('en')}`
             : `age ${esc(c.val('char.age'))}`,
           c.careers.length && c.careers.map((x) => esc(x.title || x.name)).join(', '),
           v.creating && '<b>being created</b>',
@@ -643,6 +647,7 @@
       }
       function renderInventory(c) {
         const weapons = c.inventory.filter((x) => x.type === 'weapon');
+        const integral = new Set(c.val('robot.integral') || []);
         $('inventory').innerHTML = c.inventory.length
           ? c.inventory
               .map((x) => {
@@ -662,7 +667,7 @@
                   acts.push(
                     `<select data-fitto="${esc(x.item)}">${weapons.map((w) => `<option value="${esc(w.item)}">${esc(w.name)}</option>`).join('')}</select><button data-fit="${esc(x.item)}">Fit</button>`,
                   );
-                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' || x.type === 'ship' ? `<br><small class="muted">${vehicleStatus(x)}</small>` : ''}</td>
+                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${integral.has(x.item) ? ' <span class="muted">(integral)</span>' : ''}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' || x.type === 'ship' ? `<br><small class="muted">${vehicleStatus(x)}</small>` : ''}</td>
                   <td class="num"><button data-qty="${esc(x.id)}" data-by="-1">−</button> ${esc(x.quantity)} <button data-qty="${esc(x.id)}" data-by="1">+</button></td>
                   <td>${acts.join(' ')}</td><td><button data-remove="${esc(x.id)}" title="Remove">×</button></td></tr>`;
               })
