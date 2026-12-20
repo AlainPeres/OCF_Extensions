@@ -18,6 +18,8 @@
 //   devices, sensory aids, shelters, survival equipment, tools, ammunition, weapon accessories;
 // - content/robots (Equipment, Robots and Drones): each stat block, its programs as software gear
 //   and its integral weapon (in content/weapons, `integral`, no cost);
+// - content/vehicles (the common vehicles' pages): chassis, Hull, Structure, armor, speeds,
+//   Agility, crew, passengers, cargo, cost and TL, and the skill that drives it;
 // - their texts (i18n/en/srd.yaml).
 // Run it again after changing the sources; it replaces
 // those folders and that file.
@@ -785,6 +787,119 @@ const statNum = (t, name) => {
   if (robots.length !== 7) report.push(`robots: ${robots.length} read, 7 expected`);
 }
 
+// --- Vehicles -----------------------------------------------------------------------------------
+// The common vehicles (Common Aircraft, Grav Vehicles, Ground Vehicles, Watercraft, Uncommon
+// Vehicles): each section's opening paragraph gives its chassis (open or closed, tons, Hull,
+// Structure and armor; a large ship's personal-combat scale), speeds, Agility DM, crew, cargo and
+// cost. The passengers are counted by hand (the SRD words them in many ways); the skill is the
+// pack's pick by propulsion (the stagecoach's, drawn by beasts: Riding). The text is the text.
+const vehicles = [];
+const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, ten: 10 };
+const wordNum = (w) => (w in WORDS ? WORDS[w] : Number(w));
+const VEHICLE_SKILL = {
+  biplane: 'winged-aircraft',
+  helicopter: 'rotor-aircraft',
+  'twin-engine-jet': 'winged-aircraft',
+  'afv-tracked': 'tracked-vehicle',
+  'atv-tracked': 'tracked-vehicle',
+  'ground-car': 'wheeled-vehicle',
+  stagecoach: 'riding',
+  van: 'wheeled-vehicle',
+  destroyer: 'ocean-ships',
+  hovercraft: 'rotor-aircraft',
+  'motor-boat': 'motorboats',
+  steamship: 'ocean-ships',
+  submersible: 'submarine',
+  'tunnel-boring-machine': 'mole',
+};
+const PASSENGERS = {
+  biplane: 1,
+  helicopter: 7,
+  'twin-engine-jet': 7,
+  'air-raft': 3,
+  'g-carrier': 12,
+  'grav-bike': 0,
+  'grav-floater': 0,
+  'grav-tank': 12,
+  speeder: 1,
+  'afv-tracked': 6,
+  'atv-tracked': 7,
+  'ground-car': 4,
+  stagecoach: 6,
+  van: 1,
+  destroyer: 40,
+  hovercraft: 15,
+  'motor-boat': 8,
+  steamship: 10,
+  submersible: 10,
+  'tunnel-boring-machine': 1,
+};
+// "KCr30,580" (the Grav Floater) is KCr30.580, as its design table's total says.
+const VEHICLE_COST = { 'grav-floater': 30580 };
+for (const [file, category] of [
+  ['006', 'aircraft'],
+  ['007', 'grav'],
+  ['008', 'ground'],
+  ['010', 'watercraft'],
+  ['013', 'uncommon'],
+]) {
+  for (const sec of read(file)
+    .split(/\n(?=## TL\d+ )/)
+    .slice(1)) {
+    const [, techLevel, name] = sec.match(/^## TL(\d+) ([^\n]+)/);
+    const id = slug(name);
+    const body = sec.slice(
+      sec.indexOf('\n'),
+      sec.includes('Table:') ? sec.indexOf('Table:') : undefined,
+    );
+    const p = body.trim().split(/\n\s*\n/)[0];
+    const m = (re) => p.match(re);
+    const chassis = m(
+      /\b(open|closed) ([a-z0-9.]+)-ton chassis \((\d+) Hull, (\d+) Structure[^)]*?Armor (\d+)\)/i,
+    );
+    if (!chassis) {
+      report.push(`vehicle ${name}: no chassis`);
+      continue;
+    }
+    const speed = (label) => {
+      const x = m(new RegExp(`${label} of ([\\d,.]+) ?(kph|meters/hour)`));
+      if (!x) return undefined;
+      const v = Number(x[1].replace(/,/g, ''));
+      return x[2] === 'kph' ? v : v / 1000;
+    };
+    const agility = m(/Agili+ty DM of ([+\-–−]?\d+)/);
+    const crew = m(/crew of ([a-z0-9]+)/i);
+    const cargo = m(/Cargo capacity is ([\d,.]+) (kiloliters|liters|tons)/);
+    const cost = m(/costs (K?)Cr([\d,.]+)/);
+    const fields = {
+      category,
+      skill: `skills.${VEHICLE_SKILL[id] ?? (category === 'grav' ? 'grav-vehicle' : '')}`,
+      open: chassis[1].toLowerCase() === 'open',
+      tons: wordNum(chassis[2]),
+      hull: Number(chassis[3]),
+      structure: Number(chassis[4]),
+      armor: Number(chassis[5]),
+      topSpeed: speed('top speed'),
+      cruiseSpeed: speed('cruising speed'),
+      agility: agility ? Number(agility[1].replace(/[–−]/, '-')) : undefined,
+      crew: crew ? wordNum(crew[1]) : undefined,
+      passengers: PASSENGERS[id],
+      cargo: cargo ? Number(cargo[1].replace(/,/g, '')) : undefined,
+      cargoUnit: cargo ? cargo[2] : undefined,
+      cost:
+        VEHICLE_COST[id] ??
+        (cost ? Math.round(Number(cost[2].replace(/,/g, '')) * (cost[1] ? 1000 : 1)) : undefined),
+      technologyLevel: Number(techLevel),
+    };
+    for (const k of ['tons', 'crew'])
+      if (Number.isNaN(fields[k])) report.push(`vehicle ${name}: ${k} unread`);
+    if (fields.skill === 'skills.') report.push(`vehicle ${name}: no skill`);
+    if (fields.passengers === undefined) report.push(`vehicle ${name}: no passengers`);
+    vehicles.push({ id, name, description: plain(body.trim()), fields });
+  }
+}
+if (vehicles.length !== 20) report.push(`vehicles: ${vehicles.length} read, 20 expected`);
+
 // --- Write --------------------------------------------------------------------------------------
 const clean = (o) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));
@@ -813,6 +928,7 @@ for (const dir of [
   'armor',
   'gear',
   'robots',
+  'vehicles',
   'assignments',
 ]) {
   rmSync(`${PACK}/content/${dir}`, { recursive: true, force: true });
@@ -868,6 +984,11 @@ for (const w of weapons) {
   write('weapons', w.id, 'weapon', clean(w.fields));
   text(`weapons.${w.id}.name`, w.name);
   text(`weapons.${w.id}.description`, w.description);
+}
+for (const v of vehicles) {
+  write('vehicles', v.id, 'vehicle', clean(v.fields));
+  text(`vehicles.${v.id}.name`, v.name);
+  text(`vehicles.${v.id}.description`, v.description);
 }
 for (const r of robots) {
   write('robots', r.id, 'robot', clean(r.fields));

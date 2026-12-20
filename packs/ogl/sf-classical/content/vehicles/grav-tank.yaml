@@ -1,0 +1,19 @@
+id: vehicles.grav-tank
+type: vehicle
+fields:
+  category: grav
+  skill: skills.grav-vehicle
+  open: false
+  tons: 8
+  hull: 1
+  structure: 2
+  armor: 9
+  topSpeed: 500
+  cruiseSpeed: 375
+  agility: 1
+  crew: 2
+  passengers: 12
+  cargo: 12.18
+  cargoUnit: kiloliters
+  cost: 1469400
+  technologyLevel: 9

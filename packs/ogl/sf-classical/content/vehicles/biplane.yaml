@@ -1,0 +1,17 @@
+id: vehicles.biplane
+type: vehicle
+fields:
+  category: aircraft
+  skill: skills.winged-aircraft
+  open: true
+  tons: 1
+  hull: 0
+  structure: 1
+  armor: 2
+  topSpeed: 200
+  cruiseSpeed: 150
+  agility: -1
+  crew: 1
+  passengers: 1
+  cost: 20670
+  technologyLevel: 5

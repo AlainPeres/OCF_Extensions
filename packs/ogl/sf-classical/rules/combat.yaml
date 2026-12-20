@@ -441,6 +441,141 @@ actions:
           taken: flags.after
           hits: sumList(flags.base, x) + flags.singles + 2 * flags.doubles
 
+  # Damage to a vehicle the character carries (Vehicle Damage): its armor (less the armor hits) taken
+  # off, the hits read from the Vehicle Damage table as for a robot, each at a 2D6 location (Vehicle
+  # Hit Location), noted on the vehicle's copy. External: Hull (2, 6, 8, 12), sensors (3, 11), drive
+  # (4, 10), weapon (5, 9), armor (7). Once the Hull is gone, a Hull hit is the same row's internal
+  # hit: Structure (2, 6, 8) or the cockpit (12). Destroyed at Structure 0, exploded below it. The
+  # cockpit's hits are in the result: each is the damage taken dealt to the pilot, the referee's
+  # to deal. A system's further hits (a third sensors hit…) stay hits.
+  - id: vehicle-damage
+    tags: [combat]
+    available: 'countCopies(copy.type == "vehicle") > 0'
+    params:
+      vehicle: { type: id, of: vehicle }
+      amount: { type: integer, default: 1, min: 0 }
+      armor: { type: integer, optional: true, min: 0 }
+    results: [damaged, resisted, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.inventory, x.item == params.vehicle)'
+      - id: refused
+        kind: outcome
+        when: 'size(flags.copy) == 0'
+        result: "'refused'"
+      - id: armor
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              id: 'flags.copy[0].id'
+              hull: "itemField(params.vehicle, 'hull', 0)"
+              structure: "itemField(params.vehicle, 'structure', 1)"
+              cockpit0: 'flags.copy[0].state.cockpit'
+              after: >-
+                max(0, params.amount - (has(params.armor) ? params.armor
+                  : max(0, itemField(params.vehicle, 'armor', 0) - flags.copy[0].state.armorDamage)))
+      - id: table
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              base: >-
+                flags.after <= 0 ? [] : [[1], [1, 1], [2], [1, 1, 1], [1, 1, 2], [2, 2], [3], [3, 1],
+                [3, 2], [3, 2, 1], [3, 3]][min(11, ceil(flags.after / 3)) - 1]
+              singles: 'flags.after > 33 ? floor((flags.after - 33) / 3) : 0'
+              doubles: 'flags.after > 33 ? floor((flags.after - 33) / 6) : 0'
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags: { hitGroups: size(flags.base) + flags.singles + flags.doubles }
+      - id: hits
+        kind: group
+        repeat: { max: flags.hitGroups, while: 'true' }
+        steps:
+          - id: location
+            kind: roll
+            tags: [damage]
+            parts: [{ dice: 2d6 }]
+          - id: where
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  n: >-
+                    size(steps.hits) < size(flags.base) ? flags.base[size(steps.hits)] :
+                    size(steps.hits) < size(flags.base) + flags.singles ? 1 : 2
+                  loc: steps.location.total
+                  hullLeft: >-
+                    max(0, flags.hull - filterList(character.inventory, x.id == flags.id)[0].state.hullDamage)
+          - id: inside
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  onHull: 'flags.loc in [2, 6, 8, 12] ? min(flags.n, flags.hullLeft) : 0'
+                  over: 'flags.loc in [2, 6, 8, 12] ? flags.n - min(flags.n, flags.hullLeft) : 0'
+          - id: apply
+            kind: changes
+            changes:
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: hullDamage
+                by: flags.onHull
+                when: flags.onHull > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: structureDamage
+                by: flags.over
+                when: flags.over > 0 && flags.loc != 12
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: cockpit
+                by: flags.over
+                when: flags.over > 0 && flags.loc == 12
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: sensors
+                by: flags.n
+                when: flags.loc == 3 || flags.loc == 11
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: drive
+                by: flags.n
+                when: flags.loc == 4 || flags.loc == 10
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: weapon
+                by: flags.n
+                when: flags.loc == 5 || flags.loc == 9
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: armorDamage
+                by: flags.n
+                when: flags.loc == 7
+      - id: after
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              now: 'filterList(character.inventory, x.id == flags.id)[0].state'
+      - id: result
+        kind: outcome
+        result: "flags.after > 0 ? 'damaged' : 'resisted'"
+        data:
+          taken: flags.after
+          hits: sumList(flags.base, x) + flags.singles + 2 * flags.doubles
+          cockpit: flags.now.cockpit - flags.cockpit0
+          destroyed: flags.now.structureDamage >= flags.structure
+          exploded: flags.now.structureDamage > flags.structure
+
   # Damage (Damage, Armor): the damage less armor (laser armor against a laser; an Effect of 6+
   # always deals at least 1). It goes to Endurance first, then to Strength or Dexterity (the
   # player's choice), then to the other. (Once wounded, the SRD lets the player spread later

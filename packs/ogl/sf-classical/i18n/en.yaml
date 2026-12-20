@@ -799,3 +799,30 @@ types.robot.fields.anyGun.name: Any gun
 types.robot.fields.cost.name: Price
 types.robot.fields.technologyLevel.name: TL
 types.weapon.fields.integral.name: Integral (a robot's)
+types.vehicle.name: Vehicle
+types.vehicle.fields.category.name: Category
+types.vehicle.fields.skill.name: Skill
+types.vehicle.fields.open.name: Open
+types.vehicle.fields.tons.name: Tons
+types.vehicle.fields.hull.name: Hull
+types.vehicle.fields.structure.name: Structure
+types.vehicle.fields.armor.name: Armor
+types.vehicle.fields.topSpeed.name: Top speed (kph)
+types.vehicle.fields.cruiseSpeed.name: Cruising speed (kph)
+types.vehicle.fields.agility.name: Agility DM
+types.vehicle.fields.crew.name: Crew
+types.vehicle.fields.passengers.name: Passengers
+types.vehicle.fields.cargo.name: Cargo
+types.vehicle.fields.cargoUnit.name: Cargo unit
+types.vehicle.fields.cost.name: Cost
+types.vehicle.fields.technologyLevel.name: TL
+actions.vehicle-damage.name: Vehicle Damage
+actions.vehicle-damage.description: >-
+  Damage to a vehicle carried: its armor taken off, the hits from the Vehicle Damage table, each
+  at a 2D6 location, noted on the vehicle.
+actions.vehicle-damage.params.vehicle.name: Vehicle
+actions.vehicle-damage.params.amount.name: Damage
+actions.vehicle-damage.params.armor.name: Armor (instead of its own)
+actions.vehicle-damage.results.damaged.name: Damaged
+actions.vehicle-damage.results.resisted.name: Resisted
+actions.vehicle-damage.results.refused.name: Refused

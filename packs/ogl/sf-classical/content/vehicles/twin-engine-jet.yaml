@@ -1,0 +1,19 @@
+id: vehicles.twin-engine-jet
+type: vehicle
+fields:
+  category: aircraft
+  skill: skills.winged-aircraft
+  open: false
+  tons: 5
+  hull: 1
+  structure: 1
+  armor: 3
+  topSpeed: 750
+  cruiseSpeed: 562.5
+  agility: -1
+  crew: 1
+  passengers: 7
+  cargo: 17.22
+  cargoUnit: kiloliters
+  cost: 736110
+  technologyLevel: 7

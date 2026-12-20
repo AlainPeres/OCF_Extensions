@@ -1,0 +1,19 @@
+id: vehicles.speeder
+type: vehicle
+fields:
+  category: grav
+  skill: skills.grav-vehicle
+  open: false
+  tons: 2
+  hull: 0
+  structure: 1
+  armor: 3
+  topSpeed: 1000
+  cruiseSpeed: 750
+  agility: 2
+  crew: 1
+  passengers: 1
+  cargo: 2.43
+  cargoUnit: kiloliters
+  cost: 330250
+  technologyLevel: 9

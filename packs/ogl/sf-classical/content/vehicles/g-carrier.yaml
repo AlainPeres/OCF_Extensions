@@ -1,0 +1,19 @@
+id: vehicles.g-carrier
+type: vehicle
+fields:
+  category: grav
+  skill: skills.grav-vehicle
+  open: false
+  tons: 8
+  hull: 1
+  structure: 2
+  armor: 18
+  topSpeed: 2000
+  cruiseSpeed: 1500
+  agility: 1
+  crew: 2
+  passengers: 12
+  cargo: 24.99
+  cargoUnit: kiloliters
+  cost: 3138560
+  technologyLevel: 15

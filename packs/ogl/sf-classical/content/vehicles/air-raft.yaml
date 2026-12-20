@@ -1,0 +1,19 @@
+id: vehicles.air-raft
+type: vehicle
+fields:
+  category: grav
+  skill: skills.grav-vehicle
+  open: true
+  tons: 4
+  hull: 0
+  structure: 1
+  armor: 3
+  topSpeed: 100
+  cruiseSpeed: 75
+  agility: 0
+  crew: 1
+  passengers: 3
+  cargo: 24.57
+  cargoUnit: kiloliters
+  cost: 94340
+  technologyLevel: 9

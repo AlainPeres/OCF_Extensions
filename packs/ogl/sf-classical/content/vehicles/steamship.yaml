@@ -1,0 +1,19 @@
+id: vehicles.steamship
+type: vehicle
+fields:
+  category: watercraft
+  skill: skills.ocean-ships
+  open: false
+  tons: 200
+  hull: 40
+  structure: 40
+  armor: 2
+  topSpeed: 40
+  cruiseSpeed: 30
+  agility: -5
+  crew: 5
+  passengers: 10
+  cargo: 43.1
+  cargoUnit: tons
+  cost: 5730030
+  technologyLevel: 4

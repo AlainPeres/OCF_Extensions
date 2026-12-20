@@ -1,0 +1,19 @@
+id: vehicles.grav-bike
+type: vehicle
+fields:
+  category: grav
+  skill: skills.grav-vehicle
+  open: true
+  tons: 0.5
+  hull: 0
+  structure: 1
+  armor: 5
+  topSpeed: 400
+  cruiseSpeed: 300
+  agility: 1
+  crew: 1
+  passengers: 0
+  cargo: 2.21
+  cargoUnit: kiloliters
+  cost: 41390
+  technologyLevel: 12

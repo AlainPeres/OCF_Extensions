@@ -1,0 +1,17 @@
+id: vehicles.stagecoach
+type: vehicle
+fields:
+  category: ground
+  skill: skills.riding
+  open: true
+  tons: 2
+  hull: 0
+  structure: 1
+  armor: 1
+  agility: 1
+  crew: 1
+  passengers: 6
+  cargo: 10.5
+  cargoUnit: kiloliters
+  cost: 8080
+  technologyLevel: 3

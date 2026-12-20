@@ -897,6 +897,262 @@ weapons.robot-surgical-tools.name: Surgical Tools
 weapons.robot-surgical-tools.description: An integral weapon of robots (Autodoc).
 weapons.robot-punch.name: Robot Punch
 weapons.robot-punch.description: An integral weapon of robots (Servitor).
+vehicles.biplane.name: Biplane
+vehicles.biplane.description: Using an open one-ton chassis (0 Hull, 1 Structure, Armor 2), the
+  Biplane is a primitive form of aircraft with two pairs of wings, one above the other. It carries
+  an internal combustion engine, Code D, and a horizontally-mounted rotor propulsion system, Code D,
+  giving a top speed of 200 kph, a cruising speed of 150 kph, and an Agility DM of -1. 14 liters of
+  hydrocarbons support the power plant for three hours. This vehicle is equipped with basic
+  controls. There is one basic cockpit and one standard seat. Cargo capacity is slightly less than
+  one kiloliter. The vehicle requires a crew of one, the pilot. The vehicle can carry up to one
+  additional passenger comfortably in a standard seat. The vehicle costs KCr20.670 (including
+  discounts and fees) and takes 9 hours to build.
+vehicles.helicopter.name: Helicopter
+vehicles.helicopter.description: Using a closed four-ton chassis (0 Hull, 1 Structure, Armor 3), the
+  Helicopter is an aircraft that derives both lift and propulsion from one or more sets of revolving
+  overhead rotors. It is capable of moving vertically and horizontally, the direction of motion
+  being controlled by the pitch of the rotor blades. It carries a Gas Turbine engine, Code M, and a
+  vertically mounted rotor propulsion system, Code M, giving a top speed of 250 kph, a cruising
+  speed of 187.5 kph, and an Agility DM of -2. 90 liters of hydrocarbons support the power plant for
+  three hours. This vehicle is equipped with basic controls and a Class III communication system
+  (Regional). There is an extended cockpit and six cramped seats. Cargo capacity is 11.86
+  kiloliters. The vehicle requires a crew of one, the pilot. The vehicle can carry one passenger in
+  the cockpit and up to six passengers in cramped seats. The vehicle costs KCr154.810 (including
+  discounts and fees) and takes 36 hours to build.
+vehicles.twin-engine-jet.name: Twin Engine Jet
+vehicles.twin-engine-jet.description: Using a closed five-ton chassis (1 Hull, 1 Structure, Armor
+  3), the Twin Engine Jet is a fixed-wing aircraft propelled by jet engines, often for rapid
+  transportation of small groups. It carries a Gas Turbine engine, Code N, and a jet propulsion
+  system, Code N, giving a top speed of 750 kph, a cruising speed of 562.5 kph, and an Agility DM of
+  -1. 230 liters of hydrocarbons support the power plant for six hours. This vehicle is equipped
+  with basic controls and a Class III communication system (Regional). There is an extended cockpit
+  and six cramped seats. Cargo capacity is 17.22 kiloliters. The vehicle requires a crew of one, the
+  pilot. The vehicle can carry one passenger in the cockpit and up to six passengers in cramped
+  seats. The vehicle costs KCr736.110 (including discounts and fees) and takes 45 hours to build.
+vehicles.air-raft.name: Air/Raft
+vehicles.air-raft.description: Using an open four-ton chassis (0 Hull, 1 Structure, Armor 3), the
+  Air/Raft is a classic example of a basic vehicle propelled by anti-gravity technology. It carries
+  an Early Fusion power plant, Code E, and a Grav propulsion system, Code E, giving a top speed of
+  100 kph, a cruising speed of 75 kph, and an Agility DM of +0. 1.61 liters of hydrogen support the
+  power plant for 28 days. This vehicle is equipped with Advanced controls, a Class III
+  communication system (Regional), basic civilian sensors (DM -2), and a Model 1 computer. It also
+  comes equipped with Autopilot (Grav Vehicle-0). There is a basic cockpit and three cramped seats.
+  Cargo capacity is 24.57 kiloliters, or just over two displacement tons. The vehicle requires a
+  crew of one, the pilot. The vehicle can carry three additional passengers in cramped seats. The
+  vehicle costs KCr94.340 (including discounts and fees) and takes 36 hours to build.
+vehicles.g-carrier.name: G/Carrier
+vehicles.g-carrier.description: 'Using a closed eight-ton chassis (1 Hull, 2 Structure, Armor 18),
+  the G/Carrier, or Grav Carrier, is effectively a flying tank, and is the standard fighting vehicle
+  of many High Stellar military forces. It carries an Advanced Fusion power plant, Code S, and an
+  Extreme Grav propulsion system, Code S, giving a top speed of 2000 kph, a cruising speed of 1500
+  kph and an Agility DM of +1. 7.06 kiloliters of hydrogen support the power plant for 28 days. This
+  vehicle is equipped with Advanced controls, a Class IV communication system (Continental), basic
+  military sensors (DM +0), and a Model 5/fib computer. It also comes equipped with Autopilot (Grav
+  Vehicle-2). There is one extended cockpit and twelve cramped seats. The vehicle has one weapon
+  point, bearing a powered ring mount armed with a Fusion Gun-TL 15, which is protected by gun
+  shields (Armor 7). The G/Carrier is equipped with environmental protection (vacuum) and basic life
+  support for 10 days. Cargo capacity is 24.99 kiloliters. The chassis is additionally armored with
+  Bonded Superdense (x2.) The vehicle requires a crew of two: one pilot, one gunner. The vehicle can
+  carry up to 12 additional passengers in cramped seats. The vehicle costs KCr3,138.560 (including
+  discounts and fees) and takes 864 hours (36 days) to build.'
+vehicles.grav-bike.name: Grav Bike
+vehicles.grav-bike.description: 'Using an open 0.5-ton chassis (0 Hull, 1 Structure, Armor 5), the
+  Grav Bike is a light form of personal anti-gravity transport commonly used for rapid transit over
+  planetary surfaces. It carries a Fusion power plant, Code B, and an Advanced Grav propulsion
+  system, Code B, giving a top speed of 400kph, a cruising speed of 300kph, and an Agiliity DM of
+  +1. 320 liters of Hydrogen support the power plant for 28 days. This vehicle is equipped with
+  Basic controls, a Class IV communication system (Continental), and a Model 3 computer. It also
+  comes equipped with Autopilot (Grav Vehicle-1). There is one basic cockpit. Cargo capacity is 2.21
+  kiloliters. The vehicle requires a crew of one: the pilot. The vehicle cannot carry any additional
+  passengers. The vehicle costs KCr41.390 (including discounts and fees) and takes 5 hours to
+  build.'
+vehicles.grav-floater.name: Grav Floater
+vehicles.grav-floater.description: Using an open one-ton chassis (0 Hull, 1 Structure, Armor 4), the
+  Grav Floater is a floating platform designed for a single pilot. It carries an Early Fusion power
+  plant, Code B, and a Grav propulsion system, Code B, giving a top speed of 100 kph, a cruising
+  speed of 75 kph, and an Agility DM of +2. 170 liters of hydrogen support the power plant for 14
+  days. This vehicle is equipped with Advanced controls, a Class III communication system
+  (Regional), standard sensors (DM -4), and a Model 1 computer. It also comes equipped with
+  Autopilot (Grav Vehicle-1). There is a basic cockpit. Cargo capacity is 4.39 kiloliters. The
+  vehicle requires a crew of one, the pilot. The vehicle cannot carry any additional passengers. The
+  vehicle costs KCr30,580 (including discounts and fees) and takes 9 hours to build.
+vehicles.grav-tank.name: Grav Tank
+vehicles.grav-tank.description: 'Using a closed 8-ton chassis (1 Hull, 2 Structure, Armor 9), the
+  Grav Tank is a popular TL9 military grav vehicle for resolving planetary surface conflicts. It
+  carries an Early Fusion power plant, Code S, and a Grav propulsion system, Code S, giving a top
+  speed of 500kph, a cruising speed of 375kph and an Agility DM of +1. 14.11 kiloliters of hydrogen
+  support the power plant for 28 days. This vehicle is equipped with Advanced controls, a Class IV
+  communication system (Continental), Basic Civilian sensors (DM -2), and a Model 1/fib computer. It
+  also comes equipped with Autopilot (Grav Vehicle-0). There is one extended cockpit and twelve
+  cramped seats. The vehicle has one weapon point, bearing a small turret armed with a Beam Laser-TL
+  9. The Grav Tank is equipped with environmental protection (vacuum) and basic life support for 10
+  days. Cargo capacity is 12.18 kiloliters. The chassis is additionally armored with Titanium Steel
+  (x2.) The vehicle requires a crew of two: one pilot, one gunner. The vehicle can carry up to 12
+  additional passengers in cramped seats. The vehicle costs KCr1,469.400 (including discounts and
+  fees) and takes 432 hours (18 days) to build.'
+vehicles.speeder.name: Speeder
+vehicles.speeder.description: 'Using a closed 2-ton chassis (0 Hull, 1 Structure, Armor 3), the
+  Speeder is a grav-powered craft intended for high speed transit across a planetary surface. The
+  Speeder’s chassis is streamlined. It carries an Early Fusion power plant, Code E, and a Grav
+  propulsion system, Code E, giving a top speed of 1000kph, a cruising speed of 750kph and an
+  Agility DM of +2. 810 liters of hydrogen support the power plant for 28 days. This vehicle is
+  equipped with Advanced controls, a Class IV communication system (Continental), Basic Civilian
+  sensors (DM -2), and a Model 1 computer. It also comes equipped with Autopilot (Grav Vehicle-0).
+  There is one extended cockpit. The Speeder comes compete with an entertainment system. This
+  vehicle is equipped with environmental protection (vacuum) and basic life support for 10 days.
+  Cargo capacity is 2.43 kiloliters. The vehicle requires a crew of one: the pilot. The vehicle can
+  carry up to one additional passenger in the extended cockpit. The vehicle costs KCr330.250
+  (including discounts and fees) and takes 18 hours to build.'
+vehicles.afv-tracked.name: AFV, Tracked
+vehicles.afv-tracked.description: 'Using a closed ten-ton chassis (2 Hull, 2 Structure, Armor 25),
+  the Tracked Armored Fighting Vehicle (AFV) is a heavily armored tracked vehicle used in military
+  engagements on planetary surfaces. This vehicle is equipped with Insidious Environmental
+  Protection. It carries a Fusion power plant, Code Q, and a Tracked propulsion system, Code Q,
+  giving a top speed of 67.5 kph, a cruising speed of 50 kph and an Agility DM of -1. This vehicle
+  is equipped for Off-Road Capability. 1.51 kiloliters of hydrogen support the power plant for 72
+  hours. This vehicle is equipped with Advanced controls, a Class IV communication system
+  (Continental), a Laser Class IV communication system (Continental), Basic Military sensors (Comms
+  DM +0), and a Model 3 computer. This vehicle also comes equipped with Autopilot (Tracked
+  Vehicles-1). There is an extended cockpit and cramped seating for six. The vehicle has one weapon
+  point, bearing a small turret armed with a Beam Laser-TL 11. This vehicle is also equipped with
+  basic life support (covers 20 people for 10 days), a fresher, and a galley suitable for 8 people.
+  Cargo capacity is 11.31 kiloliters. The chassis is additionally armored with Superdense armor
+  (x4).The vehicle requires a crew of two: one driver and one gunner. The vehicle can carry up to
+  six passengers in cramped seating. The vehicle costs KCr287.790 (including discounts and fees) and
+  takes 240 hours (10 days) to build.'
+vehicles.atv-tracked.name: ATV, Tracked
+vehicles.atv-tracked.description: 'Using a closed ten-ton chassis (2 Hull, 2 Structure, Armor 5),
+  the Tracked All-Terrain Vehicle (ATV) is a tracked vehicle frequently used for exploring planetary
+  surfaces. This vehicle is equipped with Insidious Environmental Protection. It carries a Fusion
+  power plant, Code Q, and a Tracked propulsion system, Code Q, giving a top speed of 67.5 kph, a
+  cruising speed of 50 kph and an Agility DM of -1. This vehicle is equipped for Off-Road
+  Capability. 1.51 kiloliters of hydrogen support the power plant for 72 hours. This vehicle is
+  equipped with Advanced controls, a Class IV communication system (Continental), a Laser Class IV
+  communication system (Continental), Basic Civilian sensors (Comms DM -2), and a Model 3 computer.
+  This vehicle also comes equipped with Autopilot (Tracked Vehicles-1). There is an extended cockpit
+  and cramped seating for six. This vehicle is also equipped with basic life support (covers 20
+  people for 10 days), a fresher, and a galley suitable for 8 people. Cargo capacity is 3.73 tons.
+  The vehicle requires a crew of one: the driver. The vehicle can carry up to one additional
+  passenger in the extended cockpit and six passengers in cramped seating. The vehicle costs
+  KCr154.410 (including discounts and fees) and takes 60 hours to build.'
+vehicles.ground-car.name: Ground Car
+vehicles.ground-car.description: 'Using a closed one-ton chassis (0 Hull, 1 Structure, Armor 2), the
+  Ground Car is a wheeled, self-powered motor vehicle used for transportation. It carries an
+  Internal Combustion engine, Code C, and a Wheeled propulsion system, Code C, giving a top speed of
+  100 kph, a cruising speed of 75 kph and an Agility DM of +3. 12 liters of hydrocarbons support the
+  power plant for 5 hours. This vehicle is equipped with Basic controls. There is an extended
+  cockpit and three cramped seats. Cargo capacity is 38 liters. The vehicle requires a crew of one:
+  the driver. The vehicle can carry up to four passengers, one in the extended cockpit and three in
+  cramped seating. The vehicle costs KCr6.290 (including discounts and fees) and takes 9 hours to
+  build.'
+vehicles.stagecoach.name: Stagecoach
+vehicles.stagecoach.description: Using an open two-ton chassis (0 Hull, 1 Structure, Armor 1), the
+  Stagecoach is a type of covered wagon used to carry passengers and goods inside, generally drawn
+  by four horses, or similar beasts of burden. It carries a nonpowered wheel propulsion system, Code
+  D, giving a top speed and cruising speed based on the beasts pulling it, and an Agility DM of +1.
+  This vehicle is equipped with primitive controls. There is one extended cockpit and six cramped
+  seats. Cargo capacity is 10.5 kiloliters. The vehicle requires a crew of one, the driver, although
+  there is room for a second driver if needed. The vehicle can carry up to six additional passengers
+  in cramped seats. The vehicle costs KCr8.080 (including discounts and fees) and takes 18 hours to
+  build.
+vehicles.van.name: Van
+vehicles.van.description: 'Using a closed two-ton chassis (0 Hull, 1 Structure, Armor 2), the Van is
+  a type of road vehicle used for transporting goods or people. It carries an Internal Combustion
+  engine, Code E, and a Wheeled propulsion system, Code E, giving a top speed of 100 kph, a cruising
+  speed of 75 kph and an Agility DM of +3. 72 liters of hydrocarbons support the power plant for 10
+  hours. This vehicle is equipped with Basic controls. There is an extended cockpit. Cargo capacity
+  is 9.83 kiloliters. The vehicle requires a crew of one: the driver. The vehicle can carry another
+  passenger in the cockpit. The vehicle costs KCr6.540 (including discounts and fees) and takes 18
+  hours to build.'
+vehicles.destroyer.name: Destroyer
+vehicles.destroyer.description: 'Using a closed 800-ton chassis (160 Hull, 160 Structure [Personal
+  Combat Scale], 16 Hull, 16 Structure [Space Combat Scale], Armor 6), the Destroyer is a fast,
+  maneuverable long-endurance watercraft built for military action, intended to escort larger
+  watercraft in a fleet, convoy or battle group and defend them against smaller powerful short-range
+  attackers. It carries an Early Fusion power plant, Code K, and a Screw Propeller propulsion
+  system, Code K, giving a top speed of 60kph, a cruising speed of 45kph and an Agility DM of -3.
+  496 kiloliters of hydrogen support the power plant for 28 days. This vehicle is designed with an
+  increased Agility, already included in the Agility DM above. This vehicle is equipped with
+  Advanced controls, a Class IV communication system (Continental), Basic Civilian sensors (DM -2),
+  and a Model/1fib computer. This vessel is equipped with Autopilot (Ocean Ships-2). There is an
+  extended control cabin that supports 30 crew on shift), and 29 standard staterooms. The vehicle
+  has 160 weapon points, but only 23 are used. The vehicle has four small turrets armed with
+  Autocannon-TL 8, one small turret armed with a Heavy Mass Driver-TL 8, eight small turrets armed
+  with Heavy Rocket Artillery-TL 7, four missile racks (armed with Smart Standard HE missiles), and
+  two HE torpedo ordinance bays (3 torpedoes each). This vehicle also carries 1800 rounds of
+  Autocannon ammunition, 300 rounds of Heavy Mass Driver ammunition, 900 rounds of Heavy Rocket
+  Artillery ammunition, 900 Smart Standard HE missiles, and 240 Standard HE torpedoes. Cargo
+  capacity is 70.615 tons. The chassis is additionally armored with Titanium Steel (x2.) The vehicle
+  requires a crew of 28: 1 Captain, 1 Executive Officer, 3 Pilots, 1 Navigator, 1 Engineer, 1
+  Sensors Operator, 17 Turret Gunners, 2 Bay Weapon Gunners, and 1 Chief Security Officer. The
+  vehicle can carry up to forty additional passengers in twenty standard staterooms, or forty-two if
+  both the Captain and Executive Officer share a stateroom. The vehicle costs KCr51,521.940
+  (including discounts and fees) and takes 92 weeks to build.'
+vehicles.hovercraft.name: Hovercraft
+vehicles.hovercraft.description: 'Using a closed eight-ton chassis (1 Hull, 2 Structure, Armor 3),
+  the Hovercraft is a ground effect vehicle supported on a cushion of air roughly two meters high,
+  with the ability to move about on both water and land, so long as travel conditions and surfaces
+  are not irregular, turbulent or rough. It carries a Gas Turbine engine, Code L, and an Air Cushion
+  propulsion system, Code L, giving a top speed of 100kph, a cruising speed of 75kph and an Agility
+  DM of +1. 430 liters of hydrocarbons support the power plant for 16 hours. This vehicle is
+  equipped with Basic controls and a Class III communication system (Regional). There is a basic
+  cockpit and 15 cramped chairs. The vehicle also has a fresher installed. Cargo capacity is 4.35
+  tons. The vehicle requires a crew of one: the pilot. The vehicle can carry up to fifteen
+  additional passengers in cramped seating. The vehicle costs KCr144.660 (including discounts and
+  fees) and takes 36 hours to build.'
+vehicles.motor-boat.name: Motor Boat
+vehicles.motor-boat.description: 'Using a closed 60-ton chassis (12 Hull, 12 Structure [Personal
+  Combat Scale], 1 Hull, 1 Structure [Space Combat Scale], Armor 2), the Motor Boat is a watercraft
+  designed to transport a limited amount of passengers and cargo from point to point over small
+  bodies of water. The vehicle is streamlined. It carries an Internal Combustion engine, Code sC,
+  and a Screw Propeller propulsion system, Code sC, giving a top speed of 100kph, a cruising speed
+  of 75kph and an Agility DM of -2. 1.29 kiloliters of hydrocarbons support the power plant for 10
+  hours. This vehicle is equipped with Basic controls, and a Class II communication system (Very
+  Distant). There are a standard control cabin and five standard staterooms. Cargo capacity is 22.74
+  tons. The vehicle requires a crew of two: one Pilot and one Engineer. The vehicle can carry up to
+  eight additional passengers in four standard staterooms. The vehicle costs KCr2,698.450 (including
+  discounts and fees) and takes 32 weeks to build.'
+vehicles.steamship.name: Steamship
+vehicles.steamship.description: 'Using a closed 200-ton chassis (40 Hull, 40 Structure [Personal
+  Combat Scale], 4 Hull, 4 Structure [Space Combat Scale], Armor 2), the Steamship is a seafaring
+  watercraft that transports people and supplies to various ports of call over large bodies of
+  water. It carries an External Combustion power plant, Code B, and a Screw Propeller propulsion
+  system, Code B, giving a top speed of 40kph, a cruising speed of 30kph and an Agility DM of -5.
+  200 kiloliters of coal support the power plant for 10 days. There is an extended control cabin for
+  5 crew members and 8 standard staterooms. This vehicle has a galley that can serve 15 people.
+  Cargo capacity is 43.1 tons. The vehicle requires a crew of five: one Captain, one Pilot, one
+  Navigator, one Engineer, and one Steward. The vehicle can carry ten passengers in five standard
+  staterooms, or eleven passengers if the Captain is willing to share his stateroom. The vehicle
+  costs KCr5,730.030 (including discounts and fees) and takes 44 weeks to build.'
+vehicles.submersible.name: Submersible
+vehicles.submersible.description: 'Using a closed 100-ton chassis (20 Hull, 20 Structure [Personal
+  Combat Scale], 2 Hull, 2 Structure [Space Combat Scale] , Armor 2), the Submersible is an
+  underwater vehicle that transports people and supplies to and from underwater locations, such as
+  domed cities, while avoiding surface weather conditions for safety and convenience. This vehicle
+  has the Submersible chassis option. It carries a Fission power plant, Code C, and a Screw
+  Propeller propulsion system, Code C, giving a top speed of 40kph, a cruising speed of 30kph and an
+  Agility DM of -5. 7.68 kiloliters of radioactives support the power plant for 12 weeks. This
+  vehicle is equipped with Basic controls and a Class III communication system (Regional). This
+  vehicle comes equipped with Autopilot (Submarine-0). There is an extended control cabin for 5 crew
+  members and 8 standard staterooms. This vehicle has one airlock, a galley that can serve 15
+  people, both hostile and vacuum environmental protection systems, and extended life support (15
+  people for up to 90 days). Cargo capacity is 45.022 tons. The vehicle requires a crew of five: one
+  Captain, one Pilot, one Navigator, one Engineer, and one Steward. The vehicle can carry ten
+  passengers in five standard staterooms, or eleven passengers if the Captain is willing to share
+  his stateroom. The vehicle costs KCr31,194.670 (including discounts and fees) and takes 36 weeks
+  to build.'
+vehicles.tunnel-boring-machine.name: Tunnel Boring Machine
+vehicles.tunnel-boring-machine.description: 'Using a closed four-ton chassis (0 Hull, 1 Structure,
+  Armor 3), the Tunnel Boring Machine is a machine used to excavate tunnels with a circular cross
+  section through a variety of soil and rock strata. It carries a Gas Turbine engine, Code G, and a
+  Mole propulsion system, Code G, giving a top speed of 100 meters/hour, a cruising speed of 75
+  meters/hour and an Agility DM of -4. 0.68 kiloliters of hydrocarbons support the power plant for 2
+  days. This vehicle is equipped with Basic controls, a Class II communication system (Very
+  Distant), Standard sensors (DM -2), and a Model 1 computer. There is one extended cockpit. The
+  tunnel boring machine is equipped with hostile environmental protection and 10 days of basic life
+  support. Cargo capacity is 14.79 kiloliters. The vehicle requires a crew of one: the pilot. The
+  vehicle can carry up to one other passenger in the extended cockpit. The vehicle costs KCr282.650
+  (including discounts and fees) and takes 36 hours to build.'
 robots.cargo-robot.name: Cargo Robot
 robots.cargo-robot.description: 'These simple, heavy-duty robots are found in starport docks and on
   board cargo ships. Cargo drones can be constructed as low as Technology Level 9 but their utility

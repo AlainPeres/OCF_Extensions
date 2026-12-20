@@ -1,0 +1,19 @@
+id: vehicles.hovercraft
+type: vehicle
+fields:
+  category: watercraft
+  skill: skills.rotor-aircraft
+  open: false
+  tons: 8
+  hull: 1
+  structure: 2
+  armor: 3
+  topSpeed: 100
+  cruiseSpeed: 75
+  agility: 1
+  crew: 1
+  passengers: 15
+  cargo: 4.35
+  cargoUnit: tons
+  cost: 144660
+  technologyLevel: 7

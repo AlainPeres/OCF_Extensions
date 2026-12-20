@@ -1,0 +1,19 @@
+id: vehicles.atv-tracked
+type: vehicle
+fields:
+  category: ground
+  skill: skills.tracked-vehicle
+  open: false
+  tons: 10
+  hull: 2
+  structure: 2
+  armor: 5
+  topSpeed: 67.5
+  cruiseSpeed: 50
+  agility: -1
+  crew: 1
+  passengers: 7
+  cargo: 3.73
+  cargoUnit: tons
+  cost: 154410
+  technologyLevel: 12

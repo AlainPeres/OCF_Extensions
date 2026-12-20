@@ -1,0 +1,19 @@
+id: vehicles.grav-floater
+type: vehicle
+fields:
+  category: grav
+  skill: skills.grav-vehicle
+  open: true
+  tons: 1
+  hull: 0
+  structure: 1
+  armor: 4
+  topSpeed: 100
+  cruiseSpeed: 75
+  agility: 2
+  crew: 1
+  passengers: 0
+  cargo: 4.39
+  cargoUnit: kiloliters
+  cost: 30580
+  technologyLevel: 11

@@ -1,0 +1,19 @@
+id: vehicles.destroyer
+type: vehicle
+fields:
+  category: watercraft
+  skill: skills.ocean-ships
+  open: false
+  tons: 800
+  hull: 160
+  structure: 160
+  armor: 6
+  topSpeed: 60
+  cruiseSpeed: 45
+  agility: -3
+  crew: 28
+  passengers: 40
+  cargo: 70.615
+  cargoUnit: tons
+  cost: 51521940
+  technologyLevel: 9

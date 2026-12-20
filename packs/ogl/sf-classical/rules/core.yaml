@@ -296,6 +296,40 @@ contentTypes:
       cost: { type: integer }
       technologyLevel: { type: integer }
 
+  # A vehicle (the common vehicles): category, the skill that drives it, an open or closed
+  # chassis, its tons, Hull, Structure and armor (a large ship's personal-combat scale), speeds in
+  # kph, Agility DM, crew, passengers, cargo (in the SRD's unit), cost and TL. A number the SRD
+  # doesn't give is left out. It is carried (the owner's), and its damage is noted on its copy
+  # (`vehicle-damage`): Hull, Structure and armor lost, and the hits by location.
+  vehicle:
+    carried: true
+    fields:
+      category:
+        { type: enum, values: [aircraft, grav, ground, watercraft, uncommon], default: ground }
+      skill: { type: id, of: skill }
+      open: { type: boolean, default: false }
+      tons: { type: decimal }
+      hull: { type: integer, default: 0 }
+      structure: { type: integer, default: 1 }
+      armor: { type: integer, default: 0 }
+      topSpeed: { type: decimal }
+      cruiseSpeed: { type: decimal }
+      agility: { type: integer, default: 0 }
+      crew: { type: integer, default: 1 }
+      passengers: { type: integer, default: 0 }
+      cargo: { type: decimal }
+      cargoUnit: { type: enum, values: [kiloliters, liters, tons], default: kiloliters }
+      cost: { type: integer }
+      technologyLevel: { type: integer }
+    state:
+      hullDamage: { type: integer, default: 0, min: 0 }
+      structureDamage: { type: integer, default: 0, min: 0 }
+      armorDamage: { type: integer, default: 0, min: 0 }
+      drive: { type: integer, default: 0, min: 0 }
+      sensors: { type: integer, default: 0, min: 0 }
+      weapon: { type: integer, default: 0, min: 0 }
+      cockpit: { type: integer, default: 0, min: 0 }
+
   # An alien trait (Alien Species Trait Descriptions), with the numbers the pack applies: those the
   # species sums (natural armor, initiative, a skill at 0, psionics), a DM to some skills' checks
   # (Natural Pilot), to swimming checks (Natural Swimmer), to a natural weapon's damage (Natural

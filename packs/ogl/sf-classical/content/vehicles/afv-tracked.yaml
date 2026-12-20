@@ -1,0 +1,19 @@
+id: vehicles.afv-tracked
+type: vehicle
+fields:
+  category: ground
+  skill: skills.tracked-vehicle
+  open: false
+  tons: 10
+  hull: 2
+  structure: 2
+  armor: 25
+  topSpeed: 67.5
+  cruiseSpeed: 50
+  agility: -1
+  crew: 2
+  passengers: 6
+  cargo: 11.31
+  cargoUnit: kiloliters
+  cost: 287790
+  technologyLevel: 12

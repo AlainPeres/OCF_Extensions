@@ -1,0 +1,19 @@
+id: vehicles.tunnel-boring-machine
+type: vehicle
+fields:
+  category: uncommon
+  skill: skills.mole
+  open: false
+  tons: 4
+  hull: 0
+  structure: 1
+  armor: 3
+  topSpeed: 0.1
+  cruiseSpeed: 0.075
+  agility: -4
+  crew: 1
+  passengers: 1
+  cargo: 14.79
+  cargoUnit: kiloliters
+  cost: 282650
+  technologyLevel: 8

@@ -1,0 +1,19 @@
+id: vehicles.helicopter
+type: vehicle
+fields:
+  category: aircraft
+  skill: skills.rotor-aircraft
+  open: false
+  tons: 4
+  hull: 0
+  structure: 1
+  armor: 3
+  topSpeed: 250
+  cruiseSpeed: 187.5
+  agility: -2
+  crew: 1
+  passengers: 7
+  cargo: 11.86
+  cargoUnit: kiloliters
+  cost: 154810
+  technologyLevel: 7

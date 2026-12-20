@@ -1,0 +1,19 @@
+id: vehicles.motor-boat
+type: vehicle
+fields:
+  category: watercraft
+  skill: skills.motorboats
+  open: false
+  tons: 60
+  hull: 12
+  structure: 12
+  armor: 2
+  topSpeed: 100
+  cruiseSpeed: 75
+  agility: -2
+  crew: 2
+  passengers: 8
+  cargo: 22.74
+  cargoUnit: tons
+  cost: 2698450
+  technologyLevel: 5
