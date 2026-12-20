@@ -3251,7 +3251,11 @@ after changing the sources.
   propulsion; the stagecoach, drawn by beasts: Riding). Their text is the SRD's paragraph;
 - 24 spacecraft (`ship`, Common Vessels): 18 vessels and 6 small craft, each with its tons, Hull,
   Structure, armor, jump, thrust, fuel and cargo in tons, hardpoints, crew, cost and TL (the
-  passengers, staterooms and weapons stay in its text, the SRD's paragraph).
+  passengers, staterooms and weapons stay in its text, the SRD's paragraph);
+- 12 ship weapons (`shipWeapon`, Armaments): the turret and bay weapons and the three missiles,
+  each with its damage (the beam laser's from Scaling Damage), radiation hit, meson guns ignoring
+  armor, attack DM, attack difficulty by range (Space Combat Attack Difficulties by Weapon Type),
+  damage against a personal-scale target, cost and TL.
 
 ### Rules (`rules/`)
 
@@ -3309,6 +3313,16 @@ after changing the sources.
   hits, later ones counting as Hull hits (sensors, M-drive, turret, armor at 0) or Structure hits
   (J-drive, power plant, bay, fuel, hold, bridge); Hull hits past the Hull are Structure hits.
   Destroyed at Structure 0. The crew hits and the power plant's radiation hit are in the result;
+- **`space.yaml`**, space combat from a crew member's seat: `ship-attack` (a gunner: Turret or
+  Bay Weapons, Dex by default, at the weapon's difficulty for the range, the pulse laser's -2,
+  the target's evasive maneuvers and dodge, other DMs; a hit rolls the weapon's damage, a
+  sandcaster's 1 point; a personal-scale target: -4 and the Scaling Damage dice times 50, with
+  4D6x10 rads for some; a launcher fires a missile, whose to-hit roll comes from the check's
+  Effect, 8+ for a smart missile, with its turns to impact), `missile-impact` (2D6 against that
+  roll, -2 for a dodge; its damage and radiation hit), `ship-initiative` (2D6, +1 for the greater
+  Thrust, the Captain's Tactics Effect; the reactions it gives), `crew-damage` (the Crew Damage
+  table, Normal or Radiation, with a DM) and `ship-repair` (an Education-based Mechanics check
+  repairing one to three hits of a system on a ship carried);
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3391,9 +3405,11 @@ Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak
 speeds) and the species' maturity and aging ages; the robots' traits and options, and the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle combat (speeds, evasive action, ramming, collisions),
-the Vehicle Design System and vehicle weapons; space combat besides damage (range, crew
-positions, actions, missiles, repairs), ship design, a dreadnought's two sections, the Crew
-Damage table's roll; trade, worlds and encounters.
+the Vehicle Design System and vehicle weapons; the rest of space combat (range and positions
+are the referee's, the pilot's and sensor operator's actions are skill checks whose DMs go to the
+attack; screens, point defense and fired sand against an attack, boarding), the radiation hit's
+armor DM applied by hand, ship design and a dreadnought's two sections; trade, worlds and
+encounters.
 
 ## The universal tools
 

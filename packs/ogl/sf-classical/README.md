@@ -46,7 +46,9 @@ the license and its section 15).
   carried; 20 vehicles (chassis, Hull, Structure, armor, speeds, Agility, crew, cargo, cost, the
   skill that drives it), carried, their damage noted on the vehicle; 24 spacecraft (vessels and
   small craft: tons, Hull, Structure, armor, jump, thrust, fuel, cargo, hardpoints, crew, cost),
-  carried, their space combat damage noted on the ship.
+  carried, their space combat damage noted on the ship; 12 ship weapons and missiles, with a
+  gunner's attack, a missile's impact, a ship's initiative, the Crew Damage table and battlefield
+  repairs.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -60,6 +62,5 @@ rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
 referee calls for), the species' maturity and aging ages; the robots' options and the effects of
-a system's hits; vehicle combat, vehicle design and weapons; space combat besides damage, ship
-design; trade, worlds and
-encounters.
+a system's hits; vehicle combat, vehicle design and weapons; screens, point defense, sand and
+boarding in space combat, ship design; trade, worlds and encounters.
