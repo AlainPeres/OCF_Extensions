@@ -103,6 +103,7 @@ function sheetOf(v) {
     robot: val('robot.model') ? item(val('robot.model')).name : '',
     // A vehicle design's sheet (design.active).
     design: val('design.active') === true,
+    shipDesign: val('shipDesign.active') === true,
     careers: ofType(feats, 'career').map((c) => {
       const it = item(c.item);
       const rank = c.state?.rank ?? 0;
@@ -272,14 +273,14 @@ const DESIGN = [
   'design.agilityMod',
   'design.standard',
 ];
-function designRank(x) {
-  return DESIGN.includes(local(x.id)) ? DESIGN.indexOf(local(x.id)) : 99;
+function designRank(keys, x) {
+  return keys.includes(local(x.id)) ? keys.indexOf(local(x.id)) : 999;
 }
-function designRows(v) {
+function designRows(v, keys = DESIGN, prefix = 'design.accommodation.') {
   const inputs = v.inputs.filter(
-    (i) => DESIGN.includes(local(i.id)) || local(i.id).startsWith('design.accommodation.'),
+    (i) => keys.includes(local(i.id)) || (prefix && local(i.id).startsWith(prefix)),
   );
-  inputs.sort((a, b) => designRank(a) - designRank(b));
+  inputs.sort((a, b) => designRank(keys, a) - designRank(keys, b));
   return inputs
     .map(
       (i) =>
@@ -326,6 +327,90 @@ function designSummary(c) {
     .join('<br>');
 }
 const DRIVE_CODES = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+// A ship design (Ship Design and Construction): its choices in the checklist's order, then what
+// they give and the design's problems.
+const SHIP_DESIGN = [
+  'hull',
+  'configuration',
+  'techLevel',
+  'armor',
+  'armorSteps',
+  'thrust',
+  'mCode',
+  'jump',
+  'jCode',
+  'pCode',
+  'jumps',
+  'weeks',
+  'cockpit',
+  'extraCabin',
+  'computer',
+  'jumpSpecialized',
+  'hardened',
+  'electronics',
+  'staterooms',
+  'lowBerths',
+  'emergencyLowBerths',
+  'marines',
+  'detentionCells',
+  'fuelScoops',
+  'fuelProcessors',
+  'laboratories',
+  'library',
+  'luxuries',
+  'vaults',
+  'airlocks',
+  'singleTurrets',
+  'doubleTurrets',
+  'tripleTurrets',
+  'popUpTurrets',
+  'fixedMountings',
+  'fireControl',
+  'missileRacks',
+  'pulseLasers',
+  'sandcasters',
+  'particleBeams',
+  'missileBanks',
+  'particleBeamBays',
+  'mesonGuns',
+  'fusionGuns',
+  'mesonScreens',
+  'nuclearDampers',
+  'standardMissiles',
+  'smartMissiles',
+  'nuclearMissiles',
+  'sandBarrels',
+  'standard',
+].map((k) => `shipDesign.${k}`);
+function shipDesignSummary(c) {
+  const v = (k) => c.val(`shipDesign.${k}`);
+  const n = (k) => Number(v(k) ?? 0);
+  const t = (k) => String(Math.round(n(k) * 100) / 100);
+  const code = (k) => (n(k) < 0 ? '–' : (v('small') === true ? 's' : '') + DRIVE_CODES[n(k)]);
+  const flags = [
+    ['underpowered', 'power plant smaller than a drive'],
+    ['overloaded', 'more parts than tons'],
+    ['tooManyMounts', 'more turrets and bays than hardpoints'],
+    ['tooManyWeapons', 'more weapons than turret places'],
+    ['tooMuchArmor', 'more armor than a small craft may have'],
+    ['tooLittleFuel', 'less power plant fuel than the minimum'],
+    ['smallCraftLimits', 'beyond a small craft (jump drive, bays, energy weapons)'],
+    ['noScoops', 'fuel scoops on a distributed hull'],
+    ['cannotMove', 'neither Thrust nor Jump'],
+  ]
+    .filter(([k]) => v(k) === true)
+    .map(([, l]) => l);
+  return [
+    `${esc(t('tons'))} tons${v('small') === true ? ' (small craft)' : ''} · Hull ${esc(v('hullPoints'))} · Structure ${esc(v('structure'))} · armor ${esc(v('armorValue'))} · TL ${esc(v('requiredTechLevel'))}`,
+    `Jump-${esc(v('jumpRating'))} · Thrust ${esc(v('thrustRating'))} · drives J ${code('jIndex')}, M ${code('mIndex')}, P ${code('pIndex')} (${esc(t('driveTons'))} tons)`,
+    `Fuel ${esc(t('fuelTons'))} tons (jump ${esc(t('jumpFuel'))}, power plant ${esc(t('plantFuel'))}) · bridge ${esc(t('bridgeTons'))} tons · computer rating ${esc(v('computerRating'))} · electronics DM ${esc(v('electronicsDm'))}`,
+    `Hardpoints ${esc(v('turrets'))} + ${esc(v('bays'))} of ${esc(v('hardpoints'))} · crew ${esc(v('crew'))} (engineers in full ${esc(v('engineers'))}) · cargo <b>${esc(t('cargo'))}</b> tons`,
+    `Price <b>MCr${esc(t('price'))}</b> · built in ${esc(v('buildWeeks'))} weeks`,
+    flags.length ? `<b>Problems:</b> ${esc(flags.join(', '))}` : '',
+  ]
+    .filter(Boolean)
+    .join('<br>');
+}
 // Connections (the SRD has none: the table's own, free text): each list with its entries, one
 // removed by its ×, one added by its field.
 function connectionsHtml(c) {

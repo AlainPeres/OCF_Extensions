@@ -221,6 +221,15 @@
           </p>
           <table class="inputs" id="design"></table>
         </section>
+        <section id="secShipDesign" class="hidden">
+          <h2>Ship design</h2>
+          <p id="shipDesignSummary"></p>
+          <p class="muted">
+            Every choice is recomputed at once. "Auto" drive codes take the smallest giving the
+            Thrust and Jump wanted; a hull of 95 tons or less is a small craft.
+          </p>
+          <table class="inputs" id="shipDesign"></table>
+        </section>
         <section id="secHomeworld">
           <h2>Homeworld</h2>
           <p id="homeworldLine"></p>
@@ -305,6 +314,9 @@
         ]
           .filter(Boolean)
           .join(' · ');
+        if (c.shipDesign)
+          $('summary').innerHTML =
+            `<b>Ship design</b> · ${esc(c.val('shipDesign.tons'))} tons · MCr${esc(Math.round(Number(c.val('shipDesign.price') || 0) * 1000) / 1000)}`;
         if (c.design)
           $('summary').innerHTML =
             `<b>Vehicle design</b> · ${esc(c.val('design.tons'))} tons · Cr${Number(c.val('design.price') || 0).toLocaleString('en')}`;
@@ -360,9 +372,16 @@
         bindHomeworld(v, $('homeworld'));
         const dc = sheetOf(v);
         const designing = dc.val('design.active') === true;
+        const shipping = dc.val('shipDesign.active') === true;
         $('secDesign').classList.toggle('hidden', !designing);
-        $('secHomeworld').classList.toggle('hidden', designing);
-        $('secConnections').classList.toggle('hidden', designing);
+        $('secShipDesign').classList.toggle('hidden', !shipping);
+        $('secHomeworld').classList.toggle('hidden', designing || shipping);
+        $('secConnections').classList.toggle('hidden', designing || shipping);
+        if (shipping) {
+          $('shipDesignSummary').innerHTML = shipDesignSummary(dc);
+          $('shipDesign').innerHTML = designRows(v, SHIP_DESIGN, '');
+          bindDesign(v, $('shipDesign'));
+        }
         if (designing) {
           $('designSummary').innerHTML = designSummary(dc);
           $('design').innerHTML = designRows(v);
