@@ -3258,7 +3258,12 @@ after changing the sources.
 - 12 ship weapons (`shipWeapon`, Armaments): the turret and bay weapons and the three missiles,
   each with its damage (the beam laser's from Scaling Damage), radiation hit, meson guns ignoring
   armor, attack DM, attack difficulty by range (Space Combat Attack Difficulties by Weapon Type),
-  damage against a personal-scale target, cost and TL.
+  damage against a personal-scale target, cost and TL;
+- 42 trade goods (`tradeGood`, Trade and Commerce): the six Common Goods (lots 1 to 6) and the
+  Trade Goods by their D66 roll (11 to 66), each with its base price (Cr a ton), the tons a
+  supplier has (dice, times 5 or not) and its Purchase and Sale DMs by trade code; 61 to 65
+  illegal (black market only), unusual cargo (66) without numbers. Carried as cargo: one copy, its
+  quantity the tons held, with what they cost (`paid`).
 
 ### Rules (`rules/`)
 
@@ -3362,6 +3367,18 @@ after changing the sources.
   part's tons and price (MCr), fuel, hardpoints, minimum crew, cargo, price, construction weeks
   and TL, and the design's problems (power plant too small, more parts than tons, mounts or
   weapons, a small craft's limits, too little fuel, scoops on a distributed hull);
+- **`trade.yaml`**, speculative trade (Trade and Commerce) on the world the character is on now
+  (`world.*`: its profile entered, its trade codes computed as the homeworld's):
+  `find-trader` finds a supplier or a buyer (Broker, a black market's Streetwise, or online with
+  Computer on a TL 8+ world; the starport's DM, -1 a previous attempt this month,
+  `trade.attempts`); `goods-available` lists a supplier's goods in `trade.available.lot*` (every
+  Common Good, 1D6 D66 rolls, 61 to 65 only on a black market, which also has the illegal goods
+  the world's trade codes call for); `buy-goods` and `sell-goods` get a price (Broker with Int or
+  Soc, the largest Purchase DM less the largest Sale DM, or the reverse to sell, the other party's
+  DM, the Modified Price Table; a local broker's skill, 1 to 4 within the starport's maximum, for
+  5% a level, paid at once) through `trade-price`, and leave the offer on the table
+  (`trade.offer*`); `close-deal` accepts it (the cash paid or received, the tons into or out of
+  the hold, a sale's profit on their cost) or refuses it;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3394,8 +3411,8 @@ after changing the sources.
 superhero sheet's ([above](#the-superhero-sheet)): each mode its page, framed and kept loaded, the
 character the server's session passed from one to the other. The server is the universal tools'
 (`universal-lib.ts`) with the route of `classical-lib.ts`: `/api/data`, the pack's skills,
-careers (with their rank titles), species, alien traits, psionic talents, weapons, armor and gear,
-with their fields and descriptions. `classical-common.js`, served by the same server, holds what
+careers (with their rank titles), species, alien traits, psionic talents, weapons, armor, gear and
+trade goods, with their fields and descriptions. `classical-common.js`, served by the same server, holds what
 both modes share. It lists the characters of `examples/characters/` that use `ogl-sf-classical`
 and saves to `extensions/`.
 
@@ -3424,7 +3441,11 @@ and saves to `extensions/`.
   model, its Hull and Structure left, its armor and the hits by location, and takes damage as a
   vehicle; its price, and its integral systems and weapons marked in the inventory; Destroyed or Exploded as badges. Robots, vehicles and spacecraft can be added to the inventory;
   the integral weapons can't. A vehicle carried shows its Hull, Structure and armor left and its
-  hits, and takes damage from its row; a spacecraft as well, with its systems' hits.
+  hits, and takes damage from its row; a spacecraft as well, with its systems' hits. Trade: the
+  world the character is on (its UWP and trade codes, its profile as inputs), the attempts this
+  month and the black market; a supplier or a buyer found, the supplier's goods listed (tons,
+  base price, each to buy), the offer on the table to accept or refuse; the cargo in the
+  inventory with what it cost, each to sell.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
@@ -3442,7 +3463,9 @@ its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armo
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
 radiation hit) and the crew. The Fire Sand, Point Defense, Trigger Screens and Boarding Action
 forms run. A vehicular machine gun added and fired, a ground car driven, then a
-collision at 45 kph: its damage on the ground car's cockpit.
+collision at 45 kph: its damage on the ground car's cockpit. Teo Varga on a world set to
+A875944-D (Hi Ht In): a supplier looked for, the goods listed, a ton of Basic Consumable Goods
+bought for Cr2,000, a sale offer refused, then a sale at Cr600 (a loss of Cr1,400).
 
 ### Not yet modelled
 
@@ -3461,8 +3484,9 @@ are the referee's, the pilot's and sensor operator's actions, docking among them
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, the armor
 options, software, hangars and launch tubes, the alternative drives and power plants, the beam
-laser (unpriced), and a designed ship's damage; trade, worlds and
-encounters.
+laser (unpriced), and a designed ship's damage; in trade, the starship's revenue (freight,
+passengers, mail, charters) and expenses, the time a search or a deal takes, the law level's
+restrictions (the referee's) and unusual cargo; worlds and encounters.
 
 ## The universal tools
 
