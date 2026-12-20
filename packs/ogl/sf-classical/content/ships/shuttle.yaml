@@ -1,0 +1,15 @@
+id: ships.shuttle
+type: ship
+fields:
+  tons: 90
+  hull: 1
+  structure: 1
+  armor: 0
+  jump: 0
+  thrust: 3
+  fuel: 1.9
+  cargo: 67.4
+  hardpoints: 1
+  crew: 2
+  cost: 25587000
+  technologyLevel: 9

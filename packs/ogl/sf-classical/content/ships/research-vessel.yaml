@@ -1,0 +1,15 @@
+id: ships.research-vessel
+type: ship
+fields:
+  tons: 200
+  hull: 4
+  structure: 4
+  armor: 2
+  jump: 1
+  thrust: 1
+  fuel: 24
+  cargo: 29
+  hardpoints: 2
+  crew: 9
+  cost: 73809000
+  technologyLevel: 9

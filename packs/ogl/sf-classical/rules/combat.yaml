@@ -576,6 +576,211 @@ actions:
           destroyed: flags.now.structureDamage >= flags.structure
           exploded: flags.now.structureDamage > flags.structure
 
+  # Damage to a spacecraft the character carries (Space Combat, Damage): its armor (less the armor
+  # hits) taken off, the hits read from the Space Combat Damage table (a step of 4 points; past 44,
+  # a single hit per 3 more and a double per 6), each at a 2D6 location (Space Combat Hit Location),
+  # noted on the ship's copy. A vessel uses the External column until its Hull is gone, then the
+  # Internal one; a small craft (under 100 tons) its own. A system takes three hits; later ones
+  # count as Hull hits (sensors, M-drive, turret; armor at 0) or Structure hits (the others). Hull
+  # hits past the Hull are Structure hits. Destroyed at Structure 0. The crew hits (and the
+  # power plant's second hit, a radiation crew hit) are in the result, rolled on the Crew Damage
+  # table by the referee.
+  - id: ship-damage
+    tags: [combat]
+    available: 'countCopies(copy.type == "ship") > 0'
+    params:
+      ship: { type: id, of: ship }
+      amount: { type: integer, default: 1, min: 0 }
+      armor: { type: integer, optional: true, min: 0 }
+    results: [damaged, resisted, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.inventory, x.item == params.ship)'
+      - id: refused
+        kind: outcome
+        when: 'size(flags.copy) == 0'
+        result: "'refused'"
+      - id: armor
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              id: 'flags.copy[0].id'
+              hull: "itemField(params.ship, 'hull', 0)"
+              structure: "itemField(params.ship, 'structure', 1)"
+              armor: "itemField(params.ship, 'armor', 0)"
+              small: "itemField(params.ship, 'tons', 100) < 100"
+              crew0: 'flags.copy[0].state.crew'
+              plant0: 'flags.copy[0].state.powerPlant'
+              after: >-
+                max(0, params.amount - (has(params.armor) ? params.armor
+                  : max(0, itemField(params.ship, 'armor', 0) - flags.copy[0].state.armorDamage)))
+      - id: table
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              base: >-
+                flags.after <= 0 ? [] : [[1], [1, 1], [2], [1, 1, 1], [1, 1, 2], [2, 2], [3], [3, 1],
+                [3, 2], [3, 2, 1], [3, 3]][min(11, ceil(flags.after / 4)) - 1]
+              singles: 'flags.after > 44 ? floor((flags.after - 44) / 3) : 0'
+              doubles: 'flags.after > 44 ? floor((flags.after - 44) / 6) : 0'
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags: { hitGroups: size(flags.base) + flags.singles + flags.doubles }
+      - id: hits
+        kind: group
+        repeat: { max: flags.hitGroups, while: 'true' }
+        steps:
+          - id: location
+            kind: roll
+            tags: [damage]
+            parts: [{ dice: 2d6 }]
+          - id: where
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  n: >-
+                    size(steps.hits) < size(flags.base) ? flags.base[size(steps.hits)] :
+                    size(steps.hits) < size(flags.base) + flags.singles ? 1 : 2
+                  loc: steps.location.total
+                  s: 'filterList(character.inventory, x.id == flags.id)[0].state'
+          - id: column
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  hullLeft: 'max(0, flags.hull - flags.s.hullDamage)'
+                  armorLeft: 'max(0, flags.armor - flags.s.armorDamage)'
+                  sys: >-
+                    (flags.small
+                      ? ['hull', 'powerPlant', 'hold', 'fuel', 'hull', 'armor', 'hull', 'turret',
+                        'mDrive', 'crew', 'bridge']
+                      : flags.hull - flags.s.hullDamage > 0
+                        ? ['hull', 'sensors', 'mDrive', 'turret', 'hull', 'armor', 'hull', 'fuel',
+                          'mDrive', 'sensors', 'hull']
+                        : ['structure', 'powerPlant', 'jDrive', 'bay', 'structure', 'crew',
+                          'structure', 'hold', 'jDrive', 'powerPlant', 'bridge'])[flags.loc - 2]
+          - id: countHits
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  current: "flags.sys == 'sensors' ? flags.s.sensors : flags.sys == 'mDrive' ? flags.s.mDrive : flags.sys == 'jDrive' ? flags.s.jDrive : flags.sys == 'powerPlant' ? flags.s.powerPlant : flags.sys == 'turret' ? flags.s.turret : flags.sys == 'bay' ? flags.s.bay : flags.sys == 'fuel' ? flags.s.fuel : flags.sys == 'hold' ? flags.s.hold : flags.sys == 'bridge' ? flags.s.bridge : 0"
+                  limited: "flags.sys in ['sensors', 'mDrive', 'jDrive', 'powerPlant', 'turret', 'bay', 'fuel', 'hold', 'bridge']"
+          - id: share
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  applied: >-
+                    flags.sys == 'armor' ? min(flags.n, flags.armorLeft)
+                      : flags.limited ? min(flags.n, max(0, 3 - flags.current)) : flags.n
+          - id: overflow
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  hullHits: >-
+                    (flags.sys == 'hull' ? flags.n : 0)
+                      + (flags.sys in ['armor', 'sensors', 'mDrive', 'turret'] ? flags.n - flags.applied : 0)
+                  structureHits: >-
+                    (flags.sys == 'structure' ? flags.n : 0)
+                      + (flags.sys in ['jDrive', 'powerPlant', 'bay', 'fuel', 'hold', 'bridge']
+                        ? flags.n - flags.applied : 0)
+          - id: apply
+            kind: changes
+            changes:
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: hullDamage
+                by: 'min(flags.hullHits, flags.hullLeft)'
+                when: 'min(flags.hullHits, flags.hullLeft) > 0'
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: structureDamage
+                by: 'flags.structureHits + flags.hullHits - min(flags.hullHits, flags.hullLeft)'
+                when: 'flags.structureHits + flags.hullHits - min(flags.hullHits, flags.hullLeft) > 0'
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: armorDamage
+                by: flags.applied
+                when: flags.sys == 'armor' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: crew
+                by: flags.n
+                when: flags.sys == 'crew'
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: sensors
+                by: flags.applied
+                when: flags.sys == 'sensors' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: mDrive
+                by: flags.applied
+                when: flags.sys == 'mDrive' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: jDrive
+                by: flags.applied
+                when: flags.sys == 'jDrive' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: powerPlant
+                by: flags.applied
+                when: flags.sys == 'powerPlant' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: turret
+                by: flags.applied
+                when: flags.sys == 'turret' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: bay
+                by: flags.applied
+                when: flags.sys == 'bay' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: fuel
+                by: flags.applied
+                when: flags.sys == 'fuel' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: hold
+                by: flags.applied
+                when: flags.sys == 'hold' && flags.applied > 0
+              - type: adjustState
+                entry: { formula: flags.id }
+                key: bridge
+                by: flags.applied
+                when: flags.sys == 'bridge' && flags.applied > 0
+      - id: after
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags:
+              now: 'filterList(character.inventory, x.id == flags.id)[0].state'
+      - id: result
+        kind: outcome
+        result: "flags.after > 0 ? 'damaged' : 'resisted'"
+        data:
+          taken: flags.after
+          hits: sumList(flags.base, x) + flags.singles + 2 * flags.doubles
+          crewHits: flags.now.crew - flags.crew0
+          radiationHits: 'flags.plant0 < 2 && flags.now.powerPlant >= 2 ? 1 : 0'
+          destroyed: flags.now.structureDamage >= flags.structure
+
   # Damage (Damage, Armor): the damage less armor (laser armor against a laser; an Effect of 6+
   # always deals at least 1). It goes to Endurance first, then to Strength or Dexterity (the
   # player's choice), then to the other. (Once wounded, the SRD lets the player spread later

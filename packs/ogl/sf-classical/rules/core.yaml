@@ -330,6 +330,40 @@ contentTypes:
       weapon: { type: integer, default: 0, min: 0 }
       cockpit: { type: integer, default: 0, min: 0 }
 
+  # A spacecraft (Common Vessels): a vessel, or a small craft under 100 tons. Its tons, Hull,
+  # Structure and armor (space combat scale), jump and thrust (G), fuel and cargo (tons),
+  # hardpoints, crew, cost and TL. It is carried (the owner's, or the crew's), and its damage is
+  # noted on its copy (`ship-damage`): Hull, Structure and armor lost, and the hits by system.
+  ship:
+    carried: true
+    fields:
+      tons: { type: integer, default: 100 }
+      hull: { type: integer, default: 0 }
+      structure: { type: integer, default: 1 }
+      armor: { type: integer, default: 0 }
+      jump: { type: integer, default: 0 }
+      thrust: { type: integer, default: 0 }
+      fuel: { type: decimal }
+      cargo: { type: decimal }
+      hardpoints: { type: integer, default: 0 }
+      crew: { type: integer, default: 1 }
+      cost: { type: integer }
+      technologyLevel: { type: integer }
+    state:
+      hullDamage: { type: integer, default: 0, min: 0 }
+      structureDamage: { type: integer, default: 0, min: 0 }
+      armorDamage: { type: integer, default: 0, min: 0 }
+      sensors: { type: integer, default: 0, min: 0 }
+      mDrive: { type: integer, default: 0, min: 0 }
+      jDrive: { type: integer, default: 0, min: 0 }
+      powerPlant: { type: integer, default: 0, min: 0 }
+      turret: { type: integer, default: 0, min: 0 }
+      bay: { type: integer, default: 0, min: 0 }
+      fuel: { type: integer, default: 0, min: 0 }
+      hold: { type: integer, default: 0, min: 0 }
+      bridge: { type: integer, default: 0, min: 0 }
+      crew: { type: integer, default: 0, min: 0 }
+
   # An alien trait (Alien Species Trait Descriptions), with the numbers the pack applies: those the
   # species sums (natural armor, initiative, a skill at 0, psionics), a DM to some skills' checks
   # (Natural Pilot), to swimming checks (Natural Swimmer), to a natural weapon's damage (Natural

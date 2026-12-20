@@ -1,0 +1,15 @@
+id: ships.launch
+type: ship
+fields:
+  tons: 20
+  hull: 0
+  structure: 1
+  armor: 0
+  jump: 0
+  thrust: 1
+  fuel: 0.4
+  cargo: 10.9
+  hardpoints: 1
+  crew: 1
+  cost: 4797000
+  technologyLevel: 9

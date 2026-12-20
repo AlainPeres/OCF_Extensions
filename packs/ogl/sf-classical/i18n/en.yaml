@@ -826,3 +826,26 @@ actions.vehicle-damage.params.armor.name: Armor (instead of its own)
 actions.vehicle-damage.results.damaged.name: Damaged
 actions.vehicle-damage.results.resisted.name: Resisted
 actions.vehicle-damage.results.refused.name: Refused
+types.ship.name: Spacecraft
+types.ship.fields.tons.name: Tons
+types.ship.fields.hull.name: Hull
+types.ship.fields.structure.name: Structure
+types.ship.fields.armor.name: Armor
+types.ship.fields.jump.name: Jump
+types.ship.fields.thrust.name: Thrust (G)
+types.ship.fields.fuel.name: Fuel (tons)
+types.ship.fields.cargo.name: Cargo (tons)
+types.ship.fields.hardpoints.name: Hardpoints
+types.ship.fields.crew.name: Crew
+types.ship.fields.cost.name: Cost
+types.ship.fields.technologyLevel.name: TL
+actions.ship-damage.name: Ship Damage
+actions.ship-damage.description: >-
+  Damage to a spacecraft carried: its armor taken off, the hits from the Space Combat Damage
+  table, each at a 2D6 location, noted on the ship.
+actions.ship-damage.params.ship.name: Spacecraft
+actions.ship-damage.params.amount.name: Damage
+actions.ship-damage.params.armor.name: Armor (instead of its own)
+actions.ship-damage.results.damaged.name: Damaged
+actions.ship-damage.results.resisted.name: Resisted
+actions.ship-damage.results.refused.name: Refused

@@ -1,0 +1,15 @@
+id: ships.merchant-freighter
+type: ship
+fields:
+  tons: 400
+  hull: 8
+  structure: 8
+  armor: 2
+  jump: 1
+  thrust: 1
+  fuel: 48
+  cargo: 261
+  hardpoints: 4
+  crew: 3
+  cost: 59814000
+  technologyLevel: 9

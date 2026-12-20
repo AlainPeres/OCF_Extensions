@@ -1,0 +1,15 @@
+id: ships.destroyer
+type: ship
+fields:
+  tons: 800
+  hull: 16
+  structure: 16
+  armor: 11
+  jump: 2
+  thrust: 4
+  fuel: 368
+  cargo: 50.5
+  hardpoints: 8
+  crew: 23
+  cost: 422775000
+  technologyLevel: 11

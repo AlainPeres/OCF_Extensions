@@ -20,6 +20,8 @@
 //   and its integral weapon (in content/weapons, `integral`, no cost);
 // - content/vehicles (the common vehicles' pages): chassis, Hull, Structure, armor, speeds,
 //   Agility, crew, passengers, cargo, cost and TL, and the skill that drives it;
+// - content/ships (Common Vessels): the vessels and small craft, their tons, Hull, Structure,
+//   armor, jump, thrust, fuel, cargo, hardpoints, crew, cost and TL;
 // - their texts (i18n/en/srd.yaml).
 // Run it again after changing the sources; it replaces
 // those folders and that file.
@@ -900,6 +902,80 @@ for (const [file, category] of [
 }
 if (vehicles.length !== 20) report.push(`vehicles: ${vehicles.length} read, 20 expected`);
 
+// --- Spacecraft ---------------------------------------------------------------------------------
+// The common vessels and small craft (Common Vessels): each section's opening paragraph gives its
+// hull (tons, Hull, Structure), jump and thrust, fuel, hardpoints, cargo, armor, crew and cost.
+// The passengers stay in the text (the SRD words them in many ways). The text is the text.
+const ships = [];
+const NUMBER_WORDS = {
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  thirteen: 13,
+  fourteen: 14,
+  fifteen: 15,
+  sixteen: 16,
+  seventeen: 17,
+  eighteen: 18,
+  nineteen: 19,
+  twenty: 20,
+  fifty: 50,
+};
+const countWord = (w) =>
+  w.toLowerCase() in NUMBER_WORDS ? NUMBER_WORDS[w.toLowerCase()] : Number(w);
+for (const sec of read('009')
+  .split(/\n(?=##+ TL ?\d+ )/)
+  .slice(1)) {
+  const [, techLevel, name] = sec.match(/^##+ TL ?(\d+) ([^\n]+)/);
+  const id = slug(name.replace(/’/g, ''));
+  const body = sec.slice(
+    sec.indexOf('\n'),
+    sec.includes('Table:') ? sec.indexOf('Table:') : undefined,
+  );
+  const p = body.trim().split(/\n\s*\n/)[0];
+  const m = (re) => p.match(re);
+  const hull = m(/([\d,]+)-ton hull \((\d+) Hull, (\d+) Structure/);
+  if (!hull) {
+    report.push(`ship ${name}: no hull`);
+    continue;
+  }
+  const jump = m(/Jump-(\d)/);
+  const thrust = m(/(\d+)-G acceleration/);
+  const fuel = m(/Fuel tankage of ([\d.,]+) tons/);
+  const hardpoints = m(/has (no|[a-z0-9]+) hardpoints?/i);
+  const cargo = m(/Cargo capacity is ([\d.,]+) tons/);
+  const armorMatch = m(/armored with [^(.]*\((\d+) points?\)/);
+  const crew = m(/crew of ([a-z0-9]+)/i);
+  const cost = m(/costs MCr([\d.,]+)/);
+  const fields = {
+    tons: Number(hull[1].replace(/,/g, '')),
+    hull: Number(hull[2]),
+    structure: Number(hull[3]),
+    armor: armorMatch ? Number(armorMatch[1]) : 0,
+    jump: jump ? Number(jump[1]) : 0,
+    thrust: thrust ? Number(thrust[1]) : undefined,
+    fuel: fuel ? Number(fuel[1].replace(/,/g, '')) : undefined,
+    cargo: cargo ? Number(cargo[1].replace(/,/g, '')) : 0,
+    hardpoints: hardpoints ? (hardpoints[1] === 'no' ? 0 : countWord(hardpoints[1])) : 0,
+    crew: crew ? countWord(crew[1]) : undefined,
+    cost: cost ? Math.round(Number(cost[1].replace(/,/g, '')) * 1e6) : undefined,
+    technologyLevel: Number(techLevel),
+  };
+  for (const k of ['hardpoints', 'crew'])
+    if (Number.isNaN(fields[k])) report.push(`ship ${name}: ${k} unread`);
+  ships.push({ id, name, description: plain(body.trim()), fields });
+}
+if (ships.length !== 24) report.push(`ships: ${ships.length} read, 24 expected`);
+
 // --- Write --------------------------------------------------------------------------------------
 const clean = (o) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));
@@ -929,6 +1005,7 @@ for (const dir of [
   'gear',
   'robots',
   'vehicles',
+  'ships',
   'assignments',
 ]) {
   rmSync(`${PACK}/content/${dir}`, { recursive: true, force: true });
@@ -984,6 +1061,11 @@ for (const w of weapons) {
   write('weapons', w.id, 'weapon', clean(w.fields));
   text(`weapons.${w.id}.name`, w.name);
   text(`weapons.${w.id}.description`, w.description);
+}
+for (const sh of ships) {
+  write('ships', sh.id, 'ship', clean(sh.fields));
+  text(`ships.${sh.id}.name`, sh.name);
+  text(`ships.${sh.id}.description`, sh.description);
 }
 for (const v of vehicles) {
   write('vehicles', v.id, 'vehicle', clean(v.fields));

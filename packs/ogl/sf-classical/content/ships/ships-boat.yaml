@@ -1,0 +1,15 @@
+id: ships.ships-boat
+type: ship
+fields:
+  tons: 30
+  hull: 0
+  structure: 1
+  armor: 0
+  jump: 0
+  thrust: 6
+  fuel: 1.2
+  cargo: 16.7
+  hardpoints: 1
+  crew: 1
+  cost: 16677000
+  technologyLevel: 9

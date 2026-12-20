@@ -1,0 +1,15 @@
+id: ships.raider
+type: ship
+fields:
+  tons: 600
+  hull: 6
+  structure: 6
+  armor: 8
+  jump: 1
+  thrust: 4
+  fuel: 108
+  cargo: 125
+  hardpoints: 3
+  crew: 24
+  cost: 310851000
+  technologyLevel: 9

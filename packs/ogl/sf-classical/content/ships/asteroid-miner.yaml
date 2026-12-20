@@ -1,0 +1,15 @@
+id: ships.asteroid-miner
+type: ship
+fields:
+  tons: 200
+  hull: 4
+  structure: 4
+  armor: 2
+  jump: 1
+  thrust: 1
+  fuel: 44
+  cargo: 84
+  hardpoints: 2
+  crew: 3
+  cost: 33219000
+  technologyLevel: 9

@@ -1,0 +1,15 @@
+id: ships.yacht
+type: ship
+fields:
+  tons: 100
+  hull: 2
+  structure: 2
+  armor: 2
+  jump: 2
+  thrust: 2
+  fuel: 24
+  cargo: 12
+  hardpoints: 1
+  crew: 3
+  cost: 26388000
+  technologyLevel: 9

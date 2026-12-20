@@ -1,0 +1,15 @@
+id: ships.heavy-cruiser
+type: ship
+fields:
+  tons: 2000
+  hull: 40
+  structure: 40
+  armor: 11
+  jump: 2
+  thrust: 2
+  fuel: 452
+  cargo: 152.5
+  hardpoints: 20
+  crew: 79
+  cost: 1146915000
+  technologyLevel: 11

@@ -1,0 +1,15 @@
+id: ships.cutter
+type: ship
+fields:
+  tons: 50
+  hull: 1
+  structure: 1
+  armor: 0
+  jump: 0
+  thrust: 4
+  fuel: 1.3
+  cargo: 1.3
+  hardpoints: 1
+  crew: 1
+  cost: 24305000
+  technologyLevel: 9

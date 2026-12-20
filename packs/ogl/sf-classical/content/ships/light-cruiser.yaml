@@ -1,0 +1,15 @@
+id: ships.light-cruiser
+type: ship
+fields:
+  tons: 1000
+  hull: 20
+  structure: 20
+  armor: 11
+  jump: 2
+  thrust: 3
+  fuel: 344
+  cargo: 53
+  hardpoints: 10
+  crew: 43
+  cost: 597870000
+  technologyLevel: 11

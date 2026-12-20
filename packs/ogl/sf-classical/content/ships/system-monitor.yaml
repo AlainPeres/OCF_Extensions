@@ -1,0 +1,15 @@
+id: ships.system-monitor
+type: ship
+fields:
+  tons: 1000
+  hull: 20
+  structure: 20
+  armor: 9
+  jump: 0
+  thrust: 6
+  fuel: 88
+  cargo: 123.5
+  hardpoints: 10
+  crew: 45
+  cost: 610461000
+  technologyLevel: 9

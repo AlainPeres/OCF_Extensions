@@ -1,0 +1,15 @@
+id: ships.pinnace
+type: ship
+fields:
+  tons: 40
+  hull: 0
+  structure: 1
+  armor: 0
+  jump: 0
+  thrust: 5
+  fuel: 1.5
+  cargo: 25
+  hardpoints: 1
+  crew: 1
+  cost: 18567000
+  technologyLevel: 9

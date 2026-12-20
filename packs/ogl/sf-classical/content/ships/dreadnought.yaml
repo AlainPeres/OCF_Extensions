@@ -1,0 +1,15 @@
+id: ships.dreadnought
+type: ship
+fields:
+  tons: 5000
+  hull: 100
+  structure: 100
+  armor: 14
+  jump: 2
+  thrust: 2
+  fuel: 1096
+  cargo: 412
+  hardpoints: 50
+  crew: 223
+  cost: 2768145000
+  technologyLevel: 14

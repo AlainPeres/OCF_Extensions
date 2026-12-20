@@ -1,0 +1,15 @@
+id: ships.survey-vessel
+type: ship
+fields:
+  tons: 300
+  hull: 6
+  structure: 6
+  armor: 2
+  jump: 1
+  thrust: 2
+  fuel: 72
+  cargo: 39
+  hardpoints: 3
+  crew: 14
+  cost: 120969000
+  technologyLevel: 11

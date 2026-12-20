@@ -1,0 +1,15 @@
+id: ships.system-defense-boat
+type: ship
+fields:
+  tons: 400
+  hull: 8
+  structure: 8
+  armor: 8
+  jump: 0
+  thrust: 6
+  fuel: 48
+  cargo: 109
+  hardpoints: 4
+  crew: 18
+  cost: 171574000
+  technologyLevel: 9
