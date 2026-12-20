@@ -975,3 +975,59 @@ actions.collision.params.vehicle.name: Vehicle (damaged too)
 actions.collision.params.speed.name: Speed (kph)
 actions.collision.params.secured.name: Passengers secured
 actions.collision.results.collided.name: Collided
+actions.fire-sand.name: Fire Sand
+actions.fire-sand.description: >-
+  A gunner's reaction: a Turret Weapons check; a success takes 1D6 off an incoming beam's damage,
+  or deals 8D6 to each boarder.
+actions.fire-sand.params.target.name: Against
+actions.fire-sand.params.target.values.beam.name: An incoming beam
+actions.fire-sand.params.target.values.boarders.name: A boarding party
+actions.fire-sand.params.bonus.name: Bonus
+actions.fire-sand.results.blocked.name: Sand on target
+actions.fire-sand.results.failure.name: Failure
+actions.point-defense.name: Point Defense
+actions.point-defense.description: >-
+  A gunner's reaction with a turret laser: a Turret Weapons check destroys an incoming missile or
+  hits a boarder; each further shot is at a cumulative -1.
+actions.point-defense.params.weapon.name: Turret laser
+actions.point-defense.params.target.name: Target
+actions.point-defense.params.target.values.missile.name: An incoming missile
+actions.point-defense.params.target.values.boarder.name: A boarder
+actions.point-defense.params.shot.name: Shot
+actions.point-defense.params.bonus.name: Bonus
+actions.point-defense.results.destroyed.name: Missile destroyed
+actions.point-defense.results.hit.name: Boarder hit
+actions.point-defense.results.missed.name: Missed
+actions.point-defense.results.refused.name: Not a turret laser
+actions.trigger-screens.name: Trigger Screens
+actions.trigger-screens.description: >-
+  A reaction with Screens: a matching screen takes 2D6 + the Screens level off the attack's
+  damage.
+actions.trigger-screens.params.screen.name: Screen
+actions.trigger-screens.params.screen.values.nuclear-damper.name: Nuclear damper
+actions.trigger-screens.params.screen.values.meson-screen.name: Meson screen
+actions.trigger-screens.params.attack.name: Attack
+actions.trigger-screens.params.attack.values.nuclear-missile.name: Nuclear missile
+actions.trigger-screens.params.attack.values.fusion-gun.name: Fusion gun
+actions.trigger-screens.params.attack.values.meson-gun.name: Meson gun
+actions.trigger-screens.params.attack.values.other.name: Other
+actions.trigger-screens.params.damage.name: Incoming damage
+actions.trigger-screens.params.screens.name: Active screens
+actions.trigger-screens.results.reduced.name: Damage reduced
+actions.trigger-screens.results.ineffective.name: Screen does not apply
+actions.trigger-screens.results.refused.name: No Screens skill
+actions.boarding-round.name: Boarding Action
+actions.boarding-round.description: >-
+  A round of an abstract boarding action: opposed Intelligence-based Tactics checks of the two
+  sides' commanders.
+actions.boarding-round.params.side.name: Side
+actions.boarding-round.params.side.values.attacker.name: Attacker
+actions.boarding-round.params.side.values.defender.name: Defender
+actions.boarding-round.params.opponent.name: Opponent's total
+actions.boarding-round.params.opponentInt.name: Opponent's Intelligence
+actions.boarding-round.params.bonus.name: Bonus
+actions.boarding-round.results.attacker-success.name: Attacker wins
+actions.boarding-round.results.attacker-exceptional.name: Ship boarded
+actions.boarding-round.results.defender-success.name: Defender wins
+actions.boarding-round.results.defender-exceptional.name: Boarders driven back
+actions.boarding-round.results.tie.name: Tie, reroll

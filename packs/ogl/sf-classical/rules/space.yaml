@@ -1,6 +1,6 @@
 # Space combat (Space Combat) for the Classical SF SRD, from a crew member's seat: a gunner's
-# attack with a ship weapon, a missile's impact, a ship's initiative, the Crew Damage table and a
-# repair in battle. The damage to a ship is `ship-damage` (combat.yaml). Range, positions and
+# attack with a ship weapon, a missile's impact, a ship's initiative, the Crew Damage table, a
+# repair in battle, the reactions (sand, point defense, screens) and abstract boarding. The damage to a ship is `ship-damage` (combat.yaml). Range, positions and
 # the pilot's and sensor operator's actions are skill checks; their DMs go to the attack.
 
 actions:
@@ -317,3 +317,212 @@ actions:
           total: steps.roll.total
           effect: steps.roll.total - 8
           repaired: flags.repaired
+
+  # Firing sand (Fire Sand), a gunner's reaction: a Turret Weapons check (Dex). A success takes 1D6
+  # off the damage of the incoming beam (one reaction per attack; each beam is resolved
+  # separately, so one call per beam), or deals 8D6 to each target of a boarding party. Each
+  # firing costs a canister of sand, the gunner's to count.
+  - id: fire-sand
+    tags: [combat]
+    params:
+      target: { type: enum, values: [beam, boarders], default: beam }
+      bonus: { type: integer, default: 0 }
+    results: [blocked, failure]
+    steps:
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                countCopies(copy.item == @skills.turret-weapons) > 0
+                  ? maxCopies(copy.state.level, copy.item == @skills.turret-weapons)
+                  : countCopies(copy.type == 'skill' && @skills.gunnery in itemField(copy.item, 'groups', [])) > 0
+                    ? 0 : skill.untrainedDm
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - value: characteristics.dex.dm
+          - value: flags.level
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: amount
+        kind: roll
+        when: "steps.roll.band == 'success'"
+        tags: [damage]
+        parts:
+          - dice: "params.target == 'beam' ? 1d6 : 8d6"
+      - id: result
+        kind: outcome
+        result: "steps.roll.band == 'success' ? 'blocked' : 'failure'"
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          reduction: "has(steps.amount) && params.target == 'beam' ? steps.amount.total : 0"
+          damage: "has(steps.amount) && params.target == 'boarders' ? steps.amount.total : 0"
+
+  # Point defense (Point Defense), a gunner's reaction with a turret laser: a Turret Weapons check
+  # (Dex) against an incoming missile; a success destroys it. The gunner may keep firing until a
+  # miss, each shot at a cumulative -1 (`shot`: 1 for the first). Against an incoming boarder, a hit
+  # deals the laser's personal-scale damage (Scaling Damage).
+  - id: point-defense
+    tags: [combat]
+    params:
+      weapon: { type: id, of: shipWeapon }
+      target: { type: enum, values: [missile, boarder], default: missile }
+      shot: { type: integer, default: 1, min: 1 }
+      bonus: { type: integer, default: 0 }
+    results: [destroyed, hit, missed, refused]
+    steps:
+      - id: refused
+        kind: outcome
+        when: 'params.weapon != @ship-weapons.pulse-laser && params.weapon != @ship-weapons.beam-laser'
+        result: "'refused'"
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                countCopies(copy.item == @skills.turret-weapons) > 0
+                  ? maxCopies(copy.state.level, copy.item == @skills.turret-weapons)
+                  : countCopies(copy.type == 'skill' && @skills.gunnery in itemField(copy.item, 'groups', [])) > 0
+                    ? 0 : skill.untrainedDm
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [attack]
+        parts:
+          - dice: 2d6
+          - value: characteristics.dex.dm
+          - value: flags.level
+          - value: 1 - params.shot
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: damage
+        kind: roll
+        when: "steps.roll.band == 'success' && params.target == 'boarder'"
+        tags: [damage]
+        parts:
+          - dice: "itemField(params.weapon, 'personalDamage', 1d6)"
+      - id: result
+        kind: outcome
+        result: >-
+          steps.roll.band != 'success' ? 'missed' : params.target == 'missile' ? 'destroyed' : 'hit'
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          nextShot: "steps.roll.band == 'success' ? params.shot + 1 : 0"
+          damage: >-
+            has(steps.damage) ? steps.damage.total * itemField(params.weapon, 'personalMultiplier', 1) : 0
+
+  # Triggering screens (Trigger Screens), a reaction of the commander or a gunner with Screens at
+  # level 0 or more: the screen must match the attack (a nuclear damper against a nuclear missile
+  # or a fusion gun, a meson screen against a meson gun). It takes 2D6 + the Screens level off the
+  # damage; a nuclear damper also removes a nuclear missile's radiation hit, and a meson gun's
+  # radiation hits suffer a DM of -2 per active meson screen (Screens).
+  - id: trigger-screens
+    tags: [combat]
+    params:
+      screen: { type: enum, values: [nuclear-damper, meson-screen], default: nuclear-damper }
+      attack:
+        type: enum
+        values: [nuclear-missile, fusion-gun, meson-gun, other]
+        default: nuclear-missile
+      damage: { type: integer, default: 0, min: 0 }
+      screens: { type: integer, default: 1, min: 1 }
+    results: [reduced, ineffective, refused]
+    steps:
+      - id: refused
+        kind: outcome
+        when: 'countCopies(copy.item == @skills.screens) == 0'
+        result: "'refused'"
+      - id: ineffective
+        kind: outcome
+        when: >-
+          params.screen == 'nuclear-damper' ? params.attack != 'nuclear-missile' && params.attack != 'fusion-gun'
+            : params.attack != 'meson-gun'
+        result: "'ineffective'"
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: 'maxCopies(copy.state.level, copy.item == @skills.screens)'
+      - id: result
+        kind: outcome
+        result: "'reduced'"
+        data:
+          reduction: steps.roll.total
+          damage: max(0, params.damage - steps.roll.total)
+          removesRadiation: "params.screen == 'nuclear-damper' && params.attack == 'nuclear-missile'"
+          radiationDm: "params.screen == 'meson-screen' ? -2 * params.screens : 0"
+
+  # A round of an abstract boarding action (Abstract Boarding Rules): opposed Intelligence-based
+  # Tactics checks of the two Chief Security Officers (or Captains). This side rolls; the other's
+  # total and Intelligence are given. The higher Effect wins, a tie to the higher Intelligence,
+  # else a reroll. The winner's Effect gives the degree: 6+, exceptional (Abstract Boarding
+  # Resolution). A success: the boarded ship takes a single internal hit and the winner a DM+2 on
+  # the next round (`bonus`), the defender loses its reactions if the attacker won. The attacker's
+  # exceptional success: the ship is boarded (a turn to take control) and takes 2D6 internal
+  # damage; the defender's: the attackers are driven back.
+  - id: boarding-round
+    tags: [combat]
+    params:
+      side: { type: enum, values: [attacker, defender], default: attacker }
+      opponent: { type: integer, default: 8 }
+      opponentInt: { type: integer, default: 7, min: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [attacker-success, attacker-exceptional, defender-success, defender-exceptional, tie]
+    steps:
+      - id: roll
+        kind: roll
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - value: characteristics.int.dm
+          - value: >-
+              countCopies(copy.item == @skills.tactics) > 0
+                ? maxCopies(copy.state.level, copy.item == @skills.tactics) : skill.untrainedDm
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: who
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              mine: >-
+                steps.roll.total > params.opponent
+                  || (steps.roll.total == params.opponent && characteristics.int.score > params.opponentInt)
+              theirs: >-
+                steps.roll.total < params.opponent
+                  || (steps.roll.total == params.opponent && characteristics.int.score < params.opponentInt)
+      - id: degree
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              winner: >-
+                flags.mine ? params.side : flags.theirs
+                  ? (params.side == 'attacker' ? 'defender' : 'attacker') : ''
+              exceptional: 'max(steps.roll.total, params.opponent) - 8 >= 6'
+      - id: internal
+        kind: roll
+        when: "flags.winner == 'attacker' && flags.exceptional"
+        tags: [damage]
+        parts:
+          - dice: 2d6
+      - id: result
+        kind: outcome
+        result: >-
+          flags.winner == '' ? 'tie' : flags.winner + (flags.exceptional ? '-exceptional' : '-success')
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          won: flags.mine
+          nextDm: 'flags.mine && !flags.exceptional ? 2 : 0'
+          internalHits: "flags.winner != '' && !flags.exceptional ? 1 : 0"
+          internalDamage: 'has(steps.internal) ? steps.internal.total : 0'
+          defenderLosesReactions: "flags.winner == 'attacker' && !flags.exceptional"
