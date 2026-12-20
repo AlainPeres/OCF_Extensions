@@ -43,7 +43,8 @@ the license and its section 15).
   computers and software, drugs, explosives, devices, survival equipment, tools, ammunition,
   weapon accessories) with their numbers, carried in the inventory; 7 robots and drones, made by
   the Robot start as their own sheet (Hull, Structure, damage by location as a vehicle) or
-  carried.
+  carried; 20 vehicles (chassis, Hull, Structure, armor, speeds, Agility, crew, cargo, cost, the
+  skill that drives it), carried, their damage noted on the vehicle.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -57,4 +58,5 @@ rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
 referee calls for), the species' maturity and aging ages; the robots' options and the effects of
-a system's hits; vehicles, spacecraft, trade, worlds and encounters.
+a system's hits; vehicle combat, vehicle design and weapons; spacecraft, trade, worlds and
+encounters.

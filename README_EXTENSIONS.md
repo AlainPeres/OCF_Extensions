@@ -3243,8 +3243,12 @@ after changing the sources.
 - 7 robots and drones (`robot`: the autodoc, cargo robot, combat drone, personal drone, probe
   drone, repair robot and servitor; a drone has no Int, Edu or Soc), each with its
   characteristics, Hull, Structure, armor, size, programs (software gear), integral weapon, cost
-  and TL; their 4 integral weapons (`integral: true`, no cost: never bought nor a benefit). The
-  vehicles are left out.
+  and TL; their 4 integral weapons (`integral: true`, no cost: never bought nor a benefit);
+- 20 vehicles (`vehicle`, from the common aircraft, grav, ground, watercraft and uncommon
+  vehicles' pages): an open or closed chassis, tons, Hull, Structure, armor (a large ship's
+  personal-combat scale), top and cruising speeds in kph, Agility DM, crew, passengers (counted
+  by hand), cargo in the SRD's unit, cost and TL, and the skill that drives it (the pack's pick by
+  propulsion; the stagecoach, drawn by beasts: Riding). Their text is the SRD's paragraph.
 
 ### Rules (`rules/`)
 
@@ -3290,6 +3294,11 @@ after changing the sources.
   location: Hull (2, 6, 8; Structure once the Hull is gone), armor (7), power plant (3), sensors
   (4, 11), weapon or limb (5, 9), drive (10), computer (12). Destroyed at Structure 0, exploded
   below it. A character can also carry one, in the inventory;
+- vehicles: carried, the owner's; `vehicle-damage` notes the damage on the vehicle's copy: its
+  armor (less the armor hits) taken off, the Vehicle Damage table's hits, each at a 2D6 location
+  (Hull 2, 6, 8, 12; sensors 3, 11; drive 4, 10; weapon 5, 9; armor 7). Once the Hull is gone, a
+  Hull hit is the same row's internal hit (Structure, or the cockpit on 12: the pilot takes the
+  damage, in the result). Destroyed at Structure 0, exploded below it;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3347,15 +3356,18 @@ and saves to `extensions/`.
   the identity, the homeworld's UWP, law and trade codes, the connections, any other action the
   pack offers as a form, and the last result with its rolls and what it changed. A robot shows its
   model, its Hull and Structure left, its armor and the hits by location, and takes damage as a
-  vehicle; Destroyed or Exploded as badges. Robots can be added to the inventory; the integral
-  weapons can't.
+  vehicle; Destroyed or Exploded as badges. Robots and vehicles can be added to the inventory;
+  the integral weapons can't. A vehicle carried shows its Hull, Structure and armor left and its
+  hits, and takes damage from its row.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
 damage stopped by the armor, the drug worn off and slept off), the switch from one mode to
 the other, and a homeworld set to an asteroid (C000744-C, As Ht Na Va) whose skills the first
 background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, Structure 2, armor
-8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5.
+8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5. A
+G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
+its Hull gone, then exploded.
 
 ### Not yet modelled
 
@@ -3365,7 +3377,9 @@ Interface an Expert program needs); the alien traits that only describe (an envi
 reaction, a check the referee calls for: Caste's halved social DMs, Engineered's medical DM, Fast
 Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak's racial maximum,
 speeds) and the species' maturity and aging ages; the robots' traits and options, and the
-effects of a system's hits (in their text); vehicles, spacecraft, trade, worlds and encounters.
+effects of a system's hits (in their text), and a vehicle's further system hits (a third
+sensors hit stays a sensors hit); vehicle combat (speeds, evasive action, ramming, collisions),
+the Vehicle Design System and vehicle weapons; spacecraft, trade, worlds and encounters.
 
 ## The universal tools
 
