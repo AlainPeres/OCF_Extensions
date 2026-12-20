@@ -3238,9 +3238,13 @@ after changing the sources.
 - 131 pieces of gear (`category`, cost, weight, TL): communicators, computers by TL (their Model
   as `rating`), the terminal and two options, software a rating each (Security/2), drugs,
   explosives (damage, a multiplier, radius), personal devices, sensory aids, shelters, survival
-  equipment, tools, ammunition (its weapon, rounds) and weapon accessories. The robots (stat
-  blocks) and the vehicles are left out. Weapons, armor and gear are carried (in the
-  inventory, gear with its quantity); weapons and armor are equipped.
+  equipment, tools, ammunition (its weapon, rounds) and weapon accessories. Weapons, armor and
+  gear are carried (in the inventory, gear with its quantity); weapons and armor are equipped;
+- 7 robots and drones (`robot`: the autodoc, cargo robot, combat drone, personal drone, probe
+  drone, repair robot and servitor; a drone has no Int, Edu or Soc), each with its
+  characteristics, Hull, Structure, armor, size, programs (software gear), integral weapon, cost
+  and TL; their 4 integral weapons (`integral: true`, no cost: never bought nor a benefit). The
+  vehicles are left out.
 
 ### Rules (`rules/`)
 
@@ -3278,6 +3282,14 @@ after changing the sources.
   Cold-Blooded's −2 with `extremeCold`; Amphibious halves the Dexterity (rounded down) unless
   `state.inWater`; `great-leap` (Great Leaper only) is an Athletics check (Dex), a success
   jumping four squares plus the Effect;
+- robots and drones: a robot is its own sheet, made by the `robot` start (`create-robot`: a model,
+  and for the combat drone a gun among the ranged weapons; its characteristics, End 7 for a DM of
+  0, Hull, Structure and armor set, its weapon equipped and its programs carried). It takes damage
+  as a vehicle (`robot-damage`): the armor taken off, the Vehicle Damage table's hits (single,
+  double, triple; past 33 points, a single hit per 3 more and a double per 6), each at a 2D6
+  location: Hull (2, 6, 8; Structure once the Hull is gone), armor (7), power plant (3), sensors
+  (4, 11), weapon or limb (5, 9), drive (10), computer (12). Destroyed at Structure 0, exploded
+  below it. A character can also carry one, in the inventory;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3322,7 +3334,8 @@ and saves to `extensions/`.
   debt, the equipment and the history (mishaps, injuries, crises in words). The identity (name,
   gender, homeworld's name), the homeworld (its UWP, law and trade codes, and its profile as
   inputs, for "The profile on the sheet"), the connections (each list's entries, one added by its
-  field or removed by its ×) and the YAML.
+  field or removed by its ×) and the YAML. A robot (the Robot start) shows its model, Hull and
+  Structure.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
   in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
   difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
@@ -3332,13 +3345,17 @@ and saves to `extensions/`.
   removed; a weapon, armor or piece of gear added, bought from the cash or not. Psionics once the
   Psi is tested: a talent used, learned, the Psi recovered. The careers, the cash, debt and age,
   the identity, the homeworld's UWP, law and trade codes, the connections, any other action the
-  pack offers as a form, and the last result with its rolls and what it changed.
+  pack offers as a form, and the last result with its rolls and what it changed. A robot shows its
+  model, its Hull and Structure left, its armor and the hits by location, and takes damage as a
+  vehicle; Destroyed or Exploded as badges. Robots can be added to the inventory; the integral
+  weapons can't.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
 damage stopped by the armor, the drug worn off and slept off), the switch from one mode to
 the other, and a homeworld set to an asteroid (C000744-C, As Ht Na Va) whose skills the first
-background pick offers.
+background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, Structure 2, armor
+8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5.
 
 ### Not yet modelled
 
@@ -3347,8 +3364,8 @@ sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, 
 Interface an Expert program needs); the alien traits that only describe (an environment, a
 reaction, a check the referee calls for: Caste's halved social DMs, Engineered's medical DM, Fast
 Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak's racial maximum,
-speeds) and the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and
-encounters.
+speeds) and the species' maturity and aging ages; the robots' traits and options, and the
+effects of a system's hits (in their text); vehicles, spacecraft, trade, worlds and encounters.
 
 ## The universal tools
 

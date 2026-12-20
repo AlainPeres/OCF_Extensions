@@ -41,7 +41,9 @@ the license and its section 15).
   anti-psionic, Natural Pilot, Natural Swimmer, Natural Weapon, Cold-Blooded, Amphibious and Great
   Leaper applied); 39 weapons, 9 armors and 131 pieces of gear (communicators,
   computers and software, drugs, explosives, devices, survival equipment, tools, ammunition,
-  weapon accessories) with their numbers, carried in the inventory.
+  weapon accessories) with their numbers, carried in the inventory; 7 robots and drones, made by
+  the Robot start as their own sheet (Hull, Structure, damage by location as a vehicle) or
+  carried.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -54,4 +56,5 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; robots and drones; vehicles, spacecraft, trade, worlds and encounters.
+referee calls for), the species' maturity and aging ages; the robots' options and the effects of
+a system's hits; vehicles, spacecraft, trade, worlds and encounters.
