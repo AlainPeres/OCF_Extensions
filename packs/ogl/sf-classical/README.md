@@ -44,7 +44,9 @@ the license and its section 15).
   weapon accessories) with their numbers, carried in the inventory; 7 robots and drones, made by
   the Robot start as their own sheet (Hull, Structure, damage by location as a vehicle) or
   carried; 20 vehicles (chassis, Hull, Structure, armor, speeds, Agility, crew, cargo, cost, the
-  skill that drives it), carried, their damage noted on the vehicle.
+  skill that drives it), carried, their damage noted on the vehicle; 24 spacecraft (vessels and
+  small craft: tons, Hull, Structure, armor, jump, thrust, fuel, cargo, hardpoints, crew, cost),
+  carried, their space combat damage noted on the ship.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -58,5 +60,6 @@ rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
 referee calls for), the species' maturity and aging ages; the robots' options and the effects of
-a system's hits; vehicle combat, vehicle design and weapons; spacecraft, trade, worlds and
+a system's hits; vehicle combat, vehicle design and weapons; space combat besides damage, ship
+design; trade, worlds and
 encounters.

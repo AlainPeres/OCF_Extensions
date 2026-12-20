@@ -3248,7 +3248,10 @@ after changing the sources.
   vehicles' pages): an open or closed chassis, tons, Hull, Structure, armor (a large ship's
   personal-combat scale), top and cruising speeds in kph, Agility DM, crew, passengers (counted
   by hand), cargo in the SRD's unit, cost and TL, and the skill that drives it (the pack's pick by
-  propulsion; the stagecoach, drawn by beasts: Riding). Their text is the SRD's paragraph.
+  propulsion; the stagecoach, drawn by beasts: Riding). Their text is the SRD's paragraph;
+- 24 spacecraft (`ship`, Common Vessels): 18 vessels and 6 small craft, each with its tons, Hull,
+  Structure, armor, jump, thrust, fuel and cargo in tons, hardpoints, crew, cost and TL (the
+  passengers, staterooms and weapons stay in its text, the SRD's paragraph).
 
 ### Rules (`rules/`)
 
@@ -3299,6 +3302,13 @@ after changing the sources.
   (Hull 2, 6, 8, 12; sensors 3, 11; drive 4, 10; weapon 5, 9; armor 7). Once the Hull is gone, a
   Hull hit is the same row's internal hit (Structure, or the cockpit on 12: the pilot takes the
   damage, in the result). Destroyed at Structure 0, exploded below it;
+- spacecraft: carried as well; `ship-damage` notes the damage on the ship's copy: its armor taken
+  off, the Space Combat Damage table's hits (by 4 points; past 44, a single hit per 3 more and a
+  double per 6), each at a 2D6 location. A vessel uses the External column until its Hull is
+  gone, then the Internal one; a small craft (under 100 tons) its own column. A system takes three
+  hits, later ones counting as Hull hits (sensors, M-drive, turret, armor at 0) or Structure hits
+  (J-drive, power plant, bay, fuel, hold, bridge); Hull hits past the Hull are Structure hits.
+  Destroyed at Structure 0. The crew hits and the power plant's radiation hit are in the result;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3356,9 +3366,9 @@ and saves to `extensions/`.
   the identity, the homeworld's UWP, law and trade codes, the connections, any other action the
   pack offers as a form, and the last result with its rolls and what it changed. A robot shows its
   model, its Hull and Structure left, its armor and the hits by location, and takes damage as a
-  vehicle; Destroyed or Exploded as badges. Robots and vehicles can be added to the inventory;
+  vehicle; Destroyed or Exploded as badges. Robots, vehicles and spacecraft can be added to the inventory;
   the integral weapons can't. A vehicle carried shows its Hull, Structure and armor left and its
-  hits, and takes damage from its row.
+  hits, and takes damage from its row; a spacecraft as well, with its systems' hits.
 
 Driven in a headless browser: a random and a guided start, then Teo Varga in Play (checks, a
 Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative, an attack,
@@ -3367,7 +3377,9 @@ the other, and a homeworld set to an asteroid (C000744-C, As Ht Na Va) whose ski
 background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, Structure 2, armor
 8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5. A
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
-its Hull gone, then exploded.
+its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
+three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
+radiation hit) and the crew.
 
 ### Not yet modelled
 
@@ -3379,7 +3391,9 @@ Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak
 speeds) and the species' maturity and aging ages; the robots' traits and options, and the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle combat (speeds, evasive action, ramming, collisions),
-the Vehicle Design System and vehicle weapons; spacecraft, trade, worlds and encounters.
+the Vehicle Design System and vehicle weapons; space combat besides damage (range, crew
+positions, actions, missiles, repairs), ship design, a dreadnought's two sections, the Crew
+Damage table's roll; trade, worlds and encounters.
 
 ## The universal tools
 
