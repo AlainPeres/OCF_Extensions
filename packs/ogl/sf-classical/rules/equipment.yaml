@@ -149,3 +149,108 @@ actions:
       - id: result
         kind: outcome
         result: "'rested'"
+
+  # A robot or drone's options (Robot and Drone Options), on its own sheet, chosen one at a time:
+  # armor +5 for 25% of the model's price; an integral system, a piece of gear built in for its
+  # price +50%; an integral weapon, for Cr10,000 + its price, ready (neither one already held). The
+  # price is noted on the robot (robot.price); the owner pays it. The random robot takes none.
+  - id: robot-options
+    tags: [equipment]
+    available: "robot.model != ''"
+    params:
+      random: { type: boolean, default: false }
+    results: [fitted]
+    steps:
+      - id: start
+        kind: branch
+        sheet: proposed
+        cases:
+          - when: true
+            flags: { choosing: true, model: robot.model }
+      - id: options
+        kind: group
+        repeat: { while: flags.choosing, max: 50 }
+        steps:
+          - id: kind
+            kind: choice
+            sheet: proposed
+            options:
+              - { id: armor }
+              - { id: integral-system }
+              - { id: integral-weapon }
+              - { id: done }
+            recommend: "'done'"
+          - id: system
+            kind: choice
+            sheet: proposed
+            when: "steps.kind.picked == 'integral-system'"
+            options:
+              content:
+                type: gear
+                where: "itemField(item.id, 'cost', 0) > 0 && countCopies(copy.item == item.id) == 0"
+            recommend: options[0]
+          - id: weapon
+            kind: choice
+            sheet: proposed
+            when: "steps.kind.picked == 'integral-weapon'"
+            options:
+              content:
+                type: weapon
+                where: >-
+                  itemField(item.id, 'cost', 0) > 0 && !item.integral && !item.vehicleMounted
+                    && countCopies(copy.item == item.id) == 0
+            recommend: options[0]
+          - id: held
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags: { integral: robot.integral }
+          - id: fit
+            kind: changes
+            changes:
+              - type: adjust
+                field: robot.armor
+                by: 5
+                when: "steps.kind.picked == 'armor'"
+              - type: adjust
+                field: robot.armorUpgrades
+                by: 1
+                when: "steps.kind.picked == 'armor'"
+              - type: adjust
+                field: robot.price
+                by: "round(itemField(flags.model, 'cost', 0) * 0.25)"
+                when: "steps.kind.picked == 'armor'"
+              - type: addItem
+                when: "steps.kind.picked == 'integral-system'"
+                entry: { item: steps.system.picked }
+              - type: set
+                field: robot.integral
+                value: 'flags.integral + [steps.system.picked]'
+                when: "steps.kind.picked == 'integral-system'"
+              - type: adjust
+                field: robot.price
+                by: "round(itemField(steps.system.picked, 'cost', 0) * 1.5)"
+                when: "steps.kind.picked == 'integral-system'"
+              - type: addItem
+                when: "steps.kind.picked == 'integral-weapon'"
+                entry: { item: steps.weapon.picked, equipped: true }
+              - type: set
+                field: robot.integral
+                value: 'flags.integral + [steps.weapon.picked]'
+                when: "steps.kind.picked == 'integral-weapon'"
+              - type: adjust
+                field: robot.price
+                by: "10000 + itemField(steps.weapon.picked, 'cost', 0)"
+                when: "steps.kind.picked == 'integral-weapon'"
+          - id: next
+            kind: branch
+            cases:
+              - when: true
+                flags: { choosing: "steps.kind.picked != 'done'" }
+      - id: result
+        kind: outcome
+        result: "'fitted'"
+        data:
+          armor: robot.armor
+          price: robot.price

@@ -275,6 +275,15 @@ actions:
           - type: addItem
             forEach: "itemField(steps.model.picked, 'programs', [])"
             entry: { item: x }
+          - type: set
+            field: robot.price
+            value: >-
+              itemField(steps.model.picked, 'cost', 0)
+                + (has(steps.gun) ? itemField(steps.gun.picked, 'cost', 0) : 0)
+      - id: options
+        kind: action
+        use: robot-options
+        params: { random: params.random }
       - id: finish
         kind: changes
         changes:

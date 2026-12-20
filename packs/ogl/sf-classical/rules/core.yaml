@@ -195,6 +195,11 @@ fields:
   robot.hullDamage: { type: integer, input: true, default: 0, min: 0 }
   robot.structureDamage: { type: integer, input: true, default: 0, min: 0 }
   robot.armorDamage: { type: integer, input: true, default: 0, min: 0 }
+  # Its price (the model's, a combat drone's gun added) and its options (Robot and Drone Options):
+  # armor upgrades and the items built in (robot-options).
+  robot.price: { type: integer, input: true, default: 0, min: 0 }
+  robot.armorUpgrades: { type: integer, input: true, default: 0, min: 0 }
+  robot.integral: { type: set, of: string, input: true, default: [] }
   'robot.hits.{robotSystem}': { type: integer, input: true, default: 0, min: 0 }
   robot.hullLeft: { type: integer, formula: 'max(0, robot.hull - robot.hullDamage)' }
   robot.structureLeft: { type: integer, formula: 'robot.structure - robot.structureDamage' }

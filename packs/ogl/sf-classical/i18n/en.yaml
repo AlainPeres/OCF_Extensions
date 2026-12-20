@@ -1031,3 +1031,19 @@ actions.boarding-round.results.attacker-exceptional.name: Ship boarded
 actions.boarding-round.results.defender-success.name: Defender wins
 actions.boarding-round.results.defender-exceptional.name: Boarders driven back
 actions.boarding-round.results.tie.name: Tie, reroll
+fields.robot.price.name: Price
+fields.robot.armorUpgrades.name: Armor upgrades
+fields.robot.integral.name: Integral systems and weapons
+actions.robot-options.name: Robot Options
+actions.robot-options.description: >-
+  A robot or drone's options, one at a time: armor +5 (25% of the price), an integral system (its
+  price +50%) or an integral weapon (Cr10,000 + its price).
+actions.robot-options.params.random.name: Random
+actions.robot-options.results.fitted.name: Options fitted
+actions.robot-options.steps.kind.prompt: Fit an option?
+actions.robot-options.options.armor.name: Armor +5
+actions.robot-options.options.integral-system.name: An integral system
+actions.robot-options.options.integral-weapon.name: An integral weapon
+actions.robot-options.options.done.name: Done
+actions.robot-options.steps.system.prompt: Which item to build in?
+actions.robot-options.steps.weapon.prompt: Which weapon to build in?
