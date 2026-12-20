@@ -1,7 +1,8 @@
 // What only the classical SF sheet's pages need from the server, as routes of the universal
 // tools' server (universal-lib.ts): the pack's items the pages list (skills, careers and their
 // rank titles, species, alien traits, psionic talents, weapons, armor, gear, trade goods) with their names,
-// descriptions and fields, the homeworld's law descriptors and the connection lists (/api/data). Everything else (computing the sheet, running actions,
+// descriptions and fields, the homeworld's law descriptors, the connection lists and what a
+// world's profile values mean (/api/data). Everything else (computing the sheet, running actions,
 // files) is the universal server's session calls.
 
 import { loadPack } from '../universal-lib.ts';
@@ -58,7 +59,29 @@ function sheetData() {
     id: `connections.${k}`,
     label: msg(`fields.connections.${k}.name`) ?? k,
   }));
-  return { pack: PACK, items, law, connections };
+  // What a world's profile values mean (World Size to Starport Class Services), by field and value.
+  const world = [
+    'sizeText',
+    'atmosphereText',
+    'hydrographicsText',
+    'populationText',
+    'governmentText',
+    'lawText',
+    'starportText',
+  ].map((k) => {
+    const id = `${PACK}:world.${k}`;
+    return {
+      id: `world.${k}`,
+      label: msg(`fields.world.${k}.name`) ?? k,
+      values: Object.fromEntries(
+        (R.fields[id]?.values ?? []).map((v: string) => [
+          v,
+          msg(`fields.world.${k}.values.${v}.name`) ?? v,
+        ]),
+      ),
+    };
+  });
+  return { pack: PACK, items, law, connections, world };
 }
 
 let cached: Any;

@@ -287,10 +287,16 @@
           <h3>Connections</h3>
           <div id="connections"></div>
         </section>
+        <section id="secWorld">
+          <h2>World</h2>
+          <p id="worldLine"></p>
+          <div class="row"><button id="wRoll">Roll a world</button></div>
+          <table id="worldInfo"></table>
+          <table class="inputs" id="worldInputs"></table>
+        </section>
         <section id="secTrade">
           <h2>Trade</h2>
-          <p id="worldLine"></p>
-          <table class="inputs" id="worldInputs"></table>
+          <table class="inputs" id="tradeInputs"></table>
           <div class="row" id="tradeRow"></div>
           <table id="tradeGoods"></table>
           <div class="row" id="tradeOffer"></div>
@@ -849,6 +855,56 @@
         bindConnections(v, $('connections'), sheetOf(v));
       }
 
+      // The world the character is on (Worlds): its line (name, hex, UWP, bases, trade codes, zone,
+      // population modifier, belts and gas giants, allegiance), what each value means, rolled or
+      // entered.
+      const WORLD_MORE = [
+        'world.name',
+        'world.hex',
+        'world.bases',
+        'world.zone',
+        'world.popModifier',
+        'world.belts',
+        'world.gasGiants',
+        'world.allegiance',
+      ];
+      function renderWorld(v, c) {
+        const bases = c.raw('world.bases');
+        const zone = c.raw('world.zone');
+        $('worldLine').innerHTML = [
+          c.val('world.name') ? `<b>${esc(c.val('world.name'))}</b>` : '',
+          c.val('world.hex') ? esc(c.val('world.hex')) : '',
+          homeworldLine(c, 'world'),
+          bases && bases !== 'none' ? `bases ${esc(bases.toUpperCase())}` : '',
+          zone && zone !== 'green' ? `<b>${esc(zone === 'amber' ? 'Amber' : 'Red')} Zone</b>` : '',
+          `PBG ${esc(c.val('world.popModifier'))}${esc(c.val('world.belts'))}${esc(c.val('world.gasGiants'))}`,
+          c.val('world.allegiance') ? esc(c.val('world.allegiance')) : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        $('worldInfo').innerHTML = (DATA.world ?? [])
+          .map(
+            (w) => `<tr><td>${esc(w.label)}</td><td>${esc(w.values[c.raw(w.id)] ?? '')}</td></tr>`,
+          )
+          .join('');
+        const more = WORLD_MORE.map((k) => v.inputs.find((i) => local(i.id) === k))
+          .filter(Boolean)
+          .map(
+            (i) =>
+              `<tr><td>${esc(i.label)}</td><td>${
+                i.type === 'enum'
+                  ? `<select data-hw="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
+                  : i.type === 'integer'
+                    ? `<input type="number" min="0" data-hw="${esc(i.id)}" data-num="1" value="${esc(i.value)}">`
+                    : `<input data-hw="${esc(i.id)}" value="${esc(i.value)}">`
+              }</td></tr>`,
+          )
+          .join('');
+        $('worldInputs').innerHTML = homeworldRows(v, 'world') + more;
+        bindHomeworld(v, $('worldInputs'));
+        $('wRoll').onclick = () => run('roll-world');
+      }
+
       // Speculative trade (Trade and Commerce): the world the character is on (its profile, as
       // inputs), the attempts this month and the black market, finding a supplier or a buyer, the
       // goods the supplier has (each to buy), and the offer on the table (accept or refuse). A
@@ -859,10 +915,10 @@
           'hidden',
           !!c.val('design.active') || !!c.val('shipDesign.active') || !!c.val('robot.model'),
         );
-        $('worldLine').innerHTML = `World: ${homeworldLine(c, 'world')}`;
+        $('secWorld').classList.toggle('hidden', $('secTrade').classList.contains('hidden'));
+        renderWorld(v, c);
         const extra = v.inputs.filter((i) => ['trade.attempts'].includes(local(i.id)));
-        $('worldInputs').innerHTML =
-          homeworldRows(v, 'world') +
+        $('tradeInputs').innerHTML =
           extra
             .map(
               (i) =>
@@ -870,7 +926,7 @@
             )
             .join('') +
           `<tr><td>Black market</td><td><input type="checkbox" id="tradeBm" ${c.val('trade.blackMarket') ? 'checked' : ''}></td></tr>`;
-        bindHomeworld(v, $('worldInputs'));
+        bindHomeworld(v, $('tradeInputs'));
         $('tradeBm').onchange = () =>
           call('/api/set', {
             sid: v.sid,
@@ -954,6 +1010,7 @@
         'charter',
         'ship-expenses',
         'maintenance-check',
+        'roll-world',
       ];
       function renderRules(v) {
         const list = v.actions.filter(

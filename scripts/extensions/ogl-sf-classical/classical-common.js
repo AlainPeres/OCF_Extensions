@@ -16,7 +16,7 @@ const esc = (s) =>
   );
 const local = (id) => String(id ?? '').replace(/^[^:]+:/, '');
 const qid = (id) => (String(id).includes(':') ? id : `${PACK}:${id}`);
-let DATA = { items: {}, law: {}, connections: [] };
+let DATA = { items: {}, law: {}, connections: [], world: [] };
 
 async function api(path, body) {
   const res = await fetch(
