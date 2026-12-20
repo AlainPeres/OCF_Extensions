@@ -13,10 +13,11 @@
 creation:
   - { id: guided, action: create-character }
   - { id: random, action: create-character, params: { random: true }, random: true }
+  - { id: robot, action: create-robot }
 
 constraints:
   - id: creation-species
-    check: '!character.creating || identity.species != ""'
+    check: '!character.creating || identity.species != "" || robot.model != ""'
 
 actions:
   - id: create-character
@@ -214,6 +215,73 @@ actions:
         tags: [creation.finish]
         changes:
           - { type: finishCreation }
+
+  # A robot or drone's sheet (Robots and Drones): a model, its characteristics (End 7, a DM of 0; a
+  # drone's Int, Edu and Soc 0), Hull, Structure and armor, its integral weapon (any gun for a
+  # combat drone: the owner's pick) ready, and its programs.
+  - id: create-robot
+    tags: [creation]
+    available: character.creating
+    params:
+      random: { type: boolean, default: false }
+    results: [made]
+    steps:
+      - id: model
+        kind: choice
+        tags: [creation.robot]
+        options: { content: { type: robot } }
+        random: params.random
+        recommend: options[0]
+      - id: gun
+        kind: choice
+        tags: [creation.robot]
+        when: "itemField(steps.model.picked, 'anyGun', false)"
+        options:
+          { content: { type: weapon, where: "item.weaponType == 'ranged' && !item.integral" } }
+        random: params.random
+        recommend: options[0]
+      - id: make
+        kind: changes
+        changes:
+          - { type: set, field: robot.model, value: steps.model.picked }
+          - type: set
+            field: characteristics.str.base
+            value: "itemField(steps.model.picked, 'str', 7)"
+          - type: set
+            field: characteristics.dex.base
+            value: "itemField(steps.model.picked, 'dex', 7)"
+          - { type: set, field: characteristics.end.base, value: 7 }
+          - type: set
+            field: characteristics.int.base
+            value: "itemField(steps.model.picked, 'int', 0)"
+          - type: set
+            field: characteristics.edu.base
+            value: "itemField(steps.model.picked, 'edu', 0)"
+          - type: set
+            field: characteristics.soc.base
+            value: "itemField(steps.model.picked, 'soc', 0)"
+          - { type: set, field: robot.hull, value: "itemField(steps.model.picked, 'hull', 1)" }
+          - type: set
+            field: robot.structure
+            value: "itemField(steps.model.picked, 'structure', 1)"
+          - { type: set, field: robot.armor, value: "itemField(steps.model.picked, 'armor', 0)" }
+          - type: addItem
+            when: "itemField(steps.model.picked, 'weapon', '') != ''"
+            entry:
+              { id: weapon, item: "itemField(steps.model.picked, 'weapon', '')", equipped: true }
+          - type: addItem
+            when: has(steps.gun)
+            entry: { id: gun, item: steps.gun.picked, equipped: true }
+          - type: addItem
+            forEach: "itemField(steps.model.picked, 'programs', [])"
+            entry: { item: x }
+      - id: finish
+        kind: changes
+        changes:
+          - { type: finishCreation }
+      - id: done
+        kind: outcome
+        result: "'made'"
 
   # A career (Careers): choose one (not one already left, the Drifter aside), qualify (-2 a
   # previous career; failed after a crisis) or take the Drifter or the Draft (once), basic

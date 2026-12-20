@@ -1,0 +1,12 @@
+id: robots.personal-drone
+type: robot
+fields:
+  kind: drone
+  str: 2
+  dex: 7
+  hull: 1
+  structure: 1
+  armor: 0
+  size: tiny
+  cost: 2000
+  technologyLevel: 11

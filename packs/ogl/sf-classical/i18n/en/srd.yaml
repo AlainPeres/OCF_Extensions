@@ -889,6 +889,52 @@ weapons.fgmp.description: It includes a gravity suspension system to reduce its 
   explosion. Those without radiation protection who are nearby when a FGMP is fired will suffer a
   lethal dose of radiation – each firing of an FGMP emits 2D6 x 20 rads, which will affect everyone
   within the immediate vicinity.
+weapons.robot-crushing-strength.name: Crushing Strength
+weapons.robot-crushing-strength.description: An integral weapon of robots (Cargo Robot).
+weapons.robot-tools.name: Tools
+weapons.robot-tools.description: An integral weapon of robots (Repair Robot).
+weapons.robot-surgical-tools.name: Surgical Tools
+weapons.robot-surgical-tools.description: An integral weapon of robots (Autodoc).
+weapons.robot-punch.name: Robot Punch
+weapons.robot-punch.description: An integral weapon of robots (Servitor).
+robots.cargo-robot.name: Cargo Robot
+robots.cargo-robot.description: 'These simple, heavy-duty robots are found in starport docks and on
+  board cargo ships. Cargo drones can be constructed as low as Technology Level 9 but their utility
+  is extremely limited until the invention of Intellect programs. Traits: Armor 8, Huge, Specialized
+  Model 1 computer (running Intellect/1 and Expert (appropriate skill)/1).'
+robots.repair-robot.name: Repair Robot
+robots.repair-robot.description: 'Shipboard repair robots are small crab-shaped machines that carry
+  a variety of welding and cutting tools. Specialized repair robots may run Expert Engineering
+  rather than Expert Mechanics. Traits: Integral System (mechanical toolkit), Specialized Model 1
+  computer (running Intellect/1 and Expert Mechanics/2).'
+robots.personal-drone.name: Personal Drone
+robots.personal-drone.description: 'This is a small floating globe about thirty centimeters in
+  diameter. It is equipped with holographic projectors which can display the image of a person,
+  allowing a character to have a virtual presence over a great distance. Traits: Tiny, Integral
+  System (comm, audio/visual), Integral System (grav floater), Integral System (TL 11 holographic
+  projector).'
+robots.probe-drone.name: Probe Drone
+robots.probe-drone.description: 'A probe drone is a hardened version of a personal remote, armored
+  and carrying more sensor packages. They have an operating range of five hundred kilometers, and
+  can fly at a speed of 300 kph. Traits: Armor 5, Integral System (comm, audio/visual), Integral
+  System (grav belt), Integral System (TL 11 holographic projector), Integral System (every sensor
+  available at TL 11 and below).'
+robots.autodoc.name: Autodoc
+robots.autodoc.description: 'An autodoc is a specialized, immobile medical robot, which is often
+  installed inside vehicles or spacecraft. Traits: Integral System (TL 12 medikit), Specialized
+  Model 1 computer (running Intellect/1 and Medicine/2).'
+robots.combat-drone.name: Combat Drone
+robots.combat-drone.description: 'Combat drones are little more than flying guns mated to a grav
+  floater and a computer system. The drones must be piloted with the Comms skill but attacks are
+  made using the appropriate weapon skill. Combat drones loaded with Intellect and combat Expert
+  programs (making them autonomous combat robots) are illegal on many worlds. Traits: Armor 9,
+  Integral System (grav floater), Integral Weapon (any).'
+robots.servitor.name: Servitor
+robots.servitor.description: 'Servitor robots are expensive humanoid robots who are programmed to
+  act as butlers or servants to the nobility. Some servitor owners reprogram their robots with
+  Expert Carousing or Expert Gambling to better suit their lifestyle. Traits: Computer/3 (running
+  Intellect/1 and Expert Steward/2 – servitors also have Expert Liaison/2 and Translator/1 available
+  should they be necessary).'
 armor.ablat.name: Ablat
 armor.ablat.description: A cheap alternative to Reflec, ablat armor is made from a material that
   ablates (vaporizes) when hit by laser fire. Each laser hit on ablat reduces its armor value

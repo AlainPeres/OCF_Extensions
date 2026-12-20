@@ -1,0 +1,12 @@
+id: robots.combat-drone
+type: robot
+fields:
+  kind: drone
+  str: 12
+  dex: 10
+  hull: 4
+  structure: 4
+  armor: 9
+  anyGun: true
+  cost: 90000
+  technologyLevel: 12

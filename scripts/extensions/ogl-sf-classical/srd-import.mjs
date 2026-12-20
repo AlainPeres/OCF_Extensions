@@ -16,6 +16,8 @@
 //   weapons and armor with their numbers;
 // - content/gear (Equipment): communicators, computers, software, drugs, explosives, personal
 //   devices, sensory aids, shelters, survival equipment, tools, ammunition, weapon accessories;
+// - content/robots (Equipment, Robots and Drones): each stat block, its programs as software gear
+//   and its integral weapon (in content/weapons, `integral`, no cost);
 // - their texts (i18n/en/srd.yaml).
 // Run it again after changing the sources; it replaces
 // those folders and that file.
@@ -537,7 +539,7 @@ const MELEE_SKILL = {
 
 // --- Equipment ----------------------------------------------------------------------------------
 // The chapter's other tables, as gear: each section's first table and its described items. The
-// robots (stat blocks) and the vehicles (their own step) are left out.
+// robots (stat blocks, below) are their own type; the vehicles are left out.
 // A described item by its table name: exact, without a plural's s, or the description's name
 // a prefix of it ("Medicinal Slow" for Medicinal Slow Drug).
 const findDesc = (desc, name) =>
@@ -710,6 +712,79 @@ const gear = [];
   }
 }
 
+// --- Robots and drones ---------------------------------------------------------------------------
+// Each stat block (Robots and Drones): characteristics (a drone has no Int, Edu or Soc), Hull and
+// Structure, armor, size (Huge, Tiny), programs (Intellect, Expert … with their rating), its
+// weapon (an integral weapon, written as a weapon of its own; "Any gun": the owner's pick), price
+// and TL. The section's opening paragraphs are the type's text.
+const robots = [];
+// A stat block's number after its label ("Hull 2").
+const statNum = (t, name) => {
+  const m = t.match(new RegExp(`${name} (\\d+)`));
+  return m ? Number(m[1]) : undefined;
+};
+{
+  const all = read('005');
+  const sec = all.slice(
+    all.indexOf('## Robots and Drones'),
+    all.indexOf('### Robot and Drone Options'),
+  );
+  const blocks = sec.split(/\n(?=-? ?\*\*[A-Z][A-Za-z ]+ \(TL \d+\)\*\*)/).slice(1);
+  for (const b of blocks) {
+    const head = b.match(/\*\*([A-Za-z ]+) \(TL (\d+)\)\*\*\s*([^\n]*)/);
+    const [, name, techLevel, description] = head;
+    const id = slug(name);
+    const traitLine = (b.match(/\*\*Traits\*\*:\s*([^\n]*)/) ?? [])[1] ?? '';
+    const weapon = (b.match(/\*\*Weapons\*\*:\s*([^\n]*)/) ?? [])[1] ?? '';
+    const price = (b.match(/\*\*Price\*\*:\s*Cr([\d,]+)/) ?? [])[1];
+    const programs = [
+      ...traitLine.matchAll(/(Intellect|Expert[A-Za-z ()]*|Medicine|Translator)\/(\d)/g),
+    ].map(([, prog, r]) =>
+      prog === 'Intellect'
+        ? `gear.software-intellect-${r}`
+        : prog === 'Translator'
+          ? `gear.software-translator-${r}`
+          : `gear.software-expert-${r}`,
+    );
+    const fields = {
+      kind: /Intelligence \d/.test(b) ? 'robot' : 'drone',
+      str: statNum(b, 'Strength'),
+      dex: statNum(b, 'Dexterity'),
+      int: statNum(b, 'Intelligence'),
+      edu: statNum(b, 'Education'),
+      soc: statNum(b, 'Social Standing'),
+      hull: statNum(b, 'Hull'),
+      structure: statNum(b, 'Structure'),
+      armor: statNum(traitLine, 'Armor') ?? 0,
+      size: /\bHuge\b/.test(traitLine) ? 'huge' : /\bTiny\b/.test(traitLine) ? 'tiny' : undefined,
+      programs: programs.length ? [...new Set(programs)] : undefined,
+      anyGun: /Any gun/.test(weapon) || undefined,
+      cost: price ? Number(price.replace(/,/g, '')) : undefined,
+      technologyLevel: Number(techLevel),
+    };
+    const w = weapon.match(/^([A-Za-z ]+) \(([A-Za-z ]+), (\d+D6) damage\)/);
+    if (w) {
+      const wid = slug(w[1]).startsWith('robot-') ? slug(w[1]) : `robot-${slug(w[1])}`;
+      if (!weapons.some((x) => x.id === wid))
+        weapons.push({
+          id: wid,
+          name: w[1],
+          description: `An integral weapon of robots (${name}).`,
+          fields: {
+            weaponType: 'melee',
+            skill: `skills.${slug(w[2])}`,
+            damage: w[3].toLowerCase(),
+            range: 'close-quarters',
+            integral: true,
+          },
+        });
+      fields.weapon = `weapons.${wid}`;
+    }
+    robots.push({ id, name, description: plain(description), traits: plain(traitLine), fields });
+  }
+  if (robots.length !== 7) report.push(`robots: ${robots.length} read, 7 expected`);
+}
+
 // --- Write --------------------------------------------------------------------------------------
 const clean = (o) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));
@@ -737,6 +812,7 @@ for (const dir of [
   'weapons',
   'armor',
   'gear',
+  'robots',
   'assignments',
 ]) {
   rmSync(`${PACK}/content/${dir}`, { recursive: true, force: true });
@@ -792,6 +868,11 @@ for (const w of weapons) {
   write('weapons', w.id, 'weapon', clean(w.fields));
   text(`weapons.${w.id}.name`, w.name);
   text(`weapons.${w.id}.description`, w.description);
+}
+for (const r of robots) {
+  write('robots', r.id, 'robot', clean(r.fields));
+  text(`robots.${r.id}.name`, r.name);
+  text(`robots.${r.id}.description`, `${r.description} Traits: ${r.traits}.`);
 }
 for (const a of armor) {
   write('armor', a.id, 'armor', clean(a.fields));

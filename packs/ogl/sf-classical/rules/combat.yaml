@@ -23,7 +23,10 @@ fields:
   # Natural armor (an alien trait), and the armor worn: the highest protection among the armor
   # carried as equipped, Reflec counted apart (it can be worn with other armor). Its laser
   # protection is the armor's laser value where it has one.
-  combat.naturalArmor: { type: integer, formula: 0 }
+  # Natural armor: a species' (its effects add it), a robot's (less its armor hits).
+  combat.naturalArmor:
+    type: integer
+    formula: "robot.model != '' ? max(0, robot.armor - robot.armorDamage) : 0"
   combat.armorProtection:
     type: integer
     formula: >-
@@ -355,6 +358,88 @@ actions:
           total: steps.roll.total
           effect: steps.roll.total - 8
           squares: "steps.roll.band == 'success' ? 4 + steps.roll.total - 8 : 0"
+
+  # A robot or drone's damage (Vehicle Damage): the damage less its armor gives the hits (Vehicle
+  # Damage table: singles, doubles, triples; past 33, each three more points a single hit and each
+  # six more a double hit), each group on one location (Vehicle Hit Location, robot or drone): Hull
+  # (Structure once Hull is gone), Armor (its armor less one a hit), or another system, counted.
+  - id: robot-damage
+    tags: [combat]
+    available: "robot.model != ''"
+    params:
+      amount: { type: integer, default: 1, min: 0 }
+      armor: { type: integer, optional: true, min: 0 }
+    results: [damaged, resisted]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              after: 'max(0, params.amount - (has(params.armor) ? params.armor : combat.armorProtection))'
+      - id: table
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              base: >-
+                flags.after <= 0 ? [] : [[1], [1, 1], [2], [1, 1, 1], [1, 1, 2], [2, 2], [3], [3, 1],
+                [3, 2], [3, 2, 1], [3, 3]][min(11, ceil(flags.after / 3)) - 1]
+              singles: 'flags.after > 33 ? floor((flags.after - 33) / 3) : 0'
+              doubles: 'flags.after > 33 ? floor((flags.after - 33) / 6) : 0'
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags: { hitGroups: size(flags.base) + flags.singles + flags.doubles }
+      - id: hits
+        kind: group
+        repeat: { max: flags.hitGroups, while: 'true' }
+        steps:
+          - id: location
+            kind: roll
+            tags: [damage]
+            parts: [{ dice: 2d6 }]
+          - id: where
+            kind: branch
+            sheet: proposed
+            cases:
+              - when: true
+                flags:
+                  n: >-
+                    size(steps.hits) < size(flags.base) ? flags.base[size(steps.hits)] :
+                    size(steps.hits) < size(flags.base) + flags.singles ? 1 : 2
+                  loc: steps.location.total
+                  hullLeft: robot.hullLeft
+          - id: apply
+            kind: changes
+            changes:
+              - type: adjust
+                field: robot.hullDamage
+                by: 'min(flags.n, flags.hullLeft)'
+                when: flags.loc in [2, 6, 8]
+              - type: adjust
+                field: robot.structureDamage
+                by: flags.n - min(flags.n, flags.hullLeft)
+                when: flags.loc in [2, 6, 8] && flags.n > flags.hullLeft
+              - { type: adjust, field: robot.armorDamage, by: flags.n, when: flags.loc == 7 }
+              - { type: adjust, field: robot.hits.powerPlant, by: flags.n, when: flags.loc == 3 }
+              - type: adjust
+                field: robot.hits.sensors
+                by: flags.n
+                when: flags.loc == 4 || flags.loc == 11
+              - type: adjust
+                field: robot.hits.weaponLimb
+                by: flags.n
+                when: flags.loc == 5 || flags.loc == 9
+              - { type: adjust, field: robot.hits.drive, by: flags.n, when: flags.loc == 10 }
+              - { type: adjust, field: robot.hits.computer, by: flags.n, when: flags.loc == 12 }
+      - id: result
+        kind: outcome
+        result: "flags.after > 0 ? 'damaged' : 'resisted'"
+        data:
+          taken: flags.after
+          hits: sumList(flags.base, x) + flags.singles + 2 * flags.doubles
 
   # Damage (Damage, Armor): the damage less armor (laser armor against a laser; an Effect of 6+
   # always deals at least 1). It goes to Endurance first, then to Strength or Dexterity (the

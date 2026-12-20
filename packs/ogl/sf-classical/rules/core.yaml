@@ -15,6 +15,7 @@ tags:
   - creation.identity
   - creation.background
   - creation.homeworld
+  - creation.robot
   - creation.finish
   - combat
   - attack
@@ -27,6 +28,7 @@ settings:
 
 families:
   characteristic: [str, dex, end, int, edu, soc]
+  robotSystem: [powerPlant, sensors, weaponLimb, drive, computer]
 
 fields:
   # Characteristics (Characteristics): rolled on 2D6 (a species may roll others), each up to the
@@ -182,6 +184,22 @@ fields:
       (characteristics.str.score <= 0 ? 1 : 0) + (characteristics.dex.score <= 0 ? 1 : 0)
         + (characteristics.end.score <= 0 ? 1 : 0)
   state.unconscious: { type: boolean, formula: 'state.zeroed == 2' }
+  # A robot or drone's sheet (Robots and Drones): its model, and Hull and Structure instead of
+  # Endurance (its End is 7, a DM of 0). Damage is taken as a vehicle's (robot-damage): hits on
+  # Hull, then Structure; armor hits; the other locations' hits counted (their effects are the
+  # referee's). Destroyed at Structure 0; below it, it explodes.
+  robot.model: { type: string, input: true, default: '' }
+  robot.hull: { type: integer, input: true, default: 0, min: 0 }
+  robot.structure: { type: integer, input: true, default: 0, min: 0 }
+  robot.armor: { type: integer, input: true, default: 0, min: 0 }
+  robot.hullDamage: { type: integer, input: true, default: 0, min: 0 }
+  robot.structureDamage: { type: integer, input: true, default: 0, min: 0 }
+  robot.armorDamage: { type: integer, input: true, default: 0, min: 0 }
+  'robot.hits.{robotSystem}': { type: integer, input: true, default: 0, min: 0 }
+  robot.hullLeft: { type: integer, formula: 'max(0, robot.hull - robot.hullDamage)' }
+  robot.structureLeft: { type: integer, formula: 'robot.structure - robot.structureDamage' }
+  robot.destroyed: { type: boolean, formula: "robot.model != '' && robot.structureLeft <= 0" }
+  robot.exploded: { type: boolean, formula: "robot.model != '' && robot.structureLeft < 0" }
   # In water (Amphibious: the Dexterity is halved on land).
   state.inWater: { type: boolean, input: true, default: false }
   state.dead: { type: boolean, formula: 'state.zeroed >= 3' }
@@ -253,6 +271,30 @@ contentTypes:
       - { target: combat.naturalArmor, op: add, value: item.naturalArmor }
       - { target: initiative.mod, op: add, value: item.initiativeMod }
       - { target: psi.anti, op: set, value: item.antiPsionic }
+
+  # A robot or drone (Robots and Drones): its characteristics (a drone has no Int, Edu or Soc),
+  # Hull and Structure, armor, size, the programs it runs, its integral weapon (or any gun, picked
+  # when made), price and TL. Carried: a character may own one; a robot's own sheet starts from it
+  # (create-robot).
+  robot:
+    carried: true
+    copies: { perItem: 1 }
+    fields:
+      kind: { type: enum, values: [robot, drone], default: robot }
+      str: { type: integer, default: 7 }
+      dex: { type: integer, default: 7 }
+      int: { type: integer, default: 0 }
+      edu: { type: integer, default: 0 }
+      soc: { type: integer, default: 0 }
+      hull: { type: integer, default: 1 }
+      structure: { type: integer, default: 1 }
+      armor: { type: integer, default: 0 }
+      size: { type: enum, values: [normal, huge, tiny], default: normal }
+      programs: { type: list, of: gear, default: [] }
+      weapon: { type: id, of: weapon }
+      anyGun: { type: boolean, default: false }
+      cost: { type: integer }
+      technologyLevel: { type: integer }
 
   # An alien trait (Alien Species Trait Descriptions), with the numbers the pack applies: those the
   # species sums (natural armor, initiative, a skill at 0, psionics), a DM to some skills' checks
@@ -368,6 +410,8 @@ contentTypes:
       cost: { type: integer }
       weight: { type: decimal }
       technologyLevel: { type: integer }
+      # A robot's integral weapon (Robots and Drones), not sold on its own.
+      integral: { type: boolean, default: false }
 
   # Armor (Armor): its rating (and against lasers, where it differs), the skill it needs, cost
   # and TL. One suit at a time, Reflec aside.

@@ -1,0 +1,18 @@
+id: robots.autodoc
+type: robot
+fields:
+  kind: robot
+  str: 6
+  dex: 15
+  int: 9
+  edu: 12
+  soc: 0
+  hull: 1
+  structure: 1
+  armor: 0
+  programs:
+    - gear.software-intellect-1
+    - gear.software-expert-2
+  cost: 40000
+  technologyLevel: 12
+  weapon: weapons.robot-surgical-tools

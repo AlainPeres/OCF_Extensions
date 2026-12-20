@@ -747,3 +747,55 @@ actions.creation-medical.name: 'Medical bills'
 actions.creation-medical.params.career.name: 'Career'
 actions.creation-medical.params.cost.name: 'Cost (Cr)'
 actions.creation-medical.results.billed.name: 'Billed'
+creation.robot.name: Robot
+creation.robot.description: 'A robot or drone from the rules: its characteristics, Hull and Structure, armor, weapon and programs.'
+tags.creation.robot.name: Robot
+actions.create-robot.name: Robot creation
+actions.create-robot.params.random.name: Random
+actions.create-robot.results.made.name: Made
+actions.create-robot.steps.model.prompt: Pick the robot or drone.
+actions.create-robot.steps.gun.prompt: 'Pick its integral weapon: any gun.'
+actions.robot-damage.name: Robot Damage
+actions.robot-damage.description: "Damage to a robot or drone, as a vehicle's: the damage less its armor gives the hits, each group on a location rolled on 2D6."
+actions.robot-damage.params.amount.name: Damage
+actions.robot-damage.params.armor.name: Armor (instead of its own)
+actions.robot-damage.results.damaged.name: Damaged
+actions.robot-damage.results.resisted.name: Stopped by armor
+fields.robot.model.name: Robot model
+fields.robot.hull.name: Hull
+fields.robot.structure.name: Structure
+fields.robot.armor.name: Robot armor
+fields.robot.hullDamage.name: Hull hits
+fields.robot.structureDamage.name: Structure hits
+fields.robot.armorDamage.name: Armor hits
+fields.robot.hullLeft.name: Hull left
+fields.robot.structureLeft.name: Structure left
+fields.robot.destroyed.name: Destroyed
+fields.robot.exploded.name: Exploded
+fields.robot.hits.powerPlant.name: Power plant hits
+fields.robot.hits.sensors.name: Sensors hits
+fields.robot.hits.weaponLimb.name: Weapon or limb hits
+fields.robot.hits.drive.name: Drive hits
+fields.robot.hits.computer.name: Computer hits
+types.robot.name: Robot
+types.robot.fields.kind.name: Kind
+types.robot.fields.kind.values.robot.name: Robot
+types.robot.fields.kind.values.drone.name: Drone
+types.robot.fields.str.name: Strength
+types.robot.fields.dex.name: Dexterity
+types.robot.fields.int.name: Intelligence
+types.robot.fields.edu.name: Education
+types.robot.fields.soc.name: Social Standing
+types.robot.fields.hull.name: Hull
+types.robot.fields.structure.name: Structure
+types.robot.fields.armor.name: Armor
+types.robot.fields.size.name: Size
+types.robot.fields.size.values.normal.name: Normal
+types.robot.fields.size.values.huge.name: Huge
+types.robot.fields.size.values.tiny.name: Tiny
+types.robot.fields.programs.name: Programs
+types.robot.fields.weapon.name: Integral weapon
+types.robot.fields.anyGun.name: Any gun
+types.robot.fields.cost.name: Price
+types.robot.fields.technologyLevel.name: TL
+types.weapon.fields.integral.name: Integral (a robot's)

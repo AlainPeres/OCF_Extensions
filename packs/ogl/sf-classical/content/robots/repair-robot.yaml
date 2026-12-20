@@ -1,0 +1,18 @@
+id: robots.repair-robot
+type: robot
+fields:
+  kind: robot
+  str: 6
+  dex: 7
+  int: 5
+  edu: 6
+  soc: 0
+  hull: 1
+  structure: 1
+  armor: 0
+  programs:
+    - gear.software-intellect-1
+    - gear.software-expert-2
+  cost: 10000
+  technologyLevel: 11
+  weapon: weapons.robot-tools

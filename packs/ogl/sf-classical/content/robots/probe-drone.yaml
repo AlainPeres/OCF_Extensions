@@ -1,0 +1,11 @@
+id: robots.probe-drone
+type: robot
+fields:
+  kind: drone
+  str: 3
+  dex: 7
+  hull: 3
+  structure: 3
+  armor: 5
+  cost: 15000
+  technologyLevel: 11

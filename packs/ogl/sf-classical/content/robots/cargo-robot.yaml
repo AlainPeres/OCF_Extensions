@@ -1,0 +1,19 @@
+id: robots.cargo-robot
+type: robot
+fields:
+  kind: robot
+  str: 30
+  dex: 9
+  int: 3
+  edu: 5
+  soc: 0
+  hull: 2
+  structure: 2
+  armor: 8
+  size: huge
+  programs:
+    - gear.software-intellect-1
+    - gear.software-expert-1
+  cost: 75000
+  technologyLevel: 11
+  weapon: weapons.robot-crushing-strength

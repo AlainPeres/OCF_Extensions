@@ -1,0 +1,8 @@
+id: weapons.robot-punch
+type: weapon
+fields:
+  weaponType: melee
+  skill: skills.natural-weapons
+  damage: 1d6
+  range: close-quarters
+  integral: true

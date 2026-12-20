@@ -1,0 +1,19 @@
+id: robots.servitor
+type: robot
+fields:
+  kind: robot
+  str: 7
+  dex: 9
+  int: 9
+  edu: 12
+  soc: 7
+  hull: 2
+  structure: 2
+  armor: 0
+  programs:
+    - gear.software-intellect-1
+    - gear.software-expert-2
+    - gear.software-translator-1
+  cost: 120000
+  technologyLevel: 13
+  weapon: weapons.robot-punch
