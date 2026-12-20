@@ -42,8 +42,8 @@ the license and its section 15).
   Leaper applied); 39 weapons, 75 vehicular turret weapons, 9 armors and 131 pieces of gear (communicators,
   computers and software, drugs, explosives, devices, survival equipment, tools, ammunition,
   weapon accessories) with their numbers, carried in the inventory; 7 robots and drones, made by
-  the Robot start as their own sheet (Hull, Structure, damage by location as a vehicle) or
-  carried; 20 vehicles (chassis, Hull, Structure, armor, speeds, Agility, crew, cargo, cost, the
+  the Robot start as their own sheet (Hull, Structure, damage by location as a vehicle, the
+  options: armor, integral systems and weapons, with the price) or carried; 20 vehicles (chassis, Hull, Structure, armor, speeds, Agility, crew, cargo, cost, the
   skill that drives it), carried, their damage noted on the vehicle; 24 spacecraft (vessels and
   small craft: tons, Hull, Structure, armor, jump, thrust, fuel, cargo, hardpoints, crew, cost),
   carried, their space combat damage noted on the ship; 12 ship weapons and missiles, with a
@@ -62,5 +62,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the robots' options and the effects of
-a system's hits; vehicle movement and vehicle design; ship design; trade, worlds and encounters.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement and vehicle design; ship design; trade, worlds and encounters.

@@ -3303,7 +3303,11 @@ after changing the sources.
   double, triple; past 33 points, a single hit per 3 more and a double per 6), each at a 2D6
   location: Hull (2, 6, 8; Structure once the Hull is gone), armor (7), power plant (3), sensors
   (4, 11), weapon or limb (5, 9), drive (10), computer (12). Destroyed at Structure 0, exploded
-  below it. A character can also carry one, in the inventory;
+  below it. A character can also carry one, in the inventory. Its options (`robot-options`, at
+  creation and in play, one at a time; the random robot takes none): armor +5 for 25% of the
+  model's price, an integral system (a piece of gear built in for its price +50%) and an integral
+  weapon (Cr10,000 + its price, ready), neither one already held; the price is noted on the robot
+  (`robot.price`, the model's and a combat drone's gun to start), the owner's to pay;
 - vehicles: carried, the owner's; `vehicle-damage` notes the damage on the vehicle's copy: its
   armor (less the armor hits) taken off, the Vehicle Damage table's hits, each at a 2D6 location
   (Hull 2, 6, 8, 12; sensors 3, 11; drive 4, 10; weapon 5, 9; armor 7). Once the Hull is gone, a
@@ -3383,8 +3387,8 @@ and saves to `extensions/`.
   debt, the equipment and the history (mishaps, injuries, crises in words). The identity (name,
   gender, homeworld's name), the homeworld (its UWP, law and trade codes, and its profile as
   inputs, for "The profile on the sheet"), the connections (each list's entries, one added by its
-  field or removed by its ×) and the YAML. A robot (the Robot start) shows its model, Hull and
-  Structure.
+  field or removed by its ×) and the YAML. A robot (the Robot start) shows its model, Hull,
+  Structure, armor (with its upgrades) and price.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
   in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
   difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
@@ -3396,7 +3400,7 @@ and saves to `extensions/`.
   the identity, the homeworld's UWP, law and trade codes, the connections, any other action the
   pack offers as a form, and the last result with its rolls and what it changed. A robot shows its
   model, its Hull and Structure left, its armor and the hits by location, and takes damage as a
-  vehicle; Destroyed or Exploded as badges. Robots, vehicles and spacecraft can be added to the inventory;
+  vehicle; its price, and its integral systems and weapons marked in the inventory; Destroyed or Exploded as badges. Robots, vehicles and spacecraft can be added to the inventory;
   the integral weapons can't. A vehicle carried shows its Hull, Structure and armor left and its
   hits, and takes damage from its row; a spacecraft as well, with its systems' hits.
 
@@ -3405,7 +3409,8 @@ Cloth armor worn for 9, a laser sight fitted, the combat drug for +4 initiative,
 damage stopped by the armor, the drug worn off and slept off), the switch from one mode to
 the other, and a homeworld set to an asteroid (C000744-C, As Ht Na Va) whose skills the first
 background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, Structure 2, armor
-8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5. A
+8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5. A repair
+robot made with armor +5 and an integral dagger: armor 5, Cr22,510, the dagger marked integral. A
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
@@ -3420,7 +3425,7 @@ sights' alignment, a silencer, explosives multiplied by the Demolitions Effect, 
 Interface an Expert program needs); the alien traits that only describe (an environment, a
 reaction, a check the referee calls for: Caste's halved social DMs, Engineered's medical DM, Fast
 Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak's racial maximum,
-speeds) and the species' maturity and aging ages; the robots' traits and options, and the
+speeds) and the species' maturity and aging ages; the robots' traits, the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's, and the
 Vehicle Design System (its weapons are in, not mounting them); the rest of space combat (range and positions
