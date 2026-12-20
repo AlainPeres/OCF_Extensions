@@ -101,6 +101,8 @@ function sheetOf(v) {
     species: species ? item(species.item).name : '',
     // A robot or drone's sheet: its model, from robot.model (an item id).
     robot: val('robot.model') ? item(val('robot.model')).name : '',
+    // A vehicle design's sheet (design.active).
+    design: val('design.active') === true,
     careers: ofType(feats, 'career').map((c) => {
       const it = item(c.item);
       const rank = c.state?.rank ?? 0;
@@ -251,6 +253,79 @@ function bindHomeworld(v, el) {
         })),
   );
 }
+// A vehicle design (Vehicle Design System): its choices as inputs, then what they give and the
+// design's problems.
+const DESIGN = [
+  'design.chassis',
+  'design.open',
+  'design.armor',
+  'design.armorSteps',
+  'design.reinforcedHull',
+  'design.reinforcedStructure',
+  'design.propulsion',
+  'design.performance',
+  'design.propulsionCode',
+  'design.plant',
+  'design.plantCode',
+  'design.fuelHours',
+  'design.control',
+  'design.agilityMod',
+  'design.standard',
+];
+function designRank(x) {
+  return DESIGN.includes(local(x.id)) ? DESIGN.indexOf(local(x.id)) : 99;
+}
+function designRows(v) {
+  const inputs = v.inputs.filter(
+    (i) => DESIGN.includes(local(i.id)) || local(i.id).startsWith('design.accommodation.'),
+  );
+  inputs.sort((a, b) => designRank(a) - designRank(b));
+  return inputs
+    .map(
+      (i) =>
+        `<tr><td>${esc(i.label)}</td><td>${
+          i.type === 'enum'
+            ? `<select data-dz="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
+            : i.type === 'boolean'
+              ? `<input type="checkbox" data-dz="${esc(i.id)}" data-bool="1" ${i.value === true || i.value === 'true' ? 'checked' : ''}>`
+              : `<input type="number" data-dz="${esc(i.id)}" data-num="1" value="${esc(i.value)}"${i.min !== undefined ? ` min="${i.min}"` : ''}${i.max !== undefined ? ` max="${i.max}"` : ''}>`
+        }</td></tr>`,
+    )
+    .join('');
+}
+function bindDesign(v, el) {
+  el.querySelectorAll('[data-dz]').forEach(
+    (x) =>
+      (x.onchange = () =>
+        call('/api/set', {
+          sid: v.sid,
+          field: x.dataset.dz,
+          value: x.dataset.bool ? x.checked : x.dataset.num ? Number(x.value) : x.value,
+        })),
+  );
+}
+function designSummary(c) {
+  const n = (k) => Number(c.val(k) ?? 0);
+  const yes = (k) => c.val(k) === true;
+  const money = (k) => `Cr${n(k).toLocaleString('en')}`;
+  const problems = [
+    yes('design.underpowered') && 'power plant smaller than the propulsion',
+    yes('design.immobile') && 'cannot move',
+    yes('design.overloaded') && 'more parts than spaces',
+    yes('design.noCrew') && 'no cockpit or control cabin',
+  ].filter(Boolean);
+  return [
+    `${esc(c.val('design.tons'))} tons (${esc(c.val('design.spaces'))} spaces) · Hull ${esc(c.val('design.hull'))} · Structure ${esc(c.val('design.structure'))} · armor ${esc(c.val('design.armorValue'))} · TL ${esc(c.val('design.techLevel'))}`,
+    `Speed <b>${esc(c.val('design.speed'))}</b> kph (cruising ${esc(c.val('design.cruise'))}) · range ${esc(c.val('design.range'))} km (${esc(c.val('design.cruiseRange'))} cruising) · Agility <b>${n('design.agility') >= 0 ? '+' : ''}${n('design.agility')}</b>${n('design.initiative') ? ` · initiative +${n('design.initiative')}` : ''}`,
+    `Drives: propulsion ${esc(DRIVE_CODES[n('design.propCodeIndex')] ?? '?')} (performance ${esc(c.val('design.drivePerformance'))}), power plant ${esc(DRIVE_CODES[n('design.plantCodeIndex')] ?? '?')}`,
+    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
+    `Price <b>${money('design.price')}</b> (fuel ${money('design.fuelPrice')}) · built in ${esc(c.val('design.buildHours'))} hours`,
+    problems.length ? `<b>Problems:</b> ${esc(problems.join(', '))}` : '',
+  ]
+    .filter(Boolean)
+    .join('<br>');
+}
+const DRIVE_CODES = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 // Connections (the SRD has none: the table's own, free text): each list with its entries, one
 // removed by its ×, one added by its field.
 function connectionsHtml(c) {

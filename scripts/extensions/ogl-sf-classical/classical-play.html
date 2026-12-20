@@ -353,6 +353,7 @@
         ]
           .filter(Boolean)
           .join(' · ');
+        if (c.design) $('summary').innerHTML = designSummary(c);
         const yes = (k) => c.val(k) === true;
         const drug = c.val('drugs.active');
         $('badges').innerHTML = [

@@ -212,6 +212,15 @@
           <h2>Identity</h2>
           <table class="inputs" id="identity"></table>
         </section>
+        <section id="secDesign" class="hidden">
+          <h2>Vehicle design</h2>
+          <p id="designSummary"></p>
+          <p class="muted">
+            Every choice is recomputed at once. "Auto" drive codes take the smallest giving the
+            performance wanted; the cargo is the spaces left.
+          </p>
+          <table class="inputs" id="design"></table>
+        </section>
         <section id="secHomeworld">
           <h2>Homeworld</h2>
           <p id="homeworldLine"></p>
@@ -296,6 +305,9 @@
         ]
           .filter(Boolean)
           .join(' · ');
+        if (c.design)
+          $('summary').innerHTML =
+            `<b>Vehicle design</b> · ${esc(c.val('design.tons'))} tons · Cr${Number(c.val('design.price') || 0).toLocaleString('en')}`;
         $('issues').innerHTML = sv.issues.map((i) => `<li>${esc(i)}</li>`).join('');
         $('chars').innerHTML = renderChars(c);
         $('careers').innerHTML = renderCareers(c);
@@ -346,6 +358,16 @@
         $('homeworldLine').innerHTML = homeworldLine(sheetOf(v.preview ?? v));
         $('homeworld').innerHTML = homeworldRows(v);
         bindHomeworld(v, $('homeworld'));
+        const dc = sheetOf(v);
+        const designing = dc.val('design.active') === true;
+        $('secDesign').classList.toggle('hidden', !designing);
+        $('secHomeworld').classList.toggle('hidden', designing);
+        $('secConnections').classList.toggle('hidden', designing);
+        if (designing) {
+          $('designSummary').innerHTML = designSummary(dc);
+          $('design').innerHTML = designRows(v);
+          bindDesign(v, $('design'));
+        }
         $('connections').innerHTML = connectionsHtml(sheetOf(v));
         bindConnections(v, $('connections'), sheetOf(v));
       }
