@@ -897,6 +897,18 @@ weapons.robot-surgical-tools.name: Surgical Tools
 weapons.robot-surgical-tools.description: An integral weapon of robots (Autodoc).
 weapons.robot-punch.name: Robot Punch
 weapons.robot-punch.description: An integral weapon of robots (Servitor).
+ship-weapons.missile-rack.name: Missile Rack
+ship-weapons.pulse-laser.name: Pulse Laser
+ship-weapons.sandcaster.name: Sandcaster
+ship-weapons.particle-beam.name: Particle Beam
+ship-weapons.beam-laser.name: Beam Laser
+ship-weapons.missile-bank.name: Missile Bank
+ship-weapons.particle-beam-bay.name: Particle Beam (Bay)
+ship-weapons.meson-gun.name: Meson Gun
+ship-weapons.fusion-gun.name: Fusion Gun
+ship-weapons.nuclear-missile.name: Nuclear Missile
+ship-weapons.standard-missile.name: Standard Missile
+ship-weapons.smart-missile.name: Smart Missile
 ships.asteroid-miner.name: Asteroid Miner
 ships.asteroid-miner.description: 'Using a 200-ton hull (4 Hull, 4 Structure), the Asteroid Miner is
   frequently used to exploit the abundant riches found in planetoid belts. It mounts jump drive A,

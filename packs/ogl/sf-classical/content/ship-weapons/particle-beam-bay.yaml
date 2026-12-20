@@ -1,0 +1,19 @@
+id: ship-weapons.particle-beam-bay
+type: shipWeapon
+fields:
+  mount: bay
+  damage: 6d6
+  personalDamage: 6d6
+  personalMultiplier: 50
+  personalRads: true
+  radiation: true
+  rangeDms:
+    - -4
+    - -2
+    - -2
+    - -2
+    - 0
+    - -2
+    - -2
+  cost: 20000000
+  technologyLevel: 8

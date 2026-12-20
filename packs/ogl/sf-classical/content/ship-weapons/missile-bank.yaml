@@ -1,0 +1,15 @@
+id: ship-weapons.missile-bank
+type: shipWeapon
+fields:
+  mount: bay
+  launcher: true
+  rangeDms:
+    - -99
+    - -99
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  cost: 12000000
+  technologyLevel: 6

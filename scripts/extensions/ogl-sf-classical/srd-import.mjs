@@ -22,6 +22,8 @@
 //   Agility, crew, passengers, cargo, cost and TL, and the skill that drives it;
 // - content/ships (Common Vessels): the vessels and small craft, their tons, Hull, Structure,
 //   armor, jump, thrust, fuel, cargo, hardpoints, crew, cost and TL;
+// - content/ship-weapons (Armaments, Space Combat): turret and bay weapons and missiles, their
+//   damage, radiation, cost, TL and attack difficulty by range;
 // - their texts (i18n/en/srd.yaml).
 // Run it again after changing the sources; it replaces
 // those folders and that file.
@@ -976,6 +978,86 @@ for (const sec of read('009')
 }
 if (ships.length !== 24) report.push(`ships: ${ships.length} read, 24 expected`);
 
+// --- Ship weapons -------------------------------------------------------------------------------
+// The turret and bay weapons and the missiles (Ship Design, Armaments): mount, damage, the
+// radiation crew hit, meson guns ignoring armor, the pulse laser's DM -2, cost and TL; each beam's
+// attack difficulty by range (Space Combat Attack Difficulties by Weapon Type; -99: no attack at
+// that range). Launchers fire missiles, which can't be used at Adjacent or Close range; a smart
+// missile always hits on 8+. The beam laser is in the difficulties and the notes, not the table:
+// its damage comes from Scaling Damage, and it has no cost or TL here.
+const shipWeapons = [];
+// The number of D6 in "3D6 + radiation hit"; a cost in MCr as credits.
+const d6Count = (d) => (d.match(/(\d+)D6/) ?? [])[1];
+const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : undefined);
+{
+  const design = read('011');
+  const combat = read('022');
+  const DIFF = { Routine: 2, Average: 0, Difficult: -2, 'Very Difficult': -4, '—': -99 };
+  const rangeDms = new Map(
+    tableRows(combat, 'Space Combat Attack Difficulties by Weapon Type').map(([w, ...r]) => [
+      w,
+      r.map((d) => DIFF[d] ?? -99),
+    ]),
+  );
+  const missileRanges = [-99, -99, 0, 0, 0, 0, 0];
+  for (const [name, techLevel, , damage, cost] of tableRows(design, 'Turret Weapons'))
+    shipWeapons.push({ name, mount: 'turret', tl: techLevel, damage, cost });
+  shipWeapons.push({ name: 'Beam Laser', mount: 'turret' });
+  for (const [name, techLevel, , damage, cost] of tableRows(design, 'Bay Weapons'))
+    shipWeapons.push({ name, mount: 'bay', tl: techLevel, damage, cost });
+  for (const [name, techLevel, damage, cost] of tableRows(design, 'Missile Types'))
+    shipWeapons.push({
+      name: `${name} Missile`,
+      mount: 'missile',
+      tl: techLevel,
+      damage,
+      cost: Number(cost.replace(/[^\d]/g, '')),
+    });
+  // Against a personal-scale target (Scaling Damage): the dice, times 50 (a sandcaster's 8D6 as
+  // is), and 4D6x10 rads for some. The beam laser's ship damage is its dice there (1D6).
+  const scaling = new Map(tableRows(combat, 'Scaling Damage').map(([w, d]) => [w, d]));
+  for (const w of shipWeapons) {
+    const base = w.name.replace(/ Missile$/, '');
+    const twin = shipWeapons.filter((x) => x.name === w.name).length > 1;
+    const personal =
+      scaling.get(twin ? `${w.name} (${w.mount})` : w.name) ?? scaling.get(`${w.name} (bay)`);
+    if (twin && w.mount === 'bay') w.label = `${w.name} (Bay)`;
+    w.id = slug(
+      w.mount === 'bay' && shipWeapons.some((x) => x.mount === 'turret' && x.name === w.name)
+        ? `${w.name} bay`
+        : w.name,
+    );
+    const launcher = /^Missile (Rack|Bank)$/.test(w.name);
+    w.fields = {
+      mount: w.mount,
+      damage:
+        w.damage && d6Count(w.damage)
+          ? `${d6Count(w.damage)}d6`
+          : !w.damage && personal && d6Count(personal)
+            ? `${d6Count(personal)}d6`
+            : undefined,
+      personalDamage: personal && d6Count(personal) ? `${d6Count(personal)}d6` : undefined,
+      personalMultiplier: personal && /x50/.test(personal) ? 50 : undefined,
+      personalRads: (personal && /rads/.test(personal)) || undefined,
+      radiation:
+        /radi?a?tion/.test(w.damage ?? '') || /Fusion Gun|Meson Gun/.test(w.name) || undefined,
+      ignoresArmor: /Meson Gun/.test(w.name) || undefined,
+      attackDm: w.name === 'Pulse Laser' ? -2 : undefined,
+      // A sandcaster's attack (Special Weapon Rules): 1 point of damage.
+      fixedDamage: w.name === 'Sandcaster' ? 1 : undefined,
+      launcher: launcher || undefined,
+      missileToHit: base === 'Smart' ? 8 : undefined,
+      rangeDms: w.mount === 'missile' ? undefined : launcher ? missileRanges : rangeDms.get(w.name),
+      cost: typeof w.cost === 'number' ? w.cost : w.cost ? megaCredits(w.cost) : undefined,
+      technologyLevel: w.tl ? Number(w.tl) : undefined,
+    };
+    if (w.mount !== 'missile' && !w.fields.rangeDms)
+      report.push(`ship weapon ${w.name}: no ranges`);
+  }
+  if (shipWeapons.length !== 12)
+    report.push(`ship weapons: ${shipWeapons.length} read, 12 expected`);
+}
+
 // --- Write --------------------------------------------------------------------------------------
 const clean = (o) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));
@@ -1006,6 +1088,7 @@ for (const dir of [
   'robots',
   'vehicles',
   'ships',
+  'ship-weapons',
   'assignments',
 ]) {
   rmSync(`${PACK}/content/${dir}`, { recursive: true, force: true });
@@ -1061,6 +1144,10 @@ for (const w of weapons) {
   write('weapons', w.id, 'weapon', clean(w.fields));
   text(`weapons.${w.id}.name`, w.name);
   text(`weapons.${w.id}.description`, w.description);
+}
+for (const w of shipWeapons) {
+  write('ship-weapons', w.id, 'shipWeapon', clean(w.fields));
+  text(`ship-weapons.${w.id}.name`, w.label ?? w.name);
 }
 for (const sh of ships) {
   write('ships', sh.id, 'ship', clean(sh.fields));

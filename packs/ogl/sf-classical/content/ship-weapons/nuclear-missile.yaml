@@ -1,0 +1,11 @@
+id: ship-weapons.nuclear-missile
+type: shipWeapon
+fields:
+  mount: missile
+  damage: 2d6
+  personalDamage: 2d6
+  personalMultiplier: 50
+  personalRads: true
+  radiation: true
+  cost: 3750
+  technologyLevel: 6

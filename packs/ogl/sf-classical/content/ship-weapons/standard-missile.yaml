@@ -1,0 +1,9 @@
+id: ship-weapons.standard-missile
+type: shipWeapon
+fields:
+  mount: missile
+  damage: 1d6
+  personalDamage: 1d6
+  personalMultiplier: 50
+  cost: 1250
+  technologyLevel: 6

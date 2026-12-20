@@ -1,0 +1,10 @@
+id: ship-weapons.smart-missile
+type: shipWeapon
+fields:
+  mount: missile
+  damage: 1d6
+  personalDamage: 1d6
+  personalMultiplier: 50
+  missileToHit: 8
+  cost: 2500
+  technologyLevel: 8

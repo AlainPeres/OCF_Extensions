@@ -1,0 +1,18 @@
+id: ship-weapons.pulse-laser
+type: shipWeapon
+fields:
+  mount: turret
+  damage: 2d6
+  personalDamage: 2d6
+  personalMultiplier: 50
+  attackDm: -2
+  rangeDms:
+    - -2
+    - -2
+    - 0
+    - -2
+    - -2
+    - -4
+    - -99
+  cost: 500000
+  technologyLevel: 7

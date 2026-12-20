@@ -1,0 +1,18 @@
+id: ship-weapons.fusion-gun
+type: shipWeapon
+fields:
+  mount: bay
+  damage: 5d6
+  personalDamage: 5d6
+  personalMultiplier: 50
+  radiation: true
+  rangeDms:
+    - -2
+    - -2
+    - -2
+    - 0
+    - -2
+    - -2
+    - -2
+  cost: 8000000
+  technologyLevel: 12

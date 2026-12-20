@@ -1,0 +1,15 @@
+id: ship-weapons.beam-laser
+type: shipWeapon
+fields:
+  mount: turret
+  damage: 1d6
+  personalDamage: 1d6
+  personalMultiplier: 50
+  rangeDms:
+    - -2
+    - -2
+    - -2
+    - 0
+    - -2
+    - -2
+    - -2

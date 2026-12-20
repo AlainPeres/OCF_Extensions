@@ -1,0 +1,16 @@
+id: ship-weapons.sandcaster
+type: shipWeapon
+fields:
+  mount: turret
+  personalDamage: 8d6
+  fixedDamage: 1
+  rangeDms:
+    - 2
+    - 0
+    - -2
+    - -99
+    - -99
+    - -99
+    - -99
+  cost: 250000
+  technologyLevel: 7

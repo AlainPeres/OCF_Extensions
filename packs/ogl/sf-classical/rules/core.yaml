@@ -364,6 +364,28 @@ contentTypes:
       bridge: { type: integer, default: 0, min: 0 }
       crew: { type: integer, default: 0, min: 0 }
 
+  # A ship weapon (Armaments; Space Combat): a turret or bay weapon, or a missile. Its damage dice
+  # (a sandcaster's attack: 1 point), a radiation crew hit, meson guns ignoring armor, an attack DM
+  # (the pulse laser's -2), and the attack's DM by range, Adjacent to Distant (-99: no attack). A
+  # launcher (missile rack or bank) fires missiles; a smart missile always hits on 8+.
+  shipWeapon:
+    fields:
+      mount: { type: enum, values: [turret, bay, missile], default: turret }
+      damage: { type: dice }
+      fixedDamage: { type: integer }
+      radiation: { type: boolean, default: false }
+      ignoresArmor: { type: boolean, default: false }
+      attackDm: { type: integer, default: 0 }
+      launcher: { type: boolean, default: false }
+      missileToHit: { type: integer }
+      rangeDms: { type: list, of: integer, default: [] }
+      # Against a personal-scale target (Scaling Damage): its dice, a multiplier, 4D6x10 rads.
+      personalDamage: { type: dice }
+      personalMultiplier: { type: integer, default: 1 }
+      personalRads: { type: boolean, default: false }
+      cost: { type: integer }
+      technologyLevel: { type: integer }
+
   # An alien trait (Alien Species Trait Descriptions), with the numbers the pack applies: those the
   # species sums (natural armor, initiative, a skill at 0, psionics), a DM to some skills' checks
   # (Natural Pilot), to swimming checks (Natural Swimmer), to a natural weapon's damage (Natural

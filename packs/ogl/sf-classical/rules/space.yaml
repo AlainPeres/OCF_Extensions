@@ -1,0 +1,319 @@
+# Space combat (Space Combat) for the Classical SF SRD, from a crew member's seat: a gunner's
+# attack with a ship weapon, a missile's impact, a ship's initiative, the Crew Damage table and a
+# repair in battle. The damage to a ship is `ship-damage` (combat.yaml). Range, positions and
+# the pilot's and sensor operator's actions are skill checks; their DMs go to the attack.
+
+actions:
+  # A gunner's attack (Attack): Turret Weapons or Bay Weapons (Dex) at the weapon's difficulty for
+  # the range (Space Combat Attack Difficulties by Weapon Type), with the pulse laser's DM -2, the
+  # DMs in effect (sensor targeting, lining up the shot, pursuit, coordinating the crew: `bonus`)
+  # and the target's reactions (evasive maneuvers -1 or -2, dodging -2). A hit rolls the weapon's
+  # damage (a sandcaster: 1 point). Against a personal-scale target (Scaling Damage): DM -4, the
+  # weapon's personal dice times 50 (a sandcaster's 8D6), 4D6x10 rads for some. A launcher fires a missile: the check's Effect gives its to-hit
+  # roll (Missile To-Hit by Skill Check Effect; a smart missile's is 8+) and the turns to impact.
+  - id: ship-attack
+    tags: [combat, attack]
+    params:
+      weapon: { type: id, of: shipWeapon }
+      missile: { type: id, of: shipWeapon, optional: true }
+      range:
+        type: enum
+        values: [adjacent, close, short, medium, long, very-long, distant]
+        default: short
+      characteristic: { type: enum, values: [dex, int, edu], default: dex }
+      evasive: { type: integer, default: 0, min: 0, max: 2 }
+      dodge: { type: boolean, default: false }
+      personalTarget: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, miss, launched, out-of-range, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              launcher: "itemField(params.weapon, 'launcher', false)"
+              skill: "itemField(params.weapon, 'mount', 'turret') == 'bay' ? @skills.bay-weapons : @skills.turret-weapons"
+              ranges: "itemField(params.weapon, 'rangeDms', [])"
+              index: "indexOf(['adjacent', 'close', 'short', 'medium', 'long', 'very-long', 'distant'], params.range)"
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              rangeDm: 'size(flags.ranges) > flags.index ? flags.ranges[flags.index] : -99'
+              level: >-
+                countCopies(copy.item == flags.skill) > 0 ? maxCopies(copy.state.level, copy.item == flags.skill)
+                  : countCopies(copy.type == 'skill' && @skills.gunnery in itemField(copy.item, 'groups', [])) > 0
+                    ? 0 : skill.untrainedDm
+      - id: refused
+        kind: outcome
+        when: >-
+          itemField(params.weapon, 'mount', 'turret') == 'missile'
+            || (flags.launcher && (!has(params.missile) || itemField(params.missile, 'mount', '') != 'missile'))
+        result: "'refused'"
+      - id: tooFar
+        kind: outcome
+        when: flags.rangeDm <= -99
+        result: "'out-of-range'"
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [attack]
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + params.characteristic + '.dm'"
+          - value: flags.level
+          - value: flags.rangeDm
+          - value: "itemField(params.weapon, 'attackDm', 0)"
+          - value: -params.evasive
+          - value: 'params.dodge ? -2 : 0'
+          - value: 'params.personalTarget ? -4 : 0'
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: launched
+        kind: outcome
+        when: flags.launcher
+        result: "'launched'"
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          toHit: >-
+            itemField(params.missile, 'missileToHit', 0) > 0 ? itemField(params.missile, 'missileToHit', 8)
+              : steps.roll.total - 8 <= -6 ? 11 : steps.roll.total - 8 < 0 ? 10
+              : steps.roll.total - 8 == 0 ? 8 : steps.roll.total - 8 <= 5 ? 7 : 6
+          turns: "params.range == 'very-long' || params.range == 'distant' ? 2 : 1"
+      - id: damage
+        kind: roll
+        when: >-
+          steps.roll.band == 'success' && (params.personalTarget ? countOf(itemField(params.weapon, 'personalDamage', 0d6))
+            : countOf(itemField(params.weapon, 'damage', 0d6))) > 0
+        tags: [damage]
+        parts:
+          - dice: >-
+              params.personalTarget ? itemField(params.weapon, 'personalDamage', 1d6)
+                : itemField(params.weapon, 'damage', 1d6)
+      - id: rads
+        kind: roll
+        when: >-
+          steps.roll.band == 'success' && params.personalTarget
+            && itemField(params.weapon, 'personalRads', false)
+        parts:
+          - dice: 4d6
+      - id: result
+        kind: outcome
+        result: "steps.roll.band == 'success' ? 'hit' : 'miss'"
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          damage: >-
+            steps.roll.band != 'success' ? 0
+              : has(steps.damage) ? steps.damage.total
+                * (params.personalTarget ? itemField(params.weapon, 'personalMultiplier', 1) : 1)
+              : params.personalTarget ? 0 : itemField(params.weapon, 'fixedDamage', 0)
+          rads: 'has(steps.rads) ? steps.rads.total * 10 : 0'
+          radiation: "steps.roll.band == 'success' && itemField(params.weapon, 'radiation', false)"
+          ignoresArmor: "itemField(params.weapon, 'ignoresArmor', false)"
+
+  # A missile reaching its target (Missiles): 2D6 against the to-hit roll its launch gave (a smart
+  # missile's: 8+), less 2 when the target dodges. A hit rolls its damage; a nuclear missile adds a
+  # radiation crew hit.
+  - id: missile-impact
+    tags: [combat]
+    params:
+      missile: { type: id, of: shipWeapon }
+      toHit: { type: integer, default: 8, min: 2, max: 12 }
+      dodge: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, miss]
+    steps:
+      - id: roll
+        kind: roll
+        tags: [attack]
+        parts:
+          - dice: 2d6
+          - value: 'params.dodge ? -2 : 0'
+          - value: params.bonus
+      - id: damage
+        kind: roll
+        when: 'steps.roll.total >= params.toHit'
+        tags: [damage]
+        parts:
+          - dice: "itemField(params.missile, 'damage', 1d6)"
+      - id: result
+        kind: outcome
+        result: "steps.roll.total >= params.toHit ? 'hit' : 'miss'"
+        data:
+          total: steps.roll.total
+          damage: 'has(steps.damage) ? steps.damage.total : 0'
+          radiation: "steps.roll.total >= params.toHit && itemField(params.missile, 'radiation', false)"
+
+  # A ship's initiative (Initiative): 2D6, +1 for the greater Thrust, plus the Effect of the
+  # Captain's Tactics check. The initiative gives the ship's reactions a round (Reactions By
+  # Initiative): 1 to 4.
+  - id: ship-initiative
+    tags: [combat]
+    params:
+      greaterThrust: { type: boolean, default: false }
+      tactics: { type: integer, default: 0 }
+    results: [rolled]
+    steps:
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: 'params.greaterThrust ? 1 : 0'
+          - value: params.tactics
+      - id: result
+        kind: outcome
+        result: "'rolled'"
+        data:
+          initiative: steps.roll.total
+          reactions: 'steps.roll.total <= 4 ? 1 : steps.roll.total <= 8 ? 2 : steps.roll.total <= 12 ? 3 : 4'
+
+  # A crew hit (Crew Damage): 2D6 on the Normal or Radiation column (a bonus radiation hit suffers
+  # a DM equal to minus the ship's armor: `dm`). 4 or less: a lucky escape; 5-8: one crew member,
+  # 2D6; 9-10: one, 4D6; 11: all the crew, 2D6; 12: all, 4D6. Radiation counts tens of rads.
+  - id: crew-damage
+    tags: [combat]
+    params:
+      column: { type: enum, values: [normal, radiation], default: normal }
+      dm: { type: integer, default: 0 }
+    results: [lucky, one, all]
+    steps:
+      - id: roll
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: params.dm
+      - id: amount
+        kind: roll
+        when: steps.roll.total >= 5
+        tags: [damage]
+        parts:
+          - dice: 'steps.roll.total >= 12 || (steps.roll.total >= 9 && steps.roll.total <= 10) ? 4d6 : 2d6'
+      - id: result
+        kind: outcome
+        result: "steps.roll.total <= 4 ? 'lucky' : steps.roll.total <= 10 ? 'one' : 'all'"
+        data:
+          total: steps.roll.total
+          damage: "has(steps.amount) && params.column == 'normal' ? steps.amount.total : 0"
+          rads: "has(steps.amount) && params.column == 'radiation' ? steps.amount.total * 10 : 0"
+
+  # Repairing a damaged system in battle (Repair Damaged System): an Education-based Mechanics check
+  # (Average). A success repairs hits by its Effect (Damage Repair Results): 0, one; 1-5, two; 6+,
+  # three; taken off the system's hits on a ship carried. Battlefield repairs, the referee's to
+  # undo after the battle.
+  - id: ship-repair
+    tags: [combat]
+    available: 'countCopies(copy.type == "ship") > 0'
+    params:
+      ship: { type: id, of: ship }
+      system:
+        type: enum
+        values: [sensors, m-drive, j-drive, power-plant, turret, bay, fuel, hold, bridge]
+        default: m-drive
+      bonus: { type: integer, default: 0 }
+    results: [repaired, failure, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.inventory, x.item == params.ship)'
+      - id: refused
+        kind: outcome
+        when: 'size(flags.copy) == 0'
+        result: "'refused'"
+      - id: current
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              id: 'flags.copy[0].id'
+              hits: >-
+                params.system == 'sensors' ? flags.copy[0].state.sensors
+                  : params.system == 'm-drive' ? flags.copy[0].state.mDrive
+                  : params.system == 'j-drive' ? flags.copy[0].state.jDrive
+                  : params.system == 'power-plant' ? flags.copy[0].state.powerPlant
+                  : params.system == 'turret' ? flags.copy[0].state.turret
+                  : params.system == 'bay' ? flags.copy[0].state.bay
+                  : params.system == 'fuel' ? flags.copy[0].state.fuel
+                  : params.system == 'hold' ? flags.copy[0].state.hold
+                  : flags.copy[0].state.bridge
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - value: characteristics.edu.dm
+          - value: >-
+              countCopies(copy.item == @skills.mechanics) > 0 ? maxCopies(copy.state.level,
+              copy.item == @skills.mechanics) : skill.untrainedDm
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: count
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              repaired: >-
+                steps.roll.band != 'success' ? 0
+                  : min(flags.hits, steps.roll.total - 8 == 0 ? 1 : steps.roll.total - 8 <= 5 ? 2 : 3)
+      - id: apply
+        kind: changes
+        changes:
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: sensors
+            by: -flags.repaired
+            when: "params.system == 'sensors' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: mDrive
+            by: -flags.repaired
+            when: "params.system == 'm-drive' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: jDrive
+            by: -flags.repaired
+            when: "params.system == 'j-drive' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: powerPlant
+            by: -flags.repaired
+            when: "params.system == 'power-plant' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: turret
+            by: -flags.repaired
+            when: "params.system == 'turret' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: bay
+            by: -flags.repaired
+            when: "params.system == 'bay' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: fuel
+            by: -flags.repaired
+            when: "params.system == 'fuel' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: hold
+            by: -flags.repaired
+            when: "params.system == 'hold' && flags.repaired > 0"
+          - type: adjustState
+            entry: { formula: flags.id }
+            key: bridge
+            by: -flags.repaired
+            when: "params.system == 'bridge' && flags.repaired > 0"
+      - id: result
+        kind: outcome
+        result: "steps.roll.band != 'success' ? 'failure' : 'repaired'"
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          repaired: flags.repaired

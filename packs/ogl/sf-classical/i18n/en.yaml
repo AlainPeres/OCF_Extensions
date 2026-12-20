@@ -849,3 +849,88 @@ actions.ship-damage.params.armor.name: Armor (instead of its own)
 actions.ship-damage.results.damaged.name: Damaged
 actions.ship-damage.results.resisted.name: Resisted
 actions.ship-damage.results.refused.name: Refused
+types.shipWeapon.name: Ship weapon
+types.shipWeapon.fields.mount.name: Mount
+types.shipWeapon.fields.damage.name: Damage
+types.shipWeapon.fields.fixedDamage.name: Damage (points)
+types.shipWeapon.fields.radiation.name: Radiation crew hit
+types.shipWeapon.fields.ignoresArmor.name: Ignores armor
+types.shipWeapon.fields.attackDm.name: Attack DM
+types.shipWeapon.fields.launcher.name: Missile launcher
+types.shipWeapon.fields.missileToHit.name: Missile to-hit roll
+types.shipWeapon.fields.rangeDms.name: Attack DM by range
+types.shipWeapon.fields.cost.name: Cost
+types.shipWeapon.fields.technologyLevel.name: TL
+actions.ship-attack.name: Ship Attack
+actions.ship-attack.description: >-
+  A gunner's attack with a ship weapon: Turret or Bay Weapons at the weapon's difficulty for the
+  range; a hit rolls its damage, a launcher fires a missile.
+actions.ship-attack.params.weapon.name: Weapon
+actions.ship-attack.params.missile.name: Missile (for a launcher)
+actions.ship-attack.params.range.name: Range
+actions.ship-attack.params.range.values.adjacent.name: Adjacent
+actions.ship-attack.params.range.values.close.name: Close
+actions.ship-attack.params.range.values.short.name: Short
+actions.ship-attack.params.range.values.medium.name: Medium
+actions.ship-attack.params.range.values.long.name: Long
+actions.ship-attack.params.range.values.very-long.name: Very Long
+actions.ship-attack.params.range.values.distant.name: Distant
+actions.ship-attack.params.characteristic.name: Characteristic
+actions.ship-attack.params.characteristic.values.dex.name: Dexterity
+actions.ship-attack.params.characteristic.values.int.name: Intelligence
+actions.ship-attack.params.characteristic.values.edu.name: Education
+actions.ship-attack.params.evasive.name: Target's evasive maneuvers (DM)
+actions.ship-attack.params.dodge.name: Target dodges
+actions.ship-attack.params.bonus.name: Other DMs
+actions.ship-attack.results.hit.name: Hit
+actions.ship-attack.results.miss.name: Miss
+actions.ship-attack.results.launched.name: Launched
+actions.ship-attack.results.out-of-range.name: Out of range
+actions.ship-attack.results.refused.name: Refused
+actions.missile-impact.name: Missile Impact
+actions.missile-impact.description: A missile reaching its target, against the to-hit roll its launch gave.
+actions.missile-impact.params.missile.name: Missile
+actions.missile-impact.params.toHit.name: To-hit roll
+actions.missile-impact.params.dodge.name: Target dodges
+actions.missile-impact.params.bonus.name: Other DMs
+actions.missile-impact.results.hit.name: Hit
+actions.missile-impact.results.miss.name: Miss
+actions.ship-initiative.name: Ship Initiative
+actions.ship-initiative.description: >-
+  A ship's initiative: 2D6, +1 for the greater Thrust, plus the Captain's Tactics Effect; it gives
+  the ship's reactions a round.
+actions.ship-initiative.params.greaterThrust.name: Greater Thrust
+actions.ship-initiative.params.tactics.name: Captain's Tactics Effect
+actions.ship-initiative.results.rolled.name: Rolled
+actions.crew-damage.name: Crew Damage
+actions.crew-damage.description: A crew hit rolled on the Crew Damage table, normal or radiation.
+actions.crew-damage.params.column.name: Column
+actions.crew-damage.params.column.values.normal.name: Normal damage
+actions.crew-damage.params.column.values.radiation.name: Radiation damage
+actions.crew-damage.params.dm.name: DM
+actions.crew-damage.results.lucky.name: Lucky escape
+actions.crew-damage.results.one.name: One crew member
+actions.crew-damage.results.all.name: All the crew
+actions.ship-repair.name: Repair Damaged System
+actions.ship-repair.description: >-
+  A battlefield repair: an Education-based Mechanics check; a success repairs one to three hits of
+  a system.
+actions.ship-repair.params.ship.name: Spacecraft
+actions.ship-repair.params.system.name: System
+actions.ship-repair.params.system.values.sensors.name: Sensors
+actions.ship-repair.params.system.values.m-drive.name: M-Drive
+actions.ship-repair.params.system.values.j-drive.name: J-Drive
+actions.ship-repair.params.system.values.power-plant.name: Power Plant
+actions.ship-repair.params.system.values.turret.name: Turret
+actions.ship-repair.params.system.values.bay.name: Bay
+actions.ship-repair.params.system.values.fuel.name: Fuel
+actions.ship-repair.params.system.values.hold.name: Hold
+actions.ship-repair.params.system.values.bridge.name: Bridge
+actions.ship-repair.params.bonus.name: Bonus
+actions.ship-repair.results.repaired.name: Repaired
+actions.ship-repair.results.failure.name: Failure
+actions.ship-repair.results.refused.name: Refused
+actions.ship-attack.params.personalTarget.name: Personal-scale target
+types.shipWeapon.fields.personalDamage.name: Damage against a personal-scale target
+types.shipWeapon.fields.personalMultiplier.name: Personal-scale multiplier
+types.shipWeapon.fields.personalRads.name: Rads against a personal-scale target
