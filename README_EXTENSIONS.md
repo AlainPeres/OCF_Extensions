@@ -3288,8 +3288,8 @@ after changing the sources.
   atmosphere, hydrographics, population, government, law level, technology level), its law
   descriptor and trade codes computed from it (UWP Values for Trade Codes), and its skills
   (Homeworld Skills: Gun Combat up to Medium Law, Melee Combat at High Law, the pack counting
-  Extreme Law as High; then one per trade code). `roll-homeworld` rolls the profile with the
-  world rules (size, atmosphere, hydrographics, population with its DMs, starport, government,
+  Extreme Law as High; then one per trade code). `roll-homeworld` rolls the profile with
+  `roll-world` (worlds.yaml) and the world rules (size, atmosphere, hydrographics, population with its DMs, starport, government,
   law level, technology level with its DMs and minimums); a homeworld has people, so a population
   of 0 is read as 1. A background pick offers a homeworld skill only if neither it nor one of its
   specializations is held; once none is left, the education list. Connections: the SRD has no
@@ -3390,6 +3390,17 @@ after changing the sources.
   shares), salaries, life support, fuel (refused where the starport doesn't sell it), port fees
   and maintenance, paid from the cash, the rest to the debt; `maintenance-check`, skipped
   maintenance (2D6 + the months, a system degraded on 8+, 1 to 3 hits);
+- **`worlds.yaml`**, Worlds: `roll-world` rolls a world's Universal World Profile, each value
+  from those before it (Size, Atmosphere, Hydrographics with their DMs, Population with its DMs,
+  Starport, Government, Law Level, Technology Level with its DMs and minimums; an uninhabited
+  world has Government, Law and TL 0), for the current world (`world.*`) or the homeworld
+  (`roll-homeworld` uses it, a homeworld inhabited); for the current world also the system's
+  Population Modifier (1 to 9, the profile's one digit, though 2D6-2 may give 10), planetoid
+  belts and gas giants, the bases and their code (naval, scout, pirate) and the Amber Zone it is
+  a candidate for (Atmosphere 10+, Government 0, 7 or 10, Law Level 0 or 9+; a Red Zone is the
+  referee's). The world's name, hex and allegiance are entered; what each value means (World
+  Size to Starport Class Services) are formula fields whose texts the import takes from the SRD's
+  tables;
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3452,9 +3463,9 @@ and saves to `extensions/`.
   model, its Hull and Structure left, its armor and the hits by location, and takes damage as a
   vehicle; its price, and its integral systems and weapons marked in the inventory; Destroyed or Exploded as badges. Robots, vehicles and spacecraft can be added to the inventory;
   the integral weapons can't. A vehicle carried shows its Hull, Structure and armor left and its
-  hits, and takes damage from its row; a spacecraft as well, with its systems' hits. Trade: the
-  world the character is on (its UWP and trade codes, its profile as inputs), the attempts this
-  month and the black market; a supplier or a buyer found, the supplier's goods listed (tons,
+  hits, and takes damage from its row; a spacecraft as well, with its systems' hits. The world
+  the character is on: its line (name, hex, UWP, bases, trade codes, zone, PBG, allegiance), what
+  each value means, rolled or entered. Trade: the attempts this month and the black market; a supplier or a buyer found, the supplier's goods listed (tons,
   base price, each to buy), the offer on the table to accept or refuse; the cargo in the
   inventory with what it cost, each to sell. A starship's business: the freight and passengers on
   offer, a trip's revenue, a charter, the month's expenses (the first ship carried by default)
@@ -3481,6 +3492,11 @@ A875944-D (Hi Ht In): a supplier looked for, the goods listed, a ton of Basic Co
 bought for Cr2,000, a sale offer refused, then a sale at Cr600 (a loss of Cr1,400). At a class B
 starport: the freight and passengers on offer, 40 tons and 5 low passengers delivered (Cr45,000,
 the five revived), a month's salaries without a ship (Cr10,000), skipped maintenance, a charter.
+A world rolled for Teo Varga (AAB877A-B, Fl, bases A, an Amber Zone candidate, PBG 212, each
+value's meaning shown), then named Regina in hex 1910, a Red Zone. In the engine, 400 worlds
+rolled keep the SRD's constraints (an uninhabited world's Government, Law and TL at 0,
+Hydrographics 0 at Size 0 or 1, a belt around a Size 0 world, the bases their starports allow,
+the TL minimums).
 
 ### Not yet modelled
 
@@ -3500,7 +3516,8 @@ whose DMs go to the attack; sand canisters are the gunner's to count; a boarding
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, the armor
 options, software, hangars and launch tubes, the alternative drives and power plants, the beam
 laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
-restrictions (the referee's) and unusual cargo; worlds and encounters.
+restrictions (the referee's) and unusual cargo; in worlds, star mapping (a subsector's hexes),
+polities, communications and trade routes; encounters.
 
 ## The universal tools
 

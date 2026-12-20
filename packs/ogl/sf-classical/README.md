@@ -58,7 +58,9 @@ the license and its section 15).
   supplier has, a purchase or sale price (Modified Price Table, local brokers), the deal closed
   or refused, the cargo carried with its cost; a starship's business: the freight and passengers
   a port offers, a trip's revenue (freight, passages, mail, low passengers revived), charters,
-  the monthly expenses and skipped maintenance.
+  the monthly expenses and skipped maintenance; worlds: the current world's profile rolled
+  (Universal World Profile, bases, belts and gas giants, travel zone) or entered, with what each
+  value means.
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -71,4 +73,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship software, hangars and the alternative drives; worlds and encounters.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship software, hangars and the alternative drives; star mapping, polities and trade routes; encounters.
