@@ -3263,7 +3263,11 @@ after changing the sources.
   Trade Goods by their D66 roll (11 to 66), each with its base price (Cr a ton), the tons a
   supplier has (dice, times 5 or not) and its Purchase and Sale DMs by trade code; 61 to 65
   illegal (black market only), unusual cargo (66) without numbers. Carried as cargo: one copy, its
-  quantity the tons held, with what they cost (`paid`).
+  quantity the tons held, with what they cost (`paid`);
+- 7 animal weapons (`weapons.animal-*`, Animal Weapon Ranges: claws, hooves, horns, projectile,
+  stinger, teeth, thrasher), `integral` and `animal` (their damage by the animal's Strength);
+- the encounter tables as texts: each starship encounter type's 1D6 table (the warships apart),
+  Random Encounters, Patron Encounters and Random Rumor Content (D66), Animal Weapons.
 
 ### Rules (`rules/`)
 
@@ -3401,6 +3405,27 @@ after changing the sources.
   referee's). The world's name, hex and allegiance are entered; what each value means (World
   Size to Starport Class Services) are formula fields whose texts the import takes from the SRD's
   tables;
+- **`encounters.yaml`**, encounters: `starship-encounter` (Starship Encounters: 1D6, a 6 an
+  encounter; its type on 2D6 and its 1D6 table, a warship on 1D6 more; the range, Very Long in
+  deep space or Medium near a planet, one category closer on a failed Comms check, the IFF
+  transponder DM+4; whether it is a debris hazard, a Comms DM-2 or a jettisoned cargo pod);
+  `space-hazard` (debris: 1D6 per point of Thrust unless a Piloting check succeeds, on a ship
+  carried); `social-encounter` (Encounter Types Overview: legal on the Law Level or less on 2D6,
+  random 8+, patron 9+, rumor 7+; the D66 tables); `law-enforcement` (Potential Law Enforcement
+  Encounters: 2D6 + the situation's DM below the Law Level: a check, an investigation or
+  combat); `sentencing` (2D6 + the crime's DM from the Law Level, the smuggled goods' law level
+  for smuggling, an Advocate check's Effect off; the sentence with its fine, months or years
+  rolled); `influence-attitude` (a Difficult Soc check, Liaison by default: one step better, two
+  on an exceptional success, one worse on an exceptional failure); `wilderness-encounter` (5+ on
+  1D6, the type from the 1D6 or 2D6 Animal Encounter Table Template, an event on the 2D6 one);
+  `animal-reaction` (Animal Reactions by Subtype, on an animal's sheet). An animal is its own
+  sheet, made by the `animal` start (`create-animal`, creation.yaml): its terrain and type (or
+  the 1D6 template's), the locomotion and DMs of the Terrain DM Chart, its subtype, Size (weight,
+  Str, Dex, End dice), Int 0 or 1, Instinct and Pack (in Edu's and Soc's places) with the
+  subtype's modifiers, the number appearing by Pack, its weapons (equipped, the attack's damage
+  by Strength plus their dice), armor (natural armor) and speed, Athletics, Recon, Survival and
+  Natural Weapons with 1D6 ranks spread among them, the subtype's skills first. A characteristic
+  goes up to 54 for an animal's 9D6.
 - **`psionics.yaml`**: learning a talent, a talent's check and its cost, recovery, inhibitors;
 - **`creation.yaml`**: `create-character` (guided and random): species, characteristics,
   Psionic Strength, the homeworld (its profile rolled by `roll-homeworld`, or the one set on the
@@ -3449,7 +3474,11 @@ and saves to `extensions/`.
   Structure, armor (with its upgrades) and price. A vehicle design (the Vehicle design start) shows
   its editor instead of the homeworld and connections: every choice, recomputed at once, and what
   it gives (speed, agility, spaces, cargo, price, problems); Play shows the same summary. A ship
-  design (the Ship design start) shows its own editor and summary the same way.
+  design (the Ship design start) shows its own editor and summary the same way. An animal (the
+  Animal start) shows its line in the Universal Animal Format (weight, subtype and type, terrain
+  and locomotion, profile, number appearing, weapons with their damage, armor, speed), Ins and
+  Pack for Edu and Soc, and no homeworld, connections, world or trade. The encounters run from
+  Other actions.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
   in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
   difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
@@ -3496,7 +3525,13 @@ A world rolled for Teo Varga (AAB877A-B, Fl, bases A, an Amber Zone candidate, P
 value's meaning shown), then named Regina in hex 1910, a Red Zone. In the engine, 400 worlds
 rolled keep the SRD's constraints (an uninhabited world's Government, Law and TL at 0,
 Hydrographics 0 at Size 0 or 1, a belt around a Size 0 world, the bases their starports allow,
-the TL minimums).
+the TL minimums). An animal made by the Animal start (Jungle, Carnivore: a 1kg pouncer flyer,
+1810D8, #App 2D6, claws +1 and stinger +1 for 2D6) and its reaction rolled; the space encounter,
+space debris, social encounter, law enforcement, sentencing, attitude and wilderness forms run
+for Teo Varga. In the engine: an encounter in 18% of the checks (a 6 on 1D6), every one of the 63
+entries reached (the three warships among them), a failed Comms check a range closer; 300
+animals made at random, every subtype among them, each with weapons and skills; a chaser's
+reaction; an animal's claws hitting for 2D6 + the Effect.
 
 ### Not yet modelled
 
@@ -3517,7 +3552,8 @@ damage is applied by hand), the radiation hit's armor DM applied by hand, a drea
 options, software, hangars and launch tubes, the alternative drives and power plants, the beam
 laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
 restrictions (the referee's) and unusual cargo; in worlds, star mapping (a subsector's hexes),
-polities, communications and trade routes; encounters.
+polities, communications and trade routes; in encounters, the referee's own tables (an animal is
+made one at a time), the 2D6 template's events, the police's further response after a check.
 
 ## The universal tools
 
