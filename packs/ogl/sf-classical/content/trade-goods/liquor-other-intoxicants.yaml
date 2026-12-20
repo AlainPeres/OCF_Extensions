@@ -1,0 +1,19 @@
+id: trade-goods.liquor-other-intoxicants
+type: tradeGood
+fields:
+  lot: 34
+  basePrice: 15000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ag
+    - ga
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 1
+    - 2

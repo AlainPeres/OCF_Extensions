@@ -1,0 +1,8 @@
+id: trade-goods.basic-consumable-goods
+type: tradeGood
+fields:
+  lot: 1
+  common: true
+  basePrice: 1000
+  tons: 2d6
+  tonsMultiplier: 5

@@ -24,6 +24,8 @@
 //   armor, jump, thrust, fuel, cargo, hardpoints, crew, cost and TL;
 // - content/ship-weapons (Armaments, Space Combat): turret and bay weapons and missiles, their
 //   damage, radiation, cost, TL and attack difficulty by range;
+// - content/trade-goods (Trade and Commerce): the Common Goods and the Trade Goods, their lot
+//   (D66), base price, tons available and Purchase and Sale DMs by trade code;
 // - their texts (i18n/en/srd.yaml).
 // Run it again after changing the sources; it replaces
 // those folders and that file.
@@ -1107,6 +1109,81 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
   if (count !== 75) report.push(`vehicular weapons: ${count} read, 75 expected`);
 }
 
+// --- Trade goods --------------------------------------------------------------------------------
+// The Common Goods (lots 1 to 6) and the Trade Goods (lots 11 to 66, the D66 roll) of Trade and
+// Commerce: base price, tons available (dice times 5 or not), and the Purchase and Sale DMs by
+// trade code. Lots 61-65 are illegal (black market only); lot 66 is unusual cargo, which has no
+// numbers.
+// A Trade Goods table's tons ("2D6x5") and DMs ("Ht +2, In +3").
+const tradeTons = (t) => {
+  const m = /^(\d)D6(?:x(\d+))?$/.exec(t.replace(/\s/g, ''));
+  return m ? { tons: `${m[1]}d6`, tonsMultiplier: m[2] ? Number(m[2]) : undefined } : {};
+};
+const tradeDms = (t) => {
+  const out = { codes: [], dms: [] };
+  for (const m of t.matchAll(/([A-Z][a-z])\s*\+(\d+)/g)) {
+    out.codes.push(m[1].toLowerCase());
+    out.dms.push(Number(m[2]));
+  }
+  return out;
+};
+const tradeGoods = [];
+{
+  const src = read('012_');
+  const lines = src.split('\n');
+  const table = (caption) => {
+    const at = lines.findIndex((l) => l.trim() === `Table: ${caption}`);
+    const rows = [];
+    for (let i = at + 1; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (!l) {
+        if (rows.length) break;
+        continue;
+      }
+      if (!l.startsWith('|')) break;
+      if (/^\|[\s|:-]+\|$/.test(l)) continue;
+      rows.push(cells(l));
+    }
+    return rows.slice(1);
+  };
+  table('Common Goods').forEach(([name, cost, t], n) =>
+    tradeGoods.push({
+      id: slug(name),
+      name,
+      fields: {
+        lot: n + 1,
+        common: true,
+        basePrice: Number(cost.replace(/\D/g, '')),
+        ...tradeTons(t),
+      },
+    }),
+  );
+  for (const [d66, name, price, t, purchase, sale] of table('Trade Goods')) {
+    const lot = Number(d66);
+    const p = tradeDms(purchase);
+    const s = tradeDms(sale);
+    tradeGoods.push({
+      id: slug(name),
+      name,
+      fields: {
+        lot,
+        illegal: lot >= 61 && lot <= 65 ? true : undefined,
+        unusual: lot === 66 ? true : undefined,
+        basePrice: lot === 66 ? undefined : Number(price.replace(/\D/g, '')),
+        ...tradeTons(t),
+        purchaseCodes: p.codes.length ? p.codes : undefined,
+        purchaseDms: p.dms.length ? p.dms : undefined,
+        saleCodes: s.codes.length ? s.codes : undefined,
+        saleDms: s.dms.length ? s.dms : undefined,
+      },
+    });
+  }
+  const note = /\*\*\\\*Note\*\*:\s*(.*)/.exec(src);
+  const unusual = tradeGoods.find((g) => g.fields.unusual);
+  if (unusual && note) unusual.description = plain(note[1]);
+  if (tradeGoods.length !== 42) report.push(`trade goods: ${tradeGoods.length} read, 42 expected`);
+}
+
 // --- Write --------------------------------------------------------------------------------------
 const clean = (o) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ''));
@@ -1138,6 +1215,7 @@ for (const dir of [
   'vehicles',
   'ships',
   'ship-weapons',
+  'trade-goods',
   'assignments',
 ]) {
   rmSync(`${PACK}/content/${dir}`, { recursive: true, force: true });
@@ -1222,6 +1300,11 @@ for (const g of gear) {
   write('gear', g.id, 'gear', clean(g.fields));
   text(`gear.${g.id}.name`, g.name);
   text(`gear.${g.id}.description`, g.description);
+}
+for (const g of tradeGoods) {
+  write('trade-goods', g.id, 'tradeGood', clean(g.fields));
+  text(`trade-goods.${g.id}.name`, g.name);
+  text(`trade-goods.${g.id}.description`, g.description);
 }
 mkdirSync(`${PACK}/i18n/en`, { recursive: true });
 writeFileSync(

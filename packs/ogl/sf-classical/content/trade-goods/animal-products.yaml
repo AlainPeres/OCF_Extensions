@@ -1,0 +1,19 @@
+id: trade-goods.animal-products
+type: tradeGood
+fields:
+  lot: 14
+  basePrice: 1500
+  tons: 4d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ag
+    - ga
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - hi
+    - ri
+  saleDms:
+    - 2
+    - 1

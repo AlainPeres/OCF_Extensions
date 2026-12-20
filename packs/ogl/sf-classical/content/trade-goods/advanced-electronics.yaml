@@ -1,0 +1,19 @@
+id: trade-goods.advanced-electronics
+type: tradeGood
+fields:
+  lot: 11
+  basePrice: 100000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ht
+    - in
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - ni
+    - po
+  saleDms:
+    - 2
+    - 1

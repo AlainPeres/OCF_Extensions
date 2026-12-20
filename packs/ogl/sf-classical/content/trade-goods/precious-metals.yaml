@@ -1,0 +1,18 @@
+id: trade-goods.precious-metals
+type: tradeGood
+fields:
+  lot: 45
+  basePrice: 50000
+  tons: 1d6
+  purchaseCodes:
+    - as
+    - ic
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 1
+    - 2

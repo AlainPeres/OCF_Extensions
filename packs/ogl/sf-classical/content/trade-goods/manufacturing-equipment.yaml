@@ -1,0 +1,19 @@
+id: trade-goods.manufacturing-equipment
+type: tradeGood
+fields:
+  lot: 36
+  basePrice: 750000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - in
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - na
+    - ni
+  saleDms:
+    - 1
+    - 2

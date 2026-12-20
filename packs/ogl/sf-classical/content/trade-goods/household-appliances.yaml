@@ -1,0 +1,18 @@
+id: trade-goods.household-appliances
+type: tradeGood
+fields:
+  lot: 32
+  basePrice: 12000
+  tons: 4d6
+  purchaseCodes:
+    - hi
+    - in
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - na
+    - ni
+  saleDms:
+    - 1
+    - 2

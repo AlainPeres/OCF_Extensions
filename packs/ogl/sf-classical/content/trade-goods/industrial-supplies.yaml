@@ -1,0 +1,18 @@
+id: trade-goods.industrial-supplies
+type: tradeGood
+fields:
+  lot: 33
+  basePrice: 75000
+  tons: 2d6
+  purchaseCodes:
+    - in
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - na
+    - ni
+  saleDms:
+    - 1
+    - 2

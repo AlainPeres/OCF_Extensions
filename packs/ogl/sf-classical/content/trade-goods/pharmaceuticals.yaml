@@ -1,0 +1,18 @@
+id: trade-goods.pharmaceuticals
+type: tradeGood
+fields:
+  lot: 43
+  basePrice: 100000
+  tons: 1d6
+  purchaseCodes:
+    - ht
+    - wa
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 2
+    - 1

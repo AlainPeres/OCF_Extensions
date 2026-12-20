@@ -1,0 +1,8 @@
+id: trade-goods.basic-electronics
+type: tradeGood
+fields:
+  lot: 2
+  common: true
+  basePrice: 25000
+  tons: 2d6
+  tonsMultiplier: 5

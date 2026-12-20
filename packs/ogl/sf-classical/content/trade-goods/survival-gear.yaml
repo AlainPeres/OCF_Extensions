@@ -1,0 +1,18 @@
+id: trade-goods.survival-gear
+type: tradeGood
+fields:
+  lot: 53
+  basePrice: 4000
+  tons: 2d6
+  purchaseCodes:
+    - ga
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - fl
+    - va
+  saleDms:
+    - 2
+    - 1

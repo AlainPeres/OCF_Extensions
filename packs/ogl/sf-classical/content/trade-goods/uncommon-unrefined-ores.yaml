@@ -1,0 +1,19 @@
+id: trade-goods.uncommon-unrefined-ores
+type: tradeGood
+fields:
+  lot: 56
+  basePrice: 20000
+  tons: 2d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - as
+    - va
+  purchaseDms:
+    - 2
+    - 1
+  saleCodes:
+    - in
+    - na
+  saleDms:
+    - 2
+    - 1

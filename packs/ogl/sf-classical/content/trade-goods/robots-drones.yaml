@@ -1,0 +1,19 @@
+id: trade-goods.robots-drones
+type: tradeGood
+fields:
+  lot: 51
+  basePrice: 500000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ht
+    - in
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - ni
+    - ri
+  saleDms:
+    - 1
+    - 2

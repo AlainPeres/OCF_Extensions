@@ -24,6 +24,7 @@ tags:
   - damage
   - check
   - psionic
+  - trade
 
 settings:
   rounding: floor
@@ -46,6 +47,53 @@ families:
       cockpitExtended,
       seatCramped,
       seatStandard,
+    ]
+  # A lot of speculative cargo (Trade and Commerce): the Common Goods 1 to 6, the Trade Goods by
+  # their D66 roll.
+  tradeLot:
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
     ]
 
 fields:
@@ -187,6 +235,52 @@ fields:
       + (@skills.streetwise in homeworld.skills && countCopies(copy.item == @skills.streetwise || copy.item in itemField(@skills.streetwise, 'cascade', [])) == 0 ? [@skills.streetwise] : [])
       + (@skills.broker in homeworld.skills && countCopies(copy.item == @skills.broker || copy.item in itemField(@skills.broker, 'cascade', [])) == 0 ? [@skills.broker] : [])
       + (@skills.carousing in homeworld.skills && countCopies(copy.item == @skills.carousing || copy.item in itemField(@skills.carousing, 'cascade', [])) == 0 ? [@skills.carousing] : [])
+
+  # The world the character is on now, for trade (Trade and Commerce): its profile (entered),
+  # its trade codes (UWP Values for Trade Codes) as for the homeworld.
+  world.starport: { type: enum, values: [a, b, c, d, e, x], input: true, default: c }
+  world.size: { type: integer, input: true, default: 8, min: 0, max: 10 }
+  world.atmosphere: { type: integer, input: true, default: 6, min: 0, max: 15 }
+  world.hydrographics: { type: integer, input: true, default: 7, min: 0, max: 10 }
+  world.population: { type: integer, input: true, default: 7, min: 0, max: 10 }
+  world.government: { type: integer, input: true, default: 4, min: 0, max: 15 }
+  world.lawLevel: { type: integer, input: true, default: 4, min: 0, max: 20 }
+  world.techLevel: { type: integer, input: true, default: 8, min: 0, max: 30 }
+  # Trade codes (UWP Values for Trade Codes).
+  world.tradeCodes:
+    type: set
+    of: string
+    formula: >-
+      (world.atmosphere >= 4 && world.atmosphere <= 9 && world.hydrographics >= 4 &&
+      world.hydrographics <= 8 && world.population >= 5 && world.population <= 7 ?
+      ['ag'] : []) + (world.size == 0 && world.atmosphere == 0 && world.hydrographics
+      == 0 ? ['as'] : []) + (world.population == 0 && world.government == 0 &&
+      world.lawLevel == 0 ? ['ba'] : []) + (world.atmosphere >= 2 &&
+      world.hydrographics == 0 ? ['de'] : []) + (world.atmosphere >= 10 &&
+      world.hydrographics >= 1 ? ['fl'] : []) + (world.atmosphere in [5, 6, 8] &&
+      world.hydrographics >= 4 && world.hydrographics <= 9 && world.population >= 4 &&
+      world.population <= 8 ? ['ga'] : []) + (world.population >= 9 ? ['hi'] : []) +
+      (world.techLevel >= 12 ? ['ht'] : []) + (world.atmosphere <= 1 &&
+      world.hydrographics >= 1 ? ['ic'] : []) + (world.atmosphere in [0, 1, 2, 4, 7, 9] &&
+      world.population >= 9 ? ['in'] : []) + (world.population >= 1 &&
+      world.population <= 3 ? ['lo'] : []) + (world.techLevel <= 5 ? ['lt'] : []) +
+      (world.atmosphere <= 3 && world.hydrographics <= 3 && world.population >= 6 ?
+      ['na'] : []) + (world.population >= 4 && world.population <= 6 ? ['ni'] : []) +
+      (world.atmosphere >= 2 && world.atmosphere <= 5 && world.hydrographics <= 3 ?
+      ['po'] : []) + (world.atmosphere in [6, 8] && world.population >= 6 &&
+      world.population <= 8 ? ['ri'] : []) + (world.hydrographics == 10 ? ['wa'] : []) +
+      (world.atmosphere == 0 ? ['va'] : [])
+  # Speculative trade (Trade and Commerce): the attempts at finding a supplier or buyer on this
+  # world this month (-1 DM each), whether the one found is a black market, the tons of each lot
+  # the supplier has (goods-available), and the offer on the table (buy-goods, sell-goods) until
+  # it is closed (close-deal) or refused.
+  trade.attempts: { type: integer, input: true, default: 0, min: 0 }
+  trade.blackMarket: { type: boolean, input: true, default: false }
+  'trade.available.lot{tradeLot}': { type: integer, input: true, default: 0, min: 0 }
+  trade.offerRole: { type: enum, values: [none, buy, sell], input: true, default: none }
+  trade.offerGood: { type: string, input: true, default: '' }
+  trade.offerTons: { type: integer, input: true, default: 0, min: 0 }
+  trade.offerPrice: { type: integer, input: true, default: 0, min: 0 }
 
   # Injury (Damage Results): wounded with a characteristic damaged, seriously wounded with all
   # three, unconscious with two at 0, dead with three.
@@ -594,3 +688,25 @@ contentTypes:
       radius: { type: dice }
       weapon: { type: id, of: weapon }
       rounds: { type: string }
+
+  # Speculative cargo (Trade and Commerce): its lot, base price (Cr a ton), the tons a supplier has
+  # (dice, times a multiplier), and the Purchase and Sale DMs by trade code (codes and DMs in
+  # step). Lots 61-65 are illegal (black market only); unusual cargo (66) has no numbers. Carried,
+  # one copy whose quantity is the tons held, with what they cost (`paid`, Cr).
+  tradeGood:
+    carried: true
+    copies: { perItem: 1 }
+    state:
+      paid: { type: integer, default: 0, min: 0 }
+    fields:
+      lot: { type: integer, default: 0 }
+      common: { type: boolean, default: false }
+      illegal: { type: boolean, default: false }
+      unusual: { type: boolean, default: false }
+      basePrice: { type: integer, default: 0 }
+      tons: { type: dice }
+      tonsMultiplier: { type: integer, default: 1 }
+      purchaseCodes: { type: list, of: string, default: [] }
+      purchaseDms: { type: list, of: integer, default: [] }
+      saleCodes: { type: list, of: string, default: [] }
+      saleDms: { type: list, of: integer, default: [] }

@@ -1,0 +1,19 @@
+id: trade-goods.military-equipment
+type: tradeGood
+fields:
+  lot: 64
+  illegal: true
+  basePrice: 150000
+  tons: 2d6
+  purchaseCodes:
+    - ht
+    - in
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - hi
+    - ni
+  saleDms:
+    - 6
+    - 4

@@ -1,0 +1,8 @@
+id: trade-goods.basic-manufactured-goods
+type: tradeGood
+fields:
+  lot: 4
+  common: true
+  basePrice: 20000
+  tons: 2d6
+  tonsMultiplier: 5

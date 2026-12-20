@@ -1,0 +1,19 @@
+id: trade-goods.personal-weapons-armor
+type: tradeGood
+fields:
+  lot: 65
+  illegal: true
+  basePrice: 30000
+  tons: 2d6
+  purchaseCodes:
+    - in
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - ni
+    - po
+  saleDms:
+    - 6
+    - 4

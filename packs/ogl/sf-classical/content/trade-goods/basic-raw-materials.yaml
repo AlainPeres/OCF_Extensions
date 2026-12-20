@@ -1,0 +1,8 @@
+id: trade-goods.basic-raw-materials
+type: tradeGood
+fields:
+  lot: 5
+  common: true
+  basePrice: 5000
+  tons: 2d6
+  tonsMultiplier: 5

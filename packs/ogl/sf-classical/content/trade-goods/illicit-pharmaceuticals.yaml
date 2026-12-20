@@ -1,0 +1,19 @@
+id: trade-goods.illicit-pharmaceuticals
+type: tradeGood
+fields:
+  lot: 62
+  illegal: true
+  basePrice: 100000
+  tons: 1d6
+  purchaseCodes:
+    - ht
+    - wa
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 6
+    - 4

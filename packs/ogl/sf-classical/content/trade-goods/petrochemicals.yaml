@@ -1,0 +1,19 @@
+id: trade-goods.petrochemicals
+type: tradeGood
+fields:
+  lot: 42
+  basePrice: 10000
+  tons: 2d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - na
+    - ni
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - ag
+    - in
+  saleDms:
+    - 1
+    - 2

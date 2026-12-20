@@ -1,0 +1,543 @@
+# Speculative trade (Trade and Commerce) for the Classical SF SRD: find a supplier or a buyer,
+# see the goods a supplier has, get a price, then close the deal or refuse it. The world traded
+# on is the character's current world (world.*: its starport, TL and trade codes); the attempts
+# this month, the supplier's goods and the offer on the table are trade.* fields. Taking goods to
+# another world is the table's: change the world, then find a buyer.
+
+actions:
+  # Finding a supplier or a buyer (Find a Supplier, Selling Goods): Broker with Edu or Soc (1D6
+  # days); a black market's, for illegal goods, Streetwise with Edu or Soc (1D6 days); an online
+  # one, on a world of TL 8+ only, Computer with Edu (1D6 hours). Average (+0), with the starport's
+  # DM (A +6, B +4, C +2) and -1 per previous attempt on this world this month (trade.attempts,
+  # which the check raises: set it back to 0 on a new world or month).
+  - id: find-trader
+    tags: [trade]
+    params:
+      role: { type: enum, values: [supplier, buyer], default: supplier }
+      market: { type: enum, values: [standard, black-market, online], default: standard }
+      characteristic: { type: enum, values: [edu, soc], default: edu }
+      bonus: { type: integer, default: 0 }
+    results: [found, not-found, refused]
+    steps:
+      - id: refused
+        kind: outcome
+        when: "params.market == 'online' && world.techLevel < 8"
+        result: "'refused'"
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              skill: >-
+                params.market == 'black-market' ? @skills.streetwise
+                  : params.market == 'online' ? @skills.computer : @skills.broker
+      - id: level
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                countCopies(copy.item == flags.skill) > 0
+                  ? maxCopies(copy.state.level, copy.item == flags.skill) : skill.untrainedDm
+              characteristic: "params.market == 'online' ? 'edu' : params.characteristic"
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + flags.characteristic + '.dm'"
+          - value: flags.level
+          - value: >-
+              world.starport == 'a' ? 6 : world.starport == 'b' ? 4 : world.starport == 'c' ? 2 : 0
+          - value: -trade.attempts
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: time
+        kind: roll
+        parts:
+          - dice: 1d6
+      - id: record
+        kind: changes
+        changes:
+          - type: adjust
+            field: trade.attempts
+            by: 1
+          - type: set
+            when: "steps.roll.band == 'success'"
+            field: trade.blackMarket
+            value: "params.market == 'black-market'"
+      - id: result
+        kind: outcome
+        result: "steps.roll.band == 'success' ? 'found' : 'not-found'"
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          time: steps.time.total
+          unit: "params.market == 'online' ? 'hours' : 'days'"
+
+  # The goods a supplier has (Determine Goods Available): every Common Good (2D6x5 tons each) and
+  # 1D6 rolls of D66 on the Trade Goods table, the same goods again adding to their tons. Results
+  # 61-65 (illegal) count only with a black market supplier, who also has every illegal good
+  # whose Purchase DMs name one of the world's trade codes. Unusual cargo (66) is the referee's.
+  # The tons of each lot go to trade.available (the earlier supplier's are cleared).
+  - id: goods-available
+    tags: [trade]
+    results: [listed]
+    steps:
+      - id: lots
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lots: "keysOf('tradeLot')"
+              goods: >-
+                [@trade-goods.basic-consumable-goods, @trade-goods.basic-electronics,
+                @trade-goods.basic-machine-parts, @trade-goods.basic-manufactured-goods,
+                @trade-goods.basic-raw-materials, @trade-goods.basic-unrefined-ore,
+                @trade-goods.advanced-electronics, @trade-goods.advanced-manufactured-goods,
+                @trade-goods.agricultural-equipment, @trade-goods.animal-products,
+                @trade-goods.collectibles, @trade-goods.computers-computer-parts,
+                @trade-goods.crystals-gems, @trade-goods.cybernetic-parts,
+                @trade-goods.food-service-equipment, @trade-goods.furniture,
+                @trade-goods.gambling-devices-equipment, @trade-goods.grav-vehicles,
+                @trade-goods.grocery-products, @trade-goods.household-appliances,
+                @trade-goods.industrial-supplies, @trade-goods.liquor-other-intoxicants,
+                @trade-goods.luxury-goods, @trade-goods.manufacturing-equipment,
+                @trade-goods.medical-equipment, @trade-goods.petrochemicals,
+                @trade-goods.pharmaceuticals, @trade-goods.polymers, @trade-goods.precious-metals,
+                @trade-goods.radioactives, @trade-goods.robots-drones,
+                @trade-goods.scientific-equipment, @trade-goods.survival-gear,
+                @trade-goods.textiles, @trade-goods.uncommon-raw-materials,
+                @trade-goods.uncommon-unrefined-ores, @trade-goods.illicit-luxury-goods,
+                @trade-goods.illicit-pharmaceuticals, @trade-goods.medical-research-material,
+                @trade-goods.military-equipment, @trade-goods.personal-weapons-armor,
+                @trade-goods.unusual-cargo]
+              # The illegal goods a black market supplier has by the world's trade codes.
+              l61: "countList(itemField(@trade-goods.illicit-luxury-goods, 'purchaseCodes', []), x in world.tradeCodes) > 0"
+              l62: "countList(itemField(@trade-goods.illicit-pharmaceuticals, 'purchaseCodes', []), x in world.tradeCodes) > 0"
+              l63: "countList(itemField(@trade-goods.medical-research-material, 'purchaseCodes', []), x in world.tradeCodes) > 0"
+              l64: "countList(itemField(@trade-goods.military-equipment, 'purchaseCodes', []), x in world.tradeCodes) > 0"
+              l65: "countList(itemField(@trade-goods.personal-weapons-armor, 'purchaseCodes', []), x in world.tradeCodes) > 0"
+      - id: local
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              local: >-
+                trade.blackMarket ? (flags.l61 ? [61] : []) + (flags.l62 ? [62] : []) + (flags.l63 ?
+                [63] : []) + (flags.l64 ? [64] : []) + (flags.l65 ? [65] : []) : []
+      - id: clear
+        kind: changes
+        changes:
+          - type: set
+            forEach: flags.lots
+            field: { formula: "fieldId('trade.available.lot{tradeLot}', x)" }
+            value: 0
+      - id: common
+        kind: group
+        repeat: { max: 6, while: 'true' }
+        steps:
+          - id: commonTons
+            kind: roll
+            parts:
+              - dice: "itemField(flags.goods[size(steps.common)], 'tons', 2d6)"
+          - id: commonAdd
+            kind: changes
+            changes:
+              - type: adjust
+                field:
+                  { formula: "fieldId('trade.available.lot{tradeLot}', size(steps.common) + 1)" }
+                by: >-
+                  steps.commonTons.total * itemField(flags.goods[size(steps.common)], 'tonsMultiplier', 1)
+      - id: count
+        kind: roll
+        parts:
+          - dice: 1d6
+      - id: random
+        kind: group
+        repeat: { max: steps.count.total, while: 'true' }
+        steps:
+          - id: tens
+            kind: roll
+            parts:
+              - dice: 1d6
+          - id: ones
+            kind: roll
+            parts:
+              - dice: 1d6
+          - id: pick
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  lot: steps.tens.total * 10 + steps.ones.total
+          - id: pickGood
+            kind: branch
+            cases:
+              - when: true
+                flags:
+                  good: 'flags.goods[indexOf(flags.lots, flags.lot)]'
+                  counts: >-
+                    flags.lot < 61 || (flags.lot < 66 && trade.blackMarket)
+          - id: randomTons
+            kind: roll
+            when: flags.counts
+            parts:
+              - dice: "itemField(flags.good, 'tons', 1d6)"
+          - id: randomAdd
+            kind: changes
+            when: flags.counts
+            changes:
+              - type: adjust
+                field: { formula: "fieldId('trade.available.lot{tradeLot}', flags.lot)" }
+                by: "steps.randomTons.total * itemField(flags.good, 'tonsMultiplier', 1)"
+      - id: illegal
+        kind: group
+        when: size(flags.local) > 0
+        repeat: { max: size(flags.local), while: 'true' }
+        steps:
+          - id: illegalTons
+            kind: roll
+            parts:
+              - dice: "itemField(flags.goods[indexOf(flags.lots, flags.local[size(steps.illegal)])], 'tons', 1d6)"
+          - id: illegalAdd
+            kind: changes
+            changes:
+              - type: adjust
+                field:
+                  formula: "fieldId('trade.available.lot{tradeLot}', flags.local[size(steps.illegal)])"
+                by: >-
+                  steps.illegalTons.total * itemField(flags.goods[indexOf(flags.lots,
+                  flags.local[size(steps.illegal)])], 'tonsMultiplier', 1)
+      - id: result
+        kind: outcome
+        result: "'listed'"
+        data:
+          rolls: 'mapList(steps.random, x.tens.total * 10 + x.ones.total)'
+          unusual: 'countList(steps.random, x.tens.total == 6 && x.ones.total == 6) > 0'
+
+  # A purchase price (Determine Purchase Price): Broker (Int or Soc), Average (+0), plus the
+  # largest Purchase DM of the good for the world's trade codes, minus the largest Sale DM, minus
+  # the supplier's DMs (`supplierDm`). The result reads the Purchase column of the Modified Price
+  # Table: the price a ton is the base price times that percentage. A local broker (Local
+  # Brokers: skill 1 to 4, at most 1 at a class D or E starport, 2 at C, 3 at B, 4 at A) uses
+  # their skill for the character's, for 5% a level of the price, paid at once even if the deal
+  # is refused. The offer waits on the table (trade.offer*) for close-deal; refusing it means no
+  # new price from this supplier for a week. Only goods the supplier has, up to their tons;
+  # illegal goods only on a black market; unusual cargo is the referee's.
+  - id: buy-goods
+    tags: [trade]
+    params:
+      good: { type: id, of: tradeGood }
+      tons: { type: integer, default: 1, min: 1 }
+      characteristic: { type: enum, values: [int, soc], default: int }
+      broker: { type: integer, default: 0, min: 0, max: 4 }
+      supplierDm: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [offer, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              lot: "itemField(params.good, 'lot', 0)"
+              brokerMax: >-
+                world.starport == 'a' ? 4 : world.starport == 'b' ? 3 : world.starport == 'c' ? 2
+                  : world.starport in ['d', 'e'] ? 1 : 0
+      - id: refused
+        kind: outcome
+        when: >-
+          itemField(params.good, 'unusual', false)
+            || (itemField(params.good, 'illegal', false) && !trade.blackMarket)
+            || params.tons > fieldOf('trade.available.lot{tradeLot}', flags.lot)
+            || params.broker > flags.brokerMax
+        result: "'refused'"
+      - id: price
+        kind: action
+        use: trade-price
+        params:
+          good: params.good
+          side: "'buy'"
+          characteristic: params.characteristic
+          broker: params.broker
+          otherDm: params.supplierDm
+          bonus: params.bonus
+          tons: params.tons
+      - id: offer
+        kind: changes
+        changes:
+          - { type: set, field: trade.offerRole, value: "'buy'" }
+          - { type: set, field: trade.offerGood, value: params.good }
+          - { type: set, field: trade.offerTons, value: params.tons }
+          - { type: set, field: trade.offerPrice, value: steps.price.data.pricePerTon }
+          - type: adjust
+            when: steps.price.data.commission > 0
+            field: money.cash
+            by: -min(money.cash, steps.price.data.commission)
+          - type: adjust
+            when: steps.price.data.commission > money.cash
+            field: money.debt
+            by: steps.price.data.commission - money.cash
+      - id: result
+        kind: outcome
+        result: "'offer'"
+        data:
+          total: steps.price.data.total
+          percent: steps.price.data.percent
+          pricePerTon: steps.price.data.pricePerTon
+          price: steps.price.data.price
+          commission: steps.price.data.commission
+
+  # A sale price (Selling Goods): as a purchase, with a buyer instead of a supplier, the largest
+  # Sale DM added and the largest Purchase DM subtracted, and the Sale column of the Modified
+  # Price Table. Only goods the character holds, up to their tons; illegal goods only on a black
+  # market; the buyer's DMs are `buyerDm`.
+  - id: sell-goods
+    tags: [trade]
+    params:
+      good: { type: id, of: tradeGood }
+      tons: { type: integer, default: 1, min: 1 }
+      characteristic: { type: enum, values: [int, soc], default: int }
+      broker: { type: integer, default: 0, min: 0, max: 4 }
+      buyerDm: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+    results: [offer, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              copy: 'filterList(character.inventory, x.item == params.good)'
+              brokerMax: >-
+                world.starport == 'a' ? 4 : world.starport == 'b' ? 3 : world.starport == 'c' ? 2
+                  : world.starport in ['d', 'e'] ? 1 : 0
+      - id: held
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              held: >-
+                size(flags.copy) == 0 ? 0
+                  : has(flags.copy[0].quantity) ? flags.copy[0].quantity : 1
+      - id: refused
+        kind: outcome
+        when: >-
+          itemField(params.good, 'unusual', false)
+            || (itemField(params.good, 'illegal', false) && !trade.blackMarket)
+            || params.tons > flags.held
+            || params.broker > flags.brokerMax
+        result: "'refused'"
+      - id: price
+        kind: action
+        use: trade-price
+        params:
+          good: params.good
+          side: "'sell'"
+          characteristic: params.characteristic
+          broker: params.broker
+          otherDm: params.buyerDm
+          bonus: params.bonus
+          tons: params.tons
+      - id: offer
+        kind: changes
+        changes:
+          - { type: set, field: trade.offerRole, value: "'sell'" }
+          - { type: set, field: trade.offerGood, value: params.good }
+          - { type: set, field: trade.offerTons, value: params.tons }
+          - { type: set, field: trade.offerPrice, value: steps.price.data.pricePerTon }
+          - type: adjust
+            when: steps.price.data.commission > 0
+            field: money.cash
+            by: -min(money.cash, steps.price.data.commission)
+          - type: adjust
+            when: steps.price.data.commission > money.cash
+            field: money.debt
+            by: steps.price.data.commission - money.cash
+      - id: result
+        kind: outcome
+        result: "'offer'"
+        data:
+          total: steps.price.data.total
+          percent: steps.price.data.percent
+          pricePerTon: steps.price.data.pricePerTon
+          price: steps.price.data.price
+          commission: steps.price.data.commission
+
+  # The price check itself (used by buy-goods and sell-goods): Broker, or a local broker's skill,
+  # with the Modified Price Table's column for the side.
+  - id: trade-price
+    tags: [trade]
+    params:
+      good: { type: id, of: tradeGood }
+      side: { type: enum, values: [buy, sell], default: buy }
+      characteristic: { type: enum, values: [int, soc], default: int }
+      broker: { type: integer, default: 0, min: 0, max: 4 }
+      otherDm: { type: integer, default: 0 }
+      bonus: { type: integer, default: 0 }
+      tons: { type: integer, default: 1, min: 1 }
+    results: [priced]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                params.broker > 0 ? params.broker
+                  : countCopies(copy.item == @skills.broker) > 0
+                    ? maxCopies(copy.state.level, copy.item == @skills.broker) : skill.untrainedDm
+              purchaseDm: >-
+                maxList(itemField(params.good, 'purchaseCodes', []), itemField(params.good,
+                'purchaseDms', [])[i], x in world.tradeCodes)
+              saleDm: >-
+                maxList(itemField(params.good, 'saleCodes', []), itemField(params.good,
+                'saleDms', [])[i], x in world.tradeCodes)
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + params.characteristic + '.dm'"
+          - value: flags.level
+          - value: "params.side == 'buy' ? flags.purchaseDm - flags.saleDm : flags.saleDm - flags.purchaseDm"
+          - value: -params.otherDm
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: percent
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              row: min(14, max(0, steps.roll.total - 2))
+      - id: price
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              percent: >-
+                params.side == 'buy'
+                  ? [200, 180, 160, 140, 120, 110, 100, 90, 80, 70, 60, 50, 40, 30, 20][flags.row]
+                  : [40, 50, 60, 70, 80, 90, 100, 110, 120, 140, 160, 180, 200, 300, 400][flags.row]
+      - id: perTon
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              perTon: "floor(itemField(params.good, 'basePrice', 0) * flags.percent / 100)"
+      - id: result
+        kind: outcome
+        result: "'priced'"
+        data:
+          total: steps.roll.total
+          percent: flags.percent
+          pricePerTon: flags.perTon
+          price: flags.perTon * params.tons
+          commission: 'params.broker > 0 ? floor(flags.perTon * params.tons * params.broker * 5 / 100) : 0'
+
+  # Closing the deal on the table, or refusing it (`accept: false`, the offer is dropped). A
+  # purchase pays the price, puts the tons in the hold (one copy of the good, its quantity the
+  # tons, with what they cost) and takes them from the supplier's; a sale takes them from the
+  # hold, with their share of the cost, and pays the price.
+  - id: close-deal
+    tags: [trade]
+    params:
+      accept: { type: boolean, default: true }
+    results: [bought, sold, dropped, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              price: trade.offerPrice * trade.offerTons
+              copy: 'filterList(character.inventory, x.item == trade.offerGood)'
+              lot: "trade.offerGood == '' ? 0 : itemField(trade.offerGood, 'lot', 0)"
+              role: trade.offerRole
+              tons: trade.offerTons
+      - id: held
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              held: >-
+                size(flags.copy) == 0 ? 0
+                  : has(flags.copy[0].quantity) ? flags.copy[0].quantity : 1
+              paid: 'size(flags.copy) == 0 ? 0 : flags.copy[0].state.paid'
+      - id: refused
+        kind: outcome
+        when: >-
+          trade.offerRole == 'none'
+            || (params.accept && trade.offerRole == 'buy' && flags.price > money.cash)
+            || (params.accept && trade.offerRole == 'sell' && trade.offerTons > flags.held)
+        result: "'refused'"
+      - id: drop
+        kind: changes
+        when: '!params.accept'
+        changes:
+          - { type: set, field: trade.offerRole, value: "'none'" }
+          - { type: set, field: trade.offerGood, value: "''" }
+          - { type: set, field: trade.offerTons, value: 0 }
+          - { type: set, field: trade.offerPrice, value: 0 }
+      - id: dropped
+        kind: outcome
+        when: '!params.accept'
+        result: "'dropped'"
+      - id: buy
+        kind: changes
+        when: "trade.offerRole == 'buy'"
+        changes:
+          - { type: adjust, field: money.cash, by: -flags.price }
+          - type: addItem
+            when: size(flags.copy) == 0
+            entry:
+              item: trade.offerGood
+              quantity: trade.offerTons
+              state: { paid: flags.price }
+          - type: adjustQuantity
+            when: size(flags.copy) > 0
+            entry: { formula: 'flags.copy[0].id' }
+            by: trade.offerTons
+          - type: adjustState
+            when: size(flags.copy) > 0
+            entry: { formula: 'flags.copy[0].id' }
+            key: paid
+            by: flags.price
+          - type: set
+            field: { formula: "fieldId('trade.available.lot{tradeLot}', flags.lot)" }
+            value: "max(0, fieldOf('trade.available.lot{tradeLot}', flags.lot) - trade.offerTons)"
+      - id: sell
+        kind: changes
+        when: "trade.offerRole == 'sell'"
+        changes:
+          - { type: adjust, field: money.cash, by: flags.price }
+          - type: removeItem
+            when: trade.offerTons >= flags.held
+            entry: { formula: 'flags.copy[0].id' }
+          - type: adjustQuantity
+            when: trade.offerTons < flags.held
+            entry: { formula: 'flags.copy[0].id' }
+            by: -trade.offerTons
+          - type: adjustState
+            when: trade.offerTons < flags.held
+            entry: { formula: 'flags.copy[0].id' }
+            key: paid
+            by: -floor(flags.paid * trade.offerTons / flags.held)
+      - id: clear
+        kind: changes
+        changes:
+          - { type: set, field: trade.offerRole, value: "'none'" }
+          - { type: set, field: trade.offerGood, value: "''" }
+          - { type: set, field: trade.offerTons, value: 0 }
+          - { type: set, field: trade.offerPrice, value: 0 }
+      - id: result
+        kind: outcome
+        result: "flags.role == 'buy' ? 'bought' : 'sold'"
+        data:
+          tons: flags.tons
+          price: flags.price
+          profit: >-
+            flags.role == 'sell' ? flags.price - floor(flags.paid * flags.tons / max(1, flags.held)) : 0

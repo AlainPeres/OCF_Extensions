@@ -2151,3 +2151,48 @@ gear.accessory-secure-weapon.description: A secure weapon requires authenticatio
 gear.accessory-intelligent-weapon.name: Intelligent Weapon
 gear.accessory-intelligent-weapon.description: This adds a Model/ 0 computer to any weapon. The TL
   13 upgrade adds Model /1 to any weapon, for Cr5,000.
+trade-goods.basic-consumable-goods.name: Basic Consumable Goods
+trade-goods.basic-electronics.name: Basic Electronics
+trade-goods.basic-machine-parts.name: Basic Machine Parts
+trade-goods.basic-manufactured-goods.name: Basic Manufactured Goods
+trade-goods.basic-raw-materials.name: Basic Raw Materials
+trade-goods.basic-unrefined-ore.name: Basic Unrefined Ore
+trade-goods.advanced-electronics.name: Advanced Electronics
+trade-goods.advanced-manufactured-goods.name: Advanced Manufactured Goods
+trade-goods.agricultural-equipment.name: Agricultural Equipment
+trade-goods.animal-products.name: Animal Products
+trade-goods.collectibles.name: Collectibles
+trade-goods.computers-computer-parts.name: Computers & Computer Parts
+trade-goods.crystals-gems.name: Crystals & Gems
+trade-goods.cybernetic-parts.name: Cybernetic Parts
+trade-goods.food-service-equipment.name: Food Service Equipment
+trade-goods.furniture.name: Furniture
+trade-goods.gambling-devices-equipment.name: Gambling Devices & Equipment
+trade-goods.grav-vehicles.name: Grav Vehicles
+trade-goods.grocery-products.name: Grocery Products
+trade-goods.household-appliances.name: Household Appliances
+trade-goods.industrial-supplies.name: Industrial Supplies
+trade-goods.liquor-other-intoxicants.name: Liquor & Other Intoxicants
+trade-goods.luxury-goods.name: Luxury Goods
+trade-goods.manufacturing-equipment.name: Manufacturing Equipment
+trade-goods.medical-equipment.name: Medical Equipment
+trade-goods.petrochemicals.name: Petrochemicals
+trade-goods.pharmaceuticals.name: Pharmaceuticals
+trade-goods.polymers.name: Polymers
+trade-goods.precious-metals.name: Precious Metals
+trade-goods.radioactives.name: Radioactives
+trade-goods.robots-drones.name: Robots & Drones
+trade-goods.scientific-equipment.name: Scientific Equipment
+trade-goods.survival-gear.name: Survival Gear
+trade-goods.textiles.name: Textiles
+trade-goods.uncommon-raw-materials.name: Uncommon Raw Materials
+trade-goods.uncommon-unrefined-ores.name: Uncommon Unrefined Ores
+trade-goods.illicit-luxury-goods.name: Illicit Luxury Goods
+trade-goods.illicit-pharmaceuticals.name: Illicit Pharmaceuticals
+trade-goods.medical-research-material.name: Medical Research Material
+trade-goods.military-equipment.name: Military Equipment
+trade-goods.personal-weapons-armor.name: Personal Weapons & Armor
+trade-goods.unusual-cargo.name: Unusual Cargo
+trade-goods.unusual-cargo.description: Unusual cargo covers unique or highly unusual items, such as
+  alien artifacts, high tech prototypes, stolen artwork of antiquity, or unique lifeforms. Such
+  items often form the seed for an adventure.

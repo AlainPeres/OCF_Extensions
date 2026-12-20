@@ -1,0 +1,18 @@
+id: trade-goods.food-service-equipment
+type: tradeGood
+fields:
+  lot: 23
+  basePrice: 4000
+  tons: 2d6
+  purchaseCodes:
+    - in
+    - na
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - ag
+    - ni
+  saleDms:
+    - 1
+    - 2

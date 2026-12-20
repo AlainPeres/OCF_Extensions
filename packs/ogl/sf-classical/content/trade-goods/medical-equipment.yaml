@@ -1,0 +1,19 @@
+id: trade-goods.medical-equipment
+type: tradeGood
+fields:
+  lot: 41
+  basePrice: 50000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ht
+    - ri
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - hi
+    - in
+  saleDms:
+    - 1
+    - 2

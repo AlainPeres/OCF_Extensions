@@ -1,0 +1,18 @@
+id: trade-goods.radioactives
+type: tradeGood
+fields:
+  lot: 46
+  basePrice: 1000000
+  tons: 1d6
+  purchaseCodes:
+    - as
+    - ni
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - in
+    - ht
+  saleDms:
+    - 2
+    - 1

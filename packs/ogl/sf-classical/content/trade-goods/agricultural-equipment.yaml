@@ -1,0 +1,18 @@
+id: trade-goods.agricultural-equipment
+type: tradeGood
+fields:
+  lot: 13
+  basePrice: 150000
+  tons: 1d6
+  purchaseCodes:
+    - in
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - ag
+    - ga
+  saleDms:
+    - 2
+    - 1

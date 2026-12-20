@@ -1,0 +1,5 @@
+id: trade-goods.unusual-cargo
+type: tradeGood
+fields:
+  lot: 66
+  unusual: true

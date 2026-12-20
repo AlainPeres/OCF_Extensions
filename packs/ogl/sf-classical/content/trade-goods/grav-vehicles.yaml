@@ -1,0 +1,18 @@
+id: trade-goods.grav-vehicles
+type: tradeGood
+fields:
+  lot: 26
+  basePrice: 160000
+  tons: 1d6
+  purchaseCodes:
+    - ht
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - ni
+    - po
+  saleDms:
+    - 2
+    - 1

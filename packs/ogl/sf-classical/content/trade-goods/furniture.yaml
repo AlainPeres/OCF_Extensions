@@ -1,0 +1,18 @@
+id: trade-goods.furniture
+type: tradeGood
+fields:
+  lot: 24
+  basePrice: 5000
+  tons: 4d6
+  purchaseCodes:
+    - ag
+    - ga
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - hi
+    - ri
+  saleDms:
+    - 1
+    - 2

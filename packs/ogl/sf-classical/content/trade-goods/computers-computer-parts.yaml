@@ -1,0 +1,18 @@
+id: trade-goods.computers-computer-parts
+type: tradeGood
+fields:
+  lot: 16
+  basePrice: 150000
+  tons: 2d6
+  purchaseCodes:
+    - ht
+    - in
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - na
+    - ni
+  saleDms:
+    - 1
+    - 2

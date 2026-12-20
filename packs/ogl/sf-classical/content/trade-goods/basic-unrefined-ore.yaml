@@ -1,0 +1,8 @@
+id: trade-goods.basic-unrefined-ore
+type: tradeGood
+fields:
+  lot: 6
+  common: true
+  basePrice: 2000
+  tons: 2d6
+  tonsMultiplier: 5

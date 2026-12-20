@@ -1,0 +1,19 @@
+id: trade-goods.advanced-manufactured-goods
+type: tradeGood
+fields:
+  lot: 12
+  basePrice: 200000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - in
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - ag
+    - ni
+  saleDms:
+    - 1
+    - 2

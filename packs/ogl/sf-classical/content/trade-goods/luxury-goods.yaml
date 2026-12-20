@@ -1,0 +1,18 @@
+id: trade-goods.luxury-goods
+type: tradeGood
+fields:
+  lot: 35
+  basePrice: 150000
+  tons: 1d6
+  purchaseCodes:
+    - ag
+    - ga
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 1
+    - 2

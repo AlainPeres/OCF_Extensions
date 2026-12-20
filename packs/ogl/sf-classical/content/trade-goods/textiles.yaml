@@ -1,0 +1,19 @@
+id: trade-goods.textiles
+type: tradeGood
+fields:
+  lot: 54
+  basePrice: 3000
+  tons: 3d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ag
+    - ni
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - na
+    - ri
+  saleDms:
+    - 1
+    - 2

@@ -1,0 +1,18 @@
+id: trade-goods.gambling-devices-equipment
+type: tradeGood
+fields:
+  lot: 25
+  basePrice: 4000
+  tons: 1d6
+  purchaseCodes:
+    - hi
+    - ri
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - na
+    - ni
+  saleDms:
+    - 2
+    - 1

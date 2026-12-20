@@ -1484,3 +1484,141 @@ tags.creation.ship.name: Ship design
 actions.create-ship.name: Ship design
 actions.create-ship.results.made.name: Made
 fields.shipDesign.fireControl.name: 'Fire control for empty hardpoints (tons)'
+tags.trade.name: Trade
+types.tradeGood.name: Trade goods
+types.tradeGood.fields.lot.name: Lot (D66)
+types.tradeGood.fields.common.name: Common goods
+types.tradeGood.fields.illegal.name: Illegal
+types.tradeGood.fields.unusual.name: Unusual cargo
+types.tradeGood.fields.basePrice.name: Base price (Cr a ton)
+types.tradeGood.fields.tons.name: Tons available
+types.tradeGood.fields.tonsMultiplier.name: Tons multiplier
+types.tradeGood.fields.purchaseCodes.name: Purchase DM trade codes
+types.tradeGood.fields.purchaseDms.name: Purchase DMs
+types.tradeGood.fields.saleCodes.name: Sale DM trade codes
+types.tradeGood.fields.saleDms.name: Sale DMs
+types.tradeGood.state.paid.name: Paid (Cr)
+fields.world.starport.name: Starport
+fields.world.size.name: Size
+fields.world.atmosphere.name: Atmosphere
+fields.world.hydrographics.name: Hydrographics
+fields.world.population.name: Population
+fields.world.government.name: Government
+fields.world.lawLevel.name: Law level
+fields.world.techLevel.name: Tech level
+fields.world.starport.values.a.name: A (Excellent)
+fields.world.starport.values.b.name: B (Good)
+fields.world.starport.values.c.name: C (Routine)
+fields.world.starport.values.d.name: D (Poor)
+fields.world.starport.values.e.name: E (Frontier)
+fields.world.starport.values.x.name: X (None)
+fields.world.tradeCodes.name: Trade codes
+fields.trade.attempts.name: Attempts this month
+fields.trade.blackMarket.name: Black market
+fields.trade.available.lot1.name: 'Basic Consumable Goods (tons)'
+fields.trade.available.lot2.name: 'Basic Electronics (tons)'
+fields.trade.available.lot3.name: 'Basic Machine Parts (tons)'
+fields.trade.available.lot4.name: 'Basic Manufactured Goods (tons)'
+fields.trade.available.lot5.name: 'Basic Raw Materials (tons)'
+fields.trade.available.lot6.name: 'Basic Unrefined Ore (tons)'
+fields.trade.available.lot11.name: 'Advanced Electronics (tons)'
+fields.trade.available.lot12.name: 'Advanced Manufactured Goods (tons)'
+fields.trade.available.lot13.name: 'Agricultural Equipment (tons)'
+fields.trade.available.lot14.name: 'Animal Products (tons)'
+fields.trade.available.lot15.name: 'Collectibles (tons)'
+fields.trade.available.lot16.name: 'Computers & Computer Parts (tons)'
+fields.trade.available.lot21.name: 'Crystals & Gems (tons)'
+fields.trade.available.lot22.name: 'Cybernetic Parts (tons)'
+fields.trade.available.lot23.name: 'Food Service Equipment (tons)'
+fields.trade.available.lot24.name: 'Furniture (tons)'
+fields.trade.available.lot25.name: 'Gambling Devices & Equipment (tons)'
+fields.trade.available.lot26.name: 'Grav Vehicles (tons)'
+fields.trade.available.lot31.name: 'Grocery Products (tons)'
+fields.trade.available.lot32.name: 'Household Appliances (tons)'
+fields.trade.available.lot33.name: 'Industrial Supplies (tons)'
+fields.trade.available.lot34.name: 'Liquor & Other Intoxicants (tons)'
+fields.trade.available.lot35.name: 'Luxury Goods (tons)'
+fields.trade.available.lot36.name: 'Manufacturing Equipment (tons)'
+fields.trade.available.lot41.name: 'Medical Equipment (tons)'
+fields.trade.available.lot42.name: 'Petrochemicals (tons)'
+fields.trade.available.lot43.name: 'Pharmaceuticals (tons)'
+fields.trade.available.lot44.name: 'Polymers (tons)'
+fields.trade.available.lot45.name: 'Precious Metals (tons)'
+fields.trade.available.lot46.name: 'Radioactives (tons)'
+fields.trade.available.lot51.name: 'Robots & Drones (tons)'
+fields.trade.available.lot52.name: 'Scientific Equipment (tons)'
+fields.trade.available.lot53.name: 'Survival Gear (tons)'
+fields.trade.available.lot54.name: 'Textiles (tons)'
+fields.trade.available.lot55.name: 'Uncommon Raw Materials (tons)'
+fields.trade.available.lot56.name: 'Uncommon Unrefined Ores (tons)'
+fields.trade.available.lot61.name: 'Illicit Luxury Goods (tons)'
+fields.trade.available.lot62.name: 'Illicit Pharmaceuticals (tons)'
+fields.trade.available.lot63.name: 'Medical Research Material (tons)'
+fields.trade.available.lot64.name: 'Military Equipment (tons)'
+fields.trade.available.lot65.name: 'Personal Weapons & Armor (tons)'
+fields.trade.available.lot66.name: 'Unusual Cargo (tons)'
+fields.trade.offerRole.name: Offer
+fields.trade.offerRole.values.none.name: None
+fields.trade.offerRole.values.buy.name: To buy
+fields.trade.offerRole.values.sell.name: To sell
+fields.trade.offerGood.name: Offer goods
+fields.trade.offerTons.name: Offer tons
+fields.trade.offerPrice.name: Offer price (Cr a ton)
+actions.find-trader.name: Find a supplier or buyer
+actions.find-trader.params.role.name: 'Looking for'
+actions.find-trader.params.role.values.supplier.name: 'Supplier'
+actions.find-trader.params.role.values.buyer.name: 'Buyer'
+actions.find-trader.params.market.name: 'Market'
+actions.find-trader.params.market.values.standard.name: 'Standard (Broker)'
+actions.find-trader.params.market.values.black-market.name: 'Black market (Streetwise)'
+actions.find-trader.params.market.values.online.name: 'Online (Computer, TL 8+)'
+actions.find-trader.params.characteristic.name: 'Characteristic'
+actions.find-trader.params.characteristic.values.edu.name: 'Edu'
+actions.find-trader.params.characteristic.values.soc.name: 'Soc'
+actions.find-trader.params.bonus.name: 'Other DM'
+actions.find-trader.results.found.name: Found
+actions.find-trader.results.not-found.name: Not found
+actions.find-trader.results.refused.name: Not possible
+actions.goods-available.name: Goods available
+actions.goods-available.results.listed.name: Listed
+actions.buy-goods.name: Buy goods
+actions.buy-goods.params.good.name: 'Goods'
+actions.buy-goods.params.tons.name: 'Tons'
+actions.buy-goods.params.characteristic.name: 'Characteristic'
+actions.buy-goods.params.characteristic.values.int.name: 'Int'
+actions.buy-goods.params.characteristic.values.soc.name: 'Soc'
+actions.buy-goods.params.broker.name: 'Local broker skill (0: none)'
+actions.buy-goods.params.supplierDm.name: "Supplier's DM"
+actions.buy-goods.params.bonus.name: 'Other DM'
+actions.buy-goods.results.offer.name: Offer
+actions.buy-goods.results.refused.name: Refused
+actions.sell-goods.name: Sell goods
+actions.sell-goods.params.good.name: 'Goods'
+actions.sell-goods.params.tons.name: 'Tons'
+actions.sell-goods.params.characteristic.name: 'Characteristic'
+actions.sell-goods.params.characteristic.values.int.name: 'Int'
+actions.sell-goods.params.characteristic.values.soc.name: 'Soc'
+actions.sell-goods.params.broker.name: 'Local broker skill (0: none)'
+actions.sell-goods.params.buyerDm.name: "Buyer's DM"
+actions.sell-goods.params.bonus.name: 'Other DM'
+actions.sell-goods.results.offer.name: Offer
+actions.sell-goods.results.refused.name: Refused
+actions.trade-price.name: Trade price
+actions.trade-price.params.good.name: 'Goods'
+actions.trade-price.params.side.name: 'Side'
+actions.trade-price.params.side.values.buy.name: 'Buy'
+actions.trade-price.params.side.values.sell.name: 'Sell'
+actions.trade-price.params.characteristic.name: 'Characteristic'
+actions.trade-price.params.characteristic.values.int.name: 'Int'
+actions.trade-price.params.characteristic.values.soc.name: 'Soc'
+actions.trade-price.params.broker.name: 'Local broker skill (0: none)'
+actions.trade-price.params.otherDm.name: "The other party's DM"
+actions.trade-price.params.bonus.name: 'Other DM'
+actions.trade-price.params.tons.name: 'Tons'
+actions.trade-price.results.priced.name: Priced
+actions.close-deal.name: Close the deal
+actions.close-deal.params.accept.name: 'Accept'
+actions.close-deal.results.bought.name: Bought
+actions.close-deal.results.sold.name: Sold
+actions.close-deal.results.dropped.name: Refused the offer
+actions.close-deal.results.refused.name: Not possible

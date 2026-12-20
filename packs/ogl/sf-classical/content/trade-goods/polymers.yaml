@@ -1,0 +1,19 @@
+id: trade-goods.polymers
+type: tradeGood
+fields:
+  lot: 44
+  basePrice: 7000
+  tons: 4d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - in
+    - ri
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - ni
+    - va
+  saleDms:
+    - 2
+    - 1

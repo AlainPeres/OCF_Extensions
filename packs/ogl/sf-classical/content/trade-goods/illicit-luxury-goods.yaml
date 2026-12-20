@@ -1,0 +1,19 @@
+id: trade-goods.illicit-luxury-goods
+type: tradeGood
+fields:
+  lot: 61
+  illegal: true
+  basePrice: 150000
+  tons: 1d6
+  purchaseCodes:
+    - ag
+    - ga
+  purchaseDms:
+    - 2
+    - 3
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 4
+    - 6

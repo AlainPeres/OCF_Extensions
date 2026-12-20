@@ -1,0 +1,19 @@
+id: trade-goods.uncommon-raw-materials
+type: tradeGood
+fields:
+  lot: 55
+  basePrice: 50000
+  tons: 2d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ag
+    - ni
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - in
+    - na
+  saleDms:
+    - 2
+    - 1

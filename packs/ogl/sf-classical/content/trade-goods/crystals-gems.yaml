@@ -1,0 +1,19 @@
+id: trade-goods.crystals-gems
+type: tradeGood
+fields:
+  lot: 21
+  basePrice: 20000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ni
+    - na
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - in
+    - ri
+  saleDms:
+    - 1
+    - 2

@@ -1,0 +1,8 @@
+id: trade-goods.basic-machine-parts
+type: tradeGood
+fields:
+  lot: 3
+  common: true
+  basePrice: 10000
+  tons: 2d6
+  tonsMultiplier: 5

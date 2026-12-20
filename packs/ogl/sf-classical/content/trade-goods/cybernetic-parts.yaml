@@ -1,0 +1,19 @@
+id: trade-goods.cybernetic-parts
+type: tradeGood
+fields:
+  lot: 22
+  basePrice: 250000
+  tons: 1d6
+  tonsMultiplier: 5
+  purchaseCodes:
+    - ht
+    - ri
+  purchaseDms:
+    - 3
+    - 2
+  saleCodes:
+    - na
+    - ni
+  saleDms:
+    - 1
+    - 2
