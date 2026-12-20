@@ -897,6 +897,81 @@ weapons.robot-surgical-tools.name: Surgical Tools
 weapons.robot-surgical-tools.description: An integral weapon of robots (Autodoc).
 weapons.robot-punch.name: Robot Punch
 weapons.robot-punch.description: An integral weapon of robots (Servitor).
+weapons.vehicle-ballista-catapult-tl-1.name: Ballista/Catapult-TL 1
+weapons.vehicle-mortar-tl-2.name: Mortar-TL 2
+weapons.vehicle-rocket-artillery-tl-2.name: Rocket Artillery-TL 2
+weapons.vehicle-artillery-gun-tl-3.name: Artillery Gun-TL 3
+weapons.vehicle-howitzer-tl-3.name: Howitzer-TL 3
+weapons.vehicle-artillery-gun-tl-4.name: Artillery Gun-TL 4
+weapons.vehicle-howitzer-tl-4.name: Howitzer-TL 4
+weapons.vehicle-machine-gun-tl-5.name: Machine Gun-TL 5
+weapons.vehicle-mortar-tl-5.name: Mortar-TL 5
+weapons.vehicle-rocket-artillery-tl-5.name: Rocket Artillery-TL 5
+weapons.vehicle-autocannon-tl-6.name: Autocannon-TL 6
+weapons.vehicle-artillery-gun-tl-7.name: Artillery Gun-TL 7
+weapons.vehicle-howitzer-tl-7.name: Howitzer-TL 7
+weapons.vehicle-mortar-tl-7.name: Mortar-TL 7
+weapons.vehicle-pulse-laser-tl-7.name: Pulse Laser-TL 7
+weapons.vehicle-rocket-artillery-tl-7.name: Rocket Artillery-TL 7
+weapons.vehicle-autocannon-tl-8.name: Autocannon-TL 8
+weapons.vehicle-machine-gun-tl-8.name: Machine Gun-TL 8
+weapons.vehicle-mass-driver-tl-8.name: Mass Driver-TL 8
+weapons.vehicle-railgun-tl-8.name: Railgun-TL 8
+weapons.vehicle-beam-laser-tl-9.name: Beam Laser-TL 9
+weapons.vehicle-artillery-gun-tl-10.name: Artillery Gun-TL 10
+weapons.vehicle-autocannon-tl-10.name: Autocannon-TL 10
+weapons.vehicle-howitzer-tl-10.name: Howitzer-TL 10
+weapons.vehicle-mass-driver-tl-10.name: Mass Driver-TL 10
+weapons.vehicle-mortar-tl-10.name: Mortar-TL 10
+weapons.vehicle-plasma-gun-tl-10.name: Plasma Gun-TL 10
+weapons.vehicle-pulse-laser-tl-10.name: Pulse Laser-TL 10
+weapons.vehicle-railgun-tl-10.name: Railgun-TL 10
+weapons.vehicle-rocket-artillery-tl-10.name: Rocket Artillery-TL 10
+weapons.vehicle-beam-laser-tl-11.name: Beam Laser-TL 11
+weapons.vehicle-meson-accelerator-tl-11.name: Meson Accelerator-TL 11
+weapons.vehicle-artillery-gun-tl-12.name: Artillery Gun-TL 12
+weapons.vehicle-fusion-gun-tl-12.name: Fusion Gun-TL 12
+weapons.vehicle-gauss-cannon-tl-12.name: Gauss Cannon-TL 12
+weapons.vehicle-howitzer-tl-12.name: Howitzer-TL 12
+weapons.vehicle-mortar-tl-12.name: Mortar-TL 12
+weapons.vehicle-plasma-gun-tl-12.name: Plasma Gun-TL 12
+weapons.vehicle-rapid-pulse-plasma-gun-tl-12.name: Rapid Pulse Plasma Gun-TL 12
+weapons.vehicle-rocket-artillery-tl-12.name: Rocket Artillery-TL 12
+weapons.vehicle-beam-laser-tl-13.name: Beam Laser-TL 13
+weapons.vehicle-mass-driver-tl-13.name: Mass Driver-TL 13
+weapons.vehicle-meson-accelerator-tl-13.name: Meson Accelerator-TL 13
+weapons.vehicle-pulse-laser-tl-13.name: Pulse Laser-TL 13
+weapons.vehicle-railgun-tl-13.name: Railgun-TL 13
+weapons.vehicle-rapid-pulse-fusion-gun-tl-14.name: Rapid Pulse Fusion Gun-TL 14
+weapons.vehicle-artillery-gun-tl-15.name: Artillery Gun-TL 15
+weapons.vehicle-fusion-gun-tl-15.name: Fusion Gun-TL 15
+weapons.vehicle-gauss-cannon-tl-15.name: Gauss Cannon-TL 15
+weapons.vehicle-howitzer-tl-15.name: Howitzer-TL 15
+weapons.vehicle-meson-accelerator-tl-15.name: Meson Accelerator-TL 15
+weapons.vehicle-mortar-tl-15.name: Mortar-TL 15
+weapons.vehicle-plasma-gun-tl-15.name: Plasma Gun-TL 15
+weapons.vehicle-pulse-laser-tl-15.name: Pulse Laser-TL 15
+weapons.vehicle-rapid-pulse-plasma-gun-tl-15.name: Rapid Pulse Plasma Gun-TL 15
+weapons.vehicle-rocket-artillery-tl-15.name: Rocket Artillery-TL 15
+weapons.vehicle-beam-laser-tl-16.name: Beam Laser-TL 16
+weapons.vehicle-mass-driver-tl-16.name: Mass Driver-TL 16
+weapons.vehicle-railgun-tl-16.name: Railgun-TL 16
+weapons.vehicle-rapid-pulse-fusion-gun-tl-16.name: Rapid Pulse Fusion Gun-TL 16
+weapons.vehicle-artillery-gun-tl-17.name: Artillery Gun-TL 17
+weapons.vehicle-fusion-gun-tl-17.name: Fusion Gun-TL 17
+weapons.vehicle-gauss-cannon-tl-17.name: Gauss Cannon-TL 17
+weapons.vehicle-howitzer-tl-17.name: Howitzer-TL 17
+weapons.vehicle-mortar-tl-17.name: Mortar-TL 17
+weapons.vehicle-plasma-gun-tl-17.name: Plasma Gun-TL 17
+weapons.vehicle-pulse-laser-tl-17.name: Pulse Laser-TL 17
+weapons.vehicle-rapid-pulse-plasma-gun-tl-17.name: Rapid Pulse Plasma Gun-TL 17
+weapons.vehicle-rocket-artillery-tl-17.name: Rocket Artillery-TL 17
+weapons.vehicle-beam-laser-tl-18.name: Beam Laser-TL 18
+weapons.vehicle-disintegrator-tl-18.name: Disintegrator-TL 18
+weapons.vehicle-mass-driver-tl-18.name: Mass Driver-TL 18
+weapons.vehicle-meson-accelerator-tl-18.name: Meson Accelerator-TL 18
+weapons.vehicle-railgun-tl-18.name: Railgun-TL 18
+weapons.vehicle-rapid-pulse-fusion-gun-tl-18.name: Rapid Pulse Fusion Gun-TL 18
 ship-weapons.missile-rack.name: Missile Rack
 ship-weapons.pulse-laser.name: Pulse Laser
 ship-weapons.sandcaster.name: Sandcaster

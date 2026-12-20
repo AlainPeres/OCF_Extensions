@@ -1,0 +1,13 @@
+id: weapons.vehicle-mass-driver-tl-16
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: extreme
+  damage: 14d6
+  rateOfFire: '1'
+  radius: 7.5
+  recoil: true
+  vehicleMounted: true
+  cost: 350000
+  technologyLevel: 16

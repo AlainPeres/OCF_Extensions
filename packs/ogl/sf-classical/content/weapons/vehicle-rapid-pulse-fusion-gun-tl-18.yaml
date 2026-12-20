@@ -1,0 +1,13 @@
+id: weapons.vehicle-rapid-pulse-fusion-gun-tl-18
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 17d6
+  rateOfFire: 1/24
+  radius: 60
+  attackDm: -2
+  vehicleMounted: true
+  cost: 520000
+  technologyLevel: 18

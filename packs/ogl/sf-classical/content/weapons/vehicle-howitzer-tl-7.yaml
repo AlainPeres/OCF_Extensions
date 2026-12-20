@@ -1,0 +1,13 @@
+id: weapons.vehicle-howitzer-tl-7
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 8d6
+  rateOfFire: '1'
+  radius: 20
+  recoil: true
+  vehicleMounted: true
+  cost: 120000
+  technologyLevel: 7

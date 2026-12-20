@@ -1,0 +1,13 @@
+id: weapons.vehicle-artillery-gun-tl-12
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 13d6
+  rateOfFire: '1'
+  radius: 40
+  recoil: true
+  vehicleMounted: true
+  cost: 360000
+  technologyLevel: 12

@@ -1,0 +1,12 @@
+id: weapons.vehicle-rocket-artillery-tl-10
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 6d6
+  rateOfFire: 1/12
+  radius: 15
+  vehicleMounted: true
+  cost: 12000
+  technologyLevel: 10

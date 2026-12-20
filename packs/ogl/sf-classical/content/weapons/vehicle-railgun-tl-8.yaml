@@ -1,0 +1,13 @@
+id: weapons.vehicle-railgun-tl-8
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 6d6
+  rateOfFire: 1/3
+  radius: 3
+  recoil: true
+  vehicleMounted: true
+  cost: 150000
+  technologyLevel: 8

@@ -1,0 +1,12 @@
+id: weapons.vehicle-ballista-catapult-tl-1
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-long
+  damage: 3d6
+  rateOfFire: '1'
+  recoil: true
+  vehicleMounted: true
+  cost: 1500
+  technologyLevel: 1

@@ -1,0 +1,12 @@
+id: weapons.vehicle-plasma-gun-tl-10
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 9d6
+  rateOfFire: 1/6
+  radius: 15
+  vehicleMounted: true
+  cost: 70000
+  technologyLevel: 10

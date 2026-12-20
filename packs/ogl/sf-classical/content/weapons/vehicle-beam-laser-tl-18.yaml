@@ -1,0 +1,12 @@
+id: weapons.vehicle-beam-laser-tl-18
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: extreme
+  damage: 13d6
+  rateOfFire: 1/3
+  radius: 30
+  vehicleMounted: true
+  cost: 240000
+  technologyLevel: 18

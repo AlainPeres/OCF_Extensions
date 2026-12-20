@@ -1,0 +1,14 @@
+id: weapons.vehicle-meson-accelerator-tl-13
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 13d6
+  rateOfFire: 1/6
+  radius: 10
+  recoil: true
+  ignoresArmor: true
+  vehicleMounted: true
+  cost: 180000
+  technologyLevel: 13

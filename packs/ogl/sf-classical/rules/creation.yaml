@@ -869,7 +869,7 @@ actions:
             options:
               content:
                 type: weapon
-                where: "itemField(item.id, 'cost', 0) > 0 && itemField(item.id, 'cost', 0) <= money.cash"
+                where: "itemField(item.id, 'cost', 0) > 0 && itemField(item.id, 'cost', 0) <= money.cash && !item.vehicleMounted"
             repeat: { max: 1, min: 0 }
             recommend: "'#done'"
           - id: armor

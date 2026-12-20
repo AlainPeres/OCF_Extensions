@@ -1,0 +1,13 @@
+id: weapons.vehicle-mass-driver-tl-13
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: extreme
+  damage: 13d6
+  rateOfFire: '1'
+  radius: 6
+  recoil: true
+  vehicleMounted: true
+  cost: 325000
+  technologyLevel: 13

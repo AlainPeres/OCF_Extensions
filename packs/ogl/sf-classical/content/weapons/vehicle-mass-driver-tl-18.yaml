@@ -1,0 +1,12 @@
+id: weapons.vehicle-mass-driver-tl-18
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: extreme
+  damage: 17d6
+  rateOfFire: '1'
+  radius: 9
+  vehicleMounted: true
+  cost: 600000
+  technologyLevel: 18

@@ -1,0 +1,12 @@
+id: weapons.vehicle-machine-gun-tl-8
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: rifle
+  damage: 6d6
+  rateOfFire: 0/100
+  recoil: true
+  vehicleMounted: true
+  cost: 9000
+  technologyLevel: 8

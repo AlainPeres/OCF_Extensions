@@ -1,0 +1,13 @@
+id: weapons.vehicle-railgun-tl-10
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 7d6
+  rateOfFire: 1/6
+  radius: 4.5
+  recoil: true
+  vehicleMounted: true
+  cost: 175000
+  technologyLevel: 10

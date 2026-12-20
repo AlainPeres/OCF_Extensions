@@ -74,6 +74,9 @@ situational:
     type: boolean
   - id: extremeCold
     type: boolean
+  # Shooting at a vehicle (Vehicles in Personal Combat): +1 to hit most vehicles.
+  - id: targetVehicle
+    type: boolean
 
 actions:
   # An attack with a weapon (Personal Combat, Attack): 2d6 + the weapon's skill + Str or Dex DM
@@ -87,7 +90,19 @@ actions:
       weapon: { type: id, of: weapon }
       range:
         type: enum
-        values: [personal, close, short, medium, long, very-long, distant]
+        values:
+          [
+            personal,
+            close,
+            short,
+            medium,
+            long,
+            very-long,
+            distant,
+            very-distant,
+            extreme,
+            continental,
+          ]
         default: close
       characteristic: { type: enum, values: [str, dex], default: dex }
       thrown: { type: boolean, default: false }
@@ -125,15 +140,23 @@ actions:
         cases:
           - when: true
             flags:
+              # Attack Difficulties by Weapon Type (Vehicle Design System, with the core rules'):
+              # Personal to Continental; -99: no attack at that range.
               rangeDm: >-
-                (flags.category == 'close-quarters' ? [0, -2, -99, -99, -99, -99, -99]
-                  : flags.category == 'extended-reach' ? [-2, 0, -99, -99, -99, -99, -99]
-                  : flags.category == 'thrown' ? [-99, 0, -2, -2, -99, -99, -99]
-                  : flags.category == 'pistol' ? [-2, 0, 0, -2, -4, -99, -99]
-                  : flags.category == 'rifle' ? [-4, -2, 0, 0, 0, -2, -4]
-                  : flags.category == 'shotgun' ? [-2, 0, -2, -2, -4, -99, -99]
-                  : flags.category == 'assault-weapon' ? [-2, 0, 0, 0, -2, -4, -6]
-                  : [-4, -2, -2, 0, 0, -2, -4])[indexOf(['personal', 'close', 'short', 'medium', 'long', 'very-long', 'distant'], params.range)]
+                (flags.category == 'close-quarters' ? [0, -2, -99, -99, -99, -99, -99, -99, -99, -99]
+                  : flags.category == 'extended-reach' ? [-2, 0, -99, -99, -99, -99, -99, -99, -99, -99]
+                  : flags.category == 'thrown' ? [-99, 0, -2, -2, -99, -99, -99, -99, -99, -99]
+                  : flags.category == 'pistol' ? [-2, 0, 0, -2, -4, -99, -99, -99, -99, -99]
+                  : flags.category == 'rifle' ? [-4, -2, 0, 0, 0, -2, -4, -99, -99, -99]
+                  : flags.category == 'shotgun' ? [-2, 0, -2, -2, -4, -99, -99, -99, -99, -99]
+                  : flags.category == 'assault-weapon' ? [-2, 0, 0, 0, -2, -4, -6, -99, -99, -99]
+                  : flags.category == 'very-long' ? [-99, -2, 0, -2, -4, -6, -99, -99, -99, -99]
+                  : flags.category == 'distant' ? [-99, -4, -2, 0, -2, -4, -6, -99, -99, -99]
+                  : flags.category == 'very-distant' ? [-99, -4, -2, 0, 0, -2, -4, -6, -99, -99]
+                  : flags.category == 'extreme' ? [-99, -6, -4, -2, 0, 0, -2, -4, -6, -99]
+                  : flags.category == 'continental' ? [-99, -6, -4, -2, 0, 0, 0, -2, -4, -6]
+                  : [-4, -2, -2, 0, 0, -2, -4, -99, -99, -99])[indexOf(['personal', 'close', 'short', 'medium',
+                  'long', 'very-long', 'distant', 'very-distant', 'extreme', 'continental'], params.range)]
               owned: 'countCopies(copy.item == flags.skill) > 0'
               level: maxCopies(copy.state.level, copy.item == flags.skill)
               groups: "itemField(flags.skill, 'groups', [])"
@@ -171,6 +194,9 @@ actions:
           - value: >-
               situational.zeroGravityRecoil && itemField(params.weapon, 'recoil', false)
                 ? (flags.gyrostabilizer ? -1 : -2) : 0
+          # A pulse weapon's DM -2 (Vehicular Weapons); a vehicle target's +1.
+          - value: "itemField(params.weapon, 'attackDm', 0)"
+          - value: 'situational.targetVehicle ? 1 : 0'
           - value: check.dmPenalty
           - value: params.bonus
       - id: damage
@@ -193,6 +219,8 @@ actions:
           total: steps.roll.total
           effect: steps.roll.total - 8
           damage: 'has(steps.damage) ? steps.damage.total : 0'
+          ignoresArmor: "itemField(params.weapon, 'ignoresArmor', false)"
+          radius: "itemField(params.weapon, 'radius', 0)"
 
   # A characteristic check (Skills, Skill Checks): 2d6 + the characteristic DM + the difficulty.
   - id: characteristic-check

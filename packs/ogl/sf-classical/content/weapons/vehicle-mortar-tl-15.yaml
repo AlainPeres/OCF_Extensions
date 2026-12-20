@@ -1,0 +1,13 @@
+id: weapons.vehicle-mortar-tl-15
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 10d6
+  rateOfFire: 1/4
+  radius: 50
+  recoil: true
+  vehicleMounted: true
+  cost: 20000
+  technologyLevel: 15

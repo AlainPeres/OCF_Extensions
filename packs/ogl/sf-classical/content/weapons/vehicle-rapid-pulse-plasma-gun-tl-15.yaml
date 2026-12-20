@@ -1,0 +1,13 @@
+id: weapons.vehicle-rapid-pulse-plasma-gun-tl-15
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 12d6
+  rateOfFire: 1/15
+  radius: 25
+  attackDm: -2
+  vehicleMounted: true
+  cost: 100000
+  technologyLevel: 15

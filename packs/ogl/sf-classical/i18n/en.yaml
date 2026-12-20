@@ -934,3 +934,44 @@ actions.ship-attack.params.personalTarget.name: Personal-scale target
 types.shipWeapon.fields.personalDamage.name: Damage against a personal-scale target
 types.shipWeapon.fields.personalMultiplier.name: Personal-scale multiplier
 types.shipWeapon.fields.personalRads.name: Rads against a personal-scale target
+situational.targetVehicle.name: Target is a vehicle
+types.weapon.fields.vehicleMounted.name: Vehicle-mounted
+types.weapon.fields.radius.name: Radius (m)
+types.weapon.fields.attackDm.name: Attack DM
+types.weapon.fields.ignoresArmor.name: Ignores armor
+actions.attack.params.range.values.very-distant.name: Very Distant
+actions.attack.params.range.values.extreme.name: Extreme
+actions.attack.params.range.values.continental.name: Continental
+actions.drive-vehicle.name: Drive Vehicle
+actions.drive-vehicle.description: >-
+  The driver's check with the vehicle's skill and Agility, less its drive hits: control, evasive
+  action, ram, stunt or weave.
+actions.drive-vehicle.params.vehicle.name: Vehicle
+actions.drive-vehicle.params.maneuver.name: Maneuver
+actions.drive-vehicle.params.maneuver.values.control.name: Control
+actions.drive-vehicle.params.maneuver.values.evasive-action.name: Evasive action
+actions.drive-vehicle.params.maneuver.values.ram.name: Ram
+actions.drive-vehicle.params.maneuver.values.stunt.name: Stunt
+actions.drive-vehicle.params.maneuver.values.weave.name: Weave
+actions.drive-vehicle.params.difficulty.name: Difficulty
+actions.drive-vehicle.params.difficulty.values.simple.name: Simple
+actions.drive-vehicle.params.difficulty.values.easy.name: Easy
+actions.drive-vehicle.params.difficulty.values.routine.name: Routine
+actions.drive-vehicle.params.difficulty.values.average.name: Average
+actions.drive-vehicle.params.difficulty.values.difficult.name: Difficult
+actions.drive-vehicle.params.difficulty.values.very-difficult.name: Very Difficult
+actions.drive-vehicle.params.difficulty.values.formidable.name: Formidable
+actions.drive-vehicle.params.weave.name: Weaving number
+actions.drive-vehicle.params.bonus.name: Bonus
+actions.drive-vehicle.results.success.name: Success
+actions.drive-vehicle.results.failure.name: Failure
+actions.drive-vehicle.results.crashed.name: Crashed
+actions.drive-vehicle.results.disabled.name: Drive disabled
+actions.collision.name: Collision
+actions.collision.description: >-
+  1D6 per 10 kph to whatever is hit and to a vehicle carried; unsecured passengers take as much
+  and are thrown, secured ones a quarter.
+actions.collision.params.vehicle.name: Vehicle (damaged too)
+actions.collision.params.speed.name: Speed (kph)
+actions.collision.params.secured.name: Passengers secured
+actions.collision.results.collided.name: Collided

@@ -1,0 +1,12 @@
+id: weapons.vehicle-machine-gun-tl-5
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: rifle
+  damage: 4d6
+  rateOfFire: 0/20
+  recoil: true
+  vehicleMounted: true
+  cost: 6000
+  technologyLevel: 5

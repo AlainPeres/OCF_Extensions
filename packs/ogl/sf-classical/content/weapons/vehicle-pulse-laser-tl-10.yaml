@@ -1,0 +1,13 @@
+id: weapons.vehicle-pulse-laser-tl-10
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 7d6
+  rateOfFire: 1/6
+  radius: 15
+  attackDm: -2
+  vehicleMounted: true
+  cost: 90000
+  technologyLevel: 10

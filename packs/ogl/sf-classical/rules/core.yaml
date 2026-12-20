@@ -490,7 +490,21 @@ contentTypes:
       range:
         type: enum
         values:
-          [close-quarters, extended-reach, thrown, pistol, rifle, shotgun, assault-weapon, rocket]
+          [
+            close-quarters,
+            extended-reach,
+            thrown,
+            pistol,
+            rifle,
+            shotgun,
+            assault-weapon,
+            rocket,
+            very-long,
+            distant,
+            very-distant,
+            extreme,
+            continental,
+          ]
         default: close-quarters
       thrown: { type: boolean, default: false }
       damage: { type: dice }
@@ -502,6 +516,12 @@ contentTypes:
       technologyLevel: { type: integer }
       # A robot's integral weapon (Robots and Drones), not sold on its own.
       integral: { type: boolean, default: false }
+      # A vehicular weapon (Vehicle Design System): mounted on a vehicle, its blast radius in
+      # meters, a pulse weapon's attack DM -2, a meson weapon ignoring armor.
+      vehicleMounted: { type: boolean, default: false }
+      radius: { type: decimal }
+      attackDm: { type: integer, default: 0 }
+      ignoresArmor: { type: boolean, default: false }
 
   # Armor (Armor): its rating (and against lasers, where it differs), the skill it needs, cost
   # and TL. One suit at a time, Reflec aside.

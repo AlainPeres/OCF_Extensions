@@ -1,0 +1,13 @@
+id: weapons.vehicle-gauss-cannon-tl-15
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 12d6
+  rateOfFire: 1/15
+  radius: 7.5
+  recoil: true
+  vehicleMounted: true
+  cost: 500000
+  technologyLevel: 15

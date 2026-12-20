@@ -1,0 +1,12 @@
+id: weapons.vehicle-rocket-artillery-tl-2
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-long
+  damage: 2d6
+  rateOfFire: '1'
+  radius: 5
+  vehicleMounted: true
+  cost: 4000
+  technologyLevel: 2

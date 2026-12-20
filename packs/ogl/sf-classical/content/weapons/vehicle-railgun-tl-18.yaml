@@ -1,0 +1,12 @@
+id: weapons.vehicle-railgun-tl-18
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: extreme
+  damage: 13d6
+  rateOfFire: 1/15
+  radius: 9
+  vehicleMounted: true
+  cost: 500000
+  technologyLevel: 18

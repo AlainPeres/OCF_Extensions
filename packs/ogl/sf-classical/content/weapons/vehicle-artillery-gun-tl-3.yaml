@@ -1,0 +1,13 @@
+id: weapons.vehicle-artillery-gun-tl-3
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 7d6
+  rateOfFire: '1'
+  radius: 10
+  recoil: true
+  vehicleMounted: true
+  cost: 120000
+  technologyLevel: 3

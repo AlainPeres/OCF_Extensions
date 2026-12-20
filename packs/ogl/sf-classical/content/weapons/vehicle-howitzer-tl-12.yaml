@@ -1,0 +1,13 @@
+id: weapons.vehicle-howitzer-tl-12
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 11d6
+  rateOfFire: 1/2
+  radius: 40
+  recoil: true
+  vehicleMounted: true
+  cost: 180000
+  technologyLevel: 12

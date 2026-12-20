@@ -1,0 +1,13 @@
+id: weapons.vehicle-autocannon-tl-6
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 6d6
+  rateOfFire: 1/4
+  radius: 1.5
+  recoil: true
+  vehicleMounted: true
+  cost: 200000
+  technologyLevel: 6

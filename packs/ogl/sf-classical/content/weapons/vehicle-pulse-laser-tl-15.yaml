@@ -1,0 +1,13 @@
+id: weapons.vehicle-pulse-laser-tl-15
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: extreme
+  damage: 10d6
+  rateOfFire: 1/6
+  radius: 25
+  attackDm: -2
+  vehicleMounted: true
+  cost: 120000
+  technologyLevel: 15

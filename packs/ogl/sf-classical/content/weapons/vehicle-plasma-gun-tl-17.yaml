@@ -1,0 +1,12 @@
+id: weapons.vehicle-plasma-gun-tl-17
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 15d6
+  rateOfFire: 1/6
+  radius: 30
+  vehicleMounted: true
+  cost: 130000
+  technologyLevel: 17

@@ -1,0 +1,13 @@
+id: weapons.vehicle-howitzer-tl-3
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: distant
+  damage: 5d6
+  rateOfFire: '1'
+  radius: 10
+  recoil: true
+  vehicleMounted: true
+  cost: 60000
+  technologyLevel: 3

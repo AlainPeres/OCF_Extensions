@@ -13,7 +13,7 @@
 //   the Dexterity halved on land, the great leap);
 // - content/psionic-talents (Psionics): the five talents and their learning DMs;
 // - content/weapons and content/armor (Equipment): melee and ranged weapons, grenades, heavy
-//   weapons and armor with their numbers;
+//   weapons and armor with their numbers, and the vehicular turret weapons (vehicle-…);
 // - content/gear (Equipment): communicators, computers, software, drugs, explosives, personal
 //   devices, sensory aids, shelters, survival equipment, tools, ammunition, weapon accessories;
 // - content/robots (Equipment, Robots and Drones): each stat block, its programs as software gear
@@ -1056,6 +1056,55 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
   }
   if (shipWeapons.length !== 12)
     report.push(`ship weapons: ${shipWeapons.length} read, 12 expected`);
+}
+
+// --- Vehicular weapons --------------------------------------------------------------------------
+// The Vehicle Design System's turret weapons (Vehicular Turret Weapons), as heavy weapons (Heavy
+// Weapons skill) mounted on vehicles: range category, damage, rate of fire, radius in meters,
+// recoil, cost and TL; a pulse weapon's DM -2 and a meson weapon ignoring armor (Special Weapon
+// Rules). The missile rack (its damage by missile) is left out.
+{
+  const VDS_RANGE = {
+    'ranged (rifle)': 'rifle',
+    'ranged (very long)': 'very-long',
+    'ranged (v long)': 'very-long',
+    'ranged (distant)': 'distant',
+    'ranged (v distant)': 'very-distant',
+    'ranged (extreme)': 'extreme',
+    'ranged (continental)': 'continental',
+  };
+  let count = 0;
+  for (const [name, techLevel, price, , rof, range, damage, radius, recoil] of tableRows(
+    read('014'),
+    'Vehicular Turret Weapons',
+  )) {
+    if (name === 'Missile Rack') continue;
+    const category = VDS_RANGE[range];
+    if (!category) {
+      report.push(`vehicular weapon ${name}: range ${range}`);
+      continue;
+    }
+    count++;
+    weapons.push({
+      id: `vehicle-${slug(name)}`,
+      name,
+      fields: {
+        weaponType: 'heavy',
+        skill: 'skills.heavy-weapons',
+        range: category,
+        damage: damage.toLowerCase(),
+        rateOfFire: rof,
+        radius: radius.match(/([\d.]+)m/) ? Number(radius.match(/([\d.]+)m/)[1]) : undefined,
+        recoil: recoil === 'Yes' || undefined,
+        attackDm: /Pulse/.test(name) ? -2 : undefined,
+        ignoresArmor: /Meson/.test(name) || undefined,
+        vehicleMounted: true,
+        cost: Number(price.replace(/[^\d]/g, '')),
+        technologyLevel: Number(techLevel),
+      },
+    });
+  }
+  if (count !== 75) report.push(`vehicular weapons: ${count} read, 75 expected`);
 }
 
 // --- Write --------------------------------------------------------------------------------------

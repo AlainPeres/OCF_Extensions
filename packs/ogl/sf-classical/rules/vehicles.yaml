@@ -1,0 +1,112 @@
+# Vehicles in personal combat (Personal Combat, Vehicles in Personal Combat) for the Classical SF
+# SRD: the driver's checks and collisions. Shooting at a vehicle is the attack with the
+# `targetVehicle` situational choice (+1); its damage is `vehicle-damage` (combat.yaml).
+
+actions:
+  # The driver's check (Vehicular Actions): the vehicle's skill (Dex) with its Agility DM (Vehicle
+  # Agility) and its drive hits (Drive: -1 after the first, -2 after the second; a third disables
+  # it), at a difficulty. Evasive action: the Effect is a DM against every attack on the vehicle or
+  # its passengers, and on the attacks made from it, until the driver's next action. Weave: the
+  # weaving number (up to one per 20 kph) as a penalty; a failure crashes into an obstacle, and a
+  # pursuer weaves at the same penalty. Ram and stunt: a check (a ram opposed by the target's
+  # driver), then `collision` for a ram.
+  - id: drive-vehicle
+    tags: [check]
+    params:
+      vehicle: { type: id, of: vehicle }
+      maneuver:
+        type: enum
+        values: [control, evasive-action, ram, stunt, weave]
+        default: control
+      difficulty:
+        type: enum
+        values: [simple, easy, routine, average, difficult, very-difficult, formidable]
+        default: average
+      weave: { type: integer, default: 1, min: 1 }
+      bonus: { type: integer, default: 0 }
+    results: [success, failure, crashed, disabled]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              skill: "itemField(params.vehicle, 'skill', @skills.vehicle)"
+              copy: 'filterList(character.inventory, x.item == params.vehicle)'
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              drive: 'size(flags.copy) > 0 ? flags.copy[0].state.drive : 0'
+              owned: 'countCopies(copy.item == flags.skill) > 0'
+              level: maxCopies(copy.state.level, copy.item == flags.skill)
+              groups: "itemField(flags.skill, 'groups', [])"
+      - id: cascade
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              cascade: >-
+                (size(flags.groups) > 0 && countCopies(copy.type == 'skill'
+                  && flags.groups[0] in itemField(copy.item, 'groups', [])) > 0)
+                || (size(flags.groups) > 1 && countCopies(copy.type == 'skill'
+                  && flags.groups[1] in itemField(copy.item, 'groups', [])) > 0)
+      - id: disabled
+        kind: outcome
+        when: flags.drive >= 3
+        result: "'disabled'"
+      - id: roll
+        kind: roll
+        bands: check
+        tags: [check]
+        parts:
+          - dice: 2d6
+          - value: characteristics.dex.dm
+          - value: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
+          - value: "itemField(params.vehicle, 'agility', 0)"
+          - value: '-flags.drive'
+          - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
+          - value: "params.maneuver == 'weave' ? -params.weave : 0"
+          - value: check.dmPenalty
+          - value: params.bonus
+      - id: result
+        kind: outcome
+        result: >-
+          steps.roll.band == 'success' ? 'success' : params.maneuver == 'weave' ? 'crashed' : 'failure'
+        data:
+          total: steps.roll.total
+          effect: steps.roll.total - 8
+          # Evasive action: the DM to attacks on and from the vehicle.
+          attackDm: "params.maneuver == 'evasive-action' && steps.roll.band == 'success' ? -(steps.roll.total - 8) : 0"
+          weavePenalty: "params.maneuver == 'weave' && steps.roll.band == 'success' ? -params.weave : 0"
+
+  # A collision (Collisions): 1D6 per 10 kph of speed (rounded up; a ram, per 10 kph of the speeds'
+  # difference) to whatever is hit and, when it is solid enough, to the vehicle: applied to a
+  # vehicle carried as `vehicle-damage` when `vehicle` is given. Unsecured passengers take the same
+  # damage and are thrown 3 meters per 10 kph; secured ones take a quarter.
+  - id: collision
+    tags: [combat]
+    params:
+      vehicle: { type: id, of: vehicle, optional: true }
+      speed: { type: integer, default: 10, min: 1 }
+      secured: { type: boolean, default: false }
+    results: [collided]
+    steps:
+      - id: damage
+        kind: roll
+        tags: [damage]
+        parts:
+          - dice: '(ceil(params.speed / 10))d6'
+      - id: toVehicle
+        kind: action
+        when: 'has(params.vehicle) && countCopies(copy.item == params.vehicle) > 0'
+        use: vehicle-damage
+        params: { vehicle: params.vehicle, amount: steps.damage.total }
+      - id: result
+        kind: outcome
+        result: "'collided'"
+        data:
+          damage: steps.damage.total
+          passengers: 'params.secured ? floor(steps.damage.total / 4) : steps.damage.total'
+          thrown: 'params.secured ? 0 : 3 * ceil(params.speed / 10)'

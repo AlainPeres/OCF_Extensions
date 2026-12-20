@@ -1,0 +1,13 @@
+id: weapons.vehicle-mass-driver-tl-8
+type: weapon
+fields:
+  weaponType: heavy
+  skill: skills.heavy-weapons
+  range: very-distant
+  damage: 10d6
+  rateOfFire: '1'
+  radius: 3
+  recoil: true
+  vehicleMounted: true
+  cost: 250000
+  technologyLevel: 8
