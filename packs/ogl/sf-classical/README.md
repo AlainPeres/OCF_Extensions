@@ -53,7 +53,8 @@ the license and its section 15).
   design sheet made by the Vehicle design start (chassis, armor, drives, controls,
   accommodations, the configuration, armor, drive and control options, communications, sensors,
   computer, life support, additional components and anti-missile systems, gun ports, weapons
-  mounted on fixed, pintle or ring mounts or in turrets; speed, agility, cargo, weapon points and
+  mounted on fixed, pintle or ring mounts or in turrets, heavy, light, rotary or coaxial,
+  ammunition, missiles and ordnance bays, with missiles, torpedoes and bombs launched; speed, agility, cargo, weapon points and
   price computed, with the 25% price floor); ship design the same way, made by the
   Ship design start (hull or small craft, armor, drives, fuel, bridge, computer, electronics,
   quarters, components, turrets, bays, screens and ammunition, armor options, alternative star

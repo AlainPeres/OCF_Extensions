@@ -3368,17 +3368,27 @@ after changing the sources.
   wheels or legs, off-road, tilt rotors; the autopilot, communications and their type, sensors,
   computer, life support; the additional components and anti-missile systems by number, floats,
   folding wings, a full galley, an operating theater, holding tanks, a hot tub, refrigeration;
-  gun ports), and formulas give the rest from the SRD's tables: tons and spaces, Hull, Structure
+  gun ports; ammunition in spaces, tactical missiles and the ordnance carried, in a dedicated or
+  general-purpose ordnance bay), and formulas give the rest from the SRD's tables: tons and spaces, Hull, Structure
   and armor (and against lasers), each part's spaces and price, the drive performance on the
   chassis, speed, cruising speed and range, fuel, agility and initiative, the sensors' Comms DM,
   a submersible's dive depths, the cargo left, price (a chassis' cuts stop at 25% of its price),
   construction time and TL, and the design's problems (a power plant smaller than the
   propulsion, no movement, more parts than spaces, no cockpit, an option on the wrong vehicle,
   environmental protection without life support, more weapons than weapon points, a weapon too
-  big for its mount). `mount-vehicle-weapon` puts a vehicular weapon on it (fixed, pintle or ring,
-  powered or not, a small or large turret, pop-up, a gun shield; how many) and
+  big for its mount, missiles without a missile rack, a dedicated bay with more than one
+  ordnance type; an ordnance bay takes a weapon point per 60 of its spaces).
+  `mount-vehicle-weapon` puts a vehicular weapon on it (fixed, pintle or ring, powered or not, a
+  small or large turret, pop-up, a gun shield; its heavy, light or rotary version; coaxial, all
+  its copies in one turret, a weapon point more for each beyond the first; how many) and
   `unmount-vehicle-weapon` takes it off: the weapons' spaces, weapon points, price and TL are
-  read from those copies;
+  read from those copies. The attack reads a mounted weapon's version: +1D6 heavy, -1D6 light or
+  rotary, a light one's range a band farther. `launch-vehicle-munition` fires a missile, torpedo
+  or bomb the design carries (not at Personal or Close range, nor beyond its own): the gunner's
+  Turret Weapons or Bay Weapons check gives the to-hit roll by its Effect (a smart missile's is
+  8+; +1 with a missile guidance system against a moving target), then the damage, a nuclear or
+  antimatter missile's radiation hit, a nuclear or antimatter bomb or torpedo's rads, and the
+  turns to impact; the design carries one fewer;
 - **`ship-design.yaml`**, Ship Design and Construction as a design sheet, made by the `ship` start
   (`create-ship`): hull (100 to 5,000 tons, or a small craft of 10 to 95 tons with its own
   tables), configuration, armor steps, the Thrust and Jump wanted (drive codes `auto` or set; the
@@ -3598,9 +3608,9 @@ speeds) and the species' maturity and aging ages; the robots' traits, the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's; in the
 Vehicle Design System, additional drives, jump jets, cargo trailers, refueling stations, research
-labs, manipulator arms' Strength and Dexterity, ammunition, ordnance bays and missiles, heavy,
-light and rotary turret weapons, coaxial mounts (one mount per weapon, the same for all its
-copies), non-powered vehicles; the rest of space combat (range and positions
+labs, manipulator arms' Strength and Dexterity, non-powered vehicles, the laser guidance's DM,
+the rounds of ammunition fired, a heavy or rotary weapon's rate of fire, one mount per weapon
+(the same for all its copies; a coaxial turret holds copies of one weapon); the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, briefing rooms
