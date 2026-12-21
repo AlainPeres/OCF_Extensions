@@ -8,9 +8,10 @@
 # Structure), with the Vehicle Configuration, Armor, Drive and Control Options, Vehicle
 # Communication Systems, Standard Vehicle Sensors, Vehicle Computer Models, Life Support,
 # Additional Vehicle Components, Anti-Missile System Details, the Vehicle Armament Options with a
-# size and price, Gun Ports, Weapon Mounts and Vehicle Turrets, and the 25% price floor. Left out:
-# additional drives, jump jets, cargo trailers, refueling stations, research labs, manipulator
-# arms' Strength and Dexterity, non-powered vehicles. Vehicular Weapon Ammunition, Ordinance Bays
+# size and price, Gun Ports, Weapon Mounts and Vehicle Turrets, and the 25% price floor; Additional
+# Drive Systems, Jump Jets, Cargo Trailers, Refueling Stations, Research Lab Space, the manipulator
+# arms' Strength and Dexterity, Non-Powered Vehicles (animal-drawn or sailing). Left out: a jump
+# jet unit's flying speed (no base speed given). Vehicular Weapon Ammunition, Ordinance Bays
 # and Vehicular Missiles are carried; the heavy, light and rotary turret weapons and coaxial
 # mounts are a mounted weapon's.
 # Drive Costs as printed: code D's power plant and drive cost the same as C's.
@@ -138,6 +139,51 @@ fields:
   design.agilityMod: { type: integer, input: true, default: 0, min: -2, max: 3 }
   design.fuelHours: { type: integer, input: true, default: 8, min: 0 }
   design.standard: { type: boolean, input: true, default: false }
+  # Non-powered vehicles: drawn by animals (their total Strength, walking speed in kph, Endurance
+  # and gait) or sailing (the wind's speed in kph); no power plant, drive or fuel.
+  design.motive: { type: enum, input: true, values: [powered, animal, wind], default: powered }
+  design.animalStr: { type: integer, input: true, default: 10, min: 0 }
+  design.animalWalk: { type: integer, input: true, default: 7, min: 0 }
+  design.animalEnd: { type: integer, input: true, default: 12, min: 0 }
+  design.gait: { type: enum, input: true, values: [walk, trot, canter, run], default: walk }
+  design.windSpeed: { type: integer, input: true, default: 20, min: 0 }
+  # Additional Drive Systems: a second propulsion, its performance one less than the first's (-1
+  # Agility). Jump Jets (a ground vehicle or hovercraft). A Cargo Trailer (a ground vehicle).
+  design.secondaryPropulsion:
+    {
+      type: enum,
+      input: true,
+      values:
+        [
+          none,
+          rails,
+          screw-propeller,
+          airship,
+          rotor-horizontal,
+          rotor-vertical,
+          tracks,
+          wheels,
+          jet,
+          mole,
+          air-cushion,
+          hypersonic,
+          legs,
+          grav,
+          advanced-grav,
+          extreme-grav,
+        ],
+      default: none,
+    }
+  design.jumpJets: { type: boolean, input: true, default: false }
+  design.trailer:
+    { type: enum, input: true, values: [none, t0-25, t0-5, t1, t2, t4, t8], default: none }
+  # A Refueling Station (the tons of the vessels it refuels; 0, none), Research Lab Space (its DM
+  # and researchers) and the manipulator arms' Strength and Dexterity (each arm's).
+  design.refuelingTons: { type: integer, input: true, default: 0, min: 0 }
+  design.labDm: { type: integer, input: true, default: 0, min: 0, max: 3 }
+  design.labResearchers: { type: integer, input: true, default: 0, min: 0 }
+  design.armStr: { type: integer, input: true, default: 2, min: 2, max: 24 }
+  design.armDex: { type: integer, input: true, default: 1, min: 1, max: 16 }
   'design.accommodation.{vdsAccommodation}': { type: integer, input: true, default: 0, min: 0 }
 
   # Vehicle Configuration Options: environmental protection (a closed chassis; vacuum, corrosive
@@ -310,17 +356,17 @@ fields:
   design.plantSpaces:
     type: decimal
     formula: >-
-      [0.11, 0.26, 0.4, 0.4, 1.25, 1.75, 2.25, 2.75, 3.5, 4, 4.5, 5.25, 6.75, 7.5, 8.5, 9.5, 10.5, 12, 13.5, 15.5, 18.5, 21.5, 25.5, 31][design.plantCodeIndex]
+      design.motive != 'powered' ? 0 : [0.11, 0.26, 0.4, 0.4, 1.25, 1.75, 2.25, 2.75, 3.5, 4, 4.5, 5.25, 6.75, 7.5, 8.5, 9.5, 10.5, 12, 13.5, 15.5, 18.5, 21.5, 25.5, 31][design.plantCodeIndex]
         * [15, 6, 2, 1, 2, 1, 1, 0.75, 0.5, 1][design.plantIndex]
   design.plantPrice:
     type: integer
     formula: >-
-      round([125, 300, 450, 450, 1425, 1975, 2550, 3100, 3950, 4500, 5075, 5925, 7600, 8450, 9575, 10700, 11825, 13500, 15200, 17450, 20825, 24200, 28700, 34875][design.plantCodeIndex]
+      design.motive != 'powered' ? 0 : round([125, 300, 450, 450, 1425, 1975, 2550, 3100, 3950, 4500, 5075, 5925, 7600, 8450, 9575, 10700, 11825, 13500, 15200, 17450, 20825, 24200, 28700, 34875][design.plantCodeIndex]
         * [0.2, 0.05, 2, 1, 0.25, 1, 1, 1, 2, 1][design.plantIndex])
   design.propSpaces:
     type: decimal
     formula: >-
-      (design.contact ? [0.15, 0.4, 0.55, 0.55, 1.6, 2.3, 3, 3.5, 4.5, 5.25, 6, 7, 9, 10, 11, 13, 14, 16, 18, 21, 25, 29, 34, 41]
+      design.motive != 'powered' ? 0 : (design.contact ? [0.15, 0.4, 0.55, 0.55, 1.6, 2.3, 3, 3.5, 4.5, 5.25, 6, 7, 9, 10, 11, 13, 14, 16, 18, 21, 25, 29, 34, 41]
         : [0.12, 0.3, 0.5, 0.5, 1.4, 2, 2.5, 3, 4, 4.5, 5.25, 6.25, 8, 8.5, 10, 11.5, 12, 13.5, 16, 18, 22, 26, 30, 36])[design.propCodeIndex]
         * [2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1.5, 2, 1, 0.75, 0.5][design.propIndex]
         * (1 + (design.propulsion == 'wheels' ? 0.25 * design.extraWheelPairs : 0)
@@ -328,7 +374,7 @@ fields:
   design.propPrice:
     type: integer
     formula: >-
-      round((design.contact ? [150, 400, 550, 550, 1575, 2250, 2925, 3425, 4400, 5125, 5850, 6825, 8775, 9750, 10725, 12675, 13650, 15600, 17550, 20475, 24375, 28275, 33150, 39975]
+      design.motive != 'powered' ? 0 : round((design.contact ? [150, 400, 550, 550, 1575, 2250, 2925, 3425, 4400, 5125, 5850, 6825, 8775, 9750, 10725, 12675, 13650, 15600, 17550, 20475, 24375, 28275, 33150, 39975]
         : [6000, 15000, 25000, 25000, 70000, 100000, 125000, 150000, 200000, 225000, 262500, 312500, 400000, 425000, 500000, 575000, 600000, 675000, 800000, 900000, 1100000, 1300000, 1500000, 1800000])[design.propCodeIndex]
         * [1, 0.1, 0.5, 0.5, 0.5, 2, 1, 2, 8, 0.5, 4, 4, 1, 2, 4][design.propIndex]
         * (1 + (design.propulsion == 'wheels' ? 0.25 * design.extraWheelPairs : 0)
@@ -343,7 +389,9 @@ fields:
   design.speed:
     type: integer
     formula: >-
-      design.plantCodeIndex < design.propCodeIndex ? 0
+      design.motive == 'animal' ? design.animalSpeed
+        : design.motive == 'wind' ? design.windSailSpeed
+        : design.plantCodeIndex < design.propCodeIndex ? 0
         : floor([40, 20, 30, 100, 50, 25, 50, 150, 50, 50, 300, 50, 100, 200, 400][design.propIndex]
           * design.drivePerformance * (design.streamlined ? 5 : 1) * (design.hydrofoils ? 3 : 1)
           * (design.wavePiercing ? 1.1 : 1) * (design.offRoad ? 0.9 : 1) * (design.floats ? 0.9 : 1))
@@ -351,15 +399,134 @@ fields:
   design.fuelSpaces:
     type: decimal
     formula: >-
-      [0.00018, 0.00052, 0.00077, 0.0015, 0.0024, 0.0035, 0.0047, 0.0054, 0.0069, 0.0079, 0.0089, 0.01, 0.013, 0.015, 0.017, 0.019, 0.021, 0.024, 0.027, 0.031, 0.037, 0.043, 0.051, 0.061][design.plantCodeIndex]
+      design.motive != 'powered' ? 0 : [0.00018, 0.00052, 0.00077, 0.0015, 0.0024, 0.0035, 0.0047, 0.0054, 0.0069, 0.0079, 0.0089, 0.01, 0.013, 0.015, 0.017, 0.019, 0.021, 0.024, 0.027, 0.031, 0.037, 0.043, 0.051, 0.061][design.plantCodeIndex]
         * [9, 3, 0.04, 20, 2, 3, 1, 0.75, 0.5, 0][design.plantIndex] * design.fuelHours
         * [1, 0.9, 1.25][indexOf(['standard', 'increased', 'decreased'], design.fuelEfficiency)]
   design.fuelPrice:
     type: integer
     formula: >-
       round(design.fuelSpaces * [540, 830, 8300, 40, 40, 830, 40, 40, 40, 0][design.plantIndex])
-  design.range: { type: integer, formula: 'design.speed * design.fuelHours' }
-  design.cruiseRange: { type: integer, formula: 'floor(design.cruise * design.fuelHours * 1.5)' }
+  design.range:
+    type: integer
+    formula: >-
+      design.motive == 'animal' ? floor(design.speed * design.animalEnd * [30, 15, 2, 1][design.gaitIndex] / 60)
+        : design.motive == 'wind' ? 0 : design.speed * design.fuelHours
+  design.cruiseRange:
+    type: integer
+    formula: "design.motive != 'powered' ? design.range : floor(design.cruise * design.fuelHours * 1.5)"
+
+  # Animal-Powered Vehicles: a point of Strength per space of chassis (rails, half), the walking
+  # speed times the gait's (walk x1, trot x2, canter x3, run x4), less 10% for every five points
+  # short; the range, Endurance x 30, 15, 2 or 1 minutes. Sailing Speeds: a percentage of the
+  # wind's by medium (air, ground, water) and size (under 10 tons, or more).
+  design.gaitIndex:
+    { type: integer, formula: "indexOf(['walk', 'trot', 'canter', 'run'], design.gait)" }
+  design.animalStrNeeded:
+    type: integer
+    formula: "ceil(design.spaces / (design.propulsion == 'rails' ? 2 : 1))"
+  design.animalSpeed:
+    type: integer
+    formula: >-
+      floor(design.animalWalk * (design.gaitIndex + 1)
+        * max(0, 1 - 0.1 * floor(max(0, design.animalStrNeeded - design.animalStr) / 5)))
+  design.windSailSpeed:
+    type: integer
+    formula: >-
+      floor(design.windSpeed * (design.aircraft ? (design.tons < 10 ? 0.35 : 0.4)
+        : design.aquatic ? (design.tons < 10 ? 0.2 : 0.3) : (design.tons < 10 ? 0.2 : 0.15)))
+
+  # The secondary drive: its code the smallest reaching one less than the first drive's
+  # performance; its spaces and price by its type; its speed. Jump jets: the smallest code with a
+  # performance of 1, the thrust column's spaces and price x0.75. The trailer: its price and
+  # capacity; its towing speed, the speed times the chassis' spaces over both's, down to tens of
+  # kph.
+  design.secondaryIndex:
+    {
+      type: integer,
+      formula: "indexOf(['rails', 'screw-propeller', 'airship', 'rotor-horizontal', 'rotor-vertical', 'tracks', 'wheels', 'jet', 'mole', 'air-cushion', 'hypersonic', 'legs', 'grav', 'advanced-grav', 'extreme-grav'], design.secondaryPropulsion)",
+    }
+  design.secondaryCodeIndex:
+    type: integer
+    formula: >-
+      (indexOf(mapList([[4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [1, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [0, 2, 3, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 2, 3, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 1, 2, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 0, 0, 1, 2, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 2, 2, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6, 6, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6]][design.chassisIndex], x >= max(1, design.drivePerformance - 1)), true) + 24) % 24
+  design.secondaryPerformance: { type: integer, formula: 'max(0, design.drivePerformance - 1)' }
+  design.secondarySpaces:
+    type: decimal
+    formula: >-
+      design.secondaryIndex < 0 || design.motive != 'powered' ? 0
+        : (design.secondaryPropulsion in ['rails', 'tracks', 'wheels', 'mole', 'legs'] ? [0.15, 0.4, 0.55, 0.55, 1.6, 2.3, 3, 3.5, 4.5, 5.25, 6, 7, 9, 10, 11, 13, 14, 16, 18, 21, 25, 29, 34, 41] : [0.12, 0.3, 0.5, 0.5, 1.4, 2, 2.5, 3, 4, 4.5, 5.25, 6.25, 8, 8.5, 10, 11.5, 12, 13.5, 16, 18, 22, 26, 30, 36])[design.secondaryCodeIndex]
+          * [2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1.5, 2, 1, 0.75, 0.5][design.secondaryIndex]
+  design.secondaryPrice:
+    type: integer
+    formula: >-
+      design.secondaryIndex < 0 || design.motive != 'powered' ? 0
+        : round((design.secondaryPropulsion in ['rails', 'tracks', 'wheels', 'mole', 'legs'] ? [150, 400, 550, 550, 1575, 2250, 2925, 3425, 4400, 5125, 5850, 6825, 8775, 9750, 10725, 12675, 13650, 15600, 17550, 20475, 24375, 28275, 33150, 39975] : [6000, 15000, 25000, 25000, 70000, 100000, 125000, 150000, 200000, 225000, 262500, 312500, 400000, 425000, 500000, 575000, 600000, 675000, 800000, 900000, 1100000, 1300000, 1500000, 1800000])[design.secondaryCodeIndex]
+          * [1, 0.1, 0.5, 0.5, 0.5, 2, 1, 2, 8, 0.5, 4, 4, 1, 2, 4][design.secondaryIndex])
+  design.secondarySpeed:
+    type: integer
+    formula: >-
+      design.secondaryIndex < 0 ? 0 : [40, 20, 30, 100, 50, 25, 50, 150, 50, 50, 300, 50, 100, 200, 400][max(0, design.secondaryIndex)] * design.secondaryPerformance
+  design.jumpJetCodeIndex:
+    type: integer
+    formula: >-
+      (indexOf(mapList([[4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [1, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [0, 2, 3, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 2, 3, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 1, 2, 4, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 0, 0, 1, 2, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 2, 2, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6, 6, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, -1, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5, -1], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6], [-1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6]][design.chassisIndex], x >= 1), true) + 24) % 24
+  design.jumpJetSpaces:
+    type: decimal
+    formula: 'design.jumpJets ? [0.12, 0.3, 0.5, 0.5, 1.4, 2, 2.5, 3, 4, 4.5, 5.25, 6.25, 8, 8.5, 10, 11.5, 12, 13.5, 16, 18, 22, 26, 30, 36][design.jumpJetCodeIndex] * 0.75 : 0'
+  design.jumpJetPrice:
+    type: integer
+    formula: 'design.jumpJets ? round([6000, 15000, 25000, 25000, 70000, 100000, 125000, 150000, 200000, 225000, 262500, 312500, 400000, 425000, 500000, 575000, 600000, 675000, 800000, 900000, 1100000, 1300000, 1500000, 1800000][design.jumpJetCodeIndex] * 0.75) : 0'
+  design.trailerIndex:
+    {
+      type: integer,
+      formula: "indexOf(['none', 't0-25', 't0-5', 't1', 't2', 't4', 't8'], design.trailer)",
+    }
+  design.trailerPrice:
+    { type: integer, formula: '[0, 1450, 1700, 2200, 3200, 5700, 12000][design.trailerIndex]' }
+  design.trailerCapacity:
+    { type: integer, formula: '[0, 3, 6, 12, 24, 48, 96][design.trailerIndex]' }
+  design.towingSpeed:
+    type: integer
+    formula: >-
+      design.trailerIndex == 0 ? 0
+        : floor(design.speed * design.spaces / (design.spaces + design.trailerCapacity) / 10) * 10
+
+  # The refueling station: 12 spaces and one per 50 tons refueled, Cr15,000 a space; its hours to
+  # refuel the vehicle, one per 3 spaces of chassis (TL 12: per 12). The lab: 3 spaces per DM per
+  # researcher, Cr10,000 per 3 spaces. The arms: Cr5,000 a point of Strength over 2 or of
+  # Dexterity over 1, each; their TL by the Manipulator Arm Maximums.
+  design.refuelingSpaces:
+    {
+      type: integer,
+      formula: 'design.refuelingTons > 0 ? 12 + ceil(design.refuelingTons / 50) : 0',
+    }
+  design.refuelingHours:
+    type: integer
+    formula: 'design.refuelingTons > 0 ? ceil(design.spaces / (design.designTl >= 12 ? 12 : 3)) : 0'
+  design.labSpaces: { type: integer, formula: '3 * design.labDm * design.labResearchers' }
+  design.armPrice:
+    type: integer
+    formula: '5000 * ((design.armStr - 2) + (design.armDex - 1)) * design.component.manipulatorArm'
+  design.armTl:
+    type: integer
+    formula: >-
+      design.component.manipulatorArm == 0 ? 0
+        : design.armStr > 18 || design.armDex > 12 ? 14 : design.armStr > 12 || design.armDex > 8 ? 11
+        : design.armStr > 6 || design.armDex > 4 ? 8 : 5
+  design.extraSpaces:
+    type: decimal
+    formula: 'design.secondarySpaces + design.jumpJetSpaces + design.refuelingSpaces + design.labSpaces'
+  design.extraPrice:
+    type: integer
+    formula: >-
+      design.secondaryPrice + design.jumpJetPrice + design.trailerPrice + 15000 * design.refuelingSpaces
+        + round(10000 * design.labSpaces / 3) + design.armPrice
+  design.extraTl:
+    type: integer
+    formula: >-
+      max(max(design.secondaryIndex < 0 ? 0 : [3, 3, 4, 4, 4, 4, 4, 5, 5, 7, 8, 8, 9, 12, 15][max(0, design.secondaryIndex)],
+          design.trailerIndex > 0 ? 1 : 0),
+        max(design.refuelingTons > 0 || design.labSpaces > 0 ? 9 : 0, design.armTl))
 
   # Controls and accommodations: their spaces and price (primitive controls take 20% off the
   # chassis price).
@@ -616,6 +783,8 @@ fields:
       [-2, 1, -4, -1, -2, -1, 2, -1, -4, 0, -2, 1, 0, 0, 0][design.propIndex]
         + (design.tons <= 2 ? 1 : design.tons >= 20 ? -2 : design.tons >= 10 ? -1 : 0)
         + [-1, 0, 1, 1, 2][design.controlIndex] + design.agilityMod - (design.floats ? 1 : 0)
+        - (design.secondaryIndex >= 0 ? 1 : 0)
+        - (design.trailerIndex > 0 ? (design.tons <= 2 ? 2 : 1) : 0)
   design.initiative: { type: integer, formula: '[0, 0, 0, 1, 2][design.controlIndex]' }
 
   # What is left: the cargo, in spaces and tons. The price: the chassis (open: x0.9), armor,
@@ -629,7 +798,7 @@ fields:
         + design.controlSpaces + design.accommodationSpaces + design.optionSpaces
         + design.commsSpaces + design.sensorSpaces + design.computerSpaces
         + design.lifeSupportSpaces + design.componentSpaces + design.weaponSpaces
-        + design.ammoSpaces + design.missileCount + design.ordnanceSpaces
+        + design.ammoSpaces + design.missileCount + design.ordnanceSpaces + design.extraSpaces
   design.cargoSpaces: { type: decimal, formula: 'design.spaces - design.usedSpaces' }
   design.cargoTons: { type: decimal, formula: 'design.cargoSpaces / 12' }
   design.price:
@@ -638,7 +807,7 @@ fields:
       round((design.chassisNet + design.armorPrice + design.plantPrice + design.propPrice
         + design.controlPrice + design.accommodationPrice + design.optionPrice
         + design.autopilotPrice + design.commsPrice + design.sensorPrice + design.computerPrice
-        + design.lifeSupportPrice + design.componentPrice + design.weaponPrice)
+        + design.lifeSupportPrice + design.componentPrice + design.weaponPrice + design.extraPrice)
         * (design.standard ? 0.9 : 1) + design.fuelPrice + design.ammoPrice + design.missilePrice
         + design.ordnancePrice)
   design.buildHours:
@@ -650,8 +819,8 @@ fields:
     type: integer
     formula: >-
       max(max([1, 4, 7, 10, 12, 14, 17][design.armorIndex],
-        [3, 5, 6, 7, 7, 7, 9, 12, 15, 17][design.plantIndex]),
-        max([3, 3, 4, 4, 4, 4, 4, 5, 5, 7, 8, 8, 9, 12, 15][design.propIndex], [1, 4, 8, 10, 12][design.controlIndex]))
+        design.motive != 'powered' ? 1 : [3, 5, 6, 7, 7, 7, 9, 12, 15, 17][design.plantIndex]),
+        max(design.motive != 'powered' ? 1 : [3, 3, 4, 4, 4, 4, 4, 5, 5, 7, 8, 8, 9, 12, 15][design.propIndex], [1, 4, 8, 10, 12][design.controlIndex]))
   # The TL of the other parts, and the design's: the highest. (The chassis, armor and drives'
   # alone give a gun shield's armor.)
   design.systemsTl:
@@ -666,7 +835,7 @@ fields:
             design.componentTl)))
   design.designTl:
     type: integer
-    formula: 'max(design.techLevel, max(design.systemsTl, max(design.weaponTl, design.munitionTl)))'
+    formula: 'max(max(design.techLevel, design.extraTl), max(design.systemsTl, max(design.weaponTl, design.munitionTl)))'
   # Submersible: its safe dive and crush depths by the design's TL (a size 8 world), in meters.
   design.safeDepth:
     type: integer
@@ -677,8 +846,13 @@ fields:
   design.crushDepth: { type: integer, formula: 'design.safeDepth * 3' }
   # A design's problems: a power plant smaller than the propulsion, no movement, more parts than
   # spaces, no seat for its driver.
-  design.underpowered: { type: boolean, formula: 'design.plantCodeIndex < design.propCodeIndex' }
-  design.immobile: { type: boolean, formula: 'design.drivePerformance < 1' }
+  design.underpowered:
+    type: boolean
+    formula: "design.motive == 'powered' && design.plantCodeIndex < design.propCodeIndex"
+  design.immobile:
+    type: boolean
+    formula: "design.motive == 'powered' ? design.drivePerformance < 1 : design.speed < 1"
+
   design.overloaded: { type: boolean, formula: 'design.cargoSpaces < 0' }
   design.noCrew:
     type: boolean
@@ -700,6 +874,8 @@ fields:
         || (design.propulsion != 'legs' && design.extraLegs > 0)
         || (!design.ground && design.offRoad)
         || (!design.aircraft && (design.tiltRotors || design.floats || design.foldingWings))
+        || (!design.ground && (design.jumpJets || design.trailerIndex > 0))
+        || (design.motive != 'powered' && (design.secondaryIndex >= 0 || design.jumpJets))
   # Vacuum, corrosive or insidious protection without life support.
   design.noLifeSupport:
     type: boolean
