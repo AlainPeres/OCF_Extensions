@@ -1276,8 +1276,9 @@ const resultKey = (action, result) => `actions.${action}.results.${result}.name`
       if (warship) {
         for (const part of warship[2].split(';')) {
           const name = part.replace(/^\s*[\d-]+:\s*/, '').trim();
-          texts[resultKey('starship-encounter', `warship-${name.toLowerCase().replace(/\s+/g, '-')}`)] =
-            `${caption}: ${warship[1]}, ${name.toLowerCase()}`;
+          texts[
+            resultKey('starship-encounter', `warship-${name.toLowerCase().replace(/\s+/g, '-')}`)
+          ] = `${caption}: ${warship[1]}, ${name.toLowerCase()}`;
         }
       } else texts[resultKey('starship-encounter', `${id}-${n}`)] = `${caption}: ${entry}`;
     }

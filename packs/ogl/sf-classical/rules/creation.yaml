@@ -17,10 +17,11 @@ creation:
   - { id: animal, action: create-animal }
   - { id: vehicle, action: create-vehicle }
   - { id: ship, action: create-ship }
+  - { id: subsector, action: create-subsector }
 
 constraints:
   - id: creation-species
-    check: '!character.creating || identity.species != "" || robot.model != "" || animal.kind != "none" || design.active || shipDesign.active'
+    check: '!character.creating || identity.species != "" || robot.model != "" || animal.kind != "none" || subsector.active || design.active || shipDesign.active'
 
 actions:
   - id: create-character
@@ -525,6 +526,23 @@ actions:
         changes:
           - { type: set, field: design.active, value: true }
           - { type: set, field: design.accommodation.cockpitBasic, value: 1 }
+          - { type: finishCreation }
+      - id: done
+        kind: outcome
+        result: "'made'"
+
+  # A subsector's sheet (Star Mapping): 8 hexes by 10, its systems rolled column by column
+  # (roll-subsector-column, worlds.yaml).
+  - id: create-subsector
+    tags: [creation]
+    available: character.creating
+    results: [made]
+    steps:
+      - id: make
+        kind: changes
+        tags: [creation.subsector]
+        changes:
+          - { type: set, field: subsector.active, value: true }
           - { type: finishCreation }
       - id: done
         kind: outcome

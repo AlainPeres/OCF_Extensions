@@ -6,13 +6,14 @@
 # candidate for. The homeworld is rolled the same way (roll-homeworld, creation.yaml).
 
 actions:
-  # A world rolled (`target`: the current world, `world.*`, or the homeworld). An uninhabited
+  # A world rolled (`target`: the current world, `world.*`, the homeworld, or none: only its
+  # outcome's data, for a subsector's system). An uninhabited
   # world (Population 0) has Government, Law Level and Technology Level 0; `inhabited` reads a
   # Population of 0 as 1. The current world's name and hex stay as they are.
   - id: roll-world
     tags: [trade]
     params:
-      target: { type: enum, values: [world, homeworld], default: world }
+      target: { type: enum, values: [world, homeworld, none], default: world }
       inhabited: { type: boolean, default: false }
     results: [rolled]
     steps:
@@ -139,6 +140,7 @@ actions:
                 flags.atm >= 10 || flags.gov in [0, 7, 10] || flags.law == 0 || flags.law >= 9
       - id: set
         kind: changes
+        when: "params.target != 'none'"
         changes:
           - { type: set, field: { formula: "params.target + '.starport'" }, value: flags.port }
           - { type: set, field: { formula: "params.target + '.size'" }, value: flags.size }
@@ -169,3 +171,334 @@ actions:
         result: "'rolled'"
         data:
           amberCandidate: flags.amber
+          starport: flags.port
+          size: flags.size
+          atmosphere: flags.atm
+          hydrographics: flags.hydro
+          population: flags.pop
+          government: flags.gov
+          lawLevel: flags.law
+          techLevel: flags.tech
+          popModifier: flags.modifier
+          belts: flags.belts
+          gasGiants: flags.giants
+          bases: flags.bases
+          # Trade codes (UWP Values for Trade Codes), as world.tradeCodes computes them.
+          tradeCodes: >-
+            (flags.atm >= 4 && flags.atm <= 9 && flags.hydro >= 4 && flags.hydro <= 8 && flags.pop >= 5
+            && flags.pop <= 7 ? ['ag'] : []) + (flags.size == 0 && flags.atm == 0 && flags.hydro == 0 ?
+            ['as'] : []) + (flags.pop == 0 && flags.gov == 0 && flags.law == 0 ? ['ba'] : []) +
+            (flags.atm >= 2 && flags.hydro == 0 ? ['de'] : []) + (flags.atm >= 10 && flags.hydro >= 1 ?
+            ['fl'] : []) + (flags.atm in [5, 6, 8] && flags.hydro >= 4 && flags.hydro <= 9 && flags.pop
+            >= 4 && flags.pop <= 8 ? ['ga'] : []) + (flags.pop >= 9 ? ['hi'] : []) + (flags.tech >= 12 ?
+            ['ht'] : []) + (flags.atm <= 1 && flags.hydro >= 1 ? ['ic'] : []) + (flags.atm in [0, 1, 2,
+            4, 7, 9] && flags.pop >= 9 ? ['in'] : []) + (flags.pop >= 1 && flags.pop <= 3 ? ['lo'] : [])
+            + (flags.tech <= 5 ? ['lt'] : []) + (flags.atm <= 3 && flags.hydro <= 3 && flags.pop >= 6 ?
+            ['na'] : []) + (flags.pop >= 4 && flags.pop <= 6 ? ['ni'] : []) + (flags.atm >= 2 &&
+            flags.atm <= 5 && flags.hydro <= 3 ? ['po'] : []) + (flags.atm in [6, 8] && flags.pop >= 6 &&
+            flags.pop <= 8 ? ['ri'] : []) + (flags.hydro == 10 ? ['wa'] : []) + (flags.atm == 0 ? ['va']
+            : [])
+
+  # A subsector's column rolled (Star Mapping): for each of its 10 hexes not yet holding a system,
+  # 1D6 + the density's DM, a world on 4+; its profile rolled (roll-world), the system added with
+  # its hex. A subsector is rolled one column at a time (the steps of one action are limited).
+  - id: roll-subsector-column
+    tags: [trade]
+    available: "!design.active && !shipDesign.active && robot.model == '' && animal.kind == 'none'"
+    params:
+      column: { type: integer, default: 1, min: 1, max: 8 }
+    results: [rolled]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              dm: >-
+                subsector.density == 'rift' ? -2 : subsector.density == 'sparse' ? -1
+                  : subsector.density == 'dense' ? 1 : 0
+              taken: >-
+                mapList(filterList(character.features, x.item == @systems.system
+                  && x.state.col == params.column), x.state.row)
+      - id: hexes
+        kind: group
+        repeat: { max: 10, while: 'true' }
+        steps:
+          - { id: presence, kind: roll, parts: [{ dice: 1d6 }, { value: flags.dm }] }
+          - id: world
+            kind: action
+            when: 'steps.presence.total >= 4 && !((size(steps.hexes) + 1) in flags.taken)'
+            use: roll-world
+            params: { target: "'none'" }
+          - id: place
+            kind: changes
+            when: has(steps.world)
+            changes:
+              - type: addItem
+                entry:
+                  item: '@systems.system'
+                  state:
+                    col: params.column
+                    row: size(steps.hexes) + 1
+                    cube: 'size(steps.hexes) + 1 - (params.column - 1 - (params.column - 1) % 2) / 2'
+                    starport: steps.world.data.starport
+                    size: steps.world.data.size
+                    atmosphere: steps.world.data.atmosphere
+                    hydrographics: steps.world.data.hydrographics
+                    population: steps.world.data.population
+                    government: steps.world.data.government
+                    lawLevel: steps.world.data.lawLevel
+                    techLevel: steps.world.data.techLevel
+                    popModifier: steps.world.data.popModifier
+                    belts: steps.world.data.belts
+                    gasGiants: steps.world.data.gasGiants
+                    bases: steps.world.data.bases
+                    zone: "steps.world.data.amberCandidate ? 'amber' : 'green'"
+                    tradeCodes: steps.world.data.tradeCodes
+      - id: done
+        kind: outcome
+        result: "'rolled'"
+        data:
+          systems: 'countList(steps.hexes, has(x.world))'
+
+  # Every system of the subsector removed, to roll it again.
+  - id: clear-subsector
+    tags: [trade]
+    available: "!design.active && !shipDesign.active && robot.model == '' && animal.kind == 'none'"
+    results: [cleared]
+    steps:
+      - id: clear
+        kind: changes
+        changes:
+          - { type: removeItem, copies: { type: system, where: 'true' } }
+      - id: done
+        kind: outcome
+        result: "'cleared'"
+
+  # A system's name, allegiance (Polities and World Allegiance) and travel zone (a Red Zone is
+  # the referee's), by its hex (column × 100 + row).
+  - id: edit-system
+    tags: [trade]
+    available: 'countCopies(copy.item == @systems.system) > 0'
+    params:
+      hex: { type: integer, default: 101, min: 101, max: 810 }
+      name: { type: string, optional: true }
+      allegiance: { type: string, optional: true }
+      zone: { type: enum, values: [green, amber, red], optional: true }
+    results: [edited, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              found: >-
+                filterList(character.features, x.item == @systems.system
+                  && x.state.col * 100 + x.state.row == params.hex)
+      - id: refused
+        kind: outcome
+        when: size(flags.found) == 0
+        result: "'refused'"
+      - id: edit
+        kind: changes
+        changes:
+          - type: setState
+            when: has(params.name)
+            entry: { formula: 'flags.found[0].id' }
+            key: name
+            value: params.name
+          - type: setState
+            when: has(params.allegiance)
+            entry: { formula: 'flags.found[0].id' }
+            key: allegiance
+            value: params.allegiance
+          - type: setState
+            when: has(params.zone)
+            entry: { formula: 'flags.found[0].id' }
+            key: zone
+            value: params.zone
+      - id: done
+        kind: outcome
+        result: "'edited'"
+
+  # The characters arrive in a system: the current world (`world.*`) becomes its primary world,
+  # for trade and encounters.
+  - id: visit-system
+    tags: [trade]
+    available: 'countCopies(copy.item == @systems.system) > 0'
+    params:
+      hex: { type: integer, default: 101, min: 101, max: 810 }
+    results: [arrived, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              found: >-
+                filterList(character.features, x.item == @systems.system
+                  && x.state.col * 100 + x.state.row == params.hex)
+      - id: refused
+        kind: outcome
+        when: size(flags.found) == 0
+        result: "'refused'"
+      - id: system
+        kind: branch
+        cases: [{ when: true, flags: { s: 'flags.found[0].state' } }]
+      - id: set
+        kind: changes
+        changes:
+          - { type: set, field: world.starport, value: flags.s.starport }
+          - { type: set, field: world.size, value: flags.s.size }
+          - { type: set, field: world.atmosphere, value: flags.s.atmosphere }
+          - { type: set, field: world.hydrographics, value: flags.s.hydrographics }
+          - { type: set, field: world.population, value: flags.s.population }
+          - { type: set, field: world.government, value: flags.s.government }
+          - { type: set, field: world.lawLevel, value: flags.s.lawLevel }
+          - { type: set, field: world.techLevel, value: flags.s.techLevel }
+          - { type: set, field: world.popModifier, value: flags.s.popModifier }
+          - { type: set, field: world.belts, value: flags.s.belts }
+          - { type: set, field: world.gasGiants, value: flags.s.gasGiants }
+          - { type: set, field: world.bases, value: flags.s.bases }
+          - { type: set, field: world.zone, value: flags.s.zone }
+          - { type: set, field: world.name, value: flags.s.name }
+          - { type: set, field: world.allegiance, value: flags.s.allegiance }
+          - type: set
+            field: world.hex
+            value: >-
+              (flags.s.col < 10 ? '0' : '') + string(flags.s.col) + (flags.s.row < 10 ? '0' : '')
+                + string(flags.s.row)
+      - id: done
+        kind: outcome
+        result: "'arrived'"
+
+  # The trade routes from one system (Communications Routes and Trade Routes, Trade Route Worlds):
+  # to each system within four parsecs whose trade codes pair with its own (Industrial or High
+  # Tech with Asteroid, Desert, Ice-Capped or Non-Industrial; High Population or Rich with
+  # Agricultural, Garden or Water World) and joined to it by a Jump-1 or Jump-2 route: within two
+  # parsecs, or through a system within two parsecs of both. Distances are counted on the hex
+  # grid (the cube coordinates).
+  - id: system-trade-routes
+    tags: [trade]
+    available: 'countCopies(copy.item == @systems.system) > 0'
+    params:
+      hex: { type: integer, default: 101, min: 101, max: 810 }
+    results: [mapped, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              systems: 'filterList(character.features, x.item == @systems.system)'
+              found: >-
+                filterList(character.features, x.item == @systems.system
+                  && x.state.col * 100 + x.state.row == params.hex)
+      - id: refused
+        kind: outcome
+        when: size(flags.found) == 0
+        result: "'refused'"
+      - id: me
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              id: 'flags.found[0].id'
+              col: 'flags.found[0].state.col'
+              cube: 'flags.found[0].state.cube'
+              codes: 'flags.found[0].state.tradeCodes'
+      - id: ends
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              industrial: "'in' in flags.codes || 'ht' in flags.codes"
+              backwater: "'as' in flags.codes || 'de' in flags.codes || 'ic' in flags.codes || 'ni' in flags.codes"
+              wealthy: "'hi' in flags.codes || 'ri' in flags.codes"
+              farming: "'ag' in flags.codes || 'ga' in flags.codes || 'wa' in flags.codes"
+      - id: candidates
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              list: >-
+                filterList(flags.systems, x.id != flags.id
+                  && max(abs(x.state.col - flags.col), max(abs(x.state.cube - flags.cube),
+                    abs(x.state.col - flags.col + x.state.cube - flags.cube))) <= 4
+                  && ((flags.industrial && ('as' in x.state.tradeCodes || 'de' in x.state.tradeCodes
+                      || 'ic' in x.state.tradeCodes || 'ni' in x.state.tradeCodes))
+                    || (flags.backwater && ('in' in x.state.tradeCodes || 'ht' in x.state.tradeCodes))
+                    || (flags.wealthy && ('ag' in x.state.tradeCodes || 'ga' in x.state.tradeCodes
+                      || 'wa' in x.state.tradeCodes))
+                    || (flags.farming && ('hi' in x.state.tradeCodes || 'ri' in x.state.tradeCodes))))
+      # Each candidate in turn: its hex when a jump route joins it, 0 otherwise.
+      - id: links
+        kind: group
+        when: size(flags.list) > 0
+        repeat: { max: size(flags.list), while: 'true' }
+        steps:
+          - id: link
+            kind: roll
+            parts:
+              - value: >-
+                  max(abs(flags.list[size(steps.links)].state.col - flags.col),
+                    max(abs(flags.list[size(steps.links)].state.cube - flags.cube),
+                    abs(flags.list[size(steps.links)].state.col - flags.col
+                      + flags.list[size(steps.links)].state.cube - flags.cube))) <= 2
+                  || countList(flags.systems, x.id != flags.id
+                    && max(abs(x.state.col - flags.col), max(abs(x.state.cube - flags.cube),
+                      abs(x.state.col - flags.col + x.state.cube - flags.cube))) <= 2
+                    && max(abs(x.state.col - flags.list[size(steps.links)].state.col),
+                      max(abs(x.state.cube - flags.list[size(steps.links)].state.cube),
+                      abs(x.state.col - flags.list[size(steps.links)].state.col + x.state.cube
+                        - flags.list[size(steps.links)].state.cube))) <= 2) > 0
+                    ? flags.list[size(steps.links)].state.col * 100 + flags.list[size(steps.links)].state.row : 0
+      - id: routes
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              routes: 'has(steps.links) ? mapList(filterList(mapList(steps.links, x.link.total), x > 0), string(x)) : []'
+      - id: save
+        kind: changes
+        changes:
+          - type: setState
+            entry: { formula: flags.id }
+            key: routes
+            value: flags.routes
+      - id: done
+        kind: outcome
+        result: "'mapped'"
+        data: { routes: flags.routes }
+
+  # The trade routes of every system in a column, one after the other (a subsector's, column by
+  # column: the steps of one action are limited).
+  - id: subsector-trade-routes
+    tags: [trade]
+    available: 'countCopies(copy.item == @systems.system) > 0'
+    params:
+      column: { type: integer, default: 1, min: 1, max: 8 }
+    results: [mapped]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              hexes: >-
+                mapList(filterList(character.features, x.item == @systems.system
+                  && x.state.col == params.column), x.state.col * 100 + x.state.row)
+      - id: each
+        kind: group
+        when: size(flags.hexes) > 0
+        repeat: { max: size(flags.hexes), while: 'true' }
+        steps:
+          - id: one
+            kind: action
+            use: system-trade-routes
+            params: { hex: 'flags.hexes[size(steps.each)]' }
+      - id: done
+        kind: outcome
+        result: "'mapped'"
+        data:
+          routes: 'has(steps.each) ? sumList(steps.each, size(x.one.data.routes)) : 0'

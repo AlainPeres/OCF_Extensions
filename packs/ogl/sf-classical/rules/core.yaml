@@ -17,6 +17,7 @@ tags:
   - creation.homeworld
   - creation.robot
   - creation.animal
+  - creation.subsector
   - creation.vehicle
   - creation.ship
   - creation.finish
@@ -251,6 +252,15 @@ fields:
   # The rest of the world's profile (Worlds): its name and hex, bases (Base Codes: A naval and
   # scout, G scout and pirate, N naval, P pirate, S scout), travel zone, the system's Population
   # Modifier, planetoid belts and gas giants, and allegiance; entered or rolled (roll-world).
+  # A subsector's sheet (Star Mapping; the Subsector start): its name and its density (a DM on
+  # the 1D6 for a world in a hex: rift -2, sparse -1, dense +1). Its systems are its features.
+  subsector.active: { type: boolean, input: true, default: false }
+  subsector.name: { type: string, input: true, default: '' }
+  subsector.density:
+    type: enum
+    input: true
+    values: [standard, rift, sparse, dense]
+    default: standard
   world.name: { type: string, input: true, default: '' }
   world.hex: { type: string, input: true, default: '' }
   world.bases: { type: enum, values: [none, a, g, n, p, s], input: true, default: none }
@@ -836,3 +846,30 @@ contentTypes:
       purchaseDms: { type: list, of: integer, default: [] }
       saleCodes: { type: list, of: string, default: [] }
       saleDms: { type: list, of: integer, default: [] }
+
+  # A star system of a subsector (Star Mapping): one copy a hex, its column (1-8) and row (1-10),
+  # its cube coordinate (for distances in parsecs), its primary world's profile, name and
+  # allegiance (Polities and World Allegiance), its trade codes and the hexes (column × 100 + row)
+  # its trade routes lead to (Communications Routes and Trade Routes).
+  system:
+    state:
+      col: { type: integer, default: 1, min: 1, max: 8 }
+      row: { type: integer, default: 1, min: 1, max: 10 }
+      cube: { type: integer, default: 0 }
+      name: { type: string, default: '' }
+      allegiance: { type: string, default: '' }
+      starport: { type: enum, values: [a, b, c, d, e, x], default: c }
+      size: { type: integer, default: 0, min: 0, max: 10 }
+      atmosphere: { type: integer, default: 0, min: 0, max: 15 }
+      hydrographics: { type: integer, default: 0, min: 0, max: 10 }
+      population: { type: integer, default: 0, min: 0, max: 10 }
+      government: { type: integer, default: 0, min: 0, max: 15 }
+      lawLevel: { type: integer, default: 0, min: 0 }
+      techLevel: { type: integer, default: 0, min: 0 }
+      popModifier: { type: integer, default: 0, min: 0, max: 9 }
+      belts: { type: integer, default: 0, min: 0 }
+      gasGiants: { type: integer, default: 0, min: 0 }
+      bases: { type: enum, values: [none, a, g, n, p, s], default: none }
+      zone: { type: enum, values: [green, amber, red], default: green }
+      tradeCodes: { type: set, of: string, default: [] }
+      routes: { type: set, of: string, default: [] }
