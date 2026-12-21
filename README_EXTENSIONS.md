@@ -3369,9 +3369,13 @@ after changing the sources.
   computer, life support; the additional components and anti-missile systems by number, floats,
   folding wings, a full galley, an operating theater, holding tanks, a hot tub, refrigeration;
   gun ports; ammunition in spaces, tactical missiles and the ordnance carried, in a dedicated or
-  general-purpose ordnance bay), and formulas give the rest from the SRD's tables: tons and spaces, Hull, Structure
+  general-purpose ordnance bay; a secondary propulsion, jump jets, a cargo trailer, a refueling
+  station, research lab space, the manipulator arms' Strength and Dexterity; powered, animal-drawn
+  or sailing), and formulas give the rest from the SRD's tables: tons and spaces, Hull, Structure
   and armor (and against lasers), each part's spaces and price, the drive performance on the
-  chassis, speed, cruising speed and range, fuel, agility and initiative, the sensors' Comms DM,
+  chassis, speed, cruising speed and range (animal-drawn: by the animals' Strength, walking speed,
+  Endurance and gait; sailing: by the wind and the medium), a secondary drive's performance and
+  speed, a trailer's towing speed, a refueling station's hours, fuel, agility and initiative, the sensors' Comms DM,
   a submersible's dive depths, the cargo left, price (a chassis' cuts stop at 25% of its price),
   construction time and TL, and the design's problems (a power plant smaller than the
   propulsion, no movement, more parts than spaces, no cockpit, an option on the wrong vehicle,
@@ -3614,8 +3618,7 @@ Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak
 speeds) and the species' maturity and aging ages; the robots' traits, the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's; in the
-Vehicle Design System, additional drives, jump jets, cargo trailers, refueling stations, research
-labs, manipulator arms' Strength and Dexterity, non-powered vehicles, the laser guidance's DM,
+Vehicle Design System, a jump jet unit's flying speed (the SRD gives it no base speed), the laser guidance's DM,
 the rounds of ammunition fired, a heavy or rotary weapon's rate of fire, one mount per weapon
 (the same for all its copies; a coaxial turret holds copies of one weapon); the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks

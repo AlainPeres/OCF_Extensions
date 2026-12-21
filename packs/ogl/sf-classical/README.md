@@ -54,7 +54,9 @@ the license and its section 15).
   accommodations, the configuration, armor, drive and control options, communications, sensors,
   computer, life support, additional components and anti-missile systems, gun ports, weapons
   mounted on fixed, pintle or ring mounts or in turrets, heavy, light, rotary or coaxial,
-  ammunition, missiles and ordnance bays, with missiles, torpedoes and bombs launched; speed, agility, cargo, weapon points and
+  ammunition, missiles and ordnance bays, with missiles, torpedoes and bombs launched; secondary
+  drives, jump jets, cargo trailers, refueling stations, research labs, manipulator arms; animal-drawn
+  and sailing vehicles; speed, agility, cargo, weapon points and
   price computed, with the 25% price floor); ship design the same way, made by the
   Ship design start (hull or small craft, armor, drives, fuel, bridge, computer, electronics,
   quarters, components, turrets, bays, screens and ammunition, armor options, alternative star
@@ -82,4 +84,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's additional drives, jump jets, cargo trailers and non-powered vehicles; ship briefing rooms, jump course tapes and the beam laser's price; polity borders and communications routes; the referee's own encounter tables and events.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, a jump jet unit's flying speed; ship briefing rooms, jump course tapes and the beam laser's price; polity borders and communications routes; the referee's own encounter tables and events.
