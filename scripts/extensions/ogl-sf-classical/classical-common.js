@@ -272,12 +272,21 @@ const DESIGN = [
   'design.armorSteps',
   'design.reinforcedHull',
   'design.reinforcedStructure',
+  'design.motive',
   'design.propulsion',
   'design.performance',
   'design.propulsionCode',
   'design.plant',
   'design.plantCode',
   'design.fuelHours',
+  'design.animalStr',
+  'design.animalWalk',
+  'design.animalEnd',
+  'design.gait',
+  'design.windSpeed',
+  'design.secondaryPropulsion',
+  'design.jumpJets',
+  'design.trailer',
   'design.control',
   'design.agilityMod',
   'design.environment',
@@ -312,6 +321,11 @@ const DESIGN = [
   'design.holdingTank',
   'design.hotTub',
   'design.refrigerated',
+  'design.armStr',
+  'design.armDex',
+  'design.refuelingTons',
+  'design.labDm',
+  'design.labResearchers',
   'design.gunPorts',
   'design.ordnanceBay',
   'design.standard',
@@ -396,9 +410,29 @@ function designSummary(c) {
     );
   return [
     `${esc(c.val('design.tons'))} tons (${esc(c.val('design.spaces'))} spaces) · Hull ${esc(c.val('design.hull'))} · Structure ${esc(c.val('design.structure'))} · armor ${esc(c.val('design.armorValue'))} · TL ${esc(c.val('design.techLevel'))}`,
-    `Speed <b>${esc(c.val('design.speed'))}</b> kph (cruising ${esc(c.val('design.cruise'))}) · range ${esc(c.val('design.range'))} km (${esc(c.val('design.cruiseRange'))} cruising) · Agility <b>${n('design.agility') >= 0 ? '+' : ''}${n('design.agility')}</b>${n('design.initiative') ? ` · initiative +${n('design.initiative')}` : ''}`,
-    `Drives: propulsion ${esc(DRIVE_CODES[n('design.propCodeIndex')] ?? '?')} (performance ${esc(c.val('design.drivePerformance'))}), power plant ${esc(DRIVE_CODES[n('design.plantCodeIndex')] ?? '?')}`,
-    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))}, options ${esc(c.val('design.optionSpaces'))}, electronics ${(n('design.commsSpaces') + n('design.sensorSpaces') + n('design.computerSpaces')).toFixed(2)}, life support ${esc(c.val('design.lifeSupportSpaces'))}, components ${n('design.componentSpaces').toFixed(2)}, weapons ${n('design.weaponSpaces').toFixed(2)}, munitions ${(n('design.ammoSpaces') + n('design.missileCount') + n('design.ordnanceSpaces')).toFixed(2)} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
+    `Speed <b>${esc(c.val('design.speed'))}</b> kph (cruising ${esc(c.val('design.cruise'))}) ${c.val('design.motive') === 'wind' ? '' : ` · range ${esc(c.val('design.range'))} km${c.val('design.motive') === 'animal' ? '' : ` (${esc(c.val('design.cruiseRange'))} cruising)`}`} · Agility <b>${n('design.agility') >= 0 ? '+' : ''}${n('design.agility')}</b>${n('design.initiative') ? ` · initiative +${n('design.initiative')}` : ''}`,
+    c.val('design.motive') === 'animal'
+      ? `Animal-drawn: ${n('design.animalStr')} Strength of ${n('design.animalStrNeeded')} needed, ${esc(c.val('design.gait'))}`
+      : c.val('design.motive') === 'wind'
+        ? `Sailing: ${n('design.windSpeed')} kph wind`
+        : `Drives: propulsion ${esc(DRIVE_CODES[n('design.propCodeIndex')] ?? '?')} (performance ${esc(c.val('design.drivePerformance'))}), power plant ${esc(DRIVE_CODES[n('design.plantCodeIndex')] ?? '?')}`,
+    [
+      n('design.secondaryIndex') >= 0 &&
+        `secondary drive ${DRIVE_CODES[n('design.secondaryCodeIndex')]} (performance ${n('design.secondaryPerformance')}, ${n('design.secondarySpeed')} kph)`,
+      c.val('design.jumpJets') === true && `jump jets ${DRIVE_CODES[n('design.jumpJetCodeIndex')]}`,
+      n('design.trailerIndex') > 0 &&
+        `cargo trailer ${n('design.trailerCapacity')} spaces (towing ${n('design.towingSpeed')} kph)`,
+      n('design.refuelingSpaces') > 0 &&
+        `refueling station ${n('design.refuelingSpaces')} spaces (${n('design.refuelingHours')} hours to refuel)`,
+      n('design.labSpaces') > 0 &&
+        `research lab DM +${n('design.labDm')}, ${n('design.labResearchers')} researchers`,
+      n('design.component.manipulatorArm') > 0 &&
+        `manipulator arms Str ${n('design.armStr')}, Dex ${n('design.armDex')}`,
+    ]
+      .filter(Boolean)
+      .map(esc)
+      .join(' · '),
+    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))}, options ${esc(c.val('design.optionSpaces'))}, electronics ${(n('design.commsSpaces') + n('design.sensorSpaces') + n('design.computerSpaces')).toFixed(2)}, life support ${esc(c.val('design.lifeSupportSpaces'))}, components ${n('design.componentSpaces').toFixed(2)}, other systems ${n('design.extraSpaces').toFixed(2)}, weapons ${n('design.weaponSpaces').toFixed(2)}, munitions ${(n('design.ammoSpaces') + n('design.missileCount') + n('design.ordnanceSpaces')).toFixed(2)} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
     [
       c.val('design.reflec') === true && `armor ${n('design.armorLaser')} against lasers`,
       n('design.sensorIndex') > 0 &&
