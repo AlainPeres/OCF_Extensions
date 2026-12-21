@@ -1064,7 +1064,7 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
 // --- Vehicular weapons --------------------------------------------------------------------------
 // The Vehicle Design System's turret weapons (Vehicular Turret Weapons), as heavy weapons (Heavy
 // Weapons skill) mounted on vehicles: range category, damage, rate of fire, radius in meters,
-// recoil, cost and TL; a pulse weapon's DM -2 and a meson weapon ignoring armor (Special Weapon
+// recoil, cost, spaces and TL; a pulse weapon's DM -2 and a meson weapon ignoring armor (Special Weapon
 // Rules). The missile rack (its damage by missile) is left out.
 {
   const VDS_RANGE = {
@@ -1077,7 +1077,7 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
     'ranged (continental)': 'continental',
   };
   let count = 0;
-  for (const [name, techLevel, price, , rof, range, damage, radius, recoil] of tableRows(
+  for (const [name, techLevel, price, spaces, rof, range, damage, radius, recoil] of tableRows(
     read('014'),
     'Vehicular Turret Weapons',
   )) {
@@ -1103,6 +1103,7 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
         ignoresArmor: /Meson/.test(name) || undefined,
         vehicleMounted: true,
         cost: Number(price.replace(/[^\d]/g, '')),
+        spaces: Number(spaces),
         technologyLevel: Number(techLevel),
       },
     });

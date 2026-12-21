@@ -9,4 +9,5 @@ fields:
   radius: 60
   vehicleMounted: true
   cost: 40000
+  spaces: 6
   technologyLevel: 17

@@ -5,9 +5,13 @@
 # Speed by Drive Performance, Power Plant Fuel Requirements, Vehicle Fuel Consumption by Power
 # Plant Type, Vehicle Agility Modifiers, Vehicle Control Systems, Vehicle Accommodations; Vehicle
 # Drive Options' increased and decreased agility; Vehicle Armor Options' reinforced Hull and
-# Structure). Left out: the other chassis, armor and drive options (environmental protection,
-# streamlining, submersibles, Reflec, stealth…), communications, sensors, computers, life
-# support, additional components, armaments, non-powered vehicles and the 25% price floor.
+# Structure), with the Vehicle Configuration, Armor, Drive and Control Options, Vehicle
+# Communication Systems, Standard Vehicle Sensors, Vehicle Computer Models, Life Support,
+# Additional Vehicle Components, Anti-Missile System Details, the Vehicle Armament Options with a
+# size and price, Gun Ports, Weapon Mounts and Vehicle Turrets, and the 25% price floor. Left out:
+# additional drives, jump jets, cargo trailers, refueling stations, research labs, manipulator
+# arms' Strength and Dexterity, ammunition, ordnance bays and missiles, the heavy, light and
+# rotary turret weapons, coaxial mounts, non-powered vehicles.
 # Drive Costs as printed: code D's power plant and drive cost the same as C's.
 
 fields:
@@ -135,6 +139,76 @@ fields:
   design.standard: { type: boolean, input: true, default: false }
   'design.accommodation.{vdsAccommodation}': { type: integer, input: true, default: 0, min: 0 }
 
+  # Vehicle Configuration Options: environmental protection (a closed chassis; vacuum, corrosive
+  # and insidious need life support), an open cargo bed or frame, self-sealing, streamlining (a
+  # thrust-based, closed vehicle), and for watercraft submersible, hydrofoils or a wave-piercing
+  # hull.
+  design.environment:
+    {
+      type: enum,
+      input: true,
+      values: [none, hostile, vacuum, corrosive, insidious],
+      default: none,
+    }
+  design.openCargoBed: { type: boolean, input: true, default: false }
+  design.openFrame: { type: boolean, input: true, default: false }
+  design.selfSealing: { type: boolean, input: true, default: false }
+  design.streamlined: { type: boolean, input: true, default: false }
+  design.submersible: { type: boolean, input: true, default: false }
+  design.hydrofoils: { type: boolean, input: true, default: false }
+  design.wavePiercing: { type: boolean, input: true, default: false }
+  # Vehicle Armor Options.
+  design.electrostatic: { type: boolean, input: true, default: false }
+  design.reflec: { type: boolean, input: true, default: false }
+  design.stealth: { type: boolean, input: true, default: false }
+  # Vehicle Drive Options: fuel efficiency, extra wheels (wheeled) or legs (walkers), off-road
+  # (ground vehicles), tilt rotors or jets (aircraft).
+  design.fuelEfficiency:
+    { type: enum, input: true, values: [standard, increased, decreased], default: standard }
+  design.extraWheelPairs: { type: integer, input: true, default: 0, min: 0, max: 4 }
+  design.extraLegs: { type: integer, input: true, default: 0, min: 0, max: 6 }
+  design.offRoad: { type: boolean, input: true, default: false }
+  design.tiltRotors: { type: boolean, input: true, default: false }
+  # The autopilot, communications, sensors, computer and life support.
+  design.autopilot:
+    { type: enum, input: true, values: [none, level-0, level-1, level-2, level-3], default: none }
+  design.comms:
+    { type: enum, input: true, values: [none, class-1, class-2, class-3, class-4], default: none }
+  design.commsType:
+    { type: enum, input: true, values: [radio, laser, maser, meson], default: radio }
+  design.sensors:
+    {
+      type: enum,
+      input: true,
+      values: [none, standard, basic-civilian, basic-military, advanced, very-advanced],
+      default: none,
+    }
+  design.underwaterSensors: { type: boolean, input: true, default: false }
+  design.computer:
+    {
+      type: enum,
+      input: true,
+      values: [none, model-0, model-1, model-2, model-3, model-4, model-5],
+      default: none,
+    }
+  design.computerHardened: { type: boolean, input: true, default: false }
+  design.lifeSupport: { type: enum, input: true, values: [none, basic, extended], default: none }
+  design.lifeSupportPeople: { type: integer, input: true, default: 0, min: 0 }
+  # Additional components: those of a fixed size and price by number; floats or pontoons and
+  # folding wings (aircraft); and those sized by the designer: a full galley (people served), an
+  # operating theater (patients), holding tanks, a hot tub and refrigeration (spaces).
+  'design.component.{vdsComponent}': { type: integer, input: true, default: 0, min: 0 }
+  design.floats: { type: boolean, input: true, default: false }
+  design.foldingWings: { type: boolean, input: true, default: false }
+  design.galleyFull: { type: integer, input: true, default: 0, min: 0 }
+  design.operatingTheater: { type: integer, input: true, default: 0, min: 0 }
+  design.holdingTank: { type: integer, input: true, default: 0, min: 0 }
+  design.hotTub: { type: integer, input: true, default: 0, min: 0 }
+  design.refrigerated: { type: integer, input: true, default: 0, min: 0 }
+  # Gun ports (small arms; no weapon point). The vehicle's weapons are its weapon copies, mounted
+  # by `mount-vehicle-weapon`.
+  design.gunPorts: { type: integer, input: true, default: 0, min: 0 }
+
   # The chassis: its tons, spaces (12 a ton), price and hours; open, x0.9. Hull and Structure on
   # the personal combat scale: a point per 5 tons, rounded down and up (at least 1 Structure),
   # each reinforcement +1 for 20% of the chassis price.
@@ -196,6 +270,17 @@ fields:
   design.contact:
     type: boolean
     formula: "design.propulsion in ['rails', 'tracks', 'wheels', 'mole', 'legs']"
+  # The kinds of vehicle the options name: ground vehicles (contact drives and hovercraft),
+  # watercraft (screw propellers), aircraft (airships, rotors, jets, hypersonics) and the fixed-wing
+  # aircraft (no open configuration or open cargo bed).
+  design.ground: { type: boolean, formula: "design.contact || design.propulsion == 'air-cushion'" }
+  design.aquatic: { type: boolean, formula: "design.propulsion == 'screw-propeller'" }
+  design.aircraft:
+    type: boolean
+    formula: "design.propulsion in ['airship', 'rotor-horizontal', 'rotor-vertical', 'jet', 'hypersonic']"
+  design.fixedWing:
+    type: boolean
+    formula: "design.propulsion in ['rotor-vertical', 'jet', 'hypersonic']"
   design.maxPerformance:
     type: integer
     formula: >-
@@ -230,12 +315,18 @@ fields:
       (design.contact ? [0.15, 0.4, 0.55, 0.55, 1.6, 2.3, 3, 3.5, 4.5, 5.25, 6, 7, 9, 10, 11, 13, 14, 16, 18, 21, 25, 29, 34, 41]
         : [0.12, 0.3, 0.5, 0.5, 1.4, 2, 2.5, 3, 4, 4.5, 5.25, 6.25, 8, 8.5, 10, 11.5, 12, 13.5, 16, 18, 22, 26, 30, 36])[design.propCodeIndex]
         * [2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1.5, 2, 1, 0.75, 0.5][design.propIndex]
+        * (1 + (design.propulsion == 'wheels' ? 0.25 * design.extraWheelPairs : 0)
+          + (design.propulsion == 'legs' ? 0.05 * design.extraLegs : 0))
   design.propPrice:
     type: integer
     formula: >-
       round((design.contact ? [150, 400, 550, 550, 1575, 2250, 2925, 3425, 4400, 5125, 5850, 6825, 8775, 9750, 10725, 12675, 13650, 15600, 17550, 20475, 24375, 28275, 33150, 39975]
         : [6000, 15000, 25000, 25000, 70000, 100000, 125000, 150000, 200000, 225000, 262500, 312500, 400000, 425000, 500000, 575000, 600000, 675000, 800000, 900000, 1100000, 1300000, 1500000, 1800000])[design.propCodeIndex]
-        * [1, 0.1, 0.5, 0.5, 0.5, 2, 1, 2, 8, 0.5, 4, 4, 1, 2, 4][design.propIndex])
+        * [1, 0.1, 0.5, 0.5, 0.5, 2, 1, 2, 8, 0.5, 4, 4, 1, 2, 4][design.propIndex]
+        * (1 + (design.propulsion == 'wheels' ? 0.25 * design.extraWheelPairs : 0)
+          + (design.propulsion == 'legs' ? 0.25 * design.extraLegs : 0)
+          + (design.offRoad ? 0.5 : 0))
+        * (design.tiltRotors ? 3 : 1))
 
   # Speed (Vehicle Base Speed by Drive Performance): the type's speed per point of performance (a
   # mole's in meters an hour); cruising at 75%. Fuel: the power plant code's per hour, times the
@@ -245,14 +336,16 @@ fields:
     type: integer
     formula: >-
       design.plantCodeIndex < design.propCodeIndex ? 0
-        : [40, 20, 30, 100, 50, 25, 50, 150, 50, 50, 300, 50, 100, 200, 400][design.propIndex]
-          * design.drivePerformance
+        : floor([40, 20, 30, 100, 50, 25, 50, 150, 50, 50, 300, 50, 100, 200, 400][design.propIndex]
+          * design.drivePerformance * (design.streamlined ? 5 : 1) * (design.hydrofoils ? 3 : 1)
+          * (design.wavePiercing ? 1.1 : 1) * (design.offRoad ? 0.9 : 1) * (design.floats ? 0.9 : 1))
   design.cruise: { type: integer, formula: 'floor(design.speed * 0.75)' }
   design.fuelSpaces:
     type: decimal
     formula: >-
       [0.00018, 0.00052, 0.00077, 0.0015, 0.0024, 0.0035, 0.0047, 0.0054, 0.0069, 0.0079, 0.0089, 0.01, 0.013, 0.015, 0.017, 0.019, 0.021, 0.024, 0.027, 0.031, 0.037, 0.043, 0.051, 0.061][design.plantCodeIndex]
         * [9, 3, 0.04, 20, 2, 3, 1, 0.75, 0.5, 0][design.plantIndex] * design.fuelHours
+        * [1, 0.9, 1.25][indexOf(['standard', 'increased', 'decreased'], design.fuelEfficiency)]
   design.fuelPrice:
     type: integer
     formula: >-
@@ -272,9 +365,7 @@ fields:
     formula: '[0.5, 1, 2, 3, 4][design.controlIndex]'
   design.controlPrice:
     type: integer
-    formula: >-
-      design.control == 'primitive' ? -round(design.chassisPrice * 0.2)
-        : [0, 0, 10000, 100000, 200000][design.controlIndex]
+    formula: '[0, 0, 10000, 100000, 200000][design.controlIndex]'
   design.accommodationSpaces:
     type: integer
     formula: >-
@@ -283,6 +374,188 @@ fields:
     type: integer
     formula: >-
       design.accommodation.militaryBunk * 100000 + design.accommodation.controlCabinBasic * 10000 + design.accommodation.controlCabinExtended * 5000 + design.accommodation.controlCabinStandard * 20000 + design.accommodation.lowBerth * 50000 + design.accommodation.stateroomEconomy * 250000 + design.accommodation.stateroomElite * 750000 + design.accommodation.stateroomStandard * 500000 + design.accommodation.cockpitBasic * 1000 + design.accommodation.cockpitExtended * 2000 + design.accommodation.seatCramped * 2000 + design.accommodation.seatStandard * 1000
+
+  # Options, electronics and components: their spaces, price and TL.
+  # Environmental protection: 3 or 6 spaces, a price per space of chassis. Self-sealing: Cr10,000
+  # a ton. Wave-piercing hull: 5% of the spaces. Electrostatic armor: a space, Cr10,000. Reflec
+  # and stealth: Cr100,000 a ton (Reflec: +3 armor against lasers).
+  design.envIndex:
+    type: integer
+    formula: "indexOf(['none', 'hostile', 'vacuum', 'corrosive', 'insidious'], design.environment)"
+  design.optionSpaces:
+    type: decimal
+    formula: >-
+      [0, 3, 3, 6, 6][design.envIndex] + (design.wavePiercing ? ceil(design.spaces * 0.05) : 0)
+        + (design.electrostatic ? 1 : 0)
+  design.optionPrice:
+    type: integer
+    formula: >-
+      round([0, 5000, 10000, 10000, 50000][design.envIndex] * design.spaces
+        + (design.selfSealing ? 10000 * design.tons : 0) + (design.electrostatic ? 10000 : 0)
+        + (design.reflec ? 100000 * design.tons : 0) + (design.stealth ? 100000 * design.tons : 0))
+  design.armorLaser: { type: integer, formula: 'design.armorValue + (design.reflec ? 3 : 0)' }
+  # Autopilot: skill 0 at its TL (aircraft and watercraft TL5, the others TL9), +1 every two TL;
+  # Cr2,000 + Cr5,000 a level.
+  design.autopilotLevel:
+    type: integer
+    formula: "indexOf(['level-0', 'level-1', 'level-2', 'level-3'], design.autopilot)"
+  design.autopilotPrice:
+    type: integer
+    formula: 'design.autopilotLevel < 0 ? 0 : 2000 + 5000 * design.autopilotLevel'
+  design.autopilotTl:
+    type: integer
+    formula: 'design.autopilotLevel < 0 ? 0 : (design.ground ? 9 : 5) + 2 * design.autopilotLevel'
+  # Communications: the class's spaces, price and TL, times the alternative type's (laser x2 x3
+  # TL8, maser x4 x6 TL10, meson x10 x50 TL11).
+  design.commsIndex:
+    type: integer
+    formula: "indexOf(['none', 'class-1', 'class-2', 'class-3', 'class-4'], design.comms)"
+  design.commsTypeIndex:
+    type: integer
+    formula: "indexOf(['radio', 'laser', 'maser', 'meson'], design.commsType)"
+  design.commsSpaces:
+    type: decimal
+    formula: '[0, 0.01, 0.02, 0.05, 0.1][design.commsIndex] * [1, 2, 4, 10][design.commsTypeIndex]'
+  design.commsPrice:
+    type: integer
+    formula: '[0, 500, 1000, 2000, 4000][design.commsIndex] * [1, 3, 6, 50][design.commsTypeIndex]'
+  design.commsTl:
+    type: integer
+    formula: >-
+      design.commsIndex == 0 ? 0
+        : max([0, 5, 5, 6, 8][design.commsIndex], [0, 8, 10, 11][design.commsTypeIndex])
+  # Sensors: spaces, price, TL and Comms DM (underwater: 12 spaces more).
+  design.sensorIndex:
+    type: integer
+    formula: "indexOf(['none', 'standard', 'basic-civilian', 'basic-military', 'advanced', 'very-advanced'], design.sensors)"
+  design.sensorSpaces:
+    type: integer
+    formula: >-
+      [0, 3, 6, 12, 18, 30][design.sensorIndex]
+        + (design.sensorIndex > 0 && design.underwaterSensors ? 12 : 0)
+  design.sensorPrice:
+    type: integer
+    formula: '[0, 5000, 10000, 20000, 50000, 100000][design.sensorIndex]'
+  design.sensorTl: { type: integer, formula: '[0, 8, 9, 10, 11, 12][design.sensorIndex]' }
+  design.sensorDm: { type: integer, formula: '[0, -4, -2, 0, 1, 2][design.sensorIndex]' }
+  # Computer: the model's spaces, price (hardened +50%) and TL.
+  design.computerIndex:
+    type: integer
+    formula: "indexOf(['none', 'model-0', 'model-1', 'model-2', 'model-3', 'model-4', 'model-5'], design.computer)"
+  design.computerSpaces:
+    type: decimal
+    formula: '[0, 0.02, 0.01, 0, 0, 0, 0][design.computerIndex]'
+  design.computerPrice:
+    type: integer
+    formula: >-
+      round([0, 100, 500, 1000, 2000, 3000, 10000][design.computerIndex]
+        * (design.computerHardened ? 1.5 : 1))
+  design.computerTl:
+    type: integer
+    formula: '[0, 7, 8, 10, 12, 13, 14][design.computerIndex]'
+  # Life support: 3 spaces per 20 people (basic, Cr3,500 a space) or per 5 (extended, Cr17,500);
+  # basic is free for submersibles and hostile environmental protection.
+  design.lifeSupportSpaces:
+    type: integer
+    formula: >-
+      design.lifeSupport == 'basic' ? 3 * ceil(design.lifeSupportPeople / 20)
+        : design.lifeSupport == 'extended' ? 3 * ceil(design.lifeSupportPeople / 5) : 0
+  design.lifeSupportPrice:
+    type: integer
+    formula: >-
+      design.lifeSupport == 'extended' ? 17500 * design.lifeSupportSpaces
+        : design.lifeSupport == 'basic' && !design.submersible && design.environment != 'hostile'
+          ? 3500 * design.lifeSupportSpaces : 0
+  # Components: the fixed ones by number; floats (a space and Cr250 a ton), folding wings (Cr600
+  # a ton); a full galley (18 spaces + 3 per 10 people, Cr2,000 + Cr500 a person), an operating
+  # theater (12 spaces + 9 a patient, Cr1,500 a space), holding tanks (Cr1,500 a space), a hot
+  # tub (Cr3,000 a space), refrigeration (a space per 10 refrigerated, Cr250 a space).
+  design.componentSpaces:
+    type: decimal
+    formula: >-
+      design.component.airlock * 12 + design.component.autodoc * 6 + design.component.cargoArm * 1 + design.component.craneLight * 3 + design.component.craneMedium * 12 + design.component.craneHeavy * 24 + design.component.cuttingEquipment * 15 + design.component.detentionCell * 12 + design.component.diggingEquipment * 30 + design.component.ejectionSeat * 2 + design.component.emergencyLowBerth * 12 + design.component.fresher * 6 + design.component.galleyMini * 6 + design.component.generalPurposeLab * 6 + design.component.holoSuite * 3 + design.component.liquidCannon * 3 + design.component.nuclearDamper * 12 + design.component.atmosphereSampler * 9 + design.component.geologySampler * 45 + design.component.hydrologySampler * 15 + design.component.wetBar * 1.5 + design.component.laserGuidance * 1 + design.component.missileGuidance * 6 + design.component.smokeDischargers * 1.5 + design.component.chaffDispensers * 1.5 + design.component.flares * 1.5 + design.component.decoys * 1.5 + design.component.antiMissileMinigun * 9 + design.component.prismaticAerosols * 1.5 + design.component.antiMissileLaser * 12 + design.component.vrfGauss * 9
+        + (design.floats ? design.tons : 0)
+        + (design.galleyFull > 0 ? 18 + 3 * ceil(design.galleyFull / 10) : 0)
+        + (design.operatingTheater > 0 ? 12 + 9 * design.operatingTheater : 0)
+        + design.holdingTank + design.hotTub + ceil(design.refrigerated / 10)
+  design.componentPrice:
+    type: integer
+    formula: >-
+      round(design.component.airlock * 200000 + design.component.autodoc * 40000 + design.component.cargoArm * 50000 + design.component.craneLight * 2500 + design.component.craneMedium * 40000 + design.component.craneHeavy * 100000 + design.component.cuttingEquipment * 10000 + design.component.detentionCell * 125000 + design.component.diggingEquipment * 25000 + design.component.ejectionSeat * 5000 + design.component.emergencyLowBerth * 100000 + design.component.entertainmentSystem * 200 + design.component.fireExtinguishers * 500 + design.component.fresher * 1500 + design.component.galleyMini * 1000 + design.component.generalPurposeLab * 10000 + design.component.holoSuite * 15000 + design.component.liquidCannon * 2000 + design.component.manipulatorArm * 10000 + design.component.nuclearDamper * 500000 + design.component.atmosphereSampler * 10000 + design.component.geologySampler * 100000 + design.component.hydrologySampler * 10000 + design.component.wetBar * 2000 + design.component.laserGuidance * 1000 + design.component.missileGuidance * 10000 + design.component.smokeDischargers * 1000 + design.component.chaffDispensers * 1200 + design.component.flares * 2000 + design.component.decoys * 8000 + design.component.explosiveBelt * 15000 + design.component.antiMissileMinigun * 200000 + design.component.prismaticAerosols * 4000 + design.component.antiMissileLaser * 250000 + design.component.vrfGauss * 200000
+        + (design.floats ? 250 * design.tons : 0) + (design.foldingWings ? 600 * design.tons : 0)
+        + (design.galleyFull > 0 ? 2000 + 500 * design.galleyFull : 0)
+        + (design.operatingTheater > 0 ? 1500 * (12 + 9 * design.operatingTheater) : 0)
+        + 1500 * design.holdingTank + 3000 * design.hotTub + 250 * ceil(design.refrigerated / 10))
+  design.componentTl:
+    type: integer
+    formula: >-
+      max(max(max(max(max((design.component.wetBar > 0 ? 2 : 0), (design.component.detentionCell + design.component.galleyMini + design.component.smokeDischargers > 0 ? 3 : 0)), max((design.component.craneLight + design.component.craneMedium + design.component.craneHeavy + design.component.fireExtinguishers + design.component.liquidCannon + design.component.chaffDispensers > 0 ? 4 : 0), (design.component.cuttingEquipment + design.component.diggingEquipment + design.component.ejectionSeat + design.component.entertainmentSystem + design.component.manipulatorArm + design.component.atmosphereSampler + design.component.geologySampler + design.component.hydrologySampler + design.component.missileGuidance > 0 ? 5 : 0))), max(max((design.component.airlock + design.component.flares > 0 ? 6 : 0), (design.component.fresher + design.component.generalPurposeLab + design.component.decoys > 0 ? 7 : 0)), max((design.component.cargoArm + design.component.laserGuidance + design.component.explosiveBelt + design.component.antiMissileMinigun > 0 ? 8 : 0), (design.component.prismaticAerosols > 0 ? 9 : 0)))), max(max((design.component.holoSuite + design.component.antiMissileLaser > 0 ? 10 : 0), (design.component.vrfGauss > 0 ? 11 : 0)), (design.component.autodoc + design.component.emergencyLowBerth + design.component.nuclearDamper > 0 ? 12 : 0))),
+        max(max(design.floats || design.foldingWings || design.galleyFull > 0 ? 3 : 0,
+          design.operatingTheater > 0 || design.refrigerated > 0 ? 5 : 0),
+          max(design.hotTub > 0 ? 6 : 0, design.holdingTank > 0 ? 8 : 0)))
+
+  # Armaments: a weapon point per 5 tons (at least one). Each mounted weapon (its copies' number)
+  # takes a point, a turret one per 60 of its spaces. A small turret takes 0.5 spaces, a large one
+  # 3, plus the weapon (pop-up: the base doubled), at Cr8,000 or Cr16,000 a space (pop-up:
+  # Cr4,000 a space more); a pintle or ring mount Cr500 or Cr750 (powered: Cr1,500 or Cr2,150;
+  # a weapon of 1.5 spaces at most, powered 3); a gun shield, Cr200 a point of armor (half the
+  # vehicle's TL, at least 1). Gun ports: Cr250 each.
+  design.weaponPoints: { type: integer, formula: 'max(1, floor(design.tons / 5))' }
+  design.shieldArmor: { type: integer, formula: 'max(1, floor(design.techLevel / 2))' }
+  design.weaponSpaces:
+    type: decimal
+    formula: >-
+      sumCopies(((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1) + itemField(copy.item, 'spaces', 0)) * copy.quantity,
+        copy.type == 'weapon' && copy.state.mount != '')
+  design.weaponPointsUsed:
+    type: integer
+    formula: >-
+      sumCopies((copy.state.mount in ['small-turret', 'large-turret'] ? ceil(((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1) + itemField(copy.item, 'spaces', 0)) / 60) : 1)
+          * copy.quantity,
+        copy.type == 'weapon' && copy.state.mount != '')
+  design.weaponPrice:
+    type: integer
+    formula: >-
+      round(sumCopies((itemField(copy.item, 'cost', 0)
+          + (copy.state.mount in ['small-turret', 'large-turret']
+            ? ((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1) + itemField(copy.item, 'spaces', 0)) * ((copy.state.mount == 'small-turret' ? 8000 : 16000) + (copy.state.popUp ? 4000 : 0))
+            : [0, 500, 750, 1500, 2150][max(0, indexOf(['fixed', 'pintle', 'ring', 'powered-pintle', 'powered-ring'], copy.state.mount))]
+              + (copy.state.gunShield && copy.state.mount != 'fixed' ? 200 * design.shieldArmor : 0)))
+          * copy.quantity,
+        copy.type == 'weapon' && copy.state.mount != '') + 250 * design.gunPorts)
+  design.weaponTl:
+    type: integer
+    formula: >-
+      countCopies(copy.type == 'weapon' && copy.state.mount != '') == 0 ? 0
+        : max(maxCopies(itemField(copy.item, 'technologyLevel', 0), copy.type == 'weapon' && copy.state.mount != ''),
+          countCopies(copy.type == 'weapon' && copy.state.mount in ['powered-pintle', 'powered-ring']) > 0 ? 7
+            : countCopies(copy.type == 'weapon' && copy.state.mount in ['pintle', 'ring']) > 0 ? 4 : 0)
+
+  # The chassis' price after its options. Open (x0.9; with an open cargo bed or frame, x0.75),
+  # an open cargo bed or frame (x0.8), primitive controls (-20%), lower agility (-25% a point) and
+  # lower fuel efficiency (-10%) take 75% off at most (The Price Impact of Modifications); higher
+  # agility (+50% a point), better fuel efficiency (+20%), reinforcement (+20% each), streamlining
+  # (+300%), submersible (+500%), hydrofoils (+300%) and a wave-piercing hull (+200%) add to it.
+  design.chassisCut:
+    type: decimal
+    formula: >-
+      (design.open ? (design.openCargoBed || design.openFrame ? 0.25 : 0.1)
+          + (design.openCargoBed && design.openFrame ? 0.2 : 0)
+        : (design.openCargoBed ? 0.2 : 0) + (design.openFrame ? 0.2 : 0))
+        + (design.control == 'primitive' ? 0.2 : 0)
+        + (design.agilityMod < 0 ? -0.25 * design.agilityMod : 0)
+        + (design.fuelEfficiency == 'decreased' ? 0.1 : 0)
+  design.chassisAdded:
+    type: decimal
+    formula: >-
+      (design.agilityMod > 0 ? 0.5 * design.agilityMod : 0)
+        + (design.fuelEfficiency == 'increased' ? 0.2 : 0)
+        + 0.2 * (design.reinforcedHull + design.reinforcedStructure)
+        + (design.streamlined ? 3 : 0) + (design.submersible ? 5 : 0) + (design.hydrofoils ? 3 : 0)
+        + (design.wavePiercing ? 2 : 0)
+  design.chassisNet:
+    type: integer
+    formula: 'round(design.chassisPrice * (max(0.25, 1 - design.chassisCut) + design.chassisAdded))'
 
   # Agility: the vehicle type (train, motorboat, airship, helicopter, airplane, tracked, wheeled,
   # jet, mole, hovercraft, hypersonic, walker, grav), its size (2 tons or less +1; 10 or more -1;
@@ -293,7 +566,7 @@ fields:
     formula: >-
       [-2, 1, -4, -1, -2, -1, 2, -1, -4, 0, -2, 1, 0, 0, 0][design.propIndex]
         + (design.tons <= 2 ? 1 : design.tons >= 20 ? -2 : design.tons >= 10 ? -1 : 0)
-        + [-1, 0, 1, 1, 2][design.controlIndex] + design.agilityMod
+        + [-1, 0, 1, 1, 2][design.controlIndex] + design.agilityMod - (design.floats ? 1 : 0)
   design.initiative: { type: integer, formula: '[0, 0, 0, 1, 2][design.controlIndex]' }
 
   # What is left: the cargo, in spaces and tons. The price: the chassis (open: x0.9), armor,
@@ -304,17 +577,18 @@ fields:
     type: decimal
     formula: >-
       design.armorSpaces + design.plantSpaces + design.propSpaces + design.fuelSpaces
-        + design.controlSpaces + design.accommodationSpaces
+        + design.controlSpaces + design.accommodationSpaces + design.optionSpaces
+        + design.commsSpaces + design.sensorSpaces + design.computerSpaces
+        + design.lifeSupportSpaces + design.componentSpaces + design.weaponSpaces
   design.cargoSpaces: { type: decimal, formula: 'design.spaces - design.usedSpaces' }
   design.cargoTons: { type: decimal, formula: 'design.cargoSpaces / 12' }
   design.price:
     type: integer
     formula: >-
-      round((design.chassisPrice * (design.open ? 0.9 : 1) + design.armorPrice
-        + (design.reinforcedHull + design.reinforcedStructure) * design.chassisPrice * 0.2
-        + (design.agilityMod > 0 ? design.agilityMod * 0.5 : design.agilityMod * 0.25)
-          * design.chassisPrice
-        + design.plantPrice + design.propPrice + design.controlPrice + design.accommodationPrice)
+      round((design.chassisNet + design.armorPrice + design.plantPrice + design.propPrice
+        + design.controlPrice + design.accommodationPrice + design.optionPrice
+        + design.autopilotPrice + design.commsPrice + design.sensorPrice + design.computerPrice
+        + design.lifeSupportPrice + design.componentPrice + design.weaponPrice)
         * (design.standard ? 0.9 : 1) + design.fuelPrice)
   design.buildHours:
     type: integer
@@ -327,6 +601,29 @@ fields:
       max(max([1, 4, 7, 10, 12, 14, 17][design.armorIndex],
         [3, 5, 6, 7, 7, 7, 9, 12, 15, 17][design.plantIndex]),
         max([3, 3, 4, 4, 4, 4, 4, 5, 5, 7, 8, 8, 9, 12, 15][design.propIndex], [1, 4, 8, 10, 12][design.controlIndex]))
+  # The TL of the other parts, and the design's: the highest. (The chassis, armor and drives'
+  # alone give a gun shield's armor.)
+  design.systemsTl:
+    type: integer
+    formula: >-
+      max(max(max([0, 7, 6, 9, 9][design.envIndex],
+          max(design.selfSealing || design.electrostatic ? 9 : 0,
+            design.stealth ? 11 : design.reflec ? 10 : 0)),
+        max(design.autopilotTl, design.commsTl)),
+        max(max(design.sensorTl, design.computerTl),
+          max(design.lifeSupport == 'extended' ? 7 : design.lifeSupport == 'basic' ? 4 : 0,
+            design.componentTl)))
+  design.designTl:
+    type: integer
+    formula: 'max(design.techLevel, max(design.systemsTl, design.weaponTl))'
+  # Submersible: its safe dive and crush depths by the design's TL (a size 8 world), in meters.
+  design.safeDepth:
+    type: integer
+    formula: >-
+      !design.submersible || design.designTl < 4 ? 0
+        : design.designTl >= 17 ? 8000 : design.designTl >= 15 ? 4000 : design.designTl >= 12 ? 2000
+        : design.designTl >= 9 ? 600 : design.designTl >= 6 ? 200 : 50
+  design.crushDepth: { type: integer, formula: 'design.safeDepth * 3' }
   # A design's problems: a power plant smaller than the propulsion, no movement, more parts than
   # spaces, no seat for its driver.
   design.underpowered: { type: boolean, formula: 'design.plantCodeIndex < design.propCodeIndex' }
@@ -337,3 +634,96 @@ fields:
     formula: >-
       design.accommodation.cockpitBasic + design.accommodation.cockpitExtended
         + design.accommodation.controlCabinBasic + design.accommodation.controlCabinStandard == 0
+  # An option on the wrong vehicle: environmental protection or streamlining on an open chassis,
+  # streamlining on a contact drive, a fixed-wing aircraft open or with an open cargo bed or
+  # frame, a watercraft's options on another vehicle, wheels or legs added to another drive,
+  # off-road not on the ground, tilt rotors, floats or folding wings not on an aircraft.
+  design.wrongOption:
+    type: boolean
+    formula: >-
+      (design.open && (design.environment != 'none' || design.streamlined))
+        || (design.streamlined && design.contact)
+        || (design.fixedWing && (design.open || design.openCargoBed || design.openFrame))
+        || (!design.aquatic && (design.submersible || design.hydrofoils || design.wavePiercing))
+        || (design.propulsion != 'wheels' && design.extraWheelPairs > 0)
+        || (design.propulsion != 'legs' && design.extraLegs > 0)
+        || (!design.ground && design.offRoad)
+        || (!design.aircraft && (design.tiltRotors || design.floats || design.foldingWings))
+  # Vacuum, corrosive or insidious protection without life support.
+  design.noLifeSupport:
+    type: boolean
+    formula: "design.environment in ['vacuum', 'corrosive', 'insidious'] && design.lifeSupport == 'none'"
+  # More weapon points used than the chassis has; a weapon too big for its pintle or ring mount.
+  design.tooManyWeapons: { type: boolean, formula: 'design.weaponPointsUsed > design.weaponPoints' }
+  design.mountTooSmall:
+    type: boolean
+    formula: >-
+      countCopies(copy.type == 'weapon' && ((copy.state.mount in ['pintle', 'ring']
+          && itemField(copy.item, 'spaces', 0) > 1.5)
+        || (copy.state.mount in ['powered-pintle', 'powered-ring']
+          && itemField(copy.item, 'spaces', 0) > 3))) > 0
+
+actions:
+  # Mount a vehicular weapon on a vehicle design: the weapon (how many), its mount, a pop-up
+  # turret, a gun shield. Refused but on a design, for a weapon not vehicle-mounted, and for one
+  # already there (take it off first).
+  - id: mount-vehicle-weapon
+    tags: [vehicle-design]
+    available: 'design.active'
+    params:
+      weapon: { type: id, of: weapon }
+      mount:
+        type: enum
+        values: [fixed, pintle, ring, powered-pintle, powered-ring, small-turret, large-turret]
+        default: small-turret
+      popUp: { type: boolean, default: false }
+      gunShield: { type: boolean, default: false }
+      count: { type: integer, default: 1, min: 1 }
+    results: [mounted, refused]
+    steps:
+      - id: refused
+        kind: outcome
+        when: >-
+          !design.active || !itemField(params.weapon, 'vehicleMounted', false)
+            || countCopies(copy.item == params.weapon) > 0
+        result: "'refused'"
+      - id: mount
+        kind: changes
+        changes:
+          - type: addItem
+            entry:
+              item: params.weapon
+              quantity: params.count
+              state:
+                mount: params.mount
+                popUp: params.popUp
+                gunShield: params.gunShield
+      - id: result
+        kind: outcome
+        result: "'mounted'"
+  # Take a weapon off a vehicle design.
+  - id: unmount-vehicle-weapon
+    tags: [vehicle-design]
+    available: "design.active && countCopies(copy.type == 'weapon' && copy.state.mount != '') > 0"
+    params:
+      weapon: { type: id, of: weapon }
+    results: [removed, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              copy: "filterList(character.inventory, x.item == params.weapon && x.state.mount != '')"
+      - id: refused
+        kind: outcome
+        when: 'size(flags.copy) == 0'
+        result: "'refused'"
+      - id: remove
+        kind: changes
+        changes:
+          - type: removeItem
+            entry: { formula: 'flags.copy[0].id' }
+      - id: result
+        kind: outcome
+        result: "'removed'"

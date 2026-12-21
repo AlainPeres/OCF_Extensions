@@ -10,4 +10,5 @@ fields:
   recoil: true
   vehicleMounted: true
   cost: 280000
+  spaces: 24
   technologyLevel: 10

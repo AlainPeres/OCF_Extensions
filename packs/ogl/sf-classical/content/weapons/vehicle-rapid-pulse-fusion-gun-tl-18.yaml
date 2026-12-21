@@ -10,4 +10,5 @@ fields:
   attackDm: -2
   vehicleMounted: true
   cost: 520000
+  spaces: 3
   technologyLevel: 18

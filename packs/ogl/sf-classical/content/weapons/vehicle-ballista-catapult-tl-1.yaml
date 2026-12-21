@@ -9,4 +9,5 @@ fields:
   recoil: true
   vehicleMounted: true
   cost: 1500
+  spaces: 6
   technologyLevel: 1

@@ -3,6 +3,7 @@
 # alien traits, careers, skills, psionic talents, weapons, armor, gear).
 tags:
   - characteristic
+  - vehicle-design
   - equipment
   - characteristic-dm
   - characteristic-base
@@ -50,6 +51,46 @@ families:
       cockpitExtended,
       seatCramped,
       seatStandard,
+    ]
+  # The Vehicle Design System's components with a fixed size and price (Additional Vehicle
+  # Components, Anti-Missile System Details, Vehicle Armament Options), counted on a design.
+  vdsComponent:
+    [
+      airlock,
+      autodoc,
+      cargoArm,
+      craneLight,
+      craneMedium,
+      craneHeavy,
+      cuttingEquipment,
+      detentionCell,
+      diggingEquipment,
+      ejectionSeat,
+      emergencyLowBerth,
+      entertainmentSystem,
+      fireExtinguishers,
+      fresher,
+      galleyMini,
+      generalPurposeLab,
+      holoSuite,
+      liquidCannon,
+      manipulatorArm,
+      nuclearDamper,
+      atmosphereSampler,
+      geologySampler,
+      hydrologySampler,
+      wetBar,
+      laserGuidance,
+      missileGuidance,
+      smokeDischargers,
+      chaffDispensers,
+      flares,
+      decoys,
+      explosiveBelt,
+      antiMissileMinigun,
+      prismaticAerosols,
+      antiMissileLaser,
+      vrfGauss,
     ]
   # A lot of speculative cargo (Trade and Commerce): the Common Goods 1 to 6, the Trade Goods by
   # their D66 roll.
@@ -733,8 +774,14 @@ contentTypes:
     equippable: true
     copies: { perItem: 1 }
     # The accessories fitted to it (`fit-accessory`).
+    # The accessories fitted to it (`fit-accessory`); on a vehicle design, its mount
+    # (`mount-vehicle-weapon`): fixed, pintle, ring, powered-pintle, powered-ring, small-turret or
+    # large-turret, a pop-up turret, a gun shield.
     state:
       accessories: { type: set, of: gear, default: [] }
+      mount: { type: string, default: '' }
+      popUp: { type: boolean, default: false }
+      gunShield: { type: boolean, default: false }
     fields:
       weaponType: { type: enum, values: [melee, ranged, thrown, heavy], default: ranged }
       skill: { type: id, of: skill }
@@ -764,6 +811,8 @@ contentTypes:
       damageType: { type: string }
       cost: { type: integer }
       weight: { type: decimal }
+      # A vehicular weapon's size, in the Vehicle Design System's spaces.
+      spaces: { type: decimal }
       technologyLevel: { type: integer }
       # A robot's integral weapon (Robots and Drones), not sold on its own.
       integral: { type: boolean, default: false }

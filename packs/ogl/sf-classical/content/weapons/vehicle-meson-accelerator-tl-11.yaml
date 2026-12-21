@@ -11,4 +11,5 @@ fields:
   ignoresArmor: true
   vehicleMounted: true
   cost: 180000
+  spaces: 12
   technologyLevel: 11
