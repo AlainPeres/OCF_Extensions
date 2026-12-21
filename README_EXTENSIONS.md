@@ -3379,10 +3379,14 @@ after changing the sources.
   power plant at least the larger), jumps and weeks of fuel, bridge or cockpit, computer and its
   options, electronics, staterooms, berths and barracks, the additional components, turrets
   (single, double, triple, pop-up, fixed), turret and bay weapons, screens, missiles and sand, the
-  standard design discount. Formulas give the Hull and Structure, armor, drive performance, each
+  armor options (Reflec, self-sealing, stealth), the star drive (jump, warp, teleport,
+  hyperspace) and power plant (fusion, fission, antimatter), the software (Auto-Repair, Evade,
+  Fire Control, Jump Control), armories, launch tubes, hangars, escape pods, repair drones and a
+  custom hangar, the standard design discount. Formulas give the Hull and Structure, armor, drive performance, each
   part's tons and price (MCr), fuel, hardpoints, minimum crew, cargo, price, construction weeks
   and TL, and the design's problems (power plant too small, more parts than tons, mounts or
-  weapons, a small craft's limits, too little fuel, scoops on a distributed hull);
+  weapons, a small craft's limits, too little fuel, scoops on a distributed hull, software rated
+  above the computer, a hull too big for the hyperspace portal);
 - **`trade.yaml`**, speculative trade (Trade and Commerce) on the world the character is on now
   (`world.*`: its profile entered, its trade codes computed as the homeworld's):
   `find-trader` finds a supplier or a buyer (Broker, a black market's Streetwise, or online with
@@ -3544,8 +3548,10 @@ controls, +1 agility): armor 18, 300 kph, Cr260,006, then Cr234,006 as a standar
 computer, an autopilot, an airlock, two gun ports and Reflec: armor 6 against lasers, sensors
 DM -4, design TL 10, Cr1,509,631; open, an option on the wrong vehicle; in Play, a TL7 pulse
 laser in a small turret: 3.5 spaces, 1 of 1 weapon points, Cr108,000 more. A
-ship design set as the Merchant Trader: 85 tons of cargo and MCr34.84 (the SRD's, 85 tons and
-MCr34.929); then a 10-ton small craft with a pulse laser, its problems listed. A
+ship design set as the Merchant Trader, with Jump Control/1: 85 tons of cargo and MCr34.93 (the
+SRD's, 85 tons and MCr34.929); then Reflec, a hyperspace drive, an antimatter plant, an air/raft
+hangar and Evade/1: armor 5 against lasers, no fuel, 94 tons of cargo, the software too big for
+the model 2 computer; then a 10-ton small craft with a pulse laser, its problems listed. A
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
@@ -3589,9 +3595,8 @@ light and rotary turret weapons, coaxial mounts (one mount per weapon, the same 
 copies), non-powered vehicles, and a designed vehicle's damage; the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
-damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, the armor
-options, software, hangars and launch tubes, the alternative drives and power plants, the beam
-laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
+damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, briefing rooms
+(no size or price), jump course tapes, the beam laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
 restrictions (the referee's) and unusual cargo; in worlds, star mapping (a subsector's hexes),
 the quadrants and sectors (four and sixteen subsectors), polity borders and communications
 routes (the referee's lines); in encounters, the referee's own tables (an animal is

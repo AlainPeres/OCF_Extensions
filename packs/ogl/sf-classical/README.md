@@ -56,8 +56,9 @@ the license and its section 15).
   mounted on fixed, pintle or ring mounts or in turrets; speed, agility, cargo, weapon points and
   price computed, with the 25% price floor); ship design the same way, made by the
   Ship design start (hull or small craft, armor, drives, fuel, bridge, computer, electronics,
-  quarters, components, turrets, bays, screens and ammunition; performance, crew, cargo and price
-  computed); speculative trade: 42 trade goods, a supplier or a buyer found, the goods a
+  quarters, components, turrets, bays, screens and ammunition, armor options, alternative star
+  drives and power plants, software, armories, launch tubes and hangars; performance, crew, cargo
+  and price computed); speculative trade: 42 trade goods, a supplier or a buyer found, the goods a
   supplier has, a purchase or sale price (Modified Price Table, local brokers), the deal closed
   or refused, the cargo carried with its cost; a starship's business: the freight and passengers
   a port offers, a trip's revenue (freight, passages, mail, low passengers revived), charters,
