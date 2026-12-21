@@ -57,6 +57,7 @@ families:
     [atv, airRaft, cutter, lifeBoat, miningDrones, pinnace, probeDrones, shipsBoat, shuttle]
   # The Vehicle Design System's components with a fixed size and price (Additional Vehicle
   # Components, Anti-Missile System Details, Vehicle Armament Options), counted on a design.
+  subsectorLetter: [a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p]
   vdsAmmo:
     [
       artilleryGun,
@@ -337,10 +338,26 @@ fields:
   # The rest of the world's profile (Worlds): its name and hex, bases (Base Codes: A naval and
   # scout, G scout and pirate, N naval, P pirate, S scout), travel zone, the system's Population
   # Modifier, planetoid belts and gas giants, and allegiance; entered or rolled (roll-world).
-  # A subsector's sheet (Star Mapping; the Subsector start): its name and its density (a DM on
-  # the 1D6 for a world in a hex: rift -2, sparse -1, dense +1). Its systems are its features.
+  # A star map's sheet (Star Mapping; the Subsector start): its name, its extent (a subsector of
+  # 8 hexes by 10; a quadrant, 2 subsectors by 2; a sector, 4 by 4), each subsector's name (A to
+  # D in a quadrant, A to P in a sector, left to right, then top to bottom) and its density (a DM on the 1D6 for a world in a hex:
+  # rift -2, sparse -1, dense +1). Its systems are its features, their hexes counted across the
+  # whole map.
   subsector.active: { type: boolean, input: true, default: false }
   subsector.name: { type: string, input: true, default: '' }
+  subsector.extent:
+    { type: enum, input: true, values: [subsector, quadrant, sector], default: subsector }
+  subsector.width:
+    {
+      type: integer,
+      formula: "[8, 16, 32][indexOf(['subsector', 'quadrant', 'sector'], subsector.extent)]",
+    }
+  subsector.height:
+    {
+      type: integer,
+      formula: "[10, 20, 40][indexOf(['subsector', 'quadrant', 'sector'], subsector.extent)]",
+    }
+  'subsector.label.{subsectorLetter}': { type: string, input: true, default: '' }
   subsector.density:
     type: enum
     input: true
@@ -952,8 +969,8 @@ contentTypes:
   # its trade routes lead to (Communications Routes and Trade Routes).
   system:
     state:
-      col: { type: integer, default: 1, min: 1, max: 8 }
-      row: { type: integer, default: 1, min: 1, max: 10 }
+      col: { type: integer, default: 1, min: 1, max: 32 }
+      row: { type: integer, default: 1, min: 1, max: 40 }
       cube: { type: integer, default: 0 }
       name: { type: string, default: '' }
       allegiance: { type: string, default: '' }

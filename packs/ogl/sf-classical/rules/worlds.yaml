@@ -199,16 +199,22 @@ actions:
             flags.pop <= 8 ? ['ri'] : []) + (flags.hydro == 10 ? ['wa'] : []) + (flags.atm == 0 ? ['va']
             : [])
 
-  # A subsector's column rolled (Star Mapping): for each of its 10 hexes not yet holding a system,
-  # 1D6 + the density's DM, a world on 4+; its profile rolled (roll-world), the system added with
-  # its hex. A subsector is rolled one column at a time (the steps of one action are limited).
+  # A map column's 10 hexes in one subsector row (`band`, 1 to 4) rolled (Star Mapping): for each
+  # hex not yet holding a system, 1D6 + the density's DM, a world on 4+; its profile rolled
+  # (roll-world), the system added with its hex. A map is rolled ten hexes at a time (the steps
+  # of one action are limited); a column or band beyond the map's extent rolls nothing.
   - id: roll-subsector-column
     tags: [trade]
     available: "!design.active && !shipDesign.active && robot.model == '' && animal.kind == 'none'"
     params:
-      column: { type: integer, default: 1, min: 1, max: 8 }
-    results: [rolled]
+      column: { type: integer, default: 1, min: 1, max: 32 }
+      band: { type: integer, default: 1, min: 1, max: 4 }
+    results: [rolled, outside]
     steps:
+      - id: outside
+        kind: outcome
+        when: 'params.column > subsector.width || params.band * 10 > subsector.height'
+        result: "'outside'"
       - id: setup
         kind: branch
         cases:
@@ -217,6 +223,7 @@ actions:
               dm: >-
                 subsector.density == 'rift' ? -2 : subsector.density == 'sparse' ? -1
                   : subsector.density == 'dense' ? 1 : 0
+              first: '(params.band - 1) * 10'
               taken: >-
                 mapList(filterList(character.features, x.item == @systems.system
                   && x.state.col == params.column), x.state.row)
@@ -227,7 +234,7 @@ actions:
           - { id: presence, kind: roll, parts: [{ dice: 1d6 }, { value: flags.dm }] }
           - id: world
             kind: action
-            when: 'steps.presence.total >= 4 && !((size(steps.hexes) + 1) in flags.taken)'
+            when: 'steps.presence.total >= 4 && !((flags.first + size(steps.hexes) + 1) in flags.taken)'
             use: roll-world
             params: { target: "'none'" }
           - id: place
@@ -239,8 +246,8 @@ actions:
                   item: '@systems.system'
                   state:
                     col: params.column
-                    row: size(steps.hexes) + 1
-                    cube: 'size(steps.hexes) + 1 - (params.column - 1 - (params.column - 1) % 2) / 2'
+                    row: flags.first + size(steps.hexes) + 1
+                    cube: 'flags.first + size(steps.hexes) + 1 - (params.column - 1 - (params.column - 1) % 2) / 2'
                     starport: steps.world.data.starport
                     size: steps.world.data.size
                     atmosphere: steps.world.data.atmosphere
@@ -276,12 +283,12 @@ actions:
         result: "'cleared'"
 
   # A system's name, allegiance (Polities and World Allegiance) and travel zone (a Red Zone is
-  # the referee's), by its hex (column × 100 + row).
+  # the referee's), by its hex (column × 100 + row, across the whole map).
   - id: edit-system
     tags: [trade]
     available: 'countCopies(copy.item == @systems.system) > 0'
     params:
-      hex: { type: integer, default: 101, min: 101, max: 810 }
+      hex: { type: integer, default: 101, min: 101, max: 3240 }
       name: { type: string, optional: true }
       allegiance: { type: string, optional: true }
       zone: { type: enum, values: [green, amber, red], optional: true }
@@ -327,7 +334,7 @@ actions:
     tags: [trade]
     available: 'countCopies(copy.item == @systems.system) > 0'
     params:
-      hex: { type: integer, default: 101, min: 101, max: 810 }
+      hex: { type: integer, default: 101, min: 101, max: 3240 }
     results: [arrived, refused]
     steps:
       - id: setup
@@ -382,7 +389,7 @@ actions:
     tags: [trade]
     available: 'countCopies(copy.item == @systems.system) > 0'
     params:
-      hex: { type: integer, default: 101, min: 101, max: 810 }
+      hex: { type: integer, default: 101, min: 101, max: 3240 }
     results: [mapped, refused]
     steps:
       - id: setup
@@ -471,13 +478,14 @@ actions:
         result: "'mapped'"
         data: { routes: flags.routes }
 
-  # The trade routes of every system in a column, one after the other (a subsector's, column by
-  # column: the steps of one action are limited).
+  # The trade routes of every system in a column's subsector row (`band`), one after the other (a
+  # map's, ten hexes at a time: the steps of one action are limited). Routes cross subsectors.
   - id: subsector-trade-routes
     tags: [trade]
     available: 'countCopies(copy.item == @systems.system) > 0'
     params:
-      column: { type: integer, default: 1, min: 1, max: 8 }
+      column: { type: integer, default: 1, min: 1, max: 32 }
+      band: { type: integer, default: 1, min: 1, max: 4 }
     results: [mapped]
     steps:
       - id: setup
@@ -487,7 +495,8 @@ actions:
             flags:
               hexes: >-
                 mapList(filterList(character.features, x.item == @systems.system
-                  && x.state.col == params.column), x.state.col * 100 + x.state.row)
+                  && x.state.col == params.column && x.state.row > (params.band - 1) * 10
+                  && x.state.row <= params.band * 10), x.state.col * 100 + x.state.row)
       - id: each
         kind: group
         when: size(flags.hexes) > 0

@@ -533,8 +533,8 @@ actions:
         kind: outcome
         result: "'made'"
 
-  # A subsector's sheet (Star Mapping): 8 hexes by 10, its systems rolled column by column
-  # (roll-subsector-column, worlds.yaml).
+  # A star map's sheet (Star Mapping): a subsector, quadrant or sector, its systems rolled ten
+  # hexes at a time (roll-subsector-column, worlds.yaml).
   - id: create-subsector
     tags: [creation]
     available: character.creating
