@@ -313,10 +313,17 @@ const DESIGN = [
   'design.hotTub',
   'design.refrigerated',
   'design.gunPorts',
+  'design.ordnanceBay',
   'design.standard',
 ];
 // The design's counted parts (accommodations, components), after its choices.
-const DESIGN_FAMILIES = ['design.accommodation.', 'design.component.'];
+const DESIGN_FAMILIES = [
+  'design.accommodation.',
+  'design.component.',
+  'design.ammo.',
+  'design.missile.',
+  'design.ordnance.',
+];
 function designRank(keys, x) {
   return keys.includes(local(x.id)) ? keys.indexOf(local(x.id)) : 999;
 }
@@ -378,18 +385,20 @@ function designSummary(c) {
     yes('design.noLifeSupport') && 'environmental protection without life support',
     yes('design.tooManyWeapons') && 'more weapons than weapon points',
     yes('design.mountTooSmall') && 'a weapon too big for its mount',
+    yes('design.missilesWithoutRack') && 'missiles without a missile rack',
+    yes('design.mixedOrdnance') && 'more than one ordnance type in a dedicated bay',
   ].filter(Boolean);
   const weapons = (c.inventory ?? [])
     .filter((e) => e.state?.mount)
     .map(
       (e) =>
-        `${e.quantity > 1 ? `${e.quantity} × ` : ''}${e.name} (${String(e.state.mount).replace('-', ' ')}${e.state.popUp ? ', pop-up' : ''}${e.state.gunShield ? ', gun shield' : ''})`,
+        `${e.quantity > 1 ? `${e.quantity} × ` : ''}${e.name} (${String(e.state.mount).replace('-', ' ')}${e.state.popUp ? ', pop-up' : ''}${e.state.coaxial ? ', coaxial' : ''}${e.state.gunShield ? ', gun shield' : ''}${e.state.variant ? `, ${e.state.variant}` : ''})`,
     );
   return [
     `${esc(c.val('design.tons'))} tons (${esc(c.val('design.spaces'))} spaces) · Hull ${esc(c.val('design.hull'))} · Structure ${esc(c.val('design.structure'))} · armor ${esc(c.val('design.armorValue'))} · TL ${esc(c.val('design.techLevel'))}`,
     `Speed <b>${esc(c.val('design.speed'))}</b> kph (cruising ${esc(c.val('design.cruise'))}) · range ${esc(c.val('design.range'))} km (${esc(c.val('design.cruiseRange'))} cruising) · Agility <b>${n('design.agility') >= 0 ? '+' : ''}${n('design.agility')}</b>${n('design.initiative') ? ` · initiative +${n('design.initiative')}` : ''}`,
     `Drives: propulsion ${esc(DRIVE_CODES[n('design.propCodeIndex')] ?? '?')} (performance ${esc(c.val('design.drivePerformance'))}), power plant ${esc(DRIVE_CODES[n('design.plantCodeIndex')] ?? '?')}`,
-    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))}, options ${esc(c.val('design.optionSpaces'))}, electronics ${(n('design.commsSpaces') + n('design.sensorSpaces') + n('design.computerSpaces')).toFixed(2)}, life support ${esc(c.val('design.lifeSupportSpaces'))}, components ${n('design.componentSpaces').toFixed(2)}, weapons ${n('design.weaponSpaces').toFixed(2)} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
+    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))}, options ${esc(c.val('design.optionSpaces'))}, electronics ${(n('design.commsSpaces') + n('design.sensorSpaces') + n('design.computerSpaces')).toFixed(2)}, life support ${esc(c.val('design.lifeSupportSpaces'))}, components ${n('design.componentSpaces').toFixed(2)}, weapons ${n('design.weaponSpaces').toFixed(2)}, munitions ${(n('design.ammoSpaces') + n('design.missileCount') + n('design.ordnanceSpaces')).toFixed(2)} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
     [
       c.val('design.reflec') === true && `armor ${n('design.armorLaser')} against lasers`,
       n('design.sensorIndex') > 0 &&
@@ -402,7 +411,17 @@ function designSummary(c) {
       .map(esc)
       .join(' · '),
     `Weapons (${esc(c.val('design.weaponPointsUsed'))}/${esc(c.val('design.weaponPoints'))} weapon points): ${weapons.length ? esc(weapons.join(', ')) : 'none'}${n('design.gunPorts') ? ` · ${n('design.gunPorts')} gun ports` : ''}`,
-    `Price <b>${money('design.price')}</b> (chassis ${money('design.chassisNet')}, weapons ${money('design.weaponPrice')}, fuel ${money('design.fuelPrice')}) · built in ${esc(c.val('design.buildHours'))} hours · design TL ${esc(c.val('design.designTl'))}`,
+    n('design.ammoSpaces') + n('design.missileCount') + n('design.ordnanceSpaces') > 0 &&
+      `Munitions: ${[
+        n('design.ammoSpaces') > 0 && `ammunition ${n('design.ammoSpaces')} spaces`,
+        n('design.missileCount') > 0 && `${n('design.missileCount')} missiles`,
+        n('design.ordnanceSpaces') > 0 &&
+          `ordnance bay ${n('design.ordnanceSpaces')} spaces (${n('design.ordnancePoints')} weapon point${n('design.ordnancePoints') === 1 ? '' : 's'})`,
+      ]
+        .filter(Boolean)
+        .map(esc)
+        .join(', ')}`,
+    `Price <b>${money('design.price')}</b> (chassis ${money('design.chassisNet')}, weapons ${money('design.weaponPrice')}, munitions Cr${(n('design.ammoPrice') + n('design.missilePrice') + n('design.ordnancePrice')).toLocaleString('en')}, fuel ${money('design.fuelPrice')}) · built in ${esc(c.val('design.buildHours'))} hours · design TL ${esc(c.val('design.designTl'))}`,
     problems.length ? `<b>Problems:</b> ${esc(problems.join(', '))}` : '',
   ]
     .filter(Boolean)
