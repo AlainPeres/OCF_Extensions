@@ -388,7 +388,7 @@
         );
         if (shipping) {
           $('shipDesignSummary').innerHTML = shipDesignSummary(dc);
-          $('shipDesign').innerHTML = designRows(v, SHIP_DESIGN, '');
+          $('shipDesign').innerHTML = designRows(v, SHIP_DESIGN, []);
           bindDesign(v, $('shipDesign'));
         }
         if (designing) {

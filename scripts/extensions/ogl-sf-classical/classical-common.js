@@ -280,14 +280,49 @@ const DESIGN = [
   'design.fuelHours',
   'design.control',
   'design.agilityMod',
+  'design.environment',
+  'design.openCargoBed',
+  'design.openFrame',
+  'design.selfSealing',
+  'design.streamlined',
+  'design.submersible',
+  'design.hydrofoils',
+  'design.wavePiercing',
+  'design.electrostatic',
+  'design.reflec',
+  'design.stealth',
+  'design.fuelEfficiency',
+  'design.extraWheelPairs',
+  'design.extraLegs',
+  'design.offRoad',
+  'design.tiltRotors',
+  'design.autopilot',
+  'design.comms',
+  'design.commsType',
+  'design.sensors',
+  'design.underwaterSensors',
+  'design.computer',
+  'design.computerHardened',
+  'design.lifeSupport',
+  'design.lifeSupportPeople',
+  'design.floats',
+  'design.foldingWings',
+  'design.galleyFull',
+  'design.operatingTheater',
+  'design.holdingTank',
+  'design.hotTub',
+  'design.refrigerated',
+  'design.gunPorts',
   'design.standard',
 ];
+// The design's counted parts (accommodations, components), after its choices.
+const DESIGN_FAMILIES = ['design.accommodation.', 'design.component.'];
 function designRank(keys, x) {
   return keys.includes(local(x.id)) ? keys.indexOf(local(x.id)) : 999;
 }
-function designRows(v, keys = DESIGN, prefix = 'design.accommodation.') {
+function designRows(v, keys = DESIGN, prefixes = DESIGN_FAMILIES) {
   const inputs = v.inputs.filter(
-    (i) => keys.includes(local(i.id)) || (prefix && local(i.id).startsWith(prefix)),
+    (i) => keys.includes(local(i.id)) || prefixes.some((p) => local(i.id).startsWith(p)),
   );
   inputs.sort((a, b) => designRank(keys, a) - designRank(keys, b));
   return inputs
@@ -339,13 +374,35 @@ function designSummary(c) {
     yes('design.immobile') && 'cannot move',
     yes('design.overloaded') && 'more parts than spaces',
     yes('design.noCrew') && 'no cockpit or control cabin',
+    yes('design.wrongOption') && 'an option on the wrong vehicle',
+    yes('design.noLifeSupport') && 'environmental protection without life support',
+    yes('design.tooManyWeapons') && 'more weapons than weapon points',
+    yes('design.mountTooSmall') && 'a weapon too big for its mount',
   ].filter(Boolean);
+  const weapons = (c.inventory ?? [])
+    .filter((e) => e.state?.mount)
+    .map(
+      (e) =>
+        `${e.quantity > 1 ? `${e.quantity} × ` : ''}${e.name} (${String(e.state.mount).replace('-', ' ')}${e.state.popUp ? ', pop-up' : ''}${e.state.gunShield ? ', gun shield' : ''})`,
+    );
   return [
     `${esc(c.val('design.tons'))} tons (${esc(c.val('design.spaces'))} spaces) · Hull ${esc(c.val('design.hull'))} · Structure ${esc(c.val('design.structure'))} · armor ${esc(c.val('design.armorValue'))} · TL ${esc(c.val('design.techLevel'))}`,
     `Speed <b>${esc(c.val('design.speed'))}</b> kph (cruising ${esc(c.val('design.cruise'))}) · range ${esc(c.val('design.range'))} km (${esc(c.val('design.cruiseRange'))} cruising) · Agility <b>${n('design.agility') >= 0 ? '+' : ''}${n('design.agility')}</b>${n('design.initiative') ? ` · initiative +${n('design.initiative')}` : ''}`,
     `Drives: propulsion ${esc(DRIVE_CODES[n('design.propCodeIndex')] ?? '?')} (performance ${esc(c.val('design.drivePerformance'))}), power plant ${esc(DRIVE_CODES[n('design.plantCodeIndex')] ?? '?')}`,
-    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
-    `Price <b>${money('design.price')}</b> (fuel ${money('design.fuelPrice')}) · built in ${esc(c.val('design.buildHours'))} hours`,
+    `Spaces: armor ${esc(c.val('design.armorSpaces'))}, drives ${(n('design.plantSpaces') + n('design.propSpaces')).toFixed(2)}, fuel ${n('design.fuelSpaces').toFixed(2)}, controls ${esc(c.val('design.controlSpaces'))}, accommodations ${esc(c.val('design.accommodationSpaces'))}, options ${esc(c.val('design.optionSpaces'))}, electronics ${(n('design.commsSpaces') + n('design.sensorSpaces') + n('design.computerSpaces')).toFixed(2)}, life support ${esc(c.val('design.lifeSupportSpaces'))}, components ${n('design.componentSpaces').toFixed(2)}, weapons ${n('design.weaponSpaces').toFixed(2)} · cargo <b>${n('design.cargoSpaces').toFixed(2)}</b> spaces (${n('design.cargoTons').toFixed(2)} t)`,
+    [
+      c.val('design.reflec') === true && `armor ${n('design.armorLaser')} against lasers`,
+      n('design.sensorIndex') > 0 &&
+        `sensors Comms DM ${n('design.sensorDm') >= 0 ? '+' : ''}${n('design.sensorDm')}`,
+      n('design.autopilotLevel') >= 0 && `autopilot skill ${n('design.autopilotLevel')}`,
+      n('design.safeDepth') > 0 &&
+        `safe dive depth ${n('design.safeDepth')} m (crush ${n('design.crushDepth')} m)`,
+    ]
+      .filter(Boolean)
+      .map(esc)
+      .join(' · '),
+    `Weapons (${esc(c.val('design.weaponPointsUsed'))}/${esc(c.val('design.weaponPoints'))} weapon points): ${weapons.length ? esc(weapons.join(', ')) : 'none'}${n('design.gunPorts') ? ` · ${n('design.gunPorts')} gun ports` : ''}`,
+    `Price <b>${money('design.price')}</b> (chassis ${money('design.chassisNet')}, weapons ${money('design.weaponPrice')}, fuel ${money('design.fuelPrice')}) · built in ${esc(c.val('design.buildHours'))} hours · design TL ${esc(c.val('design.designTl'))}`,
     problems.length ? `<b>Problems:</b> ${esc(problems.join(', '))}` : '',
   ]
     .filter(Boolean)
