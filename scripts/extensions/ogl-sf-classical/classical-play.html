@@ -294,6 +294,18 @@
           <table id="worldInfo"></table>
           <table class="inputs" id="worldInputs"></table>
         </section>
+        <section id="secSubsector">
+          <h2>Subsector</h2>
+          <p id="ssLine"></p>
+          <table class="inputs" id="ssInputs"></table>
+          <div class="row">
+            <button id="ssRoll">Roll the subsector</button>
+            <button id="ssRoutes">Trade routes</button>
+            <button id="ssClear">Clear</button>
+          </div>
+          <div id="ssMap"></div>
+          <table id="ssList"></table>
+        </section>
         <section id="secTrade">
           <h2>Trade</h2>
           <table class="inputs" id="tradeInputs"></table>
@@ -368,6 +380,9 @@
           .filter(Boolean)
           .join(' · ');
         if (c.animal) $('summary').innerHTML = animalSummary(c);
+        if (c.val('subsector.active') === true)
+          $('summary').innerHTML =
+            `<b>Subsector</b>${c.val('subsector.name') ? ` ${esc(c.val('subsector.name'))}` : ''}`;
         if (c.design) $('summary').innerHTML = designSummary(c);
         if (c.shipDesign) $('summary').innerHTML = shipDesignSummary(c);
         const yes = (k) => c.val(k) === true;
@@ -906,6 +921,121 @@
         $('wRoll').onclick = () => run('roll-world');
       }
 
+      // A subsector (Star Mapping): its name and density, its systems rolled column by column, their
+      // trade routes mapped column by column (the pack's actions; one action's steps are limited),
+      // the map (8 hexes by 10, odd columns up, a parsec a hex: each system's starport, UWP and name,
+      // its zone ringed, its trade routes drawn) and the list, each system to visit or to name.
+      const hexLabel = (st) => String(st.col).padStart(2, '0') + String(st.row).padStart(2, '0');
+      function renderSubsector(v, c) {
+        const hidden = $('secTrade').classList.contains('hidden');
+        $('secSubsector').classList.toggle('hidden', hidden);
+        if (hidden) return;
+        const systems = (v.character?.features ?? []).filter(
+          (f) => local(f.item) === 'systems.system',
+        );
+        $('ssLine').innerHTML = [
+          c.val('subsector.name') ? `<b>${esc(c.val('subsector.name'))}</b>` : '',
+          `${systems.length} system(s)`,
+          `${systems.reduce((n, f) => n + (f.state?.routes ?? []).length, 0) / 2} trade route(s)`,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        $('ssInputs').innerHTML = ['subsector.name', 'subsector.density']
+          .map((k) => v.inputs.find((i) => local(i.id) === k))
+          .filter(Boolean)
+          .map(
+            (i) =>
+              `<tr><td>${esc(i.label)}</td><td>${
+                i.type === 'enum'
+                  ? `<select data-hw="${esc(i.id)}">${i.values.map((o) => `<option value="${esc(o.id)}" ${o.id === i.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
+                  : `<input data-hw="${esc(i.id)}" value="${esc(i.value)}">`
+              }</td></tr>`,
+          )
+          .join('');
+        bindHomeworld(v, $('ssInputs'));
+        const columns = async (action) => {
+          for (let column = 1; column <= 8; column++) if (!(await run(action, { column }))) return;
+        };
+        $('ssRoll').onclick = () => columns('roll-subsector-column');
+        $('ssRoutes').onclick = () => columns('subsector-trade-routes');
+        $('ssClear').onclick = () => run('clear-subsector');
+        // The map: flat-topped hexes, even columns half a hex down.
+        const r = 26;
+        const h = Math.sqrt(3) * r;
+        const at = (col, row) => [
+          r + (col - 1) * 1.5 * r + 4,
+          h / 2 + (row - 1) * h + (col % 2 === 0 ? h / 2 : 0) + 4,
+        ];
+        const corners = (x, y) =>
+          [0, 1, 2, 3, 4, 5]
+            .map(
+              (k) =>
+                `${(x + r * Math.cos((Math.PI / 3) * k)).toFixed(1)},${(y + r * Math.sin((Math.PI / 3) * k)).toFixed(1)}`,
+            )
+            .join(' ');
+        const byHex = new Map(systems.map((f) => [f.state.col * 100 + f.state.row, f]));
+        let svg = '';
+        for (let col = 1; col <= 8; col++)
+          for (let row = 1; row <= 10; row++) {
+            const [x, y] = at(col, row);
+            svg += `<polygon points="${corners(x, y)}" fill="none" stroke="#bbb" stroke-width="1"/>`;
+            svg += `<text x="${x}" y="${y - h / 2 + 9}" font-size="7" fill="#999" text-anchor="middle">${hexLabel({ col, row })}</text>`;
+          }
+        for (const f of systems)
+          for (const to of f.state.routes ?? []) {
+            const g = byHex.get(Number(to));
+            if (!g || g.state.col * 100 + g.state.row < f.state.col * 100 + f.state.row) continue;
+            const [x1, y1] = at(f.state.col, f.state.row);
+            const [x2, y2] = at(g.state.col, g.state.row);
+            svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c77" stroke-width="2" opacity="0.7"/>`;
+          }
+        for (const f of systems) {
+          const st = f.state;
+          const [x, y] = at(st.col, st.row);
+          const water = st.hydrographics > 0;
+          if (st.zone !== 'green')
+            svg += `<circle cx="${x}" cy="${y}" r="${r * 0.7}" fill="none" stroke="${st.zone === 'red' ? '#c00' : '#d90'}" stroke-width="2"/>`;
+          svg += `<circle cx="${x}" cy="${y}" r="5" fill="${water ? '#36c' : '#963'}"><title>${esc(hexLabel(st))} ${esc(st.name || '')} ${esc(uwpOf(st))}</title></circle>`;
+          svg += `<text x="${x}" y="${y - 8}" font-size="9" text-anchor="middle" font-weight="bold">${esc(st.starport.toUpperCase())}</text>`;
+          if (st.gasGiants) svg += `<circle cx="${x + 10}" cy="${y - 8}" r="2.5" fill="#333"/>`;
+          if (st.name)
+            svg += `<text x="${x}" y="${y + 15}" font-size="8" text-anchor="middle">${esc(st.name)}</text>`;
+        }
+        const [w] = at(8, 1);
+        const [, hh] = at(2, 10);
+        $('ssMap').innerHTML =
+          `<svg width="${w + r + 8}" height="${hh + h / 2 + 8}" style="max-width:100%">${svg}</svg>`;
+        $('ssList').innerHTML = systems.length
+          ? `<tr><th>Hex</th><th>Name</th><th>UWP</th><th>Bases</th><th>Codes</th><th>Zone</th><th>Allegiance</th><th>Routes</th><th></th></tr>` +
+            systems
+              .toSorted(
+                (a, b) => a.state.col * 100 + a.state.row - (b.state.col * 100 + b.state.row),
+              )
+              .map((f) => {
+                const st = f.state;
+                const hex = st.col * 100 + st.row;
+                return `<tr><td>${esc(hexLabel(st))}</td><td>${esc(st.name || '')}</td><td>${esc(uwpOf(st))}</td><td>${esc(st.bases === 'none' ? '' : st.bases.toUpperCase())}</td><td>${esc((st.tradeCodes ?? []).map((x) => x[0].toUpperCase() + x.slice(1)).join(' '))}</td><td>${esc(st.zone === 'green' ? '' : st.zone)}</td><td>${esc(st.allegiance || '')}</td><td>${esc((st.routes ?? []).map((x) => String(x).padStart(4, '0')).join(' '))}</td><td><button data-go="${hex}">Go</button><button data-name="${hex}">Name…</button></td></tr>`;
+              })
+              .join('')
+          : '';
+        $('ssList')
+          .querySelectorAll('[data-go]')
+          .forEach((b) => (b.onclick = () => run('visit-system', { hex: Number(b.dataset.go) })));
+        $('ssList')
+          .querySelectorAll('[data-name]')
+          .forEach(
+            (b) =>
+              (b.onclick = () => openForm(qid('edit-system'), { hex: Number(b.dataset.name) })),
+          );
+      }
+      const uwpOf = (st) =>
+        st.starport.toUpperCase() +
+        [st.size, st.atmosphere, st.hydrographics, st.population, st.government, st.lawLevel]
+          .map((n) => HEX[Math.max(0, Math.min(HEX.length - 1, n))])
+          .join('') +
+        '-' +
+        HEX[Math.max(0, Math.min(HEX.length - 1, st.techLevel))];
+
       // Speculative trade (Trade and Commerce): the world the character is on (its profile, as
       // inputs), the attempts this month and the black market, finding a supplier or a buyer, the
       // goods the supplier has (each to buy), and the offer on the table (accept or refuse). A
@@ -921,6 +1051,7 @@
         );
         $('secWorld').classList.toggle('hidden', $('secTrade').classList.contains('hidden'));
         renderWorld(v, c);
+        renderSubsector(v, c);
         const extra = v.inputs.filter((i) => ['trade.attempts'].includes(local(i.id)));
         $('tradeInputs').innerHTML =
           extra
@@ -1009,6 +1140,11 @@
         'sell-goods',
         'trade-price',
         'close-deal',
+        'roll-subsector-column',
+        'clear-subsector',
+        'visit-system',
+        'system-trade-routes',
+        'subsector-trade-routes',
         'available-freight',
         'ship-revenue',
         'charter',
@@ -1037,8 +1173,11 @@
           if (p.values)
             return select(
               `rf-${p.name}`,
-              p.values.map((x) => [x.id, x.label]),
-              v,
+              [
+                ...(!p.required && v === undefined ? [['', '—']] : []),
+                ...p.values.map((x) => [x.id, x.label]),
+              ],
+              v ?? (!p.required ? '' : undefined),
             );
           if (p.options)
             return select(
@@ -1048,6 +1187,7 @@
             );
           if (p.type === 'boolean')
             return `<input type="checkbox" id="rf-${p.name}" ${v ? 'checked' : ''}>`;
+          if (p.type === 'string') return `<input id="rf-${p.name}" value="${esc(v ?? '')}">`;
           return `<input type="number" id="rf-${p.name}" value="${esc(v ?? 0)}">`;
         };
         $('ruleForm').innerHTML =
@@ -1057,11 +1197,12 @@
           const params = {};
           for (const p of d.params) {
             const el = $(`rf-${p.name}`);
-            if (!p.required && p.options && el.value === '') continue;
+            if (!p.required && (p.options || p.values || p.type === 'string') && el.value === '')
+              continue;
             params[p.name] =
               p.type === 'boolean'
                 ? el.checked
-                : p.values || p.options
+                : p.values || p.options || p.type === 'string'
                   ? el.value
                   : Number(el.value);
           }
