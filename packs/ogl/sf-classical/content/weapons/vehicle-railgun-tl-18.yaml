@@ -8,6 +8,7 @@ fields:
   rateOfFire: 1/15
   radius: 9
   vehicleMounted: true
+  ammo: railgun
   cost: 500000
   spaces: 18
   technologyLevel: 18

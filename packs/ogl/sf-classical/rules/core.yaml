@@ -886,8 +886,12 @@ contentTypes:
       # An animal's weapon (Animal Weapons): its damage by the animal's Strength.
       animal: { type: boolean, default: false }
       # A vehicular weapon (Vehicle Design System): mounted on a vehicle, its blast radius in
-      # meters, a pulse weapon's attack DM -2, a meson weapon ignoring armor.
+      # meters, a pulse weapon's attack DM -2, a meson weapon ignoring armor; its ammunition (a
+      # vdsAmmo key: Vehicular Weapon Ammunition) and laser guidance (mortars, howitzers,
+      # artillery guns, autocannons: Vehicle Armament Options).
       vehicleMounted: { type: boolean, default: false }
+      ammo: { type: string, default: '' }
+      laserGuided: { type: boolean, default: false }
       radius: { type: decimal }
       attackDm: { type: integer, default: 0 }
       ignoresArmor: { type: boolean, default: false }

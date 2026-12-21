@@ -8,6 +8,8 @@ fields:
   rateOfFire: 1/4
   radius: 60
   vehicleMounted: true
+  ammo: mortar
+  laserGuided: true
   cost: 40000
   spaces: 6
   technologyLevel: 17

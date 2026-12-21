@@ -9,6 +9,8 @@ fields:
   radius: 10
   recoil: true
   vehicleMounted: true
+  ammo: howitzer
+  laserGuided: true
   cost: 60000
   spaces: 12
   technologyLevel: 3

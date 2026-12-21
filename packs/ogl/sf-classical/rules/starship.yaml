@@ -282,3 +282,123 @@ actions:
         data:
           hits: >-
             !has(steps.hits) ? 0 : steps.hits.total <= 3 ? 1 : steps.hits.total <= 5 ? 2 : 3
+
+  # A Jump (Interstellar Travel, Jump Success Roll, Jump Failures and Misjumps): the jump plot,
+  # plotted now by the navigator (an Easy Education-based Navigation check, -1 per Jump number; a
+  # failure: plot again, or misjump when jumping anyway), a course tape or a plot made earlier
+  # (-1 per month out of date); then the engineer's Average Education-based Engineering check to
+  # divert power, its Effect a DM on the Jump Success Roll: 2D6, -2 per Jump drive hit (the ship
+  # carried's, or `driveHits`), -2 for unrefined fuel, -8 within the hundred-diameter limit. 0 or
+  # less: a misjump (1D6 x 1D6 parsecs in a random direction); 8+: accurate; otherwise inaccurate
+  # (1D6 days of travel in normal space). Either failure is a critical hit to the ship, the
+  # referee's to roll. The jump takes 148 + 6D6 hours.
+  - id: jump
+    tags: [trade]
+    params:
+      jump: { type: integer, default: 1, min: 1, max: 6 }
+      plot: { type: enum, values: [navigator, tape, prepared], default: navigator }
+      months: { type: integer, default: 0, min: 0 }
+      jumpAnyway: { type: boolean, default: false }
+      ship: { type: id, of: ship, optional: true }
+      driveHits: { type: integer, default: 0, min: 0 }
+      unrefined: { type: boolean, default: false }
+      withinLimit: { type: boolean, default: false }
+    results: [accurate, inaccurate, misjump, plot-failed]
+    steps:
+      - id: plotting
+        kind: action
+        when: "params.plot == 'navigator'"
+        use: skill-check
+        params:
+          skill: '@skills.navigation'
+          characteristic: "'edu'"
+          difficulty: "'easy'"
+          bonus: -params.jump
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              badPlot: "has(steps.plotting) && steps.plotting.result == 'failure'"
+              hits: >-
+                has(params.ship) && countCopies(copy.item == params.ship) > 0
+                  ? maxCopies(copy.state.jDrive, copy.item == params.ship) : params.driveHits
+      - id: plotFailed
+        kind: outcome
+        when: 'flags.badPlot && !params.jumpAnyway'
+        result: "'plot-failed'"
+        data:
+          plot: steps.plotting.data.total
+      - id: power
+        kind: action
+        use: skill-check
+        params:
+          skill: '@skills.engineering'
+          characteristic: "'edu'"
+          difficulty: "'average'"
+      - id: success
+        kind: roll
+        parts:
+          - dice: 2d6
+          - value: steps.power.data.effect
+          - value: "params.plot == 'navigator' ? 0 : -params.months"
+          - value: -2 * flags.hits
+          - value: 'params.unrefined ? -2 : 0'
+          - value: 'params.withinLimit ? -8 : 0'
+      - id: outcomeOf
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              result: >-
+                flags.badPlot || steps.success.total <= 0 ? 'misjump'
+                  : steps.success.total >= 8 ? 'accurate' : 'inaccurate'
+      - id: hours
+        kind: roll
+        parts:
+          - value: 148
+          - dice: 6d6
+      - id: days
+        kind: roll
+        when: "flags.result == 'inaccurate'"
+        parts: [{ dice: 1d6 }]
+      - id: distanceA
+        kind: roll
+        when: "flags.result == 'misjump'"
+        parts: [{ dice: 1d6 }]
+      - id: distanceB
+        kind: roll
+        when: "flags.result == 'misjump'"
+        parts: [{ dice: 1d6 }]
+      - id: done
+        kind: outcome
+        result: flags.result
+        data:
+          roll: steps.success.total
+          hours: steps.hours.total
+          days: 'has(steps.days) ? steps.days.total : 0'
+          parsecs: 'has(steps.distanceA) ? steps.distanceA.total * steps.distanceB.total : 0'
+          criticalHit: "flags.result != 'accurate'"
+
+  # A jump course tape (Interstellar Travel): a pre-calculated jump plot from this world to a
+  # populated world within jump range, at a Class D or better starport, Cr1,000 per Jump number.
+  - id: buy-jump-tape
+    tags: [trade]
+    params:
+      jump: { type: integer, default: 1, min: 1, max: 6 }
+    results: [bought, refused]
+    steps:
+      - id: refused
+        kind: outcome
+        when: >-
+          !(world.starport in ['a', 'b', 'c', 'd']) || world.population == 0
+            || money.cash < 1000 * params.jump
+        result: "'refused'"
+      - id: pay
+        kind: changes
+        changes:
+          - { type: adjust, field: money.cash, by: -1000 * params.jump }
+      - id: done
+        kind: outcome
+        result: "'bought'"
+        data: { price: 1000 * params.jump }

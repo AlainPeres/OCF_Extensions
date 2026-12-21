@@ -9,6 +9,8 @@ fields:
   radius: 40
   recoil: true
   vehicleMounted: true
+  ammo: artilleryGun
+  laserGuided: true
   cost: 360000
   spaces: 24
   technologyLevel: 12

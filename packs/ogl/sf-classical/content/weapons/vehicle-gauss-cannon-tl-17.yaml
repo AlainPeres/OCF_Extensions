@@ -8,6 +8,7 @@ fields:
   rateOfFire: 1/15
   radius: 9
   vehicleMounted: true
+  ammo: gaussCannon
   cost: 1000000
   spaces: 24
   technologyLevel: 17

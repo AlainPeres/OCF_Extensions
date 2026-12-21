@@ -9,6 +9,7 @@ fields:
   radius: 7.5
   recoil: true
   vehicleMounted: true
+  ammo: massDriver
   cost: 350000
   spaces: 180
   technologyLevel: 16

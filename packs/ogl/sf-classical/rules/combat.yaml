@@ -112,7 +112,7 @@ actions:
       targetProne: { type: boolean, default: false }
       burst: { type: enum, values: ['1', '3', '4', '10', '20', '100'], default: '1' }
       bonus: { type: integer, default: 0 }
-    results: [hit, miss, out-of-range]
+    results: [hit, miss, out-of-range, no-ammo]
     steps:
       - id: setup
         kind: branch
@@ -135,6 +135,10 @@ actions:
               gyrostabilizer: >-
                 countCopies(copy.item == params.weapon
                   && @gear.accessory-gyrostabilizer in copy.state.accessories) > 0
+              # A vehicle design's weapon: its ammunition and the rounds this attack fires
+              # (Vehicular Weapon Ammunition).
+              ammo: "design.active ? itemField(params.weapon, 'ammo', '') : ''"
+              shots: "[1, 3, 4, 10, 20, 100][max(0, indexOf(['1', '3', '4', '10', '20', '100'], params.burst))]"
               # A vehicle weapon's heavy, light or rotary version (Vehicle Armament Options).
               variant: >-
                 countCopies(copy.item == params.weapon && copy.state.variant == 'heavy') > 0 ? 'heavy'
@@ -180,6 +184,17 @@ actions:
         kind: outcome
         when: flags.rangeDm <= -99
         result: "'out-of-range'"
+      - id: noAmmo
+        kind: outcome
+        when: "flags.ammo != '' && [design.roundsLeft.artilleryGun, design.roundsLeft.autocannon, design.roundsLeft.ballista, design.roundsLeft.gaussCannon, design.roundsLeft.howitzer, design.roundsLeft.machineGun, design.roundsLeft.massDriver, design.roundsLeft.mortar, design.roundsLeft.railgun, design.roundsLeft.rocketArtillery][max(0, indexOf(['artilleryGun', 'autocannon', 'ballista', 'gaussCannon', 'howitzer', 'machineGun', 'massDriver', 'mortar', 'railgun', 'rocketArtillery'], flags.ammo))] < flags.shots"
+        result: "'no-ammo'"
+      - id: fire
+        kind: changes
+        when: "flags.ammo != ''"
+        changes:
+          - type: adjust
+            field: { formula: "'design.roundsFired.' + flags.ammo" }
+            by: flags.shots
       - id: roll
         kind: roll
         bands: check
@@ -203,6 +218,10 @@ actions:
           # A pulse weapon's DM -2 (Vehicular Weapons); a vehicle target's +1.
           - value: "itemField(params.weapon, 'attackDm', 0)"
           - value: 'situational.targetVehicle ? 1 : 0'
+          # Laser guidance: +1 against a stationary target.
+          - value: >-
+              itemField(params.weapon, 'laserGuided', false) && design.active
+                && design.component.laserGuidance > 0 && params.targetMovement == 0 ? 1 : 0
           - value: check.dmPenalty
           - value: params.bonus
       - id: damage

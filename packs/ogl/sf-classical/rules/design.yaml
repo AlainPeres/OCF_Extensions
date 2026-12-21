@@ -259,6 +259,9 @@ fields:
   'design.missile.{vdsMissile}': { type: integer, input: true, default: 0, min: 0 }
   'design.ordnance.{vdsOrdnance}': { type: integer, input: true, default: 0, min: 0 }
   design.ordnanceBay: { type: enum, input: true, values: [dedicated, general], default: dedicated }
+  # The rounds fired from each ammunition (the attack counts them; `reload-vehicle-weapons`
+  # starts again).
+  'design.roundsFired.{vdsAmmo}': { type: integer, input: true, default: 0, min: 0 }
   # Gun ports (small arms; no weapon point). The vehicle's weapons are its weapon copies, mounted
   # by `mount-vehicle-weapon`.
   design.gunPorts: { type: integer, input: true, default: 0, min: 0 }
@@ -739,6 +742,37 @@ fields:
     type: integer
     formula: >-
       design.ordnanceSpaces * (design.ordnanceBay == 'general' ? 10000 : 5000) + design.ordnance.bombHe * 1200 + design.ordnance.torpedoHe * 2400 + design.ordnance.bombHeHeavy * 4000 + design.ordnance.torpedoHeHeavy * 8000 + design.ordnance.bombNuclearHeavy * 8000 + design.ordnance.bombNuclear * 2400 + design.ordnance.torpedoNuclearHeavy * 16000 + design.ordnance.torpedoNuclear * 4800 + design.ordnance.bombAntimatterHeavy * 24000 + design.ordnance.bombAntimatter * 7200 + design.ordnance.torpedoAntimatterHeavy * 48000 + design.ordnance.torpedoAntimatter * 14400
+  # The rounds left: the spaces of ammunition times the rounds a space, less those fired.
+  design.roundsLeft.artilleryGun:
+    type: integer
+    formula: 'floor(design.ammo.artilleryGun * 25) - design.roundsFired.artilleryGun'
+  design.roundsLeft.autocannon:
+    type: integer
+    formula: 'floor(design.ammo.autocannon * 25) - design.roundsFired.autocannon'
+  design.roundsLeft.ballista:
+    type: integer
+    formula: 'floor(design.ammo.ballista * 50) - design.roundsFired.ballista'
+  design.roundsLeft.gaussCannon:
+    type: integer
+    formula: 'floor(design.ammo.gaussCannon * 18000) - design.roundsFired.gaussCannon'
+  design.roundsLeft.howitzer:
+    type: integer
+    formula: 'floor(design.ammo.howitzer * 25) - design.roundsFired.howitzer'
+  design.roundsLeft.machineGun:
+    type: integer
+    formula: 'floor(design.ammo.machineGun * 10000) - design.roundsFired.machineGun'
+  design.roundsLeft.massDriver:
+    type: integer
+    formula: 'floor(design.ammo.massDriver * 2) - design.roundsFired.massDriver'
+  design.roundsLeft.mortar:
+    type: integer
+    formula: 'floor(design.ammo.mortar * 15) - design.roundsFired.mortar'
+  design.roundsLeft.railgun:
+    type: integer
+    formula: 'floor(design.ammo.railgun * 15) - design.roundsFired.railgun'
+  design.roundsLeft.rocketArtillery:
+    type: integer
+    formula: 'floor(design.ammo.rocketArtillery * 3) - design.roundsFired.rocketArtillery'
   design.ordnancePoints:
     { type: integer, formula: 'design.ordnanceSpaces > 0 ? ceil(design.ordnanceSpaces / 60) : 0' }
   design.munitionTl:
@@ -1090,6 +1124,28 @@ actions:
           radiationHit: 'steps.roll.total >= flags.toHit && flags.radiationHit'
           rads: 'has(steps.radiation) ? steps.radiation.total * 10 : 0'
           left: flags.have - 1
+  # Reload: every ammunition's rounds fired back to none.
+  - id: reload-vehicle-weapons
+    tags: [vehicle-design]
+    available: 'design.active && design.ammoSpaces > 0'
+    results: [reloaded]
+    steps:
+      - id: reload
+        kind: changes
+        changes:
+          - { type: set, field: design.roundsFired.artilleryGun, value: 0 }
+          - { type: set, field: design.roundsFired.autocannon, value: 0 }
+          - { type: set, field: design.roundsFired.ballista, value: 0 }
+          - { type: set, field: design.roundsFired.gaussCannon, value: 0 }
+          - { type: set, field: design.roundsFired.howitzer, value: 0 }
+          - { type: set, field: design.roundsFired.machineGun, value: 0 }
+          - { type: set, field: design.roundsFired.massDriver, value: 0 }
+          - { type: set, field: design.roundsFired.mortar, value: 0 }
+          - { type: set, field: design.roundsFired.railgun, value: 0 }
+          - { type: set, field: design.roundsFired.rocketArtillery, value: 0 }
+      - id: done
+        kind: outcome
+        result: "'reloaded'"
   # Take a weapon off a vehicle design.
   - id: unmount-vehicle-weapon
     tags: [vehicle-design]

@@ -9,6 +9,8 @@ fields:
   radius: 4.5
   recoil: true
   vehicleMounted: true
+  ammo: autocannon
+  laserGuided: true
   cost: 350000
   spaces: 24
   technologyLevel: 10

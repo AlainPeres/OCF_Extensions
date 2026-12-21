@@ -8,6 +8,7 @@ fields:
   rateOfFire: '1'
   recoil: true
   vehicleMounted: true
+  ammo: ballista
   cost: 1500
   spaces: 6
   technologyLevel: 1

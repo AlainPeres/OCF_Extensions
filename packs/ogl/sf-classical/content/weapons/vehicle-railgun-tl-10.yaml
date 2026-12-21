@@ -9,6 +9,7 @@ fields:
   radius: 4.5
   recoil: true
   vehicleMounted: true
+  ammo: railgun
   cost: 175000
   spaces: 18
   technologyLevel: 10

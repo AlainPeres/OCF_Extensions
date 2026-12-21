@@ -9,6 +9,7 @@ fields:
   radius: 6
   recoil: true
   vehicleMounted: true
+  ammo: gaussCannon
   cost: 450000
   spaces: 24
   technologyLevel: 12

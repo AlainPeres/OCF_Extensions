@@ -8,6 +8,8 @@ fields:
   rateOfFire: 1/2
   radius: 60
   vehicleMounted: true
+  ammo: artilleryGun
+  laserGuided: true
   cost: 800000
   spaces: 24
   technologyLevel: 17

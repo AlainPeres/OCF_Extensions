@@ -1076,6 +1076,19 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
     'ranged (extreme)': 'extreme',
     'ranged (continental)': 'continental',
   };
+  // Vehicular Weapon Ammunition: the design's ammunition (`design.ammo.*`) each weapon fires.
+  const VDS_AMMO = {
+    'Artillery Gun': 'artilleryGun',
+    Autocannon: 'autocannon',
+    'Ballista/Catapult': 'ballista',
+    'Gauss Cannon': 'gaussCannon',
+    Howitzer: 'howitzer',
+    'Machine Gun': 'machineGun',
+    'Mass Driver': 'massDriver',
+    Mortar: 'mortar',
+    Railgun: 'railgun',
+    'Rocket Artillery': 'rocketArtillery',
+  };
   let count = 0;
   for (const [name, techLevel, price, spaces, rof, range, damage, radius, recoil] of tableRows(
     read('014'),
@@ -1103,6 +1116,8 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
         attackDm: /Pulse/.test(name) ? -2 : undefined,
         ignoresArmor: /Meson/.test(name) || undefined,
         vehicleMounted: true,
+        ammo: VDS_AMMO[name.replace(/-TL.*$/, '').trim()],
+        laserGuided: /^(Mortar|Howitzer|Artillery Gun|Autocannon)\b/.test(name) || undefined,
         cost: Number(price.replace(/[^\d]/g, '')),
         spaces: Number(spaces),
         technologyLevel: Number(techLevel),

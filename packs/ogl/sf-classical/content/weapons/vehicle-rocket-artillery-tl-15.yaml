@@ -8,6 +8,7 @@ fields:
   rateOfFire: 1/12
   radius: 25
   vehicleMounted: true
+  ammo: rocketArtillery
   cost: 18000
   spaces: 15
   technologyLevel: 15

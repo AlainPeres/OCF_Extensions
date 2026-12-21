@@ -8,6 +8,7 @@ fields:
   rateOfFire: '1'
   radius: 9
   vehicleMounted: true
+  ammo: massDriver
   cost: 600000
   spaces: 180
   technologyLevel: 18
