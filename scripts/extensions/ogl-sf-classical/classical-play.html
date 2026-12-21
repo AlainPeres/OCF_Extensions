@@ -295,14 +295,15 @@
           <table class="inputs" id="worldInputs"></table>
         </section>
         <section id="secSubsector">
-          <h2>Subsector</h2>
+          <h2 id="ssTitle">Subsector</h2>
           <p id="ssLine"></p>
           <table class="inputs" id="ssInputs"></table>
           <div class="row">
-            <button id="ssRoll">Roll the subsector</button>
+            <button id="ssRoll">Roll the map</button>
             <button id="ssRoutes">Trade routes</button>
             <button id="ssClear">Clear</button>
           </div>
+          <p id="ssProgress" class="muted"></p>
           <div id="ssMap"></div>
           <table id="ssList"></table>
         </section>
@@ -936,10 +937,11 @@
         $('wRoll').onclick = () => run('roll-world');
       }
 
-      // A subsector (Star Mapping): its name and density, its systems rolled column by column, their
-      // trade routes mapped column by column (the pack's actions; one action's steps are limited),
-      // the map (8 hexes by 10, odd columns up, a parsec a hex: each system's starport, UWP and name,
-      // its zone ringed, its trade routes drawn) and the list, each system to visit or to name.
+      // A star map (Star Mapping): a subsector, quadrant or sector, its name, density and subsectors'
+      // names; its systems rolled and their trade routes mapped ten hexes at a time (the pack's
+      // actions; one action's steps are limited); the map (8 hexes by 10 a subsector, odd columns
+      // up, a parsec a hex: each system's starport, UWP and name, its zone ringed, its trade routes
+      // drawn, the subsectors' borders and letters) and the list, each system to visit or to name.
       const hexLabel = (st) => String(st.col).padStart(2, '0') + String(st.row).padStart(2, '0');
       function renderSubsector(v, c) {
         const hidden = $('secTrade').classList.contains('hidden');
@@ -948,6 +950,13 @@
         const systems = (v.character?.features ?? []).filter(
           (f) => local(f.item) === 'systems.system',
         );
+        const W = Number(c.val('subsector.width') ?? 8);
+        const H = Number(c.val('subsector.height') ?? 10);
+        const extent = c.val('subsector.extent') ?? 'subsector';
+        $('ssTitle').textContent = extent[0].toUpperCase() + extent.slice(1);
+        const letters = [];
+        for (let b = 0; b < H / 10; b++)
+          for (let k = 0; k < W / 8; k++) letters.push('abcdefghijklmnop'[b * (W / 8) + k]);
         $('ssLine').innerHTML = [
           c.val('subsector.name') ? `<b>${esc(c.val('subsector.name'))}</b>` : '',
           `${systems.length} system(s)`,
@@ -955,7 +964,12 @@
         ]
           .filter(Boolean)
           .join(' · ');
-        $('ssInputs').innerHTML = ['subsector.name', 'subsector.density']
+        $('ssInputs').innerHTML = [
+          'subsector.name',
+          'subsector.extent',
+          'subsector.density',
+          ...(letters.length > 1 ? letters.map((l) => `subsector.label.${l}`) : []),
+        ]
           .map((k) => v.inputs.find((i) => local(i.id) === k))
           .filter(Boolean)
           .map(
@@ -969,13 +983,20 @@
           .join('');
         bindHomeworld(v, $('ssInputs'));
         const columns = async (action) => {
-          for (let column = 1; column <= 8; column++) if (!(await run(action, { column }))) return;
+          const total = W * (H / 10);
+          let done = 0;
+          for (let column = 1; column <= W; column++)
+            for (let band = 1; band <= H / 10; band++) {
+              $('ssProgress').textContent = `${Math.round((100 * done++) / total)}%…`;
+              if (!(await run(action, { column, band }))) return ($('ssProgress').textContent = '');
+            }
+          $('ssProgress').textContent = '';
         };
         $('ssRoll').onclick = () => columns('roll-subsector-column');
         $('ssRoutes').onclick = () => columns('subsector-trade-routes');
         $('ssClear').onclick = () => run('clear-subsector');
         // The map: flat-topped hexes, even columns half a hex down.
-        const r = 26;
+        const r = W > 16 ? 9 : W > 8 ? 15 : 26;
         const h = Math.sqrt(3) * r;
         const at = (col, row) => [
           r + (col - 1) * 1.5 * r + 4,
@@ -990,12 +1011,32 @@
             .join(' ');
         const byHex = new Map(systems.map((f) => [f.state.col * 100 + f.state.row, f]));
         let svg = '';
-        for (let col = 1; col <= 8; col++)
-          for (let row = 1; row <= 10; row++) {
+        for (let col = 1; col <= W; col++)
+          for (let row = 1; row <= H; row++) {
             const [x, y] = at(col, row);
-            svg += `<polygon points="${corners(x, y)}" fill="none" stroke="#bbb" stroke-width="1"/>`;
-            svg += `<text x="${x}" y="${y - h / 2 + 9}" font-size="7" fill="#999" text-anchor="middle">${hexLabel({ col, row })}</text>`;
+            svg += `<polygon points="${corners(x, y)}" fill="none" stroke="#bbb" stroke-width="${W > 8 ? 0.5 : 1}"/>`;
+            if (W === 8)
+              svg += `<text x="${x}" y="${y - h / 2 + 9}" font-size="7" fill="#999" text-anchor="middle">${hexLabel({ col, row })}</text>`;
           }
+        // The subsectors' borders and letters (and names).
+        if (letters.length > 1) {
+          const [x0, y0] = at(1, 1);
+          for (let k = 1; k < W / 8; k++) {
+            const x = x0 + (k * 8 - 0.5) * 1.5 * r;
+            svg += `<line x1="${x}" y1="${y0 - h / 2}" x2="${x}" y2="${y0 + (H - 0.5) * h}" stroke="#77a" stroke-width="1.5"/>`;
+          }
+          for (let b = 1; b < H / 10; b++) {
+            const y = y0 - h / 2 + b * 10 * h + h / 4;
+            svg += `<line x1="${x0 - r}" y1="${y}" x2="${x0 + (W - 0.5) * 1.5 * r}" y2="${y}" stroke="#77a" stroke-width="1.5"/>`;
+          }
+          letters.forEach((l, i) => {
+            const [x, y] = at((i % (W / 8)) * 8 + 4.5, Math.floor(i / (W / 8)) * 10 + 5.5);
+            const name = c.val(`subsector.label.${l}`);
+            svg += `<text x="${x}" y="${y}" font-size="${W > 16 ? 28 : 40}" fill="#77a" opacity="0.25" text-anchor="middle" dominant-baseline="middle">${l.toUpperCase()}</text>`;
+            if (name)
+              svg += `<text x="${x}" y="${y + (W > 16 ? 22 : 30)}" font-size="${W > 16 ? 10 : 13}" fill="#557" opacity="0.6" text-anchor="middle">${esc(name)}</text>`;
+          });
+        }
         for (const f of systems)
           for (const to of f.state.routes ?? []) {
             const g = byHex.get(Number(to));
@@ -1010,18 +1051,21 @@
           const water = st.hydrographics > 0;
           if (st.zone !== 'green')
             svg += `<circle cx="${x}" cy="${y}" r="${r * 0.7}" fill="none" stroke="${st.zone === 'red' ? '#c00' : '#d90'}" stroke-width="2"/>`;
-          svg += `<circle cx="${x}" cy="${y}" r="5" fill="${water ? '#36c' : '#963'}"><title>${esc(hexLabel(st))} ${esc(st.name || '')} ${esc(uwpOf(st))}</title></circle>`;
-          svg += `<text x="${x}" y="${y - 8}" font-size="9" text-anchor="middle" font-weight="bold">${esc(st.starport.toUpperCase())}</text>`;
-          if (st.gasGiants) svg += `<circle cx="${x + 10}" cy="${y - 8}" r="2.5" fill="#333"/>`;
+          const small = W > 8;
+          svg += `<circle cx="${x}" cy="${y}" r="${small ? r / 4 : 5}" fill="${water ? '#36c' : '#963'}"><title>${esc(hexLabel(st))} ${esc(st.name || '')} ${esc(uwpOf(st))}</title></circle>`;
+          if (W <= 16)
+            svg += `<text x="${x}" y="${y - (small ? 5 : 8)}" font-size="${small ? 6 : 9}" text-anchor="middle" font-weight="bold">${esc(st.starport.toUpperCase())}</text>`;
+          if (st.gasGiants && !small)
+            svg += `<circle cx="${x + 10}" cy="${y - 8}" r="2.5" fill="#333"/>`;
           if (st.name)
-            svg += `<text x="${x}" y="${y + 15}" font-size="8" text-anchor="middle">${esc(st.name)}</text>`;
+            svg += `<text x="${x}" y="${y + (small ? r * 0.75 : 15)}" font-size="${small ? 6 : 8}" text-anchor="middle">${esc(st.name)}</text>`;
         }
-        const [w] = at(8, 1);
-        const [, hh] = at(2, 10);
+        const [w] = at(W, 1);
+        const [, hh] = at(2, H);
         $('ssMap').innerHTML =
           `<svg width="${w + r + 8}" height="${hh + h / 2 + 8}" style="max-width:100%">${svg}</svg>`;
         $('ssList').innerHTML = systems.length
-          ? `<tr><th>Hex</th><th>Name</th><th>UWP</th><th>Bases</th><th>Codes</th><th>Zone</th><th>Allegiance</th><th>Routes</th><th></th></tr>` +
+          ? `<tr><th>Hex</th>${letters.length > 1 ? '<th>Sub.</th>' : ''}<th>Name</th><th>UWP</th><th>Bases</th><th>Codes</th><th>Zone</th><th>Allegiance</th><th>Routes</th><th></th></tr>` +
             systems
               .toSorted(
                 (a, b) => a.state.col * 100 + a.state.row - (b.state.col * 100 + b.state.row),
@@ -1029,7 +1073,10 @@
               .map((f) => {
                 const st = f.state;
                 const hex = st.col * 100 + st.row;
-                return `<tr><td>${esc(hexLabel(st))}</td><td>${esc(st.name || '')}</td><td>${esc(uwpOf(st))}</td><td>${esc(st.bases === 'none' ? '' : st.bases.toUpperCase())}</td><td>${esc((st.tradeCodes ?? []).map((x) => x[0].toUpperCase() + x.slice(1)).join(' '))}</td><td>${esc(st.zone === 'green' ? '' : st.zone)}</td><td>${esc(st.allegiance || '')}</td><td>${esc((st.routes ?? []).map((x) => String(x).padStart(4, '0')).join(' '))}</td><td><button data-go="${hex}">Go</button><button data-name="${hex}">Name…</button></td></tr>`;
+                const sub = 'abcdefghijklmnop'[
+                  Math.floor((st.row - 1) / 10) * (W / 8) + Math.floor((st.col - 1) / 8)
+                ];
+                return `<tr><td>${esc(hexLabel(st))}</td>${letters.length > 1 ? `<td>${sub.toUpperCase()}</td>` : ''}<td>${esc(st.name || '')}</td><td>${esc(uwpOf(st))}</td><td>${esc(st.bases === 'none' ? '' : st.bases.toUpperCase())}</td><td>${esc((st.tradeCodes ?? []).map((x) => x[0].toUpperCase() + x.slice(1)).join(' '))}</td><td>${esc(st.zone === 'green' ? '' : st.zone)}</td><td>${esc(st.allegiance || '')}</td><td>${esc((st.routes ?? []).map((x) => String(x).padStart(4, '0')).join(' '))}</td><td><button data-go="${hex}">Go</button><button data-name="${hex}">Name…</button></td></tr>`;
               })
               .join('')
           : '';
