@@ -3255,6 +3255,12 @@ after changing the sources.
 - 24 spacecraft (`ship`, Common Vessels): 18 vessels and 6 small craft, each with its tons, Hull,
   Structure, armor, jump, thrust, fuel and cargo in tons, hardpoints, crew, cost and TL (the
   passengers, staterooms and weapons stay in its text, the SRD's paragraph);
+- a design's own vehicle and ship (`vehicles.designed`, `ships.designed`, `designed: true`; the
+  pack's, written by the import): a vehicle or ship design carries one from its start, and its
+  Hull, Structure and armor are the design's, so `vehicle-damage` and `ship-damage` damage the
+  design (a ship's small-craft column and Thrust too, its price for the expenses; a vehicle's
+  agility, and the driving skill by its propulsion for `drive-vehicle`). They are not offered to
+  add to an inventory;
 - 12 ship weapons (`shipWeapon`, Armaments): the turret and bay weapons and the three missiles,
   each with its damage (the beam laser's from Scaling Damage), radiation hit, meson guns ignoring
   armor, attack DM, attack difficulty by range (Space Combat Attack Difficulties by Weapon Type),
@@ -3555,7 +3561,9 @@ the model 2 computer; then a 10-ton small craft with a pulse laser, its problems
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
 its Hull gone, then exploded. A Merchant Trader added (Hull 4, Structure 4, armor 2), then 20 and
 three times 30 points of damage: Hull and armor gone, hits on the hold, the power plant (a
-radiation hit) and the crew. The Fire Sand, Point Defense, Trigger Screens and Boarding Action
+radiation hit) and the crew. A 5-ton grav vehicle design (Hull 1, Structure 1, armor 18) damaged
+in Play on its own copy: 30 points, a weapon hit; 60, exploded; a 200-ton ship design, 40
+points: Hull gone, a power plant hit. The Fire Sand, Point Defense, Trigger Screens and Boarding Action
 forms run. A vehicular machine gun added and fired, a ground car driven, then a
 collision at 45 kph: its damage on the ground car's cockpit. Teo Varga on a world set to
 A875944-D (Hi Ht In): a supplier looked for, the goods listed, a ton of Basic Consumable Goods
@@ -3592,11 +3600,11 @@ sensors hit stays a sensors hit); vehicle movement and speeds, which are the ref
 Vehicle Design System, additional drives, jump jets, cargo trailers, refueling stations, research
 labs, manipulator arms' Strength and Dexterity, ammunition, ordnance bays and missiles, heavy,
 light and rotary turret weapons, coaxial mounts (one mount per weapon, the same for all its
-copies), non-powered vehicles, and a designed vehicle's damage; the rest of space combat (range and positions
+copies), non-powered vehicles; the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, briefing rooms
-(no size or price), jump course tapes, the beam laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
+(no size or price), jump course tapes, the beam laser (unpriced); in trade, the time a search or a deal takes, the law level's
 restrictions (the referee's) and unusual cargo; in worlds, star mapping (a subsector's hexes),
 the quadrants and sectors (four and sixteen subsectors), polity borders and communications
 routes (the referee's lines); in encounters, the referee's own tables (an animal is

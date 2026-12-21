@@ -58,7 +58,7 @@ the license and its section 15).
   Ship design start (hull or small craft, armor, drives, fuel, bridge, computer, electronics,
   quarters, components, turrets, bays, screens and ammunition, armor options, alternative star
   drives and power plants, software, armories, launch tubes and hangars; performance, crew, cargo
-  and price computed); speculative trade: 42 trade goods, a supplier or a buyer found, the goods a
+  and price computed); a design carries its own vehicle or ship, which takes the design's damage; speculative trade: 42 trade goods, a supplier or a buyer found, the goods a
   supplier has, a purchase or sale price (Modified Price Table, local brokers), the deal closed
   or refused, the cargo carried with its cost; a starship's business: the freight and passengers
   a port offers, a trip's revenue (freight, passages, mail, low passengers revived), charters,
