@@ -135,6 +135,11 @@ actions:
               gyrostabilizer: >-
                 countCopies(copy.item == params.weapon
                   && @gear.accessory-gyrostabilizer in copy.state.accessories) > 0
+              # A vehicle weapon's heavy, light or rotary version (Vehicle Armament Options).
+              variant: >-
+                countCopies(copy.item == params.weapon && copy.state.variant == 'heavy') > 0 ? 'heavy'
+                  : countCopies(copy.item == params.weapon && copy.state.variant == 'light') > 0 ? 'light'
+                  : countCopies(copy.item == params.weapon && copy.state.variant == 'rotary') > 0 ? 'rotary' : ''
       - id: difficulty
         kind: branch
         cases:
@@ -155,8 +160,9 @@ actions:
                   : flags.category == 'very-distant' ? [-99, -4, -2, 0, 0, -2, -4, -6, -99, -99]
                   : flags.category == 'extreme' ? [-99, -6, -4, -2, 0, 0, -2, -4, -6, -99]
                   : flags.category == 'continental' ? [-99, -6, -4, -2, 0, 0, 0, -2, -4, -6]
-                  : [-4, -2, -2, 0, 0, -2, -4, -99, -99, -99])[indexOf(['personal', 'close', 'short', 'medium',
-                  'long', 'very-long', 'distant', 'very-distant', 'extreme', 'continental'], params.range)]
+                  : [-4, -2, -2, 0, 0, -2, -4, -99, -99, -99])[max(0, indexOf(['personal', 'close', 'short', 'medium',
+                  'long', 'very-long', 'distant', 'very-distant', 'extreme', 'continental'], params.range)
+                  - (flags.variant == 'light' ? 1 : 0))]
               owned: 'countCopies(copy.item == flags.skill) > 0'
               level: maxCopies(copy.state.level, copy.item == flags.skill)
               groups: "itemField(flags.skill, 'groups', [])"
@@ -205,7 +211,12 @@ actions:
         tags: [damage]
         parts:
           # An animal's weapon: its damage by Strength (Damage by Strength).
-          - dice: "itemField(params.weapon, 'animal', false) ? (animal.damageDice)d6 : itemField(params.weapon, 'damage', 1d6)"
+          # A heavy version: +1D6; a light or rotary one: -1D6.
+          - dice: >-
+              itemField(params.weapon, 'animal', false) ? (animal.damageDice)d6
+                : flags.variant != '' ? (max(1, countOf(itemField(params.weapon, 'damage', 1d6))
+                  + (flags.variant == 'heavy' ? 1 : -1)))d6
+                : itemField(params.weapon, 'damage', 1d6)
           - value: steps.roll.total - 8
           - value: "params.burst == '3' ? 1 : 0"
           - dice: "params.burst == '4' ? 1d6 : params.burst == '10' ? 2d6 : params.burst == '20' ? 3d6 : params.burst == '100' ? 4d6 : 0d6"

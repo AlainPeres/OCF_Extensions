@@ -57,6 +57,47 @@ families:
     [atv, airRaft, cutter, lifeBoat, miningDrones, pinnace, probeDrones, shipsBoat, shuttle]
   # The Vehicle Design System's components with a fixed size and price (Additional Vehicle
   # Components, Anti-Missile System Details, Vehicle Armament Options), counted on a design.
+  vdsAmmo:
+    [
+      artilleryGun,
+      autocannon,
+      ballista,
+      gaussCannon,
+      howitzer,
+      machineGun,
+      massDriver,
+      mortar,
+      railgun,
+      rocketArtillery,
+    ]
+  vdsMissile:
+    [
+      heUnguided,
+      heRemoteGuided,
+      heHeatSeeking,
+      nuclearRadarGuided,
+      heRadarGuided,
+      nuclearSmart,
+      heSmart,
+      nuclearNasGuided,
+      heNasGuided,
+      antimatterSmart,
+    ]
+  vdsOrdnance:
+    [
+      bombHe,
+      torpedoHe,
+      bombHeHeavy,
+      torpedoHeHeavy,
+      bombNuclearHeavy,
+      bombNuclear,
+      torpedoNuclearHeavy,
+      torpedoNuclear,
+      bombAntimatterHeavy,
+      bombAntimatter,
+      torpedoAntimatterHeavy,
+      torpedoAntimatter,
+    ]
   vdsComponent:
     [
       airlock,
@@ -780,15 +821,17 @@ contentTypes:
     carried: true
     equippable: true
     copies: { perItem: 1 }
-    # The accessories fitted to it (`fit-accessory`).
     # The accessories fitted to it (`fit-accessory`); on a vehicle design, its mount
     # (`mount-vehicle-weapon`): fixed, pintle, ring, powered-pintle, powered-ring, small-turret or
-    # large-turret, a pop-up turret, a gun shield.
+    # large-turret, a pop-up turret, a gun shield, its heavy, light or rotary version and a
+    # coaxial mount.
     state:
       accessories: { type: set, of: gear, default: [] }
       mount: { type: string, default: '' }
       popUp: { type: boolean, default: false }
       gunShield: { type: boolean, default: false }
+      variant: { type: string, default: '' }
+      coaxial: { type: boolean, default: false }
     fields:
       weaponType: { type: enum, values: [melee, ranged, thrown, heavy], default: ranged }
       skill: { type: id, of: skill }

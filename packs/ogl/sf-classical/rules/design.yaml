@@ -10,8 +10,9 @@
 # Additional Vehicle Components, Anti-Missile System Details, the Vehicle Armament Options with a
 # size and price, Gun Ports, Weapon Mounts and Vehicle Turrets, and the 25% price floor. Left out:
 # additional drives, jump jets, cargo trailers, refueling stations, research labs, manipulator
-# arms' Strength and Dexterity, ammunition, ordnance bays and missiles, the heavy, light and
-# rotary turret weapons, coaxial mounts, non-powered vehicles.
+# arms' Strength and Dexterity, non-powered vehicles. Vehicular Weapon Ammunition, Ordinance Bays
+# and Vehicular Missiles are carried; the heavy, light and rotary turret weapons and coaxial
+# mounts are a mounted weapon's.
 # Drive Costs as printed: code D's power plant and drive cost the same as C's.
 
 fields:
@@ -205,6 +206,13 @@ fields:
   design.holdingTank: { type: integer, input: true, default: 0, min: 0 }
   design.hotTub: { type: integer, input: true, default: 0, min: 0 }
   design.refrigerated: { type: integer, input: true, default: 0, min: 0 }
+  # Ammunition (Vehicular Weapon Ammunition), in spaces; tactical missiles (Vehicular Missiles),
+  # a space each, for missile racks; ordnance (Ordinance Bay Weapons), in an ordnance bay
+  # dedicated to one type (Cr5,000 a space) or general purpose (Cr10,000 a space).
+  'design.ammo.{vdsAmmo}': { type: decimal, input: true, default: 0, min: 0 }
+  'design.missile.{vdsMissile}': { type: integer, input: true, default: 0, min: 0 }
+  'design.ordnance.{vdsOrdnance}': { type: integer, input: true, default: 0, min: 0 }
+  design.ordnanceBay: { type: enum, input: true, values: [dedicated, general], default: dedicated }
   # Gun ports (small arms; no weapon point). The vehicle's weapons are its weapon copies, mounted
   # by `mount-vehicle-weapon`.
   design.gunPorts: { type: integer, input: true, default: 0, min: 0 }
@@ -505,23 +513,24 @@ fields:
   design.weaponSpaces:
     type: decimal
     formula: >-
-      sumCopies(((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1) + itemField(copy.item, 'spaces', 0)) * copy.quantity,
+      sumCopies(((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1)) * (copy.state.coaxial && copy.state.mount in ['small-turret', 'large-turret'] ? 1 : copy.quantity) + itemField(copy.item, 'spaces', 0) * copy.quantity,
         copy.type == 'weapon' && copy.state.mount != '')
   design.weaponPointsUsed:
     type: integer
     formula: >-
-      sumCopies((copy.state.mount in ['small-turret', 'large-turret'] ? ceil(((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1) + itemField(copy.item, 'spaces', 0)) / 60) : 1)
-          * copy.quantity,
-        copy.type == 'weapon' && copy.state.mount != '')
+      sumCopies(copy.state.mount in ['small-turret', 'large-turret']
+          ? (copy.state.coaxial ? ceil((((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1)) + itemField(copy.item, 'spaces', 0) * copy.quantity) / 60) + copy.quantity - 1
+            : ceil((((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1)) + itemField(copy.item, 'spaces', 0)) / 60) * copy.quantity)
+          : copy.quantity,
+        copy.type == 'weapon' && copy.state.mount != '') + design.ordnancePoints
   design.weaponPrice:
     type: integer
     formula: >-
-      round(sumCopies((itemField(copy.item, 'cost', 0)
+      round(sumCopies(itemField(copy.item, 'cost', 0) * [1, 1.5, 0.75, 2][max(0, indexOf(['', 'heavy', 'light', 'rotary'], copy.state.variant))] * copy.quantity
           + (copy.state.mount in ['small-turret', 'large-turret']
-            ? ((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1) + itemField(copy.item, 'spaces', 0)) * ((copy.state.mount == 'small-turret' ? 8000 : 16000) + (copy.state.popUp ? 4000 : 0))
-            : [0, 500, 750, 1500, 2150][max(0, indexOf(['fixed', 'pintle', 'ring', 'powered-pintle', 'powered-ring'], copy.state.mount))]
-              + (copy.state.gunShield && copy.state.mount != 'fixed' ? 200 * design.shieldArmor : 0)))
-          * copy.quantity,
+            ? (((copy.state.mount == 'small-turret' ? 0.5 : copy.state.mount == 'large-turret' ? 3 : 0) * (copy.state.popUp ? 2 : 1)) * (copy.state.coaxial && copy.state.mount in ['small-turret', 'large-turret'] ? 1 : copy.quantity) + itemField(copy.item, 'spaces', 0) * copy.quantity) * ((copy.state.mount == 'small-turret' ? 8000 : 16000) + (copy.state.popUp ? 4000 : 0))
+            : ([0, 500, 750, 1500, 2150][max(0, indexOf(['fixed', 'pintle', 'ring', 'powered-pintle', 'powered-ring'], copy.state.mount))]
+              + (copy.state.gunShield && copy.state.mount != 'fixed' ? 200 * design.shieldArmor : 0)) * copy.quantity),
         copy.type == 'weapon' && copy.state.mount != '') + 250 * design.gunPorts)
   design.weaponTl:
     type: integer
@@ -529,7 +538,47 @@ fields:
       countCopies(copy.type == 'weapon' && copy.state.mount != '') == 0 ? 0
         : max(maxCopies(itemField(copy.item, 'technologyLevel', 0), copy.type == 'weapon' && copy.state.mount != ''),
           countCopies(copy.type == 'weapon' && copy.state.mount in ['powered-pintle', 'powered-ring']) > 0 ? 7
-            : countCopies(copy.type == 'weapon' && copy.state.mount in ['pintle', 'ring']) > 0 ? 4 : 0)
+            : countCopies(copy.type == 'weapon' && copy.state.mount in ['pintle', 'ring']) > 0 ? 4 : 0,
+          countCopies(copy.type == 'weapon' && copy.state.variant == 'rotary') > 0 ? 5
+            : countCopies(copy.type == 'weapon' && copy.state.variant in ['heavy', 'light']) > 0 ? 3 : 0)
+
+  # Ammunition, missiles and ordnance: their spaces, price and TL. An ordnance bay takes a weapon
+  # point per 60 of its spaces (at least one); its rounds are the spaces times the table's.
+  design.ammoSpaces:
+    type: decimal
+    formula: >-
+      design.ammo.artilleryGun + design.ammo.autocannon + design.ammo.ballista + design.ammo.gaussCannon + design.ammo.howitzer + design.ammo.machineGun + design.ammo.massDriver + design.ammo.mortar + design.ammo.railgun + design.ammo.rocketArtillery
+  design.ammoPrice:
+    type: integer
+    formula: >-
+      round(design.ammo.artilleryGun * 4000 + design.ammo.autocannon * 4000 + design.ammo.ballista * 100 + design.ammo.gaussCannon * 25000 + design.ammo.howitzer * 2000 + design.ammo.machineGun * 5000 + design.ammo.massDriver * 9000 + design.ammo.mortar * 900 + design.ammo.railgun * 900 + design.ammo.rocketArtillery * 5000)
+  design.missileCount:
+    type: integer
+    formula: >-
+      design.missile.heUnguided + design.missile.heRemoteGuided + design.missile.heHeatSeeking + design.missile.nuclearRadarGuided + design.missile.heRadarGuided + design.missile.nuclearSmart + design.missile.heSmart + design.missile.nuclearNasGuided + design.missile.heNasGuided + design.missile.antimatterSmart
+  design.missilePrice:
+    type: integer
+    formula: >-
+      design.missile.heUnguided * 750 + design.missile.heRemoteGuided * 750 + design.missile.heHeatSeeking * 1000 + design.missile.nuclearRadarGuided * 3750 + design.missile.heRadarGuided * 1250 + design.missile.nuclearSmart * 5000 + design.missile.heSmart * 2500 + design.missile.nuclearNasGuided * 2500 + design.missile.heNasGuided * 2500 + design.missile.antimatterSmart * 10000
+  design.ordnanceSpaces:
+    type: integer
+    formula: >-
+      design.ordnance.bombHe * 3 + design.ordnance.torpedoHe * 12 + design.ordnance.bombHeHeavy * 6 + design.ordnance.torpedoHeHeavy * 24 + design.ordnance.bombNuclearHeavy * 6 + design.ordnance.bombNuclear * 3 + design.ordnance.torpedoNuclearHeavy * 24 + design.ordnance.torpedoNuclear * 12 + design.ordnance.bombAntimatterHeavy * 6 + design.ordnance.bombAntimatter * 3 + design.ordnance.torpedoAntimatterHeavy * 24 + design.ordnance.torpedoAntimatter * 12
+  design.ordnanceTypes:
+    type: integer
+    formula: >-
+      (design.ordnance.bombHe > 0 ? 1 : 0) + (design.ordnance.torpedoHe > 0 ? 1 : 0) + (design.ordnance.bombHeHeavy > 0 ? 1 : 0) + (design.ordnance.torpedoHeHeavy > 0 ? 1 : 0) + (design.ordnance.bombNuclearHeavy > 0 ? 1 : 0) + (design.ordnance.bombNuclear > 0 ? 1 : 0) + (design.ordnance.torpedoNuclearHeavy > 0 ? 1 : 0) + (design.ordnance.torpedoNuclear > 0 ? 1 : 0) + (design.ordnance.bombAntimatterHeavy > 0 ? 1 : 0) + (design.ordnance.bombAntimatter > 0 ? 1 : 0) + (design.ordnance.torpedoAntimatterHeavy > 0 ? 1 : 0) + (design.ordnance.torpedoAntimatter > 0 ? 1 : 0)
+  design.ordnancePrice:
+    type: integer
+    formula: >-
+      design.ordnanceSpaces * (design.ordnanceBay == 'general' ? 10000 : 5000) + design.ordnance.bombHe * 1200 + design.ordnance.torpedoHe * 2400 + design.ordnance.bombHeHeavy * 4000 + design.ordnance.torpedoHeHeavy * 8000 + design.ordnance.bombNuclearHeavy * 8000 + design.ordnance.bombNuclear * 2400 + design.ordnance.torpedoNuclearHeavy * 16000 + design.ordnance.torpedoNuclear * 4800 + design.ordnance.bombAntimatterHeavy * 24000 + design.ordnance.bombAntimatter * 7200 + design.ordnance.torpedoAntimatterHeavy * 48000 + design.ordnance.torpedoAntimatter * 14400
+  design.ordnancePoints:
+    { type: integer, formula: 'design.ordnanceSpaces > 0 ? ceil(design.ordnanceSpaces / 60) : 0' }
+  design.munitionTl:
+    type: integer
+    formula: >-
+      max(max(max(max(max(max((design.missile.heUnguided + design.missile.heRemoteGuided > 0 ? 3 : 0), (design.missile.heHeatSeeking > 0 ? 4 : 0)), (design.missile.nuclearRadarGuided + design.missile.heRadarGuided > 0 ? 6 : 0)), (design.missile.nuclearSmart + design.missile.heSmart > 0 ? 7 : 0)), (design.missile.nuclearNasGuided + design.missile.heNasGuided > 0 ? 12 : 0)), (design.missile.antimatterSmart > 0 ? 17 : 0)),
+        max(max(max((design.ordnance.bombHe + design.ordnance.torpedoHe > 0 ? 4 : 0), (design.ordnance.bombHeHeavy + design.ordnance.torpedoHeHeavy > 0 ? 5 : 0)), (design.ordnance.bombNuclearHeavy + design.ordnance.bombNuclear + design.ordnance.torpedoNuclearHeavy + design.ordnance.torpedoNuclear > 0 ? 6 : 0)), (design.ordnance.bombAntimatterHeavy + design.ordnance.bombAntimatter + design.ordnance.torpedoAntimatterHeavy + design.ordnance.torpedoAntimatter > 0 ? 17 : 0)))
 
   # The chassis' price after its options. Open (x0.9; with an open cargo bed or frame, x0.75),
   # an open cargo bed or frame (x0.8), primitive controls (-20%), lower agility (-25% a point) and
@@ -580,6 +629,7 @@ fields:
         + design.controlSpaces + design.accommodationSpaces + design.optionSpaces
         + design.commsSpaces + design.sensorSpaces + design.computerSpaces
         + design.lifeSupportSpaces + design.componentSpaces + design.weaponSpaces
+        + design.ammoSpaces + design.missileCount + design.ordnanceSpaces
   design.cargoSpaces: { type: decimal, formula: 'design.spaces - design.usedSpaces' }
   design.cargoTons: { type: decimal, formula: 'design.cargoSpaces / 12' }
   design.price:
@@ -589,7 +639,8 @@ fields:
         + design.controlPrice + design.accommodationPrice + design.optionPrice
         + design.autopilotPrice + design.commsPrice + design.sensorPrice + design.computerPrice
         + design.lifeSupportPrice + design.componentPrice + design.weaponPrice)
-        * (design.standard ? 0.9 : 1) + design.fuelPrice)
+        * (design.standard ? 0.9 : 1) + design.fuelPrice + design.ammoPrice + design.missilePrice
+        + design.ordnancePrice)
   design.buildHours:
     type: integer
     formula: >-
@@ -615,7 +666,7 @@ fields:
             design.componentTl)))
   design.designTl:
     type: integer
-    formula: 'max(design.techLevel, max(design.systemsTl, design.weaponTl))'
+    formula: 'max(design.techLevel, max(design.systemsTl, max(design.weaponTl, design.munitionTl)))'
   # Submersible: its safe dive and crush depths by the design's TL (a size 8 world), in meters.
   design.safeDepth:
     type: integer
@@ -655,6 +706,14 @@ fields:
     formula: "design.environment in ['vacuum', 'corrosive', 'insidious'] && design.lifeSupport == 'none'"
   # More weapon points used than the chassis has; a weapon too big for its pintle or ring mount.
   design.tooManyWeapons: { type: boolean, formula: 'design.weaponPointsUsed > design.weaponPoints' }
+  # Missiles without a missile rack mounted; a dedicated ordnance bay holding more than one type.
+  design.missilesWithoutRack:
+    type: boolean
+    formula: >-
+      design.missileCount > 0
+        && countCopies(copy.item == @weapons.vehicle-missile-rack && copy.state.mount != '') == 0
+  design.mixedOrdnance:
+    { type: boolean, formula: "design.ordnanceBay == 'dedicated' && design.ordnanceTypes > 1" }
   design.mountTooSmall:
     type: boolean
     formula: >-
@@ -665,8 +724,11 @@ fields:
 
 actions:
   # Mount a vehicular weapon on a vehicle design: the weapon (how many), its mount, a pop-up
-  # turret, a gun shield. Refused but on a design, for a weapon not vehicle-mounted, and for one
-  # already there (take it off first).
+  # turret, a gun shield; a heavy (price x1.5, +1D6), light (price x0.75, a range band farther,
+  # -1D6) or rotary version (machine guns: price x2, -1D6); coaxial: every one of them in the same
+  # turret (a weapon point more for each beyond the first). Refused but on a design, for a weapon
+  # not vehicle-mounted, one already there (take it off first), a rotary weapon but a machine gun
+  # and a coaxial mount but in a turret.
   - id: mount-vehicle-weapon
     tags: [vehicle-design]
     available: 'design.active'
@@ -678,6 +740,8 @@ actions:
         default: small-turret
       popUp: { type: boolean, default: false }
       gunShield: { type: boolean, default: false }
+      variant: { type: enum, values: [standard, heavy, light, rotary], default: standard }
+      coaxial: { type: boolean, default: false }
       count: { type: integer, default: 1, min: 1 }
     results: [mounted, refused]
     steps:
@@ -686,6 +750,9 @@ actions:
         when: >-
           !design.active || !itemField(params.weapon, 'vehicleMounted', false)
             || countCopies(copy.item == params.weapon) > 0
+            || (params.variant == 'rotary'
+              && !(params.weapon in [@weapons.vehicle-machine-gun-tl-5, @weapons.vehicle-machine-gun-tl-8]))
+            || (params.coaxial && !(params.mount in ['small-turret', 'large-turret']))
         result: "'refused'"
       - id: mount
         kind: changes
@@ -698,9 +765,155 @@ actions:
                 mount: params.mount
                 popUp: params.popUp
                 gunShield: params.gunShield
+                variant: "params.variant == 'standard' ? '' : params.variant"
+                coaxial: params.coaxial
       - id: result
         kind: outcome
         result: "'mounted'"
+  # Launch a missile, torpedo or bomb the design carries (Missiles, Ordinance Bays, Missile and
+  # Torpedo Attacks): not at Personal or Close range, nor beyond the munition's. The gunner's
+  # Turret Weapons check (a missile) or Bay Weapons check (ordnance) gives the to-hit roll by its
+  # Effect (Missile To-Hit By Skill Check Effect; a smart missile's is always 8+), +1 with a
+  # missile guidance system against a moving target; the munition strikes after the Time to
+  # Impact's turns. A nuclear or antimatter missile adds a radiation hit, a nuclear or antimatter
+  # bomb or torpedo its rads. One fewer munition is carried.
+  - id: launch-vehicle-munition
+    tags: [vehicle-design, combat, attack]
+    available: 'design.active && design.missileCount + design.ordnanceSpaces > 0'
+    params:
+      munition:
+        {
+          type: enum,
+          values:
+            [
+              he-unguided,
+              he-remote-guided,
+              he-heat-seeking,
+              nuclear-radar-guided,
+              he-radar-guided,
+              nuclear-smart,
+              he-smart,
+              nuclear-nas-guided,
+              he-nas-guided,
+              antimatter-smart,
+              bomb-he,
+              torpedo-he,
+              bomb-he-heavy,
+              torpedo-he-heavy,
+              bomb-nuclear-heavy,
+              bomb-nuclear,
+              torpedo-nuclear-heavy,
+              torpedo-nuclear,
+              bomb-antimatter-heavy,
+              bomb-antimatter,
+              torpedo-antimatter-heavy,
+              torpedo-antimatter,
+            ],
+          default: he-unguided,
+        }
+      range:
+        type: enum
+        values: [personal, close, short, medium, long, very-long, distant, very-distant, extreme]
+        default: medium
+      characteristic: { type: enum, values: [dex, int, edu], default: dex }
+      movingTarget: { type: boolean, default: false }
+      dodge: { type: boolean, default: false }
+      bonus: { type: integer, default: 0 }
+    results: [hit, miss, out-of-range, refused]
+    steps:
+      - id: setup
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              index: "indexOf(['he-unguided', 'he-remote-guided', 'he-heat-seeking', 'nuclear-radar-guided', 'he-radar-guided', 'nuclear-smart', 'he-smart', 'nuclear-nas-guided', 'he-nas-guided', 'antimatter-smart', 'bomb-he', 'torpedo-he', 'bomb-he-heavy', 'torpedo-he-heavy', 'bomb-nuclear-heavy', 'bomb-nuclear', 'torpedo-nuclear-heavy', 'torpedo-nuclear', 'bomb-antimatter-heavy', 'bomb-antimatter', 'torpedo-antimatter-heavy', 'torpedo-antimatter'], params.munition)"
+              band: "indexOf(['personal', 'close', 'short', 'medium', 'long', 'very-long', 'distant', 'very-distant', 'extreme'], params.range)"
+      - id: munition
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              missile: 'flags.index < 10'
+              have: '[design.missile.heUnguided, design.missile.heRemoteGuided, design.missile.heHeatSeeking, design.missile.nuclearRadarGuided, design.missile.heRadarGuided, design.missile.nuclearSmart, design.missile.heSmart, design.missile.nuclearNasGuided, design.missile.heNasGuided, design.missile.antimatterSmart, design.ordnance.bombHe, design.ordnance.torpedoHe, design.ordnance.bombHeHeavy, design.ordnance.torpedoHeHeavy, design.ordnance.bombNuclearHeavy, design.ordnance.bombNuclear, design.ordnance.torpedoNuclearHeavy, design.ordnance.torpedoNuclear, design.ordnance.bombAntimatterHeavy, design.ordnance.bombAntimatter, design.ordnance.torpedoAntimatterHeavy, design.ordnance.torpedoAntimatter][flags.index]'
+              reach: '[5, 5, 5, 5, 6, 6, 7, 5, 6, 8, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8][flags.index]'
+              dice: '[5, 5, 6, 12, 6, 16, 8, 13, 11, 20, 12, 12, 14, 14, 28, 24, 28, 24, 42, 36, 42, 36][flags.index]'
+              rads: '[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 4, 4, 4, 4][flags.index]'
+              radiationHit: '[false, false, false, true, false, true, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false, false][flags.index]'
+              smart: '[false, false, false, false, false, true, true, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false][flags.index]'
+              skill: 'flags.index < 10 ? @skills.turret-weapons : @skills.bay-weapons'
+      - id: skill
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              level: >-
+                countCopies(copy.item == flags.skill) > 0 ? maxCopies(copy.state.level, copy.item == flags.skill)
+                  : countCopies(copy.type == 'skill' && @skills.gunnery in itemField(copy.item, 'groups', [])) > 0
+                    ? 0 : skill.untrainedDm
+      - id: refused
+        kind: outcome
+        when: '!design.active || flags.have <= 0'
+        result: "'refused'"
+      - id: tooFar
+        kind: outcome
+        when: 'flags.band < 2 || flags.band > flags.reach'
+        result: "'out-of-range'"
+      - id: launch
+        kind: roll
+        bands: check
+        parts:
+          - dice: 2d6
+          - field: "'characteristics.' + params.characteristic + '.dm'"
+          - value: flags.level
+          - value: check.dmPenalty
+      - id: odds
+        kind: branch
+        cases:
+          - when: true
+            flags:
+              toHit: >-
+                flags.smart ? 8 : steps.launch.total - 8 <= -6 ? 11 : steps.launch.total - 8 < 0 ? 10
+                  : steps.launch.total - 8 == 0 ? 8 : steps.launch.total - 8 <= 5 ? 7 : 6
+      - id: roll
+        kind: roll
+        tags: [attack]
+        parts:
+          - dice: 2d6
+          - value: 'flags.missile && params.movingTarget && design.component.missileGuidance > 0 ? 1 : 0'
+          - value: 'params.dodge ? -2 : 0'
+          - value: params.bonus
+      - id: damage
+        kind: roll
+        when: 'steps.roll.total >= flags.toHit'
+        tags: [damage]
+        parts:
+          - dice: '(flags.dice)d6'
+      - id: radiation
+        kind: roll
+        when: 'steps.roll.total >= flags.toHit && flags.rads > 0'
+        parts:
+          - dice: '(flags.rads)d6'
+      - id: spend
+        kind: changes
+        changes:
+          - type: adjust
+            field:
+              {
+                formula: "['design.missile.heUnguided', 'design.missile.heRemoteGuided', 'design.missile.heHeatSeeking', 'design.missile.nuclearRadarGuided', 'design.missile.heRadarGuided', 'design.missile.nuclearSmart', 'design.missile.heSmart', 'design.missile.nuclearNasGuided', 'design.missile.heNasGuided', 'design.missile.antimatterSmart', 'design.ordnance.bombHe', 'design.ordnance.torpedoHe', 'design.ordnance.bombHeHeavy', 'design.ordnance.torpedoHeHeavy', 'design.ordnance.bombNuclearHeavy', 'design.ordnance.bombNuclear', 'design.ordnance.torpedoNuclearHeavy', 'design.ordnance.torpedoNuclear', 'design.ordnance.bombAntimatterHeavy', 'design.ordnance.bombAntimatter', 'design.ordnance.torpedoAntimatterHeavy', 'design.ordnance.torpedoAntimatter'][flags.index]",
+              }
+            by: -1
+      - id: result
+        kind: outcome
+        result: "steps.roll.total >= flags.toHit ? 'hit' : 'miss'"
+        data:
+          launch: steps.launch.total
+          toHit: flags.toHit
+          total: steps.roll.total
+          turns: '[0, 0, 0, 0, 0, 0, 1, 4, 8][flags.band]'
+          damage: 'has(steps.damage) ? steps.damage.total : 0'
+          radiationHit: 'steps.roll.total >= flags.toHit && flags.radiationHit'
+          rads: 'has(steps.radiation) ? steps.radiation.total * 10 : 0'
+          left: flags.have - 1
   # Take a weapon off a vehicle design.
   - id: unmount-vehicle-weapon
     tags: [vehicle-design]

@@ -1065,7 +1065,7 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
 // The Vehicle Design System's turret weapons (Vehicular Turret Weapons), as heavy weapons (Heavy
 // Weapons skill) mounted on vehicles: range category, damage, rate of fire, radius in meters,
 // recoil, cost, spaces and TL; a pulse weapon's DM -2 and a meson weapon ignoring armor (Special Weapon
-// Rules). The missile rack (its damage by missile) is left out.
+// Rules). The missile rack has neither range nor damage: its missiles' are.
 {
   const VDS_RANGE = {
     'ranged (rifle)': 'rifle',
@@ -1081,9 +1081,10 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
     read('014'),
     'Vehicular Turret Weapons',
   )) {
-    if (name === 'Missile Rack') continue;
-    const category = VDS_RANGE[range];
-    if (!category) {
+    // The missile rack: its range and damage are its missiles' (`launch-vehicle-munition`).
+    const rack = name === 'Missile Rack';
+    const category = rack ? undefined : VDS_RANGE[range];
+    if (!category && !rack) {
       report.push(`vehicular weapon ${name}: range ${range}`);
       continue;
     }
@@ -1095,7 +1096,7 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
         weaponType: 'heavy',
         skill: 'skills.heavy-weapons',
         range: category,
-        damage: damage.toLowerCase(),
+        damage: rack ? undefined : damage.toLowerCase(),
         rateOfFire: rof,
         radius: radius.match(/([\d.]+)m/) ? Number(radius.match(/([\d.]+)m/)[1]) : undefined,
         recoil: recoil === 'Yes' || undefined,
@@ -1108,7 +1109,7 @@ const megaCredits = (c) => (/^[\d.]+$/.test(c) ? Math.round(Number(c) * 1e6) : u
       },
     });
   }
-  if (count !== 75) report.push(`vehicular weapons: ${count} read, 75 expected`);
+  if (count !== 76) report.push(`vehicular weapons: ${count} read, 76 expected`);
 }
 
 // --- Trade goods --------------------------------------------------------------------------------
