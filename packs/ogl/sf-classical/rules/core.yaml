@@ -52,6 +52,9 @@ families:
       seatCramped,
       seatStandard,
     ]
+  # The hangars of Ship Design and Construction (Hangar Cost and Tonnage for Vehicles and Drones).
+  shipHangar:
+    [atv, airRaft, cutter, lifeBoat, miningDrones, pinnace, probeDrones, shipsBoat, shuttle]
   # The Vehicle Design System's components with a fixed size and price (Additional Vehicle
   # Components, Anti-Missile System Details, Vehicle Armament Options), counted on a design.
   vdsComponent:
