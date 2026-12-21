@@ -640,8 +640,23 @@
       };
       // A vehicle's or spacecraft's condition, from its copy's state (vehicle-damage, ship-damage):
       // Hull and Structure left, armor, the hits by location, destroyed or exploded.
-      function vehicleStatus(x) {
-        const f = item(x.item).fields;
+      // A design's own vehicle or ship (designed) has the design's Hull, Structure and armor.
+      function vehicleStatus(x, c) {
+        const raw = item(x.item).fields;
+        const d = (k) => Number(c.val(k) || 0);
+        const f = !raw.designed
+          ? raw
+          : x.type === 'ship'
+            ? {
+                hull: d('shipDesign.hullPoints'),
+                structure: d('shipDesign.structure'),
+                armor: d('shipDesign.armorValue'),
+              }
+            : {
+                hull: d('design.hull'),
+                structure: d('design.structure'),
+                armor: d('design.armorValue'),
+              };
         const s = x.state;
         const n = (k) => Number(s[k] ?? 0);
         const hull = Math.max(0, Number(f.hull ?? 0) - n('hullDamage'));
@@ -704,7 +719,7 @@
                   acts.push(
                     `<select data-fitto="${esc(x.item)}">${weapons.map((w) => `<option value="${esc(w.item)}">${esc(w.name)}</option>`).join('')}</select><button data-fit="${esc(x.item)}">Fit</button>`,
                   );
-                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${integral.has(x.item) ? ' <span class="muted">(integral)</span>' : ''}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' || x.type === 'ship' ? `<br><small class="muted">${vehicleStatus(x)}</small>` : ''}${x.type === 'tradeGood' ? ` <span class="muted">(tons; paid Cr${Number(x.state.paid ?? 0).toLocaleString('en')})</span>` : ''}</td>
+                return `<tr><td title="${esc(it.description)}">${esc(x.name)}${integral.has(x.item) ? ' <span class="muted">(integral)</span>' : ''}${x.accessories.length ? ` <span class="muted">(${esc(x.accessories.join(', '))})</span>` : ''}${x.type === 'vehicle' || x.type === 'ship' ? `<br><small class="muted">${vehicleStatus(x, c)}</small>` : ''}${x.type === 'tradeGood' ? ` <span class="muted">(tons; paid Cr${Number(x.state.paid ?? 0).toLocaleString('en')})</span>` : ''}</td>
                   <td class="num"><button data-qty="${esc(x.id)}" data-by="-1">−</button> ${esc(x.quantity)} <button data-qty="${esc(x.id)}" data-by="1">+</button></td>
                   <td>${acts.join(' ')}</td><td><button data-remove="${esc(x.id)}" title="Remove">×</button></td></tr>`;
               })
@@ -783,7 +798,7 @@
           .filter(([, it]) =>
             kind.startsWith('gear:')
               ? it.type === 'gear' && it.fields.category === kind.slice(5)
-              : it.type === kind && !it.fields.integral,
+              : it.type === kind && !it.fields.integral && !it.fields.designed,
           )
           .map(([id, it]) => [
             id,
