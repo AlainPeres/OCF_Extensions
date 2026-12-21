@@ -3405,6 +3405,19 @@ after changing the sources.
   referee's). The world's name, hex and allegiance are entered; what each value means (World
   Size to Starport Class Services) are formula fields whose texts the import takes from the SRD's
   tables;
+- **Star mapping** (`worlds.yaml`): a subsector is 8 hexes by 10, its systems the sheet's
+  features (`system`, `content/systems/system.yaml`, written by hand): each copy holds its column,
+  row and cube coordinate (distances in parsecs on the hex grid), its primary world's profile,
+  name, allegiance, travel zone, trade codes and trade routes. `roll-subsector-column` rolls a
+  column (1D6 + the density's DM, a world on 4+: rift -2, sparse -1, dense +1; `roll-world` with
+  `target: none` gives the profile as its data); `clear-subsector` removes them; `edit-system`
+  names a system, its allegiance (Polities and World Allegiance) and zone; `visit-system` makes it
+  the current world; `system-trade-routes` maps a system's trade routes (Trade Route Worlds: within
+  four parsecs, Industrial or High Tech with Asteroid, Desert, Ice-Capped or Non-Industrial, High
+  Population or Rich with Agricultural, Garden or Water World, joined by a Jump-1 or Jump-2 route:
+  within two parsecs, or through a system within two of both); `subsector-trade-routes` a
+  column's. A subsector is rolled and mapped column by column: one action runs at most 1,000
+  steps. The Subsector start makes a sheet for it; a character can hold one too.
 - **`encounters.yaml`**, encounters: `starship-encounter` (Starship Encounters: 1D6, a 6 an
   encounter; its type on 2D6 and its 1D6 table, a warship on 1D6 more; the range, Very Long in
   deep space or Medium near a planet, one category closer on a failed Comms check, the IFF
@@ -3478,7 +3491,11 @@ and saves to `extensions/`.
   Animal start) shows its line in the Universal Animal Format (weight, subtype and type, terrain
   and locomotion, profile, number appearing, weapons with their damage, armor, speed), Ins and
   Pack for Edu and Soc, and no homeworld, connections, world or trade. The encounters run from
-  Other actions.
+  Other actions. The Subsector section (a character's or a Subsector sheet's): its name and
+  density, Roll the subsector and Trade routes (column by column), Clear, the map (the hexes,
+  each system's starport, world (blue with water), gas giant, name and zone ring, the trade
+  routes drawn) and the list (hex, name, UWP, bases, codes, zone, allegiance, routes), each system
+  to Go to (the current world) or to Name.
 - **Play** (`classical-play.html`): a characteristic clicked rolls its check (difficulty, bonus;
   in water, for an amphibious species); a skill clicked rolls a skill check (characteristic,
   difficulty, an Expert program held, bonus, swimming), any other skill from the list. Damage (its
@@ -3531,7 +3548,12 @@ space debris, social encounter, law enforcement, sentencing, attitude and wilder
 for Teo Varga. In the engine: an encounter in 18% of the checks (a 6 on 1D6), every one of the 63
 entries reached (the three warships among them), a failed Comms check a range closer; 300
 animals made at random, every subtype among them, each with weapons and skills; a chaser's
-reaction; an animal's claws hitting for 2D6 + the Effect.
+reaction; an animal's claws hitting for 2D6 + the Effect. A subsector rolled for Teo Varga (39
+systems, 85 trade routes drawn), a system named Regina (allegiance Na) and visited: the current
+world D864A9D-4, Hi Lt, an Amber Zone. In the engine: 38 to 59 systems out of 80 for a standard
+or dense subsector, 13 for a rift, 27 for a sparse one; every system's trade routes the same as a
+separate count's (114 to 176 a subsector); a visited system's profile and trade codes the same as
+the world's.
 
 ### Not yet modelled
 
@@ -3552,7 +3574,8 @@ damage is applied by hand), the radiation hit's armor DM applied by hand, a drea
 options, software, hangars and launch tubes, the alternative drives and power plants, the beam
 laser (unpriced), and a designed ship's damage; in trade, the time a search or a deal takes, the law level's
 restrictions (the referee's) and unusual cargo; in worlds, star mapping (a subsector's hexes),
-polities, communications and trade routes; in encounters, the referee's own tables (an animal is
+the quadrants and sectors (four and sixteen subsectors), polity borders and communications
+routes (the referee's lines); in encounters, the referee's own tables (an animal is
 made one at a time), the 2D6 template's events, the police's further response after a check.
 
 ## The universal tools
