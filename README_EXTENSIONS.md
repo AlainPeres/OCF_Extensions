@@ -3356,11 +3356,23 @@ after changing the sources.
   (`create-vehicle`): its choices are input fields (chassis 1 to Q, open or closed, armor material
   and 5% steps, reinforced Hull and Structure, propulsion and power plant with their drive codes,
   `auto` taking the smallest reaching the performance wanted, fuel hours, controls, agility bought
-  or given up, accommodations, the standard design discount), and formulas give the rest from the
-  SRD's tables: tons and spaces, Hull, Structure and armor, each part's spaces and price, the
-  drive performance on the chassis, speed, cruising speed and range, fuel, agility and
-  initiative, the cargo left, price, construction time and TL, and the design's problems (a power
-  plant smaller than the propulsion, no movement, more parts than spaces, no cockpit);
+  or given up, accommodations, the standard design discount; the configuration options:
+  environmental protection, open cargo bed or frame, self-sealing, streamlining, submersible,
+  hydrofoils, wave-piercing hull; electrostatic armor, Reflec, stealth; fuel efficiency, extra
+  wheels or legs, off-road, tilt rotors; the autopilot, communications and their type, sensors,
+  computer, life support; the additional components and anti-missile systems by number, floats,
+  folding wings, a full galley, an operating theater, holding tanks, a hot tub, refrigeration;
+  gun ports), and formulas give the rest from the SRD's tables: tons and spaces, Hull, Structure
+  and armor (and against lasers), each part's spaces and price, the drive performance on the
+  chassis, speed, cruising speed and range, fuel, agility and initiative, the sensors' Comms DM,
+  a submersible's dive depths, the cargo left, price (a chassis' cuts stop at 25% of its price),
+  construction time and TL, and the design's problems (a power plant smaller than the
+  propulsion, no movement, more parts than spaces, no cockpit, an option on the wrong vehicle,
+  environmental protection without life support, more weapons than weapon points, a weapon too
+  big for its mount). `mount-vehicle-weapon` puts a vehicular weapon on it (fixed, pintle or ring,
+  powered or not, a small or large turret, pop-up, a gun shield; how many) and
+  `unmount-vehicle-weapon` takes it off: the weapons' spaces, weapon points, price and TL are
+  read from those copies;
 - **`ship-design.yaml`**, Ship Design and Construction as a design sheet, made by the `ship` start
   (`create-ship`): hull (100 to 5,000 tons, or a small craft of 10 to 95 tons with its own
   tables), configuration, armor steps, the Thrust and Jump wanted (drive codes `auto` or set; the
@@ -3486,7 +3498,9 @@ and saves to `extensions/`.
   field or removed by its ×) and the YAML. A robot (the Robot start) shows its model, Hull,
   Structure, armor (with its upgrades) and price. A vehicle design (the Vehicle design start) shows
   its editor instead of the homeworld and connections: every choice, recomputed at once, and what
-  it gives (speed, agility, spaces, cargo, price, problems); Play shows the same summary. A ship
+  it gives (speed, agility, spaces by part, cargo, the sensors' DM, autopilot, dive depths, its
+  weapons and weapon points, price, problems); Play shows the same summary, and mounts weapons
+  through Other actions. A ship
   design (the Ship design start) shows its own editor and summary the same way. An animal (the
   Animal start) shows its line in the Universal Animal Format (weight, subtype and type, terrain
   and locomotion, profile, number appearing, weapons with their damage, armor, speed), Ins and
@@ -3525,7 +3539,11 @@ background pick offers. A cargo robot made by the Robot start (Str 30, Hull 2, S
 8), then 20 and 40 points of damage: hits on its limb and drive, its armor down to 5. A repair
 robot made with armor +5 and an integral dagger: armor 5, Cr22,510, the dagger marked integral. A
 vehicle design changed to a 5-ton grav vehicle (fusion, two steps of bonded superdense, advanced
-controls, +1 agility): armor 18, 300 kph, Cr260,006, then Cr234,006 as a standard design. A
+controls, +1 agility): armor 18, 300 kph, Cr260,006, then Cr234,006 as a standard design. An
+8-ton vehicle with hostile protection, class II communications, standard sensors, a model 1
+computer, an autopilot, an airlock, two gun ports and Reflec: armor 6 against lasers, sensors
+DM -4, design TL 10, Cr1,509,631; open, an option on the wrong vehicle; in Play, a TL7 pulse
+laser in a small turret: 3.5 spaces, 1 of 1 weapon points, Cr108,000 more. A
 ship design set as the Merchant Trader: 85 tons of cargo and MCr34.84 (the SRD's, 85 tons and
 MCr34.929); then a 10-ton small craft with a pulse laser, its problems listed. A
 G/Carrier added to Teo Varga (Hull 1, Structure 2, armor 18), then 30 and 50 points of damage:
@@ -3565,9 +3583,10 @@ Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak
 speeds) and the species' maturity and aging ages; the robots' traits, the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's; in the
-Vehicle Design System, the chassis, armor and drive options but agility and reinforcement,
-communications, sensors, computers, life support, additional components, mounting weapons,
-non-powered vehicles and the 25% price floor, and a designed vehicle's damage; the rest of space combat (range and positions
+Vehicle Design System, additional drives, jump jets, cargo trailers, refueling stations, research
+labs, manipulator arms' Strength and Dexterity, ammunition, ordnance bays and missiles, heavy,
+light and rotary turret weapons, coaxial mounts (one mount per weapon, the same for all its
+copies), non-powered vehicles, and a designed vehicle's damage; the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, the armor

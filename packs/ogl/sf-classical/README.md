@@ -51,7 +51,10 @@ the license and its section 15).
   repairs, sand, point defense, screens and abstract boarding; vehicle combat: driving (evasive action, ramming, stunts, weaving) and collisions,
   with the Vehicle Design System's longer range bands; the Vehicle Design System itself, as a
   design sheet made by the Vehicle design start (chassis, armor, drives, controls,
-  accommodations; speed, agility, cargo and price computed); ship design the same way, made by the
+  accommodations, the configuration, armor, drive and control options, communications, sensors,
+  computer, life support, additional components and anti-missile systems, gun ports, weapons
+  mounted on fixed, pintle or ring mounts or in turrets; speed, agility, cargo, weapon points and
+  price computed, with the 25% price floor); ship design the same way, made by the
   Ship design start (hull or small craft, armor, drives, fuel, bridge, computer, electronics,
   quarters, components, turrets, bays, screens and ammunition; performance, crew, cargo and price
   computed); speculative trade: 42 trade goods, a supplier or a buyer found, the goods a
