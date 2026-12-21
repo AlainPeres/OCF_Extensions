@@ -616,6 +616,8 @@ contentTypes:
       cargoUnit: { type: enum, values: [kiloliters, liters, tons], default: kiloliters }
       cost: { type: integer }
       technologyLevel: { type: integer }
+      # A vehicle design's own vehicle (vehicles.designed): its numbers are the design's.
+      designed: { type: boolean, default: false }
     state:
       hullDamage: { type: integer, default: 0, min: 0 }
       structureDamage: { type: integer, default: 0, min: 0 }
@@ -644,6 +646,8 @@ contentTypes:
       crew: { type: integer, default: 1 }
       cost: { type: integer }
       technologyLevel: { type: integer }
+      # A ship design's own ship (ships.designed): its numbers are the design's.
+      designed: { type: boolean, default: false }
     state:
       hullDamage: { type: integer, default: 0, min: 0 }
       structureDamage: { type: integer, default: 0, min: 0 }

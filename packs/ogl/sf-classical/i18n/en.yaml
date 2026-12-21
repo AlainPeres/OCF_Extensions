@@ -2175,3 +2175,9 @@ fields.shipDesign.starDrive.values.jump.name: 'Jump'
 fields.shipDesign.starDrive.values.teleport.name: 'Teleport'
 fields.shipDesign.starDrive.values.warp.name: 'Warp'
 fields.shipDesign.stealth.name: 'Stealth'
+vehicles.designed.name: 'This design'
+vehicles.designed.description: "The vehicle designed on this sheet: its Hull, Structure, armor, agility and driving skill are the design's, and it takes the design's damage."
+ships.designed.name: 'This design'
+ships.designed.description: "The ship designed on this sheet: its Hull, Structure, armor, Thrust and price are the design's, and it takes the design's damage."
+types.vehicle.fields.designed.name: 'Designed'
+types.ship.fields.designed.name: 'Designed'

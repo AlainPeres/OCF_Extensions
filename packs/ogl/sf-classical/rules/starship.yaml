@@ -209,7 +209,7 @@ actions:
             flags:
               price: >-
                 params.price > 0 ? params.price
-                  : has(params.ship) ? itemField(params.ship, 'cost', 0) : 0
+                  : has(params.ship) ? (params.ship == @ships.designed ? round(shipDesign.price * 1000000) : itemField(params.ship, 'cost', 0)) : 0
       - id: costs
         kind: branch
         cases:

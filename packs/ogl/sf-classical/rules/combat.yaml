@@ -502,12 +502,13 @@ actions:
           - when: true
             flags:
               id: 'flags.copy[0].id'
-              hull: "itemField(params.vehicle, 'hull', 0)"
-              structure: "itemField(params.vehicle, 'structure', 1)"
+              hull: "params.vehicle == @vehicles.designed ? design.hull : itemField(params.vehicle, 'hull', 0)"
+              structure: "params.vehicle == @vehicles.designed ? design.structure : itemField(params.vehicle, 'structure', 1)"
               cockpit0: 'flags.copy[0].state.cockpit'
               after: >-
                 max(0, params.amount - (has(params.armor) ? params.armor
-                  : max(0, itemField(params.vehicle, 'armor', 0) - flags.copy[0].state.armorDamage)))
+                  : max(0, (params.vehicle == @vehicles.designed ? design.armorValue : itemField(params.vehicle, 'armor', 0))
+                    - flags.copy[0].state.armorDamage)))
       - id: table
         kind: branch
         cases:
@@ -639,15 +640,17 @@ actions:
           - when: true
             flags:
               id: 'flags.copy[0].id'
-              hull: "itemField(params.ship, 'hull', 0)"
-              structure: "itemField(params.ship, 'structure', 1)"
-              armor: "itemField(params.ship, 'armor', 0)"
-              small: "itemField(params.ship, 'tons', 100) < 100"
+              hull: "params.ship == @ships.designed ? shipDesign.hullPoints : itemField(params.ship, 'hull', 0)"
+              structure: >-
+                params.ship == @ships.designed ? shipDesign.structure : itemField(params.ship, 'structure', 1)
+              armor: "params.ship == @ships.designed ? shipDesign.armorValue : itemField(params.ship, 'armor', 0)"
+              small: "params.ship == @ships.designed ? shipDesign.small : itemField(params.ship, 'tons', 100) < 100"
               crew0: 'flags.copy[0].state.crew'
               plant0: 'flags.copy[0].state.powerPlant'
               after: >-
                 max(0, params.amount - (has(params.armor) ? params.armor
-                  : max(0, itemField(params.ship, 'armor', 0) - flags.copy[0].state.armorDamage)))
+                  : max(0, (params.ship == @ships.designed ? shipDesign.armorValue
+                    : itemField(params.ship, 'armor', 0)) - flags.copy[0].state.armorDamage)))
       - id: table
         kind: branch
         cases:

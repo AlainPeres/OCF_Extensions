@@ -1,0 +1,4 @@
+id: vehicles.designed
+type: vehicle
+fields:
+  designed: true

@@ -151,7 +151,7 @@ actions:
           - when: true
             flags:
               owned: 'has(params.ship) && countCopies(copy.item == params.ship) > 0'
-              thrust: "has(params.ship) ? itemField(params.ship, 'thrust', 0) : params.thrust"
+              thrust: "has(params.ship) ? (params.ship == @ships.designed ? shipDesign.thrustRating : itemField(params.ship, 'thrust', 0)) : params.thrust"
       - id: piloting
         kind: action
         use: skill-check

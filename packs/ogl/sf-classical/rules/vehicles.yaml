@@ -31,7 +31,16 @@ actions:
         cases:
           - when: true
             flags:
-              skill: "itemField(params.vehicle, 'skill', @skills.vehicle)"
+              skill: >-
+                params.vehicle != @vehicles.designed ? itemField(params.vehicle, 'skill', @skills.vehicle)
+                  : design.propulsion in ['grav', 'advanced-grav', 'extreme-grav'] ? @skills.grav-vehicle
+                  : design.propulsion == 'wheels' ? @skills.wheeled-vehicle
+                  : design.propulsion == 'tracks' ? @skills.tracked-vehicle
+                  : design.propulsion == 'mole' ? @skills.mole
+                  : design.propulsion == 'screw-propeller' ? (design.submersible ? @skills.submarine : @skills.motorboats)
+                  : design.propulsion == 'rotor-horizontal' ? @skills.rotor-aircraft
+                  : design.propulsion in ['rotor-vertical', 'jet', 'hypersonic'] ? @skills.winged-aircraft
+                  : @skills.vehicle
               copy: 'filterList(character.inventory, x.item == params.vehicle)'
       - id: skill
         kind: branch
@@ -64,7 +73,7 @@ actions:
           - dice: 2d6
           - value: characteristics.dex.dm
           - value: 'flags.owned ? flags.level : flags.cascade ? 0 : skill.untrainedDm'
-          - value: "itemField(params.vehicle, 'agility', 0)"
+          - value: "params.vehicle == @vehicles.designed ? design.agility : itemField(params.vehicle, 'agility', 0)"
           - value: '-flags.drive'
           - value: "params.difficulty == 'simple' ? 6 : params.difficulty == 'easy' ? 4 : params.difficulty == 'routine' ? 2 : params.difficulty == 'difficult' ? -2 : params.difficulty == 'very-difficult' ? -4 : params.difficulty == 'formidable' ? -6 : 0"
           - value: "params.maneuver == 'weave' ? -params.weave : 0"

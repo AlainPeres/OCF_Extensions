@@ -1423,6 +1423,10 @@ for (const v of vehicles) {
   text(`vehicles.${v.id}.name`, v.name);
   text(`vehicles.${v.id}.description`, v.description);
 }
+// The design sheets' own vehicle and ship (the pack's, not the SRD's): a vehicle or ship design
+// carries one, which takes its damage; its Hull, Structure and armor are the design's.
+write('vehicles', 'designed', 'vehicle', { designed: true });
+write('ships', 'designed', 'ship', { designed: true });
 for (const r of robots) {
   write('robots', r.id, 'robot', clean(r.fields));
   text(`robots.${r.id}.name`, r.name);

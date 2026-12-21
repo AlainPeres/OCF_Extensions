@@ -1,0 +1,4 @@
+id: ships.designed
+type: ship
+fields:
+  designed: true

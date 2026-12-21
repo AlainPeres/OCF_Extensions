@@ -526,6 +526,8 @@ actions:
         changes:
           - { type: set, field: design.active, value: true }
           - { type: set, field: design.accommodation.cockpitBasic, value: 1 }
+          - type: addItem
+            entry: { item: '@vehicles.designed' }
           - { type: finishCreation }
       - id: done
         kind: outcome
@@ -560,6 +562,8 @@ actions:
         tags: [creation.ship]
         changes:
           - { type: set, field: shipDesign.active, value: true }
+          - type: addItem
+            entry: { item: '@ships.designed' }
           - { type: finishCreation }
       - id: done
         kind: outcome
