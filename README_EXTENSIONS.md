@@ -3387,7 +3387,12 @@ after changing the sources.
   its copies in one turret, a weapon point more for each beyond the first; how many) and
   `unmount-vehicle-weapon` takes it off: the weapons' spaces, weapon points, price and TL are
   read from those copies. The attack reads a mounted weapon's version: +1D6 heavy, -1D6 light or
-  rotary, a light one's range a band farther. `launch-vehicle-munition` fires a missile, torpedo
+  rotary, a light one's range a band farther; +1 with the laser guidance component against a
+  stationary target for a weapon the SRD lists as laser-guided (mortars, howitzers, artillery guns,
+  autocannons). A weapon that fires ammunition counts its rounds (`design.roundsFired.*`, a burst
+  its 3 to 100): its spaces of ammunition give the rounds it carries (`design.roundsLeft.*`), and
+  an attack beyond them is refused (`no-ammo`); `reload-vehicle-weapons` fills them again.
+  `launch-vehicle-munition` fires a missile, torpedo
   or bomb the design carries (not at Personal or Close range, nor beyond its own): the gunner's
   Turret Weapons or Bay Weapons check gives the to-hit roll by its Effect (a smart missile's is
   8+; +1 with a missile guidance system against a moving target), then the damage, a nuclear or
@@ -3429,7 +3434,15 @@ after changing the sources.
   two-week block); `ship-expenses`, a month's mortgage (1/240 of the cash price, less the ship
   shares), salaries, life support, fuel (refused where the starport doesn't sell it), port fees
   and maintenance, paid from the cash, the rest to the debt; `maintenance-check`, skipped
-  maintenance (2D6 + the months, a system degraded on 8+, 1 to 3 hits);
+  maintenance (2D6 + the months, a system degraded on 8+, 1 to 3 hits); `jump`, a jump (Jump
+  Procedure): the navigator's plot (Navigation, Education, Easy (+4), -1 a parsec; a failed plot
+  stops the jump, or misjumps if the crew jumps anyway), a plot made earlier, or a course tape
+  (-1 a month out of date), the engineer's Engineering (Education, Average) whose Effect helps
+  the Jump Success Roll (2D6; -2 a jump drive hit, read on the ship, -2 unrefined fuel, -8 within
+  the hundred-diameter limit): misjump on 0 or less (1D6 x 1D6 parsecs), accurate on 8+,
+  inaccurate otherwise (1D6 days' travel), with the 148 + 6D6 hours in jump space and the
+  critical hit of a hard emergence; `buy-jump-tape`, a course tape bought (Cr1,000 a parsec, at a
+  Class D or better starport on a populated world);
 - **`worlds.yaml`**, Worlds: `roll-world` rolls a world's Universal World Profile, each value
   from those before it (Size, Atmosphere, Hydrographics with their DMs, Population with its DMs,
   Starport, Government, Law Level, Technology Level with its DMs and minimums; an uninhabited
@@ -3618,13 +3631,13 @@ Metabolism's halved Endurance for fatigue, Huge's +1 to be hit, Notable and Weak
 speeds) and the species' maturity and aging ages; the robots' traits, the
 effects of a system's hits (in their text), and a vehicle's further system hits (a third
 sensors hit stays a sensors hit); vehicle movement and speeds, which are the referee's; in the
-Vehicle Design System, a jump jet unit's flying speed (the SRD gives it no base speed), the laser guidance's DM,
-the rounds of ammunition fired, a heavy or rotary weapon's rate of fire, one mount per weapon
+Vehicle Design System, a jump jet unit's flying speed (the SRD gives it no base speed), a heavy or rotary
+weapon's rate of fire, one mount per weapon
 (the same for all its copies; a coaxial turret holds copies of one weapon); the rest of space combat (range and positions
 are the referee's, the pilot's and sensor operator's actions, docking among them, are skill checks
 whose DMs go to the attack; sand canisters are the gunner's to count; a boarding's internal
 damage is applied by hand), the radiation hit's armor DM applied by hand, a dreadnought's two sections; in ship design, briefing rooms
-(no size or price), jump course tapes, the beam laser (unpriced); in trade, the time a search or a deal takes, the law level's
+(no size or price; their +1 Tactics DM to plan a mission is the referee's), the beam laser (unpriced); in trade, the time a search or a deal takes, the law level's
 restrictions (the referee's) and unusual cargo; in worlds, polity borders and communications
 routes (the referee's lines); in encounters, the referee's own tables (an animal is
 made one at a time), the 2D6 template's events, the police's further response after a check.

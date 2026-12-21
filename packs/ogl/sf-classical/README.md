@@ -65,7 +65,9 @@ the license and its section 15).
   supplier has, a purchase or sale price (Modified Price Table, local brokers), the deal closed
   or refused, the cargo carried with its cost; a starship's business: the freight and passengers
   a port offers, a trip's revenue (freight, passages, mail, low passengers revived), charters,
-  the monthly expenses and skipped maintenance; worlds: the current world's profile rolled
+  the monthly expenses and skipped maintenance; a jump (the plot, a course tape bought, the
+  engineer, the Jump Success Roll: accurate, inaccurate or a misjump); a designed vehicle's rounds
+  of ammunition counted and reloaded, and its laser guidance; worlds: the current world's profile rolled
   (Universal World Profile, bases, belts and gas giants, travel zone) or entered, with what each
   value means; encounters: space encounters (and debris), social encounters (legal, random,
   patron, rumor), law enforcement, sentencing, influencing attitudes, wilderness encounters, and
@@ -84,4 +86,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, a jump jet unit's flying speed; ship briefing rooms, jump course tapes and the beam laser's price; polity borders and communications routes; the referee's own encounter tables and events.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, a jump jet unit's flying speed; ship briefing rooms and the beam laser's price; polity borders and communications routes; the referee's own encounter tables and events.
