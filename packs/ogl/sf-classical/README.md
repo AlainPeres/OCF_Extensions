@@ -68,8 +68,8 @@ the license and its section 15).
   value means; encounters: space encounters (and debris), social encounters (legal, random,
   patron, rumor), law enforcement, sentencing, influencing attitudes, wilderness encounters, and
   animals, each its own sheet made by the Animal start, with its reaction; star mapping: a
-  subsector's systems rolled, their trade routes mapped, each system named and visited (the
-  Subsector start, or on a character's sheet).
+  subsector, quadrant or sector's systems rolled, their trade routes mapped, each system named
+  and visited, each subsector named (the Subsector start, or on a character's sheet).
 
 The content is written by `scripts/extensions/ogl-sf-classical/srd-import.mjs` from the SRD's
 Markdown: the 24 careers, each with its checks, ranks and rank skills, four skill tables, Cash
@@ -82,4 +82,4 @@ Connections (contacts, allies, enemies, rivals) are free-text lists on the sheet
 rule for them.
 
 Not yet modelled: the alien traits that only describe (an environment, a reaction, a check the
-referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's options, electronics, components and weapon mounts; ship software, hangars and the alternative drives; quadrants and sectors, polity borders and communications routes; the referee's own encounter tables and events.
+referee calls for), the species' maturity and aging ages; the effects of a robot's system hits; vehicle movement, the design system's additional drives, jump jets, cargo trailers and non-powered vehicles; ship briefing rooms, jump course tapes and the beam laser's price; polity borders and communications routes; the referee's own encounter tables and events.
