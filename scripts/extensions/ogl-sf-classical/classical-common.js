@@ -330,6 +330,19 @@ const DESIGN = [
   'design.ordnanceBay',
   'design.standard',
 ];
+// The vehicle ammunition kinds (Vehicle Weapon Ammunition), for the rounds left.
+const AMMO_KINDS = [
+  ['artilleryGun', 'artillery gun'],
+  ['autocannon', 'autocannon'],
+  ['ballista', 'ballista'],
+  ['gaussCannon', 'gauss cannon'],
+  ['howitzer', 'howitzer'],
+  ['machineGun', 'machine gun'],
+  ['massDriver', 'mass driver'],
+  ['mortar', 'mortar'],
+  ['railgun', 'railgun'],
+  ['rocketArtillery', 'rocket artillery'],
+];
 // The design's counted parts (accommodations, components), after its choices.
 const DESIGN_FAMILIES = [
   'design.accommodation.',
@@ -447,7 +460,12 @@ function designSummary(c) {
     `Weapons (${esc(c.val('design.weaponPointsUsed'))}/${esc(c.val('design.weaponPoints'))} weapon points): ${weapons.length ? esc(weapons.join(', ')) : 'none'}${n('design.gunPorts') ? ` · ${n('design.gunPorts')} gun ports` : ''}`,
     n('design.ammoSpaces') + n('design.missileCount') + n('design.ordnanceSpaces') > 0 &&
       `Munitions: ${[
-        n('design.ammoSpaces') > 0 && `ammunition ${n('design.ammoSpaces')} spaces`,
+        n('design.ammoSpaces') > 0 &&
+          `ammunition ${n('design.ammoSpaces')} spaces (rounds left: ${AMMO_KINDS.filter(
+            ([k]) => n('design.ammo.' + k) > 0,
+          )
+            .map(([k, name]) => `${name} ${n('design.roundsLeft.' + k)}`)
+            .join(', ')})`,
         n('design.missileCount') > 0 && `${n('design.missileCount')} missiles`,
         n('design.ordnanceSpaces') > 0 &&
           `ordnance bay ${n('design.ordnanceSpaces')} spaces (${n('design.ordnancePoints')} weapon point${n('design.ordnancePoints') === 1 ? '' : 's'})`,
