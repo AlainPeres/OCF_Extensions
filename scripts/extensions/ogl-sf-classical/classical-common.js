@@ -462,6 +462,21 @@ const SHIP_DESIGN = [
   'smartMissiles',
   'nuclearMissiles',
   'sandBarrels',
+  'reflec',
+  'selfSealing',
+  'stealth',
+  'starDrive',
+  'plantType',
+  'autoRepair',
+  'evade',
+  'fireControlSoftware',
+  'jumpControl',
+  'armories',
+  'launchTubes',
+  'launchTubeCraft',
+  'escapePods',
+  'repairDrones',
+  'customHangar',
   'standard',
 ].map((k) => `shipDesign.${k}`);
 function shipDesignSummary(c) {
@@ -479,6 +494,8 @@ function shipDesignSummary(c) {
     ['smallCraftLimits', 'beyond a small craft (jump drive, bays, energy weapons)'],
     ['noScoops', 'fuel scoops on a distributed hull'],
     ['cannotMove', 'neither Thrust nor Jump'],
+    ['softwareTooBig', 'software rated above the computer'],
+    ['portalTooSmall', "a hull too big for the hyperspace drive's portal"],
   ]
     .filter(([k]) => v(k) === true)
     .map(([, l]) => l);
@@ -487,6 +504,22 @@ function shipDesignSummary(c) {
     `Jump-${esc(v('jumpRating'))} · Thrust ${esc(v('thrustRating'))} · drives J ${code('jIndex')}, M ${code('mIndex')}, P ${code('pIndex')} (${esc(t('driveTons'))} tons)`,
     `Fuel ${esc(t('fuelTons'))} tons (jump ${esc(t('jumpFuel'))}, power plant ${esc(t('plantFuel'))}) · bridge ${esc(t('bridgeTons'))} tons · computer rating ${esc(v('computerRating'))} · electronics DM ${esc(v('electronicsDm'))}`,
     `Hardpoints ${esc(v('turrets'))} + ${esc(v('bays'))} of ${esc(v('hardpoints'))} · crew ${esc(v('crew'))} (engineers in full ${esc(v('engineers'))}) · cargo <b>${esc(t('cargo'))}</b> tons`,
+    [
+      v('starDrive') !== 'jump' && `${v('starDrive')} drive`,
+      v('starDrive') === 'hyperspace' && n('jIndex') >= 0 && `portal ${n('portalSize')} tons`,
+      v('plantType') !== 'fusion' && `${v('plantType')} power plant`,
+      n('antimatterRefuel') > 0 &&
+        `refueled monthly for Cr${n('antimatterRefuel').toLocaleString('en')}`,
+      v('reflec') === true && `armor ${n('armorLaser')} against lasers`,
+      v('stealth') === true && 'stealth (DM -4 to detect)',
+      n('softwareRating') > 0 &&
+        `software rating ${n('softwareRating')} (MCr${t('softwarePrice')})`,
+      n('hangarTons') > 0 &&
+        `hangars and launch tubes ${t('hangarTons')} tons (MCr${t('hangarPrice')})`,
+    ]
+      .filter(Boolean)
+      .map(esc)
+      .join(' · '),
     `Price <b>MCr${esc(t('price'))}</b> · built in ${esc(v('buildWeeks'))} weeks`,
     flags.length ? `<b>Problems:</b> ${esc(flags.join(', '))}` : '',
   ]
